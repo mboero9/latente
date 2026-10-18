@@ -50,3 +50,14 @@ def test_admin_channel_json_validation_is_fail_closed(monkeypatch):
     assert sources[-1].league_ids==frozenset({11})
     monkeypatch.setenv("HIGHLIGHTS_CHANNELS_JSON",'{"bad":true}')
     assert configured_channels()==CHANNELS
+
+
+def test_channel_catalog_drops_broken_feeds_and_uses_real_traceable_ids():
+    by_name={ch.name:ch for ch in CHANNELS}
+    assert by_name["Major League Soccer"].channel_id=="UCSZbXT5TLLW_i-5W8FZpFsg"
+    assert by_name["UEFA"].channel_id=="UCyGa1YEx9ST66rYrJTGIKOw"
+    assert by_name["ESPN Brasil"].channel_id=="UCw5-xj3AKqEizC7MvHaIPqA"
+    assert by_name["Major League Soccer"].league_ids==frozenset({253})
+    assert by_name["UEFA"].league_ids.issuperset({2,3,848})
+    assert "UCG5qGWdu8nIRZqJ_GgDwQ-w" not in [ch.channel_id for ch in CHANNELS]
+    assert all(ch.channel_id.startswith("UC") and len(ch.channel_id)==24 for ch in CHANNELS)
