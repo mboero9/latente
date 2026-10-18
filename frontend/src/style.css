@@ -4653,3 +4653,61 @@
   .league-bar a:has(.elite-league-label) strong{overflow-wrap:break-word;}
  }
 }
+
+/* Videos are compact, never full-width hero players on game-result cards. */
+@layer components {
+ .sport-match-highlights {
+   width:min(100%,330px);max-width:100%;min-width:0;
+   display:grid;gap:6px;justify-items:start;
+   margin:7px 0 3px;padding:9px;
+   border:1px solid var(--line);border-radius:10px;
+   background:var(--surface);
+ }
+ .sport-match-highlights-title {display:flex;align-items:baseline;flex-wrap:wrap;
+   gap:4px 8px;max-width:100%;min-width:0;}
+ .sport-match-highlights-title strong {font-size:.79rem;white-space:nowrap;}
+ .sport-match-highlights-title small {font-size:.69rem;color:var(--muted);overflow-wrap:anywhere;}
+ .sport-match-highlights-frame {width:100%;max-width:310px;aspect-ratio:16/9;
+   overflow:hidden;border-radius:8px;background:#101315;}
+ .sport-match-highlights-frame iframe {display:block;width:100%;height:100%;border:0;}
+ .sport-highlights-play {position:relative;display:grid;place-items:center;
+   width:100%;height:100%;padding:0;border:0;background:#151515;
+   cursor:pointer;overflow:hidden;}
+ .sport-highlights-play img {width:100%;height:100%;object-fit:cover;display:block;}
+ .sport-highlights-play-icon {position:absolute;left:50%;top:50%;
+   transform:translate(-50%,-50%);border-radius:9px;
+   background:#e60d21;color:white;padding:6px 17px;
+   font-size:1.24rem;box-shadow:0 3px 10px #0006;}
+ .sport-highlights-play:focus-visible {outline:3px solid var(--green);outline-offset:-3px;}
+ .sport-highlights-credit {color:var(--green);font-size:.72rem;font-weight:700;}
+ /* Football highlights already appear before match statistics via Resumen;
+    give them the same compact height as other sports. */
+ .match-media-tabs .match-youtube-highlights,
+ .match-youtube-highlights {
+   width:min(100%,370px);max-width:100%;min-width:0;
+ }
+ .match-youtube-player,
+ .match-media-tabs .match-youtube-player {
+   width:100%;max-width:345px;aspect-ratio:16/9;
+ }
+}
+@layer responsive {
+ @media(max-width:760px) {
+  .sport-match-highlights {width:min(100%,300px);padding:7px;}
+  .sport-match-highlights-frame {max-width:285px;}
+  .match-youtube-highlights,.match-media-tabs .match-youtube-highlights {
+    width:min(100%,330px);
+  }
+  .match-youtube-player,.match-media-tabs .match-youtube-player {
+    max-width:310px;
+  }
+  .sport-game,.sport-game-compact,.sport-fixtures-group,.rugby-match-list {
+    max-width:100%;min-width:0;
+  }
+ }
+ @media(max-width:360px) {
+  .sport-match-highlights {width:min(100%,280px);}
+  .sport-match-highlights-frame {max-width:260px;}
+  .match-youtube-player {max-width:280px;}
+ }
+}
