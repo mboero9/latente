@@ -130,12 +130,18 @@ def valid_title(title,home,away):
                 a in raw and b in raw and HIGHLIGHT_WORDS.search(raw) and
                 not INVALID_WORDS.search(raw))
 
-def parse_feed(xml_data,expected_channel):
-    if len(xml_data) > 400_000:
+def parse_feed(xml_data,expected_channel,strict=False):
+    if len(xml_data)>400_000:
+        if strict: raise ValueError("youtube_feed_oversized")
         return []
-    root = ET.fromstring(xml_data)
-    if (root.findtext(YT+"channelId") or "") != expected_channel:
-        log.warning("youtube_feed_channel_mismatch")
+    root=ET.fromstring(xml_data)
+    channel=root.findtext(YT+"channelId") or ""
+    # Railway can receive HTTP 200 with an XML error/empty envelope in place
+    # of the actual YouTube Atom feed. Do not count those as valid channels.
+    if root.tag!=ATOM+"feed" or channel!=expected_channel:
+        log.warning("youtube_feed_invalid root=%s has_channel=%s correct_channel=%s",
+                    root.tag[:75],bool(channel),channel==expected_channel)
+        if strict: raise ValueError("youtube_feed_invalid")
         return []
     result = []
     for entry in root.findall(ATOM+"entry")[:20]:
@@ -269,13 +275,33 @@ def sync_bounded(now,fetch=None):
     return {"channels":attempted,"matched":matched,"pending":len(pending)-matched}
 
 def _fetch(channel_id):
-    url="https://www.youtube.com/feeds/videos.xml"
+    # The legacy and /xml paths both serve public Atom when reachable.
+    # Try /xml only when the primary returns an invalid envelope; never
+    # bypass channel-id or XML validation to manufacture YouTube matches.
+    if not CHANNEL_ID.fullmatch(str(channel_id)):
+        raise ValueError("invalid_channel_id")
+    urls=("https://www.youtube.com/feeds/videos.xml",
+          "https://www.youtube.com/xml/feeds/videos.xml")
     with httpx.Client(timeout=httpx.Timeout(6,connect=3),
         follow_redirects=False,trust_env=False,
-        headers={"User-Agent":"LatenteRSS/1.1"}) as client:
-        response=client.get(url,params={"channel_id":channel_id})
-        response.raise_for_status()
-        return parse_feed(response.content,channel_id)
+        headers={"User-Agent":"LatenteRSS/1.2",
+                 "Accept":"application/atom+xml,application/xml,text/xml"}) as client:
+        last_error=None
+        for url in urls:
+            try:
+                response=client.get(url,params={"channel_id":channel_id})
+                response.raise_for_status()
+                content_type=response.headers.get("content-type","").lower()
+                if not any(kind in content_type for kind in ("xml","atom")):
+                    log.warning("youtube_feed_non_xml status=%s content_type=%s",
+                                response.status_code,content_type[:70])
+                    raise ValueError("youtube_feed_non_xml")
+                return parse_feed(response.content,channel_id,strict=True)
+            except (httpx.HTTPError,ET.ParseError,ValueError) as exc:
+                last_error=exc
+                log.info("youtube_feed_path_failed path=%s reason=%s",
+                         url.split(".com",1)[-1],type(exc).__name__)
+        raise ValueError("youtube_feed_unavailable") from last_error
 
 def saved_highlight(db,fixture_id):
     row=db.get(SportSnapshot,("football","youtube",str(fixture_id)))
