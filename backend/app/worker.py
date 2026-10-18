@@ -494,6 +494,8 @@ def tick(client):
             .where(SyncJob.next_run <= utcnow())
             .order_by(
                 case(
+                    (SyncJob.key == "scorers:253:2026", -2),
+                    (SyncJob.key == "standings:128:2026", -1),
                     (SyncJob.kind == "catalog", 0),
                     (SyncJob.kind.in_(realtime), 0 if background_turn == 0 else 4),
                     (SyncJob.kind.in_(bulk), 0 if background_turn == 1 else 4),
@@ -718,6 +720,16 @@ def run(once=False, max_seconds=120):
                         SyncJob.kind.in_(("fixtures", "teams", "standings", "scorers", "statistics"))
                     ))
         if settings.mode == "api":
+            # Short, source-backed rotation: MLS scorer and current Primera A
+            # positions are eligible at the start of every 10-minute cron.
+            # All requests still pass the regular provider budget and rate
+            # limiter; no additional plans/services or unbounded pollers.
+            with session_scope() as db:
+                for key in ("scorers:253:2026", "standings:128:2026"):
+                    job=db.get(SyncJob,key)
+                    if job and (job.last_success is None or
+                                aware(job.last_success) < utcnow()-timedelta(minutes=10)):
+                        job.next_run=utcnow()
             # Otros deportes: presupuestos separados, snapshots persistidos.
             # Un fallo o plan no cubierto jamás detiene la ingesta de fútbol.
             try:
