@@ -32,8 +32,8 @@ def test_spotlight_uses_candidates_not_first_300_chronologically():
 
 def test_premier_league_clubs_receive_high_editorial_priority():
     frontend = (ROOT / "frontend/src/main.tsx").read_text(encoding="utf-8")
-    assert "39: 1380" in frontend
-    assert "2: 1420" in frontend
+    assert "39: 1760" in frontend
+    assert "2: 1660" in frontend
     assert '"manchester city"' in frontend
     assert '"man city"' in frontend
     assert '"man. city"' in frontend
