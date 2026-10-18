@@ -4,6 +4,7 @@
  * excludes club friendlies, youth matches, and shootout penalties.
  */
 import { HistoricalHonours } from "./historical-honours";
+import { HistoricalAssists, HistoricalRecords } from "./historical-assists";
 import { useApi } from "./api";
 import { HistoricFlag } from "./historic-flags";
 import { HistoricClubCrest, HistoricPlayerPortrait } from "./historic-media";
@@ -79,9 +80,21 @@ export function WorldScorersSection() {
 
 /** Dedicated history route keeps all three tables as individual sections. */
 export function WorldScorersPage() {
-  return <div class="world-scorers-page">
-    <div class="view-heading"><h1>Históricos del fútbol</h1></div>
+  return <div class="world-scorers-page historical-archive-page">
+    <div class="view-heading"><div><span class="eyebrow">LATENTE · ARCHIVO DEL DEPORTE</span>
+      <h1>Histórico del fútbol</h1>
+      <p>Los grandes goleadores, asistidores, títulos y récords del deporte.</p>
+    </div></div>
+    <nav class="historic-archive-nav" aria-label="Secciones históricas">
+      <a href="#/world-scorers" onClick={()=>document.getElementById("goleadores-historicos")?.scrollIntoView({behavior:"smooth"})}>Goleadores</a>
+      <a href="#/world-scorers" onClick={()=>document.getElementById("asistencias-historicas")?.scrollIntoView({behavior:"smooth"})}>Asistencias</a>
+      <a href="#/world-scorers" onClick={()=>document.getElementById("records-historicos")?.scrollIntoView({behavior:"smooth"})}>Récords</a>
+      <a href="#/world-scorers" onClick={()=>document.getElementById("copas-clubes")?.scrollIntoView({behavior:"smooth"})}>Clubes</a>
+      <a href="#/world-scorers" onClick={()=>document.getElementById("copas-selecciones")?.scrollIntoView({behavior:"smooth"})}>Selecciones</a>
+    </nav>
     <WorldScorersSection/>
+    <HistoricalAssists/>
+    <HistoricalRecords/>
     <HistoricalHonours/>
   </div>;
 }
