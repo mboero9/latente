@@ -105,11 +105,29 @@ def f1_champions():
     # Do not call a provisional 2026 point leader a world champion.
     end_year = current - 1
     def produce():
-        driver_rows = _champion_rows("drivers",end_year)
-        constructor_rows = _champion_rows("constructors",end_year)
-        if not driver_rows:
-            return {"available":False,"message":"Historial de campeones no disponible"}
-        return {"available":True,"through":end_year,
-                "drivers":driver_rows,"constructors":constructor_rows,
-                "provider":"Jolpica/Ergast, temporadas finalizadas"}
-    return _cached(("f1_historical_champions",end_year),7*86400,produce)
+        from .f1_archive import archive_champions
+        # The stable title archive prevents blank pages during Jolpica
+        # timeouts and fills gaps in incomplete paginated API responses.
+        verified=archive_champions(end_year)
+        provider_counts={"drivers":0,"constructors":0}
+        for kind in ("drivers","constructors"):
+            try:
+                official=_champion_rows(kind,end_year)
+            except (httpx.HTTPError,ValueError,KeyError,TypeError,IndexError):
+                official=[]
+            # The external API supplies finer stats when present; never
+            # overwrite a known champion with an unfinished live leader.
+            index={row["year"]:row for row in official}
+            provider_counts[kind]=len(index)
+            verified[kind]=[index.get(row["year"],row)
+                            for row in verified[kind]]
+        return {"available":bool(verified["drivers"]),
+                "through":verified["through"],
+                "drivers":verified["drivers"],
+                "constructors":verified["constructors"],
+                "provider":("Jolpica/Ergast + archivo histórico contrastado"
+                            if any(provider_counts.values())
+                            else "Archivo histórico contrastado · F1 Index / F1DB"),
+                "cached_archive":not any(provider_counts.values()),
+                "source":"https://www.f1index.com/history"}
+    return _cached(("f1_historical_champions_archive_v2",end_year),7*86400,produce)
