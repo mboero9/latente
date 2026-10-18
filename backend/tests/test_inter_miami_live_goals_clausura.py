@@ -29,7 +29,7 @@ def test_messi_goal_tracker_protects_official_totals_from_double_counting():
     assert '"official_goals":record.goals if record else None' in backend
     assert '"verified_event_goals":subtotal if fixtures else None' in backend
     assert 'never' in backend.lower() and 'No external provider requests' in backend
-    assert "official_goals!=null" in tracker
+    assert "best_known_goals!=null" in tracker
     assert "subtotal parcial" in tracker
     assert "DISPLAY_REFRESH_MS" in tracker
 
