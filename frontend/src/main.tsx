@@ -18,6 +18,8 @@ import { MatchExtras } from "./match-extras";
 import { MatchOdds, LiveOddsMini } from "./match-odds";
 import type { LiveOddsSummary } from "./match-odds";
 import { LiveIncidentStrip, type LiveIncidentSnapshot } from "./live-incidents";
+import { PriorityGoals } from "./priority-goals";
+import { MatchYoutubeHighlights } from "./match-youtube-highlights";
 import { LiveRecentForm, type LiveTeamForm } from "./live-form";
 import { LiveBookmakers } from "./live-bookmakers";
 import { readBettingAudience, type BettingAudience } from "./betting-audience";
@@ -508,7 +510,7 @@ function focusPriority(m: Match): number {
   }
   // Fases decisivas y partido avanzado como desempate secundario.
   const round = normalizeForFocus(m.round || "");
-  if (/final|semi.final|quarter.final|octavos|round of 16/.test(round)) score += 35;
+  if (/final|semi.final|quarter.final|octavos|round of 16/.test(round)) score += 180;
   if (m.status === "2H" || m.status === "ET" || m.status === "P") score += 8;
   if (m.stale) score -= 120;
   return score;
@@ -746,6 +748,9 @@ function FixturesView({
             <Focus match={interMiamiFocus} tz={tz}/>
             <MessiGoalTracker match={interMiamiFocus}/>
           </section>}
+          {!league && live && <PriorityGoals
+            matches={[...matches,...(focusCandidates?.data?.live||[])]}
+            snapshots={liveIncidents?.data||[]} score={focusPriority}/>}
           <DatePicker day={day} setDay={setDay} tz={tz} />
           <div class="match-controls">
             <div class="segmented">
@@ -1450,6 +1455,7 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
                 ))}
               </article>
             )}
+            <MatchYoutubeHighlights match={m}/>
             <MatchOdds id={m.id} status={m.status} home={m.home.name} away={m.away.name} />
             <WatchGuide initialSport={/copa argentina|liga profesional/i.test(m.league.name) ? "argentina" : /libertadores|sudamericana/i.test(m.league.name) ? "libertadores" : /champions/i.test(m.league.name) ? "champions" : /la liga|laliga/i.test(m.league.name) ? "laliga" : "argentina"} />
             <MatchExtras id={m.id} teams={{home: m.home, away: m.away}} />
