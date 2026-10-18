@@ -4637,3 +4637,19 @@
   .sport-fixtures-group h3{font-size:.96rem;}
  }
 }
+
+/* First-tier league marker fits the score header on phones without stretching. */
+@layer components {
+ .league-bar a:has(.elite-league-label){min-width:0;flex:1 1 auto;}
+ .league-bar .elite-league-label{
+   display:block;width:fit-content;max-width:100%;font-size:.66rem;
+   line-height:1.35;font-weight:700;letter-spacing:.015em;
+   color:var(--green);overflow-wrap:break-word;
+ }
+}
+@layer responsive {
+ @media(max-width:760px){
+  .league-bar .elite-league-label{font-size:.62rem;max-width:100%;}
+  .league-bar a:has(.elite-league-label) strong{overflow-wrap:break-word;}
+ }
+}
