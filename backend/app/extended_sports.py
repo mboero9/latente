@@ -1,0 +1,66 @@
+"""Read-only next fixtures and verified club crests from PostgreSQL snapshots.
+
+Handball/volleyball: API-Sports ingester already saves dates. Request handler
+does NOT use API keys or call providers. Cricket: CricketData's currentMatches
+is primarily recent/live; do not pretend it covers future fixtures.
+"""
+from datetime import datetime,timedelta,timezone
+from urllib.parse import urlparse
+from sqlalchemy import select
+from .db import session_scope
+from .models import SportSnapshot
+
+SPORTS={"handball","volleyball","cricket"}
+ALLOWED={"media.api-sports.io","upload.wikimedia.org","a.espncdn.com",
+         "a1.espncdn.com","a2.espncdn.com","cdn.espn.com"}
+def photo(url):
+    if not isinstance(url,str):return None
+    p=urlparse(url)
+    return url if p.scheme=="https" and p.hostname in ALLOWED else None
+
+def upcoming_and_team_media(sport,now=None):
+    if sport not in SPORTS:raise ValueError("Unsupported")
+    now=now or datetime.now(timezone.utc)
+    max_date=now+timedelta(days=28)
+    games={}
+    teams={}
+    if sport in ("handball","volleyball"):
+        with session_scope() as db:
+            snapshots=list(db.scalars(select(SportSnapshot).where(
+                SportSnapshot.sport==sport,
+                SportSnapshot.dataset=="games",
+                SportSnapshot.ref>=now.date().isoformat(),
+                SportSnapshot.ref<=max_date.date().isoformat(),
+            ).order_by(SportSnapshot.ref).limit(31)))
+        for snapshot in snapshots:
+            for row in snapshot.data or []:
+                if not isinstance(row,dict):continue
+                for side in ("home","away"):
+                    name=row.get(side)
+                    logo=photo(row.get(side+"_logo"))
+                    if name and logo:
+                        teams[name]={"name":name,"logo":logo}
+                try:
+                    dt=datetime.fromisoformat(str(row.get("date") or "").replace("Z","+00:00"))
+                except (ValueError,TypeError):continue
+                if dt.tzinfo is None:dt=dt.replace(tzinfo=timezone.utc)
+                if not now<=dt<=max_date:continue
+                if row.get("home_score") is not None or row.get("away_score") is not None:
+                    # Future games may already be in-play/finished; exclude.
+                    continue
+                key=str(row.get("id") or f"{row.get('home')}-{row.get('away')}-{dt.isoformat()}")
+                games[key]={"id":key,"date":dt.isoformat(),
+                    "home":row.get("home"),"away":row.get("away"),
+                    "home_logo":photo(row.get("home_logo")),
+                    "away_logo":photo(row.get("away_logo")),
+                    "league":row.get("league") or "Competición",
+                    "status":row.get("status") or "Programado"}
+    return {"sport":sport,"games":sorted(games.values(),key=lambda g:g["date"])[:35],
+            "teams":list(teams.values())[:40],
+            "available":bool(games),
+            "source":"API-Sports · snapshots importados en PostgreSQL"
+                     if sport!="cricket" else "CricketData · sin calendario futuro verificado",
+            "message":("Cricket: no hay calendario futuro verificado en el proveedor conectado."
+                       if sport=="cricket" else
+                       "No hay próximos partidos importados para los siguientes 28 días."
+                       if not games else None)}
