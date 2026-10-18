@@ -1338,6 +1338,17 @@ def us_next_28_days(sport: str):
     return {"data":data,"meta":meta([],coverage=data["available"])}
 
 
+@app.get("/api/highlights/{sport}/{event_id}")
+def sport_postmatch_highlights(sport: str, event_id: str):
+    """Read only validated video snapshots, never query YouTube on page open."""
+    from .multi_highlights import SPORTS, EVENT_ID, verified_snapshot
+    if sport not in SPORTS or not EVENT_ID.fullmatch(event_id):
+        raise HTTPException(404,"Partido o disciplina no disponible")
+    video=verified_snapshot(sport,event_id)
+    return {"data":video,"meta":meta([],coverage=bool(video),
+            source="youtube_verified_postmatch")}
+
+
 @app.get("/api/scoreboard/{sport}")
 def reference_scoreboard(sport: str, day: date | None = None):
     """ESPN scores are cached server-side; no provider request per site refresh."""
