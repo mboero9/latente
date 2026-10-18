@@ -30,7 +30,12 @@ export function LiveIncidentStrip({
 }) {
   // Missing and empty event reports are NOT zero goals or zero cards.
   const incidents = snapshot?.events ?? [];
-  const visible = incidents.slice(0, 5);
+  // Show EVERY verified goal; cap only cards, so Messi or late goals are not hidden.
+  const visible = [
+    ...incidents.filter(event=>event.kind==="goal"),
+    ...incidents.filter(event=>event.kind!=="goal").slice(0,5),
+  ].sort((a,b)=>(a.minute??999)-(b.minute??999)||
+    (a.extra??0)-(b.extra??0));
   const pending = !snapshot?.checked_at;
 
   return (
@@ -51,7 +56,7 @@ export function LiveIncidentStrip({
             </span>;
           })}
           {incidents.length > visible.length && <a href={`#/match/${match.id}`}
-            class="live-incidents-more">+{incidents.length - visible.length} más</a>}
+            class="live-incidents-more">+{incidents.length - visible.length} tarjetas más</a>}
         </span>
       </> : <span class="live-incidents-pending">
         ⚽ 🟨 🟥 {pending ? "Incidencias pendientes del proveedor" : "Sin detalle de goles o tarjetas confirmado"}
