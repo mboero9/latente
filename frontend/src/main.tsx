@@ -47,6 +47,7 @@ const SPORT_NAV_ORDER: string[] = [
 ];
 import { AdPlacement } from "./ads";
 import { WorldScorersPage, WorldScorersSection } from "./world-scorers";
+import { editorialLeagueRank } from "./league-editorial";
 import { ClubHonours, NationalHonours } from "./historical-honours";
 import { RugbyHomeTables } from "./rugby-home-tables";
 
@@ -64,10 +65,8 @@ const LATENTE_PRIMARY_LEAGUES = [
   {id:13,label:"🏆 Libertadores"},
   {id:11,label:"🏆 Sudamericana"},
 ] as const;
-const leaguePriority = (id:number) => {
-  const priority=LATENTE_PRIMARY_LEAGUES.findIndex(item=>item.id===id);
-  return priority<0?100:priority;
-};
+const leaguePriority = (id:number,country?:string|null) =>
+  editorialLeagueRank(id,country);
 const LIVE = new Set(["1H", "HT", "2H", "ET", "BT", "P", "LIVE", "INT"]);
 const labels: Record<string, string> = {
   NS: "Por jugar",
@@ -705,15 +704,15 @@ function FixturesView({
   for (const m of matches.filter(m => !highlightedIds.has(m.id)))
     groups.set(m.league_id, [...(groups.get(m.league_id) || []), m]);
   const leagueOrder = (id: number) => {
-    const editorial=leaguePriority(id);
-    if (editorial < 100) return editorial;
-    const pos = leagues.findIndex(l => l.id === id);
-    return pos < 0 ? Number.MAX_SAFE_INTEGER : 100 + pos;
+    const leagueRow=leagues.find(l=>l.id===id);
+    const editorial=leaguePriority(id,leagueRow?.country);
+    return editorial < 100 ? editorial : 1000;
   };
   const sorted = [...groups].sort((a, b) => live
     ? Math.max(...b[1].map(focusPriority)) - Math.max(...a[1].map(focusPriority))
       || leagueOrder(a[0]) - leagueOrder(b[0])
-    : leagueOrder(a[0]) - leagueOrder(b[0]));
+    : leagueOrder(a[0]) - leagueOrder(b[0])
+      || a[1][0].league.name.localeCompare(b[1][0].league.name,"es"));
   return (
     <>
       <div class={"content-columns" + (!league ? " home-content-columns" : "")}>
@@ -1498,7 +1497,7 @@ function LeaguesView({ leagues }: { leagues: League[] }) {
   useEffect(() => setVisible(60), [query]);
   const list = leagues.filter((l) =>
     `${l.name} ${cn(l.country)}`.toLowerCase().includes(query.toLowerCase()),
-  ).sort((a,b)=>leaguePriority(a.id)-leaguePriority(b.id)||
+  ).sort((a,b)=>leaguePriority(a.id,a.country)-leaguePriority(b.id,b.country)||
     a.name.localeCompare(b.name,"es"));
   return (
     <>
@@ -1582,7 +1581,7 @@ function App() {
       scorers: "Goleadores", assists: "Máximos asistidores",
       teams: "Clubes y equipos", match: "Resultado y estadísticas del partido",
       sport: "Resultados y estadísticas deportivas",
-      "world-scorers": "Goleadores y títulos históricos del fútbol",
+      "world-scorers": "Histórico: goleadores, asistencias, títulos y récords del fútbol",
       leagues: "Ligas y copas", tv: "Dónde ver deportes en vivo",
     };
     const subject = league?.name || (view === "sport" ? rawId.toUpperCase() : "Latente");
@@ -1640,6 +1639,7 @@ function App() {
             {[
               ["/", "Partidos"],
               ["/leagues", "Ligas"],
+              ["/world-scorers", "✦ HISTÓRICO"],
               [`/table/${first}`, "Posiciones"],
               [`/scorers/${first}`, "Goleadores"],
               ["/tv", "📺 Dónde ver"],
@@ -1657,7 +1657,8 @@ function App() {
               const active = path.startsWith("/sport/") || path.startsWith("/league/")
                 ? route === path
                 : ((view === "" && path === "/") || path.split("/")[1] === view);
-              return <a key={path} class={active ? "active" : ""}
+              return <a key={path} class={(active ? "active " : "") +
+                  (path==="/world-scorers"?"nav-history-feature":"")}
                 aria-current={active ? "page" : undefined} href={link(path)}>
                   {navSport && <SportNavLogo slug={navSport.slug} fallback={navSport.emoji}/>}
                   {path==="/league/253" && <SportNavLogo slug="mls" fallback="⚽"/>}
