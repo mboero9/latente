@@ -58,7 +58,7 @@ def test_responsive_components_reused_in_all_sports():
     assert "<ExtendedChampions sport={slug}/>" in other
     assert "<ExtendedSchedule sport={slug}/>" in other
     assert '<ExtendedChampions sport="cricket"/>' in ref
-    assert "<USUpcomingGames sport={slug as" in ref
+    assert '{(isNba||isUS) && <ScoreboardPanel sport={slug} />}' in ref
     assert "<USPlayerGallery sport={slug as" in ref
     assert "timeZone:\"America/Argentina/Buenos_Aires\"" in ui
     assert 'class="us-upcoming-list"' in ui

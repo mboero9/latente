@@ -28,7 +28,8 @@ def test_espn_scoreboard_uses_actual_final_scores(monkeypatch):
     first=espn_scores.us_scoreboard("nba", "2026-10-14")
     second=espn_scores.us_scoreboard("nba", "2026-10-14")
     assert first == second
-    assert len(seen) == 1
+    assert len(seen) == 11  # bounded day-specific dates, cached for subsequent calls
+    assert all(len(p["dates"])==8 for _,p in seen)
     assert first["games"][0]["home_score"] == 29
     assert first["games"][0]["away"] == "South Africa"
 
