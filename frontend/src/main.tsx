@@ -724,8 +724,8 @@ function FixturesView({
     return editorial < 100 ? editorial : 1000;
   };
   const sorted = [...groups].sort((a, b) => live
-    ? Math.max(...b[1].map(focusPriority)) - Math.max(...a[1].map(focusPriority))
-      || leagueOrder(a[0]) - leagueOrder(b[0])
+    ? leagueOrder(a[0]) - leagueOrder(b[0])
+      || Math.max(...b[1].map(focusPriority)) - Math.max(...a[1].map(focusPriority))
     : Number(b[1].some(m=>LIVE.has(m.status))) -
         Number(a[1].some(m=>LIVE.has(m.status)))
       || leagueOrder(a[0]) - leagueOrder(b[0])
