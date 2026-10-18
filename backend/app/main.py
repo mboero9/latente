@@ -1244,6 +1244,27 @@ def argentina_historic_table():
     }, "meta": meta([], coverage=bool(ranking), provisional=True)}
 
 
+@app.get("/api/extended/{sport}/champions")
+def extended_sport_champions(sport: str):
+    from .extended_champions import historical_champions
+    try:
+        data=historical_champions(sport)
+    except ValueError:
+        raise HTTPException(404,"Deporte no disponible")
+    return {"data":data,"meta":meta([],coverage=True)}
+
+
+@app.get("/api/extended/{sport}/upcoming")
+def extended_sport_upcoming(sport: str):
+    """Calendar from persisted sports data, not a provider call per reader."""
+    from .extended_sports import upcoming_and_team_media
+    try:
+        data=upcoming_and_team_media(sport)
+    except ValueError:
+        raise HTTPException(404,"Deporte no disponible")
+    return {"data":data,"meta":meta([],coverage=bool(data["games"]))}
+
+
 @app.get("/api/us/{sport}/champions")
 def us_historic_champions(sport: str):
     """Officially sourced NBA/NFL championship winners since 2000."""
