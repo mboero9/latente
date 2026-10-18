@@ -85,14 +85,25 @@ export function sidebarLeagueSections(leagues:League[],query=""):SidebarSection[
       argentinaWeight(a)-argentinaWeight(b)||a.name.localeCompare(b.name,"es"))
       .slice(0,10).map(league=>({league,label:league.name}));
   const result:SidebarSection[]=[];
-  if(arg.length)result.push({title:"Argentina",items:arg});
+  const primera=arg.filter(item=>item.league.id===128);
+  const ascenso=arg.filter(item=>item.league.id!==128);
+  if(primera.length)result.push({title:"Argentina · Primera División",items:primera});
 
+  // Prime European competitions remain high, ascenso now comes immediately
+  // beneath them instead of being buried below all of the Americas.
   for(const section of FEATURED_SIDEBAR_SECTIONS){
     const items=section.priorities.flatMap(({id,label})=>{
       const league=lookup.get(id);
       return league?[{league,label}]:[];
     });
     if(items.length)result.push({title:section.title,items});
+    if(section.title==="Europa" && ascenso.length){
+      result.push({title:"Argentina · Ascenso",items:ascenso});
+    }
+  }
+  // Keep ascenso available if the selected catalog lacks European leagues.
+  if(ascenso.length && !result.some(r=>r.title==="Argentina · Ascenso")){
+    result.push({title:"Argentina · Ascenso",items:ascenso});
   }
   return result;
 }

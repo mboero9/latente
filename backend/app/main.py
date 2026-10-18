@@ -296,11 +296,13 @@ def fixtures(
             # Argentina Primera A, then Europe's premier domestic leagues.
             128:0,39:1,140:2,135:3,78:4,61:5,94:6,88:7,
             179:8,144:9,203:10,
-            # Major continental cups, MLS/Americas and remaining divisions.
+            # Argentine promotion leagues immediately after the top European.
+            129:12,131:13,132:14,133:15,134:16,
+            # Major continental cups and MLS/Americas.
             2:20,13:21,11:22,3:23,848:24,130:25,1:26,4:27,9:28,
             253:30,71:31,262:32,72:33,239:34,265:35,268:36,
             242:37,281:38,250:39,
-            129:50,131:51,132:52,133:53,134:54,45:55,141:56,
+            45:55,141:56,
         }
         first_divisions=(128,39,140,135,78,61,94,88,179,144,203)
         rank=case(order,value=Fixture.league_id,else_=100)
@@ -888,9 +890,24 @@ def standings(league_id: int, season: int | None = Query(None, ge=1900, le=2200)
                 )
             )
         }
+        # One lightweight SQL aggregate: show an explicit warning when a
+        # recently finalized result reached Latente after the standings.
+        # Provider rankings can lag even if /standings returns HTTP 200.
+        latest_table = max((aware(r.updated_at) for r in rows), default=None)
+        recent_final = s.scalar(select(func.max(Fixture.updated_at)).where(
+            Fixture.source == settings.mode,
+            Fixture.league_id == league_id,
+            Fixture.season == (season or league.season),
+            Fixture.status == "FT",
+            Fixture.kickoff >= utcnow() - timedelta(hours=18),
+            Fixture.kickoff <= utcnow(),
+        ))
+        pending = bool(rows and recent_final and latest_table
+                       and aware(recent_final) > latest_table)
         return {
             "data": [{**public(r), "team": teams[r.team_id]} for r in rows],
-            "meta": meta(rows, coverage=league.coverage.get("standings"), provisional=False),
+            "meta": meta(rows, coverage=league.coverage.get("standings"),
+                         provisional=False, recent_results_pending=pending),
         }
 
 

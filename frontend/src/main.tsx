@@ -991,6 +991,14 @@ function TableView({ league }: { league: League }) {
           : "Puntos por partido · indicador estadístico (no descenso oficial)"}</small>
       </a>}
       {error && <ErrorBox error={error} retry={retry} />}
+      {result?.meta.recent_results_pending && !result.meta.provisional && (
+        <div class="coverage-notice" role="status">
+          <strong>Resultado reciente pendiente de reflejarse.</strong>
+          El marcador ya fue importado, pero el último dato de posiciones
+          es anterior. La clasificación oficial se vuelve a consultar en
+          el próximo turno disponible del cron de 10 minutos.
+        </div>
+      )}
       {result?.meta.provisional && (
         <div class="coverage-notice" role="note">
           <strong>Tabla parcial, no oficial.</strong> Calculada con {result.meta.matches_used ?? 0} partidos terminados disponibles en Latente. Puede faltar gran parte de la temporada, equipos y descuentos de puntos.

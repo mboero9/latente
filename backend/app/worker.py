@@ -473,6 +473,39 @@ def heartbeat(message):
         )
 
 
+def prioritize_recent_argentina_standings(s, now=None):
+    """Prioritize real post-match standing refreshes within existing quota.
+
+    Railway invokes ingest every 10 minutes, but the queue holds many datasets.
+    Without promotion, last night's Primera Nacional results can wait behind
+    low-priority stats. Only actual recent FT fixtures create urgency. Respect
+    the per-league job's retry delay and at least 10 min since last success.
+    """
+    now=now or utcnow()
+    leagues=(128,129,131,132,133)
+    affected=s.execute(select(Fixture.league_id,Fixture.season).where(
+        Fixture.source=="api",
+        Fixture.league_id.in_(leagues),
+        Fixture.status=="FT",
+        Fixture.kickoff>=now-timedelta(hours=18),
+        Fixture.kickoff<=now,
+        Fixture.updated_at>=now-timedelta(minutes=20),
+    ).distinct()).all()
+    scheduled=[]
+    for league_id,season in affected:
+        job=s.get(SyncJob,f"standings:{league_id}:{season}")
+        if not job:
+            # No synthetic official standings for unsupported competitions.
+            continue
+        if job.failures and aware(job.next_run)>now:
+            continue
+        if job.last_success and aware(job.last_success)>now-timedelta(minutes=10):
+            continue
+        job.next_run=now
+        scheduled.append(league_id)
+    return sorted(set(scheduled))
+
+
 def tick(client):
     global background_turn
     # Cuatro turnos: marcadores, ligas, fichas por lotes y estadísticas.
@@ -494,6 +527,10 @@ def tick(client):
             .where(SyncJob.next_run <= utcnow())
             .order_by(
                 case(
+                    # When an Argentine match ends, refresh that table
+                    # before slow historical jobs. Normal due/retry rules apply.
+                    ((SyncJob.kind == "standings") &
+                     SyncJob.params["league"].as_integer().in_((128,129,131,132,133)), -3),
                     (SyncJob.key == "scorers:253:2026", -2),
                     (SyncJob.key == "standings:128:2026", -1),
                     (SyncJob.kind == "catalog", 0),
@@ -725,11 +762,18 @@ def run(once=False, max_seconds=120):
             # All requests still pass the regular provider budget and rate
             # limiter; no additional plans/services or unbounded pollers.
             with session_scope() as db:
-                for key in ("scorers:253:2026", "standings:128:2026"):
+                now=utcnow()
+                queued=prioritize_recent_argentina_standings(db,now)
+                if queued:
+                    log.info("postmatch_tables_priority leagues=%s",queued)
+                # Preserve existing MLS and Primera A high-priority cadence.
+                # Respect backoff after errors; do not reset failed requests.
+                for key in ("scorers:253:2026","standings:128:2026"):
                     job=db.get(SyncJob,key)
-                    if job and (job.last_success is None or
-                                aware(job.last_success) < utcnow()-timedelta(minutes=10)):
-                        job.next_run=utcnow()
+                    if job and (not job.failures or aware(job.next_run)<=now) and (
+                        job.last_success is None or
+                        aware(job.last_success) < now-timedelta(minutes=10)):
+                        job.next_run=now
             # Match exact, recently finished fixtures to official YouTube
             # channel RSS uploads. No YouTube key, sports quota, or viewer calls.
             try:
