@@ -47,7 +47,7 @@ const SPORT_NAV_ORDER: string[] = [
 ];
 import { AdPlacement } from "./ads";
 import { WorldScorersPage, WorldScorersSection } from "./world-scorers";
-import { editorialLeagueRank } from "./league-editorial";
+import { editorialLeagueRank, isTopFlightLeague } from "./league-editorial";
 import { ClubHonours, NationalHonours } from "./historical-honours";
 import { RugbyHomeTables } from "./rugby-home-tables";
 
@@ -454,9 +454,10 @@ function DatePicker({
 const TOP_LEAGUES: Record<number, number> = {
   // Competición internacional y primeras divisiones de mayor relevancia
   // editorial. Es un ranking editorial, NO tráfico o ventas medidos.
-  2: 1420, 39: 1380, 140: 1370, 128: 1620,
-  13: 1650, 1: 1270, 11: 1580, 135: 1210,
-  78: 1200, 61: 1170, 71: 1080, 3: 1140,
+  128: 1800,39: 1760,140: 1750,135: 1740,
+  78: 1730,61: 1720,94: 1710,88: 1700,
+  2: 1660,13: 1650,1: 1270,11: 1580,
+  71: 1080,3: 1140,
   4: 1100, 9: 980, 45: 1020, 253: 1020,
   129: 790, 130: 1560, 262: 910,
 };
@@ -726,9 +727,9 @@ function FixturesView({
   const sorted = [...groups].sort((a, b) => live
     ? leagueOrder(a[0]) - leagueOrder(b[0])
       || Math.max(...b[1].map(focusPriority)) - Math.max(...a[1].map(focusPriority))
-    : Number(b[1].some(m=>LIVE.has(m.status))) -
+    : leagueOrder(a[0]) - leagueOrder(b[0])
+      || Number(b[1].some(m=>LIVE.has(m.status))) -
         Number(a[1].some(m=>LIVE.has(m.status)))
-      || leagueOrder(a[0]) - leagueOrder(b[0])
       || a[1][0].league.name.localeCompare(b[1][0].league.name,"es"));
   return (
     <>
@@ -758,8 +759,8 @@ function FixturesView({
           {featuredLive.length > 0 && <section class="live-highlights live-major-first"
              aria-label="Partidos importantes en vivo">
             <div class="live-highlights-heading">
-              <h2><span aria-hidden="true">🔴</span> En vivo · ligas principales</h2>
-              <span>Argentina, Europa y América · primero los partidos en juego</span>
+              <h2><span aria-hidden="true">🔴</span> En vivo · primeras divisiones</h2>
+              <span>Argentina y Europa primero · después copas y América</span>
             </div>
             <div class="match-group panel">
               {featuredLive.map(m => <MatchListing key={m.id}
@@ -827,6 +828,7 @@ function FixturesView({
                 <LeagueLogo league={rows[0].league} />
                 <a href={link(`/league/${id}`)}>
                   <strong>{argentinaLeagueName(rows[0].league)}</strong>
+                  {isTopFlightLeague(id)&&<small class="elite-league-label">Primera división destacada</small>}
                   <span>
                     {cn(rows[0].league.country)} · {rows.length} partidos
                   </span>
