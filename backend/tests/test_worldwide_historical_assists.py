@@ -40,7 +40,7 @@ def test_six_national_leagues_and_history_header_after_betting():
     bet='["/bet", "18+ Dónde apostar"]'
     history='["/world-scorers", "✦ HISTÓRICO"]'
     assert main.index(bet) < main.index(history)
-    assert main[main.index(bet):main.index(history)].count("\\n")==1
+    assert len(main[main.index(bet):main.index(history)].splitlines())==2
 
 def test_responsive_four_tabs_world_ranking_mobile_cards():
     css=read("frontend/src/style.css")
