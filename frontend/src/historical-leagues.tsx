@@ -11,7 +11,7 @@ type Country="argentina"|"england"|"spain"|"italy"|"france"|"brazil";
 type Archive={
  country:string; flag:string; competition:string;scope:string;cutoff:string;
  clubs:Club[];scorers:Scorer[];titlesSource:string;goalsSource:string;
- note:string;lastChamp?:string;
+ note:string;lastChamp?:string;recent:{edition:string;winner:string}[];
 };
 const ARCHIVES:Record<Country,Archive>={
  argentina:{
@@ -27,6 +27,7 @@ const ARCHIVES:Record<Country,Archive>={
   goalsSource:"https://www.clarin.com/deportes/fin-discusion-supo-goleador-historico-liga-futbol-argentino-arsenio-erico_0_TwnaPIiOM9.html",
   note:"Goles de la era profesional según revisión CIHF publicada en 2025: Labruna 295, Erico 293. Otras fuentes siguen citando 295 para Erico y 294 para Labruna; no mezclar criterios.",
   lastChamp:"Apertura 2026 · Belgrano (Córdoba)",
+  recent:[{edition:"Apertura 2026",winner:"Belgrano (Córdoba)"},{edition:"Clausura 2025",winner:"Estudiantes de La Plata"},{edition:"Apertura 2025",winner:"Platense"}],
  },
  england:{
   country:"Inglaterra",flag:"🏴",competition:"Premier League",
@@ -42,6 +43,7 @@ const ARCHIVES:Record<Country,Archive>={
   goalsSource:"https://www.premierleague.com/en/stats/all-time",
   note:"La Premier League empezó en 1992; el palmarés previo de la máxima división inglesa no forma parte de este ranking. Cifras de goles del archivo PL 2025/26.",
   lastChamp:"Temporada 2025/26 · Arsenal",
+  recent:[{edition:"2025/26",winner:"Arsenal"},{edition:"2024/25",winner:"Liverpool"},{edition:"2023/24",winner:"Manchester City"}],
  },
  spain:{
   country:"España",flag:"🇪🇸",competition:"Primera División · LaLiga",
@@ -57,6 +59,7 @@ const ARCHIVES:Record<Country,Archive>={
   goalsSource:"https://www.laliga.com/en-GB/laliga-easports/historical",
   note:"474 son los goles de Messi exclusivamente en LaLiga, no sus goles oficiales de carrera (que se consultan en el ranking mundial).",
   lastChamp:"Temporada 2025/26 · Barcelona",
+  recent:[{edition:"2025/26",winner:"Barcelona"},{edition:"2024/25",winner:"Barcelona"},{edition:"2023/24",winner:"Real Madrid"}],
  },
  italy:{
   country:"Italia",flag:"🇮🇹",competition:"Primera División italiana · Scudetti",
@@ -72,6 +75,7 @@ const ARCHIVES:Record<Country,Archive>={
   goalsSource:"https://sportnews.snai.it/calcio/serie-a-i-migliori-marcatori-di-tutti-i-tempi-la-classifica-all-time-dei-primi-100",
   note:"Los títulos abarcan el campeonato italiano de primera desde 1898; la tabla de goleadores utiliza la era Serie A de grupo único. No son el mismo período.",
   lastChamp:"Temporada 2025/26 · Inter",
+  recent:[{edition:"2025/26",winner:"Inter"},{edition:"2024/25",winner:"Napoli"},{edition:"2023/24",winner:"Inter"}],
  },
  france:{
   country:"Francia",flag:"🇫🇷",competition:"Ligue 1 · Primera División",
@@ -88,6 +92,7 @@ const ARCHIVES:Record<Country,Archive>={
   goalsSource:"https://ligue1.com/en/articles/l1_article_2588-",
   note:"Ligue 1 reconoce el 14.º título del PSG en 2025/26. Los goles corresponden a la liga nacional, no a copas ni partidos internacionales.",
   lastChamp:"Temporada 2025/26 · Paris Saint-Germain",
+  recent:[{edition:"2025/26",winner:"Paris Saint-Germain"},{edition:"2024/25",winner:"Paris Saint-Germain"},{edition:"2023/24",winner:"Paris Saint-Germain"}],
  },
  brazil:{
   country:"Brasil",flag:"🇧🇷",competition:"Campeonato Brasileiro · Série A",
@@ -103,6 +108,7 @@ const ARCHIVES:Record<Country,Archive>={
   goalsSource:"https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-a/a/gabigol-sobe-para-a-8-posicao-na-artilharia-historia-do-brasileirao",
   note:"El 2026 está en desarrollo y no se presenta un campeón anticipado. CBF incluye el historial unificado del Brasileirão; las cifras pueden diferir de la era de puntos corridos desde 2003.",
   lastChamp:"Brasileirão 2025 · Flamengo",
+  recent:[{edition:"2025",winner:"Flamengo"},{edition:"2024",winner:"Botafogo"},{edition:"2023",winner:"Palmeiras"}],
  }
 };
 const OPTIONS:{key:Country;name:string;flag:string}[]=[
@@ -130,6 +136,14 @@ export function HistoricalLeagueArchive(){
      <p>{info.scope}</p>
      <small>Actualización: {info.cutoff}</small>
      {info.lastChamp && <span class="historic-last-champ">Último campeón cerrado: {info.lastChamp}</span>}
+   </div>
+   <div class="historic-recent-champions" aria-label="Campeones de últimas ediciones concluidas">
+     <h3>Últimos campeones del torneo</h3>
+     <div class="historic-recent-grid">{info.recent.map(c=><div
+       class="historic-recent-item" key={c.edition}>
+       <span>{c.edition}</span><HistoricClubCrest name={c.winner}/>
+       <strong>{c.winner}</strong>
+     </div>)}</div>
    </div>
    <div class="historic-national-cols">
      <div class="historic-national-board panel">
