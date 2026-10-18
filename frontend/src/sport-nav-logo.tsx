@@ -8,6 +8,7 @@ import { useState } from "preact/hooks";
  */
 const SPORT_LOGOS: Record<string,{file:string;kind:"shield"|"wide"|"tall";label:string}> = {
   nba: {file:"National Basketball Association logo 2017-present.svg",kind:"tall",label:"NBA"},
+  mls: {file:"Major League Soccer logo.svg",kind:"shield",label:"Major League Soccer"},
   f1: {file:"Formula One logo.svg",kind:"wide",label:"Fórmula 1"},
   nfl: {file:"NFL wordmark logo 2008.svg",kind:"shield",label:"NFL"},
   nhl: {file:"National Hockey League shield.svg",kind:"shield",label:"NHL"},
@@ -20,10 +21,6 @@ const SPORT_LOGOS: Record<string,{file:string;kind:"shield"|"wide"|"tall";label:
 
 export function SportNavLogo({slug,fallback}:{slug:string;fallback:string}) {
   const [failed,setFailed]=useState(false);
-  // Local editorial LAB insignia: no FIBA logo for the Argentine league.
-  if (slug==="basketball") return <img
-    class="sport-nav-logo sport-nav-logo--shield" src="/lab-mark.svg" alt=""
-    title="Liga Argentina de Básquetbol" width="26" height="24" loading="lazy"/>;
   const item=SPORT_LOGOS[slug];
   if(!item||failed) return <span class="sport-nav-pictogram" aria-hidden="true">{fallback}</span>;
   // Wikimedia Special:FilePath is an explicitly verified filename lookup.

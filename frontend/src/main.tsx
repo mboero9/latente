@@ -1570,12 +1570,14 @@ function App() {
               ["/leagues", "Ligas"],
               [`/table/${first}`, "Posiciones"],
               [`/scorers/${first}`, "Goleadores"],
-              ["/league/253", "🇺🇸 MLS"],
               ["/tv", "📺 Dónde ver"],
               ["/bet", "18+ Dónde apostar"],
               ...[...sports].sort((a,b) => SPORT_NAV_ORDER.indexOf(a.slug) -
                 SPORT_NAV_ORDER.indexOf(b.slug))
-                .map(sport => [`/sport/${sport.slug}`, sport.name]),
+                .map(sport => [`/sport/${sport.slug}`, sport.name])
+                .flatMap(([path,label])=>path==="/sport/nba"
+                  ? [[path,label],["/league/253","MLS"]]
+                  : [[path,label]]),
             ].map(([path, label]) => {
               const navSport = path.startsWith("/sport/")
                 ? sports.find(sport => path === `/sport/${sport.slug}`)
@@ -1586,6 +1588,7 @@ function App() {
               return <a key={path} class={active ? "active" : ""}
                 aria-current={active ? "page" : undefined} href={link(path)}>
                   {navSport && <SportNavLogo slug={navSport.slug} fallback={navSport.emoji}/>}
+                  {path==="/league/253" && <SportNavLogo slug="mls" fallback="⚽"/>}
                   <span>{label}</span>
                 </a>;
             })}

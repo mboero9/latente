@@ -14,11 +14,9 @@ def test_urba_crest_names_and_source_are_available_in_frontend():
     assert 'sport==="rugby" ? urbaLogo(name)' in source
 
 
-def test_argentine_basketball_label_and_local_editorial_mark():
+def test_world_basketball_label_and_orange_ball():
     source = (ROOT / "frontend/src/other-sports.tsx").read_text(encoding="utf-8")
     nav = (ROOT / "frontend/src/sport-nav-logo.tsx").read_text(encoding="utf-8")
-    badge = (ROOT / "frontend/public/lab-mark.svg").read_text(encoding="utf-8")
-    assert 'name: "Liga Argentina"' in source
-    assert 'src="/lab-mark.svg"' in source
-    assert 'src="/lab-mark.svg"' in nav
-    assert "LAB" in badge
+    assert 'name: "Básquet"' in source
+    assert 'src="/lab-mark.svg"' not in source
+    assert 'src="/lab-mark.svg"' not in nav

@@ -8,6 +8,7 @@ def test_all_branded_leagues_include_confirmed_assets():
     nav=read("frontend/src/sport-nav-logo.tsx")
     mapping={
         "nba":"National Basketball Association logo 2017-present.svg",
+        "mls":"Major League Soccer logo.svg",
         "f1":"Formula One logo.svg",
         "nfl":"NFL wordmark logo 2008.svg",
         "nhl":"National Hockey League shield.svg",
@@ -19,11 +20,10 @@ def test_all_branded_leagues_include_confirmed_assets():
     }
     for slug,file in mapping.items():
         assert f"{slug}: {{file:\"{file}\"" in nav
-    # Basketball now labels the Argentine LAB, not the international FIBA.
-    # Its independent editorial mark is served locally (not claimed as official).
-    assert 'if (slug==="basketball")' in nav
-    assert 'src="/lab-mark.svg"' in nav
-    assert "FIBA logo.svg" not in nav
+    # World basketball retains the orange ball, not a national LAB mark.
+    assert 'if (slug==="basketball")' not in nav
+    assert 'src="/lab-mark.svg"' not in nav
+    assert '"Básquet"' in read("frontend/src/other-sports.tsx")
     # Rugby is a sport, not one single league or trademark; its ball remains.
     assert "rugby:" not in nav
     assert "commons.wikimedia.org/wiki/Special:FilePath/" in nav

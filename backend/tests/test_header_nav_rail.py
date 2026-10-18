@@ -12,7 +12,8 @@ def test_header_renders_all_sports_in_scrollable_rail():
     assert 'SPORT_NAV_ORDER.indexOf(a.slug)' in main
     assert '.map(sport =>' in main
     assert 'aria-current={active ? "page" : undefined}' in main
-    assert '["/league/253", "🇺🇸 MLS"]' in main
+    assert '["/league/253","MLS"]' in main
+    assert '.flatMap(([path,label])=>path==="/sport/nba"' in main
     for key in ["nhl","mlb","nba","wnba","basketball","handball",
                 "volleyball","f1","nfl","rugby","cricket"]:
         assert f'slug: "{key}"' in sports, key
