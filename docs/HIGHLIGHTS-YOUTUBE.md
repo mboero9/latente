@@ -116,3 +116,48 @@ editorial: un ID válido no garantiza la titularidad de un canal.
   real de la ingesta sin revelar credenciales.
 
 **Estado de costes:** sin nuevos servicios, sin nuevo plan, cron a 10 minutos.
+
+
+## Diagnóstico del 18/10/2026 y modo de recuperación
+
+Los logs del cron confirmaron que YouTube devolvía respuestas `HTTP 200`
+con un `yt:channelId` **distinto** del ID consultado. No es una validación
+exitosa: **no deben insertarse videos de ese canal equivocado**. También
+existía un `DetachedInstanceError` al leer snapshots de rugby tras cerrar
+la sesión de PostgreSQL; corregido.
+
+La ruta `/xml/feeds/videos.xml` también ha sido probada y puede devolver
+un Atom sin `yt:channelId`. Se mantiene la verificación estricta: sin
+identidad de canal, **no hay iframe automático**. La web muestra un enlace
+externo claramente etiquetado que busca en YouTube los dos clubes, torneo y
+fecha (el resultado no está verificado por Latente).
+
+### Fallback oficial opcional, sin búsquedas caras
+
+Se puede habilitar `YOUTUBE_API_KEY` **solo en las variables privadas del
+servicio `ingest` de Railway**. No guardarla en GitHub, el frontend o archivos
+de configuración. Es una clave creada en Google Cloud con **YouTube Data API v3**
+habilitada; conviene restringirla a esa API. El sitio no puede crearla sin
+acceso a un proyecto de Google Cloud administrado por el propietario.
+
+Cuando el RSS falla y existe la clave, el worker consulta:
+1. `channels.list(part=contentDetails,id=ID)`, para confirmar ID y playlist de
+   subidas del canal real.
+2. `playlistItems.list(part=snippet,contentDetails,playlistId=...)` para
+   obtener hasta 50 videos recientes del canal y su fecha real.
+
+Se comprueba que los videos pertenezcan al canal solicitado, además de los
+dos equipos, el torneo y el rango de fechas. No se usa `search.list`.
+Según la [calculadora de cuotas oficial de Google](https://developers.google.com/youtube/data/determine_quota_cost),
+cada consulta anterior cuesta **1 unidad**: a 10 minutos serían aproximadamente
+**288 unidades por canal/día** en el peor caso, antes de posibles duplicados,
+frente a una cuota estándar de **10.000 unidades combinadas/día** en un proyecto
+nuevo. Los límites pueden variar según el proyecto. Esto no representa una
+garantía de costo cero, de cuota suficiente o de videos insertables. No se
+habilita ni consume cuota adicional sin que el propietario configure la clave.
+
+Tras configurar la variable, comprobar en Railway
+`youtube_data_channel_valid uploads_returned=N` y
+`youtube_highlights_channels=M matched=N`. **`matched>0` es la
+confirmación de que hubo al menos un video correctamente asociado**, no solo
+que el despliegue terminó correctamente.
