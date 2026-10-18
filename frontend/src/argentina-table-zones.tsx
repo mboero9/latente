@@ -20,8 +20,6 @@ export function argentinePositionZone(league:League,season:number,
     return provisional
       ? {tone:"contending",label:"Zona de clasificación",detail:"Tabla provisional, aún no confirmada."}
       : {tone:"qualified",label:"Clasificado (fuente)",detail:"La fuente identifica explícitamente al equipo como clasificado."};
-  if(/promotion|clasificacion|qualification|play.?off|reducido|octavos|libertadores|sudamericana/.test(d))
-    return {tone:"contending",label:"Zona de clasificación",detail:"Lugar de acceso actual según el proveedor."};
   if(season!==2026||!Number.isInteger(row.rank)||row.rank<1) return null;
   // LPF 2026: top eight of each 15-club zone reach last-16.
   // Relegation uses the annual/averages rules, not group rankings.
@@ -48,6 +46,9 @@ export function argentinePositionZone(league:League,season:number,
     if(row.rank<=9) return {tone:"contending",label:"Zona de Reducido",
       detail:"Puestos 2.º a 9.º para segundo ascenso, sujetos al cierre reglamentario."};
   }
+  if(/promotion|clasificacion|qualification|play.?off|reducido|octavos|libertadores|sudamericana/.test(d))
+    return {tone:"contending",label:"Zona de clasificación",
+      detail:"Puesto de acceso sugerido por proveedor; no garantiza clasificación ni ascenso."};
   return null;
 }
 /** LPF 2026 arts. 27–28: three Copa Libertadores places via annual ranking
