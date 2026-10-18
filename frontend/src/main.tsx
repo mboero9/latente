@@ -694,14 +694,29 @@ function FixturesView({
     interMiamiFocus = spotlight && isInterMiamiMatch(spotlight) ? spotlight : undefined,
     // Este orden es editorial (torneos y popularidad aproximada), no
     // una estimación de ventas ni una medición de audiencia.
-    highlighted = live && !league && page === 0
-      ? [...inPlay].sort((a, b) =>
-        focusPriority(b) - focusPriority(a) ||
-        a.kickoff.localeCompare(b.kickoff) || a.id - b.id).slice(0, 6)
-      : [],
-    highlightedIds = new Set(highlighted.map(m => m.id)),
+    // Show important matches already in progress ABOVE all the scheduled
+    // matches even when 'Todos' is selected. Include global live candidates
+    // so timezone / date-window pagination cannot hide marquee games.
+    liveCandidates = new Map<number,Match>(),
+    featuredLive = (() => {
+      for(const match of [...matches,...(focusCandidates?.data?.live||[])]) {
+        const started=new Date(match.kickoff).getTime();
+        if(!LIVE.has(match.status) || match.stale ||
+          !Number.isFinite(started) || Date.now()-started>8*3600000) continue;
+        liveCandidates.set(match.id,match);
+      }
+      if(league || page!==0) return [] as Match[];
+      return [...liveCandidates.values()]
+        .filter(m=>leaguePriority(m.league_id,m.league.country)<100)
+        .sort((a,b)=>leaguePriority(a.league_id,a.league.country) -
+                      leaguePriority(b.league_id,b.league.country)
+          || focusPriority(b)-focusPriority(a)
+          || a.kickoff.localeCompare(b.kickoff) || a.id-b.id)
+        .slice(0,12);
+    })(),
+    featuredIds = new Set(featuredLive.map(m=>m.id)),
     groups = new Map<number, Match[]>();
-  for (const m of matches.filter(m => !highlightedIds.has(m.id)))
+  for (const m of matches.filter(m => !featuredIds.has(m.id)))
     groups.set(m.league_id, [...(groups.get(m.league_id) || []), m]);
   const leagueOrder = (id: number) => {
     const leagueRow=leagues.find(l=>l.id===id);
@@ -711,7 +726,9 @@ function FixturesView({
   const sorted = [...groups].sort((a, b) => live
     ? Math.max(...b[1].map(focusPriority)) - Math.max(...a[1].map(focusPriority))
       || leagueOrder(a[0]) - leagueOrder(b[0])
-    : leagueOrder(a[0]) - leagueOrder(b[0])
+    : Number(b[1].some(m=>LIVE.has(m.status))) -
+        Number(a[1].some(m=>LIVE.has(m.status)))
+      || leagueOrder(a[0]) - leagueOrder(b[0])
       || a[1][0].league.name.localeCompare(b[1][0].league.name,"es"));
   return (
     <>
@@ -738,6 +755,20 @@ function FixturesView({
                 {item.label}
               </a>)}
           </nav>}
+          {featuredLive.length > 0 && <section class="live-highlights live-major-first"
+             aria-label="Partidos importantes en vivo">
+            <div class="live-highlights-heading">
+              <h2><span aria-hidden="true">🔴</span> En vivo · ligas principales</h2>
+              <span>Argentina, Europa y América · primero los partidos en juego</span>
+            </div>
+            <div class="match-group panel">
+              {featuredLive.map(m => <MatchListing key={m.id}
+                match={m} tz={tz} featured odds={oddsByFixture.get(m.id)}
+                form={formByFixture.get(m.id)}
+                incidents={incidentsByFixture.get(m.id)}
+                audience={audience} geoCountry={visitor?.data?.country} />)}
+            </div>
+          </section>}
           {!league && <a class="f1-home-mobile-link" href={link("/sport/f1")}>
             <SportNavLogo slug="f1" fallback="F1"/>
             <span class="f1-home-mobile-copy">F1 · Posiciones, fotos y campeones históricos</span>
@@ -789,19 +820,7 @@ function FixturesView({
                 : "Probá otra fecha o liga. Solo se muestran las temporadas y partidos ya sincronizados."}
             </Empty>
           )}
-          {highlighted.length > 0 && <section class="live-highlights" aria-label="Partidos destacados en vivo">
-            <div class="live-highlights-heading">
-              <h2>⭐ Destacados en vivo</h2>
-              <span>Primero los clubes y torneos más reconocidos</span>
-            </div>
-            <div class="match-group panel">
-              {highlighted.map(m => <MatchListing key={m.id}
-                match={m} tz={tz} featured odds={oddsByFixture.get(m.id)}
-                form={formByFixture.get(m.id)}
-                incidents={incidentsByFixture.get(m.id)}
-                audience={audience} geoCountry={visitor?.data?.country} />)}
-            </div>
-          </section>}
+
           {sorted.map(([id, rows]) => (
             <article class="match-group panel">
               <header class="league-bar">
@@ -817,8 +836,11 @@ function FixturesView({
                   <Icon name="right" />
                 </a>
               </header>
-              {(live ? [...rows].sort((a,b) => focusPriority(b)-focusPriority(a) ||
-                a.kickoff.localeCompare(b.kickoff) || a.id - b.id) : rows)
+              {[...rows].sort((a,b) =>
+                Number(LIVE.has(b.status))-Number(LIVE.has(a.status)) ||
+                (LIVE.has(a.status)&&LIVE.has(b.status) ?
+                   focusPriority(b)-focusPriority(a) : 0) ||
+                a.kickoff.localeCompare(b.kickoff) || a.id-b.id)
                 .map(m => <MatchListing key={m.id}
                   match={m} tz={tz}
                   odds={oddsByFixture.get(m.id)}
