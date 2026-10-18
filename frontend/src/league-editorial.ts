@@ -1,16 +1,16 @@
-/** Stable editorial match order. No alphabetic ordering for match groups.
- * Argentina, major Europe, Americas (including MLS), then other leagues.
- * A league is never invented merely because it appears in the hierarchy.
+/** Fixture ordering: Primera A Argentina, Europe's top domestic divisions,
+ * major cups, MLS/Americas, then lower divisions. Identical in live and Matches.
  */
+export const TOP_FLIGHT_LEAGUES=new Set([
+  128,39,140,135,78,61,94,88,179,144,203,
+]);
 const ID_RANK:Record<number,number>={
-  // Primera División, national cup, CONMEBOL.
-  128:0,130:1,129:2,13:3,11:4,131:5,132:6,
-  // UEFA flagship competitions and top domestic leagues.
-  2:10,39:11,140:12,135:13,78:14,61:15,3:16,848:17,
-  94:18,88:19,203:20,45:21,144:22,141:23,
-  // North and South America (MLS notably near the top).
+  128:0,39:1,140:2,135:3,78:4,61:5,94:6,88:7,
+  179:8,144:9,203:10,
+  2:20,13:21,11:22,3:23,848:24,130:25,1:26,4:27,9:28,
   253:30,71:31,262:32,72:33,239:34,265:35,268:36,
-  242:37,281:38,250:39,1:40,4:41,9:42,
+  242:37,281:38,250:39,
+  129:50,131:51,132:52,133:53,134:54,45:55,141:56,
 };
 const EUROPE=new Set(["england","spain","italy","germany","france",
   "portugal","netherlands","scotland","belgium","turkey","austria",
@@ -20,10 +20,11 @@ const AMERICA=new Set(["brazil","brasil","uruguay","colombia","chile",
   "canada","bolivia","venezuela","costa rica"]);
 export function editorialLeagueRank(id:number,country?:string|null):number{
  const known=ID_RANK[id];if(known!==undefined)return known;
- const normalized=(country||"").toLowerCase().trim();
- if(normalized==="argentina")return 8;
- if(EUROPE.has(normalized))return 27;
- if(AMERICA.has(normalized))return 47;
+ const c=(country||"").toLowerCase().trim();
+ if(c==="argentina")return 60;
+ if(EUROPE.has(c))return 70;
+ if(AMERICA.has(c))return 80;
  return 100;
 }
 export const EDITORIAL_ORDER=ID_RANK;
+export const isTopFlightLeague=(id:number)=>TOP_FLIGHT_LEAGUES.has(id);
