@@ -289,10 +289,20 @@ def fixtures(
         if live:
             q = q.where(Fixture.status.in_(LIVE))
         total = s.scalar(select(func.count()).select_from(q.subquery()))
+        # Rank BEFORE SQL LIMIT/OFFSET; an alphabetical or kickoff-first
+        # initial batch could omit Argentina, major Europe and the Americas.
+        # This is an editorial schedule order, not an inferred audience metric.
+        order={
+            128:0,130:1,129:2,13:3,11:4,131:5,132:6,
+            2:10,39:11,140:12,135:13,78:14,61:15,3:16,848:17,
+            94:18,88:19,203:20,45:21,144:22,141:23,
+            253:30,71:31,262:32,72:33,239:34,265:35,268:36,
+            242:37,281:38,250:39,1:40,4:41,9:42,
+        }
+        rank=case(order,value=Fixture.league_id,else_=100)
         rows = list(
-            s.scalars(
-                q.order_by(Fixture.kickoff, Fixture.id).offset(offset).limit(limit)
-            )
+            s.scalars(q.order_by(rank,Fixture.kickoff,Fixture.id)
+                     .offset(offset).limit(limit))
         )
         return {
             "data": match_payload(s, rows),
