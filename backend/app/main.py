@@ -304,8 +304,8 @@ def fixtures(
 # El orden del feed se usa solo para recuperar candidatos; la selección final
 # considera clubes conocidos, estado y competición desde el frontend.
 FOCUS_LEAGUE_ORDER = (
-    2, 39, 140, 128, 135, 78, 61, 13, 11, 3, 1,
-    71, 253, 4, 9, 45, 129, 130, 262,
+    253, 128, 13, 11, 2, 39, 140, 135, 78, 61, 3, 1,
+    71, 4, 9, 45, 129, 130, 262,
 )
 
 
@@ -347,6 +347,19 @@ def fixture_focus_candidates():
             },
             "meta": meta(live_rows, coverage=bool(live_rows or upcoming_rows)),
         }
+
+
+@app.get("/api/players/messi/goals")
+def messi_goals(season: int = Query(2026, ge=2020, le=2100)):
+    """Verified league tally and incomplete event subtotal, served from
+    PostgreSQL without provider queries per user or repeated refresh."""
+    from .messi_tracker import messi_mls_goals
+    with session_scope() as db:
+        data = messi_mls_goals(db, settings.mode, season)
+        return {"data": data, "meta": meta([],
+            coverage=data["official_goals"] is not None,
+            provisional=not data["complete"],
+        )}
 
 
 @app.get("/api/fixtures/live/incidents")
