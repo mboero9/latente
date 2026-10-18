@@ -56,7 +56,7 @@ export function argentinePositionZone(league:League,season:number,
  * Cup winners and duplicate qualifications shift the true ranks, so these
  * simple rank bands are ONLY an orientation, never confirmed berths. */
 export function annualCupZone(rank:number,count:number):Zone|null{
-  if(count<20||!Number.isInteger(rank)||rank<1) return null;
+  if(count<9||!Number.isInteger(rank)||rank<1) return null;
   if(rank<=3) return {tone:"libertadores",label:"Libertadores · referencia",
     detail:"Rango orientativo de tabla anual parcial, NO plaza confirmada. Los títulos y corrimientos alteran la lista."};
   if(rank<=9) return {tone:"sudamericana",label:"Sudamericana · referencia",

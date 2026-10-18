@@ -38,6 +38,7 @@ function preferredCountry() {
 function MiniRugbyTable({slug,title}:{slug:string;title:string}) {
   const {result,loading}=useApi<RugbyData>(`/api/rugby/${slug}`, 300000);
   const rows=result?.data?.official || [];
+  if(!rows.length) return null;
   return <section class="panel rugby-home-card">
     <h3>🏉 {title}</h3>
     {loading?<p class="updated">Consultando clasificación…</p>:

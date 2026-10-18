@@ -961,6 +961,9 @@ function TableView({ league }: { league: League }) {
       )}
       {league.country==="Argentina" && result?.data.length ? <ZoneLegend
         note="Los colores indican zonas según el reglamento y la clasificación recibida; no implican ascensos, clasificación o descensos definitivos antes del cierre oficial."/> : null}
+      {league.id===128 && season===2026 && <div class="argentina-annual-inline">
+        <ArgentinaAnnual/>
+      </div>}
       {loading ? (
         <Loading />
       ) : !result?.data.length ? (
@@ -1059,9 +1062,6 @@ function TableView({ league }: { league: League }) {
           : ""}G/E/P: ganados, empatados y perdidos ·
         GF/GC: goles a favor y en contra · DIF: diferencia.
       </p>
-      {league.id===128 && season===2026 && <div class="argentina-annual-inline">
-        <ArgentinaAnnual/>
-      </div>}
       <Updated meta={result?.meta} />
     </>
   );

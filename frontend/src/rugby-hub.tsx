@@ -111,7 +111,7 @@ export function RugbyHub() {
       </div>)}</div>
     </section> : null}
     {!data?.verified_clubs?.length && data?.clubs_source_url && <p class="updated">Fuente federativa: <a href={data.clubs_source_url} target="_blank" rel="noopener noreferrer">Fixture y cobertura oficial ↗</a></p>}
-    <h2 class="sport-section-title">Posiciones oficiales · {data?.league_name || current?.name || "Rugby"}</h2>
+    {Boolean(data?.official?.length)&&<h2 class="sport-section-title">Posiciones oficiales · {data?.league_name || current?.name || "Rugby"}</h2>}
     {data?.official?.length ? <div class="panel table-scroll">
       <table><thead><tr>
         <th>#</th><th>Equipo</th><th>Grupo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>Pts</th>
@@ -121,7 +121,7 @@ export function RugbyHub() {
         <td>{r.lost ?? "—"}</td><td>{r.points ?? "—"}</td>
       </tr>)}</tbody></table>
     </div> : <>
-      <p class="coverage-notice">No hay posiciones oficiales verificadas para esta temporada. No se calculan puntos bonus ni desempates a partir de marcadores.</p>
+      {/* No publicamos tablas vacías como si existiesen posiciones oficiales. */}
       {Boolean(data?.statistics?.length) && <div class="rugby-partial-record">
         <h3>Rendimiento registrado · partidos disponibles (no es la tabla oficial)</h3>
         <div class="panel table-scroll"><table><thead><tr><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>A favor</th><th>En contra</th></tr></thead>

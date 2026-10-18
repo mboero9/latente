@@ -20,6 +20,7 @@ function LeagueTable({comp}:{comp:Comp}) {
  const {result,loading,error}=useApi<Standing>(`/api/rugby/${encodeURIComponent(comp.slug)}`,600000);
  const data=result?.data;
  const rows=data?.official||[];
+ if (!rows.length) return null;
  return <article class="rugby-league-card panel" id={`rugby-table-${comp.slug}`}>
    <div class="rugby-league-card-heading">
      <h3>{comp.name}</h3>
@@ -49,7 +50,11 @@ function LeagueTable({comp}:{comp:Comp}) {
 export function RugbyLeagueTables({competitions}:{competitions:Comp[]}) {
  const [expanded,setExpanded]=useState(false);
  const [filter,setFilter]=useState("");
- const entries=competitions.filter(c=>!OMIT.test((c.region||"")+" "+c.name))
+ const {result:available}=useApi<{slug:string;season:number}[]>(
+   "/api/rugby/available-tables",300000);
+ const verified=new Set((available?.data||[]).map(c=>c.slug));
+ const entries=competitions.filter(c=>verified.has(c.slug) &&
+   !OMIT.test((c.region||"")+" "+c.name))
   .sort((a,b)=>{
     const ai=FEATURED.indexOf(a.slug),bi=FEATURED.indexOf(b.slug);
     return (ai<0?999:ai)-(bi<0?999:bi)||a.name.localeCompare(b.name,"es");
@@ -57,12 +62,13 @@ export function RugbyLeagueTables({competitions}:{competitions:Comp[]}) {
  const matching=entries.filter(c=>`${c.name} ${c.region||""}`.toLocaleLowerCase("es")
   .includes(filter.toLocaleLowerCase("es")));
  const visible=expanded||filter?matching:matching.slice(0,6);
+ if(!entries.length)return null;
  return <section class="rugby-all-league-tables">
    <div class="view-heading"><div>
      <span class="eyebrow">CLASIFICACIONES · RUGBY</span>
      <h2>Tablas de posiciones por competición</h2>
    </div></div>
-   <p class="updated">Cada liga tiene su propia tabla y muestra exclusivamente datos oficiales sincronizados. Las competiciones sin clasificación se identifican como pendientes.</p>
+   <p class="updated">Cada liga tiene su propia tabla y muestra exclusivamente datos oficiales sincronizados. Las competiciones sin clasificación disponible permanecen ocultas.</p>
    <label class="season-label">Buscar liga o región
     <input type="search" value={filter} placeholder="Argentina, Sudáfrica, Nueva Zelanda, Francia…"
       onInput={e=>setFilter(e.currentTarget.value)}/>
