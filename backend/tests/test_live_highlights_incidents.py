@@ -60,7 +60,7 @@ def test_live_view_prioritizes_clubs_and_shows_event_strip():
     assert "focusPriority(b) - focusPriority(a)" in view
     assert "highlightedIds = new Set" in view
     assert "live ? 300 : 150" in view
-    assert '"/api/fixtures/live/incidents", 15000' in view
+    assert '"/api/fixtures/live/incidents", DISPLAY_REFRESH_MS' in view
     assert "LiveIncidentStrip" in view
     assert "⚽" in strip and "🟨" in strip and "🟥" in strip
     assert "Incidencias pendientes del proveedor" in strip
