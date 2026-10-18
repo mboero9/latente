@@ -1137,6 +1137,14 @@ def team_detail(team_id: int):
         }
 
 
+@app.get("/api/f1/driver-media")
+def f1_driver_media_archive(season: int | None = Query(None, ge=1950, le=2100)):
+    """Real driver portraits independent of championship standings availability."""
+    from .f1_history import f1_driver_gallery
+    return {"data":f1_driver_gallery(season),
+            "meta":meta([],source="openf1_verified_media")}
+
+
 @app.get("/api/f1/champions")
 def f1_champions_archive():
     """F1 world title winners, all *finished* seasons; cached Jolpica data."""
