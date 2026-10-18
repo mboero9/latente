@@ -71,9 +71,19 @@ original y su feed RSS. **No introducir IDs supuestos.**
 | Brasileirão (71), Liga MX (262) y resto de América | liga/confederación respectiva | broadcaster verificado |
 | FIFA (1), Concacaf (16) | FIFA / Concacaf | broadcaster verificado |
 
-Canales preexistentes conservados y activados en el proyecto: Premier League,
-ESPN Deportes y FOX Soccer. **Los canales CONMEBOL, UEFA, LPF y MLS no se
-activan como oficiales sin verificar y registrar su canal RSS exacto.**
+Canales con IDs localizados en perfiles públicos y activos en el proyecto:
+- **Major League Soccer**, organización, ID `UCSZbXT5TLLW_i-5W8FZpFsg`
+  (catálogo público de YouTube de Major League Soccer).
+- **UEFA**, organización, ID `UCyGa1YEx9ST66rYrJTGIKOw`
+  (Wikidata / perfil público UEFA).
+- **ESPN Brasil**, broadcaster, ID `UCw5-xj3AKqEizC7MvHaIPqA`
+  (perfil público ESPN Brasil).
+
+Los antiguos IDs asignados a Premier League, ESPN Deportes y FOX Soccer
+**se deshabilitaron** tras devolver 404 y discordancias de canal en Railway.
+**Los canales específicos de CONMEBOL y LPF no se activan como oficiales
+sin verificar su ID exacto y disponibilidad RSS**. El proveedor puede no
+publicar resúmenes en YouTube o bloquear su reproducción por región.
 
 Configuración opcional **`HIGHLIGHTS_CHANNELS_JSON`** del servicio `ingest`:
 JSON de una lista de máximo 15 canales extras, con `channel_id` real, `name`,
