@@ -71,7 +71,7 @@ def test_both_sports_sections_and_compact_mobile_standings():
     assert '<USChampionHistory sport={isNba?"nba":"nfl"}/>' in ref
     assert 'sport={sport}' in ref
     assert 'class="us-standings-mobile"' in ref
-    assert 'class="us-standings-desktop"' in ref
+    assert 'class="panel table-scroll us-standings-desktop"' in ref
     assert 'timeZone:"America/Argentina/Buenos_Aires"' in sports
     assert '"/api/us/"' not in sports # literal joined routes only
     assert 'class="us-photo-grid"' in sports
