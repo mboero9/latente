@@ -19,7 +19,8 @@ TEAM_NAMES={
     "nfl":{26:"Seattle Seahawks",21:"Philadelphia Eagles",
            12:"Kansas City Chiefs",17:"New England Patriots"},
 }
-LEAGUE_PATH={"nba":"basketball/nba","nfl":"football/nfl"}
+LEAGUE_PATH={"nba":"basketball/nba","nfl":"football/nfl",
+             "mlb":"baseball/mlb","nhl":"hockey/nhl","wnba":"basketball/wnba"}
 PHOTO_HOSTS={"a.espncdn.com","a1.espncdn.com","a2.espncdn.com","cdn.espn.com"}
 
 def verified_espn_image(url):
@@ -58,12 +59,31 @@ def player_gallery(sport):
         athletes=[]
         failures=0
         seen=set()
-        for id in TEAM_IDS[sport]:
+        # NBA/NFL retain their explicit four-team selection. Additional US
+        # leagues discover real ESPN team IDs rather than guessing IDs.
+        selected=TEAM_IDS.get(sport)
+        names=TEAM_NAMES.get(sport,{})
+        if selected is None:
+            try:
+                catalog=_get(f"{ESPN_SITE}/{LEAGUE_PATH[sport]}/teams")
+                groups=(catalog.get("sports") or [])
+                teams=(groups[0].get("leagues") or [{}])[0].get("teams") or [] if groups else []
+                selected=tuple(int(entry["team"]["id"]) for entry in teams
+                               if isinstance(entry,dict) and isinstance(entry.get("team"),dict)
+                               and str(entry["team"].get("id","")).isdigit())[:4]
+                names={int(entry["team"]["id"]):entry["team"].get("displayName") or ""
+                       for entry in teams if isinstance(entry,dict) and
+                       isinstance(entry.get("team"),dict) and
+                       str(entry["team"].get("id","")).isdigit()}
+            except (httpx.HTTPError,ValueError,KeyError,TypeError,IndexError):
+                selected=()
+                failures+=1
+        for id in selected:
             try:
                 data=_get(f"{ESPN_SITE}/{LEAGUE_PATH[sport]}/teams/{id}/roster")
                 team=((data.get("team") or {}).get("displayName") or
                       (data.get("team") or {}).get("name") or
-                      TEAM_NAMES[sport][id])
+                      names.get(id,""))
                 # Keep a balanced gallery from the four explicitly verified
                 # team rosters rather than the first 32 alphabetical athletes
                 # from only one or two teams.
