@@ -1,6 +1,7 @@
 import { useState } from "preact/hooks";
 import { useApi } from "./api";
 import { TeamMark } from "./team-mark";
+import { SportMatchHighlights } from "./sport-match-highlights";
 
 type Game={
   id:string;league:string;date:string;home:string;away:string;
@@ -50,6 +51,8 @@ function SportGame({game,sport}:{game:Game;sport:string}){
         <TeamMark name={game.away} logo={game.away_logo} sport={sport}/>{game.away}
       </strong>
     </div>
+    {["nba","nhl","mlb"].includes(sport)&&<SportMatchHighlights
+      sport={sport as "nba"|"nhl"|"mlb"} eventId={game.id} finished={game.completed}/>}
   </article>;
 }
 function GameGroup({title,games,sport,empty,initial}:{title:string;games:Game[];
