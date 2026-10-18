@@ -1244,6 +1244,39 @@ def argentina_historic_table():
     }, "meta": meta([], coverage=bool(ranking), provisional=True)}
 
 
+@app.get("/api/us/{sport}/champions")
+def us_historic_champions(sport: str):
+    """Officially sourced NBA/NFL championship winners since 2000."""
+    from .us_champions import champions
+    try:
+        data=champions(sport)
+    except ValueError:
+        raise HTTPException(404,"Liga no disponible")
+    return {"data":data,"meta":meta([],coverage=data["available"])}
+
+
+@app.get("/api/us/{sport}/gallery")
+def us_player_portraits(sport: str):
+    """ESPN roster headshots: cached, team-scoped and source-validated."""
+    from .us_features import player_gallery
+    try:
+        data=player_gallery(sport)
+    except ValueError:
+        raise HTTPException(404,"Liga no disponible")
+    return {"data":data,"meta":meta([],coverage=data["available"])}
+
+
+@app.get("/api/us/{sport}/upcoming")
+def us_next_28_days(sport: str):
+    """Upcoming confirmed games, automatically cached from ESPN."""
+    from .us_features import upcoming_games
+    try:
+        data=upcoming_games(sport)
+    except ValueError:
+        raise HTTPException(404,"Liga no disponible")
+    return {"data":data,"meta":meta([],coverage=data["available"])}
+
+
 @app.get("/api/scoreboard/{sport}")
 def reference_scoreboard(sport: str, day: date | None = None):
     """ESPN scores are cached server-side; no provider request per site refresh."""
