@@ -49,3 +49,25 @@ def test_responsive_four_tabs_world_ranking_mobile_cards():
     assert '.historical-assist-tabs{flex-wrap:nowrap;overflow-x:auto;' in css
     assert '.historical-assists-desktop{display:none;}' in css
     assert '.historical-assist-value' in css
+
+
+def test_historical_assists_selected_tab_is_legible_on_mobile():
+    page=read("frontend/src/historical-assists.tsx")
+    css=read("frontend/src/style.css")
+    # The world tab must have *visible* text, not just the globe emoji.
+    assert '<span class="assist-tab-label">Carrera mundial</span>' in page
+    assert '<span class="assist-tab-label">Selecciones</span>' in page
+    assert '<span class="assist-tab-label">Champions</span>' in page
+    assert '<span class="assist-tab-label">Premier League</span>' in page
+    assert 'aria-label="Carrera mundial, clubes y selecciones"' in page
+    # New stronger specificity fixes blue-on-blue from the earlier
+    # generic sports-tabs active background and scoped blue text rule.
+    assert '.historical-assist-tabs.sports-tabs button.active,' in css
+    assert 'background:#075e91;' in css
+    assert 'color:#fff;' in css[css.index('/* 2026-10-18: readable historical-assists filters'):]
+    block=css.split('/* 2026-10-18: readable historical-assists filters',1)[1]
+    assert 'grid-template-columns:repeat(2,minmax(0,1fr))' in block
+    assert 'overflow:visible;' in block
+    assert 'min-height:46px;' in block
+    assert 'white-space:normal;' in block
+    assert 'button:focus-visible' in block
