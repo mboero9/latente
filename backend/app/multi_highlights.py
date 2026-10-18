@@ -26,7 +26,7 @@ from .public_sports import _get
 
 log=logging.getLogger("latente.multi_highlights")
 SPORTS=frozenset(("nba","nhl","mlb","rugby"))
-EVENT_ID=re.compile(r"^[A-Za-z0-9_-]{1,48}$")
+EVENT_ID=re.compile(r"^[A-Za-z0-9_~-]{1,90}$")
 # Official channel IDs cross-checked with linked NBA, NHL, MLB and World Rugby
 # Wikidata listings. Other broadcasters can be added only once verified.
 CHANNELS=(
@@ -127,7 +127,7 @@ def read_rugby_games(now):
             if not when or not now-timedelta(days=5)<=when<=now:
                 continue
             g={**g,"id":ident,"state":"post","completed":True}
-            key=f"{slug}:{ident}"
+            key=f"{slug}~{ident}"
             matches[key]=g
     return list(matches.items())
 
