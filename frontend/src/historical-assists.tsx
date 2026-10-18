@@ -97,13 +97,14 @@ export function HistoricalAssists(){
      registro oficial único de asistencias para todas las épocas.</p>
    <div class="sports-tabs historical-assist-tabs" role="group" aria-label="Alcance del récord de asistencias">
      <button type="button" class={tab==="world"?"active":""}
-       aria-pressed={tab==="world"} onClick={()=>setTab("world")}>🌍 Carrera mundial</button>
+       aria-pressed={tab==="world"} aria-label="Carrera mundial, clubes y selecciones"
+       onClick={()=>setTab("world")}><span aria-hidden="true">🌍</span><span class="assist-tab-label">Carrera mundial</span></button>
      <button type="button" class={tab==="national"?"active":""}
-       aria-pressed={tab==="national"} onClick={()=>setTab("national")}>Selecciones</button>
+       aria-pressed={tab==="national"} onClick={()=>setTab("national")}><span class="assist-tab-label">Selecciones</span></button>
      <button type="button" class={tab==="champions"?"active":""}
-       aria-pressed={tab==="champions"} onClick={()=>setTab("champions")}>Champions League</button>
+       aria-pressed={tab==="champions"} onClick={()=>setTab("champions")}><span class="assist-tab-label">Champions</span></button>
      <button type="button" class={tab==="premier"?"active":""}
-       aria-pressed={tab==="premier"} onClick={()=>setTab("premier")}>Premier League</button>
+       aria-pressed={tab==="premier"} onClick={()=>setTab("premier")}><span class="assist-tab-label">Premier League</span></button>
    </div>
    <h3 class="historical-assists-heading">{board.scope}</h3>
    <p class="historical-assists-period">{board.period}</p>
