@@ -32,7 +32,7 @@ type RugbyData = {
 export function RugbyHub() {
   const [competition, setCompetition] = useState("urba");
   const [year, setYear] = useState<number | null>(null);
-  const [tab, setTab] = useState<"all" | "past" | "future">("all");
+  const [tab, setTab] = useState<"all" | "past" | "today" | "future">("today");
   const [shown,setShown] = useState(70);
   const [search,setSearch] = useState("");
   useEffect(()=>{setShown(70);setSearch("");},[competition,year,tab]);
@@ -46,10 +46,16 @@ export function RugbyHub() {
     "/api/rugby/" + competition + params, 300000);
   const data = result?.data;
   const allGames = data?.games || [];
+  const localDay=(iso:string)=>{const d=new Date(iso);return Number.isNaN(d.getTime())
+    ? "" :new Intl.DateTimeFormat("en-CA",{timeZone:"America/Argentina/Buenos_Aires",
+      year:"numeric",month:"2-digit",day:"2-digit"}).format(d);};
+  const today=localDay(new Date().toISOString());
   const completedCount=allGames.filter(match=>match.completed).length;
-  const upcomingCount=allGames.length-completedCount;
+  const upcomingCount=allGames.filter(match=>!match.completed&&localDay(match.date)>today).length;
+  const todayCount=allGames.filter(match=>localDay(match.date)===today).length;
   const games = allGames.filter(match =>
-    (tab==="all"|| (tab === "past" ? match.completed : !match.completed)) &&
+    (tab==="all"|| (tab==="past" ? match.completed : tab==="today" ?
+      localDay(match.date)===today : !match.completed&&localDay(match.date)>today)) &&
     (!search || `${match.home} ${match.away} ${match.status}`
       .toLocaleLowerCase("es").includes(search.toLocaleLowerCase("es"))))
     .sort((a,b) => tab === "past" ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
@@ -62,6 +68,7 @@ export function RugbyHub() {
       <h1>🏉 Rugby · Torneos y selecciones</h1>
       <p>Los Pumas, clubes argentinos y grandes competiciones del mundo. Partidos, resultados y posiciones confirmadas.</p>
     </div></div>
+    <a class="us-feature-more rugby-matches-jump" href="#rugby-match-list">Ver en vivo, anteriores y próximos ↓</a>
     <div class="grid rugby-filters">
       <label class="season-label">Competición
         <select value={competition} onChange={e => {
@@ -143,10 +150,11 @@ export function RugbyHub() {
         <span>{match.home}</span><span class="rugby-calendar-vs">vs.</span><span>{match.away}</span>
       </div>)}</div>
     </details>}
-    <h2 class="sport-section-title">Resultados y próximos partidos</h2>
+    <h2 id="rugby-match-list" class="sport-section-title">En vivo, partidos anteriores y próximos</h2>
     <div class="sports-tabs" role="group" aria-label="Mostrar partidos de rugby">
       <button class={tab === "all" ? "active" : ""} onClick={()=>setTab("all")}>Todos ({allGames.length})</button>
-      <button class={tab === "past" ? "active" : ""} onClick={()=>setTab("past")}>Resultados ({completedCount})</button>
+      <button class={tab === "today" ? "active" : ""} onClick={()=>setTab("today")}>En vivo / Hoy ({todayCount})</button>
+      <button class={tab === "past" ? "active" : ""} onClick={()=>setTab("past")}>Anteriores ({completedCount})</button>
       <button class={tab === "future" ? "active" : ""} onClick={()=>setTab("future")}>Programados ({upcomingCount})</button>
     </div>
     <label class="season-label rugby-match-search">Buscar club o encuentro
@@ -159,7 +167,7 @@ export function RugbyHub() {
         <span>{m.completed || /in progress|half.?time|live|playing/i.test(m.status) ? (m.home_score ?? "—") : "—"} : {m.completed || /in progress|half.?time|live|playing/i.test(m.status) ? (m.away_score ?? "—") : "—"}</span>
         <strong class="sport-team sport-team-away"><TeamMark name={m.away} logo={m.away_logo} sport="rugby"/>{m.away}</strong></div>
     </article>)}</div> : <p class="coverage-notice">
-      No hay partidos {tab === "past" ? "finalizados" : tab==="future" ? "programados" : "verificados"} disponibles con el filtro seleccionado.
+      No hay partidos {tab === "past" ? "finalizados" : tab==="future" ? "programados" : tab==="today" ? "de hoy" : "verificados"} disponibles con el filtro seleccionado.
     </p>}
     {games.length>shown&&<button class="sport-more-leagues" type="button"
       onClick={()=>setShown(n=>n+70)}>
