@@ -12,6 +12,13 @@ from .public_sports import _cached, _get
 from .espn_scores import ESPN_SITE,normalize_games
 
 TEAM_IDS={"nba":(25,18,2,13),"nfl":(26,21,12,17)}
+# Verified ESPN team identifiers; this roster feed may omit a "team" object.
+TEAM_NAMES={
+    "nba":{25:"Oklahoma City Thunder",18:"New York Knicks",
+           2:"Boston Celtics",13:"Los Angeles Lakers"},
+    "nfl":{26:"Seattle Seahawks",21:"Philadelphia Eagles",
+           12:"Kansas City Chiefs",17:"New England Patriots"},
+}
 LEAGUE_PATH={"nba":"basketball/nba","nfl":"football/nfl"}
 PHOTO_HOSTS={"a.espncdn.com","a1.espncdn.com","a2.espncdn.com","cdn.espn.com"}
 
@@ -55,10 +62,12 @@ def player_gallery(sport):
             try:
                 data=_get(f"{ESPN_SITE}/{LEAGUE_PATH[sport]}/teams/{id}/roster")
                 team=((data.get("team") or {}).get("displayName") or
-                      (data.get("team") or {}).get("name") or "")
-                # Roster API may not include team metadata; attach a team only
-                # if it exists in an explicit athlete/team object, never guess.
-                for person in parse_roster(data,team):
+                      (data.get("team") or {}).get("name") or
+                      TEAM_NAMES[sport][id])
+                # Keep a balanced gallery from the four explicitly verified
+                # team rosters rather than the first 32 alphabetical athletes
+                # from only one or two teams.
+                for person in parse_roster(data,team)[:7]:
                     if person["id"] in seen:
                         continue
                     seen.add(person["id"])
