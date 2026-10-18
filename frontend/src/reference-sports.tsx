@@ -5,6 +5,7 @@ import { ScoreboardPanel } from "./scoreboards";
 import { TeamMark } from "./team-mark";
 import { F1CountryFlag, F1Portrait, F1TeamLogo } from "./f1-media";
 import { F1Champions } from "./f1-champions";
+import { F1DriverGallery } from "./f1-driver-gallery";
 import { SportNavLogo } from "./sport-nav-logo";
 
 type F1 = { available:boolean; message?:string; season:number; round?:string;
@@ -81,6 +82,7 @@ export function ReferenceSportPage({slug}:{slug:string}) {
       <Notice>La API no responde: {error} <button onClick={retry}>Reintentar</button></Notice> :
       !data?.available ? <Notice>{data?.message || "No hay posiciones verificadas disponibles para esta selección."}</Notice> : null}
     {isF1 && data?.available && <F1Content data={data as F1} tab={f1Tab} setTab={setF1Tab}/>}
+    {isF1 && <F1DriverGallery/>}
     {isF1 && <F1Champions/>}
     {(isNba||isUS) && data?.available && <NBAContent data={data as NBA} sort={nbaSort} setSort={setNbaSort}/>}
     {isNba && <div class="panel sport-intro"><h2>Archivo NBA</h2>
