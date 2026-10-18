@@ -1,171 +1,268 @@
-"""Find *actual* post-match YouTube summaries in official channel RSS feeds.
+"""Competition-first highlights from curated YouTube channel RSS.
 
-No YouTube Data API key, scraping of video files, third-party search engines,
-re-hosting of footage, or user-triggered YouTube searches. The cron checks only
-a few known official channels. A video appears only when BOTH teams match
-the upload's title and its publication window overlaps a finished fixture.
-RSS feeds expose only recent uploads: incomplete coverage is expected.
+No paid YouTube API, no video scraping or rehosting. A video is accepted only
+after a completed fixture, matching both clubs, competition (when stated), and
+a plausible publication date. Approved organizer channels outrank broadcasters.
+Admin-reviewed additional channels can be enabled with HIGHLIGHTS_CHANNELS_JSON.
+Visitors only read PostgreSQL snapshots. No user-triggered YouTube searches.
 """
+import json
 import logging
+import os
 import re
 import unicodedata
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
 from xml.etree import ElementTree as ET
 
 import httpx
-from sqlalchemy import select, and_
+from sqlalchemy import select
 from .db import session_scope
 from .ingest import upsert
 from .models import Fixture, SportSnapshot, Team, utcnow
 
-log=logging.getLogger("latente.youtube")
-YOUTUBE_ID=re.compile(r"^[a-zA-Z0-9_-]{11}$")
-CHANNEL_ID=re.compile(r"^UC[a-zA-Z0-9_-]{22}$")
-# Public, identified channels: verified official Premier League, broadcaster
-# ESPN Deportes and FOX Soccer. Optional extensions through env JSON require
-# editorial review; never mix random search results with verified videos.
-CHANNELS=(
-    ("UCG5qGWdu8nIRZqJ_GgDwQ-w","Premier League",frozenset({39})),
-    ("UC08mnbiC4FykqpHqbEWgFcg","ESPN Deportes",frozenset()),
-    ("UCooTLkxcpnTNx6vfOovfBFA","FOX Soccer",frozenset({253,262})),
-)
-FINISHED=frozenset({"FT","AET","PEN"})
-# Restrict lookups to important Argentine, MLS, European and American
-# competitions. There can be thousands of global matches in eight days;
-# a raw limit(450) would silently hide the matches we prioritize.
-PRIORITY_LEAGUES=frozenset({
-    128,129,130,13,11,253,39,140,135,78,61,2,3,848,94,88,
-    71,72,239,265,268,242,281,250,262,4,9,45,
+log = logging.getLogger("latente.youtube")
+YOUTUBE_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
+CHANNEL_ID = re.compile(r"^UC[A-Za-z0-9_-]{22}$")
+ATOM = "{http://www.w3.org/2005/Atom}"
+YT = "{http://www.youtube.com/xml/schemas/2015}"
+FINISHED = frozenset({"FT", "AET", "PEN"})
+PRIORITY_LEAGUES = frozenset({
+    128, 129, 130, 134, 13, 11, 253, 39, 140, 135, 78, 61, 2, 3,
+    848, 94, 88, 71, 72, 239, 265, 268, 242, 281, 250, 262, 4, 9, 45,
 })
-HIGHLIGHT_WORDS=re.compile(
+ARGENTINA = frozenset({128, 129, 130, 134})
+EUROPE = frozenset({39, 140, 135, 78, 61, 2, 3, 848, 94, 88, 45})
+AMERICAS = PRIORITY_LEAGUES - ARGENTINA - EUROPE - {253}
+HIGHLIGHT_WORDS = re.compile(
     r"\b(highlights?|resumen(?:es)?|goles|goals|todos los goles|"
-    r"all goals|match highlights|full highlights|mejores momentos)\b", re.I,
-)
-INVALID_WORDS=re.compile(
+    r"all goals|match highlights|full highlights|mejores momentos)\b", re.I)
+INVALID_WORDS = re.compile(
     r"\b(preview|previa|prediction|prediccion|simulacion|simulation|"
     r"videojuego|fifa 2[0-9]|eafc|reaction|reaccion|watchalong|"
-    r"en vivo|live stream|directo|trailer)\b", re.I,
+    r"en vivo|live stream|directo|trailer)\b", re.I)
+# Explicit competition contradictions must block accidental same-team matching.
+COMPETITION_MARKERS = {
+    13: ("libertadores",),
+    11: ("sudamericana",),
+    2: ("champions league",),
+    3: ("europa league",),
+    848: ("conference league",),
+    253: ("major league soccer", "mls"),
+    39: ("premier league",),
+}
+EXCLUSIVE_MARKERS = tuple(dict.fromkeys(
+    token for tokens in COMPETITION_MARKERS.values() for token in tokens))
+
+@dataclass(frozen=True)
+class Channel:
+    channel_id: str
+    name: str
+    league_ids: frozenset[int]
+    kind: str  # organizer (official) or broadcaster
+    priority: int = 0
+
+# Existing sources are retained. Do not invent official channel IDs.
+# An organizer feed is prioritized only for its own league.
+CHANNELS = (
+    Channel("UCG5qGWdu8nIRZqJ_GgDwQ-w", "Premier League", frozenset({39}), "organizer"),
+    Channel("UCooTLkxcpnTNx6vfOovfBFA", "FOX Soccer", frozenset({253,262}), "broadcaster"),
+    Channel("UC08mnbiC4FykqpHqbEWgFcg", "ESPN Deportes", frozenset(), "broadcaster"),
 )
-ATOM="{http://www.w3.org/2005/Atom}"
-YT="{http://www.youtube.com/xml/schemas/2015}"
+
+def configured_channels():
+    """Optional verified channel IDs approved by the site administrator.
+
+    Example: [{"channel_id":"UC...","name":"CONMEBOL Sudamericana",
+               "league_ids":[11],"kind":"organizer"}].
+    Invalid entries fail closed. Never trust anonymous YouTube search results.
+    """
+    raw = os.getenv("HIGHLIGHTS_CHANNELS_JSON", "")
+    if not raw:
+        return CHANNELS
+    try:
+        items = json.loads(raw)
+        if not isinstance(items, list):
+            raise ValueError("Expected a JSON array")
+        extra = []
+        for item in items[:15]:
+            if not isinstance(item, dict):
+                continue
+            cid = item.get("channel_id")
+            name = item.get("name")
+            ids = item.get("league_ids")
+            kind = item.get("kind")
+            if (not isinstance(cid,str) or not CHANNEL_ID.fullmatch(cid) or
+                not isinstance(name,str) or not 2 <= len(name) <= 70 or
+                not isinstance(ids,list) or not ids or
+                any(type(i) is not int or i not in PRIORITY_LEAGUES for i in ids) or
+                kind not in ("organizer","broadcaster")):
+                continue
+            extra.append(Channel(cid,name,frozenset(ids),kind))
+        base_ids = {source.channel_id for source in CHANNELS}
+        return CHANNELS + tuple(source for source in extra
+            if source.channel_id not in base_ids)
+    except (json.JSONDecodeError, ValueError, TypeError):
+        log.warning("youtube_channels_invalid_config")
+        return CHANNELS
 
 def norm(value):
-    v="".join(c for c in unicodedata.normalize("NFKD",str(value or "").casefold())
-              if not unicodedata.combining(c))
-    v=re.sub(r"\b(fc|cf|sc|ac|club de futbol|football club|soccer club)\b"," ",v)
-    return re.sub(r"[^a-z0-9]+"," ",v).strip()
+    value = "".join(c for c in unicodedata.normalize("NFKD",str(value or "").casefold())
+                    if not unicodedata.combining(c))
+    value = re.sub(r"\b(fc|cf|sc|ac|club de futbol|football club|soccer club)\b", " ", value)
+    return re.sub(r"[^a-z0-9]+", " ", value).strip()
 
 def valid_title(title,home,away):
-    raw=norm(title)
-    a,b=norm(home),norm(away)
-    # Avoid 'Inter' matching every international or 'River' matching
-    # an unrelated historical clip. Both clubs must be explicit.
-    return bool(a and b and a!=b and len(a)>=4 and len(b)>=4 and
-                a in raw and b in raw and HIGHLIGHT_WORDS.search(norm(title)) and
-                not INVALID_WORDS.search(norm(title)))
+    raw = norm(title)
+    a,b = norm(home),norm(away)
+    return bool(a and b and a != b and len(a) >= 4 and len(b) >= 4 and
+                a in raw and b in raw and HIGHLIGHT_WORDS.search(raw) and
+                not INVALID_WORDS.search(raw))
 
 def parse_feed(xml_data,expected_channel):
-    # Bound untrusted network payload, XML ElementTree does not fetch DTDs.
-    if len(xml_data)>400_000:
+    if len(xml_data) > 400_000:
         return []
-    root=ET.fromstring(xml_data)
-    channel=root.findtext(YT+"channelId") or ""
-    if channel!=expected_channel:
+    root = ET.fromstring(xml_data)
+    if (root.findtext(YT+"channelId") or "") != expected_channel:
         log.warning("youtube_feed_channel_mismatch")
         return []
-    videos=[]
+    result = []
     for entry in root.findall(ATOM+"entry")[:20]:
-        video_id=entry.findtext(YT+"videoId") or ""
-        title=entry.findtext(ATOM+"title") or ""
-        published=entry.findtext(ATOM+"published") or ""
+        video_id = entry.findtext(YT+"videoId") or ""
+        title = entry.findtext(ATOM+"title") or ""
+        published = entry.findtext(ATOM+"published") or ""
         try:
-            timestamp=datetime.fromisoformat(published.replace("Z","+00:00"))
+            timestamp = datetime.fromisoformat(published.replace("Z","+00:00"))
         except ValueError:
             continue
         if YOUTUBE_ID.fullmatch(video_id) and timestamp.tzinfo:
-            videos.append({"video_id":video_id,"title":title[:180],
-                           "published_at":timestamp,"channel_id":channel})
-    return videos
+            result.append({"video_id":video_id,"title":title[:180],
+                           "published_at":timestamp,"channel_id":expected_channel})
+    return result
+
+def competition_compatible(title,league_id):
+    normalized = norm(title)
+    present = {marker for marker in EXCLUSIVE_MARKERS if marker in normalized}
+    expected = set(COMPETITION_MARKERS.get(league_id,()))
+    # If the uploader named an explicitly different competition, reject.
+    if present and not (present & expected):
+        return False
+    # Multiple explicit competitions (e.g. a season compilation) are ambiguous.
+    if present - expected:
+        return False
+    return True
 
 def fit(video,fixture,home,away):
-    kickoff=fixture.kickoff
-    if not kickoff:
+    kickoff = fixture.kickoff
+    if not kickoff or fixture.status not in FINISHED:
         return False
     if kickoff.tzinfo is None:
-        kickoff=kickoff.replace(tzinfo=timezone.utc)
-    dt=video["published_at"]
-    return (fixture.status in FINISHED
-        and kickoff-timedelta(hours=2) <= dt <= kickoff+timedelta(days=7)
-        and valid_title(video["title"],home,away))
+        kickoff = kickoff.replace(tzinfo=timezone.utc)
+    stamp = video["published_at"]
+    return (kickoff-timedelta(hours=2) <= stamp <= kickoff+timedelta(days=7)
+            and valid_title(video["title"],home,away)
+            and competition_compatible(video["title"],fixture.league_id))
+
+def region_rank(league_id):
+    if league_id in ARGENTINA: return 0
+    if league_id == 253: return 1
+    if league_id in EUROPE: return 2
+    if league_id in AMERICAS: return 3
+    return 4
+
+def fixture_importance(fixture):
+    round_name = norm(fixture.round)
+    return 100 if any(x in round_name for x in (
+        "final","semifinal","quarter","octavos","eliminatorias")) else 0
+
+def source_rank(source):
+    return 0 if source.kind == "organizer" else 1
+
+def choose_video(options):
+    """Quality first, publication time second. Do not confuse newer with official."""
+    return min(options,key=lambda pair:(
+        source_rank(pair[0]), -pair[1]["published_at"].timestamp()))
 
 def sync_once(fetch=None, now=None):
-    """At most three public RSS calls, no additional API-Football credits."""
     return sync_bounded(now or utcnow(),fetch)
 
 def sync_bounded(now,fetch=None):
+    """One existing 10-min Railway cron; never query YouTube from a visitor."""
     with session_scope() as db:
-        fixtures=list(db.scalars(select(Fixture).where(
-            Fixture.source=="api",Fixture.status.in_(FINISHED),
+        fixtures = list(db.scalars(select(Fixture).where(
+            Fixture.source=="api", Fixture.status.in_(FINISHED),
             Fixture.league_id.in_(PRIORITY_LEAGUES),
-            Fixture.kickoff>=now-timedelta(days=8),Fixture.kickoff<=now
-        ).order_by(Fixture.kickoff.desc()).limit(450)))
-        # ORM instances expire at transaction commit; extract safe immutable
-        # fields before exiting the session (cron workers use short sessions).
-        from types import SimpleNamespace
-        fixtures=[SimpleNamespace(id=f.id,home_id=f.home_id,away_id=f.away_id,
-            league_id=f.league_id,status=f.status,kickoff=f.kickoff) for f in fixtures]
-        team_ids={id for f in fixtures for id in (f.home_id,f.away_id)}
-        teams={t.id:t.name for t in db.scalars(select(Team).where(
+            Fixture.kickoff>=now-timedelta(days=8), Fixture.kickoff<=now
+        ).order_by(Fixture.kickoff.desc()).limit(1000)))
+        fixtures = [SimpleNamespace(id=f.id,home_id=f.home_id,away_id=f.away_id,
+            league_id=f.league_id,status=f.status,kickoff=f.kickoff,round=f.round)
+            for f in fixtures]
+        fixtures.sort(key=lambda f:(region_rank(f.league_id),
+            -fixture_importance(f), -f.kickoff.timestamp()))
+        fixtures = fixtures[:450]
+        team_ids = {team_id for f in fixtures for team_id in (f.home_id,f.away_id)}
+        teams = {t.id:t.name for t in db.scalars(select(Team).where(
             Team.source=="api",Team.id.in_(team_ids)))}
-        existing={int(s.ref) for s in db.scalars(select(SportSnapshot).where(
-            SportSnapshot.sport=="football",
-            SportSnapshot.dataset=="youtube",
-        )) if s.ref.isdigit()}
-    candidates=[f for f in fixtures if f.id not in existing and
-                f.home_id in teams and f.away_id in teams]
-    if not candidates:
+        snapshot_rows = list(db.scalars(select(SportSnapshot).where(
+            SportSnapshot.sport=="football",SportSnapshot.dataset=="youtube",
+            SportSnapshot.ref.in_([str(f.id) for f in fixtures])
+        )))
+        existing = {int(row.ref):row.data[0] for row in snapshot_rows
+                    if row.ref.isdigit() and row.data}
+    # Still check broadcasts for upgrade to an organizer upload.
+    pending = [f for f in fixtures if f.home_id in teams and f.away_id in teams
+               and existing.get(f.id,{}).get("source_kind") != "organizer"]
+    if not pending:
         return {"channels":0,"matched":0,"pending":0}
-    read=fetch or _fetch
-    matched=0
-    attempted=0
-    for channel_id,name,league_filter in CHANNELS:
-        if not CHANNEL_ID.fullmatch(channel_id):
-            continue
-        eligible=[f for f in candidates if not league_filter or
-                  f.league_id in league_filter]
-        if not eligible:
+    channels = configured_channels()
+    # Global broadcasts are fallback only; specific organizer feeds checked first.
+    channels = sorted(channels,key=lambda ch:(source_rank(ch),ch.priority,ch.name))
+    read = fetch or _fetch
+    options = {}
+    attempted = 0
+    for source in channels:
+        eligible = [f for f in pending if (not source.league_ids or
+                    f.league_id in source.league_ids)]
+        if not eligible or not CHANNEL_ID.fullmatch(source.channel_id):
             continue
         try:
-            videos=read(channel_id)
+            videos = read(source.channel_id)
         except (httpx.HTTPError,TimeoutError,ValueError,ET.ParseError):
-            log.info("youtube_feed_unavailable source=%s",name)
+            log.info("youtube_feed_unavailable source=%s",source.name)
             continue
-        attempted+=1
+        attempted += 1
         for fixture in eligible:
-            possible=[v for v in videos if fit(v,fixture,teams[fixture.home_id],
-                                               teams[fixture.away_id])]
-            if not possible:
-                continue
-            newest=max(possible,key=lambda v:v["published_at"])
-            with session_scope() as db:
-                if db.get(SportSnapshot,("football","youtube",str(fixture.id))):
-                    continue
-                upsert(db,SportSnapshot,dict(
-                    sport="football",dataset="youtube",ref=str(fixture.id),
-                    provider="youtube_rss",source_count=1,updated_at=utcnow(),
-                    data=[{"video_id":newest["video_id"],"title":newest["title"],
-                           "channel":name,
-                           "published_at":newest["published_at"].isoformat()}],
-                    note="Uploaded to identified channel; matching teams and date",
-                ))
-            matched+=1
-            candidates.remove(fixture)
-    return {"channels":attempted,"matched":matched,"pending":len(candidates)}
+            for video in videos:
+                if fit(video,fixture,teams[fixture.home_id],teams[fixture.away_id]):
+                    options.setdefault(fixture.id,[]).append((source,video))
+    matched = 0
+    for fixture in pending:
+        eligible = options.get(fixture.id,[])
+        if not eligible:
+            continue
+        source,video = choose_video(eligible)
+        old = existing.get(fixture.id,{})
+        if old and (old.get("source_kind") == "organizer" or
+                    source_rank(source) >= (0 if old.get("source_kind")=="organizer" else 1)):
+            continue
+        payload = {"video_id":video["video_id"],"title":video["title"],
+            "channel":source.name,"channel_id":source.channel_id,
+            "source_kind":source.kind,"league_id":fixture.league_id,
+            "published_at":video["published_at"].isoformat()}
+        with session_scope() as db:
+            upsert(db,SportSnapshot,dict(sport="football",dataset="youtube",
+                ref=str(fixture.id),provider="youtube_rss",source_count=1,
+                updated_at=utcnow(),data=[payload],
+                note="Teams, competition and date matched against trusted channel"))
+        matched += 1
+    return {"channels":attempted,"matched":matched,"pending":len(pending)-matched}
 
 def _fetch(channel_id):
     url="https://www.youtube.com/feeds/videos.xml"
-    with httpx.Client(timeout=httpx.Timeout(6,connect=3),follow_redirects=False,
-                      trust_env=False,headers={"User-Agent":"LatenteRSS/1.0"}) as client:
+    with httpx.Client(timeout=httpx.Timeout(6,connect=3),
+        follow_redirects=False,trust_env=False,
+        headers={"User-Agent":"LatenteRSS/1.1"}) as client:
         response=client.get(url,params={"channel_id":channel_id})
         response.raise_for_status()
         return parse_feed(response.content,channel_id)
