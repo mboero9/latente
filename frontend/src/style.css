@@ -4104,3 +4104,90 @@
   .youtube-poster-play{width:59px;height:42px;font-size:1.45rem;}
  }
 }
+
+/* F1 2026 photo gallery and always-available 1950–2025 championship archive.
+   All card grids use minmax(0,1fr) to avoid viewport expansion on Android. */
+@layer components {
+ .f1-driver-gallery{display:grid;gap:13px;min-width:0;max-width:100%;
+   margin:18px 0;padding:clamp(12px,3vw,19px);border:1px solid var(--line);
+   border-radius:13px;background:var(--surface);}
+ .f1-gallery-heading{display:grid;gap:5px;min-width:0;}
+ .f1-gallery-heading h2{font-size:clamp(1rem,2.4vw,1.35rem);margin:0;}
+ .f1-gallery-heading small{font-size:.73rem;color:var(--muted);}
+ .f1-gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,158px),1fr));
+   gap:10px;min-width:0;}
+ .f1-gallery-driver{display:grid;gap:0;min-width:0;overflow:hidden;
+   border:1px solid var(--line);border-radius:10px;background:var(--soft);}
+ .f1-gallery-picture{height:124px;min-width:0;display:flex;justify-content:center;
+   align-items:end;overflow:hidden;background:var(--surface);}
+ .f1-gallery-picture .f1-driver-photo{display:flex;align-items:flex-end;justify-content:center;
+   width:100%;height:100%;flex:1 1 auto;border:0;border-radius:0;background:transparent;}
+ .f1-gallery-picture .f1-driver-photo img{width:100%;height:100%;object-fit:contain;
+   object-position:center bottom;}
+ .f1-gallery-info{display:grid;gap:5px;min-width:0;padding:9px;}
+ .f1-gallery-info strong{font-size:.81rem;overflow-wrap:anywhere;line-height:1.25;}
+ .f1-gallery-info>span{display:flex;align-items:center;gap:5px;min-width:0;
+   font-size:.7rem;color:var(--muted);overflow-wrap:anywhere;}
+ .f1-gallery-info .f1-team-logo{width:22px;height:22px;flex-basis:22px;}
+ .f1-gallery-info .f1-team-logo img{max-width:22px;max-height:22px;}
+ .f1-gallery-info small{font-size:.7rem;color:var(--muted);}
+ .f1-history-mobile-rows{display:none;}
+}
+@layer responsive{
+ @media(max-width:760px){
+  /* Actual small-screen version of the historical ranking, not a 590px table. */
+  .f1-champions{width:100%;min-width:0;max-width:100%;}
+  .f1-champions-table{display:none;}
+  .f1-history-mobile-rows{display:grid;gap:7px;min-width:0;}
+  .f1-history-mobile-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;
+    gap:9px;align-items:center;min-width:0;padding:10px 9px;
+    background:var(--surface);border:1px solid var(--line);border-radius:9px;}
+  .f1-history-mobile-row:has(>.f1-team-logo){
+    grid-template-columns:42px 28px minmax(0,1fr) auto;}
+  .f1-history-mobile-row>.f1-champ-year{font-size:.86rem;}
+  .f1-history-mobile-copy{display:grid;gap:4px;min-width:0;}
+  .f1-history-mobile-copy strong{font-size:.82rem;line-height:1.25;
+    overflow-wrap:normal;word-break:normal;hyphens:none;}
+  .f1-history-mobile-copy small{display:flex;flex-wrap:wrap;align-items:center;
+    gap:5px;font-size:.71rem;color:var(--muted);line-height:1.35;}
+  .f1-history-mobile-copy .f1-flag{width:22px;height:16px;}
+  .f1-history-mobile-points{font-size:.68rem;font-weight:700;text-align:right;
+    white-space:nowrap;color:var(--green);}
+  .f1-home-mobile-link{display:grid;grid-template-columns:34px minmax(0,1fr) 18px;
+    align-items:center;gap:9px;width:100%;max-width:100%;min-width:0;
+    padding:10px 12px;line-height:1.35;}
+  .f1-home-mobile-link .sport-nav-logo{display:block;max-width:34px;max-height:30px;
+    width:100%;height:auto;object-fit:contain;}
+  .f1-home-mobile-copy{display:block;min-width:0;font-size:clamp(.79rem,3.2vw,.96rem);
+    font-weight:780;overflow-wrap:break-word;line-height:1.35;}
+  .f1-home-mobile-arrow{font-size:1.1rem;justify-self:end;}
+  .f1-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  .f1-gallery-picture{height:116px;}
+  .f1-driver-gallery{padding:11px;}
+  /* Scrolling is confined to the tables; the entire site does not get stretched. */
+  .app-shell,.main-column,.right-column,.content-columns,.home-content-columns,
+  .sport-landing,.sport-intro,.sport-landing>*,.home-right-column,
+  .home-historics,.history-section,.table-scroll,.f1-driver-gallery {
+   min-width:0;max-width:100%;
+  }
+  .table-scroll,.sport-standings-block .table-scroll,
+  .home-historics .panel.table-scroll,.rugby-league-card .table-scroll,
+  .promedios-table,.f1-champions-table{
+   width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;
+   -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+  }
+  .sport-landing .table-scroll>table{width:max-content;min-width:100%;}
+  .view-heading h1,.view-heading h2,.sport-section-title{
+   min-width:0;max-width:100%;overflow-wrap:break-word;
+  }
+ }
+ @media(max-width:380px){
+  .f1-history-mobile-row{gap:6px;padding:9px 7px;
+    grid-template-columns:37px minmax(0,1fr) auto;}
+  .f1-history-mobile-row:has(>.f1-team-logo){
+    grid-template-columns:37px 24px minmax(0,1fr) auto;}
+  .f1-history-mobile-points{font-size:.64rem;}
+  .f1-gallery-picture{height:102px;}
+  .f1-gallery-info{padding:7px;}
+ }
+}
