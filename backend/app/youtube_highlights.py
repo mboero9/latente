@@ -7,7 +7,6 @@ the upload's title and its publication window overlaps a finished fixture.
 RSS feeds expose only recent uploads: incomplete coverage is expected.
 """
 import logging
-import os
 import re
 import unicodedata
 from datetime import datetime, timedelta, timezone
@@ -102,6 +101,11 @@ def sync_bounded(now,fetch=None):
             Fixture.source=="api",Fixture.status.in_(FINISHED),
             Fixture.kickoff>=now-timedelta(days=8),Fixture.kickoff<=now
         ).order_by(Fixture.kickoff.desc()).limit(450)))
+        # ORM instances expire at transaction commit; extract safe immutable
+        # fields before exiting the session (cron workers use short sessions).
+        from types import SimpleNamespace
+        fixtures=[SimpleNamespace(id=f.id,home_id=f.home_id,away_id=f.away_id,
+            league_id=f.league_id,status=f.status,kickoff=f.kickoff) for f in fixtures]
         team_ids={id for f in fixtures for id in (f.home_id,f.away_id)}
         teams={t.id:t.name for t in db.scalars(select(Team).where(
             Team.source=="api",Team.id.in_(team_ids)))}
