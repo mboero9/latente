@@ -363,6 +363,22 @@ def fixture_focus_candidates():
         }
 
 
+@app.get("/api/history/scorer-leagues")
+def historical_leagues_with_loaded_scorers():
+    from .historical_scorers import available_scorer_leagues
+    data=available_scorer_leagues()
+    return {"data":data,"meta":meta([],coverage=bool(data),partial=True)}
+
+
+@app.get("/api/history/scorer-leagues/{league_id}")
+def historical_league_loaded_scorers(league_id:int):
+    from .historical_scorers import loaded_scorers
+    data=loaded_scorers(league_id)
+    if data is None:raise HTTPException(404,"Liga no encontrada")
+    return {"data":data,"meta":meta([],coverage=bool(data["rows"]),
+                                   partial=True)}
+
+
 @app.get("/api/players/messi/goals")
 def messi_goals(season: int = Query(2026, ge=2020, le=2100)):
     """Verified league tally and incomplete event subtotal, served from
