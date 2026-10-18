@@ -4050,3 +4050,26 @@
    .match-youtube-player{max-width:100%;}
  }
 }
+
+/* 2026 Primera A: current Clausura before archived Apertura.
+   Never visually merge stages or put annual standings above either. */
+@layer components {
+  .argentina-standings-stage{min-width:0;display:grid;gap:12px;margin:18px 0 25px;}
+  .argentina-standings-stage-heading{display:flex;flex-wrap:wrap;gap:8px 14px;
+    align-items:center;justify-content:space-between;border-bottom:2px solid var(--green);
+    padding:9px 2px 11px;}
+  .argentina-standings-stage-heading h2{font-size:1.16rem;line-height:1.35;
+    margin:0;font-weight:850;}
+  .argentina-standings-stage-heading a{font-size:.79rem;color:var(--green);
+    font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+  .argentina-standings-stage > .standings-panel{margin:0;}
+  .argentina-standings-stage > .coverage-notice{margin:0;}
+  .argentina-annual-inline{margin-top:25px;}
+}
+@layer responsive {
+ @media(max-width:650px){
+   .argentina-standings-stage{gap:10px;margin:14px 0 20px;}
+   .argentina-standings-stage-heading h2{font-size:1rem;}
+   .argentina-standings-stage-heading a{font-size:.73rem;}
+ }
+}
