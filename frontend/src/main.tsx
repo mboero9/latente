@@ -19,7 +19,7 @@ import { MatchOdds, LiveOddsMini } from "./match-odds";
 import type { LiveOddsSummary } from "./match-odds";
 import { LiveIncidentStrip, type LiveIncidentSnapshot } from "./live-incidents";
 import { PriorityGoals } from "./priority-goals";
-import { MatchYoutubeHighlights } from "./match-youtube-highlights";
+import { MatchMediaTabs } from "./match-media-tabs";
 import { LiveRecentForm, type LiveTeamForm } from "./live-form";
 import { LiveBookmakers } from "./live-bookmakers";
 import { readBettingAudience, type BettingAudience } from "./betting-audience";
@@ -1480,10 +1480,9 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
                 ))}
               </article>
             )}
-            <MatchYoutubeHighlights match={m}/>
+            <MatchMediaTabs key={m.id} match={m}/>
             <MatchOdds id={m.id} status={m.status} home={m.home.name} away={m.away.name} />
             <WatchGuide initialSport={/copa argentina|liga profesional/i.test(m.league.name) ? "argentina" : /libertadores|sudamericana/i.test(m.league.name) ? "libertadores" : /champions/i.test(m.league.name) ? "champions" : /la liga|laliga/i.test(m.league.name) ? "laliga" : "argentina"} />
-            <MatchExtras id={m.id} teams={{home: m.home, away: m.away}} />
             <MatchStats match={m} />
           </>
         )

@@ -96,7 +96,9 @@ function description(e: MatchEvent) {
   return { icon: "•", label: e.type || "Incidencia" };
 }
 
-export function MatchExtras({ id, teams }: { id: number; teams: MatchNames }) {
+export function MatchExtras({ id, teams, mode="full" }: {
+  id: number; teams: MatchNames; mode?:"summary"|"lineup"|"full"
+}) {
   const { result, loading, error, retry } = useApi<Detail>(`/api/fixtures/${id}/details`, 30_000);
   const data = result?.data;
   const events = [...(data?.events || [])].sort((a,b) => (a.minute ?? 0) - (b.minute ?? 0));
@@ -105,7 +107,7 @@ export function MatchExtras({ id, teams }: { id: number; teams: MatchNames }) {
   const best = data?.best_rated_player;
   return (
     <section class="match-extras" aria-label="Detalles del partido">
-      <article class="panel match-detail-panel">
+      {mode!=="lineup" && <article class="panel match-detail-panel">
         <h2>Autores de los goles</h2>
         {goals.length ? <div class="goal-authors">
           {[teams.home, teams.away].map(team => <div key={team.id} class="goal-team">
@@ -119,8 +121,8 @@ export function MatchExtras({ id, teams }: { id: number; teams: MatchNames }) {
             </div>)}
           </div>)}
         </div> : <p class="match-details-unavailable">Los autores se mostrarán cuando el proveedor informe los eventos del encuentro.</p>}
-      </article>
-      <article class="panel match-detail-panel">
+      </article>}
+      {mode!=="lineup" && <article class="panel match-detail-panel">
         <h2>Goles, tarjetas y jugadas</h2>
         {loading ? <p>Cargando incidencias…</p> : error ? <p>{error} <button onClick={retry}>Reintentar</button></p>
          : events.length ? <div class="match-timeline">
@@ -138,20 +140,20 @@ export function MatchExtras({ id, teams }: { id: number; teams: MatchNames }) {
             })}
           </div>
          : <p class="match-details-unavailable">Todavía no hay incidencias confirmadas para este encuentro.</p>}
-      </article>
-      <article class="panel match-detail-panel">
+      </article>}
+      {mode!=="summary" && <article class="panel match-detail-panel">
         <h2>Formación y táctica en cancha</h2>
         {lineup.length ? <div class="tactics-layout">
           <Pitch lineup={lineup.find(x => x.team_id === teams.home.id) || { team_id: teams.home.id, formation: null, coach: null, start: [], bench: [] }} name={teams.home.name} />
           <Pitch lineup={lineup.find(x => x.team_id === teams.away.id) || { team_id: teams.away.id, formation: null, coach: null, start: [], bench: [] }} name={teams.away.name} />
         </div> : <p class="match-details-unavailable">Las alineaciones y el dibujo táctico aparecerán cuando estén disponibles en los datos del encuentro.</p>}
-      </article>
-      <article class="panel match-detail-panel">
+      </article>}
+      {mode!=="summary" && <article class="panel match-detail-panel">
         <h2>Jugador destacado</h2>
         {best
           ? <div class="best-player"><strong>{best.name}</strong><span>Mejor calificado: {best.rating.toFixed(1)}/10</span><small>Calificación del proveedor, no necesariamente MVP oficial.</small></div>
           : <p class="match-details-unavailable">No hay calificaciones de jugadores para identificar un destacado. No asignamos un MVP sin datos.</p>}
-      </article>
+      </article>}
       {data && <p class="updated">Ficha basada en información disponible del proveedor. Algunos partidos históricos pueden no tener alineaciones, incidencias o calificaciones.</p>}
     </section>
   );
