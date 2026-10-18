@@ -994,6 +994,19 @@ def scorers(league_id: int, season: int | None = Query(None, ge=1900, le=2200)):
                 s, settings.mode, league_id, (season or league.season), public
             )
             if provisional:
+                if league_id==253 and (season or league.season)==2026:
+                    from .messi_tracker import is_messi, messi_mls_goals
+                    tally=messi_mls_goals(s,settings.mode,2026)
+                    corrected=False
+                    for scorer in provisional:
+                        if is_messi(scorer["name"]) and tally["best_known_goals"] is not None:
+                            corrected=scorer["goals"]<tally["best_known_goals"]
+                            scorer["goals"]=max(scorer["goals"],tally["best_known_goals"])
+                            scorer["reported_adjustment"]=corrected
+                    if corrected:
+                        provisional.sort(key=lambda r:-r["goals"])
+                        for rank,scorer in enumerate(provisional,1):
+                            scorer["rank"]=rank
                 return {
                     "data": provisional,
                     "meta": meta([], coverage=False, provisional=True, matches_used=checked),
@@ -1006,9 +1019,26 @@ def scorers(league_id: int, season: int | None = Query(None, ge=1900, le=2200)):
                 )
             )
         }
+        payload=[{**public(r),"team":teams[r.team_id]} for r in rows]
+        adjusted=False
+        if league_id==253 and (season or league.season)==2026:
+            from .messi_tracker import is_messi, messi_mls_goals
+            tally=messi_mls_goals(s,settings.mode,2026)
+            for scorer in payload:
+                if is_messi(scorer["name"]) and tally["best_known_goals"] is not None:
+                    adjusted=scorer["goals"]<tally["best_known_goals"]
+                    scorer["goals"]=max(scorer["goals"],tally["best_known_goals"])
+                    scorer["reported_adjustment"]=adjusted
+                    scorer["reported_source"]=tally["reported_source"] if adjusted else None
+            if adjusted:
+                payload.sort(key=lambda r:(-r["goals"],r["name"]))
+                for rank,scorer in enumerate(payload,1):
+                    scorer["rank"]=rank
         return {
-            "data": [{**public(r), "team": teams[r.team_id]} for r in rows],
-            "meta": meta(rows, coverage=league.coverage.get("top_scorers"), provisional=False),
+            "data":payload,
+            "meta":meta(rows,coverage=league.coverage.get("top_scorers"),
+                        provisional=adjusted,
+                        reported_adjustment="Messi 25 goles MLS 2026 al 17/10, según recuento verificado; aún puede faltar la actualización del proveedor" if adjusted else None),
         }
 
 
@@ -1207,6 +1237,13 @@ def reference_scoreboard(sport: str, day: date | None = None):
 def rugby_reference_catalog():
     from .rugby_api import public_catalog
     return {"data": public_catalog(), "meta": meta([])}
+
+
+@app.get("/api/rugby/available-tables")
+def rugby_available_tables():
+    """Only rugby competitions with confirmed, cached official standings."""
+    from .rugby_api import available_standings
+    return {"data":available_standings(),"meta":meta([],coverage=True)}
 
 
 @app.get("/api/rugby/{competition}")
