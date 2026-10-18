@@ -8,7 +8,7 @@ type History={competition:string;rows:Winner[];source:string;scope:string;note:s
 type Match={id:string;date:string;home:string;away:string;league:string;home_score?:number|null;away_score?:number|null;
   home_logo?:string|null;away_logo?:string|null;status?:string};
 type Team={name:string;logo:string};
-type Schedule={games:Match[];recent?:Match[];teams:Team[];source:string;message?:string};
+type Schedule={games:Match[];recent?:Match[];live?:Match[];teams:Team[];source:string;message?:string};
 function dateAR(value:string){
  const d=new Date(value);
  return Number.isNaN(d.getTime())?"Fecha pendiente":
@@ -42,8 +42,20 @@ export function ExtendedSchedule({sport}:{sport:"cricket"|"handball"|"volleyball
  const [all,setAll]=useState(false);
  const data=result?.data;const matches=data?.games||[];const teams=data?.teams||[];
  return <section class="us-feature-section" aria-label="Próximos partidos y equipos">
-   <div class="us-feature-heading"><h2>Próximos partidos</h2>
-     <small>Hasta 28 días · solo encuentros importados · hora argentina</small></div>
+   <div class="us-feature-heading"><h2>Partidos · actuales, próximos y anteriores</h2>
+     <small>Datos importados · hora argentina · cobertura real del proveedor</small></div>
+   <h3>En vivo y partidos de hoy ({(data?.live||[]).length})</h3>
+   {(data?.live||[]).length>0?<div class="us-upcoming-list">{(data?.live||[]).map(m=>
+     <article class="us-upcoming-game" key={m.id}>
+       <span class="us-game-when">{dateAR(m.date)} · {m.league} · {m.status}</span>
+       <div class="us-game-match">
+         <span><TeamMark name={m.home} logo={m.home_logo} sport={sport}/><strong>{m.home}</strong></span>
+         <strong class="us-game-score">{m.home_score??"—"} : {m.away_score??"—"}</strong>
+         <span><TeamMark name={m.away} logo={m.away_logo} sport={sport}/><strong>{m.away}</strong></span>
+       </div>
+     </article>)}</div>:
+     !loading&&!error&&<p class="coverage-notice">Todavía no hay partidos en vivo confirmados.</p>}
+   <h3>Próximos partidos ({matches.length})</h3>
    {loading?<p class="coverage-notice">Consultando calendario…</p>:
      error?<p class="coverage-notice">No se pudo consultar el calendario.
        <button onClick={retry} type="button">Reintentar</button></p>:
