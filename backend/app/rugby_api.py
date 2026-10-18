@@ -344,6 +344,42 @@ def attach_club_logos(clubs, games, official):
     return updated
 
 
+def available_standings():
+    """Snapshot-only list; no provider requests on page loads.
+
+    Require real table rows in the selected/current season, never a club
+    roster, empty vendor response or a partial game-by-game simulation.
+    """
+    competitions=public_catalog()
+    this_year=datetime.now(timezone.utc).year
+    by_slug=[]
+    for comp in competitions:
+        seasons=comp.get("seasons") or []
+        year=next((y for y in seasons if y<=this_year),this_year)
+        by_slug.append((comp["slug"],year,comp.get("league_id")))
+    with session_scope() as db:
+        cached=list(db.scalars(select(SportSnapshot).where(
+            SportSnapshot.sport=="rugby",
+            SportSnapshot.dataset.in_(("standings","espn_standings","rugbyapi_tables")),
+            SportSnapshot.source_count > 0,
+        )))
+    sources={(row.dataset,row.ref):row.data for row in cached}
+    available=[]
+    for slug,year,league_id in by_slug:
+        candidates=(("rugbyapi_tables",f"{slug}:{year}"),
+                    ("standings",f"{league_id}:{year}" if league_id is not None else ""),
+                    ("espn_standings",f"{slug}:{year}"))
+        if any(
+            isinstance(rows,list) and any(
+                isinstance(row,dict) and row.get("team") and
+                (row.get("rank") is not None or row.get("points") is not None)
+                for row in rows)
+            for dataset,ref in candidates for rows in [sources.get((dataset,ref))]
+        ):
+            available.append({"slug":slug,"season":year})
+    return available
+
+
 def read_competition(slug, season=None):
     row = next((c for c in public_catalog() if c["slug"] == slug), None)
     if row is None:
