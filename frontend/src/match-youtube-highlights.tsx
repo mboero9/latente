@@ -19,6 +19,12 @@ export function MatchYoutubeHighlights({match}:{match:Match}){
  if(!completed)return null;
  const video=result?.data;
  const id=video&&VIDEO_ID.test(video.video_id)?video.video_id:null;
+ // Helpful fallback, never presented as a verified or embedded video.
+ // The visitor chooses to inspect YouTube results independently.
+ const fixtureDay=match.kickoff ? new Date(match.kickoff).toISOString().slice(0,10) : "";
+ const query=[match.home.name,match.away.name,match.league.name,fixtureDay,
+              "resumen goles highlights"].filter(Boolean).join(" ");
+ const youtubeSearch=`https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
  return <article class="panel match-youtube-highlights" aria-label="Resumen de goles">
    <h2>▶ Resumen de goles</h2>
    {id && video ? <>
@@ -44,6 +50,10 @@ export function MatchYoutubeHighlights({match}:{match:Match}){
    </> : <p class="updated">{loading?"Comprobando si se publicó el resumen…" :
      error?"No pudimos consultar los resúmenes en este momento." :
      "Todavía no hay un resumen verificado para este partido. Conservamos el minuto a minuto y revisamos los canales disponibles con el cron de 10 minutos."}</p>}
+   {!id && <a class="youtube-source-link" href={youtubeSearch}
+       target="_blank" rel="noopener noreferrer">
+       Buscar resumen de este partido en YouTube ↗
+     </a>}
    <small class="updated">Solo se asocian videos que coincidan con ambos equipos, la competición
      y la fecha del encuentro. La reproducción depende de los derechos del canal y YouTube.</small>
  </article>;
