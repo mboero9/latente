@@ -103,40 +103,74 @@ def player_gallery(sport):
     return _cached(("us_gallery_v1",sport),21600,produce)
 
 def upcoming_games(sport):
+    """Upcoming and recent ESPN games with independently validated dates.
+
+    Cache both periods together. Two consecutive 14-day future windows are
+    attempted, and a small number of single-date retries is used when the
+    undocumented provider returns an empty range. No fabricated fixtures.
+    """
     if sport not in LEAGUE_PATH:
         raise ValueError("Unsupported upcoming sport")
     def produce():
-        today=datetime.now(timezone.utc).date()
-        # Request date-scoped future games. Providers sometimes only return
-        # two weeks; a second query expands coverage without unlimited calls.
-        games={}
-        failed=0
-        for start,end in ((today,today+timedelta(days=13)),
-                          (today+timedelta(days=14),today+timedelta(days=27))):
-            try:
-                raw=_get(f"{ESPN_SITE}/{LEAGUE_PATH[sport]}/scoreboard",{
-                    "dates":start.strftime("%Y%m%d")+"-"+end.strftime("%Y%m%d"),
-                    "limit":250,
-                })
-            except (httpx.HTTPError,ValueError,KeyError,TypeError):
-                failed+=1
-                continue
+        now=datetime.now(timezone.utc)
+        today=now.date()
+        all_games={}
+        failures=0
+        queries=[
+            (today-timedelta(days=14),today),
+            (today,today+timedelta(days=13)),
+            (today+timedelta(days=14),today+timedelta(days=27)),
+        ]
+        endpoint=f"{ESPN_SITE}/{LEAGUE_PATH[sport]}/scoreboard"
+        def take(raw):
             for row in normalize_games(raw,sport.upper()):
-                if row.get("completed") or row.get("state")=="post":
+                if not row.get("id") or not row.get("date"):
                     continue
                 try:
-                    at=datetime.fromisoformat(row["date"].replace("Z","+00:00"))
-                except (AttributeError,TypeError,ValueError):
+                    at=datetime.fromisoformat(str(row["date"]).replace("Z","+00:00"))
+                except (TypeError,AttributeError,ValueError):
                     continue
                 if at.tzinfo is None:
                     at=at.replace(tzinfo=timezone.utc)
-                if at<datetime.now(timezone.utc):
-                    continue
-                if row["id"]:
-                    games[row["id"]]=row
-        results=sorted(games.values(),key=lambda x:x["date"])
-        return {"available":bool(results),"sport":sport,"games":results[:30],
-                "provider":"ESPN","partial":failed>0,
+                if now-timedelta(days=14)<=at<=now+timedelta(days=28):
+                    all_games[row["id"]]=(at,row)
+        for first,last in queries:
+            try:
+                raw=_get(endpoint,{
+                    "dates":first.strftime("%Y%m%d")+"-"+last.strftime("%Y%m%d"),
+                    "limit":250,
+                })
+                take(raw)
+            except (httpx.HTTPError,ValueError,KeyError,TypeError):
+                failures+=1
+        # ESPN sometimes returns no fixtures for range-shaped requests.
+        # Retry bounded SINGLE-DAY scoreboards on those days before reporting
+        # genuinely missing provider coverage; one cold-cache fetch per visitor
+        # cohort, never a provider request per displayed card.
+        future_count=sum(
+            at>=now and not (row.get("completed") or row.get("state")=="post")
+            for at,row in all_games.values())
+        if future_count==0:
+            for offset in (0,1,3,7,14,21):
+                try:
+                    raw=_get(endpoint,{"dates":(today+timedelta(days=offset)).strftime("%Y%m%d"),
+                                       "limit":250})
+                    take(raw)
+                except (httpx.HTTPError,ValueError,KeyError,TypeError):
+                    failures+=1
+        future=sorted((row for at,row in all_games.values()
+                       if at>=now and not row.get("completed") and
+                       row.get("state") not in ("post","in")),
+                      key=lambda x:x["date"])[:30]
+        recent=sorted((row for at,row in all_games.values()
+                       if at<now and (row.get("completed") or row.get("state")=="post")),
+                      key=lambda x:x["date"],reverse=True)[:16]
+        return {"available":bool(future or recent),"sport":sport,
+                "games":future,"recent":recent,
+                "provider":"ESPN","partial":failures>0,
                 "updated_at":datetime.now(timezone.utc).isoformat(),
-                "message":None if results else "No hay próximas fechas confirmadas en los próximos 28 días."}
-    return _cached(("us_upcoming_v1",sport),600,produce)
+                "message":("ESPN no informa próximos encuentros para las fechas consultadas."
+                           if not future else None),
+                "recent_message":("ESPN no informa resultados recientes."
+                                  if not recent else None)}
+    return _cached(("us_upcoming_v3",sport),600,produce)
