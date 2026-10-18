@@ -5,6 +5,7 @@ import { ScoreboardPanel } from "./scoreboards";
 import { TeamMark } from "./team-mark";
 import { F1CountryFlag, F1Portrait, F1TeamLogo } from "./f1-media";
 import { F1Champions } from "./f1-champions";
+import { SportNavLogo } from "./sport-nav-logo";
 
 type F1 = { available:boolean; message?:string; season:number; round?:string;
   drivers:{rank:number;name:string;nationality?:string|null;team:string;family_name?:string|null;photo?:string|null;team_colour?:string|null;team_nationalities?:(string|null)[];points:number;wins:number}[];
@@ -56,7 +57,9 @@ export function ReferenceSportPage({slug}:{slug:string}) {
   const heading=isF1?"Fórmula 1":isNba?"NBA":isCricket?"Cricket":({nhl:"NHL · Hockey",mlb:"MLB · Béisbol",nfl:"NFL",wnba:"WNBA"} as Record<string,string>)[slug]||"Deportes";
   return <section class="sport-landing">
     <div class="view-heading"><div><span class="eyebrow">LATENTE · DEPORTES</span>
-      <h1>{isF1?"🏎️":isNba?"🏀":isCricket?"🏏":slug==="nhl"?"🏒":slug==="mlb"?"⚾":slug==="wnba"?"🏀":"🏈"} {heading}</h1>
+      <h1 class={isF1?"sport-title-with-brand":undefined}>{isF1
+        ? <SportNavLogo slug="f1" fallback="F1"/>
+        : isNba?"🏀":isCricket?"🏏":slug==="nhl"?"🏒":slug==="mlb"?"⚾":slug==="wnba"?"🏀":"🏈"} {heading}</h1>
       <p>{isF1?"Resultados por Gran Premio y tablas de pilotos y equipos":
         isNba?"Posiciones, conferencias y temporadas anteriores":
         isUS?"Clasificaciones de temporada, récords y archivo histórico":
