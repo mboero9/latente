@@ -31,6 +31,7 @@ import { argentinePositionZone, ZoneTag, ZoneLegend } from "./argentina-table-zo
 import { lowerLeagueCode, LowerLeaguePromedios } from "./lower-league-promedios";
 import { ArgentinaAnnual } from "./argentina-annual";
 import { F1Champions } from "./f1-champions";
+import { MessiGoalTracker } from "./messi-goal-tracker";
 import { ArgentinaAlltime } from "./reference-sports";
 import { FootballAnalytics } from "./football-analytics";
 import { sports, SportPage, HistoryPage } from "./other-sports";
@@ -345,7 +346,8 @@ function LeagueHeader({
           <span class="eyebrow">
             <LeagueLogo league={league} /> {cn(league.country)}
           </span>
-          <h1>{league.name}</h1>
+          <h1>{league.id===128 && (season??league.season)===2026
+            ? argentinaLeagueName(league) : league.name}</h1>
         </div>
         {setSeason ? (
           <label class="season-label">
@@ -502,6 +504,7 @@ function focusPriority(m: Match): number {
   for (const team of [m.home, m.away]) {
     const name = normalizeForFocus(team.name);
     if (STAR_CLUBS.some(club => name === club || name.startsWith(club + " "))) score += 135;
+    if (name==="inter miami" || name.startsWith("inter miami ")) score += 6000;
   }
   // Fases decisivas y partido avanzado como desempate secundario.
   const round = normalizeForFocus(m.round || "");
@@ -510,6 +513,11 @@ function focusPriority(m: Match): number {
   if (m.stale) score -= 120;
   return score;
 }
+const isInterMiamiMatch=(m:Match)=>
+  [m.home,m.away].some(team=>{
+    const name=normalizeForFocus(team.name);
+    return name==="inter miami" || name.startsWith("inter miami ");
+  });
 // Primero buscar el partido en vivo más relevante. Si no existe, mostrar
 // el próximo encuentro importante de las próximas 36 horas, nunca uno
 // terminado ni uno de una fecha seleccionada en el pasado.
@@ -668,13 +676,13 @@ function FixturesView({
   // no los primeros 300 por kickoff. Independiente de fecha, liga y página.
   const { result: focusCandidates } = useApi<{
     live: Match[]; upcoming: Match[];
-  }>("/api/fixtures/focus", 15000);
+  }>("/api/fixtures/focus", DISPLAY_REFRESH_MS);
   const {result: liveOdds} = useApi<LiveOddsSummary[]>("/api/odds/live", 60000);
   const {result: liveForms} = useApi<LiveTeamForm[]>("/api/fixtures/live/form", 60000);
   // Una consulta por toda la jornada: los eventos se leen de PostgreSQL.
   // Ninguna visita a la página consume una llamada adicional a API-Football.
   const {result: liveIncidents} = useApi<LiveIncidentSnapshot[]>(
-    "/api/fixtures/live/incidents", 15000);
+    "/api/fixtures/live/incidents", DISPLAY_REFRESH_MS);
   const incidentsByFixture = new Map(
     (liveIncidents?.data || []).map(row => [row.fixture_id, row]));
   const oddsByFixture = new Map((liveOdds?.data || []).map(row => [row.fixture_id, row]));
@@ -683,6 +691,7 @@ function FixturesView({
     inPlay = matches.filter((m) => LIVE.has(m.status)),
     spotlight = selectSpotlight(focusCandidates?.data?.live || inPlay,
       focusCandidates?.data?.upcoming || []),
+    interMiamiFocus = spotlight && isInterMiamiMatch(spotlight) ? spotlight : undefined,
     // Este orden es editorial (torneos y popularidad aproximada), no
     // una estimación de ventas ni una medición de audiencia.
     highlighted = live && !league && page === 0
@@ -732,6 +741,11 @@ function FixturesView({
           {!league && <a class="f1-home-mobile-link" href={link("/sport/f1")}>
             <SportNavLogo slug="f1" fallback="F1"/> F1 · Posiciones, fotos y campeones históricos <span aria-hidden="true">↗</span>
           </a>}
+          {!league && interMiamiFocus && LIVE.has(interMiamiFocus.status) && <section
+            class="inter-miami-live-focus" aria-label="Inter Miami destacado en vivo">
+            <Focus match={interMiamiFocus} tz={tz}/>
+            <MessiGoalTracker match={interMiamiFocus}/>
+          </section>}
           <DatePicker day={day} setDay={setDay} tz={tz} />
           <div class="match-controls">
             <div class="segmented">
@@ -828,7 +842,8 @@ function FixturesView({
           <Updated meta={result?.meta} />
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
-          {spotlight && <Focus match={spotlight} tz={tz} />}
+          {spotlight && !(interMiamiFocus && LIVE.has(interMiamiFocus.status))
+            && <Focus match={spotlight} tz={tz} />}
           {!league && <a class="f1-home-feature panel" href={link("/sport/f1")}
             aria-label="Abrir Fórmula 1, campeonato 2026 y campeones históricos">
             <span class="f1-home-icon" aria-hidden="true"><SportNavLogo slug="f1" fallback="F1"/></span>
@@ -908,7 +923,13 @@ function TableView({ league }: { league: League }) {
     `/api/leagues/${league.id}/standings?season=${season}`,
     DISPLAY_REFRESH_MS,
   );
-  const groups = [...new Set(result?.data.map((r) => r.group) || [])];
+  // Prioritize clearly identified Clausura groups; never rename Apertura data.
+  const groups = [...new Set(result?.data.map((r) => r.group) || [])]
+    .sort((a,b)=>league.id===128 && season===2026
+      ? Number(/clausura/i.test(b))-Number(/clausura/i.test(a))
+        || Number(/apertura/i.test(a))-Number(/apertura/i.test(b))
+        || a.localeCompare(b,"es")
+      : a.localeCompare(b,"es"));
   const ascensoAverage = lowerLeagueCode(league);
   return (
     <>
@@ -918,6 +939,10 @@ function TableView({ league }: { league: League }) {
         season={season}
         setSeason={setSeason}
       />
+      {league.id===128 && season===2026 && <p class="coverage-notice" role="note">
+        <strong>Torneo Clausura 2026.</strong> Se muestran primero las zonas identificadas como Clausura
+        por el proveedor. Si el proveedor no especifica la fase, no se puede atribuirle una etapa con certeza.
+      </p>}
       {league.id===128 && <a class="argentina-cup-zone-link" href={link("/annual/128")}>
         <span>🏆 Libertadores y Sudamericana · ver tabla anual 2026</span>
         <small>Las copas no se asignan por la Zona A/B del Clausura. Ver las posiciones orientativas de la tabla anual.</small>
