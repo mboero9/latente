@@ -72,3 +72,21 @@ def test_rugby_and_extended_sports_have_live_previous_future_views():
     assert '"live":sorted(live.values()' in backend
     assert '"recent":sorted(recent.values()' in backend
     assert '"games":sorted(games.values()' in backend
+
+
+def test_nfl_default_week_recovers_matches_missing_in_day_probes(monkeypatch):
+    public_sports._CACHE.clear()
+    seen=[]
+    def provider(url,params=None):
+        seen.append(params)
+        if "dates" not in params:
+            return FIXTURE
+        raise httpx.ConnectError("date feed unavailable")
+    monkeypatch.setattr(espn_scores,"_get",provider)
+    monkeypatch.setattr(us_features,"upcoming_games",
+        lambda sport:{"games":[],"recent":[]})
+    response=espn_scores.us_scoreboard("nfl","2026-10-18")
+    assert seen[0]=={"limit":250}
+    assert response["available"]
+    assert response["games"][0]["id"]=="verified-1"
+    assert response["games"][0]["away_score"]==2
