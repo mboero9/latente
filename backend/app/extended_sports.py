@@ -25,6 +25,7 @@ def upcoming_and_team_media(sport,now=None):
     first_date=now-timedelta(days=14)
     games={}
     recent={}
+    live={}
     teams={}
     if sport in ("handball","volleyball"):
         with session_scope() as db:
@@ -62,15 +63,45 @@ def upcoming_and_team_media(sport,now=None):
                     "away_score":row.get("away_score"),
                     "league":row.get("league") or "Competición",
                     "status":status or "Programado"}
-                if dt>=now and not full_time and not any(token in status.lower()
-                    for token in ("live","in progress","playing","1h","2h")):
+                is_live=any(token in status.lower()
+                    for token in ("live","in progress","playing","1h","2h","halftime"))
+                if is_live:
+                    live[key]=event
+                elif dt>=now and not full_time:
                     games[key]=event
                 elif dt<now and full_time:
                     recent[key]=event
+    if sport=="cricket":
+        # CricketData /currentMatches is an existing, cached live/recent
+        # source. It is not a verified future fixtures service.
+        from .public_sports import cricket
+        try:
+            feed=cricket("ipl")
+            for item in feed.get("matches") or []:
+                pair=item.get("teams") or []
+                if len(pair)<2:continue
+                stamp=str(item.get("date") or "")
+                try:
+                    dt=datetime.fromisoformat(stamp.replace("Z","+00:00"))
+                except (ValueError,TypeError):continue
+                if dt.tzinfo is None:dt=dt.replace(tzinfo=timezone.utc)
+                key=str(item.get("id") or item.get("name") or stamp)
+                status=str(item.get("status") or "Estado no informado")
+                row={"id":key,"date":dt.isoformat(),"home":pair[0],"away":pair[1],
+                    "home_logo":None,"away_logo":None,"home_score":None,"away_score":None,
+                    "league":item.get("match_type") or "Cricket","status":status}
+                done=any(w in status.casefold() for w in ("won","result","finished","completed"))
+                if done:
+                    recent[key]=row
+                elif dt.date()==now.date():
+                    live[key]=row
+        except (ValueError,TypeError,KeyError):
+            pass
     return {"sport":sport,"games":sorted(games.values(),key=lambda g:g["date"])[:35],
             "teams":list(teams.values())[:40],
             "recent":sorted(recent.values(),key=lambda g:g["date"],reverse=True)[:20],
-            "available":bool(games),
+            "live":sorted(live.values(),key=lambda g:g["date"])[:20],
+            "available":bool(games or recent or live),
             "source":"API-Sports · snapshots importados en PostgreSQL"
                      if sport!="cricket" else "CricketData · sin calendario futuro verificado",
             "message":("Cricket: no hay calendario futuro verificado en el proveedor conectado."
