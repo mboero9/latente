@@ -21,13 +21,15 @@ const SPORT_LOGOS: Record<string,{file:string;kind:"shield"|"wide"|"tall";label:
 
 export function SportNavLogo({slug,fallback}:{slug:string;fallback:string}) {
   const [failed,setFailed]=useState(false);
+  const [mlsBackup,setMlsBackup]=useState(false);
   const item=SPORT_LOGOS[slug];
   if(!item||failed) return <span class="sport-nav-pictogram" aria-hidden="true">{fallback}</span>;
-  // Wikimedia Special:FilePath is an explicitly verified filename lookup.
-  // No guessed CDN hashes; keep small logos lazy and source-hosted.
-  const url=`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(item.file)}`;
+  // Same MLS crest as the provider's league table, with verified Commons fallback.
+  const commons=`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(item.file)}`;
+  const url=slug==="mls"&&!mlsBackup
+    ? "https://media.api-sports.io/football/leagues/253.png" : commons;
   return <img class={`sport-nav-logo sport-nav-logo--${item.kind}`}
     src={url} alt="" title={item.label} width="26" height="24"
     loading="lazy" decoding="async" referrerPolicy="no-referrer"
-    onError={()=>setFailed(true)}/>;
+    onError={()=>{if(slug==="mls"&&!mlsBackup)setMlsBackup(true);else setFailed(true);}}/>;
 }
