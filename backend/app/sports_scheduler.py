@@ -173,7 +173,13 @@ def due_jobs(today=None):
         # pasadas y futuras que el plan gratuito realmente permita consultar.
         # Para F1, /races?season=AAAA devuelve el calendario anual: basta un
         # único snapshot por temporada, no 15 consultas idénticas.
-        offsets = (0,) if sport == "f1" else (0, -1, 1, -2, 2)
+        # Sample future matchdays for handball and volleyball so the 28-day
+        # panel can gain actual events without increasing the 20-call/day cap.
+        # These are real API queries when due, never synthesized fixtures.
+        offsets = ((0,) if sport == "f1" else
+                   (0, -1, 1, -2, 2, 7, 14, 21)
+                   if sport in {"handball","volleyball"} else
+                   (0, -1, 1, -2, 2))
         for offset in offsets:
             target = today + timedelta(days=offset)
             jobs.append((sport, "games", target.isoformat(), target))
