@@ -15,14 +15,16 @@ const DEMONYMS:Record<string,string>={
   "swedish":"Suecia","belgian":"Bélgica","south african":"Sudáfrica",
   "swiss":"Suiza","mexican":"México","japanese":"Japón",
 };
-export function F1Champions() {
+export function F1Champions({compact=false}:{compact?:boolean}) {
  const [type,setType]=useState<"drivers"|"constructors">("drivers");
  const [all,setAll]=useState(false);
  const {result,loading,error,retry}=useApi<History>("/api/f1/champions",86400000);
  const data=result?.data;
  const entries=type==="drivers"?data?.drivers||[]:data?.constructors||[];
- const visible=all?entries:entries.slice(0,15);
- return <section id="f1-historicos" class="f1-champions">
+ const limit=compact?8:15;
+ const visible=all?entries:entries.slice(0,limit);
+ return <section id={compact?"f1-home-historicos":"f1-historicos"}
+  class={compact?"f1-champions f1-champions-compact panel":"f1-champions"}>
   <div class="view-heading">
    <div><span class="eyebrow">ARCHIVO · FÓRMULA 1</span>
     <h2>🏆 Campeones históricos de F1</h2>
@@ -57,8 +59,8 @@ export function F1Champions() {
        </tr>;
       })}</tbody>
     </table></div>
-    {entries.length>15&&<button class="f1-more-champions" type="button"
-      onClick={()=>setAll(!all)}>{all?"Mostrar los últimos 15":
+    {entries.length>limit&&<button class="f1-more-champions" type="button"
+      onClick={()=>setAll(!all)}>{all?`Mostrar los últimos ${limit}`:
       `Ver todos los campeones (${entries.length})`}</button>}
    </>}
   <p class="updated">Los logotipos actuales solo se muestran cuando existe una
