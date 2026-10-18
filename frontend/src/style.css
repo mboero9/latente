@@ -4413,3 +4413,30 @@
    .historic-national-number{font-size:.85rem;}
  }
 }
+
+@layer components {
+ .historic-recent-champions{display:grid;gap:9px;min-width:0;}
+ .historic-recent-champions h3{font-size:.95rem;}
+ .historic-recent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+   gap:8px;min-width:0;}
+ .historic-recent-item{display:grid;grid-template-columns:29px minmax(0,1fr);
+   gap:5px 8px;align-items:center;min-width:0;padding:10px;
+   border:1px solid var(--line);border-radius:9px;background:var(--surface);}
+ .historic-recent-item>span:first-child{grid-column:1/-1;color:var(--muted);
+   font-size:.73rem;font-weight:700;}
+ .historic-recent-item>.historic-club-crest{width:29px;height:29px;min-width:29px;}
+ .historic-recent-item>strong{min-width:0;font-size:.8rem;line-height:1.3;
+   overflow-wrap:break-word;}
+}
+@layer responsive {
+ @media(max-width:760px){
+  .historic-recent-grid{grid-template-columns:minmax(0,1fr);}
+  .historic-recent-item{grid-template-columns:29px minmax(0,1fr) auto;}
+  .historic-recent-item>span:first-child{grid-column:auto;grid-row:1;}
+  .historic-recent-item>.historic-club-crest{grid-column:2;grid-row:1;}
+  .historic-recent-item>strong{grid-column:3;grid-row:1;text-align:right;}
+ }
+ @media(min-width:761px) and (max-width:1080px){
+  .historic-recent-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+ }
+}
