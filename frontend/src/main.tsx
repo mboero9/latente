@@ -30,6 +30,7 @@ import { PromediosPage } from "./argentina-promedios";
 import { argentinePositionZone, ZoneTag, ZoneLegend } from "./argentina-table-zones";
 import { lowerLeagueCode, LowerLeaguePromedios } from "./lower-league-promedios";
 import { ArgentinaAnnual } from "./argentina-annual";
+import { F1Champions } from "./f1-champions";
 import { ArgentinaAlltime } from "./reference-sports";
 import { FootballAnalytics } from "./football-analytics";
 import { sports, SportPage, HistoryPage } from "./other-sports";
@@ -729,7 +730,7 @@ function FixturesView({
               </a>)}
           </nav>}
           {!league && <a class="f1-home-mobile-link" href={link("/sport/f1")}>
-            🏎️ F1 · Posiciones, fotos y campeones históricos <span aria-hidden="true">↗</span>
+            <SportNavLogo slug="f1" fallback="F1"/> F1 · Posiciones, fotos y campeones históricos <span aria-hidden="true">↗</span>
           </a>}
           <DatePicker day={day} setDay={setDay} tz={tz} />
           <div class="match-controls">
@@ -830,7 +831,7 @@ function FixturesView({
           {spotlight && <Focus match={spotlight} tz={tz} />}
           {!league && <a class="f1-home-feature panel" href={link("/sport/f1")}
             aria-label="Abrir Fórmula 1, campeonato 2026 y campeones históricos">
-            <span class="f1-home-icon" aria-hidden="true">🏎️</span>
+            <span class="f1-home-icon" aria-hidden="true"><SportNavLogo slug="f1" fallback="F1"/></span>
             <span class="f1-home-copy">
               <span class="eyebrow">LATENTE · AUTOMOVILISMO</span>
               <strong>Fórmula 1 · Pilotos y constructores</strong>
@@ -841,6 +842,7 @@ function FixturesView({
           <MiniTable league={league || leagues.find(l => l.id === 128) || leagues.find(l => l.country === "Argentina" && l.kind?.toLowerCase() === "league") || leagues[0]} />
           {!league && <AdPlacement placement="side" />}
           {!league && <RugbyHomeTables/>}
+          {!league && <F1Champions compact/>}
           {!league && (
             <div class="home-historics" aria-label="Tablas históricas del fútbol">
               <div class="view-heading home-historics-heading">
@@ -916,6 +918,10 @@ function TableView({ league }: { league: League }) {
         season={season}
         setSeason={setSeason}
       />
+      {league.id===128 && <a class="argentina-cup-zone-link" href={link("/annual/128")}>
+        <span>🏆 Libertadores y Sudamericana · ver tabla anual 2026</span>
+        <small>Las copas no se asignan por la Zona A/B del Clausura. Ver las posiciones orientativas de la tabla anual.</small>
+      </a>}
       {ascensoAverage && <a class="ascenso-promedios-quick-link" href={link(`/promedios/${league.id}`)}>
         <span>📊 Ver promedios PTS/PJ</span>
         <small>{ascensoAverage==="d"
@@ -1028,6 +1034,9 @@ function TableView({ league }: { league: League }) {
           : ""}G/E/P: ganados, empatados y perdidos ·
         GF/GC: goles a favor y en contra · DIF: diferencia.
       </p>
+      {league.id===128 && season===2026 && <div class="argentina-annual-inline">
+        <ArgentinaAnnual/>
+      </div>}
       <Updated meta={result?.meta} />
     </>
   );
