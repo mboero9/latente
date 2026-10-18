@@ -34,6 +34,7 @@ import { ArgentinaAlltime } from "./reference-sports";
 import { FootballAnalytics } from "./football-analytics";
 import { sports, SportPage, HistoryPage } from "./other-sports";
 import { NavRail } from "./nav-rail";
+import { sidebarLeagueSections } from "./sidebar-featured-leagues";
 import { SportNavLogo } from "./sport-nav-logo";
 // Only the HEADER order changes. Keep the sport catalog and its routes intact.
 // Editorial prominence is not claimed to be a measured global audience ranking.
@@ -1648,41 +1649,32 @@ function App() {
             <Icon name="calendar" />
             Todos los partidos
           </a>
-          {["Argentina", "Internacional"].map((group) => (
-            <div class="league-nav-group">
-              <h2>{group}</h2>
-              {leagues
-                .filter(
-                  (l) =>
-                    (group === "Argentina"
-                      ? l.country === "Argentina"
-                      : l.country !== "Argentina") &&
-                    `${l.name} ${cn(l.country)}`.toLowerCase().includes(leagueSearch.toLowerCase()),
-                )
-                .sort((a,b)=>leaguePriority(a.id)-leaguePriority(b.id)||
-                  a.name.localeCompare(b.name,"es"))
-                .slice(0, leagueSearch ? 30 : 12)
-                .map((l) => (
-                  <div class="league-nav-item" key={l.id}>
-                    <a
-                      class={l.id === id && isLeagueView ? "selected" : ""}
-                      href={link(`/league/${l.id}`)}
-                    >
-                      <LeagueLogo league={l} />
-                      <span>{argentinaLeagueName(l)}</span>
-                    </a>
-                    {lowerLeagueCode(l) && <a class="league-nav-average"
-                      href={link(`/promedios/${l.id}`)}
-                      aria-label={`Promedios de puntos por partido: ${l.name}`}
-                      title={lowerLeagueCode(l)==="d"
-                        ? "PTS/PJ · Primera D histórica (hasta 2023)"
-                        : "PTS/PJ · Promedios estadísticos (no oficiales de descenso)"}>
-                      PTS/PJ
-                    </a>}
-                  </div>
-                ))}
+          {sidebarLeagueSections(leagues,leagueSearch).map((section) => (
+            <div class="league-nav-group" key={section.title}>
+              <h2>{section.title}</h2>
+              {section.items.map(({league:l,label}) => (
+                <div class="league-nav-item" key={l.id}>
+                  <a class={l.id === id && isLeagueView ? "selected" : ""}
+                    href={link(`/league/${l.id}`)}
+                    title={`${l.name} · ${cn(l.country)}`}>
+                    <LeagueLogo league={l} />
+                    <span class="featured-league-name">{l.id===128
+                      ? argentinaLeagueName(l) : label}</span>
+                  </a>
+                  {lowerLeagueCode(l) && <a class="league-nav-average"
+                    href={link(`/promedios/${l.id}`)}
+                    aria-label={`Promedios de puntos por partido: ${l.name}`}
+                    title={lowerLeagueCode(l)==="d"
+                      ? "PTS/PJ · Primera D histórica (hasta 2023)"
+                      : "PTS/PJ · Promedios estadísticos (no oficiales de descenso)"}>
+                    PTS/PJ
+                  </a>}
+                </div>
+              ))}
             </div>
           ))}
+          {leagueSearch.trim() && !sidebarLeagueSections(leagues,leagueSearch).length &&
+            <p class="sidebar-no-results" role="status">No hay ligas con ese nombre en el catálogo disponible.</p>}
           <a class="panel-link" href={link("/leagues")}>
             Explorar todas las ligas ({leagues.length})
           </a>
