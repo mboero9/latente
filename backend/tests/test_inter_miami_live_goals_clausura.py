@@ -35,7 +35,9 @@ def test_messi_goal_tracker_protects_official_totals_from_double_counting():
 
 def test_clausura_2026_first_and_inter_miami_live_spotlight_at_top():
     main=read("frontend/src/main.tsx")
-    assert 'Number(/clausura/i.test(b))-Number(/clausura/i.test(a))' in main
+    assert 'key:"clausura",title:"Torneo Clausura 2026 · actual"' in main
+    assert 'key:"apertura",title:"Torneo Apertura 2026 · archivo"' in main
+    assert main.index('key:"clausura"') < main.index('key:"apertura"')
     assert 'argentinaLeagueName(league)' in main
     assert 'Torneo Clausura 2026.' in main
     assert 'name==="inter miami" || name.startsWith("inter miami ")' in main
