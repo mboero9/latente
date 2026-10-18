@@ -64,12 +64,17 @@ class Channel:
     kind: str  # organizer (official) or broadcaster
     priority: int = 0
 
-# Existing sources are retained. Do not invent official channel IDs.
-# An organizer feed is prioritized only for its own league.
+# The previous guessed IDs returned HTTP 404 on Railway (18 Oct 2026);
+# retire them. The three IDs below are traceable to public channel profiles:
+# MLS via feedspot -> youtube.com/channel/UCSZbXT5TLLW_i-5W8FZpFsg
+# UEFA via Wikidata Q35572 -> youtube.com/channel/UCyGa1YEx9ST66rYrJTGIKOw
+# ESPN Brasil via SpeakRJ channel profile -> UCw5-xj3AKqEizC7MvHaIPqA
+# An organizational channel is allowed only for its own competitions.
 CHANNELS = (
-    Channel("UCG5qGWdu8nIRZqJ_GgDwQ-w", "Premier League", frozenset({39}), "organizer"),
-    Channel("UCooTLkxcpnTNx6vfOovfBFA", "FOX Soccer", frozenset({253,262}), "broadcaster"),
-    Channel("UC08mnbiC4FykqpHqbEWgFcg", "ESPN Deportes", frozenset(), "broadcaster"),
+    Channel("UCSZbXT5TLLW_i-5W8FZpFsg", "Major League Soccer", frozenset({253}), "organizer"),
+    Channel("UCyGa1YEx9ST66rYrJTGIKOw", "UEFA", frozenset({2,3,848,4}), "organizer"),
+    Channel("UCw5-xj3AKqEizC7MvHaIPqA", "ESPN Brasil",
+            frozenset({13,11,39,140,135,71,72}), "broadcaster"),
 )
 
 def configured_channels():
