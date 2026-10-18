@@ -113,18 +113,22 @@ def read_rugby_games(now):
     """Uses the already-imported snapshot store; no new rugby quota."""
     year=str(now.year)
     with session_scope() as db:
-        snapshots=list(db.scalars(select(SportSnapshot).where(
-            SportSnapshot.sport=="rugby",
-            SportSnapshot.dataset.in_(RUGBY_DATASETS),
-        ).order_by(SportSnapshot.updated_at.desc()).limit(180)))
+        # SQLAlchemy expires mapped rows after transaction commit. Copy the
+        # minimal immutable fields while the session is still open; otherwise
+        # read_rugby_games() raises DetachedInstanceError on the first row.
+        records=[(row.ref,row.data) for row in db.scalars(
+            select(SportSnapshot).where(
+                SportSnapshot.sport=="rugby",
+                SportSnapshot.dataset.in_(RUGBY_DATASETS),
+            ).order_by(SportSnapshot.updated_at.desc()).limit(180))]
     matches={}
-    for snapshot in snapshots:
-        if not isinstance(snapshot.data,list) or not snapshot.ref.endswith(":"+year):
+    for ref,data in records:
+        if not isinstance(data,list) or not ref.endswith(":"+year):
             continue
-        slug=snapshot.ref.split(":",1)[0]
+        slug=ref.split(":",1)[0]
         if slug not in RUGBY_PRIORITY:
             continue
-        for g in snapshot.data:
+        for g in data:
             if not isinstance(g,dict) or not g.get("id") or not rugby_done(g):
                 continue
             ident=str(g["id"])
