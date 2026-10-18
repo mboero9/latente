@@ -293,19 +293,29 @@ def fixtures(
         # initial batch could omit Argentina, major Europe and the Americas.
         # This is an editorial schedule order, not an inferred audience metric.
         order={
-            128:0,130:1,129:2,13:3,11:4,131:5,132:6,
-            2:10,39:11,140:12,135:13,78:14,61:15,3:16,848:17,
-            94:18,88:19,203:20,45:21,144:22,141:23,
+            # Argentina Primera A, then Europe's premier domestic leagues.
+            128:0,39:1,140:2,135:3,78:4,61:5,94:6,88:7,
+            179:8,144:9,203:10,
+            # Major continental cups, MLS/Americas and remaining divisions.
+            2:20,13:21,11:22,3:23,848:24,130:25,1:26,4:27,9:28,
             253:30,71:31,262:32,72:33,239:34,265:35,268:36,
-            242:37,281:38,250:39,1:40,4:41,9:42,
+            242:37,281:38,250:39,
+            129:50,131:51,132:52,133:53,134:54,45:55,141:56,
         }
+        first_divisions=(128,39,140,135,78,61,94,88,179,144,203)
         rank=case(order,value=Fixture.league_id,else_=100)
-        # Active fixtures come FIRST even in 'Todos'. The major leagues are
-        # then ranked editorially before pagination, followed by remaining
-        # games and their original kickoffs. Pure PostgreSQL, no API calls.
-        live_first=case((Fixture.status.in_(LIVE),0),else_=1)
+        # Applies before LIMIT/OFFSET to both En vivo and Partidos:
+        # live first-division > other first-division > other live > remaining.
+        # Data comes from existing PostgreSQL rows, not new provider calls.
+        top_flight=Fixture.league_id.in_(first_divisions)
+        priority_bucket=case(
+            (top_flight & Fixture.status.in_(LIVE),0),
+            (top_flight,1),
+            (Fixture.status.in_(LIVE),2),
+            else_=3,
+        )
         rows = list(
-            s.scalars(q.order_by(live_first,rank,Fixture.kickoff,Fixture.id)
+            s.scalars(q.order_by(priority_bucket,rank,Fixture.kickoff,Fixture.id)
                      .offset(offset).limit(limit))
         )
         return {
@@ -318,8 +328,8 @@ def fixtures(
 # El orden del feed se usa solo para recuperar candidatos; la selección final
 # considera clubes conocidos, estado y competición desde el frontend.
 FOCUS_LEAGUE_ORDER = (
-    253, 128, 13, 11, 2, 39, 140, 135, 78, 61, 3, 1,
-    71, 4, 9, 45, 129, 130, 262,
+    128,39,140,135,78,61,94,88,179,144,203,
+    2,13,11,3,848,130,253,71,262,1,4,9,45,129,
 )
 
 
