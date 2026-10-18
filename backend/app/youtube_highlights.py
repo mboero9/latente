@@ -30,6 +30,13 @@ CHANNELS=(
     ("UCooTLkxcpnTNx6vfOovfBFA","FOX Soccer",frozenset({253,262})),
 )
 FINISHED=frozenset({"FT","AET","PEN"})
+# Restrict lookups to important Argentine, MLS, European and American
+# competitions. There can be thousands of global matches in eight days;
+# a raw limit(450) would silently hide the matches we prioritize.
+PRIORITY_LEAGUES=frozenset({
+    128,129,130,13,11,253,39,140,135,78,61,2,3,848,94,88,
+    71,72,239,265,268,242,281,250,262,4,9,45,
+})
 HIGHLIGHT_WORDS=re.compile(
     r"\b(highlights?|resumen(?:es)?|goles|goals|todos los goles|"
     r"all goals|match highlights|full highlights|mejores momentos)\b", re.I,
@@ -99,6 +106,7 @@ def sync_bounded(now,fetch=None):
     with session_scope() as db:
         fixtures=list(db.scalars(select(Fixture).where(
             Fixture.source=="api",Fixture.status.in_(FINISHED),
+            Fixture.league_id.in_(PRIORITY_LEAGUES),
             Fixture.kickoff>=now-timedelta(days=8),Fixture.kickoff<=now
         ).order_by(Fixture.kickoff.desc()).limit(450)))
         # ORM instances expire at transaction commit; extract safe immutable
