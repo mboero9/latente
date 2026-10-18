@@ -4191,3 +4191,80 @@
   .f1-gallery-info{padding:7px;}
  }
 }
+
+/* NBA + NFL: photos, next dates, champions and phone-first standings. */
+@layer components {
+ .us-standings-mobile{display:none;}
+ .us-feature-section{display:grid;gap:12px;min-width:0;max-width:100%;
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:clamp(12px,2.5vw,20px);margin:8px 0;}
+ .us-feature-heading{display:grid;gap:3px;min-width:0;}
+ .us-feature-heading h2{font-size:clamp(1.03rem,2.4vw,1.28rem);margin:0;}
+ .us-feature-heading small{font-size:.72rem;color:var(--muted);}
+ .us-photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,136px),1fr));
+    gap:9px;min-width:0;}
+ .us-photo-card{min-width:0;overflow:hidden;display:grid;grid-template-rows:126px auto;
+    background:var(--soft);border:1px solid var(--line);border-radius:9px;}
+ .us-athlete-photo{width:100%;height:100%;display:flex;align-items:end;justify-content:center;
+    background:var(--surface);color:var(--green);font-weight:800;font-size:1.35rem;
+    border-bottom:1px solid var(--line);}
+ .us-athlete-photo>img{width:100%;height:100%;object-fit:contain;object-position:center bottom;}
+ .us-photo-card>div{display:grid;gap:5px;padding:9px;min-width:0;}
+ .us-photo-card strong{font-size:.78rem;line-height:1.3;overflow-wrap:anywhere;}
+ .us-photo-card small{font-size:.69rem;color:var(--muted);overflow-wrap:anywhere;}
+ .us-feature-more{justify-self:center;border:1px solid var(--line);padding:9px 14px;
+    color:var(--green);font-size:.8rem;font-weight:800;background:var(--surface);border-radius:8px;}
+ .us-champion-list,.us-upcoming-list{display:grid;gap:8px;min-width:0;}
+ .us-champion-card{display:grid;grid-template-columns:42px 34px minmax(0,1fr);
+    align-items:center;gap:10px;padding:10px;border:1px solid var(--line);
+    border-radius:10px;min-width:0;}
+ .us-champion-year{font-size:.85rem;font-variant-numeric:tabular-nums;color:var(--green);}
+ .us-champion-copy{display:grid;gap:4px;min-width:0;}
+ .us-champion-copy strong{font-size:.84rem;overflow-wrap:anywhere;}
+ .us-champion-copy small{font-size:.69rem;color:var(--muted);line-height:1.35;}
+ .us-upcoming-game{display:grid;gap:7px;padding:11px;border:1px solid var(--line);
+    border-radius:9px;min-width:0;}
+ .us-game-when{font-size:.75rem;font-weight:750;color:var(--green);}
+ .us-game-match{display:grid;grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr);
+    gap:8px;align-items:center;min-width:0;}
+ .us-game-match>span{display:flex;align-items:center;min-width:0;gap:6px;}
+ .us-game-match>span:last-child{justify-content:flex-end;text-align:right;}
+ .us-game-match>small{font-size:.74rem;text-align:center;color:var(--muted);}
+ .us-game-match strong{font-size:.8rem;line-height:1.3;overflow-wrap:break-word;min-width:0;}
+ .us-game-match .team-mark,.us-champion-card .team-mark{flex:0 0 30px;width:30px;height:30px;}
+ .us-feature-section .updated{font-size:.7rem;line-height:1.4;}
+ .us-feature-section .updated a{color:var(--green);text-decoration:underline;}
+ .us-standings-desktop{overflow-x:auto;max-width:100%;}
+}
+@layer responsive {
+ @media(max-width:760px){
+  .us-standings-desktop{display:none;}
+  .us-standings-mobile{display:grid;gap:7px;min-width:0;}
+  .us-standing-card{display:grid;grid-template-columns:22px 34px minmax(0,1fr) 62px;
+     gap:8px;align-items:center;min-width:0;padding:10px 8px;
+     background:var(--surface);border:1px solid var(--line);border-radius:9px;}
+  .us-standing-rank{font-size:.8rem;font-weight:800;color:var(--muted);}
+  .us-standing-card>.team-mark{width:32px;height:32px;min-width:32px;}
+  .us-standing-name{min-width:0;display:grid;gap:4px;}
+  .us-standing-name strong{font-size:.79rem;line-height:1.3;overflow-wrap:break-word;}
+  .us-standing-name small{font-size:.68rem;color:var(--muted);}
+  .us-standing-record{display:grid;gap:4px;text-align:right;}
+  .us-standing-record strong{font-size:.91rem;color:var(--green);}
+  .us-standing-record small{font-size:.63rem;color:var(--muted);}
+  .us-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  .us-photo-card{grid-template-rows:115px auto;}
+  .us-feature-section{padding:12px;max-width:100%;}
+  .us-champion-card{grid-template-columns:40px 30px minmax(0,1fr);gap:7px;padding:9px;}
+  .us-game-match{gap:5px;}
+  .us-game-match strong{font-size:.73rem;}
+  .us-game-match .team-mark{flex-basis:25px;width:25px;height:25px;}
+ }
+ @media(max-width:360px){
+  .us-standing-card{grid-template-columns:18px 29px minmax(0,1fr) 52px;gap:5px;padding:8px 6px;}
+  .us-standing-name strong{font-size:.74rem;}
+  .us-standing-record strong{font-size:.78rem;}
+  .us-upcoming-game{padding:8px;}
+  .us-game-match .team-mark{display:none;}
+  .us-photo-card{grid-template-rows:100px auto;}
+ }
+}
