@@ -56,9 +56,9 @@ def test_compact_read_endpoint_uses_postgres_only():
 def test_live_view_prioritizes_clubs_and_shows_event_strip():
     view = (ROOT / "frontend/src/main.tsx").read_text(encoding="utf-8")
     strip = (ROOT / "frontend/src/live-incidents.tsx").read_text(encoding="utf-8")
-    assert "Destacados en vivo" in view
+    assert "En vivo · ligas principales" in view
     assert "focusPriority(b) - focusPriority(a)" in view
-    assert "highlightedIds = new Set" in view
+    assert "featuredIds = new Set(featuredLive.map(m=>m.id))" in view
     assert "live ? 300 : 150" in view
     assert '"/api/fixtures/live/incidents", DISPLAY_REFRESH_MS' in view
     assert "LiveIncidentStrip" in view
