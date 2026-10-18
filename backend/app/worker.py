@@ -502,6 +502,7 @@ def prioritize_recent_argentina_standings(s, now=None):
         if job.last_success and aware(job.last_success)>now-timedelta(minutes=10):
             continue
         job.next_run=now
+        job.message="postmatch"  # ephemeral queue hint; cleared after success
         scheduled.append(league_id)
     return sorted(set(scheduled))
 
@@ -530,6 +531,7 @@ def tick(client):
                     # When an Argentine match ends, refresh that table
                     # before slow historical jobs. Normal due/retry rules apply.
                     ((SyncJob.kind == "standings") &
+                     (SyncJob.message == "postmatch") &
                      SyncJob.params["league"].as_integer().in_((128,129,131,132,133)), -3),
                     (SyncJob.key == "scorers:253:2026", -2),
                     (SyncJob.key == "standings:128:2026", -1),
