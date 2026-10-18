@@ -928,13 +928,19 @@ function TableView({ league }: { league: League }) {
     `/api/leagues/${league.id}/standings?season=${season}`,
     DISPLAY_REFRESH_MS,
   );
-  // Prioritize clearly identified Clausura groups; never rename Apertura data.
+  // Current Clausura and prior Apertura need explicit ordering. A generic
+  // "Group A" without phase cannot be confirmed as current Clausura; disclose.
+  const argentina2026=league.id===128 && season===2026;
   const groups = [...new Set(result?.data.map((r) => r.group) || [])]
-    .sort((a,b)=>league.id===128 && season===2026
-      ? Number(/clausura/i.test(b))-Number(/clausura/i.test(a))
-        || Number(/apertura/i.test(a))-Number(/apertura/i.test(b))
-        || a.localeCompare(b,"es")
-      : a.localeCompare(b,"es"));
+    .sort((a,b)=>a.localeCompare(b,"es"));
+  const stages=argentina2026 ? [
+    {key:"clausura",title:"Torneo Clausura 2026 · actual",
+     groups:groups.filter(g=>!/apertura/i.test(g)),
+     official:"https://www.ligaprofesional.ar/torneo-clausura-mercado-libre-2026/"},
+    {key:"apertura",title:"Torneo Apertura 2026 · archivo",
+     groups:groups.filter(g=>/apertura/i.test(g)),
+     official:"https://www.ligaprofesional.ar/torneo-apertura-2026/"},
+  ] : [{key:"general",title:"",groups,official:""}];
   const ascensoAverage = lowerLeagueCode(league);
   return (
     <>
@@ -944,9 +950,11 @@ function TableView({ league }: { league: League }) {
         season={season}
         setSeason={setSeason}
       />
-      {league.id===128 && season===2026 && <p class="coverage-notice" role="note">
-        <strong>Torneo Clausura 2026.</strong> Se muestran primero las zonas identificadas como Clausura
-        por el proveedor. Si el proveedor no especifica la fase, no se puede atribuirle una etapa con certeza.
+      {argentina2026 && <p class="coverage-notice" role="note">
+        <strong>Clausura 2026 primero, Apertura 2026 debajo.</strong> La etapa se
+        distingue cuando está identificada por el proveedor. Si devuelve
+        solo «Grupo A/B», esa tabla se muestra con advertencia y no se
+        atribuye oficialmente al Clausura.
       </p>}
       {league.id===128 && <a class="argentina-cup-zone-link" href={link("/annual/128")}>
         <span>🏆 Libertadores y Sudamericana · ver tabla anual 2026</span>
@@ -966,9 +974,6 @@ function TableView({ league }: { league: League }) {
       )}
       {league.country==="Argentina" && result?.data.length ? <ZoneLegend
         note="Los colores indican zonas según el reglamento y la clasificación recibida; no implican ascensos, clasificación o descensos definitivos antes del cierre oficial."/> : null}
-      {league.id===128 && season===2026 && <div class="argentina-annual-inline">
-        <ArgentinaAnnual/>
-      </div>}
       {loading ? (
         <Loading />
       ) : !result?.data.length ? (
@@ -978,8 +983,23 @@ function TableView({ league }: { league: League }) {
             : "Puede tratarse de una copa eliminatoria o de datos pendientes de sincronización."}
         </Empty>
       ) : (
-        groups.map((group) => (
+        stages.map((stage) => (
+          <section class="argentina-standings-stage" key={stage.key}>
+            {argentina2026 && <div class="argentina-standings-stage-heading">
+              <h2>{stage.title}</h2>
+              <a href={stage.official} target="_blank" rel="noopener noreferrer">
+                Consultar Liga Profesional ↗
+              </a>
+            </div>}
+            {stage.groups.length===0 && argentina2026 && <p class="coverage-notice">
+              No hay posiciones de esta etapa identificadas por el proveedor.
+              Consultá la clasificación oficial de la Liga Profesional.
+            </p>}
+            {stage.groups.map((group) => (
           <article class="panel standings-panel">
+            {argentina2026 && !/clausura|apertura/i.test(group) &&
+              <p class="coverage-notice">Etapa no identificada por la fuente:
+                las posiciones de este grupo requieren verificación en LPF.</p>}
             <div class="panel-top">
               <h2>{group}</h2>
               <span>{season}</span>
@@ -1059,8 +1079,13 @@ function TableView({ league }: { league: League }) {
               </table>
             </div>
           </article>
+            ))}
+          </section>
         ))
       )}
+      {argentina2026 && <div class="argentina-annual-inline">
+        <ArgentinaAnnual/>
+      </div>}
       <p class="table-key">
         PTS: puntos · PJ: jugados · {ascensoAverage
           ? "PTS/PJ: puntos por partido, estadística informativa (no determina descensos) · "
