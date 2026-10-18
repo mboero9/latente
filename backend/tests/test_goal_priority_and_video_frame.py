@@ -17,12 +17,15 @@ def test_match_highlights_are_postmatch_privacy_first_and_source_backed():
     main=source("frontend/src/main.tsx")
     api=source("backend/app/main.py")
     worker=source("backend/app/worker.py")
-    assert '<MatchYoutubeHighlights match={m}/>' in main
+    assert '<MatchMediaTabs key={m.id} match={m}/>' in main
+    assert '<MatchYoutubeHighlights match={match}/>' in source("frontend/src/match-media-tabs.tsx")
     assert '<PriorityGoals' in main
     assert 'new Set(["FT","AET","PEN"])' in ui
     assert 'VIDEO_ID.test(video.video_id)' in ui
     assert 'youtube-nocookie.com/embed/' in ui
     assert 'onClick={()=>setPlaying(true)}' in ui
+    assert 'https://i.ytimg.com/vi/' in ui
+    assert 'mode="summary"' in source("frontend/src/match-media-tabs.tsx")
     assert '@app.get("/api/fixtures/{fixture_id}/highlights")' in api
     assert 'sync_once as sync_youtube' in worker
     assert 'client.get(url,params={"channel_id":channel_id})' in source("backend/app/youtube_highlights.py")

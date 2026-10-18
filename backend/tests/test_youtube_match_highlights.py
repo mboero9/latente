@@ -13,7 +13,7 @@ def test_reject_generic_or_wrong_pair_even_on_authorized_channel():
 
 def test_only_after_finished_match_no_old_video():
     now=datetime(2026,10,17,22,tzinfo=timezone.utc)
-    fixture=SimpleNamespace(status="FT",kickoff=now)
+    fixture=SimpleNamespace(status="FT",kickoff=now,league_id=253)
     video={"title":"Inter Miami - Atlanta United | RESUMEN y goles","published_at":now+timedelta(hours=3)}
     assert fit(video,fixture,"Inter Miami","Atlanta United")
     fixture.status="1H"

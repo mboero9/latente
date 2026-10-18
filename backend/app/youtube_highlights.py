@@ -30,6 +30,7 @@ YT = "{http://www.youtube.com/xml/schemas/2015}"
 FINISHED = frozenset({"FT", "AET", "PEN"})
 PRIORITY_LEAGUES = frozenset({
     128, 129, 130, 134, 13, 11, 253, 39, 140, 135, 78, 61, 2, 3,
+    1, 16,
     848, 94, 88, 71, 72, 239, 265, 268, 242, 281, 250, 262, 4, 9, 45,
 })
 ARGENTINA = frozenset({128, 129, 130, 134})
