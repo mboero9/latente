@@ -7,8 +7,9 @@ type Archive={available:boolean;rows:Winner[];through:number;source:string;messa
 type Athlete={id:string;name:string;team:string;photo:string;position:string;jersey:string};
 type Gallery={available:boolean;athletes:Athlete[];source:string;partial:boolean;message?:string};
 type Game={id:string;date:string;home:string;away:string;home_logo?:string|null;
- away_logo?:string|null;status:string;completed:boolean};
-type Upcoming={available:boolean;games:Game[];partial:boolean;provider:string;
+ away_logo?:string|null;status:string;completed:boolean;
+ home_score?:number|null;away_score?:number|null};
+type Upcoming={available:boolean;games:Game[];recent?:Game[];partial:boolean;provider:string;recent_message?:string;
  message?:string;updated_at?:string};
 const label=(sport:string)=>({nba:"NBA",nfl:"NFL",mlb:"MLB",nhl:"NHL",wnba:"WNBA"} as Record<string,string>)[sport]||sport.toUpperCase();
 type USSport="nba"|"nfl"|"mlb"|"nhl"|"wnba";
@@ -110,6 +111,25 @@ export function USUpcomingGames({sport}:{sport:USSport}){
      onClick={()=>setExpanded(!expanded)}>
        {expanded?"Ver menos partidos":`Ver todos los partidos (${games.length})`}
    </button>}
+   <div class="us-feature-heading us-recent-heading">
+      <h3>Últimos resultados · {label(sport)}</h3>
+      <small>Partidos finalizados de los últimos 14 días</small>
+   </div>
+   {(data?.recent||[]).length>0?<div class="us-upcoming-list">
+     {(data?.recent||[]).slice(0,10).map(game=><article class="us-upcoming-game us-completed-game"
+       key={game.id}>
+       <span class="us-game-when">{matchDate(game.date)} · Finalizado</span>
+       <div class="us-game-match">
+        <span><TeamMark name={game.home} sport={sport} logo={game.home_logo}/>
+          <strong>{game.home}</strong></span>
+        <strong class="us-game-score">{game.home_score??"—"} : {game.away_score??"—"}</strong>
+        <span><TeamMark name={game.away} sport={sport} logo={game.away_logo}/>
+          <strong>{game.away}</strong></span>
+       </div>
+     </article>)}
+   </div> : !loading && !error && <p class="coverage-notice">
+     {data?.recent_message||"No hay resultados recientes confirmados."}
+   </p>}
    {data?.updated_at&&<p class="updated">Calendario ESPN ·
      {new Date(data.updated_at).toLocaleString("es-AR")}.
      {data.partial?" Cobertura parcial del proveedor.":""}</p>}
