@@ -10,7 +10,8 @@ type Game={id:string;date:string;home:string;away:string;home_logo?:string|null;
  away_logo?:string|null;status:string;completed:boolean};
 type Upcoming={available:boolean;games:Game[];partial:boolean;provider:string;
  message?:string;updated_at?:string};
-const label=(sport:string)=>sport==="nba"?"NBA":"NFL";
+const label=(sport:string)=>({nba:"NBA",nfl:"NFL",mlb:"MLB",nhl:"NHL",wnba:"WNBA"} as Record<string,string>)[sport]||sport.toUpperCase();
+type USSport="nba"|"nfl"|"mlb"|"nhl"|"wnba";
 const validEspnPhoto=(url:string)=>{try {
  const u=new URL(url);
  return u.protocol==="https:"&&["a.espncdn.com","a1.espncdn.com",
@@ -26,7 +27,7 @@ function AthletePhoto({athlete}:{athlete:Athlete}){
      :<span aria-hidden="true">{initials}</span>}
  </span>;
 }
-export function USPlayerGallery({sport}:{sport:"nba"|"nfl"}){
+export function USPlayerGallery({sport}:{sport:USSport}){
  const {result,loading,error}=useApi<Gallery>(`/api/us/${sport}/gallery`,21600000);
  const [expanded,setExpanded]=useState(false);
  const data=result?.data;
@@ -51,14 +52,14 @@ export function USPlayerGallery({sport}:{sport:"nba"|"nfl"}){
    {data?.partial&&<p class="updated">Algunos planteles no pudieron sincronizarse; se muestra la última información confirmada.</p>}
  </section>;
 }
-export function USChampionHistory({sport}:{sport:"nba"|"nfl"}){
+export function USChampionHistory({sport}:{sport:USSport}){
  const {result,loading,error}=useApi<Archive>(`/api/us/${sport}/champions`,86400000);
  const [expanded,setExpanded]=useState(false);
  const data=result?.data;
  const rows=data?.rows||[];
  return <section class="us-feature-section us-history">
    <div class="us-feature-heading"><h2>🏆 Campeones históricos · {label(sport)}</h2>
-     <small>{sport==="nba"?"Año de la final NBA":"Temporada NFL · Super Bowl al año siguiente"}</small></div>
+     <small>{sport==="nfl"?"Temporada NFL · Super Bowl al año siguiente":"Año de la final de la temporada"}</small></div>
    {loading?<p class="coverage-notice">Cargando campeones…</p>:
      error||!rows.length?<p class="coverage-notice">Archivo histórico no disponible.</p>:
      <div class="us-champion-list">{(expanded?rows:rows.slice(0,10)).map(w=>
@@ -83,7 +84,7 @@ function matchDate(iso:string){
      day:"2-digit",month:"short",weekday:"short",hour:"2-digit",minute:"2-digit",
    }).format(dt)+" (ARG)";
 }
-export function USUpcomingGames({sport}:{sport:"nba"|"nfl"}){
+export function USUpcomingGames({sport}:{sport:USSport}){
  const {result,loading,error,retry}=useApi<Upcoming>(`/api/us/${sport}/upcoming`,600000);
  const [expanded,setExpanded]=useState(false);
  const data=result?.data;
@@ -91,7 +92,7 @@ export function USUpcomingGames({sport}:{sport:"nba"|"nfl"}){
  return <section class="us-feature-section us-upcoming">
    <div class="us-feature-heading">
      <h2>Próximos partidos · {label(sport)}</h2>
-     <small>Fechas confirmadas · horarios de Argentina · próximos 28 días</small></div>
+     <small>Calendario ESPN · horarios de Argentina · próximos 28 días</small></div>
    {loading?<p class="coverage-notice">Consultando calendario…</p>:
      error?<p class="coverage-notice">No se pudo consultar ESPN.
        <button type="button" onClick={retry}>Reintentar</button></p>:
