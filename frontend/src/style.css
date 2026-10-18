@@ -4605,3 +4605,35 @@
  .historical-international .historic-national-item{grid-template-columns:18px 30px minmax(0,1fr) 55px;}
  .us-completed-game .us-game-match{grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);}
 }}
+
+/* Unified verified game windows for US leagues and multisport pages. */
+@layer components {
+ .sport-fixtures-panel{display:grid;gap:13px;min-width:0;max-width:100%;margin:15px 0 24px;}
+ .sport-fixtures-group{display:grid;gap:8px;min-width:0;max-width:100%;}
+ .sport-fixtures-group h3{font-size:1.04rem;margin:5px 0 0;line-height:1.35;}
+ .sport-fixtures-group h3 small{font-size:.75rem;color:var(--muted);font-weight:600;}
+ .sport-game-compact{min-width:0;max-width:100%;width:100%;overflow-wrap:break-word;}
+ .sport-game-meta{display:flex;align-items:center;gap:7px 14px;flex-wrap:wrap;
+   justify-content:space-between;padding-bottom:6px;}
+ .sport-game-meta small{font-size:.7rem;color:var(--muted);}
+ .sport-game-compact .sport-game-teams{max-width:100%;min-width:0;}
+ .sport-game-compact .sport-team{min-width:0;overflow-wrap:break-word;}
+ .rugby-matches-jump{display:inline-flex;justify-self:start;margin:8px 0 14px;text-decoration:none;}
+ .us-feature-section>h3{font-size:1rem;margin:9px 0 0;}
+}
+@layer responsive {
+ @media(max-width:760px){
+  .sport-fixtures-panel{gap:10px;min-width:0;max-width:100%;}
+  .sport-fixtures-panel .sport-game-compact{padding:10px;}
+  .sport-game-compact .sport-game-teams{
+    display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    gap:5px;align-items:center;width:100%;min-width:0;
+  }
+  .sport-game-compact .sport-game-teams>.sport-team{min-width:0;font-size:.74rem;
+    line-height:1.3;overflow-wrap:break-word;}
+  .sport-game-compact .sport-game-teams>.sport-team .team-mark{flex-shrink:0;}
+  .sport-game-compact .sport-game-teams>span{white-space:nowrap;font-size:.81rem;}
+  .sport-game-meta{display:grid;gap:3px;}
+  .sport-fixtures-group h3{font-size:.96rem;}
+ }
+}
