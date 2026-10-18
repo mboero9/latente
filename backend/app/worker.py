@@ -730,6 +730,16 @@ def run(once=False, max_seconds=120):
                     if job and (job.last_success is None or
                                 aware(job.last_success) < utcnow()-timedelta(minutes=10)):
                         job.next_run=utcnow()
+            # Match exact, recently finished fixtures to official YouTube
+            # channel RSS uploads. No YouTube key, sports quota, or viewer calls.
+            try:
+                from .youtube_highlights import sync_once as sync_youtube
+                report=sync_youtube()
+                log.info("youtube_highlights_channels=%s matched=%s pending=%s",
+                         report["channels"],report["matched"],report["pending"])
+            except Exception as exc:
+                log.info("youtube_highlights_sync_unavailable type=%s",
+                         type(exc).__name__)
             # Otros deportes: presupuestos separados, snapshots persistidos.
             # Un fallo o plan no cubierto jamás detiene la ingesta de fútbol.
             try:

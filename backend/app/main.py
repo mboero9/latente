@@ -442,6 +442,20 @@ def league_recent(league_id: int, season: int | None = None):
         }, "meta": meta(done + upcoming, season=year)}
 
 
+@app.get("/api/fixtures/{fixture_id}/highlights")
+def match_youtube_highlights(fixture_id: int):
+    """Embedded summaries only for finished fixtures with verified RSS match."""
+    from .youtube_highlights import saved_highlight, FINISHED
+    with session_scope() as db:
+        fixture=db.get(Fixture,(settings.mode,fixture_id))
+        if fixture is None:
+            raise HTTPException(404,"Partido no encontrado")
+        league_or_404(db,fixture.league_id)
+        video=saved_highlight(db,fixture_id) if fixture.status in FINISHED else None
+        return {"data":video,"meta":meta([],coverage=bool(video),
+                source="youtube_official_channel_rss")}
+
+
 @app.get("/api/fixtures/{fixture_id}")
 def fixture(fixture_id: int):
     with session_scope() as s:
