@@ -1,0 +1,160 @@
+/** Historical national league records with explicitly different starting eras.
+ * Curated and dated 18/10/2026; data is not scraped or recomputed on visitors.
+ * Always cite source/cutoff and distinguish league scoring from career totals.
+ */
+import {useState} from "preact/hooks";
+import {HistoricClubCrest,HistoricPlayerPortrait} from "./historic-media";
+import {HistoricFlag} from "./historic-flags";
+type Club={name:string;count:number};
+type Scorer={name:string;goals:number};
+type Country="argentina"|"england"|"spain"|"italy"|"france"|"brazil";
+type Archive={
+ country:string; flag:string; competition:string;scope:string;cutoff:string;
+ clubs:Club[];scorers:Scorer[];titlesSource:string;goalsSource:string;
+ note:string;lastChamp?:string;
+};
+const ARCHIVES:Record<Country,Archive>={
+ argentina:{
+  country:"Argentina",flag:"🇦🇷",competition:"Primera División · fútbol profesional",
+  scope:"Campeonatos de liga desde 1931 (sin amateurismo ni copas nacionales)",
+  cutoff:"18/10/2026",
+  clubs:[{name:"River Plate",count:37},{name:"Boca Juniors",count:29},
+    {name:"Independiente",count:14},{name:"San Lorenzo",count:12},
+    {name:"Vélez Sarsfield",count:11}],
+  scorers:[{name:"Ángel Labruna",goals:295},{name:"Arsenio Erico",goals:293},
+    {name:"Herminio Masantonio",goals:256}],
+  titlesSource:"https://www.afa.com.ar/5847/pages/campeones-de-primera-division",
+  goalsSource:"https://www.clarin.com/deportes/fin-discusion-supo-goleador-historico-liga-futbol-argentino-arsenio-erico_0_TwnaPIiOM9.html",
+  note:"Goles de la era profesional según revisión CIHF publicada en 2025: Labruna 295, Erico 293. Otras fuentes siguen citando 295 para Erico y 294 para Labruna; no mezclar criterios.",
+  lastChamp:"Apertura 2026 · Belgrano (Córdoba)",
+ },
+ england:{
+  country:"Inglaterra",flag:"🏴",competition:"Premier League",
+  scope:"Títulos y goles desde la creación de Premier League (1992/93), no toda la First Division histórica",
+  cutoff:"Temporada 2025/26 completada",
+  clubs:[{name:"Manchester United",count:13},{name:"Manchester City",count:8},
+    {name:"Chelsea",count:5},{name:"Arsenal",count:4},
+    {name:"Liverpool",count:2}],
+  scorers:[{name:"Alan Shearer",goals:260},{name:"Harry Kane",goals:213},
+    {name:"Wayne Rooney",goals:208},{name:"Mohamed Salah",goals:193},
+    {name:"Andrew Cole",goals:187}],
+  titlesSource:"https://www.premierleague.com/en/news/4288492",
+  goalsSource:"https://www.premierleague.com/en/stats/all-time",
+  note:"La Premier League empezó en 1992; el palmarés previo de la máxima división inglesa no forma parte de este ranking. Cifras de goles del archivo PL 2025/26.",
+  lastChamp:"Temporada 2025/26 · Arsenal",
+ },
+ spain:{
+  country:"España",flag:"🇪🇸",competition:"Primera División · LaLiga",
+  scope:"Títulos y goles de LaLiga desde 1929",
+  cutoff:"Temporada 2025/26 completada",
+  clubs:[{name:"Real Madrid",count:36},{name:"Barcelona",count:29},
+    {name:"Atlético de Madrid",count:11},{name:"Athletic Club",count:8},
+    {name:"Valencia",count:6}],
+  scorers:[{name:"Lionel Messi",goals:474},{name:"Cristiano Ronaldo",goals:311},
+    {name:"Telmo Zarra",goals:251},{name:"Karim Benzema",goals:238},
+    {name:"Hugo Sánchez",goals:234}],
+  titlesSource:"https://as.com/futbol/primera/palmares-de-laliga-campeon-ano-a-ano-cuantas-tienen-real-madrid-y-barca-y-quien-ha-ganado-mas-en-espana-f202605-n/",
+  goalsSource:"https://www.laliga.com/en-GB/laliga-easports/historical",
+  note:"474 son los goles de Messi exclusivamente en LaLiga, no sus goles oficiales de carrera (que se consultan en el ranking mundial).",
+  lastChamp:"Temporada 2025/26 · Barcelona",
+ },
+ italy:{
+  country:"Italia",flag:"🇮🇹",competition:"Primera División italiana · Scudetti",
+  scope:"Títulos de máxima división desde 1898; goles de Serie A a partido único desde 1929/30",
+  cutoff:"Temporada 2025/26 completada",
+  clubs:[{name:"Juventus",count:36},{name:"Inter",count:21},
+    {name:"Milan",count:19},{name:"Genoa",count:9},
+    {name:"Bologna",count:7}],
+  scorers:[{name:"Silvio Piola",goals:274},{name:"Francesco Totti",goals:250},
+    {name:"Gunnar Nordahl",goals:225},{name:"Giuseppe Meazza",goals:216},
+    {name:"José Altafini",goals:216}],
+  titlesSource:"https://www.inter.it/en/club/palmares/serie-a",
+  goalsSource:"https://sportnews.snai.it/calcio/serie-a-i-migliori-marcatori-di-tutti-i-tempi-la-classifica-all-time-dei-primi-100",
+  note:"Los títulos abarcan el campeonato italiano de primera desde 1898; la tabla de goleadores utiliza la era Serie A de grupo único. No son el mismo período.",
+  lastChamp:"Temporada 2025/26 · Inter",
+ },
+ france:{
+  country:"Francia",flag:"🇫🇷",competition:"Ligue 1 · Primera División",
+  scope:"Palmarés desde 1932/33; goles en Primera División francesa",
+  cutoff:"Temporada 2025/26 completada",
+  clubs:[{name:"Paris Saint-Germain",count:14},
+    {name:"Saint-Étienne",count:10},
+    {name:"Marseille",count:9},{name:"Monaco",count:8},
+    {name:"Nantes",count:8}],
+  scorers:[{name:"Delio Onnis",goals:299},{name:"Bernard Lacombe",goals:255},
+    {name:"Hervé Revelli",goals:216},{name:"Roger Courtois",goals:210},
+    {name:"Thadée Cisowski",goals:206}],
+  titlesSource:"https://ligue1.com/fr/articles/l1_article_289-",
+  goalsSource:"https://ligue1.com/en/articles/l1_article_2588-",
+  note:"Ligue 1 reconoce el 14.º título del PSG en 2025/26. Los goles corresponden a la liga nacional, no a copas ni partidos internacionales.",
+  lastChamp:"Temporada 2025/26 · Paris Saint-Germain",
+ },
+ brazil:{
+  country:"Brasil",flag:"🇧🇷",competition:"Campeonato Brasileiro · Série A",
+  scope:"Títulos brasileños reconocidos, incluidos formatos pre-1971; goleadores según recuento histórico de CBF",
+  cutoff:"Títulos hasta 2025 · goleadores a agosto de 2026",
+  clubs:[{name:"Palmeiras",count:12},{name:"Flamengo",count:9},
+    {name:"Santos",count:8},{name:"Corinthians",count:7},
+    {name:"São Paulo",count:6}],
+  scorers:[{name:"Roberto Dinamite",goals:190},{name:"Fred",goals:158},
+    {name:"Romário",goals:154},{name:"Edmundo",goals:153},
+    {name:"Zico",goals:135}],
+  titlesSource:"https://ge.globo.com/google/amp/futebol/times/flamengo/noticia/2025/12/03/todos-os-campeoes-brasileiros-com-titulo-do-flamengo-em-2025-veja-como-ficou-o-ranking.ghtml",
+  goalsSource:"https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-a/a/gabigol-sobe-para-a-8-posicao-na-artilharia-historia-do-brasileirao",
+  note:"El 2026 está en desarrollo y no se presenta un campeón anticipado. CBF incluye el historial unificado del Brasileirão; las cifras pueden diferir de la era de puntos corridos desde 2003.",
+  lastChamp:"Brasileirão 2025 · Flamengo",
+ }
+};
+const OPTIONS:{key:Country;name:string;flag:string}[]=[
+ {key:"argentina",name:"Argentina",flag:"🇦🇷"},
+ {key:"england",name:"Inglaterra",flag:"🏴"},
+ {key:"spain",name:"España",flag:"🇪🇸"},
+ {key:"italy",name:"Italia",flag:"🇮🇹"},
+ {key:"france",name:"Francia",flag:"🇫🇷"},
+ {key:"brazil",name:"Brasil",flag:"🇧🇷"},
+];
+export function HistoricalLeagueArchive(){
+ const [country,setCountry]=useState<Country>("argentina");
+ const info=ARCHIVES[country];
+ return <section class="historic-national-leagues" id="historicos-ligas"
+   aria-label="Títulos y goleadores históricos por país">
+   <div class="view-heading"><div><span class="eyebrow">HISTÓRICO · GRANDES TORNEOS</span>
+     <h2>Campeones y goleadores de las grandes ligas</h2></div></div>
+   <nav class="historic-national-tabs" aria-label="Elegir país">
+     {OPTIONS.map(x=><button type="button" key={x.key}
+       aria-pressed={country===x.key} class={country===x.key?"active":""}
+       onClick={()=>setCountry(x.key)}>{x.flag} {x.name}</button>)}
+   </nav>
+   <div class="historic-national-intro">
+     <h3><HistoricFlag country={info.country} compact/>{info.competition}</h3>
+     <p>{info.scope}</p>
+     <small>Actualización: {info.cutoff}</small>
+     {info.lastChamp && <span class="historic-last-champ">Último campeón cerrado: {info.lastChamp}</span>}
+   </div>
+   <div class="historic-national-cols">
+     <div class="historic-national-board panel">
+       <h3>🏆 Más títulos de liga</h3>
+       <div class="historic-national-list">{info.clubs.map((club,i)=>
+         <div class="historic-national-item" key={club.name}>
+           <span class="historic-national-rank">{i+1}</span>
+           <HistoricClubCrest name={club.name}/>
+           <strong>{club.name}</strong>
+           <span class="historic-national-number">{club.count}<small>títulos</small></span>
+         </div>)}</div>
+       <a href={info.titlesSource} target="_blank" rel="noopener noreferrer">Fuente de campeonatos ↗</a>
+     </div>
+     <div class="historic-national-board panel">
+       <h3>⚽ Máximos goleadores de liga</h3>
+       <div class="historic-national-list">{info.scorers.map((p,i)=>
+         <div class="historic-national-item" key={p.name}>
+           <span class="historic-national-rank">{i+1}</span>
+           <HistoricPlayerPortrait name={p.name}/>
+           <strong>{p.name}</strong>
+           <span class="historic-national-number">{p.goals}<small>goles</small></span>
+         </div>)}</div>
+       <a href={info.goalsSource} target="_blank" rel="noopener noreferrer">Fuente de goleadores ↗</a>
+     </div>
+   </div>
+   <p class="coverage-notice">{info.note} Son fotografías históricas fechadas, no cifras en vivo. Cada torneo usa su propia definición estadística.</p>
+ </section>;
+}
