@@ -12,6 +12,7 @@ const allowed = new Set([
   "a2.espncdn.com", "cdn.espn.com", "cdn.nba.com",
   "upload.wikimedia.org", "static.flashscore.com",
   "www.thesportsdb.com", "r2.thesportsdb.com", "thesportsdb.com",
+  "dle22gvyr6oyt.cloudfront.net",
 ]);
 
 // The official URBA 2026 Top 14 file names are independently listed by
@@ -37,11 +38,38 @@ const URBA_CRESTS: Record<string,string> = {
   "club atletico del rosario":"rosario", "atletico del rosario":"rosario",
   "atletico rosario":"rosario",
 };
-function urbaLogo(name:string):string|undefined {
-  const normalized=name.normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+function normalizeRugbyName(name:string):string {
+  return name.normalize("NFD").replace(/[\u0300-\u036f]/g,"")
     .toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
-  const file=URBA_CRESTS[normalized];
+}
+function urbaLogo(name:string):string|undefined {
+  const file=URBA_CRESTS[normalizeRugbyName(name)];
   return file ? `https://api.urba.org.ar/img/clubs/${file}.png` : undefined;
+}
+// Direct assets verified on the eight 2026 teams' official competition page,
+// NOT hand-drawn substitutes or lookalike crests.
+// https://www.superrugbyamericas.com/equipos-3
+const SUPER_RUGBY_AMERICAS_CRESTS: Record<string,string> = {
+  "tarucas": "tarucas_-original-1.png",
+  "dogos xv": "img_4804-1.png",
+  "yacare xv": "yacarexv-1-1.png",
+  "cobras brasil rugby": "155_logo-cobras-2024_cobras-amarelo-v.png",
+  "selknam": "selknam-1.png",
+  "pampas": "pampas_xv_logo-1.png",
+  "penarol rugby": "l_af25ccf9-c195-42b1-906f-29fe2a174509_20250306033543830.png",
+  "capibaras xv": "capibaras_xv_logo.png",
+};
+const EXTRA_VERIFIED_RUGBY_LOGOS: Record<string,string> = {
+  // The French Wikipedia's club infobox links to the actual SVG image.
+  // Avoid mistaking football teams for similarly named rugby clubs.
+  "tucuman rugby": "https://upload.wikimedia.org/wikipedia/fr/thumb/8/80/Logo_Tucuman_Rugby_Club.svg/langfr-250px-Logo_Tucuman_Rugby_Club.svg.png",
+  "tucuman rugby club": "https://upload.wikimedia.org/wikipedia/fr/thumb/8/80/Logo_Tucuman_Rugby_Club.svg/langfr-250px-Logo_Tucuman_Rugby_Club.svg.png",
+};
+function rugbyVerifiedLogo(name:string):string|undefined {
+  const key=normalizeRugbyName(name);
+  const sra=SUPER_RUGBY_AMERICAS_CRESTS[key];
+  return sra ? `https://dle22gvyr6oyt.cloudfront.net/images/${sra}` :
+    EXTRA_VERIFIED_RUGBY_LOGOS[key] || urbaLogo(name);
 }
 
 /** Use an official logo when available; initials are only the final fallback. */
@@ -51,7 +79,7 @@ export function TeamMark({name,logo,sport,teamId}:{
 }) {
   const [bad,setBad]=useState(false);
   // Prefer the verified URBA club crest to opaque provider URLs/IDs.
-  let url: string|undefined = sport==="rugby" ? urbaLogo(name) : undefined;
+  let url: string|undefined = sport==="rugby" ? rugbyVerifiedLogo(name) : undefined;
   if (!url && logo) {
     try {
       const parsed = new URL(logo);

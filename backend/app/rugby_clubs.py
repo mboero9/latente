@@ -115,6 +115,21 @@ SUPER_RUGBY_AMERICAS_2026 = (
     "Selknam", "Pampas", "Peñarol Rugby", "Capibaras XV",
 )
 
+# The competition's own "Equipos" page publishes these eight actual image
+# URLs. Do not derive filenames or republish guessed brand assets.
+# https://www.superrugbyamericas.com/equipos-3
+SRA_OFFICIAL_LOGO_BASE = "https://dle22gvyr6oyt.cloudfront.net/images/"
+SRA_OFFICIAL_LOGOS = {
+    "Tarucas": "tarucas_-original-1.png",
+    "Dogos XV": "img_4804-1.png",
+    "Yacare XV": "yacarexv-1-1.png",
+    "Cobras Brasil Rugby": "155_logo-cobras-2024_cobras-amarelo-v.png",
+    "Selknam": "selknam-1.png",
+    "Pampas": "pampas_xv_logo-1.png",
+    "Peñarol Rugby": "l_af25ccf9-c195-42b1-906f-29fe2a174509_20250306033543830.png",
+    "Capibaras XV": "capibaras_xv_logo.png",
+}
+
 OFFICIAL_SOURCES = {
     "urba": "https://urba.org.ar/fixture",
     "super-rugby-americas": "https://www.superrugbyamericas.com/habemus-fixture-22?nid=650",
@@ -148,7 +163,8 @@ def edition_clubs(slug: str, year: int) -> list[dict[str, str]]:
     if year != 2026:
         return []
     if slug == "super-rugby-americas":
-        return [{"team": name, "group": "Súper Rugby Américas 2026"}
+        return [{"team": name, "group": "Súper Rugby Américas 2026",
+                 "logo": SRA_OFFICIAL_LOGO_BASE + SRA_OFFICIAL_LOGOS[name]}
                 for name in SUPER_RUGBY_AMERICAS_2026]
     if slug == "urba":
         return [{"team": name, "group": "URBA Top 14",

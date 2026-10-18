@@ -136,3 +136,16 @@ def test_frontend_renders_logo_directly_and_no_fictitious_scheduled_zero_score()
     for file in ("frontend/public/_headers", "deploy/railway/nginx.conf.template",
                  "deploy/nginx/nginx.conf"):
         assert "https://api.urba.org.ar" in (ROOT / file).read_text()
+
+
+def test_super_rugby_americas_all_eight_logos_are_official_and_exact():
+    from app.rugby_clubs import (SRA_OFFICIAL_LOGOS, SRA_OFFICIAL_LOGO_BASE,
+                                 SUPER_RUGBY_AMERICAS_2026)
+    clubs=edition_clubs("super-rugby-americas",2026)
+    assert len(clubs)==8
+    assert set(SRA_OFFICIAL_LOGOS)==set(SUPER_RUGBY_AMERICAS_2026)
+    for club in clubs:
+        assert club["logo"] == SRA_OFFICIAL_LOGO_BASE+SRA_OFFICIAL_LOGOS[club["team"]]
+        assert club["logo"].endswith(".png")
+    # Historical/other editions are not silently stamped with 2026 crests.
+    assert edition_clubs("super-rugby-americas",2025)==[]

@@ -20,3 +20,15 @@ def test_world_basketball_label_and_orange_ball():
     assert 'name: "Básquet"' in source
     assert 'src="/lab-mark.svg"' not in source
     assert 'src="/lab-mark.svg"' not in nav
+
+
+
+def test_rugby_crest_mapping_covers_verified_sra_and_tucuman_club():
+    source=(ROOT/"frontend/src/team-mark.tsx").read_text(encoding="utf-8")
+    for item in ("tarucas", "dogos xv", "yacare xv", "cobras brasil rugby",
+                 "selknam", "pampas", "penarol rugby", "capibaras xv"):
+        assert f'"{item}":' in source
+    assert "dle22gvyr6oyt.cloudfront.net" in source
+    assert "Logo_Tucuman_Rugby_Club.svg" in source
+    assert 'sport==="rugby" ? rugbyVerifiedLogo(name)' in source
+    assert 'onError={()=>setBad(true)}' in source
