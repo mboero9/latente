@@ -9,8 +9,9 @@ def test_match_group_order_not_alphabetic_and_before_sql_limit():
     segment=backend.split('@app.get("/api/fixtures")',1)[1].split(
         '@app.get("/api/fixtures/focus")',1)[0]
     assert 'rank=case(order,value=Fixture.league_id,else_=100)' in segment
-    assert 'q.order_by(rank,Fixture.kickoff,Fixture.id)' in segment
-    assert segment.index('q.order_by(rank,Fixture.kickoff,Fixture.id)')<segment.index('.limit(limit)')
+    assert 'q.order_by(live_first,rank,Fixture.kickoff,Fixture.id)' in segment
+    assert 'live_first=case((Fixture.status.in_(LIVE),0),else_=1)' in segment
+    assert segment.index('q.order_by(live_first,rank,Fixture.kickoff,Fixture.id)')<segment.index('.limit(limit)')
     assert segment.index('128:0')<segment.index('39:11')<segment.index('253:30')
     editorial=src("frontend/src/league-editorial.ts")
     assert '128:0,130:1,129:2' in editorial
@@ -49,3 +50,24 @@ def test_other_historic_milestones_are_scoped():
     assert '202 arcos en cero' in assists
     assert '260 goles' in assists
     assert 'no es su total de carrera' in assists
+
+def test_featured_major_leagues_are_live_first_in_all_view():
+    page=src("frontend/src/main.tsx")
+    assert 'featuredLive = (() =>' in page
+    assert '[...matches,...(focusCandidates?.data?.live||[])]' in page
+    assert 'leaguePriority(m.league_id,m.league.country)<100' in page
+    assert 'featuredIds = new Set(featuredLive.map(m=>m.id))' in page
+    assert 'matches.filter(m => !featuredIds.has(m.id))' in page
+    assert 'En vivo · ligas principales' in page
+    assert 'Number(b[1].some(m=>LIVE.has(m.status)))' in page
+    assert 'Number(LIVE.has(b.status))-Number(LIVE.has(a.status))' in page
+
+def test_scope_tabs_have_readable_mobile_text_and_history_after_betting():
+    page=src("frontend/src/main.tsx")
+    css=src("frontend/src/style.css")
+    aids=src("frontend/src/historical-assists.tsx")
+    assert page.index('["/bet", "18+ Dónde apostar"]')<page.index('["/world-scorers", "✦ HISTÓRICO"]')
+    assert 'assist-tab-label' in aids
+    assert 'Carrera mundial</span>' in aids
+    assert 'grid-template-columns:repeat(2,minmax(0,1fr))' in css
+    assert 'button[aria-pressed="true"] .assist-tab-label' in css
