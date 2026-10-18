@@ -10,12 +10,14 @@ def test_header_reorders_without_changing_other_sports_catalog():
     opening=main.split('<NavRail activePath={route}>',1)[1].split('</NavRail>',1)[0]
     prefix=[
         '["/", "Partidos"]', '["/leagues", "Ligas"]',
-        '"Posiciones"', '"Goleadores"', '["/league/253",',
+        '"Posiciones"', '"Goleadores"',
         '["/tv", "📺 Dónde ver"]', '["/bet", "18+ Dónde apostar"]',
         '...[...sports].sort(',
     ]
     positions=[opening.index(marker) for marker in prefix]
     assert positions==sorted(positions)
+    assert '.flatMap(([path,label])=>path==="/sport/nba"' in opening
+    assert '["/league/253","MLS"]' in opening
     priority=main.split("const SPORT_NAV_ORDER: string[] = [",1)[1].split("];",1)[0]
     slugs=[word for word in priority.replace('"',"").replace("\n","").split(",") if word.strip()]
     slugs=[s.strip() for s in slugs]

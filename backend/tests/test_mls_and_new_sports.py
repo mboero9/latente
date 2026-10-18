@@ -65,6 +65,6 @@ def test_activity_discovery_runs_with_old_autosync_env(monkeypatch):
 def test_mls_navigation_and_assists():
     from pathlib import Path
     content=(Path(__file__).resolve().parents[2]/"frontend/src/main.tsx").read_text()
-    assert '["/league/253", "🇺🇸 MLS"]' in content
+    assert '["/league/253","MLS"]' in content
     assert "function AssistsView(" in content
     assert '"assists", "Asistencias"' in content
