@@ -39,7 +39,7 @@ def test_clausura_2026_first_and_inter_miami_live_spotlight_at_top():
     assert 'key:"apertura",title:"Torneo Apertura 2026 · archivo"' in main
     assert main.index('key:"clausura"') < main.index('key:"apertura"')
     assert 'argentinaLeagueName(league)' in main
-    assert 'Torneo Clausura 2026.' in main
+    assert 'Clausura 2026 primero, Apertura 2026 debajo.' in main
     assert 'name==="inter miami" || name.startsWith("inter miami ")' in main
     assert 'score += 6000' in main
     assert 'interMiamiFocus && LIVE.has(interMiamiFocus.status)' in main
