@@ -60,6 +60,10 @@ const SUPER_RUGBY_AMERICAS_CRESTS: Record<string,string> = {
   "capibaras xv": "capibaras_xv_logo.png",
 };
 const EXTRA_VERIFIED_RUGBY_LOGOS: Record<string,string> = {
+  // Commons identifies Club Universitario de Córdoba explicitly,
+  // not Universitario de San Juan or football-only clubs.
+  "universitario de cordoba": "https://commons.wikimedia.org/wiki/Special:FilePath/Universitario_cba_logo.svg",
+  "club universitario de cordoba": "https://commons.wikimedia.org/wiki/Special:FilePath/Universitario_cba_logo.svg",
   // The French Wikipedia's club infobox links to the actual SVG image.
   // Avoid mistaking football teams for similarly named rugby clubs.
   "tucuman rugby": "https://upload.wikimedia.org/wikipedia/fr/thumb/8/80/Logo_Tucuman_Rugby_Club.svg/langfr-250px-Logo_Tucuman_Rugby_Club.svg.png",

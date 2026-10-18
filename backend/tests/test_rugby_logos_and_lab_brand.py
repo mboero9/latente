@@ -32,3 +32,10 @@ def test_rugby_crest_mapping_covers_verified_sra_and_tucuman_club():
     assert "Logo_Tucuman_Rugby_Club.svg" in source
     assert 'sport==="rugby" ? rugbyVerifiedLogo(name)' in source
     assert 'onError={()=>setBad(true)}' in source
+
+
+def test_regional_universitario_cordoba_not_san_juan_crest():
+    source=(ROOT/"frontend/src/team-mark.tsx").read_text(encoding="utf-8")
+    assert '"universitario de cordoba"' in source
+    assert "Universitario_cba_logo.svg" in source
+    assert '"universitario de san juan"' not in source

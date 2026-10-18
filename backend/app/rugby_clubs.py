@@ -49,6 +49,12 @@ URBA_TOP14_OFFICIAL_LOGOS = {
     "SIC": "sic.png",
 }
 
+# Club Universitario de Córdoba crest, verified against its Commons file.
+# https://commons.wikimedia.org/wiki/File:Universitario_cba_logo.svg
+REGIONAL_VERIFIED_LOGOS = {
+    "Universitario de Córdoba": "https://commons.wikimedia.org/wiki/Special:FilePath/Universitario_cba_logo.svg",
+}
+
 # Official 2026 Córdoba Top 10 fixture (Unión Cordobesa de Rugby).
 CORDOBA_TOP10_2026 = (
     "San Martín de Villa María", "Córdoba Athletic Club",
@@ -172,13 +178,15 @@ def edition_clubs(slug: str, year: int) -> list[dict[str, str]]:
                          URBA_TOP14_OFFICIAL_LOGOS[name]}
                 for name in URBA_2026]
     if slug == "cordoba-top10":
-        return [{"team": name, "group": "Top 10 A · Córdoba"}
+        return [{"team": name, "group": "Top 10 A · Córdoba",
+                 "logo": REGIONAL_VERIFIED_LOGOS.get(name)}
                 for name in CORDOBA_TOP10_2026]
     if slug == "litoral-top10":
         return [{"team": name, "group": "Top 10 · Litoral"}
                 for name in LITORAL_TOP10_2026]
     if slug == "interior-a":
-        return [{"team": name, "group": group}
+        return [{"team": name, "group": group,
+                 "logo": REGIONAL_VERIFIED_LOGOS.get(name)}
                 for group, names in INTERIOR_A_2026.items() for name in names]
     if slug == "interior-b":
         return [{"team": name, "group": "Reválida (no plantel definitivo)"}
