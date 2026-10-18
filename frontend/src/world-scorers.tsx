@@ -5,6 +5,7 @@
  */
 import { HistoricalHonours } from "./historical-honours";
 import { HistoricalAssists, HistoricalRecords } from "./historical-assists";
+import { HistoricalLeagueArchive } from "./historical-leagues";
 import { useApi } from "./api";
 import { HistoricFlag } from "./historic-flags";
 import { HistoricClubCrest, HistoricPlayerPortrait } from "./historic-media";
@@ -86,12 +87,14 @@ export function WorldScorersPage() {
       <p>Los grandes goleadores, asistidores, títulos y récords del deporte.</p>
     </div></div>
     <nav class="historic-archive-nav" aria-label="Secciones históricas">
+      <a href="#/world-scorers" onClick={()=>document.getElementById("historicos-ligas")?.scrollIntoView({behavior:"smooth"})}>Ligas históricas</a>
       <a href="#/world-scorers" onClick={()=>document.getElementById("goleadores-historicos")?.scrollIntoView({behavior:"smooth"})}>Goleadores</a>
       <a href="#/world-scorers" onClick={()=>document.getElementById("asistencias-historicas")?.scrollIntoView({behavior:"smooth"})}>Asistencias</a>
       <a href="#/world-scorers" onClick={()=>document.getElementById("records-historicos")?.scrollIntoView({behavior:"smooth"})}>Récords</a>
       <a href="#/world-scorers" onClick={()=>document.getElementById("copas-clubes")?.scrollIntoView({behavior:"smooth"})}>Clubes</a>
       <a href="#/world-scorers" onClick={()=>document.getElementById("copas-selecciones")?.scrollIntoView({behavior:"smooth"})}>Selecciones</a>
     </nav>
+    <HistoricalLeagueArchive/>
     <WorldScorersSection/>
     <HistoricalAssists/>
     <HistoricalRecords/>
