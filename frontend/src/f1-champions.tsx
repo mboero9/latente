@@ -3,8 +3,8 @@ import { useApi } from "./api";
 import { F1CountryFlag, F1TeamLogo } from "./f1-media";
 
 type Champion = {year:number;name:string;nationality?:string|null;
-  points:number;wins:number;team?:string|null};
-type History = {available:boolean;through?:number;message?:string;
+  points:number|null;wins:number|null;team?:string|null};
+type History = {available:boolean;through?:number;message?:string;cached_archive?:boolean;source?:string;
   drivers:Champion[];constructors:Champion[];provider?:string};
 const DEMONYMS:Record<string,string>={
   "british":"Reino Unido","german":"Alemania","argentine":"Argentina",
@@ -41,8 +41,9 @@ export function F1Champions({compact=false}:{compact?:boolean}) {
    !data?.available?<p class="coverage-notice">
       {data?.message||"No hay archivo histórico verificado disponible."}
     </p>:<>
-    <p class="updated">Temporadas finalizadas hasta {data.through}.
-      Fuente: Jolpica/Ergast. Campeonato de constructores desde 1958.</p>
+    <p class="updated">Campeones mundiales hasta {data.through} ·
+      {data.provider||"Archivo contrastado"}. Constructores desde 1958.
+      {data.cached_archive&&" El archivo permanece disponible durante caídas del proveedor."}</p>
     <div class="panel table-scroll f1-champions-table"><table>
       <thead><tr><th>Año</th><th>{type==="drivers"?"Piloto campeón":"Escudería campeona"}</th>
        <th>País</th><th>Puntos</th><th>Victorias</th></tr></thead>
@@ -55,16 +56,31 @@ export function F1Champions({compact=false}:{compact?:boolean}) {
          <span>{row.name}{type==="drivers"&&row.team&&<small>{row.team}</small>}</span>
         </span></th>
         <td><span class="f1-nationality"><F1CountryFlag name={country}/>{country}</span></td>
-        <td>{row.points}</td><td>{row.wins}</td>
+        <td>{row.points??"—"}</td><td>{row.wins??"—"}</td>
        </tr>;
       })}</tbody>
     </table></div>
+    <div class="f1-history-mobile-rows" aria-label="Campeones mundiales para celulares">
+      {visible.map(row=>{
+       const country=DEMONYMS[row.nationality?.toLowerCase()||""]||row.nationality||"—";
+       return <article class="f1-history-mobile-row" key={`${type}-${row.year}`}>
+         <span class="f1-champ-year">{row.year}</span>
+         {type==="constructors"&&<F1TeamLogo name={row.name}/>}
+         <div class="f1-history-mobile-copy">
+           <strong>{row.name}</strong>
+           <small><F1CountryFlag name={country}/>{country}
+             {type==="drivers"&&row.team ? ` · ${row.team}` : ""}</small>
+         </div>
+         <span class="f1-history-mobile-points">{row.wins!=null?`${row.wins} vict.`:"Campeón"}</span>
+       </article>;
+      })}
+    </div>
     {entries.length>limit&&<button class="f1-more-champions" type="button"
       onClick={()=>setAll(!all)}>{all?`Mostrar los últimos ${limit}`:
       `Ver todos los campeones (${entries.length})`}</button>}
    </>}
   <p class="updated">Los logotipos actuales solo se muestran cuando existe una
-   imagen verificada. Los equipos históricos pueden tener identidades de otra época.</p>
+   imagen verificada. Los equipos históricos pueden tener identidades de otra época. Los guiones indican estadísticas no disponibles, no cero.</p>
   <a class="official-standings-link" href="https://www.formula1.com/en/results.html"
     target="_blank" rel="noopener noreferrer">Archivo oficial de Fórmula 1 ↗</a>
  </section>;
