@@ -407,6 +407,10 @@ def execute_job(client, kind, params):
         log.info("provider_live_rows=%s", len(rows))
         with session_scope() as s:
             sync_fixture_rows(s, rows)
+            # API-Football can return confirmed goal events inside the same
+            # /fixtures?live=all payload. Persist without paying for an extra
+            # /fixtures/events request for each visiting browser.
+            cache_extended_fixtures(s, rows)
             # La primera división, Champions, copas y ligas prioritarias
             # reciben eventos completos desde los primeros partidos en vivo.
             relevant = {(r["league"]["id"], r["league"]["season"]) for r in rows
