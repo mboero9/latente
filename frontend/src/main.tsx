@@ -27,6 +27,7 @@ import { BettingView } from "./betting-guide";
 import { LeagueRecent } from "./league-recent";
 import { WatchView } from "./watch-options";
 import { PromediosPage } from "./argentina-promedios";
+import { argentinePositionZone, ZoneTag, ZoneLegend } from "./argentina-table-zones";
 import { lowerLeagueCode, LowerLeaguePromedios } from "./lower-league-promedios";
 import { ArgentinaAnnual } from "./argentina-annual";
 import { ArgentinaAlltime } from "./reference-sports";
@@ -926,6 +927,8 @@ function TableView({ league }: { league: League }) {
           <strong>Tabla parcial, no oficial.</strong> Calculada con {result.meta.matches_used ?? 0} partidos terminados disponibles en Latente. Puede faltar gran parte de la temporada, equipos y descuentos de puntos.
         </div>
       )}
+      {league.country==="Argentina" && result?.data.length ? <ZoneLegend
+        note="Los colores indican zonas según el reglamento y la clasificación recibida; no implican ascensos, clasificación o descensos definitivos antes del cierre oficial."/> : null}
       {loading ? (
         <Loading />
       ) : !result?.data.length ? (
@@ -976,14 +979,17 @@ function TableView({ league }: { league: League }) {
                 <tbody>
                   {result.data
                     .filter((r) => r.group === group)
-                    .map((r) => (
-                      <tr>
+                    .map((r) => {
+                      const zone=argentinePositionZone(league,season,r,
+                        result.data.filter(x=>x.group===group),Boolean(result.meta.provisional));
+                      return <tr key={r.team.id} class={zone?`table-zone-row table-zone-row--${zone.tone}`:undefined}>
                         <td class="rank">{r.rank}</td>
                         <th scope="row" class="club-cell">
                           <a href={link(`/team/${r.team.id}`)}>
                             <Badge team={r.team} />
                             {r.team.name}
                           </a>
+                          <ZoneTag zone={zone}/>
                           {r.description && <small>{r.description}</small>}
                         </th>
                         <td class="points">{r.points}</td>
@@ -1007,8 +1013,8 @@ function TableView({ league }: { league: League }) {
                         <td>
                           <Form value={r.form} />
                         </td>
-                      </tr>
-                    ))}
+                      </tr>;
+                    })}
                 </tbody>
               </table>
             </div>

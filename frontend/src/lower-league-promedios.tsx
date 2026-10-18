@@ -1,6 +1,7 @@
 import { useState } from "preact/hooks";
 import { useApi } from "./api";
 import type { League } from "./types";
+import { ZoneLegend, ZoneTag, lowPosition } from "./argentina-table-zones";
 
 const NAMES:Record<string,string> = {
   "primera nacional":"nacional",
@@ -75,6 +76,7 @@ export function LowerLeaguePromedios({league}:{league:League}) {
         a partir de 2024, por lo que no existe una tabla de promedios 2026.
         Aquí se muestran únicamente temporadas antiguas que estén disponibles.
       </p>}
+      <ZoneLegend note="Ámbar indica los dos PTS/PJ inferiores de cada conjunto importado; esta estadística NO define descensos oficiales en el ascenso."/>
       {data?.rule&&<p>{data.rule}</p>}
       {loading?<p>Cargando tabla registrada…</p>:
         error?<p class="coverage-notice">{error}
@@ -90,15 +92,18 @@ export function LowerLeaguePromedios({league}:{league:League}) {
                 <th scope="col">PTS/PJ</th>
                 <th scope="col">G</th><th scope="col">E</th><th scope="col">P</th>
               </tr></thead>
-              <tbody>{group.rows.map(row=><tr key={row.team_id}>
+              <tbody>{group.rows.map((row,i)=>{
+                const zone=lowPosition(i+1,group.rows.length,12);
+                return <tr key={row.team_id} class={zone?`table-zone-row table-zone-row--${zone.tone}`:undefined}>
                 <td>{row.rank}</td>
                 <th scope="row" class="club-cell">
                   <a href={`#/team/${row.team_id}`}>{row.team.name}</a>
+                  <ZoneTag zone={zone}/>
                 </th>
                 <td>{row.points}</td><td>{row.played}</td>
                 <td class="promedios-number">{threeDigits(row.average)}</td>
                 <td>{row.won}</td><td>{row.drawn}</td><td>{row.lost}</td>
-              </tr>)}</tbody>
+              </tr>})}</tbody>
             </table>
           </div>
         </div>):

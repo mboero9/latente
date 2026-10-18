@@ -1,5 +1,6 @@
 import { useApi } from "./api";
 import type { League } from "./types";
+import { ZoneLegend, ZoneTag, lowPosition } from "./argentina-table-zones";
 
 const OFFICIAL="https://www.ligaprofesional.ar/torneo-clausura-mercado-libre-2026/";
 type Period={played:number|null;points:number|null;has_imported_games:boolean};
@@ -41,6 +42,7 @@ export function PromediosPage({league}:{league:League}) {
         temporadas anteriores de los clubes ascendidos necesitan validación.
         Esta tabla <strong>no determina descensos</strong> ni aplica sanciones,
         desempates o correcciones de la AFA.</p>
+      <ZoneLegend note="Ámbar destaca los dos promedios inferiores calculados con datos incompletos; no determina ni confirma descensos de Primera División."/>
       {loading?<p>Cargando partidos de PostgreSQL…</p>:
         error?<p class="coverage-notice">{error}
           <button type="button" onClick={retry}>Reintentar</button></p>:
@@ -63,8 +65,10 @@ export function PromediosPage({league}:{league:League}) {
                 <th scope="col">PJ</th><th scope="col">Promedio</th>
                 <th scope="col">Validación</th>
               </tr></thead>
-              <tbody>{data.rows.map(row=><tr key={row.team_id}>
-                <td>{row.rank}</td><th scope="row" title={row.team.name}>{row.team.name}</th>
+              <tbody>{data.rows.map(row=>{
+                const zone=lowPosition(row.rank,data.rows.length,14);
+                return <tr key={row.team_id} class={zone?`table-zone-row table-zone-row--${zone.tone}`:undefined}>
+                <td>{row.rank}</td><th scope="row" title={row.team.name}>{row.team.name}<ZoneTag zone={zone}/></th>
                 {[2024,2025,2026].map(year=><td key={year}
                   title={row.seasons[String(year)]?.played
                     ? `${row.seasons[String(year)].played} partidos importados en ${year}`
@@ -77,7 +81,7 @@ export function PromediosPage({league}:{league:League}) {
                   {row.verified?"Coincide con LPF":row.reference
                     ?"Difiere de LPF":"Sin contrastar"}
                 </span></td>
-              </tr>)}</tbody>
+              </tr>})}</tbody>
             </table>
           </div>
           <p class="updated">«—» significa que Latente todavía no tiene

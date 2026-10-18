@@ -3908,3 +3908,32 @@
     .sport-landing .view-heading h1:has(.sport-competition-mark) { gap:8px; }
   }
 }
+
+/* Argentine table statuses: accessible visible labels, light/dark and mobile. */
+@layer components {
+ .argentine-zone-legend{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;
+   border:1px solid var(--line);border-radius:9px;padding:10px 12px;
+   margin:12px 0;background:var(--surface);min-width:0;}
+ .argentine-zone-legend small{flex-basis:100%;color:var(--muted);line-height:1.5;}
+ .table-zone-chip{display:inline-flex;max-width:100%;padding:3px 8px;
+   border-radius:7px;border:1px solid transparent;margin:4px 0 2px;
+   font-size:.66rem;font-weight:800;line-height:1.35;white-space:normal;}
+ .table-zone-chip--qualified{background:#dcfce7;color:#14532d;border-color:#86efac;}
+ .table-zone-chip--contending{background:#dbeafe;color:#1e40af;border-color:#93c5fd;}
+ .table-zone-chip--risk{background:#fef3c7;color:#92400e;border-color:#fcd34d;}
+ .table-zone-chip--relegated{background:#fee2e2;color:#991b1b;border-color:#fca5a5;}
+ .table-zone-row--qualified{--zone-stripe:#15803d;}
+ .table-zone-row--contending{--zone-stripe:#2563eb;}
+ .table-zone-row--risk{--zone-stripe:#d97706;}
+ .table-zone-row--relegated{--zone-stripe:#dc2626;}
+ .table-scroll .table-zone-row{background:color-mix(in srgb,var(--zone-stripe) 8%,var(--surface));}
+ .table-scroll .table-zone-row>th[scope="row"]{border-left:4px solid var(--zone-stripe);}
+ .table-scroll tbody th .table-zone-chip{display:table;width:fit-content;}
+}
+@layer responsive{
+ @media(max-width:700px){
+ .argentine-zone-legend{padding:8px;gap:5px;}
+ .table-zone-chip{padding:2px 6px;font-size:.62rem;}
+ .standings-panel .table-scroll{max-width:100%;overflow-x:auto;}
+ }
+}
