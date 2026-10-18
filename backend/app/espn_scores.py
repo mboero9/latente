@@ -86,7 +86,10 @@ def us_scoreboard(sport, day=None):
         url=f"{ESPN_SITE}/{US_SPORTS[sport]}/scoreboard"
         # Day-scoped requests avoid the 400/empty-range responses observed
         # on some leagues. A week of recent games plus near-future dates.
-        offsets=(-7,-3,-2,-1,0,1,2,3,7,14,21)
+        # Keep page requests short. The separate 28-day /upcoming feed
+        # supplies additional future/recent dates in parallel on the frontend.
+        # 11 sequential ESPN calls could exceed a proxy timeout on mobile.
+        offsets=(-1,0,1)
         by_id={}
         failures=0
         # NFL scoreboards are naturally organized in weeks rather than
@@ -115,19 +118,9 @@ def us_scoreboard(sport, day=None):
                         by_id[game["id"]]=game
             except (httpx.HTTPError,ValueError,KeyError,TypeError):
                 failures+=1
-        # The next-28-day path already fetches different date windows and
-        # stores a 10-minute cache. This also works when the scoreboard
-        # endpoint's date format is temporarily rejected.
-        try:
-            from .us_features import upcoming_games
-            extra=upcoming_games(sport)
-            for row in (*extra.get("recent",[]),*extra.get("games",[])):
-                if row.get("id") and row.get("date"):
-                    old=by_id.get(row["id"])
-                    if old is None or (row.get("completed") and not old.get("completed")):
-                        by_id[row["id"]]=row
-        except (httpx.HTTPError,ValueError,KeyError,TypeError):
-            failures+=1
+        # Do NOT make the potentially lengthy /upcoming crawl inside this
+        # request. The browser merges the two independent cached API feeds,
+        # so a slow historical query cannot suppress today's NFL scores.
         ordered=sorted(by_id.values(),key=lambda row:row.get("date") or "")
         return {"available":bool(ordered),"games":ordered,"sport":sport,
                 "from":(requested-timedelta(days=14)).isoformat(),
@@ -136,7 +129,7 @@ def us_scoreboard(sport, day=None):
                 "provider":"ESPN","partial":failures>0,
                 "message":None if ordered else
                   "ESPN no entregó encuentros verificables en los días consultados."}
-    return _cached(("scoreboard_single_days_v4",sport,date_key),600,produce)
+    return _cached(("scoreboard_fast_v5",sport,date_key),600,produce)
 
 
 def season_windows(year, days=28):
