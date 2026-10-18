@@ -7,6 +7,7 @@ import { F1CountryFlag, F1Portrait, F1TeamLogo } from "./f1-media";
 import { F1Champions } from "./f1-champions";
 import { F1DriverGallery } from "./f1-driver-gallery";
 import { USPlayerGallery, USChampionHistory, USUpcomingGames } from "./us-sport-features";
+import { ExtendedChampions, ExtendedSchedule } from "./extended-sports";
 import { SportNavLogo } from "./sport-nav-logo";
 
 type F1 = { available:boolean; message?:string; season:number; round?:string;
@@ -95,6 +96,13 @@ export function ReferenceSportPage({slug}:{slug:string}) {
     {(isNba||slug==="nfl")&&<USUpcomingGames sport={isNba?"nba":"nfl"}/>}
     {(isNba||slug==="nfl")&&<USPlayerGallery sport={isNba?"nba":"nfl"}/>}
     {(isNba||slug==="nfl")&&<USChampionHistory sport={isNba?"nba":"nfl"}/>}
+    {["mlb","nhl","wnba"].includes(slug)&&<>
+      <USUpcomingGames sport={slug as "mlb"|"nhl"|"wnba"}/>
+      <USPlayerGallery sport={slug as "mlb"|"nhl"|"wnba"}/>
+      <ExtendedChampions sport={slug as "mlb"|"nhl"|"wnba"}/>
+    </>}
+    {isCricket&&<ExtendedSchedule sport="cricket"/>}
+    {isCricket&&<ExtendedChampions sport="cricket"/>}
     {(isNba||isUS) && <ScoreboardPanel sport={slug} />}
     {isUS && <p class="coverage-notice">Clasificación de temporada regular obtenida de ESPN. Los resultados se actualizan con caché y pueden no incluir temporadas sin cobertura.</p>}
     {isCricket && <CricketContent data={data as Cricket | undefined}/>}
