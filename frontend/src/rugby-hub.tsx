@@ -1,6 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { useApi } from "./api";
 import { TeamMark } from "./team-mark";
+import { SportMatchHighlights } from "./sport-match-highlights";
 import { RugbyLeagueTables } from "./rugby-league-tables";
 
 type Match = {
@@ -166,6 +167,7 @@ export function RugbyHub() {
       <div class="sport-game-teams"><strong class="sport-team"><TeamMark name={m.home} logo={m.home_logo} sport="rugby"/>{m.home}</strong>
         <span>{m.completed || /in progress|half.?time|live|playing/i.test(m.status) ? (m.home_score ?? "—") : "—"} : {m.completed || /in progress|half.?time|live|playing/i.test(m.status) ? (m.away_score ?? "—") : "—"}</span>
         <strong class="sport-team sport-team-away"><TeamMark name={m.away} logo={m.away_logo} sport="rugby"/>{m.away}</strong></div>
+      <SportMatchHighlights sport="rugby" eventId={`${competition}~${m.id}`} finished={m.completed}/>
     </article>)}</div> : <p class="coverage-notice">
       No hay partidos {tab === "past" ? "finalizados" : tab==="future" ? "programados" : tab==="today" ? "de hoy" : "verificados"} disponibles con el filtro seleccionado.
     </p>}
