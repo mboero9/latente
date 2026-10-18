@@ -89,6 +89,19 @@ def us_scoreboard(sport, day=None):
         offsets=(-7,-3,-2,-1,0,1,2,3,7,14,21)
         by_id={}
         failures=0
+        # NFL scoreboards are naturally organized in weeks rather than
+        # isolated dates. Default scoreboard exposes the current week,
+        # often with several Sunday games unavailable to date-only probes.
+        if sport=="nfl":
+            try:
+                raw=_get(url,{"limit":250})
+                for game in normalize_games(raw,sport.upper()):
+                    if not game.get("id") or not game.get("date"):continue
+                    d=date.fromisoformat(game["date"][:10])
+                    if requested-timedelta(days=14)<=d<=requested+timedelta(days=28):
+                        by_id[game["id"]]=game
+            except (httpx.HTTPError,ValueError,KeyError,TypeError):
+                failures+=1
         for delta in offsets:
             target=requested+timedelta(days=delta)
             try:
