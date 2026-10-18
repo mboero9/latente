@@ -57,7 +57,8 @@ def test_argentine_and_conmebol_links_and_editorial_priority():
     assert 'LATENTE_PRIMARY_LEAGUES.filter(item=>leagues.some' in page
     assert 'leagues.find(l=>l.id===128)?.id || leagues[0]?.id || 128' in page
     assert 'const leagueOrder = (id: number)' in page
-    assert 'leaguePriority(id)' in page
+    assert 'leaguePriority(id,leagueRow?.country)' in page
+    assert 'editorialLeagueRank(id,country)' in page
     assert 'a.name.localeCompare(b.name,"es")' in page
     assert "128: 1620" in page and "13: 1650" in page
     assert "130: 1560" in page and "11: 1580" in page
