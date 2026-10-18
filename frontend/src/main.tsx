@@ -748,7 +748,7 @@ function FixturesView({
             <Focus match={interMiamiFocus} tz={tz}/>
             <MessiGoalTracker match={interMiamiFocus}/>
           </section>}
-          {!league && live && <PriorityGoals
+          {!league && (live || inPlay.length>0 || Boolean(focusCandidates?.data?.live.length)) && <PriorityGoals
             matches={[...matches,...(focusCandidates?.data?.live||[])]}
             snapshots={liveIncidents?.data||[]} score={focusPriority}/>}
           <DatePicker day={day} setDay={setDay} tz={tz} />
