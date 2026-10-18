@@ -1,6 +1,7 @@
 import { useState } from "preact/hooks";
 import { useApi } from "./api";
 import { SportsStandings } from "./sports-standings";
+import { ExtendedChampions, ExtendedSchedule } from "./extended-sports";
 import { WatchGuide } from "./watch-guide";
 import { RugbyCompetitions } from "./rugby-competitions";
 import { ReferenceSportPage } from "./reference-sports";
@@ -105,6 +106,10 @@ export function SportPage({ slug }: { slug: string }) {
     {multiCountry && <SportCountryExplorer sport={slug} country={country}
       onCountry={setCountry} league={competition} onLeague={setCompetition}
       competitions={competitions} loading={catalogLoading} numberOfGames={filtered.length}/>}
+    {(slug==="handball"||slug==="volleyball")&&<>
+      <ExtendedSchedule sport={slug}/>
+      <ExtendedChampions sport={slug}/>
+    </>}
     <div class="sports-tabs" role="group" aria-label="Elegir fecha de partidos">
       <button class={tab === "past" ? "active" : ""} onClick={() => setTab("past")}>Resultados</button>
       <button class={tab === "today" ? "active" : ""} onClick={() => setTab("today")}>Hoy</button>
