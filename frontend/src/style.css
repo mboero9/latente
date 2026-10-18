@@ -3954,3 +3954,41 @@
   .sidebar-no-results {font-size:.78rem;line-height:1.5;
     color:var(--muted);margin:12px 0;}
 }
+
+/* CONMEBOL LPF 2026 preview: clearly labelled bands, not awarded cups. */
+@layer components {
+ .table-zone-chip--libertadores{color:#1e40af;background:#dbeafe;border-color:#60a5fa;}
+ .table-zone-chip--sudamericana{color:#6b21a8;background:#f3e8ff;border-color:#c084fc;}
+ .table-zone-chip--promotion{color:#166534;background:#dcfce7;border-color:#4ade80;}
+ .table-zone-row--libertadores{--zone-stripe:#2563eb;}
+ .table-zone-row--sudamericana{--zone-stripe:#9333ea;}
+ .table-zone-row--promotion{--zone-stripe:#16a34a;}
+ .argentina-cup-zone-link{display:flex;flex-direction:column;gap:4px;
+   border:1px solid var(--line);background:var(--surface);border-radius:9px;
+   padding:10px 13px;margin:12px 0;color:var(--green);font-weight:750;}
+ .argentina-cup-zone-link small{font-size:.72rem;line-height:1.5;color:var(--muted);
+   font-weight:500;}
+ .argentina-annual-inline{margin:28px 0;min-width:0;}
+ .argentina-annual-inline .table-scroll{max-width:100%;overflow-x:auto;}
+ .f1-home-icon .sport-nav-logo{width:68px;height:43px;object-fit:contain;}
+ .f1-home-mobile-link .sport-nav-logo{display:inline-block;width:27px;height:18px;
+   object-fit:contain;vertical-align:middle;margin-right:6px;}
+ .sport-title-with-brand{display:flex;align-items:center;gap:12px;}
+ .sport-title-with-brand .sport-nav-logo{width:67px;height:38px;object-fit:contain;}
+ .home-right-column .f1-champions-compact{min-width:0;padding:13px;border-radius:12px;}
+ .home-right-column .f1-champions-compact .view-heading{margin:0;}
+ .home-right-column .f1-champions-compact h2{font-size:1.04rem;}
+ .home-right-column .f1-champions-compact p{font-size:.76rem;line-height:1.5;}
+ .home-right-column .f1-champions-compact .table-scroll{max-width:100%;
+   max-height:330px;overflow:auto;scrollbar-width:thin;}
+ .home-right-column .f1-champions-compact table{min-width:525px;font-size:.76rem;}
+ .home-right-column .f1-champions-compact .sports-tabs{flex-wrap:wrap;}
+ .home-right-column .f1-champions-compact .official-standings-link{max-width:100%;}
+}
+@layer responsive {
+ @media(max-width:560px){
+  .sport-title-with-brand .sport-nav-logo{width:52px;height:28px;}
+  .f1-home-icon .sport-nav-logo{width:55px;height:36px;}
+  .home-right-column .f1-champions-compact{padding:11px;}
+ }
+}
