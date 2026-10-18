@@ -3185,7 +3185,10 @@
   .rugby-clubs-verified .updated a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
   .rugby-clubs-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(205px,1fr)); gap: 10px; }
   .rugby-club-entry { display: flex; align-items: center; gap: 12px; padding: 12px; min-width: 0; }
-  .rugby-club-entry span { min-width: 0; display: flex; flex-direction: column; }
+  .rugby-club-entry > span:not(.team-mark) { min-width: 0; display: flex; flex-direction: column; }
+  /* Official league crests have detailed artwork; keep a readable 36px square. */
+  .rugby-club-entry > .team-mark { flex:0 0 36px; width:36px; height:36px; min-width:36px; }
+  .rugby-club-entry > .team-mark img { max-width:36px; max-height:36px; object-fit:contain; }
   .rugby-club-entry strong { font-size: .82rem; overflow-wrap: anywhere; }
   .rugby-club-entry small { font-size: .71rem; color: var(--muted); }
 }
