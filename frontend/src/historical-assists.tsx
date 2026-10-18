@@ -7,10 +7,52 @@ import {HistoricPlayerPortrait} from "./historic-media";
 import {HistoricFlag} from "./historic-flags";
 
 type Assist={name:string;assists:number;country:string};
-type RecordSet={label:string;scope:string;source:string;data:Assist[]};
-const RECORDS:Record<"champions"|"premier",RecordSet>={
+type RecordSet={label:string;scope:string;source:string;data:Assist[];
+  period:string;official:boolean;methodology:string};
+type AssistTab="world"|"national"|"champions"|"premier";
+const RECORDS:Record<AssistTab,RecordSet>={
+ world:{
+  label:"Carrera mundial · compilación histórica",
+  scope:"Más asistencias en clubes y selecciones · partidos oficiales",
+  period:"Corte orientativo: 15/10/2026 · jugadores con al menos 300 asistencias documentadas",
+  official:false,
+  methodology:"Compilación retrospectiva de partidos oficiales, con criterios cercanos a Opta. Las asistencias de épocas anteriores a su registro sistemático se reconstruyen y no existe un ranking oficial homologado por FIFA. No es exhaustivo ni una actualización en vivo.",
+  source:"https://en.wikipedia.org/wiki/Assist_(association_football)#Players_with_most_assists_in_all_competitions_(all-time)",
+  data:[
+    {name:"Lionel Messi",assists:427,country:"Argentina"},
+    {name:"Ferenc Puskás",assists:374,country:"Hungría"},
+    {name:"Pelé",assists:366,country:"Brasil"},
+    {name:"Johan Cruyff",assists:358,country:"Países Bajos"},
+    {name:"Dušan Tadić",assists:327,country:"Serbia"},
+    {name:"Stanley Matthews",assists:320,country:"Inglaterra"},
+    {name:"Alex de Souza",assists:307,country:"Brasil"},
+    {name:"Kevin De Bruyne",assists:300,country:"Bélgica"},
+  ],
+ },
+ national:{
+  label:"Selecciones · compilación histórica",
+  scope:"Asistencias históricas con selecciones mayores",
+  period:"Corte orientativo: octubre de 2026",
+  official:false,
+  methodology:"Recopilación de estadísticas de selecciones de distintas épocas. Los criterios y coberturas históricas no son totalmente uniformes. No incluye asistencias de clubes.",
+  source:"https://en.wikipedia.org/wiki/Assist_(association_football)#Players_with_most_assists_in_international_football_(all-time)",
+  data:[
+    {name:"Lionel Messi",assists:67,country:"Argentina"},
+    {name:"Neymar",assists:59,country:"Brasil"},
+    {name:"Landon Donovan",assists:58,country:"Estados Unidos"},
+    {name:"Ferenc Puskás",assists:53,country:"Hungría"},
+    {name:"Sándor Kocsis",assists:51,country:"Hungría"},
+    {name:"Kevin De Bruyne",assists:50,country:"Bélgica"},
+    {name:"Akram Afif",assists:49,country:"Catar"},
+    {name:"Pelé",assists:47,country:"Brasil"},
+    {name:"Thomas Müller",assists:41,country:"Alemania"},
+    {name:"Luis Suárez",assists:39,country:"Uruguay"},
+  ],
+ },
  champions:{
   label:"UEFA Champions League",scope:"Asistencias históricas · UEFA Champions League",
+  period:"Estadísticas históricas de la UEFA · consultadas el 18/10/2026",
+  official:true,methodology:"Estadística oficial de la UEFA para esta competición, no total de carrera.",
   source:"https://es.uefa.com/uefachampionsleague/history/rankings/players/assists/",
   data:[
    {name:"Cristiano Ronaldo",assists:42,country:"Portugal"},
@@ -27,6 +69,8 @@ const RECORDS:Record<"champions"|"premier",RecordSet>={
   ]},
  premier:{
   label:"Premier League",scope:"Asistencias en Premier League desde 1992",
+  period:"Temporadas desde 1992/93 · consultadas el 18/10/2026",
+  official:true,methodology:"Ranking oficial de la Premier League a partir de 1992. No incluye otras ligas inglesas.",
   source:"https://www.premierleague.com/en/stats/all-time",
   data:[
    {name:"Ryan Giggs",assists:162,country:"Gales"},
@@ -42,22 +86,28 @@ const RECORDS:Record<"champions"|"premier",RecordSet>={
   ]},
 };
 export function HistoricalAssists(){
- const [tab,setTab]=useState<"champions"|"premier">("champions");
+ const [tab,setTab]=useState<AssistTab>("world");
  const board=RECORDS[tab];
  return <section class="historical-assists" id="asistencias-historicas">
    <div class="view-heading"><div><span class="eyebrow">HISTORIA · ASISTENCIAS</span>
       <h2>Máximos asistidores históricos</h2></div></div>
-   <p class="coverage-notice">No existe una estadística mundial de asistencias que
-     sea comparable entre todas las épocas. Por eso mostramos rankings
-     <strong> oficiales por competición</strong>, sin mezclar cifras de clubes,
-     selecciones ni torneos distintos. Datos consultados el 18/10/2026.</p>
-   <div class="sports-tabs historical-assist-tabs" role="group" aria-label="Competición del récord de asistencias">
+   <p class="coverage-notice">Ahora podés consultar <strong>toda la carrera mundial</strong>,
+     las <strong>selecciones</strong>, la Champions y la Premier League.
+     La historia anterior a los noventa es una reconstrucción; no hay un
+     registro oficial único de asistencias para todas las épocas.</p>
+   <div class="sports-tabs historical-assist-tabs" role="group" aria-label="Alcance del récord de asistencias">
+     <button type="button" class={tab==="world"?"active":""}
+       aria-pressed={tab==="world"} onClick={()=>setTab("world")}>🌍 Carrera mundial</button>
+     <button type="button" class={tab==="national"?"active":""}
+       aria-pressed={tab==="national"} onClick={()=>setTab("national")}>Selecciones</button>
      <button type="button" class={tab==="champions"?"active":""}
        aria-pressed={tab==="champions"} onClick={()=>setTab("champions")}>Champions League</button>
      <button type="button" class={tab==="premier"?"active":""}
        aria-pressed={tab==="premier"} onClick={()=>setTab("premier")}>Premier League</button>
    </div>
    <h3 class="historical-assists-heading">{board.scope}</h3>
+   <p class="historical-assists-period">{board.period}</p>
+   <p class="historical-assists-methodology">{board.methodology}</p>
    <div class="panel table-scroll historical-assists-desktop" role="region" tabIndex={0}
      aria-label={board.scope}>
      <table><thead><tr><th>#</th><th>Jugador</th><th>Nacionalidad</th><th>Asistencias</th></tr></thead>
@@ -81,8 +131,8 @@ export function HistoricalAssists(){
      </div>)}
    </div>
    <p class="updated">Fuente: <a href={board.source} target="_blank" rel="noopener noreferrer">
-     {board.label} · estadísticas históricas oficiales ↗</a>.
-     Los valores pueden cambiar cuando se actualizan jugadores activos.</p>
+     {board.label} · {board.official?"ranking oficial":"compilación orientativa, no homologada por FIFA"} ↗</a>.
+     Fecha de corte indicada arriba; jugadores activos pueden sumar más asistencias.</p>
  </section>;
 }
 export function HistoricalRecords(){
