@@ -4268,3 +4268,87 @@
   .us-photo-card{grid-template-rows:100px auto;}
  }
 }
+
+/* Prominent and keyboard-accessible archival header link. */
+@layer components {
+ .header .nav-rail a.nav-history-feature{
+   flex:0 0 auto;
+   color:#ffe08a;
+   font-weight:900;
+   letter-spacing:.45px;
+   text-shadow:0 1px 2px #000c,0 0 9px #e2a33788;
+   border:1px solid #ce9b39;
+   border-radius:9px;
+   background:linear-gradient(145deg,#263039,#111b26);
+   padding-inline:clamp(8px,1vw,13px);
+   transition:background .2s ease,box-shadow .2s ease;
+ }
+ .header .nav-rail a.nav-history-feature:hover,
+ .header .nav-rail a.nav-history-feature.active{
+   color:#fff1b9;
+   background:linear-gradient(145deg,#57421a,#202736);
+   box-shadow:0 0 0 1px #e6b65a66,0 2px 12px #e3b05555;
+ }
+ .header .nav-rail a.nav-history-feature span{font-size:clamp(.72rem,1vw,.89rem);}
+ .historical-archive-page{min-width:0;max-width:100%;overflow-x:clip;}
+ .historic-archive-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px;min-width:0;}
+ .historic-archive-nav a{display:inline-flex;align-items:center;min-height:36px;
+   padding:8px 12px;background:var(--surface);color:var(--text);
+   border:1px solid var(--line);border-radius:9px;font-weight:720;font-size:.78rem;}
+ .historic-archive-nav a:hover{color:var(--green);border-color:var(--green);}
+ .historical-assists,.historical-records{display:grid;gap:13px;min-width:0;
+   max-width:100%;scroll-margin-top:90px;}
+ .historical-assists .view-heading,.historical-records .view-heading{margin-bottom:0;}
+ .historical-assists .view-heading h2,.historical-records .view-heading h2{
+   font-size:clamp(1.13rem,2.6vw,1.6rem);}
+ .historical-assist-tabs{display:flex;flex-wrap:wrap;min-width:0;}
+ .historical-assists-heading{font-size:1.02rem;}
+ .historical-assists-desktop{max-width:100%;min-width:0;overflow-x:auto;
+   -webkit-overflow-scrolling:touch;}
+ .historical-assists-desktop table{min-width:510px;}
+ .historical-assists-desktop th,.historical-assists-desktop td{padding:10px 12px;}
+ .historical-assists-mobile{display:none;}
+ .historical-assists .updated a,.historical-records a{
+   color:var(--green);text-decoration:underline;}
+ .historical-record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+   gap:10px;min-width:0;}
+ .historical-record-card{display:grid;gap:8px;min-width:0;padding:17px;}
+ .historical-record-metric{color:var(--green);font-size:clamp(1.1rem,2.5vw,1.6rem);
+   font-weight:900;}
+ .historical-record-card strong{font-size:.9rem;}
+ .historical-record-card p{font-size:.77rem;color:var(--muted);line-height:1.5;}
+ .historical-record-card a{font-size:.75rem;font-weight:750;}
+}
+@layer responsive {
+ @media(max-width:760px){
+  .header .nav-rail a.nav-history-feature{padding-inline:8px;}
+  .header .nav-rail a.nav-history-feature span{font-size:.75rem;}
+  .historic-archive-nav{flex-wrap:nowrap;max-width:100%;overflow-x:auto;
+    scrollbar-width:thin;overscroll-behavior-x:contain;padding-bottom:5px;}
+  .historic-archive-nav a{flex:0 0 auto;white-space:nowrap;}
+  .historical-assists-desktop{display:none;}
+  .historical-assists-mobile{display:grid;gap:7px;min-width:0;}
+  .historical-assist-card{display:grid;grid-template-columns:20px 34px minmax(0,1fr) auto;
+    align-items:center;gap:7px;min-width:0;padding:10px 8px;
+    background:var(--surface);border:1px solid var(--line);border-radius:9px;}
+  .historical-assist-rank{font-weight:760;font-size:.78rem;color:var(--muted);}
+  .historical-assist-card .historic-player-portrait{width:32px;height:32px;min-width:32px;}
+  .historical-assist-player{display:grid;gap:4px;min-width:0;}
+  .historical-assist-player strong{font-size:.8rem;line-height:1.25;overflow-wrap:break-word;}
+  .historical-assist-player small{display:flex;align-items:center;gap:5px;
+    font-size:.68rem;color:var(--muted);}
+  .historical-assist-value{text-align:right;color:var(--green);
+    font-size:.97rem;font-weight:850;white-space:nowrap;}
+  .historical-assist-value small{display:block;font-size:.6rem;color:var(--muted);}
+  .historical-record-grid{grid-template-columns:minmax(0,1fr);}
+  .historical-record-card{padding:13px;}
+  .world-scorers-page .table-scroll,.historical-honours-section .table-scroll{
+    max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;}
+  .historical-assists .coverage-notice{overflow-wrap:break-word;}
+ }
+ @media(max-width:360px){
+  .historical-assist-card{gap:5px;padding:9px 6px;
+    grid-template-columns:16px 29px minmax(0,1fr) auto;}
+  .historical-assist-value{font-size:.85rem;}
+ }
+}
