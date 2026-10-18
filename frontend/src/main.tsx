@@ -740,7 +740,9 @@ function FixturesView({
               </a>)}
           </nav>}
           {!league && <a class="f1-home-mobile-link" href={link("/sport/f1")}>
-            <SportNavLogo slug="f1" fallback="F1"/> F1 · Posiciones, fotos y campeones históricos <span aria-hidden="true">↗</span>
+            <SportNavLogo slug="f1" fallback="F1"/>
+            <span class="f1-home-mobile-copy">F1 · Posiciones, fotos y campeones históricos</span>
+            <span class="f1-home-mobile-arrow" aria-hidden="true">↗</span>
           </a>}
           {!league && interMiamiFocus && LIVE.has(interMiamiFocus.status) && <section
             class="inter-miami-live-focus" aria-label="Inter Miami destacado en vivo">
