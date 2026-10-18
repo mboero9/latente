@@ -300,8 +300,12 @@ def fixtures(
             242:37,281:38,250:39,1:40,4:41,9:42,
         }
         rank=case(order,value=Fixture.league_id,else_=100)
+        # Active fixtures come FIRST even in 'Todos'. The major leagues are
+        # then ranked editorially before pagination, followed by remaining
+        # games and their original kickoffs. Pure PostgreSQL, no API calls.
+        live_first=case((Fixture.status.in_(LIVE),0),else_=1)
         rows = list(
-            s.scalars(q.order_by(rank,Fixture.kickoff,Fixture.id)
+            s.scalars(q.order_by(live_first,rank,Fixture.kickoff,Fixture.id)
                      .offset(offset).limit(limit))
         )
         return {
