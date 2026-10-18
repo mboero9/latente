@@ -6,6 +6,7 @@ import { TeamMark } from "./team-mark";
 import { F1CountryFlag, F1Portrait, F1TeamLogo } from "./f1-media";
 import { F1Champions } from "./f1-champions";
 import { F1DriverGallery } from "./f1-driver-gallery";
+import { USPlayerGallery, USChampionHistory, USUpcomingGames } from "./us-sport-features";
 import { SportNavLogo } from "./sport-nav-logo";
 
 type F1 = { available:boolean; message?:string; season:number; round?:string;
@@ -45,7 +46,7 @@ function Source({href,children}:{href:string;children:ComponentChildren}) {
 }
 
 export function ReferenceSportPage({slug}:{slug:string}) {
-  const [season,setSeason]=useState(slug === "nba" ? new Date().getFullYear()-1 : new Date().getFullYear());
+  const [season,setSeason]=useState(new Date().getFullYear());
   const [competition,setCompetition]=useState("ipl");
   const [f1Tab,setF1Tab]=useState<"drivers"|"constructors"|"results">("drivers");
   const [nbaSort,setNbaSort]=useState<"wins"|"pct">("wins");
@@ -76,7 +77,7 @@ export function ReferenceSportPage({slug}:{slug:string}) {
       <select value={season} onChange={e=>setSeason(Number(e.currentTarget.value))}>
         {isF1 ? Array.from({length:8},(_,i)=>new Date().getFullYear()-i)
           .map(year=><option value={year} key={year}>{year}</option>) :
-          seasons.map(year=><option value={year} key={year}>{year}–{String(year+1).slice(-2)}</option>)}
+          seasons.map(year=><option value={year} key={year}>{isNba?`${year}–${String(year+1).slice(-2)}`:year}</option>)}
       </select></label>}
     {loading ? <p>Cargando tablas y estadísticas…</p> : error ?
       <Notice>La API no responde: {error} <button onClick={retry}>Reintentar</button></Notice> :
@@ -84,13 +85,16 @@ export function ReferenceSportPage({slug}:{slug:string}) {
     {isF1 && data?.available && <F1Content data={data as F1} tab={f1Tab} setTab={setF1Tab}/>}
     {isF1 && <F1DriverGallery/>}
     {isF1 && <F1Champions/>}
-    {(isNba||isUS) && data?.available && <NBAContent data={data as NBA} sort={nbaSort} setSort={setNbaSort}/>}
+    {(isNba||isUS) && data?.available && <NBAContent data={data as NBA} sport={slug} sort={nbaSort} setSort={setNbaSort}/>}
     {isNba && <div class="panel sport-intro"><h2>Archivo NBA</h2>
       <p>Seleccioná una temporada anterior para comparar posiciones, victorias y porcentaje de triunfos.
         Las tablas corresponden a la temporada regular; no son una suma histórica de todas las décadas.</p>
       <Source href="https://www.nba.com/standings">Posiciones oficiales NBA</Source>
       <Source href="https://www.nba.com/history">Archivo oficial NBA</Source>
     </div>}
+    {(isNba||slug==="nfl")&&<USUpcomingGames sport={isNba?"nba":"nfl"}/>}
+    {(isNba||slug==="nfl")&&<USPlayerGallery sport={isNba?"nba":"nfl"}/>}
+    {(isNba||slug==="nfl")&&<USChampionHistory sport={isNba?"nba":"nfl"}/>}
     {(isNba||isUS) && <ScoreboardPanel sport={slug} />}
     {isUS && <p class="coverage-notice">Clasificación de temporada regular obtenida de ESPN. Los resultados se actualizan con caché y pueden no incluir temporadas sin cobertura.</p>}
     {isCricket && <CricketContent data={data as Cricket | undefined}/>}
@@ -221,7 +225,7 @@ function F1Content({data,tab,setTab}:{data:F1;tab:"drivers"|"constructors"|"resu
   </>;
 }
 
-function NBAContent({data,sort,setSort}:{data:NBA;sort:"wins"|"pct";setSort:(sort:"wins"|"pct")=>void}) {
+function NBAContent({data,sport,sort,setSort}:{data:NBA;sport:string;sort:"wins"|"pct";setSort:(sort:"wins"|"pct")=>void}) {
   const groups = ["Eastern Conference","Western Conference"];
   const grouped = data.rows.filter(row=>row.name);
   const rank=(rows:NBA["rows"])=>[...rows].sort((a,b)=>(sort==="wins"?
@@ -234,11 +238,22 @@ function NBAContent({data,sort,setSort}:{data:NBA;sort:"wins"|"pct";setSort:(sor
     {((groupsFound.length>1?display:["NBA"]).map(group=>{
       const rows=group==="NBA"?grouped:grouped.filter(row=>row.group===group);
       return <div key={group}><h2 class="sport-section-title">{group}</h2>
-        {rows.length?<div class="panel table-scroll"><table><thead><tr><th>#</th><th>Equipo</th><th>G</th><th>P</th><th>%V</th><th>Dif.</th></tr></thead>
-        <tbody>{rank(rows).map((team,i)=><tr key={team.id||team.name}><td>{i+1}</td><th scope="row"><span class="sport-team-inline"><TeamMark name={team.name} logo={team.logo} />{team.name}</span></th>
+        {rows.length?<><div class="us-standings-mobile" aria-label={`Posiciones de ${group} para celular`}>
+          {rank(rows).map((team,i)=><article class="us-standing-card" key={team.id||team.name}>
+            <span class="us-standing-rank">{team.rank??i+1}</span>
+            <TeamMark name={team.name} logo={team.logo} sport={sport}/>
+            <div class="us-standing-name"><strong>{team.name}</strong>
+              <small>{team.wins??"—"} ganados · {team.losses??"—"} perdidos</small></div>
+            <div class="us-standing-record"><strong>
+              {team.win_pct==null?"—":(Number(team.win_pct)*100).toFixed(1)+"%"}</strong>
+              <small>% victorias</small></div>
+          </article>)}
+        </div><div class="panel table-scroll us-standings-desktop"><table>
+          <thead><tr><th>#</th><th>Equipo</th><th>G</th><th>P</th><th>%V</th><th>Dif.</th></tr></thead>
+        <tbody>{rank(rows).map((team,i)=><tr key={team.id||team.name}><td>{i+1}</td><th scope="row"><span class="sport-team-inline"><TeamMark name={team.name} logo={team.logo} sport={sport} />{team.name}</span></th>
           <td>{team.wins??"—"}</td><td>{team.losses??"—"}</td>
           <td>{team.win_pct==null?"—":(Number(team.win_pct)*100).toFixed(1)+"%"}</td>
-          <td>{team.games_back??"—"}</td></tr>)}</tbody></table></div>:
+          <td>{team.games_back??"—"}</td></tr>)}</tbody></table></div></>:
           <Notice>No hay registros de esta conferencia en esta temporada.</Notice>}
       </div>;
     }))}
