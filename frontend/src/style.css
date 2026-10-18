@@ -4586,3 +4586,22 @@
   .live-major-first .live-highlights-heading{flex-wrap:wrap;gap:5px;}
  }
 }
+
+@layer components {
+ .historical-international{display:grid;gap:12px;min-width:0;max-width:100%;}
+ .historic-international-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;}
+ .historic-international-tabs button{min-width:0;min-height:42px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font-weight:800;}
+ .historic-international-tabs button.active{background:#13668c;color:white;}
+ .historic-goals-person{min-width:0;display:grid;gap:3px;overflow-wrap:anywhere;}
+ .historic-goals-person small{font-size:.69rem;color:var(--muted);}
+ .historic-official-link{color:var(--green);text-decoration:underline;}
+ .historic-league-picker{display:grid;gap:7px;min-width:0;}
+ .historic-league-picker select{width:100%;min-width:0;max-width:100%;padding:10px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;}
+ .us-recent-heading{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;}
+ .us-game-score{font-size:.9rem;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center;}
+}
+@layer responsive { @media(max-width:760px){
+ .historic-international-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .historical-international .historic-national-item{grid-template-columns:18px 30px minmax(0,1fr) 55px;}
+ .us-completed-game .us-game-match{grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);}
+}}
