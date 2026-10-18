@@ -11,7 +11,7 @@ def test_urba_crest_names_and_source_are_available_in_frontend():
                   "regatasbellavista", "champagnat", "rosario"):
         assert f':"{short}"' in source
     assert "https://api.urba.org.ar/img/clubs/" in source
-    assert 'sport==="rugby" ? urbaLogo(name)' in source
+    assert 'sport==="rugby" ? rugbyVerifiedLogo(name)' in source
 
 
 def test_world_basketball_label_and_orange_ball():

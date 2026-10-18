@@ -5,13 +5,14 @@ ROOT=Path(__file__).resolve().parents[2]
 ESPN_HOSTS=("https://a.espncdn.com","https://a1.espncdn.com",
             "https://a2.espncdn.com","https://cdn.espn.com")
 API_HOST="https://media.api-sports.io"
+SRA_HOST="https://dle22gvyr6oyt.cloudfront.net"
 
 def test_real_team_logo_cdns_allowed_in_all_frontend_hosting_configs():
     for path in ("deploy/nginx/nginx.conf", "deploy/railway/nginx.conf.template",
                  "frontend/public/_headers"):
         source=(ROOT/path).read_text(encoding="utf-8")
         policy=next(s for s in source.splitlines() if "img-src 'self'" in s)
-        for host in (*ESPN_HOSTS,API_HOST):
+        for host in (*ESPN_HOSTS,API_HOST,SRA_HOST):
             assert host in policy, (path,host)
         assert "object-src 'none'" in source
 
