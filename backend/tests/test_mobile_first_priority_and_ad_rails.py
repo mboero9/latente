@@ -60,7 +60,7 @@ def test_argentine_and_conmebol_links_and_editorial_priority():
     assert 'leaguePriority(id,leagueRow?.country)' in page
     assert 'editorialLeagueRank(id,country)' in page
     assert 'a.name.localeCompare(b.name,"es")' in page
-    assert "128: 1620" in page and "13: 1650" in page
+    assert "128: 1800" in page and "13: 1650" in page
     assert "130: 1560" in page and "11: 1580" in page
     # Keep global football, NBA and F1: this is navigation priority only.
     assert '...sports].sort(' in page
