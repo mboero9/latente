@@ -1,4 +1,4 @@
-/** Curated career snapshot: active leaders updated 12 October 2026.
+/** Historical snapshots dated individually, with sourced Messi update 17 Oct 2026.
  * All other retired players retain the IFFHS March 2023 historical cutoff.
  * Career goals include competitive senior clubs and senior international matches;
  * excludes club friendlies, youth matches, and shootout penalties.
@@ -10,7 +10,7 @@ import { HistoricClubCrest, HistoricPlayerPortrait } from "./historic-media";
 type HistoricScorer = {name:string;country:string;flag:string;goals:number;club:string;teamId?:number;playerId?:number;asOf:string;source?:string};
 const rows: HistoricScorer[] = [
   { name: "Cristiano Ronaldo", country: "Portugal", flag: "🇵🇹", goals: 981, club: "Al Nassr (2026)", teamId: 2939, playerId: 874, asOf: "12/10/2026", source: "https://messivsronaldo17.com/" },
-  { name: "Lionel Messi", country: "Argentina", flag: "🇦🇷", goals: 934, club: "Inter Miami CF (actual, 2026)", teamId: 9568, playerId: 154, asOf: "12/10/2026", source: "https://latendencia.cl/cuantos-goles-tiene-messi-en-su-carrera-y-en-mundiales/" },
+  { name: "Lionel Messi", country: "Argentina", flag: "🇦🇷", goals: 936, club: "Inter Miami CF (actual, 2026)", teamId: 9568, playerId: 154, asOf: "17/10/2026", source: "https://as.com/us/futbol/lionel-messi-firma-un-doblete-y-guia-la-victoria-del-inter-miami-ante-atlanta-united-f202610-n/" },
   { name: "Pelé", country: "Brasil", flag: "🇧🇷", goals: 762, club: "Santos (histórico)", teamId: 128, asOf: "31/03/2023" },
   { name: "Romário", country: "Brasil", flag: "🇧🇷", goals: 755, club: "Vasco da Gama (histórico)", asOf: "31/03/2023" },
   { name: "Ferenc Puskás", country: "Hungría / España", flag: "🇭🇺", goals: 724, club: "Real Madrid (histórico)", teamId: 541, asOf: "31/03/2023" },
@@ -21,6 +21,12 @@ const rows: HistoricScorer[] = [
   { name: "Abe Lenstra", country: "Países Bajos", flag: "🇳🇱", goals: 624, club: "SC Heerenveen (histórico)", asOf: "31/03/2023" },
   { name: "Eusébio", country: "Portugal", flag: "🇵🇹", goals: 619, club: "Benfica (histórico)", teamId: 211, asOf: "31/03/2023" },
 ];
+type MessiReport={career_best_known:number|null};
+function useVerifiedWorldRows(){
+  const {result}=useApi<MessiReport>("/api/players/messi/goals?season=2026",60000);
+  return rows.map(r=>r.name==="Lionel Messi"&&result?.data?.career_best_known!=null
+    ? {...r,goals:Math.max(r.goals,result.data.career_best_known)} : r);
+}
 function ReferenceBadge({ name, playerId, country }: {
   name:string; playerId?:number; country:string;
 }) {
@@ -30,11 +36,12 @@ function ReferenceBadge({ name, playerId, country }: {
   </span>;
 }
 export function WorldScorersTeaser() {
+  const liveRows=useVerifiedWorldRows();
   return <section class="panel world-scorers-teaser">
     <span class="eyebrow">ARCHIVO DEL FÚTBOL</span>
     <h2>Goleadores históricos del mundo</h2>
-    <p class="updated">Cristiano Ronaldo y Messi: actualizado al 12/10/2026. Otros registros: archivo IFFHS.</p>
-    {rows.slice(0,2).map((p,i)=><div class="world-scorer-line" key={p.name}>
+    <p class="updated">Messi: 936 goles verificados al 17/10/2026; Ronaldo: corte 12/10/2026. Otros registros: IFFHS.</p>
+    {liveRows.slice(0,2).map((p,i)=><div class="world-scorer-line" key={p.name}>
       <span>{i+1}.</span><ReferenceBadge name={p.name} playerId={p.playerId} country={p.country} />
       <strong>{p.name}</strong><span class="world-scorer-count">{p.goals}</span>
     </div>)}
@@ -43,15 +50,16 @@ export function WorldScorersTeaser() {
 }
 /** Complete scorers table, also displayed as its own block on the homepage. */
 export function WorldScorersSection() {
+  const liveRows=useVerifiedWorldRows();
   const {result: crestResult}=useApi<Record<string,number>>("/api/history/club-crests",0);
   const logos=crestResult?.data || {};
   return <section class="world-scorers-section" id="goleadores-historicos">
 
     <div class="view-heading"><div><span class="eyebrow">ARCHIVO DEPORTIVO · GOLES Y COPAS</span><h2>Goleadores históricos del mundo</h2></div></div>
-    <p class="coverage-notice">Goles oficiales de carrera, clubes y selección mayor. Cristiano Ronaldo y Lionel Messi tienen corte al <strong>12 de octubre de 2026</strong>; para los demás jugadores retirados se conserva el registro IFFHS histórico del 31 de marzo de 2023. Las cifras son una fotografía fechada, no un marcador en vivo, y pueden variar por el criterio estadístico. Clubes mostrados: los actuales de Messi y Ronaldo; los de los demás jugadores son de referencia histórica.</p>
+    <p class="coverage-notice">Goles oficiales de carrera, clubes y selección mayor. Ronaldo tiene corte al <strong>12 de octubre de 2026</strong>; Messi, al menos 936 goles confirmados al <strong>17 de octubre de 2026</strong>, más goles MLS posteriores verificados cuando estén importados; para los demás jugadores retirados se conserva el registro IFFHS histórico del 31 de marzo de 2023. Las cifras son una fotografía fechada, no un marcador en vivo, y pueden variar por el criterio estadístico. Clubes mostrados: los actuales de Messi y Ronaldo; los de los demás jugadores son de referencia histórica.</p>
     <div class="panel table-scroll">
       <table class="scorers-table"><thead><tr><th>#</th><th>Jugador</th><th>País</th><th>Club mostrado</th><th>Goles oficiales</th><th>Actualizado</th></tr></thead>
-      <tbody>{rows.map((p,i)=><tr key={p.name}>
+      <tbody>{liveRows.map((p,i)=><tr key={p.name}>
         <td>{i+1}</td>
         <th scope="row"><span class="historic-scorer-name">
           <HistoricPlayerPortrait name={p.name} playerId={p.playerId}/>
@@ -65,7 +73,7 @@ export function WorldScorersSection() {
         </span></td><td><strong>{p.goals.toLocaleString("es-AR")}</strong></td><td>{p.asOf}</td>
       </tr>)}</tbody></table>
     </div>
-    <p class="updated">Fuentes: <a href="https://messivsronaldo17.com/" target="_blank" rel="noopener noreferrer">recuento de Cristiano y Messi, 12/10/2026 ↗</a> · <a href="https://www.iffhs.com/posts/2670" target="_blank" rel="noopener noreferrer">IFFHS, históricos retirados ↗</a>. Se actualizarán los jugadores activos cuando se verifiquen nuevos goles.</p>
+    <p class="updated">Fuentes: <a href="https://messivsronaldo17.com/" target="_blank" rel="noopener noreferrer">recuento base de Ronaldo y Messi, 12/10/2026 ↗</a> · <a href="https://as.com/us/futbol/lionel-messi-firma-un-doblete-y-guia-la-victoria-del-inter-miami-ante-atlanta-united-f202610-n/" target="_blank" rel="noopener noreferrer">Messi, doblete 17/10/2026 ↗</a> · <a href="https://www.iffhs.com/posts/2670" target="_blank" rel="noopener noreferrer">IFFHS, históricos retirados ↗</a>. Se actualizarán los jugadores activos cuando se verifiquen nuevos goles.</p>
   </section>;
 }
 

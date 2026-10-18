@@ -81,6 +81,7 @@ def messi_mls_goals(db,source,season):
         "reported_as_of":MESSI_VERIFIED_AS_OF if season==2026 else None,
         "reported_source":MESSI_VERIFIED_SOURCE if season==2026 else None,
         "post_verified_goals":additional,
+        "career_best_known":(MESSI_CAREER_VERIFIED_MINIMUM_2026+additional) if season==2026 else None,
         "verified_event_goals":subtotal if fixtures else None,
         "fixtures_checked":len(fixtures),
         "complete":False,

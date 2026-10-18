@@ -5,6 +5,11 @@ type MessiGoals={
   season:number;
   competition:string;
   official_goals:number|null;
+  best_known_goals:number|null;
+  reported_goals:number|null;
+  reported_as_of:string|null;
+  reported_source:string|null;
+  career_best_known:number|null;
   official_updated_at:string|null;
   verified_event_goals:number|null;
   fixtures_checked:number;
@@ -21,14 +26,16 @@ export function MessiGoalTracker({match}:{match:Match}) {
   const data=result?.data;
   return <div class="messi-live-tally" aria-live="polite">
     <strong>⚽ Lionel Messi · MLS {match.season}</strong>
-    {data?.official_goals!=null
-      ? <span class="messi-live-number">{data.official_goals}
-        <small>Goles del ranking MLS importado
-          {data.official_updated_at
-            ? ` · ${new Date(data.official_updated_at).toLocaleString("es-AR")}`
-            : " · actualización pendiente"}</small>
+    {data?.best_known_goals!=null
+      ? <span class="messi-live-number">{data.best_known_goals}
+        <small>MLS 2026 · mejor recuento verificado. API-Football:
+          {data.official_goals??" pendiente"}.
+          {data.reported_goals!=null && data.reported_goals>(data.official_goals??-1)
+            ? " Incluye el doblete del 17/10 aún no reflejado por la API." : ""}
+          {data.reported_source && <a href={data.reported_source} target="_blank"
+            rel="noopener noreferrer">Fuente del recuento ↗</a>}</small>
       </span>
-      : <span>Goles de la temporada MLS: ranking aún no sincronizado</span>}
+      : <span>Goles MLS pendientes de sincronización</span>}
     {data?.verified_event_goals!=null
       ? <small>{data.verified_event_goals} goles de Messi identificados en
         {data.fixtures_checked} encuentros con eventos importados. Es un

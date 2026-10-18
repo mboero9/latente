@@ -14,11 +14,11 @@ def test_messi_inter_miami_badge_and_historical_goals_disclaimer():
     code = (ROOT / "frontend/src/world-scorers.tsx").read_text(encoding="utf-8")
     assert 'club: "Inter Miami CF (actual, 2026)", teamId: 9568' in code
     assert 'club: "Paris Saint-Germain (2023)"' not in code
-    assert 'goals: 934' in code
+    assert 'goals: 936' in code
     assert 'goals: 981' in code
-    assert 'asOf: "12/10/2026"' in code
+    assert 'asOf: "17/10/2026"' in code
     assert "<HistoricalHonours/>" in code
-    assert "Cristiano Ronaldo y Lionel Messi tienen corte" in code
+    assert "Ronaldo tiene corte" in code
 
 
 def test_international_club_and_country_honours_scope():
