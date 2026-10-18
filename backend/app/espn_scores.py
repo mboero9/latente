@@ -68,24 +68,62 @@ def normalize_games(data, league):
 
 
 def us_scoreboard(sport, day=None):
+    """A dependable *bounded* match window, not one fragile date-range call.
+
+    ESPN may reject wide ranges or omit scores on an inactive matchday.
+    Query individual dates, merge with the independent upcoming/recent
+    dataset, and preserve source/time status. Failed calls never invent games.
+    The response is cached 10 minutes so refreshes do not call ESPN anew.
+    """
     if sport not in US_SPORTS:
         raise ValueError("Unrecognized sports league")
     date_key = day or datetime.now(timezone.utc).date().isoformat()
     requested = date.fromisoformat(date_key)
     if abs((requested - datetime.now(timezone.utc).date()).days) > 366:
         raise ValueError("Scoreboard outside supported date range")
+
     def produce():
-        url = f"{ESPN_SITE}/{US_SPORTS[sport]}/scoreboard"
-        # One request covers nearby results and the next games.
-        first, last = requested - timedelta(days=7), requested + timedelta(days=7)
-        query = {"dates": first.strftime("%Y%m%d") + "-" + last.strftime("%Y%m%d"), "limit": 250}
-        raw = _get(url, query)
-        games = normalize_games(raw, sport.upper())
-        return {"available": bool(games), "games": games, "sport": sport,
-                "from": first.isoformat(), "to": last.isoformat(),
-                "updated_at": datetime.now(timezone.utc).isoformat(),
-                "provider": "ESPN", "message": None if games else "ESPN no informa partidos para estas fechas."}
-    return _cached(("scoreboard", sport, date_key), 600, produce)
+        url=f"{ESPN_SITE}/{US_SPORTS[sport]}/scoreboard"
+        # Day-scoped requests avoid the 400/empty-range responses observed
+        # on some leagues. A week of recent games plus near-future dates.
+        offsets=(-7,-3,-2,-1,0,1,2,3,7,14,21)
+        by_id={}
+        failures=0
+        for delta in offsets:
+            target=requested+timedelta(days=delta)
+            try:
+                raw=_get(url,{"dates":target.strftime("%Y%m%d"),"limit":250})
+                for game in normalize_games(raw,sport.upper()):
+                    if not game.get("id") or not game.get("date"):
+                        continue
+                    previous=by_id.get(game["id"])
+                    if previous is None or (
+                        game.get("completed") and not previous.get("completed")):
+                        by_id[game["id"]]=game
+            except (httpx.HTTPError,ValueError,KeyError,TypeError):
+                failures+=1
+        # The next-28-day path already fetches different date windows and
+        # stores a 10-minute cache. This also works when the scoreboard
+        # endpoint's date format is temporarily rejected.
+        try:
+            from .us_features import upcoming_games
+            extra=upcoming_games(sport)
+            for row in (*extra.get("recent",[]),*extra.get("games",[])):
+                if row.get("id") and row.get("date"):
+                    old=by_id.get(row["id"])
+                    if old is None or (row.get("completed") and not old.get("completed")):
+                        by_id[row["id"]]=row
+        except (httpx.HTTPError,ValueError,KeyError,TypeError):
+            failures+=1
+        ordered=sorted(by_id.values(),key=lambda row:row.get("date") or "")
+        return {"available":bool(ordered),"games":ordered,"sport":sport,
+                "from":(requested-timedelta(days=14)).isoformat(),
+                "to":(requested+timedelta(days=28)).isoformat(),
+                "updated_at":datetime.now(timezone.utc).isoformat(),
+                "provider":"ESPN","partial":failures>0,
+                "message":None if ordered else
+                  "ESPN no entregó encuentros verificables en los días consultados."}
+    return _cached(("scoreboard_single_days_v4",sport,date_key),600,produce)
 
 
 def season_windows(year, days=28):

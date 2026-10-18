@@ -2,45 +2,110 @@ import { useState } from "preact/hooks";
 import { useApi } from "./api";
 import { TeamMark } from "./team-mark";
 
-type Game = {
-  id: string; league: string; date: string;
-  home: string; away: string; home_logo?:string|null; away_logo?:string|null; home_score:number|null; away_score:number|null;
-  status: string; completed:boolean; state:string
+type Game={
+  id:string;league:string;date:string;home:string;away:string;
+  home_logo?:string|null;away_logo?:string|null;
+  home_score:number|null;away_score:number|null;
+  status:string;completed:boolean;state:string;
 };
-export type Scoreboard = { available:boolean; games?:Game[];
-  from?:string;to?:string;updated_at?:string;message?:string;provider?:string;stale?:boolean };
-function dayInArgentina(iso:string):string {
-  if (!iso) return "";
-  const date = new Date(iso);
-  return Number.isNaN(date.getTime()) ? iso.slice(0,10) :
-    new Intl.DateTimeFormat("en-CA",{timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(date);
+type Scoreboard={available:boolean;games?:Game[];provider?:string;message?:string;
+  updated_at?:string;stale?:boolean;partial?:boolean};
+type Period="live"|"future"|"past";
+const LIVE=new Set(["in","live","playing"]);
+function argentinaDay(iso:string){
+  const dt=new Date(iso);
+  return Number.isNaN(dt.getTime())?"":new Intl.DateTimeFormat("en-CA",{
+    timeZone:"America/Argentina/Buenos_Aires",year:"numeric",
+    month:"2-digit",day:"2-digit"}).format(dt);
 }
-export function ScoreboardPanel({sport}:{sport:string}) {
-  const [tab,setTab] = useState<"past"|"today"|"future">("past");
-  const {result,loading,error,retry} = useApi<Scoreboard>(
-    `/api/scoreboard/${sport}`, 120000);
-  const data = result?.data, today = dayInArgentina(new Date().toISOString());
-  const games = (data?.games||[]).filter(g=>{
-    const d=dayInArgentina(g.date);
-    return tab==="past" ? d<today : tab==="today" ? d===today : d>today;
-  }).sort((a,b)=>tab==="past" ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
-  return <section class="sport-standings-block">
-    <h2 class="sport-section-title">Partidos y resultados · ESPN</h2>
-    <div class="sports-tabs" role="group" aria-label="Período de resultados">
-      <button class={tab==="past"?"active":""} onClick={()=>setTab("past")}>Resultados</button>
-      <button class={tab==="today"?"active":""} onClick={()=>setTab("today")}>Hoy</button>
-      <button class={tab==="future"?"active":""} onClick={()=>setTab("future")}>Próximos</button>
+function argentinaTime(iso:string){
+  const dt=new Date(iso);
+  return Number.isNaN(dt.getTime())?"Horario pendiente":
+    new Intl.DateTimeFormat("es-AR",{timeZone:"America/Argentina/Buenos_Aires",
+      weekday:"short",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"
+    }).format(dt)+" (ARG)";
+}
+export function classifySportMatch(game:Game,now=new Date()):Period{
+  // Real in-progress state beats clock-time assumptions.
+  if(LIVE.has((game.state||"").toLowerCase()))return "live";
+  if(game.completed||(game.state||"").toLowerCase()==="post")return "past";
+  const kickoff=new Date(game.date);
+  return !Number.isNaN(kickoff.getTime()) && kickoff<now &&
+    argentinaDay(game.date)!==argentinaDay(now.toISOString()) ? "past" :
+    !Number.isNaN(kickoff.getTime()) && kickoff>now &&
+    argentinaDay(game.date)!==argentinaDay(now.toISOString()) ? "future" : "live";
+}
+function SportGame({game,sport}:{game:Game;sport:string}){
+  return <article class="panel sport-game sport-game-compact" key={game.id}>
+    <div class="sport-game-meta">
+      <small class="sport-game-league">{game.league}</small>
+      <small>{argentinaTime(game.date)} · {game.status||"Sin confirmar"}</small>
     </div>
-    {loading?<p>Cargando resultados…</p>:error?<p class="coverage-notice">{error} <button onClick={retry}>Reintentar</button></p>:
-      games.length?<div class="sports-games">{games.slice(0,35).map(g=><article class="panel sport-game" key={g.id}>
-        <small class="sport-game-league">{dayInArgentina(g.date)} · {g.status||"Programado"}</small>
-        <div class="sport-game-teams">
-          <strong class="sport-team"><TeamMark name={g.home} logo={g.home_logo}/>{g.home}</strong>
-          <span>{g.home_score ?? "—"} : {g.away_score ?? "—"}</span>
-          <strong class="sport-team sport-team-away"><TeamMark name={g.away} logo={g.away_logo}/>{g.away}</strong>
-        </div>
-      </article>)}</div>:
-      <p class="coverage-notice">{data?.message||"No hay partidos verificados para este período."} Probá otra pestaña.</p>}
-    {data?.updated_at&&<p class="updated">Última consulta: {new Date(data.updated_at).toLocaleString("es-AR")}{data.stale?" · Última copia disponible":""}. La cobertura depende de ESPN.</p>}
+    <div class="sport-game-teams">
+      <strong class="sport-team">
+        <TeamMark name={game.home} logo={game.home_logo} sport={sport}/>{game.home}
+      </strong>
+      <span>{game.home_score??"—"} : {game.away_score??"—"}</span>
+      <strong class="sport-team sport-team-away">
+        <TeamMark name={game.away} logo={game.away_logo} sport={sport}/>{game.away}
+      </strong>
+    </div>
+  </article>;
+}
+function GameGroup({title,games,sport,empty,initial}:{title:string;games:Game[];
+  sport:string;empty:string;initial:number}){
+  const [all,setAll]=useState(false);
+  const visible=all?games:games.slice(0,initial);
+  return <div class="sport-fixtures-group">
+    <h3>{title} <small>({games.length})</small></h3>
+    {games.length>0?<div class="sports-games">
+      {visible.map(g=><SportGame game={g} sport={sport} key={g.id}/>)}
+    </div>:<p class="coverage-notice">{empty}</p>}
+    {games.length>initial&&<button type="button" class="us-feature-more"
+      onClick={()=>setAll(!all)}>{all?"Mostrar menos":`Mostrar todos (${games.length})`}</button>}
+  </div>;
+}
+/** Every league gets explicit Live/Today, Upcoming and Previous sections.
+ * A failed ESPN feed does not hide the other periods or fabricate matches.
+ */
+export function ScoreboardPanel({sport}:{sport:string}){
+  const {result,loading,error,retry}=useApi<Scoreboard>(`/api/scoreboard/${sport}`,600000);
+  const games=result?.data?.games||[];
+  const now=new Date();
+  const sections={
+    live:games.filter(g=>classifySportMatch(g,now)==="live")
+      .sort((a,b)=>Number(LIVE.has((b.state||"").toLowerCase()))-
+                    Number(LIVE.has((a.state||"").toLowerCase()))||
+                    a.date.localeCompare(b.date)),
+    future:games.filter(g=>classifySportMatch(g,now)==="future")
+      .sort((a,b)=>a.date.localeCompare(b.date)),
+    past:games.filter(g=>classifySportMatch(g,now)==="past")
+      .sort((a,b)=>b.date.localeCompare(a.date)),
+  };
+  return <section class="sport-fixtures-panel" aria-label="Partidos de la liga">
+    <h2 class="sport-section-title">Partidos · en vivo, próximos y anteriores</h2>
+    <p class="updated">Marcadores y calendario de ESPN · horario argentino.
+      Solo encuentros publicados por el proveedor.</p>
+    {loading&&<p>Cargando calendario y marcadores…</p>}
+    {error&&<p class="coverage-notice">No se pudo consultar el calendario.
+      <button type="button" onClick={retry}>Reintentar</button></p>}
+    {!loading&&!error&&<>
+      <GameGroup title="En vivo y partidos de hoy" sport={sport}
+        games={sections.live} initial={10}
+        empty="Por ahora no hay partidos de hoy confirmados en la fuente."/>
+      <GameGroup title="Próximos partidos" sport={sport}
+        games={sections.future} initial={12}
+        empty="Todavía no hay próximas fechas disponibles en la ventana consultada."/>
+      <GameGroup title="Resultados anteriores" sport={sport}
+        games={sections.past} initial={12}
+        empty="No hay marcadores anteriores verificados en las fechas consultadas."/>
+      {result?.data?.message && !games.length&&
+        <p class="updated">{result.data.message}</p>}
+      {result?.data?.partial&&<p class="updated">Cobertura parcial del proveedor:
+        algunas fechas todavía pueden faltar.</p>}
+    </>}
+    {result?.data?.updated_at&&<p class="updated">Consulta:
+      {new Date(result.data.updated_at).toLocaleString("es-AR")}
+      {result.data.stale?" · Última copia disponible":""}</p>}
   </section>;
 }
