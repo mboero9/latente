@@ -73,7 +73,23 @@ function GameGroup({title,games,sport,empty,initial}:{title:string;games:Game[];
  */
 export function ScoreboardPanel({sport}:{sport:string}){
   const {result,loading,error,retry}=useApi<Scoreboard>(`/api/scoreboard/${sport}`,600000);
-  const games=result?.data?.games||[];
+  // These two endpoints have independent 10-minute caches. One failing
+  // must not blank verified current, previous or upcoming matches from the
+  // other, and the 28-day crawl must not block today's scoreboard response.
+  const {result:calendar,loading:calendarLoading,error:calendarError,
+    retry:retryCalendar}=useApi<{games?:Game[];recent?:Game[];partial?:boolean}>(
+      `/api/us/${sport}/upcoming`,600000);
+  const combined=new Map<string,Game>();
+  for(const g of [...(calendar?.data?.games||[]),...(calendar?.data?.recent||[])])
+    if(g.id&&g.date) combined.set(g.id,g);
+  for(const g of result?.data?.games||[]){
+    if(!g.id||!g.date)continue;
+    const existing=combined.get(g.id);
+    if(!existing||g.completed||LIVE.has((g.state||"").toLowerCase())||
+      (!existing.completed&&!LIVE.has((existing.state||"").toLowerCase())))
+      combined.set(g.id,g);
+  }
+  const games=[...combined.values()];
   const now=new Date();
   const sections={
     live:games.filter(g=>classifySportMatch(g,now)==="live")
@@ -89,10 +105,10 @@ export function ScoreboardPanel({sport}:{sport:string}){
     <h2 class="sport-section-title">Partidos · en vivo, próximos y anteriores</h2>
     <p class="updated">Marcadores y calendario de ESPN · horario argentino.
       Solo encuentros publicados por el proveedor.</p>
-    {loading&&<p>Cargando calendario y marcadores…</p>}
-    {error&&<p class="coverage-notice">No se pudo consultar el calendario.
-      <button type="button" onClick={retry}>Reintentar</button></p>}
-    {!loading&&!error&&<>
+    {loading&&calendarLoading&&<p>Cargando calendario y marcadores…</p>}
+    {error&&calendarError&&<p class="coverage-notice">Los dos proveedores de datos temporales no respondieron.
+      <button type="button" onClick={()=>{retry();retryCalendar();}}>Reintentar</button></p>}
+    {!(loading&&calendarLoading)&&!(error&&calendarError)&&<>
       <GameGroup title="En vivo y partidos de hoy" sport={sport}
         games={sections.live} initial={10}
         empty="Por ahora no hay partidos de hoy confirmados en la fuente."/>
@@ -104,8 +120,9 @@ export function ScoreboardPanel({sport}:{sport:string}){
         empty="No hay marcadores anteriores verificados en las fechas consultadas."/>
       {result?.data?.message && !games.length&&
         <p class="updated">{result.data.message}</p>}
-      {result?.data?.partial&&<p class="updated">Cobertura parcial del proveedor:
-        algunas fechas todavía pueden faltar.</p>}
+      {(result?.data?.partial||calendar?.data?.partial||error||calendarError)
+        &&<p class="updated">Cobertura parcial de ESPN: algunas fechas todavía pueden faltar.
+          Los partidos visibles provienen de respuestas verificadas.</p>}
     </>}
     {result?.data?.updated_at&&<p class="updated">Consulta:
       {new Date(result.data.updated_at).toLocaleString("es-AR")}
