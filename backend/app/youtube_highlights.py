@@ -139,8 +139,8 @@ def parse_feed(xml_data,expected_channel,strict=False):
     # Railway can receive HTTP 200 with an XML error/empty envelope in place
     # of the actual YouTube Atom feed. Do not count those as valid channels.
     if root.tag!=ATOM+"feed" or channel!=expected_channel:
-        log.warning("youtube_feed_invalid root=%s has_channel=%s correct_channel=%s",
-                    root.tag[:75],bool(channel),channel==expected_channel)
+        log.warning("youtube_feed_invalid root=%s has_channel=%s correct_channel=%s actual_channel=%s",
+                    root.tag[:75],bool(channel),channel==expected_channel,channel[:24])
         if strict: raise ValueError("youtube_feed_invalid")
         return []
     result = []
@@ -301,6 +301,14 @@ def _fetch(channel_id):
                 last_error=exc
                 log.info("youtube_feed_path_failed path=%s reason=%s",
                          url.split(".com",1)[-1],type(exc).__name__)
+        # RSS occasionally returns HTTP 200 with a different channel's
+        # Atom feed on hosting/CDN routes. Never trust mismatched content.
+        # Optional official uploads playlist API fallback requires an API key
+        # explicitly provided by the owner; absent by default.
+        from .youtube_data_fallback import channel_uploads
+        uploads=channel_uploads(channel_id)
+        if uploads is not None:
+            return uploads
         raise ValueError("youtube_feed_unavailable") from last_error
 
 def saved_highlight(db,fixture_id):
