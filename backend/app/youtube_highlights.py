@@ -71,6 +71,10 @@ class Channel:
 # ESPN Brasil via SpeakRJ channel profile -> UCw5-xj3AKqEizC7MvHaIPqA
 # An organizational channel is allowed only for its own competitions.
 CHANNELS = (
+    # TNT Sports Argentina, channel ID published by its public YouTube profile
+    # https://www.speakrj.com/audit/report/UCI5RY8G0ar-hLIaUJvx58Lw/youtube/media-stats
+    Channel("UCI5RY8G0ar-hLIaUJvx58Lw", "TNT Sports Argentina",
+            frozenset({128,129,130,134}), "broadcaster"),
     Channel("UCSZbXT5TLLW_i-5W8FZpFsg", "Major League Soccer", frozenset({253}), "organizer"),
     Channel("UCyGa1YEx9ST66rYrJTGIKOw", "UEFA", frozenset({2,3,848,4}), "organizer"),
     Channel("UCw5-xj3AKqEizC7MvHaIPqA", "ESPN Brasil",
