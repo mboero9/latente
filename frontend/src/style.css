@@ -4467,3 +4467,83 @@
    .historical-assists-methodology{font-size:.73rem;}
  }
 }
+
+/* 2026-10-18: readable historical-assists filters on phones.
+   Previous .sports-tabs button.active set a blue background, while the
+   later .historical-assist-tabs button.active gave it blue text as well.
+   Two rows prevent tabs from being cut off by horizontal scrolling. */
+@layer components {
+  .historical-assist-tabs.sports-tabs {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:8px;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    overflow:visible;
+    align-items:stretch;
+    padding:2px 0 5px;
+  }
+  .historical-assist-tabs.sports-tabs button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    min-width:0;
+    width:100%;
+    min-height:46px;
+    padding:9px 7px;
+    font-size:clamp(.76rem,1.15vw,.88rem);
+    font-weight:750;
+    line-height:1.25;
+    text-align:center;
+    white-space:normal;
+    overflow-wrap:normal;
+    word-break:normal;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--surface);
+    color:var(--text);
+  }
+  .historical-assist-tabs.sports-tabs .assist-tab-label {
+    display:inline;
+    min-width:0;
+    overflow:visible;
+    white-space:normal;
+    color:inherit;
+    font-size:inherit;
+    font-weight:inherit;
+  }
+  .historical-assist-tabs.sports-tabs button.active,
+  .historical-assist-tabs.sports-tabs button[aria-pressed="true"] {
+    background:#075e91;
+    color:#fff;
+    border-color:#075e91;
+    box-shadow:0 2px 8px #075e9140;
+  }
+  .historical-assist-tabs.sports-tabs button:focus-visible {
+    outline:3px solid var(--focus);
+    outline-offset:3px;
+  }
+}
+@layer responsive {
+  @media(max-width:760px) {
+    .historical-assist-tabs.sports-tabs {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      overflow:visible;
+      flex-wrap:unset;
+      gap:8px;
+      padding:2px 0 7px;
+    }
+    .historical-assist-tabs.sports-tabs button {
+      flex:initial;
+      min-height:46px;
+      font-size:.82rem;
+      padding:9px 6px;
+    }
+  }
+  @media(max-width:360px) {
+    .historical-assist-tabs.sports-tabs button {font-size:.76rem;gap:3px;}
+  }
+}
