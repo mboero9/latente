@@ -36,6 +36,10 @@ CHANNELS=(
     Channel("UCE28rwYoaV7jvU6GVzdu_GQ","World Rugby",frozenset(),"organizer"),
 )
 SPORT_CHANNEL=dict(zip(("nba","nhl","mlb","rugby"),CHANNELS))
+# ESPN Brasil is a secondary, already known legitimate publisher.
+# Apply only if an exact fixture match is found; official channels win.
+ESPN_FALLBACK=Channel("UCw5-xj3AKqEizC7MvHaIPqA","ESPN Brasil",
+                      frozenset(),"broadcaster")
 RUGBY_DATASETS=frozenset(("games","rugbyapi_games","espn_games","thesportsdb_games"))
 RUGBY_PRIORITY=frozenset((
     "championship","six-nations","super-rugby-americas","urba",
@@ -77,7 +81,10 @@ def match_video(video,game):
         return False
     # Official video can be posted only following the match, allowing slight
     # clock discrepancy, never an old replay presented as the new game.
-    if not kickoff-timedelta(minutes=40)<=stamp<=kickoff+timedelta(days=5):
+    # Minimum game duration prevents pre-game shows and mid-game clips from
+    # being mislabeled as a full postmatch highlights video.
+    elapsed=timedelta(minutes=90 if game.get("league")=="NBA" else 60)
+    if not kickoff+elapsed<=stamp<=kickoff+timedelta(days=5):
         return False
     return bool(valid_title(title,game["home"],game["away"]) or
         (norm(game["home"]) in norm(title) and
@@ -148,49 +155,63 @@ def sync_once(now=None,espn_fetch=None,youtube_fetch=None,rugby_games=None):
     now=now or utcnow()
     rss=youtube_fetch or fetch_rss
     report={"channels":0,"checked":0,"matched":0,"unavailable":[]}
+    feed_cache={}
     for sport in ("nba","nhl","mlb","rugby"):
-        channel=SPORT_CHANNEL[sport]
-        if not CHANNEL_ID.fullmatch(channel.channel_id):
-            continue
+        primary=SPORT_CHANNEL[sport]
+        sources=[primary]
+        if sport in ("nba","nhl","mlb"):
+            sources.append(ESPN_FALLBACK)
         games=(rugby_games if rugby_games is not None else read_rugby_games(now)
                ) if sport=="rugby" else [
                   (str(g["id"]),g) for g in read_us_games(sport,now,espn_fetch)]
         if not games:
             continue
-        if sport=="rugby":
-            # Support injected fixture tuples for deterministic tests.
-            games=[(str(key),data) for key,data in games]
+        games=[(str(key),data) for key,data in games]
         report["checked"]+=len(games)
-        try:
-            videos=rss(channel.channel_id)
-        except (httpx.HTTPError,TimeoutError,ValueError) as exc:
-            report["unavailable"].append(sport)
-            log.info("multisport_video_feed_unavailable sport=%s reason=%s",
-                     sport,type(exc).__name__)
-            continue
-        report["channels"]+=1
+        feed_matches={}
+        for channel in sources:
+            if not CHANNEL_ID.fullmatch(channel.channel_id):
+                continue
+            if channel.channel_id not in feed_cache:
+                try:
+                    feed_cache[channel.channel_id]=rss(channel.channel_id)
+                except (httpx.HTTPError,TimeoutError,ValueError) as exc:
+                    feed_cache[channel.channel_id]=None
+                    report["unavailable"].append(channel.name)
+                    log.info("multisport_video_feed_unavailable source=%s reason=%s",
+                             channel.name,type(exc).__name__)
+                else:
+                    report["channels"]+=1
+            videos=feed_cache[channel.channel_id] or []
+            for ident,game in games:
+                for video in videos:
+                    if match_video(video,game):
+                        feed_matches.setdefault(ident,[]).append((channel,video))
         for ident,game in games:
-            try:
-                qualified=[video for video in videos if match_video(video,game)]
-            except (ValueError,TypeError):
+            candidates=feed_matches.get(ident)
+            if not candidates:
                 continue
-            if not qualified:
-                continue
-            newest=max(qualified,key=lambda v:v["published_at"])
+            channel,video=choose_video(candidates)
             payload={
-                "video_id":newest["video_id"],"title":newest["title"],
+                "video_id":video["video_id"],"title":video["title"],
                 "channel":channel.name,"channel_id":channel.channel_id,
-                "source_kind":"organizer","published_at":newest["published_at"].isoformat()
+                "source_kind":channel.kind,"published_at":video["published_at"].isoformat()
             }
             with session_scope() as db:
                 old=db.get(SportSnapshot,(sport,"youtube",str(ident)))
-                if old and old.data and old.data[0].get("video_id")==payload["video_id"]:
-                    continue
+                if old and old.data:
+                    prior=old.data[0]
+                    if prior.get("video_id")==payload["video_id"]:
+                        continue
+                    # A secondary source must never replace the organizer.
+                    if (prior.get("source_kind")=="organizer" and
+                        channel.kind!="organizer"):
+                        continue
                 upsert(db,SportSnapshot,{
                     "sport":sport,"dataset":"youtube","ref":str(ident),
                     "provider":"youtube_rss","source_count":1,
                     "updated_at":utcnow(),"data":[payload],
-                    "note":"Finished game: same teams, date and named official league channel",
+                    "note":"Finished game: teams and date match a named league or broadcaster",
                 })
             report["matched"]+=1
     return report
