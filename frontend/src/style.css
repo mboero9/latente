@@ -4440,3 +4440,30 @@
   .historic-recent-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
  }
 }
+
+/* Historical assists: four scope chips and true mobile-sized ranking cards. */
+@layer components {
+ .historical-assist-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:7px;
+   max-width:100%;min-width:0;margin:4px 0 2px;}
+ .historical-assist-tabs button{border:1px solid var(--line);border-radius:9px;
+   padding:9px 12px;font-size:.78rem;font-weight:770;white-space:nowrap;
+   background:var(--surface);color:var(--text);cursor:pointer;}
+ .historical-assist-tabs button.active,.historical-assist-tabs button[aria-pressed="true"]{
+   color:var(--green);border-color:var(--green);font-weight:850;}
+ .historical-assist-tabs button:focus-visible{outline:2px solid var(--green);outline-offset:2px;}
+ .historical-assists-period{color:var(--green);font-size:.78rem;font-weight:800;
+   margin:0;overflow-wrap:break-word;}
+ .historical-assists-methodology{font-size:.77rem;line-height:1.55;
+   color:var(--muted);margin:0;max-width:78ch;overflow-wrap:break-word;}
+}
+@layer responsive {
+ @media(max-width:760px){
+   .historical-assist-tabs{flex-wrap:nowrap;overflow-x:auto;
+     overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+     scrollbar-width:thin;padding:3px 2px 7px;}
+   .historical-assist-tabs button{flex:0 0 auto;min-height:39px;
+     padding:8px 10px;font-size:.76rem;}
+   .historical-assists-period{font-size:.73rem;}
+   .historical-assists-methodology{font-size:.73rem;}
+ }
+}
