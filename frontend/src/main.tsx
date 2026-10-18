@@ -1639,11 +1639,11 @@ function App() {
             {[
               ["/", "Partidos"],
               ["/leagues", "Ligas"],
-              ["/world-scorers", "✦ HISTÓRICO"],
               [`/table/${first}`, "Posiciones"],
               [`/scorers/${first}`, "Goleadores"],
               ["/tv", "📺 Dónde ver"],
               ["/bet", "18+ Dónde apostar"],
+              ["/world-scorers", "✦ HISTÓRICO"],
               ...[...sports].sort((a,b) => SPORT_NAV_ORDER.indexOf(a.slug) -
                 SPORT_NAV_ORDER.indexOf(b.slug))
                 .map(sport => [`/sport/${sport.slug}`, sport.name])
