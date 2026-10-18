@@ -24,6 +24,10 @@ def test_all_five_us_sports_have_three_periods_and_escudos():
     assert 'Próximos partidos' in s
     assert 'Resultados anteriores' in s
     assert 'classifySportMatch' in s
+    assert 'useApi<{games?:Game[];recent?:Game[];partial?:boolean}>' in s
+    assert 'const combined=new Map<string,Game>()' in s
+    assert 'calendar?.data?.games' in s and 'calendar?.data?.recent' in s
+    assert 'error&&calendarError' in s
     assert 'LIVE.has' in s
     assert 'America/Argentina/Buenos_Aires' in s
     assert '<TeamMark name={game.home}' in s
@@ -40,7 +44,8 @@ def test_espn_fallback_does_not_require_date_ranges(monkeypatch):
     monkeypatch.setattr(espn_scores,"_get",fake)
     monkeypatch.setattr(us_features,"upcoming_games",lambda sport:{"games":[],"recent":[]})
     response=espn_scores.us_scoreboard("nfl","2026-10-18")
-    assert len(calls)==11
+    # Bounded probes avoid timeouts while /upcoming loads independently.
+    assert len(calls)==3
     assert all(len(day)==8 for day in calls)
     assert len(response["games"])==1
     assert response["games"][0]["home_score"]==4
