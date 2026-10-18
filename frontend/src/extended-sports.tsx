@@ -5,10 +5,10 @@ import { TeamMark } from "./team-mark";
 export type ExtendedSport="mlb"|"nhl"|"wnba"|"cricket"|"handball"|"volleyball";
 type Winner={year:number;team:string};
 type History={competition:string;rows:Winner[];source:string;scope:string;note:string};
-type Match={id:string;date:string;home:string;away:string;league:string;
+type Match={id:string;date:string;home:string;away:string;league:string;home_score?:number|null;away_score?:number|null;
   home_logo?:string|null;away_logo?:string|null;status?:string};
 type Team={name:string;logo:string};
-type Schedule={games:Match[];teams:Team[];source:string;message?:string};
+type Schedule={games:Match[];recent?:Match[];teams:Team[];source:string;message?:string};
 function dateAR(value:string){
  const d=new Date(value);
  return Number.isNaN(d.getTime())?"Fecha pendiente":
@@ -59,6 +59,22 @@ export function ExtendedSchedule({sport}:{sport:"cricket"|"handball"|"volleyball
        <p class="coverage-notice">{data?.message||"No hay próximos encuentros verificados."}</p>}
    {matches.length>10&&<button class="us-feature-more" type="button"
       onClick={()=>setAll(!all)}>{all?"Ver menos":`Ver más partidos (${matches.length})`}</button>}
+   <div class="us-feature-heading us-recent-heading">
+      <h3>Partidos anteriores · últimos resultados</h3>
+      <small>Marcadores finalizados de los últimos 14 días</small>
+   </div>
+   {(data?.recent||[]).length>0?<div class="us-upcoming-list">
+     {(data?.recent||[]).slice(0,12).map(m=><article class="us-upcoming-game us-completed-game" key={m.id}>
+       <span class="us-game-when">{dateAR(m.date)} · {m.league}</span>
+       <div class="us-game-match">
+         <span><TeamMark name={m.home} logo={m.home_logo} sport={sport}/><strong>{m.home}</strong></span>
+         <strong class="us-game-score">{m.home_score??"—"} : {m.away_score??"—"}</strong>
+         <span><TeamMark name={m.away} logo={m.away_logo} sport={sport}/><strong>{m.away}</strong></span>
+       </div>
+     </article>)}
+   </div>:!loading&&!error&&<p class="coverage-notice">
+      Sin resultados anteriores importados para estos días.
+   </p>}
    {teams.length>0&&<>
      <h3>Escudos verificados de equipos</h3>
      <div class="sports-clubs">{teams.map(t=><span class="sports-club" key={t.name}>
