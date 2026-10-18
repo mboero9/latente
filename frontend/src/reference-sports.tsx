@@ -83,6 +83,7 @@ export function ReferenceSportPage({slug}:{slug:string}) {
     {loading ? <p>Cargando tablas y estadísticas…</p> : error ?
       <Notice>La API no responde: {error} <button onClick={retry}>Reintentar</button></Notice> :
       !data?.available ? <Notice>{data?.message || "No hay posiciones verificadas disponibles para esta selección."}</Notice> : null}
+    {(isNba||isUS) && <ScoreboardPanel sport={slug} />}
     {isF1 && data?.available && <F1Content data={data as F1} tab={f1Tab} setTab={setF1Tab}/>}
     {isF1 && <F1DriverGallery/>}
     {isF1 && <F1Champions/>}
@@ -93,17 +94,14 @@ export function ReferenceSportPage({slug}:{slug:string}) {
       <Source href="https://www.nba.com/standings">Posiciones oficiales NBA</Source>
       <Source href="https://www.nba.com/history">Archivo oficial NBA</Source>
     </div>}
-    {(isNba||slug==="nfl")&&<USUpcomingGames sport={isNba?"nba":"nfl"}/>}
     {(isNba||slug==="nfl")&&<USPlayerGallery sport={isNba?"nba":"nfl"}/>}
     {(isNba||slug==="nfl")&&<USChampionHistory sport={isNba?"nba":"nfl"}/>}
     {["mlb","nhl","wnba"].includes(slug)&&<>
-      <USUpcomingGames sport={slug as "mlb"|"nhl"|"wnba"}/>
       <USPlayerGallery sport={slug as "mlb"|"nhl"|"wnba"}/>
       <ExtendedChampions sport={slug as "mlb"|"nhl"|"wnba"}/>
     </>}
     {isCricket&&<ExtendedSchedule sport="cricket"/>}
     {isCricket&&<ExtendedChampions sport="cricket"/>}
-    {(isNba||isUS) && <ScoreboardPanel sport={slug} />}
     {isUS && <p class="coverage-notice">Clasificación de temporada regular obtenida de ESPN. Los resultados se actualizan con caché y pueden no incluir temporadas sin cobertura.</p>}
     {isCricket && <CricketContent data={data as Cricket | undefined}/>}
     {!isCricket && data?.available && <Status stamp={data.updated_at} stale={data.stale}/>}
