@@ -71,7 +71,40 @@ def current_driver_media(year):
             if not isinstance(items, list):
                 raise ValueError("Invalid OpenF1 driver list")
             return {"available":True,"rows":items[:40]}
-    return _cached(("openf1_driver_media",year),86400,produce).get("rows", [])
+    result=_cached(("openf1_driver_media",year),86400,produce)
+    live=result.get("rows") or []
+    # Official API sometimes times out on a Railway cold start. The verified
+    # 2026 OpenF1 driver profile snapshot prevents an empty photo gallery.
+    if year==2026:
+        from .f1_driver_media_2026 import saved_2026_media
+        saved=saved_2026_media()
+        by_surname={norm(x.get("last_name")):x for x in saved}
+        for row in live:
+            key=norm(row.get("last_name"))
+            if key in by_surname and permitted_photo(row.get("headshot_url")):
+                by_surname[key]=row
+        return list(by_surname.values())
+    return live
+
+def f1_driver_gallery(year=None):
+    """Independent source-backed photos; no Jolpica dependency per page."""
+    year=year or datetime.now(timezone.utc).year
+    if year!=datetime.now(timezone.utc).year:
+        return {"available":False,"season":year,"drivers":[],
+                "message":"Las fotografías confirmadas cubren la parrilla actual."}
+    rows=current_driver_media(year)
+    return {"available":bool(rows),"season":year,
+            "drivers":[{
+                "name":x.get("full_name") or
+                       (str(x.get("first_name") or "")+" "+str(x.get("last_name") or "")).strip(),
+                "team":x.get("team_name") or "",
+                "number":x.get("driver_number"),
+                "photo":permitted_photo(x.get("headshot_url")),
+                "colour":"#"+x["team_colour"] if isinstance(x.get("team_colour"),str)
+                    and re.fullmatch(r"[a-fA-F0-9]{6}",x["team_colour"]) else None
+            } for x in rows if permitted_photo(x.get("headshot_url"))],
+            "source":"OpenF1 / F1 media · URLs verificadas"}
+
 
 
 def _champion_rows(kind, end_year):
