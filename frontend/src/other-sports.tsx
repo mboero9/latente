@@ -1,6 +1,7 @@
 import { useState } from "preact/hooks";
 import { useApi } from "./api";
 import { SportsStandings } from "./sports-standings";
+import {SportLeagueDetail} from "./sport-league-detail";
 import { ExtendedChampions, ExtendedSchedule } from "./extended-sports";
 import { WatchGuide } from "./watch-guide";
 import { RugbyCompetitions } from "./rugby-competitions";
@@ -9,7 +10,7 @@ import { RugbyHub } from "./rugby-hub";
 import { TeamMark } from "./team-mark";
 import { leagueHonours } from "./league-honours";
 import { SportCountryExplorer, countryForGame, matchesCompetition,
-  normalizedSportCountry, type SportCompetition } from "./sport-country-explorer";
+  normalizedSportCountry, competitionKey, type SportCompetition } from "./sport-country-explorer";
 import type { League, Team } from "./types";
 export const sports = [
   { slug: "nhl", name: "NHL · Hockey", emoji: "🏒" },
@@ -104,6 +105,15 @@ export function SportPage({ slug }: { slug: string }) {
   const ranking = Array.from(recent.entries()).sort((a, b) =>
     b[1].wins - a[1].wins || b[1].scored - a[1].scored || a[0].localeCompare(b[0])
   ).slice(0, 12);
+  const eligibleCompetitions=competitions.filter(c=>country==="all"||c.country===country);
+  const selectedCompetition=eligibleCompetitions.find(c=>
+    competitionKey(c)===competition)||
+    eligibleCompetitions.find(c=>c.has_imported_data&&c.provider_id!==null)||
+    eligibleCompetitions.find(c=>c.provider_id!==null)||
+    eligibleCompetitions[0];
+  const detail=multiCountry&&selectedCompetition?
+    <SportLeagueDetail key={slug+":"+competitionKey(selectedCompetition)} sport={slug}
+      competition={selectedCompetition}/> : null;
   const countryExplorer = multiCountry ? <SportCountryExplorer sport={slug} country={country}
     onCountry={setCountry} league={competition} onLeague={setCompetition}
     competitions={competitions} loading={catalogLoading} numberOfGames={filtered.length}/> : null;
@@ -115,6 +125,7 @@ export function SportPage({ slug }: { slug: string }) {
       <h1>{sport.emoji} {sport.name}</h1>
       <p>Partidos, equipos y resultados recientes con información real del proveedor. Elegí una liga argentina o internacional en los filtros.</p></div></div>
     {multiCountry && slug !== "basketball" && countryExplorer}
+    {multiCountry && slug !== "basketball" && detail}
     {(slug==="handball"||slug==="volleyball")&&<>
       <ExtendedSchedule sport={slug}/>
       <ExtendedChampions sport={slug}/>
@@ -144,6 +155,7 @@ export function SportPage({ slug }: { slug: string }) {
           explorer is directly below the match results (or empty state).
           Volleyball and handball retain their existing layout. */}
       {slug === "basketball" && countryExplorer}
+      {slug === "basketball" && detail}
       <>
       <h2 class="sport-section-title">Equipos encontrados ({clubs.size})</h2>
       {clubs.size ? <div class="sports-clubs">{Array.from(clubs.entries()).map(([name, logo]) => <span class="sports-club" key={name}><TeamMark name={name} logo={logo} />{name}</span>)}</div> :

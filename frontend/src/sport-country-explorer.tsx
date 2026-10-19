@@ -46,7 +46,7 @@ export function SportCountryExplorer({
   league:string;onLeague:(v:string)=>void;competitions:SportCompetition[];
   loading:boolean;numberOfGames:number;
 }) {
-  const [expanded,setExpanded]=useState(false);
+  const [expanded,setExpanded]=useState(true);
   const countries=[...new Set(competitions.map(c=>c.country))].sort((a,b)=>
     a==="Argentina"?-1:b==="Argentina"?1:
     a==="Internacional"?-1:b==="Internacional"?1:
@@ -96,13 +96,19 @@ export function SportCountryExplorer({
             c.provider_id!==null?"En el catálogo API · resultados no confirmados":
               "Fuente federativa · sin feed confirmado"}</small>
         </div>
-        {c.official_url?<a href={c.official_url} rel="noopener noreferrer"
+        <div class="sport-competition-actions">
+         <button type="button" class={league===competitionKey(c)?"selected":""}
+          onClick={()=>{
+            onLeague(competitionKey(c));
+            window.setTimeout(()=>document.getElementById("ms-league-detail")?.scrollIntoView({
+              behavior:"smooth",block:"start"}),60);
+          }} aria-label={`Ver ficha completa de ${c.name} dentro de Latente`}>
+          Ver partidos, tabla y estadísticas ↓
+         </button>
+         {c.official_url&&<a href={c.official_url} rel="noopener noreferrer"
           target="_blank" aria-label={`Fuente oficial de ${c.name}`}>
-          Fuente oficial ↗
-        </a>:<button type="button"
-          onClick={()=>onLeague(competitionKey(c))} aria-label={`Ver partidos de ${c.name}`}>
-          Ver datos ↗
-        </button>}
+          Fuente oficial ↗</a>}
+        </div>
       </article>)}
     </div>
     {actual.length>24&&<button class="sport-country-more" type="button"

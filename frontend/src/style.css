@@ -5190,3 +5190,58 @@
   .intlcup-last-winner{padding:11px;}
  }
 }
+
+
+/* Three international team sports: inside-Latente season results and tables.
+   All catalogue entries remain discoverable; unavailable feeds are labelled. */
+@layer components {
+ .sport-competition-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
+ .sport-competition-actions button{border:1px solid var(--line);
+  color:var(--green);background:var(--soft);font-size:.75rem;font-weight:800;
+  border-radius:8px;padding:9px;cursor:pointer;text-align:left;min-height:40px;}
+ .sport-competition-actions button.selected{border-color:var(--green);background:var(--soft);}
+ .sport-competition-actions a{font-size:.72rem;color:var(--muted);}
+ .ms-league-detail{display:grid;gap:14px;max-width:100%;min-width:0;
+  padding:clamp(12px,2.8vw,20px);scroll-margin-top:20px;}
+ .ms-league-head{display:flex;align-items:start;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;min-width:0;}
+ .ms-league-head h2{margin:4px 0;font-size:clamp(1.13rem,2.4vw,1.43rem);}
+ .ms-league-head .updated{font-size:.75rem;}
+ .ms-league-detail>h3{margin:7px 0 0;font-size:1.07rem;}
+ .ms-league-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;}
+ .ms-league-summary span{display:grid;gap:5px;padding:10px;border-radius:9px;
+  border:1px solid var(--line);background:var(--soft);min-width:0;}
+ .ms-league-summary strong{font-size:clamp(1.12rem,2.7vw,1.5rem);
+  color:var(--green);font-weight:850;font-variant-numeric:tabular-nums;}
+ .ms-league-summary small{color:var(--muted);font-size:.73rem;line-height:1.4;}
+ .ms-league-detail>.coverage-notice{margin:0;}
+ .ms-league-games{display:grid;gap:0;max-width:100%;overflow:hidden;}
+ .ms-league-game{display:grid;grid-template-columns:62px minmax(0,1fr)
+  75px minmax(0,1fr) 95px;align-items:center;gap:8px;
+  min-height:52px;padding:9px 4px;border-bottom:1px solid var(--line);}
+ .ms-league-game:last-child{border-bottom:0;}
+ .ms-league-game strong{font-size:.79rem;display:flex;align-items:center;gap:5px;
+  min-width:0;overflow-wrap:anywhere;}
+ .ms-league-game b{text-align:center;font-size:.95rem;font-variant-numeric:tabular-nums;}
+ .ms-league-game small{color:var(--muted);font-size:.72rem;}
+ .ms-table-scroll{overflow-x:auto;max-width:100%;min-width:0;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;}
+ .ms-table-scroll table{width:100%;border-collapse:collapse;font-size:.77rem;}
+ .ms-table-scroll th,.ms-table-scroll td{padding:9px 8px;
+  border-bottom:1px solid var(--line);white-space:nowrap;text-align:left;}
+ .ms-table-scroll th[scope=row]{font-weight:760;}
+ .ms-table-scroll thead th{background:var(--soft);color:var(--muted);
+  font-size:.71rem;position:sticky;top:0;}
+ .ms-league-detail .sports-tabs{margin:0;}
+}
+@layer responsive {
+ @media(max-width:680px){
+  .ms-league-summary{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ms-league-game{grid-template-columns:45px minmax(0,1fr) 45px
+    minmax(0,1fr);gap:5px;min-height:48px;}
+  .ms-league-game small:last-child{display:none;}
+  .ms-league-game strong{font-size:.71rem;}
+  .ms-league-game b{font-size:.82rem;}
+  .sport-competition-actions button{min-height:44px;}
+ }
+}

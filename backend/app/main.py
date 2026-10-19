@@ -694,9 +694,9 @@ def sport_country_competitions(sport: str):
         # Only a few recent snapshots for badges, no invented coverage.
         recent = list(s.scalars(select(SportSnapshot).where(
             SportSnapshot.sport == sport,
-            SportSnapshot.dataset.in_(("games", "standings")),
-        ).order_by(SportSnapshot.updated_at.desc()).limit(120)))
-        matches = [game for snap in recent if snap.dataset == "games"
+            SportSnapshot.dataset.in_(("games", "season_games", "standings")),
+        ).order_by(SportSnapshot.updated_at.desc()).limit(550)))
+        matches = [game for snap in recent if snap.dataset in ("games","season_games")
                    for game in (snap.data or []) if isinstance(game, dict)]
         standings_refs = [snap.ref for snap in recent
                           if snap.dataset == "standings" and snap.source_count > 0]
@@ -708,6 +708,19 @@ def sport_country_competitions(sport: str):
             ([catalog] if catalog else []) + recent, coverage=bool(catalog),
             note="Las ligas oficiales pueden no tener datos automáticos en API-Sports",
         )}
+
+
+@app.get("/api/sports/{sport}/league")
+def sport_verified_league(sport:str,league_id:int=Query(...,gt=0),
+                          season:int=Query(...,ge=2000,le=2100)):
+    """True per-league season data, no calls to providers from page views."""
+    from .sport_league_records import SPORTS,league_records
+    if sport not in SPORTS:
+        raise HTTPException(404,"Deporte no disponible")
+    with session_scope() as db:
+        data=league_records(db,sport,league_id,season)
+        return {"data":data,"meta":meta([],source="postgresql_api_sports",
+            coverage=data["data_available"],partial=True)}
 
 
 @app.get("/api/sports/{sport}/overview")
