@@ -694,9 +694,9 @@ def sport_country_competitions(sport: str):
         # Only a few recent snapshots for badges, no invented coverage.
         recent = list(s.scalars(select(SportSnapshot).where(
             SportSnapshot.sport == sport,
-            SportSnapshot.dataset.in_(("games", "standings")),
-        ).order_by(SportSnapshot.updated_at.desc()).limit(120)))
-        matches = [game for snap in recent if snap.dataset == "games"
+            SportSnapshot.dataset.in_(("games", "season_games", "standings")),
+        ).order_by(SportSnapshot.updated_at.desc()).limit(550)))
+        matches = [game for snap in recent if snap.dataset in ("games","season_games")
                    for game in (snap.data or []) if isinstance(game, dict)]
         standings_refs = [snap.ref for snap in recent
                           if snap.dataset == "standings" and snap.source_count > 0]
