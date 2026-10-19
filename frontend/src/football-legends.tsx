@@ -107,7 +107,7 @@ function LegendsSummary({compact}:{compact:boolean}) {
        <TableMetric name="Títulos oficiales con selección mayor"
         value={p=>integer(p.seniorNationalTitles)}
         help="No incluye Sub-20 ni Juegos Olímpicos; se desglosa en las filas siguientes."/>
-       <TableMetric name="Copa Mundial FIFA 🏆" value={p=>integer(p.worlds)}/>
+       <TableMetric name="Mundiales ganados · Copa Mundial FIFA 🏆" value={p=>integer(p.worlds)}/>
        <TableMetric name="Mundiales: años campeón" value={p=>p.worldYears}/>
        <TableMetric name="Mundiales disputados" value={p=>integer(p.worldAppearances)}/>
        <TableMetric name="Partidos en Mundiales" value={p=>integer(p.worldMatches)}
