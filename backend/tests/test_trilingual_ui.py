@@ -19,6 +19,21 @@ def test_editorial_pages_offer_es_en_ptbr_and_self_canonical():
                 assert target in page
 
 
+
+def test_header_nav_labels_have_explicit_english_and_portuguese_translations():
+    main = (ROOT / "frontend/src/main.tsx").read_text(encoding="utf-8")
+    sports = (ROOT / "frontend/src/i18n-sports.ts").read_text(encoding="utf-8")
+    expected = {
+        "📺 Dónde ver": ("📺 Where to watch", "📺 Onde assistir"),
+        "18+ Dónde apostar": ("18+ Where to bet", "18+ Onde apostar"),
+        "✦ HISTÓRICO": ("✦ HISTORY", "✦ HISTÓRICO"),
+    }
+    for source, (english, portuguese) in expected.items():
+        assert f'"{source}": ["{english}", "{portuguese}"]' in sports
+        assert f'"{source}"' in main
+    assert "<span>{translateText(label, language)}</span>" in main
+
+
 def test_ui_keeps_language_and_correctly_tracks_dom_changes():
     main = (ROOT / "frontend/src/main.tsx").read_text(encoding="utf-8")
     i18n = (ROOT / "frontend/src/i18n.ts").read_text(encoding="utf-8")
