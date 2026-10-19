@@ -11,6 +11,18 @@ export type Legend={
   goals:number;goalsSource:string;matches:number|null;
   assists:number|null;assistsSource:string|null;
   worlds:number;worldYears:string;worldGoals:number|null;
+  /** World Cups are the men's senior FIFA World Cup finals, through 2026. */
+  worldAppearances:number;worldMatches:number|null;worldAssists:number|null;
+  /** Senior CONMEBOL Copa América: — when not applicable (Portugal). */
+  copaAmerica:number|null;copaAmericaYears:string;
+  copaAmericaEditions:number|null;copaAmericaMatches:number|null;copaAmericaGoals:number|null;
+  /** The modern 2022 UEFA–CONMEBOL title vs. its 1993 predecessor. */
+  finalissima:number|null;artemioFranchi:number|null;
+  euro:number|null;uefaNationsLeague:number|null;
+  /** Youth/Olympic wins kept distinct from senior official championships. */
+  worldU20:number|null;olympicGold:number|null;
+  seniorNationalTitles:number|null;
+  seniorCaps:number|null;seniorGoals:number|null;seniorAssists:number|null;
   domesticLeagues:number|null;domesticLabel:string;
   championsLeague:number|null;libertadores:number|null;
   internationalClubCups:number;internationalClubCupLabel:string;
@@ -32,6 +44,21 @@ export const LEGEND_SOURCES={
   barca:"https://www.fcbarcelona.com/en/news/2208549/the-most-decorated-player-in-barca-history",
   laureus:"https://www.laureus.com/world-sports-awards/past-winners",
   fifaMaradonaTitles:"https://inside.fifa.com/tournaments/mens/worldcup/1986mexico/news/diego-maradona-images-of-a-unique-career",
+  fifaWorld2026:"https://www.fifa.com/es/articles/todos-los-goles-de-lionel-messi-en-la-copa-mundial-2026",
+  fifaWorld2026Summary:"https://ar.fifa.com/es/tournament-organisation/fifa-world-cup-2026-by-the-numbers/on-the-pitch",
+  optaWorldStats:"https://theanalyst.com/articles/most-world-cup-goals",
+  worldCupRecords:"https://messivsronaldo17.com/es/world-cup",
+  fifaPeleWorldAssists:"https://www.fifa.com/es/tournaments/mens/worldcup/canadamexicousa2026/articles/pele-lionel-messi-contribucion-record-goles-asistencias",
+  conmebolMessi:"https://copaamerica.com/es/novedades/lionel-messi-despedida-seleccion-argentina-copa-america",
+  conmebolMaradona:"https://copaamerica.com/es/novedades/diego-maradona-camiseta-6-golazos-copa-america",
+  conmebolPele:"https://copaamerica.com/es/novedades/pele-rey-goleador-copa-america-1959",
+  uefaFinalissima:"https://es.uefa.com/news/0276-15494e8ad19e-437b0445d205-1000--cronica-y-video-argentina-se-lleva-la-finalissima/",
+  uefaFinalissimaHistory:"https://www.uefa.com/finalissima/news/02a0-1f77cae6dc71-ae12f907ba16-1000--finalissima-history-the-previous-three-editions/",
+  uefaFinalissima2026Cancelled:"https://es.uefa.com/news-media/news/02a3-2026c8224872-c5c2d895144a-1000--se-cancela-la-edicion-de-2026-de-la-finalissima/",
+  uefaNations:"https://es.uefa.com/uefanationsleague/news/026e-1372b24e2b52-ac6946e71456-1000--palmares-de-la-uefa-nations-league/",
+  uefaRonaldoIntl:"https://www.uefa.com/uefanationsleague/news/0253-0d820b46805f-b78ccae2c451-1000--what-uefa-records-does-cristiano-ronaldo-hold/",
+  fifaYouth:"https://www.fifa.com/es/tournaments/mens/u20worldcup/chile-2025/articles/messi-pogba-maradona-y-mas-ganadores-balon-de-oro-copa-mundial-sub-20-fifa",
+  fifaMessiYouthOlympics:"https://www.fifa.com/en/articles/lionel-messi-argentina-career",
 } as const;
 export const LEGENDS:Legend[]=[
   {
@@ -42,7 +69,13 @@ export const LEGENDS:Legend[]=[
     era:"2004–actualidad",clubs:"Barcelona · PSG · Inter Miami",active:true,
     goals:936,goalsSource:LEGEND_SOURCES.modern,matches:1181,
     assists:427,assistsSource:LEGEND_SOURCES.modern,
-    worlds:1,worldYears:"2022",worldGoals:null,
+    worlds:1,worldYears:"2022",worldGoals:21,
+    worldAppearances:6,worldMatches:34,worldAssists:12,
+    copaAmerica:2,copaAmericaYears:"2021 · 2024",
+    copaAmericaEditions:7,copaAmericaMatches:39,copaAmericaGoals:14,
+    finalissima:1,artemioFranchi:0,euro:null,uefaNationsLeague:null,
+    worldU20:1,olympicGold:1,seniorNationalTitles:4,
+    seniorCaps:208,seniorGoals:126,seniorAssists:68,
     domesticLeagues:12,domesticLabel:"10 La Liga + 2 Ligue 1",
     championsLeague:4,libertadores:null,internationalClubCups:3,
     internationalClubCupLabel:"Mundiales de Clubes FIFA",
@@ -55,7 +88,7 @@ export const LEGENDS:Legend[]=[
       "Laureus deportista del año: 2020 (compartido) y 2023",
       "Balón de Oro del Mundial: 2014 y 2022",
       "The Best FIFA: 2019, 2022 y 2023",
-      "Copa América: 2021 y 2024"],
+      "Copa América: 2021 y 2024 (dos títulos); Finalissima 2022 (victoria 3-0 frente a Italia).", "Copa Mundial FIFA: Qatar 2022, 21 goles en Mundiales a través de 2026.", "Mundial Sub-20 2005 y oro olímpico Pekín 2008 (categorías separadas de selección mayor)."],
   },
   {
     id:"maradona",name:"Diego Maradona",shortName:"Maradona",country:"Argentina",
@@ -66,6 +99,12 @@ export const LEGENDS:Legend[]=[
     goals:347,goalsSource:LEGEND_SOURCES.historic,matches:null,
     assists:null,assistsSource:null,
     worlds:1,worldYears:"1986",worldGoals:8,
+    worldAppearances:4,worldMatches:21,worldAssists:null,
+    copaAmerica:0,copaAmericaYears:"—",
+    copaAmericaEditions:3,copaAmericaMatches:12,copaAmericaGoals:4,
+    finalissima:0,artemioFranchi:1,euro:null,uefaNationsLeague:null,
+    worldU20:1,olympicGold:0,seniorNationalTitles:2,
+    seniorCaps:91,seniorGoals:34,seniorAssists:null,
     domesticLeagues:3,domesticLabel:"1 Boca + 2 Napoli",
     championsLeague:0,libertadores:0,internationalClubCups:1,
     internationalClubCupLabel:"Copa UEFA 1989",
@@ -75,7 +114,7 @@ export const LEGENDS:Legend[]=[
     ballon:null,ballonNote:"No elegible durante su carrera por la restricción de nacionalidad anterior a 1995.",
     goldenShoe:null,laureus:null,worldGoldenBall:1,theBest:null,
     honours:["Mundial 1986: campeón y Balón de Oro del torneo.",
-      "Mundial 1986: 5 goles y 5 asistencias en el torneo (FIFA).",
+      "Mundial 1986: 5 goles y 5 asistencias en el torneo (FIFA).", "Copa Artemio Franchi 1993: ganó el precursor de la Finalissima como capitán de Argentina ante Dinamarca.",
       "Balón de Oro europeo: no era elegible en su época.",
       "Laureus/The Best: premios creados posteriormente."],
   },
@@ -87,7 +126,13 @@ export const LEGENDS:Legend[]=[
     era:"2002–actualidad",clubs:"Sporting · Manchester United · Real Madrid · Juventus · Al Nassr",active:true,
     goals:981,goalsSource:LEGEND_SOURCES.modern,matches:1340,
     assists:261,assistsSource:LEGEND_SOURCES.modern,
-    worlds:0,worldYears:"—",worldGoals:null,
+    worlds:0,worldYears:"—",worldGoals:11,
+    worldAppearances:6,worldMatches:27,worldAssists:2,
+    copaAmerica:null,copaAmericaYears:"No aplica",
+    copaAmericaEditions:null,copaAmericaMatches:null,copaAmericaGoals:null,
+    finalissima:0,artemioFranchi:0,euro:1,uefaNationsLeague:2,
+    worldU20:0,olympicGold:0,seniorNationalTitles:3,
+    seniorCaps:234,seniorGoals:146,seniorAssists:null,
     domesticLeagues:7,domesticLabel:"3 Premier + 2 La Liga + 2 Serie A",
     championsLeague:5,libertadores:null,internationalClubCups:4,
     internationalClubCupLabel:"Mundiales de Clubes FIFA",
@@ -99,7 +144,7 @@ export const LEGENDS:Legend[]=[
       "Bota de Oro europea: 4",
       "The Best FIFA: 2016 y 2017",
       "Eurocopa con Portugal: 2016",
-      "UEFA Nations League: 2019 y 2025"],
+      "UEFA Nations League: 2019 y 2025", "Mundiales FIFA: 11 goles hasta 2026 (Opta y UEFA, cierre de torneo)."],
   },
   {
     id:"pele",name:"Pelé",shortName:"Pelé",country:"Brasil",
@@ -110,6 +155,12 @@ export const LEGENDS:Legend[]=[
     goals:767,goalsSource:LEGEND_SOURCES.historic,matches:null,
     assists:null,assistsSource:null,
     worlds:3,worldYears:"1958 · 1962 · 1970",worldGoals:12,
+    worldAppearances:4,worldMatches:14,worldAssists:9,
+    copaAmerica:0,copaAmericaYears:"—",
+    copaAmericaEditions:1,copaAmericaMatches:6,copaAmericaGoals:8,
+    finalissima:null,artemioFranchi:null,euro:null,uefaNationsLeague:null,
+    worldU20:null,olympicGold:0,seniorNationalTitles:3,
+    seniorCaps:92,seniorGoals:77,seniorAssists:null,
     domesticLeagues:7,domesticLabel:"6 Brasileirões/Taça Brasil + 1 NASL (criterios históricos)",
     championsLeague:null,libertadores:2,internationalClubCups:2,
     internationalClubCupLabel:"Copas Intercontinentales",
@@ -120,7 +171,7 @@ export const LEGENDS:Legend[]=[
     ballon:null,ballonNote:"No elegible durante su carrera; premios honoríficos posteriores no se suman como Balón de Oro competitivo.",
     goldenShoe:null,laureus:null,worldGoldenBall:null,theBest:null,
     honours:["Único jugador campeón de 3 Mundiales masculinos: 1958, 1962, 1970.",
-      "12 goles en Mundiales según FIFA.",
+      "12 goles y 9 asistencias registradas en Mundiales (FIFA).", "Copa América 1959: 8 goles en 6 partidos y subcampeón de Brasil (CONMEBOL).",
       "Balón de Oro europeo: fuera de elegibilidad histórica.",
       "Laureus/The Best: no existían durante su carrera."],
   },
