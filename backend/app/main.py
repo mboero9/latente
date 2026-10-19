@@ -484,6 +484,16 @@ def league_recent(league_id: int, season: int | None = None):
         }, "meta": meta(done + upcoming, season=year)}
 
 
+@app.get("/api/highlights/featured")
+def featured_video_highlights():
+    """Video-news cards for major completed games backed by verified clips."""
+    from .featured_highlights import featured_from_db
+    with session_scope() as db:
+        items = featured_from_db(db, settings.mode)
+        return {"data": items, "meta": meta([], coverage=bool(items),
+                source="youtube_verified_postmatch")}
+
+
 @app.get("/api/fixtures/{fixture_id}/highlights")
 def match_youtube_highlights(fixture_id: int):
     """Embedded summaries only for finished fixtures with verified RSS match."""
