@@ -96,6 +96,9 @@ export function SportPage({ slug }: { slug: string }) {
   const ranking = Array.from(recent.entries()).sort((a, b) =>
     b[1].wins - a[1].wins || b[1].scored - a[1].scored || a[0].localeCompare(b[0])
   ).slice(0, 12);
+  const countryExplorer = multiCountry ? <SportCountryExplorer sport={slug} country={country}
+    onCountry={setCountry} league={competition} onLeague={setCompetition}
+    competitions={competitions} loading={catalogLoading} numberOfGames={filtered.length}/> : null;
   if (!sport) return <p>Deporte no disponible.</p>;
   if (slug === "rugby") return <RugbyHub />;
   if (["f1", "nba", "wnba", "mlb", "nhl", "nfl", "cricket"].includes(slug)) return <ReferenceSportPage slug={slug} />;
@@ -103,9 +106,7 @@ export function SportPage({ slug }: { slug: string }) {
     <div class="view-heading"><div><span class="eyebrow">LATENTE · DEPORTES</span>
       <h1>{sport.emoji} {sport.name}</h1>
       <p>Partidos, equipos y resultados recientes con información real del proveedor. Elegí una liga argentina o internacional en los filtros.</p></div></div>
-    {multiCountry && <SportCountryExplorer sport={slug} country={country}
-      onCountry={setCountry} league={competition} onLeague={setCompetition}
-      competitions={competitions} loading={catalogLoading} numberOfGames={filtered.length}/>}
+    {multiCountry && slug !== "basketball" && countryExplorer}
     {(slug==="handball"||slug==="volleyball")&&<>
       <ExtendedSchedule sport={slug}/>
       <ExtendedChampions sport={slug}/>
@@ -131,6 +132,10 @@ export function SportPage({ slug }: { slug: string }) {
       </article>)}</div> : <article class="panel sport-intro"><h2>No hay encuentros para esta fecha</h2>
         <p>Probá Resultados o Próximos. El proveedor puede no cubrir esta competencia o temporada en el plan gratuito.</p>
       </article>}
+      {/* On basketball, today's matches come first; the FIBA country
+          explorer is directly below the match results (or empty state).
+          Volleyball and handball retain their existing layout. */}
+      {slug === "basketball" && countryExplorer}
       <>
       <h2 class="sport-section-title">Equipos encontrados ({clubs.size})</h2>
       {clubs.size ? <div class="sports-clubs">{Array.from(clubs.entries()).map(([name, logo]) => <span class="sports-club" key={name}><TeamMark name={name} logo={logo} />{name}</span>)}</div> :
