@@ -3,6 +3,7 @@
  */
 const phrases = [
 ["Guías de fútbol","Football guides","Guias de futebol"],
+["Idioma","Language","Idioma"],
 ["Guías deportivas","Sports guides","Guias esportivos"],
 ["Resultados en vivo","Live scores","Resultados ao vivo"],
 ["Publicidad","Advertising","Publicidade"],
@@ -127,6 +128,11 @@ function translatePage(language) {
   }
   const title=document.querySelector("main h1")?.textContent||"Latente";
   document.title=title+" | Latente";
+  const description = document.querySelector('main p')?.textContent?.trim();
+  const meta=document.querySelector('meta[name="description"]');
+  if(meta&&description)meta.setAttribute("content",description.slice(0,160));
+  const ogTitle=document.querySelector('meta[property="og:title"]');
+  if(ogTitle)ogTitle.setAttribute("content",title+" | Latente");
   const select=document.querySelector("#guide-language");
   if(select) select.value=language;
 }
