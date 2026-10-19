@@ -27,33 +27,42 @@ function LegendPortrait({player,large=false}:{player:Legend;large?:boolean}) {
 const integer=(n:number|null|undefined)=>n===null||n===undefined?"—":new Intl.NumberFormat("es-AR").format(n);
 const decimal=(n:number|null)=>n===null?"—":new Intl.NumberFormat("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
 
-/** A light 16:9 thumbnail, not a copied clip or autoplay.
- * One YouTube iframe mounts only after a deliberate user click.
+/** FIFA-restricted uploads open directly on their official YouTube page.
+ * Other clips load an embedded player only after a deliberate click.
  */
 function HistoricGoalVideo({id}:{id:Legend["id"]}){
  const clip=LEGEND_GOALS[id];
  const [play,setPlay]=useState(false);
  const [coverBroken,setCoverBroken]=useState(false);
+ const external=clip.playback==="external";
+ const poster=<>
+    {!coverBroken?<img loading="lazy" decoding="async"
+      src={`https://i.ytimg.com/vi/${clip.youtubeId}/hqdefault.jpg`}
+      alt={clip.title} onError={()=>setCoverBroken(true)}/>:
+      <span class="legend-goal-missing">Gol histórico</span>}
+    <span class="legend-goal-play" aria-hidden="true">▶</span>
+    <span class="legend-goal-badge">{external?"VER EN YOUTUBE ↗":"VIDEO OFICIAL"}</span>
+   </>;
  return <div class="legend-goal-video">
-  {play?<div class="legend-goal-frame">
+  {external?<a class="legend-goal-trigger" href={clip.sourceUrl}
+    target="_blank" rel="noopener noreferrer"
+    aria-label={`Ver gol de ${clip.name} en YouTube, se abre en otra pestaña: ${clip.title}`}>
+    {poster}
+   </a>:play?<div class="legend-goal-frame">
     <iframe title={clip.title} loading="lazy" allowFullScreen
      referrerPolicy="strict-origin-when-cross-origin"
      allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
      src={`https://www.youtube-nocookie.com/embed/${clip.youtubeId}?autoplay=1&rel=0`}/>
    </div>:<button type="button" class="legend-goal-trigger"
     aria-label={`Reproducir gol: ${clip.title}`}
-    onClick={()=>setPlay(true)}>
-    {!coverBroken?<img loading="lazy" decoding="async"
-      src={`https://i.ytimg.com/vi/${clip.youtubeId}/hqdefault.jpg`}
-      alt={clip.title} onError={()=>setCoverBroken(true)}/>:
-      <span class="legend-goal-missing">Gol histórico</span>}
-    <span class="legend-goal-play" aria-hidden="true">▶</span>
-    <span class="legend-goal-badge">VIDEO OFICIAL</span>
-   </button>}
+    onClick={()=>setPlay(true)}>{poster}</button>}
   <strong class="legend-goal-title">{clip.title}</strong>
   <small>{clip.publisher}</small>
+  {external&&<small>Este video se reproduce en YouTube.</small>}
   <div class="legend-goal-links">
-   <a href={clip.sourceUrl} target="_blank" rel="noopener noreferrer">Ver en YouTube ↗</a>
+   <a href={clip.sourceUrl} target="_blank" rel="noopener noreferrer">
+    {external?"Abrir video oficial ↗":"Si no se reproduce, ver en YouTube ↗"}
+   </a>
    {clip.shortClipUrl&&<a href={clip.shortClipUrl} target="_blank"
        rel="noopener noreferrer">Clip corto FC Barcelona ↗</a>}
   </div>

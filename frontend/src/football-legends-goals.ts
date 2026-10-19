@@ -3,7 +3,7 @@
  * Pelé's 1958 goal features within FIFA's official Top 5 compilation.
  */
 export type GoalVideo={name:string;title:string;description:string;publisher:string;
- youtubeId:string;sourceUrl:string;shortClipUrl?:string};
+ youtubeId:string;sourceUrl:string;shortClipUrl?:string;playback?:"external"};
 export const LEGEND_GOALS:Record<string,GoalVideo>={
  messi:{
   name:"Lionel Messi",
@@ -16,6 +16,7 @@ export const LEGEND_GOALS:Record<string,GoalVideo>={
  },
  maradona:{
   name:"Diego Maradona",
+  playback:"external", // FIFA blocks this upload in embedded players.
   title:"Maradona vs Inglaterra · México 1986",
   description:"El Gol del Siglo. Cuartos de final del Mundial de 1986.",
   publisher:"FIFA · canal oficial",
@@ -32,6 +33,7 @@ export const LEGEND_GOALS:Record<string,GoalVideo>={
  },
  pele:{
   name:"Pelé",
+  playback:"external", // FIFA blocks this upload in embedded players.
   title:"Pelé vs Suecia · final del Mundial 1958",
   description:"Sombrero y volea: uno de los mejores goles del Mundial. Incluido en Top 5 oficial FIFA.",
   publisher:"FIFA · canal oficial",
