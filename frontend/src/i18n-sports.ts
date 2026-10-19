@@ -17,7 +17,6 @@ const phrases: Record<string, [string, string]> = {
   "Producción ofensiva · club y selección": ["Attacking output · club and country","Produção ofensiva · clube e seleção"],
   "Selecciones y Mundiales": ["National teams and World Cups","Seleções e Copas do Mundo"],
   "Mundiales ganados": ["World Cups won","Copas do Mundo conquistadas"],
-  "Años campeón": ["Championship years","Anos de título"],
   "Goles en Mundiales": ["World Cup goals","Gols em Copas do Mundo"],
   "Títulos destacados con clubes": ["Selected club honours","Títulos de destaque por clubes"],
   "Ligas nacionales": ["Domestic league titles","Títulos de ligas nacionais"],
