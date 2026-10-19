@@ -202,10 +202,13 @@ function LegendsSummary({compact}:{compact:boolean}) {
        <TableMetric name="Oro olímpico 🥇" value={p=>integer(p.olympicGold)}
         help="Messi ganó los Juegos de Pekín 2008, distintos de la Copa del Mundo de mayores."/>
        <tr class="legends-metric-group"><th colSpan={5}>Títulos destacados con clubes</th></tr>
+       <tr><th colSpan={5} class="legends-club-cup-note">La Copa de Europa / Champions League es una competición de
+        <strong> clubes</strong>. La Eurocopa UEFA (EURO) es para
+        <strong> selecciones nacionales</strong>; se contabiliza arriba para Cristiano.</th></tr>
        <TableMetric name="Ligas nacionales" value={p=>integer(p.domesticLeagues)}
         help="Incluye las distinciones históricas indicadas debajo de cada jugador."/>
-       <TableMetric name="UEFA Champions League" value={p=>integer(p.championsLeague)}
-        help="El guion indica no aplicable; los ceros son resultados reales."/>
+       <TableMetric name="Copa de Europa / UEFA Champions League (clubes)" value={p=>integer(p.championsLeague)}
+        help="Es una copa de CLUBES europeos, no la Eurocopa de SELECCIONES. Cristiano ganó 5, Messi ganó 4. El guion indica no aplicable."/>
        <TableMetric name="CONMEBOL Libertadores" value={p=>integer(p.libertadores)}/>
        <TableMetric name="Otros títulos mundiales/continentales" value={p=>
           `${p.internationalClubCups} · ${p.internationalClubCupLabel}`}
