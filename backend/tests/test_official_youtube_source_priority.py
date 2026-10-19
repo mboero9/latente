@@ -61,3 +61,15 @@ def test_channel_catalog_drops_broken_feeds_and_uses_real_traceable_ids():
     assert by_name["UEFA"].league_ids.issuperset({2,3,848})
     assert "UCG5qGWdu8nIRZqJ_GgDwQ-w" not in [ch.channel_id for ch in CHANNELS]
     assert all(ch.channel_id.startswith("UC") and len(ch.channel_id)==24 for ch in CHANNELS)
+
+
+def test_original_conmebol_competition_feeds_are_enabled():
+    # Channel IDs traceable to the tournament accounts, not a generic
+    # unverified search result or a copied iframe from another website.
+    by_name={channel.name:channel for channel in CHANNELS}
+    cups={"CONMEBOL Sudamericana":(11,"UCw7eDYHnA-2PIr-qIldYeBQ"),
+          "CONMEBOL Libertadores":(13,"UClgFf9mS1mZI2D_vo-ZTpmQ")}
+    for name,(league,channel_id) in cups.items():
+        assert by_name[name].channel_id==channel_id
+        assert by_name[name].league_ids==frozenset({league})
+        assert by_name[name].kind=="organizer"
