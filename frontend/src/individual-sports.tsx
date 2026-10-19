@@ -114,7 +114,7 @@ export function IndividualSportPage({slug}:{slug:IndividualSport}) {
       <select id={`${slug}-season`} value={data.season}><option value={data.season}>{data.season}</option></select>
     </label></div>
     <nav class="individual-related-sports" aria-label="Más deportes">
-      {[ ["f1","Fórmula 1"],["golf","Golf"],["tennis","Tenis"],["cricket","Cricket"],["volleyball","Vóley"] ].map(([id,name])=>
+      {[ ["f1","Fórmula 1"],["tennis","Tenis"],["golf","Golf"],["cricket","Cricket"],["volleyball","Vóley"] ].map(([id,name])=>
         <a href={`#/sport/${id}`} aria-current={id===slug?"page":undefined} key={id}>{name}</a>)}
     </nav>
     <div class="individual-event-highlights">
