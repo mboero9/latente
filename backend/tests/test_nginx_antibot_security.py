@@ -1,0 +1,29 @@
+"""Low-cost Railway edge protection without blocking Google crawlers."""
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[2]
+
+
+def test_nginx_read_only_and_scanner_shield():
+    conf=(ROOT/"deploy/railway/nginx.conf.template").read_text(encoding="utf-8")
+    assert "if ($request_method !~ ^(GET|HEAD|OPTIONS)$) { return 405; }" in conf
+    assert "client_header_timeout 15s;" in conf
+    assert "client_body_timeout 15s;" in conf
+    assert "reset_timedout_connection on;" in conf
+    assert "latente_page_ratelimit:10m rate=12r/s" in conf
+    assert "limit_req zone=latente_page_ratelimit burst=60 nodelay;" in conf
+    assert "limit_req zone=latente_api_ratelimit burst=80 nodelay;" in conf
+    for name in ("wp-json", "wordpress", "phpmyadmin", "git", "env", "sql", "pem", "key"):
+        assert name in conf
+    assert "add_header X-Permitted-Cross-Domain-Policies" in conf
+
+
+def test_google_ads_and_legitimate_visitors_are_not_cloaked():
+    conf=(ROOT/"deploy/railway/nginx.conf.template").read_text(encoding="utf-8")
+    index=(ROOT/"frontend/index.html").read_text(encoding="utf-8")
+    assert "limit_except GET OPTIONS" in conf
+    assert "try_files $uri $uri/ /index.html;" in conf
+    assert "location = /ads.txt" in conf
+    assert "google-adsense-account" in index
+    assert "AdsBot-Google" not in conf  # Never treat bots by spoofable User-Agent
+    assert "User-Agent" in conf
