@@ -1,5 +1,6 @@
 import { render, type ComponentChildren } from "preact";
 import { useEffect, useState } from "preact/hooks";
+import { routeOrigin, restoreRouteScroll, trackHashNavigation } from "./scroll-preservation";
 import { DISPLAY_REFRESH_MS, useApi } from "./api";
 import type {
   League,
@@ -260,7 +261,7 @@ function MatchRow({
       ? "En juego"
       : `${m.elapsed}${m.extra ? "+" + m.extra : ""}′`;
   return (
-    <div class={`match-row ${live ? "is-live" : ""}`}>
+    <div class={`match-row ${live ? "is-live" : ""}`} data-scroll-anchor={`fixture-${m.id}`}>
       <div class="match-time">
         {withDate && <span class="match-day">{shortDate(m.kickoff, tz)}</span>}
         <span class={live ? "live-text" : ""}>
@@ -292,7 +293,8 @@ function MatchRow({
       <a
         class="match-more"
         href={link(`/match/${m.id}`)}
-        aria-label="Detalle del partido"
+        aria-label={`Abrir detalles de ${m.home.name} contra ${m.away.name}`}
+        title="Ver detalles del partido"
       >
         <Icon name="right" />
       </a>
@@ -1437,7 +1439,7 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
   const m = result?.data;
   return (
     <>
-      <a class="back-link" href="#/">
+      <a class="back-link" href={link(routeOrigin(`/match/${id}`))}>
         <Icon name="left" />
         Volver a partidos
       </a>
@@ -1589,14 +1591,8 @@ function App() {
       return saved === "en" || saved === "pt" ? saved : "es";
     });
   useEffect(() => observeLanguage(language), [language]);
-  useEffect(() => {
-    const changed = () => {
-      setRoute(location.hash.slice(1) || "/");
-      window.scrollTo({ top: 0 });
-    };
-    window.addEventListener("hashchange", changed);
-    return () => window.removeEventListener("hashchange", changed);
-  }, []);
+  useEffect(() => trackHashNavigation(setRoute), []);
+  useEffect(() => restoreRouteScroll(route), [route]);
   const leaguesApi = useApi<League[]>("/api/leagues", DISPLAY_REFRESH_MS),
     statusApi = useApi<Status>("/api/status", DISPLAY_REFRESH_MS);
   const leagues = leaguesApi.result?.data || [],
