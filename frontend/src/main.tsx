@@ -24,6 +24,7 @@ import { LiveRecentForm, type LiveTeamForm } from "./live-form";
 import { LiveBookmakers } from "./live-bookmakers";
 import { readBettingAudience, type BettingAudience } from "./betting-audience";
 import { CupBracket } from "./cup-bracket";
+import {InternationalCupOverview, INTERNATIONAL_CUP_IDS} from "./international-cups";
 import { WatchGuide } from "./watch-guide";
 import { BettingView } from "./betting-guide";
 import { LeagueRecent } from "./league-recent";
@@ -307,7 +308,7 @@ function LeagueTabs({ league, view }: { league: League; view: string }) {
   return (
     <nav class="subnav" aria-label={`Secciones de ${league.name}`}>
       {[
-        ["league", league.kind?.toLowerCase() !== "league" ? "Playoffs" : "Partidos"],
+        ["league", INTERNATIONAL_CUP_IDS.has(league.id) ? "Resumen" : league.kind?.toLowerCase() !== "league" ? "Playoffs" : "Partidos"],
         ...(league.kind?.toLowerCase() !== "league" ? [["fixtures", "Todos los partidos"]] : []),
         ["table", "Posiciones"],
         ["scorers", "Goleadores"],
@@ -1876,7 +1877,9 @@ function App() {
           ) : isLeagueView ? (
             league ? (
               <div key={`${view}-${id}`}>
-                {view === "league" && league.kind?.toLowerCase() !== "league" ? (
+                {view === "league" && INTERNATIONAL_CUP_IDS.has(league.id) ? (
+                  <InternationalCupOverview league={league} />
+                ) : view === "league" && league.kind?.toLowerCase() !== "league" ? (
                   <CupBracket league={league} />
                 ) : view === "league" || view === "fixtures" ? (
                   <FixturesView
