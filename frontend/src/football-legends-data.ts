@@ -6,7 +6,7 @@
 export type LegendId="messi"|"maradona"|"cristiano"|"pele";
 export type Legend={
   id:LegendId;name:string;shortName:string;country:string;
-  portraitFile:string;portraitPage:string;portraitCredit:string;
+  portraitFile:string;portraitUrl?:string;portraitPage:string;portraitCredit:string;
   era:string;clubs:string;active:boolean;
   goals:number;goalsSource:string;matches:number|null;
   assists:number|null;assistsSource:string|null;
@@ -108,8 +108,9 @@ export const LEGENDS:Legend[]=[
   {
     id:"maradona",name:"Diego Maradona",shortName:"Maradona",country:"Argentina",
     portraitFile:"Elgrafico 3125 maradona.jpg",
-    portraitPage:"https://commons.wikimedia.org/wiki/File:Elgrafico_3125_maradona.jpg",
-    portraitCredit:"El Gráfico, agosto 1979 · fotografía histórica (ver licencia en Commons)",
+    portraitUrl:"/images/legends/maradona-argentina.png",
+    portraitPage:"/images/legends/maradona-argentina.png",
+    portraitCredit:"Fotografía aportada para Latente",
     era:"1976–1997",clubs:"Argentinos · Boca · Barcelona · Napoli · Sevilla · Newell’s",active:false,
     goals:347,goalsSource:LEGEND_SOURCES.historic,matches:null,
     assists:null,assistsSource:null,

@@ -9,15 +9,15 @@ import {
  type Legend,
 } from "./football-legends-data";
 
-/** Existing, Wikimedia-sourced portraits only. Links to licensing details
- * remain visible even if Wikimedia blocks hotlinking; fallback initials.
+/** Local photographs and Wikimedia portraits share the same presentation.
+ * Source links remain visible; failed images fall back to initials.
  */
 function LegendPortrait({player,large=false}:{player:Legend;large?:boolean}) {
  const [failed,setFailed]=useState(false);
  return <span class={large?"legends-portrait legends-portrait-large":"legends-portrait"}
   title={player.portraitCredit}>
   {!failed?<img loading="lazy" decoding="async" referrerPolicy="no-referrer"
-    src={`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(player.portraitFile)}`}
+    src={player.portraitUrl||`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(player.portraitFile)}`}
     alt={`Retrato de ${player.name}`} onError={()=>setFailed(true)}/>:
     <span class="legends-portrait-fallback" aria-label={`Foto no disponible: ${player.name}`}>
       {player.shortName.split(" ").map(s=>s[0]).join("").slice(0,2)}
@@ -302,12 +302,12 @@ function LegendsSummary({compact}:{compact:boolean}) {
         Asistencias: sin recuento oficial y exhaustivo de toda su carrera.
         No es válido calcular su promedio completo de contribuciones.</p>}
       <a href={p.portraitPage} target="_blank" rel="noopener noreferrer"
-       class="legend-photo-credit">Foto y licencia: Wikimedia Commons ↗</a>
+       class="legend-photo-credit">{p.portraitUrl?"Ver fotografía ↗":"Foto y licencia: Wikimedia Commons ↗"}</a>
      </article>)}
     </div>
     <section class="legends-method" aria-label="Fuentes y metodología">
      <h3>Fuentes y criterios</h3>
-     <p>Fotografías verificadas en Wikimedia Commons. El dato de carrera de
+     <p>Fotografías de Wikimedia Commons y material aportado para Latente. El dato de carrera de
        Messi y Cristiano es una instantánea con la misma metodología, no un
        marcador en vivo; los números históricos proceden de registros con
        cobertura diferente. Goles en amistosos de clubes, campeonatos regionales
