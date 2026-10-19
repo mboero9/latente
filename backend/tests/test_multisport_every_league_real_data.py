@@ -57,7 +57,7 @@ def test_catalog_rotation_schedules_real_league_season_queries(db,monkeypatch):
         db.add(snapshot(sport,"leagues","catalog",[
             {"id":n,"name":f"Liga {n}","country":"Argentina",
              "seasons":[2026]} for n in range(100,112)]))
-    db.flush()
+    db.commit()  # due_jobs opens a separate session; persist the catalogue first
     monkeypatch.setenv("SPORTS_AUTOSYNC","basketball,volleyball,handball")
     jobs=due_jobs(today=date(2026,10,19))
     for sport in ("basketball","volleyball","handball"):
