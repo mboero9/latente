@@ -870,9 +870,9 @@ function FixturesView({
           <Updated meta={result?.meta} />
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
-          <MiniTable league={league || leagues.find(l => l.id === 128) || leagues.find(l => l.country === "Argentina" && l.kind?.toLowerCase() === "league") || leagues[0]} />
           {spotlight && !(interMiamiFocus && LIVE.has(interMiamiFocus.status))
             && <Focus match={spotlight} tz={tz} />}
+          <MiniTable league={league || leagues.find(l => l.id === 128) || leagues.find(l => l.country === "Argentina" && l.kind?.toLowerCase() === "league") || leagues[0]} />
           {!league && <AdPlacement placement="side" />}
           {!league && <RugbyHomeTables/>}
           {!league && <a class="f1-home-feature panel" href={link("/sport/f1")}
