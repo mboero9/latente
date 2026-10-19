@@ -71,6 +71,14 @@ class Channel:
 # ESPN Brasil via SpeakRJ channel profile -> UCw5-xj3AKqEizC7MvHaIPqA
 # An organizational channel is allowed only for its own competitions.
 CHANNELS = (
+    # Official CONMEBOL competition channels (distinct Spanish accounts).
+    # Profile references, checked against public channel listings:
+    # https://vidiq.com/youtube-stats/channel/UClgFf9mS1mZI2D_vo-ZTpmQ/
+    # https://vidiq.com/youtube-stats/channel/UCw7eDYHnA-2PIr-qIldYeBQ/
+    Channel("UClgFf9mS1mZI2D_vo-ZTpmQ", "CONMEBOL Libertadores",
+            frozenset({13}), "organizer"),
+    Channel("UCw7eDYHnA-2PIr-qIldYeBQ", "CONMEBOL Sudamericana",
+            frozenset({11}), "organizer"),
     # TNT Sports Argentina, channel ID published by its public YouTube profile
     # https://www.speakrj.com/audit/report/UCI5RY8G0ar-hLIaUJvx58Lw/youtube/media-stats
     Channel("UCI5RY8G0ar-hLIaUJvx58Lw", "TNT Sports Argentina",
