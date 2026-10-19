@@ -136,11 +136,16 @@ def parse_feed(xml_data,expected_channel,strict=False):
         return []
     root=ET.fromstring(xml_data)
     channel=root.findtext(YT+"channelId") or ""
-    # Railway can receive HTTP 200 with an XML error/empty envelope in place
-    # of the actual YouTube Atom feed. Do not count those as valid channels.
-    if root.tag!=ATOM+"feed" or channel!=expected_channel:
+    # Some working Atom responses on Railway expose yt:channelId as the
+    # 22-character identifier without the standard "UC" prefix, despite
+    # being served at the URL for the original 24-character channel ID.
+    # Accept ONLY that exact canonical equivalent, never an arbitrary
+    # mismatched/empty channel or an invalid XML envelope.
+    full_id=bool(CHANNEL_ID.fullmatch(str(expected_channel)))
+    correct_channel=full_id and channel in (expected_channel,expected_channel[2:])
+    if root.tag!=ATOM+"feed" or not correct_channel:
         log.warning("youtube_feed_invalid root=%s has_channel=%s correct_channel=%s actual_channel=%s",
-                    root.tag[:75],bool(channel),channel==expected_channel,channel[:24])
+                    root.tag[:75],bool(channel),correct_channel,channel[:24])
         if strict: raise ValueError("youtube_feed_invalid")
         return []
     result = []
