@@ -63,11 +63,12 @@ test('A stale snapshot requests a weekly review instead of silently looking curr
  assert.equal(rankingNeedsReview('2026-10-15','2026-10-23'),true);
  assert.equal(rankingNeedsReview('2026-10-18','2027-01-01'),true);
 });
-test('Golf follows Tennis, MLB leaves the header and all sport routes remain available',()=>{
+test('Golf follows Tennis and MLB sits beside NFL with every sport route available',()=>{
  const main=readSource('frontend/src/main.tsx');
  const order=main.match(/const SPORT_NAV_ORDER: string\[\] = \[([\s\S]*?)\];/)[1];
  assert.match(order,/"tennis", "golf", "cricket", "volleyball"/);
- assert.ok(main.includes('.filter(sport => sport.slug !== "mlb")'));
+ assert.match(order,/"nfl", "mlb"/);
+ assert.ok(!main.includes('.filter(sport => sport.slug !== "mlb")'));
  const other=readSource('frontend/src/other-sports.tsx');
  for(const slug of ['f1','tennis','cricket','golf','nba','nfl','nhl','mlb','wnba','basketball'])
   assert.equal((other.match(new RegExp(`slug: "${slug}"`,'g'))||[]).length,1);

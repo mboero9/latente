@@ -44,7 +44,7 @@ import { SportNavLogo } from "./sport-nav-logo";
 // Only the HEADER order changes. Keep the sport catalog and its routes intact.
 // Editorial prominence is not claimed to be a measured global audience ranking.
 const SPORT_NAV_ORDER: string[] = [
-  "nba", "f1", "nfl", "rugby", "mlb", "nhl",
+  "nba", "f1", "nfl", "mlb", "rugby", "nhl",
   "wnba", "basketball", "tennis", "golf", "cricket", "volleyball", "handball",
 ];
 import { AdPlacement } from "./ads";
@@ -1698,7 +1698,6 @@ function App() {
               ["/world-scorers", "✦ HISTÓRICO"],
               ...[...sports].sort((a,b) => SPORT_NAV_ORDER.indexOf(a.slug) -
                 SPORT_NAV_ORDER.indexOf(b.slug))
-                .filter(sport => sport.slug !== "mlb")
                 .map(sport => [`/sport/${sport.slug}`, sport.name])
                 .flatMap(([path,label])=>path==="/sport/nba"
                   ? [[path,label],["/league/253","MLS"]]
