@@ -2,6 +2,7 @@
  * The two catalogues share Spanish keys and intentionally leave proper names alone.
  */
 const phrases: Record<string, [string, string]> = {
+  "Copa de Europa / UEFA Champions League (clubes)": ["European Cup / UEFA Champions League (clubs)","Copa dos Campeões / UEFA Champions League (clubes)"],
   "⚖️ MISMO NIVEL, DISTINTA CONFEDERACIÓN": ["⚖️ SAME LEVEL, DIFFERENT CONFEDERATIONS","⚖️ MESMO NÍVEL, CONFEDERAÇÕES DIFERENTES"],
   "Copa América o Eurocopa: cada selección tiene su torneo": ["Copa América or EURO: each national team has its own competition","Copa América ou Euro: cada seleção tem sua competição"],
   "título continental": ["continental title","título continental"],
