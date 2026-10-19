@@ -73,6 +73,10 @@ eludir un rechazo vigente.
   registrador de dominio; aplicar permisos mínimos y rotar tokens
   expuestos. No guardar secretos en frontend/Vite/variables públicas.
 - Revisar dependencias y alertas de GitHub Dependabot.
+- Auditoría automática gratuita semanal en GitHub Actions con `npm audit`
+  (incluye dependencias de desarrollo) y `pip-audit` para Python, además
+  de un botón de ejecución manual. Consultar las ejecuciones fallidas
+  y actualizar versiones con cuidado antes de desplegar.
 - Registrar 403/404/429 en Railway, revisar actividad periódicamente.
   Ajustar límites solo con medición y tests; no bloquear por país,
   ASN, User-Agent ni IP sospechosa sin validar posibles falsos positivos.
