@@ -18,7 +18,7 @@ from .other_sports import SPORTS
 from .sports_sources import extract, normalize_games, normalize_standings, SourceUnavailable
 
 logger = logging.getLogger("latente.multisport")
-DONE_TTL = {"games": timedelta(hours=6), "leagues": timedelta(days=1), "standings": timedelta(days=1),
+DONE_TTL = {"games": timedelta(hours=6), "season_games": timedelta(days=3), "leagues": timedelta(days=1), "standings": timedelta(days=1),
             "drivers": timedelta(days=1), "constructors": timedelta(days=1)}
 
 
@@ -127,9 +127,10 @@ def due_jobs(today=None):
     ).split(",") if s.strip() in SPORTS and s.strip() != "rugby"]
     # Always include the two newly requested disciplines, even if Railway
     # still has an older SPORTS_AUTOSYNC value without them.
-    enabled = list(dict.fromkeys([*enabled, "handball", "volleyball"]))
+    enabled = list(dict.fromkeys([*enabled, "basketball", "handball", "volleyball"]))
     jobs = []
     targets = configured_targets()
+    catalogue_rotation = {}
     # Supplement explicit targets using catalogue snapshots already imported.
     # Do not remove caller-configured targets, but do include verified Argentine
     # leagues even when an older Railway SPORTS_TARGETS_JSON has only Euroleague.
@@ -142,6 +143,28 @@ def due_jobs(today=None):
                 continue
             discovered = automatic_targets(sport, snap.data, today.year)
             existing = targets.get(sport, [])
+            # Preserve every verified provider competition as a possible
+            # rotation target (rather than only 3 popular leagues).
+            if sport in {"basketball", "volleyball", "handball"}:
+                choices=[]
+                for row in snap.data:
+                    if not isinstance(row, dict) or type(row.get("id")) is not int:
+                        continue
+                    years=[]
+                    for entry in row.get("seasons") or []:
+                        raw=entry.get("season",entry.get("year")) if isinstance(entry,dict) else entry
+                        try:
+                            y=int(raw)
+                            if 2000<=y<=today.year: years.append(y)
+                        except (ValueError,TypeError): pass
+                    if years:
+                        choices.append({"league":row["id"],"season":max(years),
+                                        "country":str(row.get("country") or "")})
+                choices.sort(key=lambda x:(0 if x["country"].lower()=="argentina"
+                                           else 1,x["league"]))
+                if choices:
+                    slot=(today.toordinal()*11)%len(choices)
+                    catalogue_rotation[sport]=(choices[slot:]+choices[:slot])[:14]
             if sport in {"basketball", "volleyball", "handball"}:
                 combined = []
                 for candidate in [*discovered, *existing]:
@@ -183,6 +206,21 @@ def due_jobs(today=None):
         for offset in offsets:
             target = today + timedelta(days=offset)
             jobs.append((sport, "games", target.isoformat(), target))
+        if sport in {"basketball", "volleyball", "handball"}:
+            # Real season-long fixtures, rather than just a few random dates.
+            priority=list(targets.get(sport, []))
+            rotation=catalogue_rotation.get(sport, [])
+            candidates=[]
+            for candidate in [*priority,*rotation]:
+                if not any(x["league"]==candidate["league"] and
+                           x["season"]==candidate["season"] for x in candidates):
+                    candidates.append(candidate)
+            for candidate in candidates[:16]:
+                key=f"{candidate['league']}:{candidate['season']}"
+                jobs.append((sport,"season_games",key,candidate))
+            for candidate in candidates[5:10]:
+                key=f"{candidate['league']}:{candidate['season']}"
+                jobs.append((sport,"standings",key,candidate))
         for config in targets.get(sport, []):
             ref = f"{config['league']}:{config['season']}"
             kind = "drivers" if sport == "f1" else "standings"
@@ -273,9 +311,11 @@ def sync_once(max_calls=3, fetch=extract):
         report["attempts"] += 1
         endpoint = "races" if sport == "f1" and kind == "games" else (
             "rankings/drivers" if kind == "drivers" else (
-                "rankings/teams" if kind == "constructors" else kind))
+                "rankings/teams" if kind == "constructors" else "games" if kind == "season_games" else kind))
         if kind == "leagues":
             params = {}
+        elif kind == "season_games":
+            params={"league":config["league"],"season":config["season"]}
         elif kind == "games":
             params = ({"season": config.year} if sport == "f1"
                       else {"date": ref})
@@ -287,7 +327,7 @@ def sync_once(max_calls=3, fetch=extract):
                 params["league"] = config["league"]
         try:
             rows = fetch(sport, endpoint, params)
-            if kind == "games":
+            if kind in ("games","season_games"):
                 normalized = normalize_games(sport, rows)
             elif kind == "leagues":
                 normalized = [
