@@ -19,6 +19,12 @@ export type Legend={
   /** The modern 2022 UEFA–CONMEBOL title vs. its 1993 predecessor. */
   finalissima:number|null;artemioFranchi:number|null;
   euro:number|null;uefaNationsLeague:number|null;
+  /** Euros only apply to UEFA players; records are finals, excluding qualifiers. */
+  euroYears:string;euroEditions:number|null;euroMatches:number|null;
+  euroGoals:number|null;euroRunnersUp:number|null;
+  nationsYears:string;
+  /** FIFA Confederations Cup best RESULT, not automatically a title. */
+  confederationsCupBest:string|null;
   /** Youth/Olympic wins kept distinct from senior official championships. */
   worldU20:number|null;olympicGold:number|null;
   seniorNationalTitles:number|null;
@@ -57,6 +63,12 @@ export const LEGEND_SOURCES={
   uefaFinalissima2026Cancelled:"https://es.uefa.com/news-media/news/02a3-2026c8224872-c5c2d895144a-1000--se-cancela-la-edicion-de-2026-de-la-finalissima/",
   uefaNations:"https://es.uefa.com/uefanationsleague/news/026e-1372b24e2b52-ac6946e71456-1000--palmares-de-la-uefa-nations-league/",
   uefaRonaldoIntl:"https://www.uefa.com/uefanationsleague/news/0253-0d820b46805f-b78ccae2c451-1000--what-uefa-records-does-cristiano-ronaldo-hold/",
+  uefaEuro2016:"https://www.uefa.com/uefaeuro/history/news/0253-0d81c1ad22fb-e697e083ebc0-1000--pepe-and-ronaldo-double-up-with-euro-triumph/",
+  uefaEuroRonaldoRecords:"https://www.uefa.com/uefaeuro/history/news/026a-126ca1cf8380-48e6f1f55119-1000--all-ronaldo-s-euro-records/",
+  uefaPortugalEuro:"https://www.uefa.com/uefaeuro/history/news/0269-1237d7969161-d49b9f604aa1-1000--portugal-all-their-euro-records-and-stats/",
+  uefaNations2025:"https://www.uefa.com/uefanationsleague/history/2025/",
+  fifaConfederations2017:"https://inside.fifa.com/tournaments/mens/confederationscup/russia2017/news/portugal-come-from-behind-to-finish-third-2899813",
+  fifaConfederationsRonaldo:"https://inside.fifa.com/tournaments/mens/confederationscup/russia2017/news/preview-portugal-v-mexico-2899529",
   fifaYouth:"https://www.fifa.com/es/tournaments/mens/u20worldcup/chile-2025/articles/messi-pogba-maradona-y-mas-ganadores-balon-de-oro-copa-mundial-sub-20-fifa",
   fifaMessiYouthOlympics:"https://www.fifa.com/en/articles/lionel-messi-argentina-career",
 } as const;
@@ -74,6 +86,9 @@ export const LEGENDS:Legend[]=[
     copaAmerica:2,copaAmericaYears:"2021 · 2024",
     copaAmericaEditions:7,copaAmericaMatches:39,copaAmericaGoals:14,
     finalissima:1,artemioFranchi:0,euro:null,uefaNationsLeague:null,
+    euroYears:"No corresponde · CONMEBOL",euroEditions:null,euroMatches:null,
+    euroGoals:null,euroRunnersUp:null,nationsYears:"No corresponde · CONMEBOL",
+    confederationsCupBest:null,
     worldU20:1,olympicGold:1,seniorNationalTitles:4,
     seniorCaps:208,seniorGoals:126,seniorAssists:68,
     domesticLeagues:12,domesticLabel:"10 La Liga + 2 Ligue 1",
@@ -103,6 +118,9 @@ export const LEGENDS:Legend[]=[
     copaAmerica:0,copaAmericaYears:"—",
     copaAmericaEditions:3,copaAmericaMatches:12,copaAmericaGoals:4,
     finalissima:0,artemioFranchi:1,euro:null,uefaNationsLeague:null,
+    euroYears:"No corresponde · CONMEBOL",euroEditions:null,euroMatches:null,
+    euroGoals:null,euroRunnersUp:null,nationsYears:"No corresponde · CONMEBOL",
+    confederationsCupBest:null,
     worldU20:1,olympicGold:0,seniorNationalTitles:2,
     seniorCaps:91,seniorGoals:34,seniorAssists:null,
     domesticLeagues:3,domesticLabel:"1 Boca + 2 Napoli",
@@ -131,6 +149,9 @@ export const LEGENDS:Legend[]=[
     copaAmerica:null,copaAmericaYears:"No aplica",
     copaAmericaEditions:null,copaAmericaMatches:null,copaAmericaGoals:null,
     finalissima:0,artemioFranchi:0,euro:1,uefaNationsLeague:2,
+    euroYears:"2016",euroEditions:6,euroMatches:30,
+    euroGoals:14,euroRunnersUp:1,nationsYears:"2019 · 2025",
+    confederationsCupBest:"3.º (Portugal, 2017)",
     worldU20:0,olympicGold:0,seniorNationalTitles:3,
     seniorCaps:234,seniorGoals:146,seniorAssists:null,
     domesticLeagues:7,domesticLabel:"3 Premier + 2 La Liga + 2 Serie A",
@@ -143,8 +164,10 @@ export const LEGENDS:Legend[]=[
     honours:["Balón de Oro: 5 (2008, 2013, 2014, 2016, 2017)",
       "Bota de Oro europea: 4",
       "The Best FIFA: 2016 y 2017",
-      "Eurocopa con Portugal: 2016",
-      "UEFA Nations League: 2019 y 2025", "Mundiales FIFA: 11 goles hasta 2026 (Opta y UEFA, cierre de torneo)."],
+      "Eurocopa con Portugal: 2016; finalista en 2004.",
+      "EURO UEFA: 6 fases finales, 30 partidos y 14 goles (récords históricos de UEFA).",
+      "UEFA Nations League: 2019 y 2025",
+      "Copa FIFA Confederaciones 2017: Portugal terminó tercero; Cristiano disputó el torneo, pero no el partido por el tercer puesto.", "Mundiales FIFA: 11 goles hasta 2026 (Opta y UEFA, cierre de torneo)."],
   },
   {
     id:"pele",name:"Pelé",shortName:"Pelé",country:"Brasil",
@@ -159,6 +182,9 @@ export const LEGENDS:Legend[]=[
     copaAmerica:0,copaAmericaYears:"—",
     copaAmericaEditions:1,copaAmericaMatches:6,copaAmericaGoals:8,
     finalissima:null,artemioFranchi:null,euro:null,uefaNationsLeague:null,
+    euroYears:"No corresponde · CONMEBOL",euroEditions:null,euroMatches:null,
+    euroGoals:null,euroRunnersUp:null,nationsYears:"No corresponde · CONMEBOL",
+    confederationsCupBest:null,
     worldU20:null,olympicGold:0,seniorNationalTitles:3,
     seniorCaps:92,seniorGoals:77,seniorAssists:null,
     domesticLeagues:7,domesticLabel:"6 Brasileirões/Taça Brasil + 1 NASL (criterios históricos)",
@@ -176,6 +202,24 @@ export const LEGENDS:Legend[]=[
       "Laureus/The Best: no existían durante su carrera."],
   },
 ];
+/** National-team continental cups: compare Copa América vs EURO fairly,
+ * never treat a UEFA player's ineligibility for Copa América as zero titles. */
+export function continentalCompetition(legend:Legend):"Copa América"|"Eurocopa UEFA" {
+ return legend.country==="Portugal"?"Eurocopa UEFA":"Copa América";
+}
+export function continentalTitles(legend:Legend):number {
+ return legend.country==="Portugal"?(legend.euro??0):(legend.copaAmerica??0);
+}
+export function continentalEditionCount(legend:Legend):number|null {
+ return legend.country==="Portugal"?legend.euroEditions:legend.copaAmericaEditions;
+}
+export function continentalGoals(legend:Legend):number|null {
+ return legend.country==="Portugal"?legend.euroGoals:legend.copaAmericaGoals;
+}
+export function continentalYears(legend:Legend):string {
+ return legend.country==="Portugal"?legend.euroYears:legend.copaAmericaYears;
+}
+
 export function goalContributions(legend:Legend):number|null {
  return legend.assists===null?null:legend.goals+legend.assists;
 }

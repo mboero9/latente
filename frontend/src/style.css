@@ -5063,3 +5063,49 @@
   .legends-comparison-table-wrap{scroll-snap-type:x proximity;}
  }
 }
+
+
+/* Balanced international honours: continental championships and UEFA
+   Nations League. Regions matter: N/A must never be interpreted as defeat. */
+@layer components {
+ .legends-continental-headline small{max-width:130px;line-height:1.2;}
+ .legends-continent-panel{display:grid;gap:12px;padding:clamp(12px,2vw,18px);
+  border:1px solid var(--line);border-radius:13px;background:var(--surface);}
+ .legends-continent-header{display:grid;gap:6px;}
+ .legends-continent-header h3{margin:0;font-size:clamp(1rem,2.2vw,1.22rem);}
+ .legends-continent-header p{font-size:.82rem;line-height:1.6;
+  margin:0;color:var(--muted);}
+ .legends-continent-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;}
+ .legends-continent-card{display:grid;align-content:start;gap:8px;min-width:0;
+  background:var(--soft);border:1px solid var(--line);border-radius:10px;
+  padding:12px;font-size:.77rem;line-height:1.4;}
+ .legends-continent-card>span{font-weight:730;color:var(--green);}
+ .legends-continent-card>small{font-size:.71rem;color:var(--muted);}
+ .legends-continent-card>p{font-size:.73rem;line-height:1.4;margin:0;color:var(--muted);}
+ .legends-continent-name{display:flex;align-items:center;gap:6px;min-width:0;}
+ .legends-continent-name strong{overflow-wrap:anywhere;}
+ .legends-continent-count{display:flex;align-items:baseline;gap:8px;}
+ .legends-continent-count b{font-size:1.5rem;font-variant-numeric:tabular-nums;color:var(--green);}
+ .legends-continent-count small{font-size:.7rem;color:var(--muted);line-height:1.3;}
+}
+@layer responsive {
+ @media(max-width:850px){
+  .legends-continent-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+ }
+ @media(max-width:480px){
+  .legends-continent-panel{padding:11px;}
+  .legends-continent-grid{gap:7px;}
+  .legends-continent-card{padding:9px;}
+  .legends-continent-header p{font-size:.78rem;}
+  .legends-continent-count b{font-size:1.35rem;}
+ }
+}
+
+@layer components {
+ .legends-comparison-table th.legends-club-cup-note {
+  padding:12px 14px;color:var(--muted);font-size:.76rem;
+  line-height:1.5;background:var(--soft);text-align:left;font-weight:500;
+  white-space:normal;
+ }
+ .legends-club-cup-note strong{color:var(--text);font-weight:850;}
+}

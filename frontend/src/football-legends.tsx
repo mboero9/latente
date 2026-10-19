@@ -3,6 +3,8 @@ import { HistoricFlag } from "./historic-flags";
 import {
  LEGENDS,LEGEND_SOURCES,LEGEND_SNAPSHOT,
  goalContributions,goalContributionsPerGame,
+ continentalCompetition,continentalTitles,continentalEditionCount,
+ continentalGoals,continentalYears,
  type Legend,
 } from "./football-legends-data";
 
@@ -54,8 +56,9 @@ function LegendsSummary({compact}:{compact:boolean}) {
       <div class="legends-person-results">
        <span><strong>{integer(p.goals)}</strong><small>Goles*</small></span>
        <span><strong>{integer(p.worlds)}</strong><small>Mundiales</small></span>
-       <span><strong>{p.copaAmerica===null?"—":integer(p.copaAmerica)}</strong>
-        <small>Copa América</small></span>
+       <span class="legends-continental-headline">
+        <strong>{integer(continentalTitles(p))}</strong>
+        <small>{continentalCompetition(p)}</small></span>
       </div>
       {!compact&&<div class="legends-person-sub">
        {p.active?"Carrera en curso · cifras a octubre 2026":"Carrera finalizada"}
@@ -65,6 +68,7 @@ function LegendsSummary({compact}:{compact:boolean}) {
   {compact&&<div class="legends-short-description">
    <span>🏆 Messi: Mundial 2022 · Copa América 2021/24 · Finalissima 2022</span>
    <span>⚽ Messi: 21 goles en Mundiales hasta 2026</span>
+   <span>🇵🇹 Cristiano: EURO 2016 + Nations League 2019 y 2025</span>
    <span>🏆 Pelé: 3 Mundiales</span>
    <span>🏅 Messi: 8 Balones de Oro</span>
    <span>⚽ Cristiano: 5 Champions</span>
@@ -81,6 +85,29 @@ function LegendsSummary({compact}:{compact:boolean}) {
     de 2026 de FIFA/CONMEBOL/UEFA y Opta. El conteo de asistencias en los
     Mundiales tiene una definición distinta del total de carrera.
     2026 Finalissima fue cancelada, no cuenta como título.</p>
+    <div class="legends-continent-panel" aria-label="Equivalencias entre campeonatos de selecciones">
+      <div class="legends-continent-header">
+       <span class="eyebrow">⚖️ MISMO NIVEL, DISTINTA CONFEDERACIÓN</span>
+       <h3>Copa América o Eurocopa: cada selección tiene su torneo</h3>
+       <p>La <strong>Copa América</strong> se juega entre selecciones de CONMEBOL;
+          la <strong>Eurocopa UEFA</strong> es la principal competición europea.
+          No haber participado por pertenecer a otra confederación no equivale
+          a perderla. La <strong>UEFA Nations League</strong> es otro trofeo
+          oficial: no es la Eurocopa, y se cuenta por separado.</p>
+      </div>
+      <div class="legends-continent-grid">
+       {LEGENDS.map(p=><article class="legends-continent-card" key={p.id}>
+        <div class="legends-continent-name"><HistoricFlag country={p.country} compact/>
+         <strong>{p.shortName}</strong></div>
+        <span>{continentalCompetition(p)}</span>
+        <div class="legends-continent-count"><b>{continentalTitles(p)}</b>
+         <small>{continentalTitles(p)===1?"título continental":"títulos continentales"}</small></div>
+        <small>{continentalYears(p)==="—"?"Sin título continental":continentalYears(p)}</small>
+        {p.country==="Portugal"&&<p>Además: <strong>2 UEFA Nations League</strong> (2019 y 2025),
+          <strong> 14 goles</strong> en fases finales de EURO.</p>}
+       </article>)}
+      </div>
+    </div>
     <div class="legends-comparison-table-wrap" role="region" tabIndex={0}
      aria-label="Comparación detallada; desplazate horizontalmente en celular">
      <table class="legends-comparison-table">
@@ -120,6 +147,22 @@ function LegendsSummary({compact}:{compact:boolean}) {
        <TableMetric name="Contribuciones de gol en Mundiales" value={p=>
          p.worldAssists===null?"—":integer((p.worldGoals||0)+p.worldAssists)}
         help="Goles + asistencias contabilizadas dentro de los Mundiales, sin mezclar torneos ni fuentes."/>
+       <tr class="legends-metric-group"><th colSpan={5}>
+         🏆 Campeonatos continentales: CONMEBOL y UEFA
+       </th></tr>
+       <TableMetric name="Torneo continental que le corresponde"
+        value={p=>continentalCompetition(p)}
+        help="Copa América y EURO son campeonatos oficiales regionales. Se compara cada jugador según la confederación de su selección."/>
+       <TableMetric name="Títulos de su copa continental"
+        value={p=>integer(continentalTitles(p))}
+        help="Messi: 2 Copa América. Cristiano: 1 Eurocopa. Maradona y Pelé: 0. La ausencia de participación regional no se penaliza."/>
+       <TableMetric name="Goles en su campeonato continental"
+        value={p=>integer(continentalGoals(p))}
+        help="Copa América para argentinos/brasileños; EURO para Portugal. No incluye eliminatorias."/>
+       <TableMetric name="Ediciones del torneo continental"
+        value={p=>integer(continentalEditionCount(p))}/>
+       <TableMetric name="Años campeón de su confederación"
+        value={p=>continentalYears(p)}/>
        <TableMetric name="CONMEBOL Copa América 🏆" value={p=>integer(p.copaAmerica)}
         help="Portugal disputa la Eurocopa, no Copa América; Maradona y Pelé participaron pero no la ganaron."/>
        <TableMetric name="Copa América: ediciones campeonas" value={p=>p.copaAmericaYears}/>
@@ -133,8 +176,21 @@ function LegendsSummary({compact}:{compact:boolean}) {
         help="Maradona: campeón ante Dinamarca; antecesora oficial del certamen moderno, mostrada por separado."/>
        <TableMetric name="Eurocopa UEFA 🏆" value={p=>integer(p.euro)}
         help="Portugal ganó la EURO 2016 con Cristiano; Argentina y Brasil no disputan la Eurocopa."/>
+       <TableMetric name="Eurocopa UEFA: año de título" value={p=>p.euroYears}/>
+       <TableMetric name="Eurocopa UEFA: ediciones jugadas" value={p=>integer(p.euroEditions)}
+        help="Cristiano participó en seis ediciones consecutivas: 2004, 2008, 2012, 2016, 2020 y 2024."/>
+       <TableMetric name="Eurocopa UEFA: partidos (fase final)" value={p=>integer(p.euroMatches)}
+        help="30 partidos de Cristiano solo en los torneos finales; excluye la clasificación."/>
+       <TableMetric name="⚽ Eurocopa UEFA: goles (fase final)" value={p=>integer(p.euroGoals)}
+        help="Cristiano: 14 goles en la EURO, récord UEFA. Sin incluir goles de clasificación."/>
+       <TableMetric name="Eurocopa UEFA: veces subcampeón" value={p=>integer(p.euroRunnersUp)}
+        help="Portugal fue subcampeón de la EURO 2004; no se cuenta como título."/>
        <TableMetric name="UEFA Nations League 🏆" value={p=>integer(p.uefaNationsLeague)}
         help="Cristiano: Portugal campeón en 2019 y 2025 (UEFA)."/>
+       <TableMetric name="UEFA Nations League: años campeón" value={p=>p.nationsYears}/>
+       <TableMetric name="Copa FIFA Confederaciones: mejor resultado" value={p=>
+          p.confederationsCupBest||"—"}
+        help="Portugal acabó tercero en 2017. Cristiano participó, pero no jugó el partido por el tercer puesto; no fue título."/>
        <tr class="legends-metric-group"><th colSpan={5}>🌟 Selección: cifras y categorías juveniles</th></tr>
        <TableMetric name="Partidos con selección mayor" value={p=>integer(p.seniorCaps)}
         help="Encuentros internacionales absolutos. Messi: CONMEBOL 06/10/2026; Cristiano: UEFA 27/09/2026."/>
@@ -146,10 +202,13 @@ function LegendsSummary({compact}:{compact:boolean}) {
        <TableMetric name="Oro olímpico 🥇" value={p=>integer(p.olympicGold)}
         help="Messi ganó los Juegos de Pekín 2008, distintos de la Copa del Mundo de mayores."/>
        <tr class="legends-metric-group"><th colSpan={5}>Títulos destacados con clubes</th></tr>
+       <tr><th colSpan={5} class="legends-club-cup-note">La Copa de Europa / Champions League es una competición de
+        <strong> clubes</strong>. La Eurocopa UEFA (EURO) es para
+        <strong> selecciones nacionales</strong>; se contabiliza arriba para Cristiano.</th></tr>
        <TableMetric name="Ligas nacionales" value={p=>integer(p.domesticLeagues)}
         help="Incluye las distinciones históricas indicadas debajo de cada jugador."/>
-       <TableMetric name="UEFA Champions League" value={p=>integer(p.championsLeague)}
-        help="El guion indica no aplicable; los ceros son resultados reales."/>
+       <TableMetric name="Copa de Europa / UEFA Champions League (clubes)" value={p=>integer(p.championsLeague)}
+        help="Es una copa de CLUBES europeos, no la Eurocopa de SELECCIONES. Cristiano ganó 5, Messi ganó 4. El guion indica no aplicable."/>
        <TableMetric name="CONMEBOL Libertadores" value={p=>integer(p.libertadores)}/>
        <TableMetric name="Otros títulos mundiales/continentales" value={p=>
           `${p.internationalClubCups} · ${p.internationalClubCupLabel}`}
@@ -185,8 +244,13 @@ function LegendsSummary({compact}:{compact:boolean}) {
        {p.uefaNationsLeague!==null&&p.uefaNationsLeague>0&&" UEFA Nations League 2019 y 2025;"}
       </p>
       <p class="legends-national-summary">Goles en Mundiales:
-       <strong> {integer(p.worldGoals)}</strong> · Copa América:
-       <strong> {integer(p.copaAmericaGoals)}</strong>
+       <strong> {integer(p.worldGoals)}</strong> ·
+       {continentalCompetition(p)}:
+       <strong> {integer(continentalGoals(p))}</strong> ·
+       títulos continentales: <strong>{integer(continentalTitles(p))}</strong>.
+       {p.country==="Portugal"&&<> También ganó 2 UEFA Nations League (2019 y 2025).
+        Fue finalista de la EURO 2004 y tercero en la Confederaciones 2017
+        (ambos sin contarlos como títulos).</>}
       </p>
       <h3>🏅 Selección y premios</h3>
       <ul>{p.honours.map(x=><li key={x}>{x}</li>)}</ul>
@@ -223,6 +287,12 @@ function LegendsSummary({compact}:{compact:boolean}) {
        ["UEFA · historial Copa Artemio Franchi 1993",LEGEND_SOURCES.uefaFinalissimaHistory],
        ["UEFA · Finalissima 2026 cancelada",LEGEND_SOURCES.uefaFinalissima2026Cancelled],
        ["UEFA · Portugal y Nations League 2019/2025",LEGEND_SOURCES.uefaNations],
+       ["UEFA · Cristiano y Portugal campeones de EURO 2016",LEGEND_SOURCES.uefaEuro2016],
+       ["UEFA · Cristiano: 14 goles, 30 partidos y seis Eurocopas",LEGEND_SOURCES.uefaEuroRonaldoRecords],
+       ["UEFA · Portugal y la final de EURO 2004",LEGEND_SOURCES.uefaPortugalEuro],
+       ["UEFA · título de Portugal en Nations League 2025",LEGEND_SOURCES.uefaNations2025],
+       ["FIFA · Portugal tercero Confederaciones 2017",LEGEND_SOURCES.fifaConfederations2017],
+       ["FIFA · Cristiano ausente del partido por tercer puesto",LEGEND_SOURCES.fifaConfederationsRonaldo],
        ["UEFA · récords internacionales de Cristiano Ronaldo",LEGEND_SOURCES.uefaRonaldoIntl],
        ["FIFA · campeones y Balón de Oro Sub-20",LEGEND_SOURCES.fifaYouth],
        ["FIFA · Messi y Juegos Olímpicos 2008",LEGEND_SOURCES.fifaMessiYouthOlympics],
