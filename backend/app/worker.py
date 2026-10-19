@@ -717,6 +717,18 @@ def run(once=False, max_seconds=120):
                         if league_row.season > 2024:
                             enqueue_hydration(s, league_id, league_row.season - 1,
                                               limit_batches=1)
+                # An idempotent one-time catch-up for six real international
+                # cups: the existing Railway cron will fetch the catalogue
+                # immediately after this deployment and enqueue season jobs.
+                # It still honors API provider quotas/minimum request gaps.
+                if not s.get(WorkerState, "intlcups_2026_v1"):
+                    catalog = s.get(SyncJob, "catalog")
+                    if catalog:
+                        catalog.next_run = utcnow()
+                    s.add(WorkerState(
+                        source="intlcups_2026_v1", heartbeat=utcnow(),
+                        message="Refresco inicial para seis copas continentales",
+                    ))
                 # Releer catálogo una vez tras ampliar cobertura a India, Irán
                 # y Argelia; reutilizar la clave Pro y la cuota normal.
                 if not s.get(WorkerState, "mls_2026"):
