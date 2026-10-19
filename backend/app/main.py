@@ -710,6 +710,19 @@ def sport_country_competitions(sport: str):
         )}
 
 
+@app.get("/api/sports/{sport}/league")
+def sport_verified_league(sport:str,league_id:int=Query(...,gt=0),
+                          season:int=Query(...,ge=2000,le=2100)):
+    """True per-league season data, no calls to providers from page views."""
+    from .sport_league_records import SPORTS,league_records
+    if sport not in SPORTS:
+        raise HTTPException(404,"Deporte no disponible")
+    with session_scope() as db:
+        data=league_records(db,sport,league_id,season)
+        return {"data":data,"meta":meta([],source="postgresql_api_sports",
+            coverage=data["data_available"],partial=True)}
+
+
 @app.get("/api/sports/{sport}/overview")
 def sport_overview(sport: str):
     """Calendario de 15 días desde PostgreSQL, sin consultas por visitante."""
