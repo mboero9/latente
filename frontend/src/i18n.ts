@@ -5,6 +5,7 @@ import { EXTRA_EN } from "./i18n-en-more";
 import { PT_BR } from "./i18n-pt";
 import { SPORTS_EN, SPORTS_PT } from "./i18n-sports";
 import { INDIVIDUAL_EN, INDIVIDUAL_PT } from "./i18n-individual-sports";
+import { WATCH_SOURCES_EN, WATCH_SOURCES_PT } from "./i18n-watch-sources";
 export type Language = "es" | "en" | "pt";
 const dictionary: Record<string, string> = {
   "LATENTE.CFD - Clubes, Fútbol y Deportes": "LATENTE.CFD - Clubs, Football and Sports",
@@ -144,10 +145,11 @@ const dictionary: Record<string, string> = {
   ...EXTRA_EN,
   ...SPORTS_EN,
   ...INDIVIDUAL_EN,
+  ...WATCH_SOURCES_EN,
 };
 // Keep Spanish as source of truth so switching languages never translates an
 // already-translated DOM string (which used to break on EN → ES → EN).
-const portugueseCatalogue: Record<string,string> = { ...PT_BR, ...SPORTS_PT, ...INDIVIDUAL_PT };
+const portugueseCatalogue: Record<string,string> = { ...PT_BR, ...SPORTS_PT, ...INDIVIDUAL_PT, ...WATCH_SOURCES_PT };
 const originals = new WeakMap<Text, { original: string; translated: string }>();
 const attributeOriginals = new WeakMap<Element, Map<string,{original:string;translated:string}>>();
 const rules: Record<Exclude<Language,"es">, Array<[RegExp,string]>> = {
