@@ -88,6 +88,28 @@ _ARCHIVE = """
 """
 # 1954 Fangio competed for Maserati and Mercedes, as documented in F1 records.
 
+# FIA constructor nationalities; team origin is not always the factory location.
+# The source history spans different eras and uses historical team names.
+# Never derive a constructor's country from the winning driver's nationality.
+CONSTRUCTOR_NATIONALITIES = {
+    "Ferrari": "Italian",
+    "McLaren": "British",
+    "Williams": "British",
+    "Mercedes": "German",
+    "Red Bull": "Austrian",
+    "Brawn": "British",
+    "Renault": "French",
+    "Benetton": "British",
+    "Brabham": "British",
+    "Lotus": "British",
+    "Tyrrell": "British",
+    "Matra": "French",
+    "Cooper": "British",
+    "BRM": "British",
+    "Vanwall": "British",
+}
+
+
 def archive_champions(end_year):
     lines=[line.strip().split("|") for line in _ARCHIVE.splitlines() if line.strip()]
     drivers=[]
@@ -100,7 +122,7 @@ def archive_champions(end_year):
                         "team":team,"points":None,"wins":None})
         if y>=1958 and constructor!="-":
             constructors.append({"year":y,"name":constructor,
-                                 "nationality":None,"team":None,
+                                 "nationality":CONSTRUCTOR_NATIONALITIES.get(constructor),"team":None,
                                  "points":None,"wins":None})
     return {"drivers":drivers,"constructors":constructors,
             "through":max((item["year"] for item in drivers),default=None)}
