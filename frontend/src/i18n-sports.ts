@@ -2,13 +2,22 @@
  * The two catalogues share Spanish keys and intentionally leave proper names alone.
  */
 const phrases: Record<string, [string, string]> = {
-  "PARTIDOS IMPORTANTES": ["IMPORTANT MATCHES", "JOGOS IMPORTANTES"],
-  "▶ Resúmenes destacados": ["▶ Featured highlights", "▶ Melhores resumos"],
-  "Videos verificados de canales oficiales y medios deportivos": ["Verified videos from official channels and sports broadcasters", "Vídeos verificados de canais oficiais e veículos esportivos"],
+  "Resumen": ["Summary", "Resumo"],
+  "Alineación": ["Lineup", "Escalação"],
+  "▶ Resumen de goles": ["▶ Goal highlights", "▶ Resumo dos gols"],
+  "Resumen de goles": ["Goal highlights", "Resumo dos gols"],
+  "Resumen y alineación del partido": ["Match summary and lineup", "Resumo e escalação da partida"],
+  "Detalles del partido": ["Match details", "Detalhes da partida"],
+  "Fuente:": ["Source:", "Fonte:"],
+  "· canal del organizador": ["· organizer channel", "· canal do organizador"],
+  "· medio deportivo verificado": ["· verified sports broadcaster", "· emissora esportiva verificada"],
+  "Ver video original en YouTube ↗": ["Watch original video on YouTube ↗", "Ver vídeo original no YouTube ↗"],
+  "Buscar resumen de este partido en YouTube ↗": ["Search for this match's highlights on YouTube ↗", "Buscar resumo desta partida no YouTube ↗"],
+  "Comprobando si se publicó el resumen…": ["Checking for published highlights…", "Verificando se o resumo foi publicado…"],
+  "No pudimos consultar los resúmenes en este momento.": ["Highlights could not be checked right now.", "Não foi possível consultar os resumos agora."],
+  "Todavía no hay un resumen verificado para este partido. Conservamos el minuto a minuto y revisamos los canales disponibles con el cron de 10 minutos.": ["No verified highlights are available for this match yet. We keep the event timeline and check available channels every 10 minutes.", "Ainda não há um resumo verificado desta partida. Mantemos os lances e verificamos os canais disponíveis a cada 10 minutos."],
   "RESUMEN": ["HIGHLIGHTS", "RESUMO"],
   "Resultado final": ["Final score", "Placar final"],
-  "Ver partido y estadísticas ↗": ["View match and statistics ↗", "Ver jogo e estatísticas ↗"],
-  "Resúmenes en video de partidos importantes": ["Video highlights of important matches", "Vídeos dos melhores jogos"],
   // Main navigation: translate the full visible labels, including their icons/prefixes.
   "📺 Dónde ver": ["📺 Where to watch", "📺 Onde assistir"],
   "18+ Dónde apostar": ["18+ Where to bet", "18+ Onde apostar"],
