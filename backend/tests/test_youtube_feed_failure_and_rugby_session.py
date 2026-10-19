@@ -74,5 +74,9 @@ def test_no_video_claims_without_validated_snapshot():
     ui=(Path(__file__).resolve().parents[2]/"frontend"/"src"/"match-youtube-highlights.tsx").read_text()
     assert 'Buscar resumen de este partido en YouTube' in ui
     assert 'target="_blank" rel="noopener noreferrer"' in ui
-    assert '!id && <a' in ui
+    # Only a verified fixture ID creates a player. The empty state shows
+    # a clearly labeled external search, not an embedded random result.
+    assert '{id && video ?' in ui
+    assert 'match-youtube-unavailable' in ui
+    assert 'href={youtubeSearch}' in ui
     assert 'youtube-nocookie.com/embed/' in ui
