@@ -13,7 +13,7 @@ import type {
   Meta,
 } from "./types";
 import "./style.css";
-import { observeLanguage } from "./i18n";
+import { observeLanguage, translateText, type Language } from "./i18n";
 import { MatchOdds, LiveOddsMini } from "./match-odds";
 import type { LiveOddsSummary } from "./match-odds";
 import { LiveIncidentStrip, type LiveIncidentSnapshot } from "./live-incidents";
@@ -1584,7 +1584,10 @@ function App() {
     [tz, setTz] = useState(argentina),
     [day, setDay] = useState(formatDay(new Date())),
     [leagueSearch, setLeagueSearch] = useState(""),
-    [language, setLanguage] = useState<"es" | "en">(() => localStorage.getItem("latente-language") === "en" ? "en" : "es");
+    [language, setLanguage] = useState<Language>(() => {
+      const saved = localStorage.getItem("latente-language");
+      return saved === "en" || saved === "pt" ? saved : "es";
+    });
   useEffect(() => observeLanguage(language), [language]);
   useEffect(() => {
     const changed = () => {
@@ -1617,11 +1620,27 @@ function App() {
       leagues: "Ligas y copas", tv: "Dónde ver deportes en vivo",
     };
     const subject = league?.name || (view === "sport" ? rawId.toUpperCase() : "Latente");
-    const title = view === "" ? "Latente | Resultados en Vivo y Estadísticas Deportivas"
-      : `${topics[view] || "Deportes"} de ${subject} | Latente`;
+    const topic = topics[view] || "Deportes";
+    const localizedTopic = translateText(topic, language);
+    const title = view === ""
+      ? language === "en" ? "Latente | Live Results and Sports Statistics"
+        : language === "pt" ? "Latente | Resultados ao Vivo e Estatísticas Esportivas"
+        : "Latente | Resultados en Vivo y Estadísticas Deportivas"
+      : language === "es" ? `${topic} de ${subject} | Latente`
+        : `${localizedTopic} · ${subject} | Latente`;
     const description = view === ""
-      ? "Resultados en vivo, posiciones, goleadores y estadísticas de fútbol, MLS, NBA, rugby, vóley y más. Cuotas deportivas según cobertura disponible."
-      : `Consultá ${(topics[view] || "estadísticas deportivas").toLowerCase()} de ${subject} en Latente. Datos actualizados según disponibilidad de las ligas.`;
+      ? language === "en"
+        ? "Live scores, standings, top scorers and statistics for football, MLS, NBA, rugby, volleyball and more."
+        : language === "pt"
+          ? "Resultados ao vivo, classificações, artilheiros e estatísticas de futebol, MLS, NBA, rúgbi, vôlei e muito mais."
+          : "Resultados en vivo, posiciones, goleadores y estadísticas de fútbol, MLS, NBA, rugby, vóley y más. Cuotas deportivas según cobertura disponible."
+      : language === "en"
+        ? `Follow ${localizedTopic.toLowerCase()} for ${subject} on Latente. Updated data according to league coverage.`
+        : language === "pt"
+          ? `Acompanhe ${localizedTopic.toLowerCase()} de ${subject} no Latente. Dados atualizados conforme a cobertura das ligas.`
+          : `Consultá ${topic.toLowerCase()} de ${subject} en Latente. Datos actualizados según disponibilidad de las ligas.`;
+    const ogLocale = document.querySelector<HTMLMetaElement>('meta[property="og:locale"]');
+    if (ogLocale) ogLocale.content = language === "pt" ? "pt_BR" : language === "en" ? "en_US" : "es_AR";
     document.title = title;
     const metaDescription = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (metaDescription) metaDescription.content = description.slice(0, 155);
@@ -1631,7 +1650,7 @@ function App() {
     if (ogDesc) ogDesc.content = description.slice(0, 155);
     const twitterTitle = document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]');
     if (twitterTitle) twitterTitle.content = title;
-  }, [route, league?.name, view, rawId]);
+  }, [route, league?.name, view, rawId, language]);
   const toggleTheme = () => {
     const next = theme === "light" ? "dark" : "light";
     setTheme(next);
@@ -1699,14 +1718,17 @@ function App() {
             })}
           </NavRail>
           <div class="header-actions">
-            <button class="language-toggle" type="button"
-              aria-label={language === "es" ? "Switch to English" : "Cambiar a español"}
-              title={language === "es" ? "English" : "Español"}
-              onClick={() => {
-                const next = language === "es" ? "en" : "es";
+            <select class="language-toggle" data-no-translate
+              aria-label="Idioma / Language / Idioma" title="Idioma / Language / Idioma"
+              value={language} onChange={(event) => {
+                const next = event.currentTarget.value as Language;
                 localStorage.setItem("latente-language", next);
                 setLanguage(next);
-              }}>{language === "es" ? "EN" : "ES"}</button>
+              }}>
+              <option value="es">🇦🇷 ES</option>
+              <option value="en">🇺🇸 EN</option>
+              <option value="pt">🇧🇷 PT</option>
+            </select>
             {status?.mode === "api" && (
               <span class="api-usage" title="Solicitudes al proveedor utilizadas hoy. No incluye las consultas de los visitantes a Latente.">
                 API {status.requests_today}/{status.daily_budget}
@@ -1924,7 +1946,7 @@ function App() {
             <span>
               © {new Date().getFullYear()} Latente. Todos los derechos reservados.
             </span>
-            <span class="footer-links"><a href="/guias-de-futbol.html">Guías de fútbol</a><a href={language === "en" ? "/en/sobre-latente.html" : "/sobre-latente.html"}>Sobre Latente</a><a href={language === "en" ? "/en/metodologia.html" : "/metodologia.html"}>Fuentes</a><a href={language === "en" ? "/en/publicidad.html" : "/publicidad.html"}>Publicidad</a></span>
+            <span class="footer-links"><a href="/guias-de-futbol.html">Guías de fútbol</a><a href={language === "en" ? "/en/sobre-latente.html" : language === "pt" ? "/pt/sobre-latente.html" : "/sobre-latente.html"}>Sobre Latente</a><a href={language === "en" ? "/en/metodologia.html" : language === "pt" ? "/pt/metodologia.html" : "/metodologia.html"}>Fuentes</a><a href={language === "en" ? "/en/publicidad.html" : language === "pt" ? "/pt/publicidad.html" : "/publicidad.html"}>Publicidad</a></span>
             <span>Hecho para seguir el juego.</span>
           </footer>
         </main>
