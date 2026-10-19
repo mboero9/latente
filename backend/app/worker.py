@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 from sqlalchemy import select, text, delete, update, or_, case, func
 from .config import settings
 from .db import engine, session_scope
+from .featured_cups import FEATURED_CUPS
 from .models import League, Fixture, FixtureStatistics, FixtureDetails, FixtureOdds, SyncJob, WorkerState, ApiUsage, utcnow
 from .ingest import (
     upsert,
@@ -109,9 +110,13 @@ def save_catalog(s, rows):
                 "liga 1", "ligue 1", "i-league", "azadegan",
             ))
         )
+        # Six international cups are always top-tier imports, even when
+        # Railway's older LEAGUE_IDS environment variable omits Europa,
+        # Conference or CONCACAF. Only use IDs present in the real catalogue.
+        is_featured_cup = league["id"] in FEATURED_CUPS and league.get("type") == "Cup"
         is_priority = league["id"] in settings.league_ids or is_argentina or (
             international_focus and main_division
-        )
+        ) or is_featured_cup
         if settings.profile == "free" and settings.all_leagues:
             # Las copas destacadas necesitan sus rondas completas para el
             # cuadro eliminatorio; el feed global por fecha no alcanza.
@@ -139,12 +144,22 @@ def save_catalog(s, rows):
                     ensure_job(s, key, "assists",
                                {"league": league["id"], "season": season["year"]},
                                utcnow() + timedelta(seconds=matched))
-            if league.get("type") == "Cup" and league["id"] in settings.league_ids:
-                cup_key = f"fixtures:{league['id']}:{season['year']}"
-                active_keys.add(cup_key)
-                ensure_job(s, cup_key, "fixtures",
-                           {"league": league["id"], "season": season["year"]},
-                           utcnow() + timedelta(seconds=matched))
+            if is_featured_cup or (league.get("type") == "Cup" and league["id"] in settings.league_ids):
+                # Capture all rounds, not just the global three-day fixture
+                # window. Standings and scorers are provider-dependent:
+                # never insert bogus records when coverage is unavailable.
+                kinds = ("fixtures", "standings", "scorers") if is_featured_cup else ("fixtures",)
+                for kind in kinds:
+                    coverage = season.get("coverage") or {}
+                    if kind == "standings" and coverage.get("standings") is False:
+                        continue
+                    if kind == "scorers" and coverage.get("top_scorers") is False:
+                        continue
+                    cup_key = f"{kind}:{league['id']}:{season['year']}"
+                    active_keys.add(cup_key)
+                    ensure_job(s, cup_key, kind,
+                               {"league": league["id"], "season": season["year"]},
+                               utcnow() + timedelta(seconds=matched))
             continue
         if settings.all_leagues and not is_priority:
             continue
@@ -153,7 +168,14 @@ def save_catalog(s, rows):
             pass
         # Datos completos por temporada (tabla, clubes, goleadores y fixtures).
         years = [season["year"]]
-        if settings.profile == "live" and not international_focus:
+        # A finished historical season helps cup users while the current
+        # season is only at group-stage or has not yet begun. Limit to one
+        # older supported season for these six cups to protect API quota.
+        if settings.profile == "live" and is_featured_cup:
+            older = sorted((int(y["year"]) for y in seasons
+                           if int(y["year"]) < season["year"]), reverse=True)
+            years.extend(older[:1])
+        if settings.profile == "live" and not international_focus and not is_featured_cup:
             # Historial de prioridades previas; nuevas ligas empiezan por
             # una sola temporada para no desplazar marcadores y otras tablas.
             history = [y["year"] for y in seasons if y["year"] < season["year"] and y["year"] >= 2024]
@@ -515,6 +537,9 @@ def tick(client):
     heartbeat("Actualización automática activa")
     realtime = ["live", "settle", "day"]
     bulk = ["standings", "scorers", "assists", "teams", "fixtures"]
+    featured_order = tuple(settings.league_ids) + tuple(
+        cup for cup in (13, 11, 2, 3, 848, 16) if cup not in settings.league_ids
+    )
     current_year = (
         select(League.season)
         .where(League.source == "api",
@@ -551,8 +576,8 @@ def tick(client):
                 ),
                 case(
                     *[(SyncJob.params["league"].as_integer() == league_id, rank)
-                      for rank, league_id in enumerate(settings.league_ids)],
-                    else_=len(settings.league_ids) + 1,
+                      for rank, league_id in enumerate(featured_order)],
+                    else_=len(featured_order) + 1,
                 ),
                 SyncJob.params["season"].as_integer().desc(),
                 case(
@@ -695,6 +720,18 @@ def run(once=False, max_seconds=120):
                         if league_row.season > 2024:
                             enqueue_hydration(s, league_id, league_row.season - 1,
                                               limit_batches=1)
+                # An idempotent one-time catch-up for six real international
+                # cups: the existing Railway cron will fetch the catalogue
+                # immediately after this deployment and enqueue season jobs.
+                # It still honors API provider quotas/minimum request gaps.
+                if not s.get(WorkerState, "cup26v1"):
+                    catalog = s.get(SyncJob, "catalog")
+                    if catalog:
+                        catalog.next_run = utcnow()
+                    s.add(WorkerState(
+                        source="cup26v1", heartbeat=utcnow(),
+                        message="Refresco inicial para seis copas continentales",
+                    ))
                 # Releer catálogo una vez tras ampliar cobertura a India, Irán
                 # y Argelia; reutilizar la clave Pro y la cuota normal.
                 if not s.get(WorkerState, "mls_2026"):
