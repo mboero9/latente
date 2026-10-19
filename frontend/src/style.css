@@ -5043,3 +5043,23 @@
   .legends-compact .legends-short-description{display:none;}
  }
 }
+
+
+/* Verified national-team comparison: keep the honours card and the
+ * three headline counts easy to scan without hiding source caveats. */
+@layer components {
+ .legends-person-results>span{min-width:55px;}
+ .legends-national-summary{margin:0;font-size:.78rem;line-height:1.55;
+  color:var(--muted);background:var(--soft);border:1px solid var(--line);
+  border-radius:8px;padding:10px 12px;overflow-wrap:anywhere;}
+ .legends-national-summary strong{color:var(--green);font-size:1rem;}
+ .legends-full .legends-metric-group:has(th:first-child){scroll-margin-top:80px;}
+}
+@layer responsive {
+ @media(max-width:640px){
+  .legends-compact .legends-person-results>span{min-width:39px;}
+  .legends-compact .legends-person-results{justify-content:start;gap:7px;}
+  .legends-national-summary{font-size:.77rem;}
+  .legends-comparison-table-wrap{scroll-snap-type:x proximity;}
+ }
+}
