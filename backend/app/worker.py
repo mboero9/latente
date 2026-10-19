@@ -537,6 +537,9 @@ def tick(client):
     heartbeat("Actualización automática activa")
     realtime = ["live", "settle", "day"]
     bulk = ["standings", "scorers", "assists", "teams", "fixtures"]
+    featured_order = tuple(settings.league_ids) + tuple(
+        cup for cup in (13, 11, 2, 3, 848, 16) if cup not in settings.league_ids
+    )
     current_year = (
         select(League.season)
         .where(League.source == "api",
@@ -573,8 +576,8 @@ def tick(client):
                 ),
                 case(
                     *[(SyncJob.params["league"].as_integer() == league_id, rank)
-                      for rank, league_id in enumerate(settings.league_ids)],
-                    else_=len(settings.league_ids) + 1,
+                      for rank, league_id in enumerate(featured_order)],
+                    else_=len(featured_order) + 1,
                 ),
                 SyncJob.params["season"].as_integer().desc(),
                 case(
