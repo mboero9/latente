@@ -19,6 +19,7 @@ import type { LiveOddsSummary } from "./match-odds";
 import { LiveIncidentStrip, type LiveIncidentSnapshot } from "./live-incidents";
 import { PriorityGoals } from "./priority-goals";
 import { MatchMediaTabs } from "./match-media-tabs";
+import { FeaturedVideoHighlights } from "./featured-video-highlights";
 import { LiveRecentForm, type LiveTeamForm } from "./live-form";
 import { LiveBookmakers } from "./live-bookmakers";
 import { readBettingAudience, type BettingAudience } from "./betting-audience";
@@ -770,6 +771,7 @@ function FixturesView({
                 audience={audience} geoCountry={visitor?.data?.country} />)}
             </div>
           </section>}
+          {!league && <FeaturedVideoHighlights/>}
           {!league && <a class="f1-home-mobile-link" href={link("/sport/f1")}>
             <SportNavLogo slug="f1" fallback="F1"/>
             <span class="f1-home-mobile-copy">F1 · Posiciones, fotos y campeones históricos</span>

@@ -2,6 +2,13 @@
  * The two catalogues share Spanish keys and intentionally leave proper names alone.
  */
 const phrases: Record<string, [string, string]> = {
+  "PARTIDOS IMPORTANTES": ["IMPORTANT MATCHES", "JOGOS IMPORTANTES"],
+  "▶ Resúmenes destacados": ["▶ Featured highlights", "▶ Melhores resumos"],
+  "Videos verificados de canales oficiales y medios deportivos": ["Verified videos from official channels and sports broadcasters", "Vídeos verificados de canais oficiais e veículos esportivos"],
+  "RESUMEN": ["HIGHLIGHTS", "RESUMO"],
+  "Resultado final": ["Final score", "Placar final"],
+  "Ver partido y estadísticas ↗": ["View match and statistics ↗", "Ver jogo e estatísticas ↗"],
+  "Resúmenes en video de partidos importantes": ["Video highlights of important matches", "Vídeos dos melhores jogos"],
   // Main navigation: translate the full visible labels, including their icons/prefixes.
   "📺 Dónde ver": ["📺 Where to watch", "📺 Onde assistir"],
   "18+ Dónde apostar": ["18+ Where to bet", "18+ Onde apostar"],
