@@ -724,12 +724,12 @@ def run(once=False, max_seconds=120):
                 # cups: the existing Railway cron will fetch the catalogue
                 # immediately after this deployment and enqueue season jobs.
                 # It still honors API provider quotas/minimum request gaps.
-                if not s.get(WorkerState, "intlcups_2026_v1"):
+                if not s.get(WorkerState, "cup26v1"):
                     catalog = s.get(SyncJob, "catalog")
                     if catalog:
                         catalog.next_run = utcnow()
                     s.add(WorkerState(
-                        source="intlcups_2026_v1", heartbeat=utcnow(),
+                        source="cup26v1", heartbeat=utcnow(),
                         message="Refresco inicial para seis copas continentales",
                     ))
                 # Releer catálogo una vez tras ampliar cobertura a India, Irán
