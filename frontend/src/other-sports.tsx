@@ -187,6 +187,7 @@ export function HistoryPage({ league }: { league: League }) {
   return <section class="history-section league-history">
     <div class="view-heading"><div><span class="eyebrow">ARCHIVO DEPORTIVO · FÚTBOL</span>
       <h1>{league.name} · Históricos</h1>
+      <a class="legends-league-link" href="#/legends">⚽ Messi, Maradona, Cristiano y Pelé · Comparativa histórica ↗</a>
       <p>Campeones oficiales de ediciones contrastadas y estadísticas de
        temporadas importadas, identificadas por separado.</p>
     </div></div>
