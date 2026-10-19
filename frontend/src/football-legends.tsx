@@ -75,11 +75,12 @@ function LegendsSummary({compact}:{compact:boolean}) {
     de partidos oficiales; sus números pueden haber cambiado después. Para
     Pelé y Maradona se usa un recuento histórico distinto, por lo que las
     estadísticas individuales no constituyen una clasificación universal.
-    «—» indica categoría no aplicable o cifra no comparable, no que haya sido cero.
+    «—» indica categoría no aplicable o un dato ausente.
+    «—» indica cifra no comparable, no que haya sido cero.
     Para Mundiales y Copa América se usa un corte específico posterior al torneo
     de 2026 de FIFA/CONMEBOL/UEFA y Opta. El conteo de asistencias en los
-    Mundiales tiene una definición distinta del total de carrera; 2026
-    Finalissima fue cancelada, no cuenta como título.</p>
+    Mundiales tiene una definición distinta del total de carrera.
+    2026 Finalissima fue cancelada, no cuenta como título.</p>
     <div class="legends-comparison-table-wrap" role="region" tabIndex={0}
      aria-label="Comparación detallada; desplazate horizontalmente en celular">
      <table class="legends-comparison-table">
