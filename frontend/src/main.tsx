@@ -774,11 +774,6 @@ function FixturesView({
                 audience={audience} geoCountry={visitor?.data?.country} />)}
             </div>
           </section>}
-          {!league && <a class="f1-home-mobile-link" href={link("/sport/f1")}>
-            <SportNavLogo slug="f1" fallback="F1"/>
-            <span class="f1-home-mobile-copy">F1 · Posiciones, fotos y campeones históricos</span>
-            <span class="f1-home-mobile-arrow" aria-hidden="true">↗</span>
-          </a>}
           {!league && interMiamiFocus && LIVE.has(interMiamiFocus.status) && <section
             class="inter-miami-live-focus" aria-label="Inter Miami destacado en vivo">
             <Focus match={interMiamiFocus} tz={tz}/>
@@ -875,8 +870,11 @@ function FixturesView({
           <Updated meta={result?.meta} />
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
+          <MiniTable league={league || leagues.find(l => l.id === 128) || leagues.find(l => l.country === "Argentina" && l.kind?.toLowerCase() === "league") || leagues[0]} />
           {spotlight && !(interMiamiFocus && LIVE.has(interMiamiFocus.status))
             && <Focus match={spotlight} tz={tz} />}
+          {!league && <AdPlacement placement="side" />}
+          {!league && <RugbyHomeTables/>}
           {!league && <a class="f1-home-feature panel" href={link("/sport/f1")}
             aria-label="Abrir Fórmula 1, campeonato 2026 y campeones históricos">
             <span class="f1-home-icon" aria-hidden="true"><SportNavLogo slug="f1" fallback="F1"/></span>
@@ -887,9 +885,11 @@ function FixturesView({
             </span>
             <span class="f1-home-arrow" aria-hidden="true">↗</span>
           </a>}
-          <MiniTable league={league || leagues.find(l => l.id === 128) || leagues.find(l => l.country === "Argentina" && l.kind?.toLowerCase() === "league") || leagues[0]} />
-          {!league && <AdPlacement placement="side" />}
-          {!league && <RugbyHomeTables/>}
+          {!league && <a class="f1-home-mobile-link" href={link("/sport/f1")}>
+            <SportNavLogo slug="f1" fallback="F1"/>
+            <span class="f1-home-mobile-copy">F1 · Posiciones, fotos y campeones históricos</span>
+            <span class="f1-home-mobile-arrow" aria-hidden="true">↗</span>
+          </a>}
           {!league && <F1Champions compact/>}
           {!league && (
             <div class="home-historics" aria-label="Tablas históricas del fútbol">
