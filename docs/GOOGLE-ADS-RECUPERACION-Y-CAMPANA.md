@@ -58,7 +58,10 @@ en la web no cambia la clasificación de la acción en Google Ads.
 - Objetivo: tráfico cualificado e interés en patrocinio, no ingresos ficticios
   por ver páginas. Anuncios verídicos, sin garantías de resultados y
   sin promocionar apuestas ni productos prohibidos.
-- Estado inicial: PAUSADO; presupuesto pendiente de aprobación del titular.
+- Estado inicial: PAUSADO; **límite aprobado por el titular: AR$ 1.000 diarios** (19/10/2026).
+  Esto NO autoriza activar gasto ni crear variantes para eludir el rechazo.
+  Crear la campaña solo cuando se resuelvan la verificación y los rechazos;
+  antes de habilitarla, confirmar pujas, destino, medición real y decisión de activación.
   Empezar con piloto acotado, límite de CPC manual y sin pujas automatizadas
   sobre la conversión «Vista de página».
 - Localización: Argentina. Idioma: español. Landing page principal:
