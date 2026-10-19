@@ -807,6 +807,17 @@ def sport_games(sport: str, date: str = Query(..., pattern=r"^\d{4}-\d{2}-\d{2}$
         raise HTTPException(422, "Fecha inválida")
 
 
+@app.get("/api/leagues/{league_id}/history/stats")
+def league_imported_history_stats(league_id: int):
+    """Bounded source-backed multi-season records, explicitly not all-time."""
+    from .league_history_stats import imported_history
+    with session_scope() as db:
+        league_or_404(db, league_id)
+        stats = imported_history(db, league_id, settings.mode)
+        return {"data": stats, "meta": meta([], archived=True, partial=True,
+                source="latente_postgresql_imports")}
+
+
 @app.get("/api/leagues/{league_id}/history")
 def league_history(league_id: int):
     """Resumen histórico solo a partir de temporadas verificadas en DB."""
