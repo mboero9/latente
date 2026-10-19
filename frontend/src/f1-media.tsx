@@ -84,9 +84,9 @@ export function F1TeamLogo({name}:{name:string}) {
  // Joins like McLaren / Mercedes are not a single constructor emblem.
  // Data providers use different sponsor/team suffixes for the same
  // current constructor. Match only these two unambiguous team families.
- const normalized=name.toLowerCase().trim().replace(/\\s+/g," ");
- const key=/\\bcadillac\\b/.test(normalized) ? "cadillac"
-   : /\\baston martin\\b/.test(normalized) ? "aston martin" : normalized;
+ const normalized=name.toLowerCase().trim().replace(/\s+/g," ");
+ const key=/\bcadillac\b/.test(normalized) ? "cadillac"
+   : /\baston martin\b/.test(normalized) ? "aston martin" : normalized;
  const filename=VERIFIED_LOGOS[key];
  const initials=name.split(/\s+/).slice(0,2).map(s=>s[0]).join("").toUpperCase();
  const colour=TEAM_COLOURS[key]||"#5e86a5";
