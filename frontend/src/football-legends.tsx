@@ -38,10 +38,6 @@ const TableMetric=({name,value,help}:{name:string;value:(p:Legend)=>string;help?
    {help&&<small class="legend-metric-help">{help}</small>}
   </th>{LEGENDS.map(p=><td key={p.id} class="legend-metric-value">{value(p)}</td>)}
  </tr>;
-const labels={
- "Messi":"Lionel Messi", "Maradona":"Diego Maradona",
- "C. Ronaldo":"Cristiano Ronaldo", "Pelé":"Pelé",
-};
 function LegendsSummary({compact}:{compact:boolean}) {
  return <section id="leyendas-historicas" class={compact?"legends-compare legends-compact":"legends-compare legends-full"}
    aria-label="Comparación histórica de Messi, Maradona, Cristiano Ronaldo y Pelé">
