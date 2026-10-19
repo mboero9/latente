@@ -50,6 +50,7 @@ import { AdPlacement } from "./ads";
 import { WorldScorersPage, WorldScorersSection } from "./world-scorers";
 import { editorialLeagueRank, isTopFlightLeague } from "./league-editorial";
 import { ClubHonours, NationalHonours } from "./historical-honours";
+import { FootballLegendsCompare } from "./football-legends";
 import { RugbyHomeTables } from "./rugby-home-tables";
 
 // Editorial ordering: Argentine football and CONMEBOL cups before all other
@@ -895,10 +896,12 @@ function FixturesView({
                 <div><span class="eyebrow">EL ARCHIVO DE LATENTE</span><h2>Históricos del fútbol</h2></div>
               </div>
               <nav class="home-historics-jumps" aria-label="Ir a una tabla histórica">
+                <a class="legends-nav-shortcut" href="#/legends">⚽ Messi · Maradona · Cristiano · Pelé ↗</a>
                 <button type="button" onClick={() => document.getElementById("goleadores-historicos")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Goleadores</button>
                 <button type="button" onClick={() => document.getElementById("copas-clubes")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Copas internacionales</button>
                 <button type="button" onClick={() => document.getElementById("copas-selecciones")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Selecciones</button>
               </nav>
+              <FootballLegendsCompare compact/>
               <WorldScorersSection/>
               <ClubHonours/>
               <NationalHonours/>
@@ -1613,6 +1616,7 @@ function App() {
       teams: "Clubes y equipos", match: "Resultado y estadísticas del partido",
       sport: "Resultados y estadísticas deportivas",
       "world-scorers": "Histórico: goleadores, asistencias, títulos y récords del fútbol",
+      legends: "Messi vs Maradona vs Cristiano Ronaldo vs Pelé | Estadísticas históricas",
       leagues: "Ligas y copas", tv: "Dónde ver deportes en vivo",
     };
     const subject = league?.name || (view === "sport" ? rawId.toUpperCase() : "Latente");
@@ -1917,6 +1921,8 @@ function App() {
             <BettingView />
           ) : view === "tv" ? (
             <WatchGuide />
+          ) : view === "legends" ? (
+            <FootballLegendsCompare />
           ) : view === "world-scorers" ? (
             <WorldScorersPage />
           ) : view === "leagues" ? (

@@ -4921,3 +4921,125 @@
   .league-history-medal{padding:10px;}
  }
 }
+
+
+/* Editorial legends comparison: prominent in the home-right historical
+   block, dedicated accessible desktop/mobile archive, no fabricated stats. */
+@layer components {
+ .legends-compare{display:grid;gap:15px;min-width:0;max-width:100%;margin:15px 0 24px;}
+ .legends-compact{border:1px solid var(--line);border-radius:14px;background:var(--surface);
+  padding:clamp(12px,2vw,18px);margin:8px 0 20px;}
+ .legends-heading{display:flex;justify-content:space-between;align-items:start;
+  gap:12px;flex-wrap:wrap;min-width:0;}
+ .legends-heading>div{display:grid;gap:5px;min-width:0;}
+ .legends-heading h2{font-size:clamp(1.12rem,2.1vw,1.53rem);margin:0;line-height:1.3;}
+ .legends-heading p{font-size:.81rem;color:var(--muted);margin:0;}
+ .legends-full-link,.legends-league-link,.legends-nav-shortcut{
+  display:inline-flex;gap:6px;align-items:center;width:fit-content;
+  color:var(--green);font-weight:800;font-size:.79rem;text-decoration:none;
+  padding:8px 11px;border:1px solid var(--line);background:var(--soft);
+  border-radius:9px;max-width:100%;}
+ .legends-full-link:hover,.legends-league-link:hover,.legends-nav-shortcut:hover{
+  text-decoration:underline;}
+ .legends-league-link{margin:10px 0 0;}
+ .legends-people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;min-width:0;}
+ .legends-compact .legends-people{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .legends-person{display:grid;gap:10px;min-width:0;padding:11px;
+  border:1px solid var(--line);background:var(--soft);border-radius:11px;}
+ .legend-face{display:flex;align-items:center;gap:10px;min-width:0;}
+ .legends-compact .legend-face{gap:8px;}
+ .legends-portrait{display:grid;place-items:center;overflow:hidden;
+  width:54px;height:67px;flex:0 0 54px;border-radius:9px;
+  border:1px solid var(--line);background:var(--surface);color:var(--green);}
+ .legends-compact .legends-portrait{width:51px;height:62px;flex-basis:51px;}
+ .legends-portrait-large{width:68px;height:83px;flex-basis:68px;}
+ .legends-portrait img{width:100%;height:100%;object-fit:cover;object-position:center 22%;
+  display:block;}
+ .legends-portrait-fallback{font-weight:900;font-size:1.05rem;}
+ .legend-face-copy{display:grid;align-content:center;gap:5px;min-width:0;}
+ .legend-face-copy strong{font-size:.87rem;line-height:1.25;overflow-wrap:anywhere;}
+ .legend-face-copy>span{display:inline-flex;align-items:center;gap:4px;min-width:0;
+  font-size:.72rem;line-height:1.2;color:var(--muted);white-space:normal;}
+ .legend-face-copy .historic-flags{flex:0 0 auto;}
+ .legend-face-copy small{font-size:.67rem;color:var(--muted);}
+ .legends-person-results{display:flex;gap:11px;flex-wrap:wrap;min-width:0;}
+ .legends-person-results>span{display:grid;gap:1px;min-width:0;}
+ .legends-person-results strong{font-size:1.2rem;line-height:1.15;
+  font-weight:900;font-variant-numeric:tabular-nums;color:var(--green);}
+ .legends-person-results small{font-size:.68rem;color:var(--muted);}
+ .legends-person-sub{font-size:.71rem;color:var(--muted);}
+ .legends-short-description{display:flex;flex-wrap:wrap;gap:7px;}
+ .legends-short-description span{padding:7px 9px;border:1px solid var(--line);
+  background:var(--soft);border-radius:7px;font-size:.7rem;font-weight:750;}
+ .legends-comparison-table-wrap{max-width:100%;min-width:0;overflow-x:auto;
+  overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+  border:1px solid var(--line);border-radius:11px;scrollbar-width:thin;}
+ .legends-comparison-table{border-collapse:separate;border-spacing:0;width:100%;
+  min-width:710px;font-size:.84rem;}
+ .legends-comparison-table th,.legends-comparison-table td{
+  padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle;}
+ .legends-comparison-table thead th{background:var(--soft);font-size:.77rem;
+  font-weight:850;text-align:center;}
+ .legends-comparison-table thead th:first-child{text-align:left;min-width:215px;}
+ .legends-comparison-table thead th:not(:first-child){min-width:121px;}
+ .legends-comparison-table thead th small{display:flex;align-items:center;
+  justify-content:center;gap:5px;font-weight:500;margin-top:4px;color:var(--muted);}
+ .legends-comparison-table tbody th[scope="row"]{text-align:left;font-weight:750;
+  background:var(--surface);min-width:215px;white-space:normal;}
+ .legend-metric-help{display:block;margin-top:3px;font-size:.67rem;
+  color:var(--muted);font-weight:400;line-height:1.4;}
+ .legends-comparison-table tbody tr:last-child td{border-bottom:0;}
+ .legends-comparison-table .legends-metric-group th{
+  background:var(--soft);font-size:.83rem;font-weight:900;
+  color:var(--green);text-align:left;white-space:normal;}
+ .legend-metric-value{text-align:center;font-weight:820;
+  font-variant-numeric:tabular-nums;line-height:1.4;}
+ .legends-swipe-tip{font-size:.72rem;color:var(--muted);margin:0;}
+ .legends-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+ .legends-person-detail{display:grid;align-content:start;gap:10px;min-width:0;padding:17px;}
+ .legends-person-detail .legend-face{margin-bottom:1px;}
+ .legends-person-detail h3{margin:5px 0 0;font-size:1.02rem;}
+ .legends-person-detail ul{display:grid;gap:7px;padding-left:19px;margin:0;
+  font-size:.8rem;line-height:1.5;}
+ .legends-clubs{font-size:.81rem;line-height:1.5;color:var(--muted);margin:0;}
+ .legends-caveat{font-size:.74rem;line-height:1.5;color:var(--muted);
+  margin:0;padding:9px;border:1px solid var(--line);border-radius:8px;}
+ .legend-photo-credit{font-size:.73rem;font-weight:730;color:var(--green);}
+ .legends-method{display:grid;gap:9px;border:1px solid var(--line);
+  border-radius:12px;padding:clamp(12px,2vw,20px);background:var(--surface);}
+ .legends-method h3{font-size:1.08rem;margin:0;}
+ .legends-method p{font-size:.82rem;color:var(--muted);line-height:1.6;margin:0;}
+ .legends-sources{display:flex;flex-wrap:wrap;column-gap:19px;row-gap:8px;}
+ .legends-sources a{font-size:.75rem;color:var(--green);font-weight:680;}
+ .legends-compare :is(a,button):focus-visible{outline:2px solid var(--green);outline-offset:3px;}
+}
+@layer responsive {
+ @media(max-width:900px){
+  .legends-full .legends-people{grid-template-columns:repeat(2,minmax(0,1fr));}
+ }
+ @media(max-width:640px){
+  .legends-compare{gap:12px;}
+  .legends-compact{padding:11px;}
+  .legends-compact .legends-people{gap:7px;}
+  .legends-compact .legends-person{gap:7px;padding:8px;}
+  .legends-compact .legend-face{flex-wrap:wrap;gap:6px;}
+  .legends-compact .legends-portrait{height:64px;width:52px;flex:0 0 52px;}
+  .legends-compact .legend-face-copy strong{font-size:.76rem;}
+  .legends-person-results strong{font-size:1.07rem;}
+  .legends-heading h2{font-size:1.08rem;}
+  .legends-detail-grid{grid-template-columns:minmax(0,1fr);}
+  .legends-full .legends-people{gap:8px;}
+  .legends-full .legends-person{padding:9px;}
+  .legends-full .legend-face{flex-wrap:wrap;gap:7px;}
+  .legends-portrait-large{width:60px;height:74px;flex-basis:60px;}
+  .legends-comparison-table{min-width:700px;}
+  .legends-short-description{gap:5px;}
+  .legends-short-description span{font-size:.65rem;}
+ }
+ @media(max-width:360px){
+  .legends-full .legends-people{grid-template-columns:minmax(0,1fr);}
+  .legends-compact .legends-person-results{gap:6px;}
+  .legends-compact .legends-short-description{display:none;}
+ }
+}
