@@ -86,6 +86,14 @@ export function ReferenceSportPage({slug}:{slug:string}) {
     {(isNba||isUS) && <ScoreboardPanel sport={slug} />}
     {isF1 && data?.available && <F1Content data={data as F1} tab={f1Tab} setTab={setF1Tab}/>}
     {isF1 && <F1DriverGallery/>}
+    {isF1 && <p class="updated f1-logo-credits">Logotipos de escuderías:
+      <a href="https://commons.wikimedia.org/wiki/File:Cadillac_Formula_1_Team_logo.png"
+       target="_blank" rel="noopener noreferrer">Cadillac · Wikimedia Commons (CC0)</a>
+      {" · "}
+      <a href="https://commons.wikimedia.org/wiki/File:Aston_Martin_F1_Team_logo_2024.jpg"
+       target="_blank" rel="noopener noreferrer">Aston Martin · Wikimedia Commons,
+        fuente YouGov, subido por TedNauru (CC BY 4.0)</a>.
+      Las marcas pertenecen a sus titulares.</p>}
     {isF1 && <F1Champions/>}
     {(isNba||isUS) && data?.available && <NBAContent data={data as NBA} sport={slug} sort={nbaSort} setSort={setNbaSort}/>}
     {isNba && <div class="panel sport-intro"><h2>Archivo NBA</h2>

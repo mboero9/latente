@@ -16,6 +16,7 @@ const VERIFIED_LOGOS: Record<string,string> = {
  "williams racing":"Williams F1 logo 2026.png",
  "audi":"Audif1.com logo17 (cropped).svg",
  "cadillac":"Cadillac Formula 1 Team logo.png",
+ "aston martin":"Aston Martin F1 Team logo 2024.jpg",
 
 };
 const EXTERNAL_VERIFIED_LOGOS:Record<string,string> = {
@@ -81,7 +82,11 @@ export function F1Portrait({name,photo}:{name:string;photo?:string|null}) {
 export function F1TeamLogo({name}:{name:string}) {
  const [bad,setBad]=useState(false);
  // Joins like McLaren / Mercedes are not a single constructor emblem.
- const key=name.toLowerCase().trim();
+ // Data providers use different sponsor/team suffixes for the same
+ // current constructor. Match only these two unambiguous team families.
+ const normalized=name.toLowerCase().trim().replace(/\s+/g," ");
+ const key=/\bcadillac\b/.test(normalized) ? "cadillac"
+   : /\baston martin\b/.test(normalized) ? "aston martin" : normalized;
  const filename=VERIFIED_LOGOS[key];
  const initials=name.split(/\s+/).slice(0,2).map(s=>s[0]).join("").toUpperCase();
  const colour=TEAM_COLOURS[key]||"#5e86a5";

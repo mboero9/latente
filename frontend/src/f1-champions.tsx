@@ -15,6 +15,66 @@ const DEMONYMS:Record<string,string>={
   "swedish":"Suecia","belgian":"Bélgica","south african":"Sudáfrica",
   "swiss":"Suiza","mexican":"México","japanese":"Japón",
 };
+type TitleLeader={name:string;nationality:string|null;titles:number;years:number[]};
+
+/** Count completed World Drivers' Championships from the existing 1950-2025
+ * archive, never from live driver standings or race victories.
+ * Different accents from historical providers refer to the same person.
+ */
+export function countF1DriverTitles(rows:Champion[]):TitleLeader[] {
+ const byDriver=new Map<string,TitleLeader>();
+ const seenYears=new Set<number>();
+ for(const row of rows) {
+  if(!row.name || !Number.isInteger(row.year) || seenYears.has(row.year)) continue;
+  seenYears.add(row.year);
+  const key=row.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+  const existing=byDriver.get(key);
+  if(existing){existing.titles++;existing.years.push(row.year);
+   if(!existing.nationality && row.nationality)existing.nationality=row.nationality;
+  } else byDriver.set(key,{name:row.name,nationality:row.nationality||null,
+   titles:1,years:[row.year]});
+ }
+ return Array.from(byDriver.values()).map(x=>({...x,years:x.years.sort((a,b)=>a-b)}))
+  .sort((a,b)=>b.titles-a.titles||a.name.localeCompare(b.name,"es"));
+}
+
+function F1TitleRanking({drivers,through}:{drivers:Champion[];through?:number}){
+ const [showAll,setShowAll]=useState(false);
+ const leaders=countF1DriverTitles(drivers);
+ const multiple=leaders.filter(item=>item.titles>=2);
+ const visible=showAll?leaders:multiple;
+ return <section class="f1-titles-ranking" aria-label="Pilotos con más títulos mundiales de Fórmula 1">
+  <div class="f1-titles-ranking-heading">
+   <h3>🏆 Pilotos con más campeonatos mundiales</h3>
+   <p>Ranking histórico de títulos de pilotos · 1950–{through||2025}.
+    Solo temporadas finalizadas, sin contar victorias en carreras como campeonatos.</p>
+  </div>
+  <div class="panel f1-title-table-wrap">
+   <table class="f1-title-table">
+    <thead><tr><th scope="col">#</th><th scope="col">Piloto y país</th>
+     <th scope="col">Títulos</th><th scope="col" class="f1-title-years-heading">Años campeón</th></tr></thead>
+    <tbody>{visible.map(item=>{
+     const country=DEMONYMS[item.nationality?.toLowerCase()||""]||item.nationality||"—";
+     const position=leaders.findIndex(x=>x.titles===item.titles)+1;
+     return <tr key={item.name}>
+      <td class="f1-title-position">{position}</td>
+      <th scope="row"><span class="f1-title-driver">{item.name}
+       <small><F1CountryFlag name={country}/>{country}</small></span></th>
+      <td class="f1-title-count">{item.titles}</td>
+      <td class="f1-title-years">{item.years.join(", ")}</td>
+     </tr>;
+    })}</tbody>
+   </table>
+  </div>
+  {leaders.length>multiple.length&&<button class="f1-more-champions" type="button"
+   aria-expanded={showAll} onClick={()=>setShowAll(!showAll)}>
+    {showAll?"Ver pilotos con dos o más títulos":`Ver todos los campeones (${leaders.length})`}
+   </button>}
+  <small class="updated">Fuente: archivo de campeones por temporada de Latente y resultados históricos F1.
+   La bandera corresponde a la nacionalidad deportiva del piloto.</small>
+ </section>;
+}
+
 export function F1Champions({compact=false}:{compact?:boolean}) {
  const [type,setType]=useState<"drivers"|"constructors">("drivers");
  const [all,setAll]=useState(false);
@@ -31,6 +91,7 @@ export function F1Champions({compact=false}:{compact?:boolean}) {
     <p>Campeones mundiales oficiales al finalizar cada temporada. El líder de
     la temporada actual no se presenta como campeón.</p></div>
   </div>
+  {!compact&&data?.available&&<F1TitleRanking drivers={data.drivers} through={data.through}/>}
   <div class="sports-tabs" role="group" aria-label="Tipo de campeonato histórico">
    <button class={type==="drivers"?"active":""} onClick={()=>{setType("drivers");setAll(false);}}>Pilotos</button>
    <button class={type==="constructors"?"active":""} onClick={()=>{setType("constructors");setAll(false);}}>Constructores</button>
