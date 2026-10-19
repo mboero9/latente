@@ -1,6 +1,10 @@
 // Bilingual presentation: Spanish content remains canonical, with explicit English
 // phrases and safe rules for dynamic UI strings. No paid translation API.
 import { EXTENDED_EN } from "./i18n-extended";
+import { EXTRA_EN } from "./i18n-en-more";
+import { PT_BR } from "./i18n-pt";
+import { SPORTS_EN, SPORTS_PT } from "./i18n-sports";
+export type Language = "es" | "en" | "pt";
 const dictionary: Record<string, string> = {
   "LATENTE.CFD - Clubes, Fútbol y Deportes": "LATENTE.CFD - Clubs, Football and Sports",
   "Dónde ver el partido": "Where to watch the match",
@@ -136,94 +140,143 @@ const dictionary: Record<string, string> = {
   "Incidencia": "Event",
   "Último dato": "Last update",
   ...EXTENDED_EN,
+  ...EXTRA_EN,
+  ...SPORTS_EN,
 };
-// Brand copyright refers to the Latente website, not ownership of third-party club marks.
+// Keep Spanish as source of truth so switching languages never translates an
+// already-translated DOM string (which used to break on EN → ES → EN).
+const portugueseCatalogue: Record<string,string> = { ...PT_BR, ...SPORTS_PT };
 const originals = new WeakMap<Text, { original: string; translated: string }>();
-const attributeOriginals = new WeakMap<Element, Map<string,string>>();
-export function translateText(value: string): string {
-  const trimmed=value.trim();
+const attributeOriginals = new WeakMap<Element, Map<string,{original:string;translated:string}>>();
+const rules: Record<Exclude<Language,"es">, Array<[RegExp,string]>> = {
+  en: [
+    [/(\\d+) partidos\\b/g,"$1 matches"],
+    [/(\\d+) torneos\\b/g,"$1 tournaments"],
+    [/(\\d+) competiciones\\b/g,"$1 competitions"],
+    [/(\\d+) goles\\b/g,"$1 goals"],
+    [/(\\d+) más\\b/g,"$1 more"],
+    [/^Página (\\d+)$/,"Page $1"],
+    [/^Temporada (\\d+)$/,"Season $1"],
+    [/^Edición (\\d+)$/,"Edition $1"],
+    [/^Clubes participantes · Edición /,"Participating clubs · Season "],
+    [/^Resultados y próximos partidos/,"Results and upcoming fixtures"],
+    [/^Posiciones oficiales · /,"Official standings · "],
+    [/^Fuente: /,"Source: "],
+    [/^Última importación: /,"Last import: "],
+    [/^Último dato: /,"Last update: "],
+    [/^Última consulta: /,"Last request: "],
+    [/^Última captura previa: /,"Last pre-match snapshot: "],
+    [/^Actualizado: /,"Updated: "],
+    [/^Importación pendiente\\./,"Import pending."],
+    [/^Cuota decimal · /,"Decimal odds · "],
+    [/^Local · 1 · cuota /,"Home · 1 · odds "],
+    [/^Empate · X · cuota /,"Draw · X · odds "],
+    [/^Visitante · 2 · cuota /,"Away · 2 · odds "],
+    [/^M(\\d+) · /,"R$1 · "],
+    [/^Partidos reales disponibles: /,"Available verified matches: "],
+    [/ · fechas consultadas: /," · dates checked: "],
+    [/^La importación gratuita se completa progresivamente\\./,"Free-tier imports are completed progressively."],
+    [/^Sin tabla oficial sincronizada /,"No official standings synchronized "],
+    [/^Esperando datos del proveedor/,"Waiting for provider data"],
+    [/^Ver información de cuotas/,"View odds information"],
+    [/^Catálogo temporalmente no disponible: /,"Catalogue temporarily unavailable: "],
+    [/^No hay partidos finalizados disponibles/,"No completed matches available"],
+    [/^No hay partidos programados disponibles/,"No scheduled matches available"],
+    [/^La cobertura depende de /,"Coverage depends on "],
+    [/^Última actualización /,"Last updated "],
+    [/^Datos importados, cobertura según competición/,"Imported data, coverage varies by competition"],
+    [/^Archivo parcial; no es un historial completo/,"Partial archive; not a complete history"],
+    [/^Cuota /,"Odds "]
+  ],
+  pt: [
+    [/(\\d+) partidos\\b/g,"$1 jogos"],
+    [/(\\d+) torneos\\b/g,"$1 torneios"],
+    [/(\\d+) competiciones\\b/g,"$1 competições"],
+    [/(\\d+) goles\\b/g,"$1 gols"],
+    [/(\\d+) más\\b/g,"$1 a mais"],
+    [/^Página (\\d+)$/,"Página $1"],
+    [/^Temporada (\\d+)$/,"Temporada $1"],
+    [/^Edición (\\d+)$/,"Edição $1"],
+    [/^Clubes participantes · Edición /,"Clubes participantes · Edição "],
+    [/^Resultados y próximos partidos/,"Resultados e próximos jogos"],
+    [/^Posiciones oficiales · /,"Classificação oficial · "],
+    [/^Fuente: /,"Fonte: "],
+    [/^Última importación: /,"Última importação: "],
+    [/^Último dato: /,"Última atualização: "],
+    [/^Última consulta: /,"Última consulta: "],
+    [/^Última captura previa: /,"Último registro pré-jogo: "],
+    [/^Actualizado: /,"Atualizado: "],
+    [/^Importación pendiente\\./,"Importação pendente."],
+    [/^Cuota decimal · /,"Cotação decimal · "],
+    [/^Local · 1 · cuota /,"Mandante · 1 · cotação "],
+    [/^Empate · X · cuota /,"Empate · X · cotação "],
+    [/^Visitante · 2 · cuota /,"Visitante · 2 · cotação "],
+    [/^M(\\d+) · /,"R$1 · "],
+    [/^Partidos reales disponibles: /,"Jogos reais disponíveis: "],
+    [/ · fechas consultadas: /," · datas consultadas: "],
+    [/^La importación gratuita se completa progresivamente\\./,"A importação gratuita é concluída progressivamente."],
+    [/^Sin tabla oficial sincronizada /,"Sem classificação oficial sincronizada "],
+    [/^Esperando datos del proveedor/,"Aguardando dados do fornecedor"],
+    [/^Ver información de cuotas/,"Ver informações sobre cotações"],
+    [/^Catálogo temporalmente no disponible: /,"Catálogo temporariamente indisponível: "],
+    [/^No hay partidos finalizados disponibles/,"Não há jogos encerrados disponíveis"],
+    [/^No hay partidos programados disponibles/,"Não há jogos programados disponíveis"],
+    [/^La cobertura depende de /,"A cobertura depende de "],
+    [/^Última actualización /,"Última atualização "],
+    [/^Datos importados, cobertura según competición/,"Dados importados, cobertura varia por competição"],
+    [/^Archivo parcial; no es un historial completo/,"Arquivo parcial; não é um histórico completo"],
+    [/^Cuota /,"Cotação "]
+  ]
+};
+export function translateText(value: string, language: Language = "en"): string {
+  if (language === "es") return value;
+  const trimmed = value.trim();
   if (!trimmed) return value;
-  let translation=dictionary[trimmed];
-  if (!translation) {
-    translation=trimmed
-      .replace(/(\d+) partidos\b/g, "$1 matches")
-      .replace(/(\d+) torneos\b/g, "$1 tournaments")
-      .replace(/(\d+) competiciones\b/g, "$1 competitions")
-      .replace(/(\d+) goles\b/g, "$1 goals")
-      .replace(/(\d+) más\b/g, "$1 more")
-      .replace(/^Página (\d+)$/, "Page $1")
-      .replace(/^Temporada (\d+)$/, "Season $1")
-      .replace(/^Edición (\d+)$/, "Edition $1")
-      .replace(/^Clubes participantes · Edición /, "Participating clubs · Season ")
-      .replace(/^Resultados y próximos partidos/, "Results and upcoming fixtures")
-      .replace(/^Posiciones oficiales · /, "Official standings · ")
-      .replace(/^Fuente: /, "Source: ")
-      .replace(/^Última importación: /, "Last import: ")
-      .replace(/^Último dato: /, "Last update: ")
-      .replace(/^Última consulta: /, "Last request: ")
-      .replace(/^Última captura previa: /, "Last pre-match snapshot: ")
-      .replace(/^Actualizado: /, "Updated: ")
-      .replace(/^Importación pendiente\./, "Import pending.")
-      .replace(/^Cuota decimal · /, "Decimal odds · ")
-      .replace(/^Local · 1 · cuota /, "Home · 1 · odds ")
-      .replace(/^Empate · X · cuota /, "Draw · X · odds ")
-      .replace(/^Visitante · 2 · cuota /, "Away · 2 · odds ")
-      .replace(/^M(\d+) · /, "R$1 · ")
-      .replace(/^Partidos reales disponibles: /, "Available verified matches: ")
-      .replace(/ · fechas consultadas: /, " · dates checked: ")
-      .replace(/^La importación gratuita se completa progresivamente\./,
-        "Free-tier imports are completed progressively.")
-      .replace(/^Sin tabla oficial sincronizada /, "No official standings synchronized ")
-      .replace(/^Esperando datos del proveedor/, "Waiting for provider data")
-      .replace(/^Ver información de cuotas/, "View odds information")
-      .replace(/^Catálogo temporalmente no disponible: /, "Catalogue temporarily unavailable: ")
-      .replace(/^No hay partidos finalizados disponibles/, "No completed matches available")
-      .replace(/^No hay partidos programados disponibles/, "No scheduled matches available")
-      .replace(/^La cobertura depende de /, "Coverage depends on ")
-      .replace(/^Última actualización /, "Last updated ")
-      .replace(/^Datos importados, cobertura según competición/,
-        "Imported data, coverage varies by competition")
-      .replace(/^Archivo parcial; no es un historial completo/,
-        "Partial archive; not a complete history")
-      .replace(/^Cuota /, "Odds ");
+  const catalogue = language === "pt" ? portugueseCatalogue : dictionary;
+  let translated = catalogue[trimmed];
+  if (translated === undefined) {
+    translated = trimmed;
+    for (const [pattern, replacement] of rules[language]) {
+      translated = translated.replace(pattern, replacement);
+    }
   }
-  return value.replace(trimmed,translation);
+  return value.replace(trimmed, translated);
 }
-export function localizePage(language: "es" | "en") {
-  document.documentElement.lang=language;
-  const root=document.getElementById("app") || document.body;
-  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-  let node:Node|null;
-  while((node=walker.nextNode())) {
-    const txt=node as Text;
-    if(!txt.parentElement ||
-        ["SCRIPT","STYLE","TEXTAREA","CODE","PRE"].includes(txt.parentElement.tagName) ||
-        txt.parentElement.closest('[data-no-translate], [translate="no"]')) continue;
-    const previous=originals.get(txt);
-    const original=previous && txt.data===previous.translated ? previous.original : txt.data;
-    const desired=language==="en"?translateText(original):original;
-    if(txt.data!==desired)txt.data=desired;
-    originals.set(txt,{original,translated:desired});
+export function localizePage(language: Language) {
+  document.documentElement.lang = language === "pt" ? "pt-BR" : language;
+  const root = document.getElementById("app") || document.body;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let node: Node | null;
+  while ((node = walker.nextNode())) {
+    const txt = node as Text;
+    if (!txt.parentElement ||
+      ["SCRIPT","STYLE","TEXTAREA","CODE","PRE"].includes(txt.parentElement.tagName) ||
+      txt.parentElement.closest('[data-no-translate], [translate="no"]')) continue;
+    const previous = originals.get(txt);
+    const original = previous && (txt.data === previous.translated || txt.data === previous.original)
+      ? previous.original : txt.data;
+    const desired = translateText(original, language);
+    if (txt.data !== desired) txt.data = desired;
+    originals.set(txt, {original, translated: desired});
   }
   root.querySelectorAll(
     "[placeholder],[aria-label],[title],[aria-description],[data-tooltip],img[alt]"
-  ).forEach(el=>{
-    for(const attr of ["placeholder","aria-label","title","aria-description","data-tooltip","alt"]) {
-      const current=el.getAttribute(attr);
-      if(current==null||current==="")continue;
-      let history=attributeOriginals.get(el);
-      if(!history){history=new Map();attributeOriginals.set(el,history);}
-      const old=history.get(attr);
-      const expected=old ? translateText(old) : "";
-      // If UI updated its label, treat the new string as the canonical Spanish.
-      const original=old && (current===expected||current===old)?old:current;
-      history.set(attr,original);
-      const value=language==="en"?translateText(original):original;
-      if(current!==value)el.setAttribute(attr,value);
+  ).forEach(el => {
+    for (const attr of ["placeholder","aria-label","title","aria-description","data-tooltip","alt"]) {
+      const current = el.getAttribute(attr);
+      if (current == null || current === "") continue;
+      let history = attributeOriginals.get(el);
+      if (!history) { history = new Map(); attributeOriginals.set(el, history); }
+      const old = history.get(attr);
+      const original = old && (current === old.translated || current === old.original)
+        ? old.original : current;
+      const desired = translateText(original, language);
+      if (current !== desired) el.setAttribute(attr, desired);
+      history.set(attr, { original, translated: desired });
     }
   });
 }
-export function observeLanguage(language: "es" | "en") {
+export function observeLanguage(language: Language) {
   localizePage(language);
   const root = document.getElementById("app") || document.body;
   let working = false;
@@ -232,7 +285,10 @@ export function observeLanguage(language: "es" | "en") {
     working = true;
     observer.disconnect();
     try { localizePage(language); }
-    finally { observer.observe(root, { subtree: true, childList: true, characterData: true }); working = false; }
+    finally {
+      observer.observe(root, { subtree: true, childList: true, characterData: true });
+      working = false;
+    }
   });
   observer.observe(root, { subtree: true, childList: true, characterData: true });
   return () => observer.disconnect();

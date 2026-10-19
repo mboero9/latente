@@ -4711,3 +4711,5 @@
   .match-youtube-player {max-width:280px;}
  }
 }
+
+@layer components { .header-actions .language-toggle { min-width: 79px; max-width: 110px; appearance: auto; font-size: .79rem; } @media(max-width: 600px) { .header-actions .language-toggle { min-width: 68px; padding: 6px 3px; } } }
