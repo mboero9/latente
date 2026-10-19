@@ -6,6 +6,7 @@ import { ExtendedChampions, ExtendedSchedule } from "./extended-sports";
 import { WatchGuide } from "./watch-guide";
 import { RugbyCompetitions } from "./rugby-competitions";
 import { ReferenceSportPage } from "./reference-sports";
+import { IndividualSportPage } from "./individual-sports";
 import { RugbyHub } from "./rugby-hub";
 import { TeamMark } from "./team-mark";
 import { leagueHonours } from "./league-honours";
@@ -21,9 +22,11 @@ export const sports = [
   { slug: "handball", name: "Handball", emoji: "🤾" },
   { slug: "volleyball", name: "Vóley", emoji: "🏐" },
   { slug: "f1", name: "Fórmula 1", emoji: "🏎️" },
+  { slug: "tennis", name: "Tenis", emoji: "🎾" },
+  { slug: "cricket", name: "Cricket", emoji: "🏏" },
+  { slug: "golf", name: "Golf", emoji: "⛳" },
   { slug: "nfl", name: "NFL", emoji: "🏈" },
   { slug: "rugby", name: "Rugby", emoji: "🏉" },
-  { slug: "cricket", name: "Cricket", emoji: "🏏" },
 ] as const;
 /** Consultas oficiales: no se conoce la señal del partido individual. */
 type SportStatus = { name: string; configured: boolean; note: string };
@@ -55,7 +58,7 @@ export function SportPage({ slug }: { slug: string }) {
   const {result, loading, error, retry} = useApi<{
     matches: OtherGame[]; dates_checked: string[]; snapshot_count: number;
     period: {from:string;to:string};
-  }>(sport && !["f1", "nba", "cricket", "mlb", "nhl", "nfl", "wnba"].includes(slug) ? `/api/sports/${sport.slug}/overview` : null, 120000);
+  }>(sport && !["f1", "nba", "cricket", "mlb", "nhl", "nfl", "wnba", "tennis", "golf"].includes(slug) ? `/api/sports/${sport.slug}/overview` : null, 120000);
   const all = result?.data.matches || [];
   // Only imported fixtures, scoped to the explicitly chosen country/league.
   // A federation link alone never becomes a fake schedule or league table.
@@ -118,6 +121,7 @@ export function SportPage({ slug }: { slug: string }) {
     onCountry={setCountry} league={competition} onLeague={setCompetition}
     competitions={competitions} loading={catalogLoading} numberOfGames={filtered.length}/> : null;
   if (!sport) return <p>Deporte no disponible.</p>;
+  if (slug === "tennis" || slug === "golf") return <IndividualSportPage key={slug} slug={slug}/>;
   if (slug === "rugby") return <RugbyHub />;
   if (["f1", "nba", "wnba", "mlb", "nhl", "nfl", "cricket"].includes(slug)) return <ReferenceSportPage slug={slug} />;
   return <section class="sport-landing">

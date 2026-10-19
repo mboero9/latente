@@ -18,6 +18,9 @@ export const HISTORIC_COUNTRIES: Record<string,string> = {
   "Irlanda del Norte": "gb-nir", "Hungría": "hu",
   "Austria": "at", "Checoslovaquia": "cz",
   "Estados Unidos de América": "us", "Sudáfrica": "za",
+  "Australia": "au", "Canadá": "ca", "Rusia": "ru", "Serbia": "rs",
+  "Noruega": "no", "Corea del Sur": "kr", "Reino Unido": "gb",
+  "China": "cn", "Mónaco": "mc", "Suiza": "ch", "Bermudas": "bm",
 };
 export function HistoricFlag({ country, compact = false }: {
   country: string; compact?: boolean;

@@ -22,8 +22,10 @@ def test_header_reorders_without_changing_other_sports_catalog():
     slugs=[word for word in priority.replace('"',"").replace("\n","").split(",") if word.strip()]
     slugs=[s.strip() for s in slugs]
     assert slugs[:2]==["nba","f1"]
-    assert sorted(slugs)==sorted(["nba","f1","cricket","nfl","rugby","mlb",
+    assert sorted(slugs)==sorted(["nba","f1","golf","tennis","cricket","nfl","rugby","mlb",
                                   "nhl","wnba","basketball","volleyball","handball"])
+    tennis=slugs.index("tennis")
+    assert slugs[tennis:tennis+3]==["tennis","cricket","volleyball"]
     assert 'sports.map(' not in opening
     assert 'export const sports = [' in sports
     # Do not move the existing desktop/mobile F1 home cards.
