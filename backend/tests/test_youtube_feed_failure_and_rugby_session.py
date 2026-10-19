@@ -26,6 +26,19 @@ def test_strict_feed_rejects_http200_xml_without_real_channel_identity():
         parse_feed(feed("UC"+"b"*22),CHANNEL,strict=True)
     assert parse_feed(feed(),CHANNEL,strict=True)[0]["video_id"]=="dQw4w9WgXcQ"
 
+def test_atom_accepts_exact_channel_without_uc_prefix_but_no_other_identity():
+    # Actual production RSS returned 'SZbXT...' for 'UCSZbXT...':
+    # the Atom channelId was missing exactly the standard UC prefix.
+    bare=CHANNEL[2:]
+    assert len(bare)==22
+    assert parse_feed(feed(bare),CHANNEL,strict=True)[0]["video_id"]=="dQw4w9WgXcQ"
+    # Wrong channel with the same length must still be rejected.
+    with pytest.raises(ValueError,match="youtube_feed_invalid"):
+        parse_feed(feed("b"*22),CHANNEL,strict=True)
+    with pytest.raises(ValueError,match="youtube_feed_invalid"):
+        parse_feed(feed(""),CHANNEL,strict=True)
+
+
 def test_alternate_official_atom_endpoint_only_after_invalid_primary(monkeypatch):
     import app.youtube_highlights as yt
     class Response:
