@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "account": "304-553-2429",
+  "campaign_id": "24369630170",
+  "campaign_status": "PAUSED",
+  "daily_budget_ars": 1000,
+  "readiness": "NOT_APPROVED_NO_ADS_SUBMITTED",
+  "not_before": "Google Ads policy approval + advertiser verification + true conversion tracking",
+  "original_campaign": "24346846761",
+  "policy_blockers": [
+    "Circumventing systems",
+    "Compromised site"
+  ],
+  "landing_page": "https://latente.cfd/",
+  "language": "es",
+  "geo": "AR",
+  "rsa_drafts": [
+    {
+      "id": "202813398642",
+      "name": "Fútbol argentino",
+      "path1": "futbol",
+      "path2": "argentina",
+      "headlines": [
+        "El fútbol no espera",
+        "Resultados en Latente",
+        "Fútbol argentino al día",
+        "Partidos, tablas y goles",
+        "Seguí la fecha en Latente",
+        "Fixture y estadísticas",
+        "Tu club, todas las fechas",
+        "Marcadores y posiciones",
+        "Liga Profesional y más",
+        "Tu pasión, en Latente"
+      ],
+      "descriptions": [
+        "Seguí partidos, tablas, goleadores y estadísticas del fútbol argentino en Latente.",
+        "Consultá el fixture de tu equipo y los resultados según la cobertura disponible.",
+        "Todo el fútbol que te interesa, con marcadores y posiciones en un mismo lugar."
+      ],
+      "status": "PAUSED",
+      "final_url": "https://latente.cfd/"
+    },
+    {
+      "id": "199975077966",
+      "name": "CONMEBOL y copas",
+      "path1": "copas",
+      "path2": "conmebol",
+      "headlines": [
+        "Pasión por la Libertadores",
+        "Sudamericana en Latente",
+        "Copas y fútbol del continente",
+        "Seguí a tu club en las copas",
+        "Resultados de las copas",
+        "Cruces, tablas y partidos",
+        "El fútbol no se detiene",
+        "Copas CONMEBOL y más",
+        "Partidos que importan",
+        "Latente vive las copas"
+      ],
+      "descriptions": [
+        "Seguí los cruces, marcadores y tablas de Libertadores y Sudamericana.",
+        "Consultá la actualidad de las copas y los partidos de tu equipo desde Latente.",
+        "Resultados y estadísticas sujetos a la cobertura de cada competición."
+      ],
+      "status": "PAUSED",
+      "final_url": "https://latente.cfd/"
+    },
+    {
+      "id": "199982721574",
+      "name": "Europa",
+      "path1": "ligas",
+      "path2": "europa",
+      "headlines": [
+        "Europa juega en Latente",
+        "Premier League y La Liga",
+        "La Champions, en un lugar",
+        "Resultados del fútbol europeo",
+        "Seguimiento de partidos",
+        "Tablas y goleadores",
+        "El fútbol se vive acá",
+        "Tu liga europea favorita",
+        "Las ligas que seguís",
+        "Latente: fútbol del mundo"
+      ],
+      "descriptions": [
+        "Premier, La Liga, Champions y más: resultados, tablas y próximos partidos.",
+        "Seguí tus clubes europeos con marcadores y estadísticas en Latente.",
+        "Consultá la programación y los resultados según la cobertura del proveedor."
+      ],
+      "status": "PAUSED",
+      "final_url": "https://latente.cfd/"
+    },
+    {
+      "id": "202278683498",
+      "name": "NBA F1 y deportes",
+      "path1": "deportes",
+      "path2": "resultados",
+      "headlines": [
+        "Mucho más que fútbol",
+        "NBA, F1 y rugby en Latente",
+        "La pasión no tiene liga",
+        "Marcadores y calendarios",
+        "Deportes para seguir",
+        "Seguí la NBA en Latente",
+        "Fórmula 1 y más deportes",
+        "NFL y rugby en Latente",
+        "Un sitio. Muchos deportes.",
+        "El deporte, en Latente"
+      ],
+      "descriptions": [
+        "Consultá resultados, calendarios y posiciones de NBA, Fórmula 1 y más.",
+        "Seguí tus deportes favoritos con información según la cobertura disponible.",
+        "Fútbol, básquet, automovilismo, rugby y otros deportes en un solo lugar."
+      ],
+      "status": "PAUSED",
+      "final_url": "https://latente.cfd/"
+    }
+  ],
+  "notes": [
+    "Offline creative drafts only. Do not submit these ads or enable the campaign until the original rejection is properly resolved.",
+    "No guarantee of approval, placement or profit. Ads are only traffic acquisition; income requires genuine AdSense/sponsor/affiliate revenue.",
+    "Conversion action Vista de página remains a primary Google Ads goal as last checked. Must be changed in Google Ads UI.",
+    "No cloaking, alternate domains or destination variations to evade Google Ads policy enforcement."
+  ]
+}
