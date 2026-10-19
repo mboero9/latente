@@ -365,7 +365,6 @@ export const PT_BR: Record<string, string> = {
   "MLB · Béisbol": "MLB · Beisebol",
   "No hay encuentros para esta fecha": "Não há jogos nesta data",
   "Deporte no disponible.": "Esporte indisponível.",
-  "Partidos de hoy": "Jogos de hoje",
   "Cargando partidos del archivo…": "Carregando jogos do arquivo…",
   "Estado no informado": "Status não informado",
   "Equipos encontrados (": "Equipes encontradas (",
