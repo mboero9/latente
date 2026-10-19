@@ -1339,7 +1339,6 @@ function TeamView({ id, tz }: { id: number; tz: string }) {
                 <h1>{t.name}</h1>
               </div>
             </div>
-            <MatchMediaTabs key={m.id} match={m}/>
             <div class="team-facts">
               <div>
                 <span>Fundación</span>
@@ -1477,6 +1476,7 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
               <a class="watch-detail-link" href={link(`/watch/${m.id}`)}>📺 Dónde ver · Plataformas oficiales</a>
               <Updated meta={result.meta} />
             </article>
+            <MatchMediaTabs key={m.id} match={m}/>
             <div class="team-facts">
               <div>
                 <span>Estadio</span>
