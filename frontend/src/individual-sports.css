@@ -1,0 +1,78 @@
+/* Scoped to the new pages: preserve all existing F1 and sport presentation. */
+@layer components {
+ .individual-sport{min-width:0;max-width:100%;}
+ .individual-sport .view-heading h1{display:flex;align-items:center;gap:10px;}
+ .individual-related-sports{display:flex;flex-wrap:wrap;gap:8px;}
+ .individual-related-sports a{display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:9px 13px;border:1px solid var(--line);border-radius:9px;
+  background:var(--surface);color:var(--text);font-size:.83rem;text-decoration:none;}
+ .individual-related-sports a[aria-current="page"]{color:var(--green);background:var(--soft);font-weight:800;}
+ .individual-event-highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+ .individual-event-highlights .sport-intro{margin:0;min-width:0;}
+ .individual-event-highlights h2{font-size:1.05rem;overflow-wrap:anywhere;}
+ .individual-tabs{display:flex;flex-wrap:wrap;gap:7px;}
+ .individual-tabs button{min-height:44px;white-space:normal;}
+ .individual-section-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+ .individual-section-heading h2,.individual-section-heading p{margin:0;}
+ .individual-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;}
+ .individual-controls label{display:grid;gap:6px;font-size:.78rem;color:var(--muted);min-width:0;}
+ .individual-controls .individual-search{flex:1 1 220px;}
+ .individual-controls input,.individual-controls select{width:100%;min-width:0;min-height:44px;
+  border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:var(--surface);
+  color:var(--text);font:inherit;font-size:.87rem;}
+ .individual-player-link{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;}
+ .individual-player-link:hover,.individual-player-copy>a:hover{text-decoration:underline;}
+ .individual-portrait{display:grid;place-items:center;flex:0 0 46px;width:46px;height:54px;
+  border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--soft);color:var(--green);font-weight:800;}
+ .individual-portrait img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;}
+ .individual-country{display:inline-flex;gap:6px;align-items:center;min-width:0;white-space:normal;font-size:.8rem;}
+ .individual-desktop-ranking{width:100%;max-width:100%;overflow-x:auto;}
+ .individual-desktop-ranking table{min-width:650px;width:100%;font-variant-numeric:tabular-nums;}
+ .individual-desktop-ranking td,.individual-desktop-ranking th{vertical-align:middle;}
+ .individual-desktop-ranking td:not(:nth-child(3)){white-space:nowrap;}
+ .individual-mobile-ranking{display:none;}
+ .individual-source-links{display:flex;gap:10px;flex-wrap:wrap;}
+ .individual-tournament-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+ .individual-tournament{min-width:0;display:flex;flex-direction:column;gap:11px;padding:16px;}
+ .individual-tournament h3{margin:0;font-size:1.04rem;line-height:1.35;overflow-wrap:anywhere;}
+ .individual-tournament-tags{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px;}
+ .individual-event-status{padding:4px 7px;border-radius:6px;font-size:.68rem;background:var(--soft);color:var(--muted);}
+ .individual-event-status--scheduled,.individual-event-status--in-progress{color:var(--green);font-weight:750;}
+ .individual-event-dates{font-size:.8rem;color:var(--muted);margin:0;line-height:1.5;}
+ .individual-tournament details{margin-top:auto;border-top:1px solid var(--line);}
+ .individual-tournament summary{display:flex;justify-content:space-between;align-items:center;gap:8px;
+  min-height:44px;padding:9px 0;cursor:pointer;font-size:.82rem;font-weight:750;color:var(--green);list-style:none;}
+ .individual-tournament summary::-webkit-details-marker{display:none;}
+ .individual-tournament details[open] summary span{transform:rotate(45deg);}
+ .individual-event-details{display:grid;gap:8px;padding:4px 0;}
+ .individual-event-details p{font-size:.78rem;margin:0;color:var(--muted);line-height:1.5;}
+ .individual-data-note{padding:14px 16px;font-size:.8rem;line-height:1.55;}
+ .individual-data-note p{margin:6px 0 0;color:var(--muted);}
+ .individual-sport :is(a,button,input,select,summary):focus-visible{outline:2px solid var(--green);outline-offset:3px;}
+ @media(max-width:760px){
+  .individual-desktop-ranking{display:none;}
+  .individual-mobile-ranking{display:grid;gap:8px;min-width:0;}
+  .individual-mobile-row{display:grid;grid-template-columns:22px 42px minmax(0,1fr) auto;
+   align-items:center;gap:9px;padding:12px 10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;}
+  .individual-mobile-row .individual-portrait{width:42px;height:52px;}
+  .individual-rank{font-size:.88rem;font-weight:850;color:var(--muted);text-align:center;}
+  .individual-player-copy{display:grid;gap:5px;min-width:0;}
+  .individual-player-copy>a{font-size:.84rem;font-weight:800;line-height:1.3;overflow-wrap:anywhere;color:var(--text);text-decoration:none;}
+  .individual-player-copy small,.individual-player-copy .individual-country{font-size:.69rem;color:var(--muted);}
+  .individual-player-metric{display:grid;gap:4px;text-align:right;max-width:87px;font-variant-numeric:tabular-nums;}
+  .individual-player-metric strong{font-size:1rem;color:var(--green);}
+  .individual-player-metric small{font-size:.64rem;color:var(--muted);}
+ }
+ @media(max-width:560px){
+  .individual-event-highlights,.individual-tournament-grid{grid-template-columns:minmax(0,1fr);}
+  .individual-controls>label{flex:1 1 100%;}
+  .individual-tabs button{flex:1 1 calc(50% - 7px);}
+  .individual-source-links{display:grid;gap:7px;}
+ }
+ @media(max-width:360px){
+  .individual-mobile-row{grid-template-columns:19px 35px minmax(0,1fr) 65px;gap:6px;padding:10px 7px;}
+  .individual-mobile-row .individual-portrait{width:35px;height:46px;}
+  .individual-player-copy>a{font-size:.77rem;}
+  .individual-player-metric strong{font-size:.89rem;}
+ }
+}

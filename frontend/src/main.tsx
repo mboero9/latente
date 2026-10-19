@@ -44,8 +44,8 @@ import { SportNavLogo } from "./sport-nav-logo";
 // Only the HEADER order changes. Keep the sport catalog and its routes intact.
 // Editorial prominence is not claimed to be a measured global audience ranking.
 const SPORT_NAV_ORDER: string[] = [
-  "nba", "f1", "cricket", "nfl", "rugby", "mlb", "nhl",
-  "wnba", "basketball", "volleyball", "handball",
+  "nba", "f1", "golf", "nfl", "rugby", "mlb", "nhl",
+  "wnba", "basketball", "tennis", "cricket", "volleyball", "handball",
 ];
 import { AdPlacement } from "./ads";
 import { WorldScorersPage, WorldScorersSection } from "./world-scorers";
