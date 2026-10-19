@@ -4816,3 +4816,49 @@
     .match-row .match-more {width:36px;height:44px;}
   }
 }
+
+/* F1 all-time World Drivers' Championship totals, sourced from the complete
+   1950–2025 archive. Flags and title counts stay readable on phones. */
+@layer components {
+ .f1-titles-ranking{display:grid;gap:11px;margin:15px 0 26px;min-width:0;}
+ .f1-titles-ranking-heading{display:grid;gap:4px;min-width:0;}
+ .f1-titles-ranking-heading h3{font-size:clamp(1.03rem,2.6vw,1.36rem);margin:0;}
+ .f1-titles-ranking-heading p{color:var(--muted);font-size:.81rem;line-height:1.5;margin:0;}
+ .f1-title-table-wrap{width:100%;min-width:0;max-width:100%;overflow:hidden;padding:0;}
+ .f1-title-table{width:100%;border-collapse:collapse;font-size:.85rem;}
+ .f1-title-table th,.f1-title-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;}
+ .f1-title-table thead th{font-weight:800;color:var(--muted);font-size:.75rem;text-align:left;background:var(--soft);}
+ .f1-title-table tbody tr:last-child th,.f1-title-table tbody tr:last-child td{border-bottom:0;}
+ .f1-title-table th[scope="row"]{font-weight:760;text-align:left;}
+ .f1-title-position{color:var(--muted);font-weight:760;font-variant-numeric:tabular-nums;width:32px;}
+ .f1-title-driver{display:grid;gap:3px;min-width:0;}
+ .f1-title-driver small{display:inline-flex;align-items:center;gap:6px;font-weight:500;
+  font-size:.73rem;color:var(--muted);}
+ .f1-title-driver .f1-flag{width:25px;height:18px;object-fit:cover;flex:0 0 25px;border-radius:2px;}
+ .f1-title-count{font-size:1.2rem;font-weight:850;color:var(--green);
+  text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;}
+ .f1-title-table thead th:nth-child(3){text-align:center;}
+ .f1-title-years{font-size:.76rem;color:var(--muted);line-height:1.45;}
+ .f1-titles-ranking .f1-more-champions{justify-self:start;margin:0;}
+ .f1-titles-ranking>.updated{margin:0;font-size:.72rem;}
+ .f1-team-logo img{object-fit:contain;}
+}
+@layer responsive {
+ @media(max-width:760px){
+  .f1-title-table th,.f1-title-table td{padding:9px 7px;}
+  .f1-title-table{font-size:.78rem;table-layout:fixed;}
+  .f1-title-table thead th:first-child{width:29px;}
+  .f1-title-table thead th:nth-child(2){width:auto;}
+  .f1-title-table thead th:nth-child(3){width:61px;}
+  .f1-title-years-heading,.f1-title-years{display:none;}
+  .f1-title-count{font-size:1.14rem;}
+  .f1-title-driver{overflow-wrap:normal;word-break:normal;hyphens:none;}
+  .f1-titles-ranking-heading p{font-size:.75rem;}
+ }
+ @media(max-width:360px){
+  .f1-title-table th,.f1-title-table td{padding:8px 5px;}
+  .f1-title-table thead th:first-child{width:26px;}
+  .f1-title-table thead th:nth-child(3){width:49px;}
+  .f1-title-driver small{font-size:.68rem;}
+ }
+}
