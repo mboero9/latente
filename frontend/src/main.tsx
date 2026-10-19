@@ -1713,7 +1713,7 @@ function App() {
                 aria-current={active ? "page" : undefined} href={link(path)}>
                   {navSport && <SportNavLogo slug={navSport.slug} fallback={navSport.emoji}/>}
                   {path==="/league/253" && <SportNavLogo slug="mls" fallback="⚽"/>}
-                  <span>{label}</span>
+                  <span>{translateText(label, language)}</span>
                 </a>;
             })}
           </NavRail>
