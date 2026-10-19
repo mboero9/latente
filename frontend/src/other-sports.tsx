@@ -7,6 +7,7 @@ import { RugbyCompetitions } from "./rugby-competitions";
 import { ReferenceSportPage } from "./reference-sports";
 import { RugbyHub } from "./rugby-hub";
 import { TeamMark } from "./team-mark";
+import { leagueHonours } from "./league-honours";
 import { SportCountryExplorer, countryForGame, matchesCompetition,
   normalizedSportCountry, type SportCompetition } from "./sport-country-explorer";
 import type { League, Team } from "./types";
@@ -26,6 +27,13 @@ export const sports = [
 /** Consultas oficiales: no se conoce la señal del partido individual. */
 type SportStatus = { name: string; configured: boolean; note: string };
 type Archive = { season: number; matches_loaded: number; official_leader: {team: Team;group: string}|null;leading_scorer:{name:string;goals:number;team:Team}|null;complete:boolean };
+type LeagueHistoryStats = {
+  seasons_recorded:number[];scorer_seasons_recorded:number[];
+  matches_used:number;truncated:boolean;partial:true;methodology:string;
+  clubs:{team_id:number;team:string;played:number;wins:number;draws:number;
+    losses:number;goals_for:number;goals_against:number;seasons_recorded:number}[];
+  scorers:{player_id:number;name:string;goals:number;seasons_recorded:number}[];
+};
 type OtherGame = {id:number|null;league_id?:number|string|null;country?:string|null;home_id?:number|null;away_id?:number|null;league:string;date:string|{start?:string};home:string;away:string;home_logo?:string|null;away_logo?:string|null;league_logo?:string|null;home_score:number|null;away_score:number|null;status:string};
 type OtherGamesResponse = {configured:boolean;games:OtherGame[];message:string|null};
 export function SportPage({ slug }: { slug: string }) {
@@ -157,17 +165,145 @@ export function SportPage({ slug }: { slug: string }) {
     </>}
   </section>;
 }
+/** Real winners from cited football associations, plus narrowly labeled
+ * multi-year totals from finished games actually imported in PostgreSQL.
+ * A conference leader is never presented as the MLS Cup winner. */
 export function HistoryPage({ league }: { league: League }) {
-  const { result, loading, error } = useApi<Archive[]>(`/api/leagues/${league.id}/history`, 60_000);
-  return <section class="history-section">
-    <div class="view-heading"><div><span class="eyebrow">ARCHIVO DEPORTIVO</span><h1>{league.name} · Históricos</h1></div></div>
-    {loading ? <p>Cargando temporadas…</p> : error ? <p>{error}</p> : result?.data.length ?
-    <div class="historic-grid">{result.data.map(row => <article class="panel historic-card" key={row.season}>
-      <h2>Temporada {row.season}</h2>
-      <p><strong>{row.matches_loaded}</strong> partidos finalizados guardados</p>
-      {row.official_leader && <p>Primero en su grupo: <strong>{row.official_leader.team.name}</strong></p>}
-      {row.leading_scorer && <p>Goleador: <strong>{row.leading_scorer.name}</strong> ({row.leading_scorer.goals})</p>}
-      <small>{row.complete ? "Datos importados, cobertura según competición" : "Archivo parcial; no es un historial completo"}</small>
-    </article>)}</div> : <div class="panel sport-landing"><h2>Archivo en preparación</h2><p>Los años anteriores se incorporarán progresivamente desde fuentes verificadas.</p></div>}
+  const [showAllTitles,setShowAllTitles]=useState(false);
+  const {result,loading,error}=useApi<Archive[]>(
+    `/api/leagues/${league.id}/history`,120000);
+  const stats=useApi<LeagueHistoryStats>(
+    `/api/leagues/${league.id}/history/stats`,120000);
+  const honours=leagueHonours(league.id);
+  const archive=result?.data||[];
+  const records=stats.result?.data;
+  const championRows=honours?.champions||[];
+  const winnerCounts=new Map<string,number>();
+  for(const item of championRows)winnerCounts.set(item.winner,
+    (winnerCounts.get(item.winner)||0)+1);
+  const sortedWinners=[...winnerCounts.entries()].sort((a,b)=>b[1]-a[1]||
+    a[0].localeCompare(b[0],"es"));
+  const visibleChampions=showAllTitles?championRows:championRows.slice(0,6);
+  return <section class="history-section league-history">
+    <div class="view-heading"><div><span class="eyebrow">ARCHIVO DEPORTIVO · FÚTBOL</span>
+      <h1>{league.name} · Históricos</h1>
+      <p>Campeones oficiales de ediciones contrastadas y estadísticas de
+       temporadas importadas, identificadas por separado.</p>
+    </div></div>
+    {honours ? <>
+      <article class="panel league-history-panel">
+        <div class="panel-top"><div><span class="eyebrow">PALMARÉS DOCUMENTADO</span>
+          <h2>🏆 {honours.trophy}</h2></div>
+          <span class="season-tag">{championRows.length} ediciones</span></div>
+        <p class="coverage-notice">Selección de temporadas verificadas, NO el historial
+         completo de todos los años. {honours.detail}</p>
+        <div class="league-history-trophy-grid">
+          <div class="league-history-table-scroll" role="region" tabIndex={0}
+              aria-label="Campeones por temporada">
+            <table class="league-history-table"><thead><tr>
+              <th>Edición</th><th>Club campeón</th></tr></thead>
+              <tbody>{visibleChampions.map(item=><tr key={item.edition}>
+                <td>{item.edition}</td><th scope="row">{item.winner}</th>
+              </tr>)}</tbody>
+            </table>
+            {championRows.length>6&&<button class="f1-more-champions"
+               type="button" aria-expanded={showAllTitles}
+               onClick={()=>setShowAllTitles(!showAllTitles)}>
+              {showAllTitles?"Ver últimas 6 ediciones":`Ver más campeones (${championRows.length})`}
+            </button>}
+          </div>
+          <div class="league-history-medal">
+            <h3>Más títulos en las ediciones mostradas</h3>
+            {sortedWinners.slice(0,7).map(([team,count],i)=><div
+                class="league-history-medal-row" key={team}>
+              <span class="league-history-number">{i+1}</span>
+              <strong>{team}</strong><b>{count}</b>
+            </div>)}
+            <small>Los títulos se cuentan solo en esta selección documentada,
+              no en toda la historia de la liga.</small>
+          </div>
+        </div>
+        <a class="official-standings-link" href={honours.source}
+           rel="noopener noreferrer" target="_blank">
+          Consultar fuente de campeones ↗
+        </a>
+      </article>
+    </> : <p class="coverage-notice">Aún no incorporamos un palmarés oficial
+      contrastado de esta competición. Las estadísticas siguientes usan
+      exclusivamente datos importados; no se infieren campeones por estar primeros.</p>}
+    <article class="panel league-history-panel">
+      <div class="panel-top"><div><span class="eyebrow">ARCHIVO IMPORTADO</span>
+        <h2>Equipos con más victorias registradas</h2></div>
+        <span class="season-tag">{records?.matches_used??0} partidos</span></div>
+      {stats.loading?<p>Cargando resultados históricos registrados…</p>:
+       stats.error?<p>Las estadísticas importadas no están disponibles.</p>:
+       records?.clubs.length ? <>
+         <p class="coverage-notice">Datos parciales de
+           {" "}{records.seasons_recorded.join(", ")}.
+           Incluye únicamente {records.matches_used} encuentros finalizados
+           disponibles en Latente. No es una tabla histórica oficial ni
+           equivale a títulos de liga.</p>
+         <div class="league-history-table-scroll" role="region" tabIndex={0}
+            aria-label="Resultados acumulados de clubes">
+           <table class="league-history-table"><thead><tr>
+             <th>#</th><th>Club</th><th>PJ</th><th>G</th><th>E</th><th>P</th>
+             <th>GF</th><th>GC</th></tr></thead>
+             <tbody>{records.clubs.slice(0,15).map((club,i)=><tr key={club.team_id}>
+               <td>{i+1}</td><th scope="row">{club.team}</th>
+               <td>{club.played}</td><td><strong>{club.wins}</strong></td>
+               <td>{club.draws}</td><td>{club.losses}</td>
+               <td>{club.goals_for}</td><td>{club.goals_against}</td>
+             </tr>)}</tbody>
+           </table>
+         </div>
+         {records.truncated&&<p class="coverage-notice">La consulta alcanzó
+          el límite de partidos disponibles. Estos totales son incompletos.</p>}
+       </>:<p class="match-details-unavailable">
+         Todavía no hay suficientes partidos finalizados importados
+         para elaborar este ranking.</p>}
+    </article>
+    <article class="panel league-history-panel">
+      <div class="panel-top"><div><span class="eyebrow">GOLEADORES IMPORTADOS</span>
+        <h2>Goles acumulados en temporadas registradas</h2></div></div>
+      {records?.scorers.length ? <>
+        <p class="coverage-notice">Años con goleadores registrados:
+          {" "}{records.scorer_seasons_recorded.join(", ")}. Solo se suman
+          filas guardadas por el proveedor: NO representan todos los goles
+          de la carrera ni el récord absoluto de la liga.</p>
+        <div class="league-history-table-scroll" tabIndex={0} role="region"
+          aria-label="Goles registrados por jugador">
+          <table class="league-history-table"><thead><tr>
+            <th>#</th><th>Jugador</th><th>Goles registrados</th><th>Temporadas</th>
+          </tr></thead><tbody>{records.scorers.slice(0,15).map((player,i)=>
+            <tr key={player.player_id}><td>{i+1}</td>
+              <th scope="row">{player.name}</th><td><strong>{player.goals}</strong></td>
+              <td>{player.seasons_recorded}</td></tr>)}</tbody></table>
+        </div>
+      </>:<p class="match-details-unavailable">Aún no se importaron
+        goleadores históricos suficientes para esta competición.</p>}
+    </article>
+    <article class="league-history-seasons">
+      <div class="view-heading"><div><span class="eyebrow">TEMPORADAS GUARDADAS</span>
+        <h2>Detalle del archivo de Latente</h2></div></div>
+      {loading?<p>Cargando temporadas…</p>:
+        error?<p>No pudimos consultar las temporadas guardadas.</p>:
+        archive.length ? <div class="historic-grid">
+          {archive.map(row=><article class="panel historic-card" key={row.season}>
+            <h3>Temporada {row.season}</h3>
+            <p><strong>{row.matches_loaded}</strong> partidos finalizados guardados</p>
+            {row.official_leader&&<p>Primer puesto en
+              {row.official_leader.group?" "+row.official_leader.group:" la tabla"}:
+              {" "}<strong>{row.official_leader.team.name}</strong>
+              <small> (no implica título de campeón)</small></p>}
+            {row.leading_scorer&&<p>Máximo goleador registrado:
+              {" "}<strong>{row.leading_scorer.name}</strong>
+              {" "}({row.leading_scorer.goals})</p>}
+            <small>{row.complete?"Datos importados, cobertura según competición":
+             "Archivo parcial · pueden faltar partidos y tablas"}</small>
+          </article>)}</div>
+        : <p class="match-details-unavailable">No hay temporadas antiguas
+             registradas aún. El palmarés contrastado de arriba, si existe,
+             no depende de la cobertura de la API contratada.</p>}
+    </article>
   </section>;
 }
