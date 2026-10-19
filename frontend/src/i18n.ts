@@ -145,6 +145,7 @@ const dictionary: Record<string, string> = {
 };
 // Keep Spanish as source of truth so switching languages never translates an
 // already-translated DOM string (which used to break on EN → ES → EN).
+const portugueseCatalogue: Record<string,string> = { ...PT_BR, ...SPORTS_PT };
 const originals = new WeakMap<Text, { original: string; translated: string }>();
 const attributeOriginals = new WeakMap<Element, Map<string,{original:string;translated:string}>>();
 const rules: Record<Exclude<Language,"es">, Array<[RegExp,string]>> = {
@@ -231,7 +232,7 @@ export function translateText(value: string, language: Language = "en"): string 
   if (language === "es") return value;
   const trimmed = value.trim();
   if (!trimmed) return value;
-  const catalogue = language === "pt" ? { ...PT_BR, ...SPORTS_PT } : dictionary;
+  const catalogue = language === "pt" ? portugueseCatalogue : dictionary;
   let translated = catalogue[trimmed];
   if (translated === undefined) {
     translated = trimmed;
