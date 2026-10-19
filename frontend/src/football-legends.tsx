@@ -54,6 +54,8 @@ function LegendsSummary({compact}:{compact:boolean}) {
       <div class="legends-person-results">
        <span><strong>{integer(p.goals)}</strong><small>Goles*</small></span>
        <span><strong>{integer(p.worlds)}</strong><small>Mundiales</small></span>
+       <span><strong>{p.copaAmerica===null?"—":integer(p.copaAmerica)}</strong>
+        <small>Copa América</small></span>
       </div>
       {!compact&&<div class="legends-person-sub">
        {p.active?"Carrera en curso · cifras a octubre 2026":"Carrera finalizada"}
@@ -61,6 +63,8 @@ function LegendsSummary({compact}:{compact:boolean}) {
     </article>)}
   </div>
   {compact&&<div class="legends-short-description">
+   <span>🏆 Messi: Mundial 2022 · Copa América 2021/24 · Finalissima 2022</span>
+   <span>⚽ Messi: 21 goles en Mundiales hasta 2026</span>
    <span>🏆 Pelé: 3 Mundiales</span>
    <span>🏅 Messi: 8 Balones de Oro</span>
    <span>⚽ Cristiano: 5 Champions</span>
@@ -71,7 +75,11 @@ function LegendsSummary({compact}:{compact:boolean}) {
     de partidos oficiales; sus números pueden haber cambiado después. Para
     Pelé y Maradona se usa un recuento histórico distinto, por lo que las
     estadísticas individuales no constituyen una clasificación universal.
-    «—» indica cifra no comparable, no que haya sido cero.</p>
+    «—» indica categoría no aplicable o cifra no comparable, no que haya sido cero.
+    Para Mundiales y Copa América se usa un corte específico posterior al torneo
+    de 2026 de FIFA/CONMEBOL/UEFA y Opta. El conteo de asistencias en los
+    Mundiales tiene una definición distinta del total de carrera; 2026
+    Finalissima fue cancelada, no cuenta como título.</p>
     <div class="legends-comparison-table-wrap" role="region" tabIndex={0}
      aria-label="Comparación detallada; desplazate horizontalmente en celular">
      <table class="legends-comparison-table">
@@ -93,11 +101,49 @@ function LegendsSummary({compact}:{compact:boolean}) {
        <TableMetric name="Contribuciones de gol / partido" value={p=>
          decimal(goalContributionsPerGame(p))}
         help="(Goles + asistencias) / partidos en la misma fuente."/>
-       <tr class="legends-metric-group"><th colSpan={5}>Selecciones y Mundiales</th></tr>
-       <TableMetric name="Mundiales ganados" value={p=>integer(p.worlds)}/>
-       <TableMetric name="Años campeón" value={p=>p.worldYears}/>
-       <TableMetric name="Goles en Mundiales" value={p=>integer(p.worldGoals)}
-        help="Se muestra solo cuando la cifra está verificada en el archivo."/>
+       <tr class="legends-metric-group"><th colSpan={5}>
+         🌎 Selecciones: Mundiales, Copa América, Finalissima y Eurocopa
+        </th></tr>
+       <TableMetric name="Títulos oficiales con selección mayor"
+        value={p=>integer(p.seniorNationalTitles)}
+        help="No incluye Sub-20 ni Juegos Olímpicos; se desglosa en las filas siguientes."/>
+       <TableMetric name="Copa Mundial FIFA 🏆" value={p=>integer(p.worlds)}/>
+       <TableMetric name="Mundiales: años campeón" value={p=>p.worldYears}/>
+       <TableMetric name="Mundiales disputados" value={p=>integer(p.worldAppearances)}/>
+       <TableMetric name="Partidos en Mundiales" value={p=>integer(p.worldMatches)}
+        help="Torneo final masculino; se excluyen las eliminatorias."/>
+       <TableMetric name="⚽ Goles en Mundiales" value={p=>integer(p.worldGoals)}
+        help="Actualizados tras el Mundial FIFA 2026: 21 Messi, 11 Cristiano, 8 Maradona y 12 Pelé (FIFA/Opta)."/>
+       <TableMetric name="Asistencias en Mundiales" value={p=>integer(p.worldAssists)}
+        help="Conteos documentados de Mundial, no equivalentes a las asistencias de toda la carrera; en Maradona el total es incompleto."/>
+       <TableMetric name="Contribuciones de gol en Mundiales" value={p=>
+         p.worldAssists===null?"—":integer((p.worldGoals||0)+p.worldAssists)}
+        help="Goles + asistencias contabilizadas dentro de los Mundiales, sin mezclar torneos ni fuentes."/>
+       <TableMetric name="CONMEBOL Copa América 🏆" value={p=>integer(p.copaAmerica)}
+        help="Portugal disputa la Eurocopa, no Copa América; Maradona y Pelé participaron pero no la ganaron."/>
+       <TableMetric name="Copa América: ediciones campeonas" value={p=>p.copaAmericaYears}/>
+       <TableMetric name="Copa América: ediciones disputadas" value={p=>integer(p.copaAmericaEditions)}/>
+       <TableMetric name="Partidos en Copa América" value={p=>integer(p.copaAmericaMatches)}/>
+       <TableMetric name="⚽ Goles en Copa América" value={p=>integer(p.copaAmericaGoals)}
+        help="Messi 14, Maradona 4, Pelé 8, confirmados por CONMEBOL. Portugal no participa."/>
+       <TableMetric name="Finalissima CONMEBOL–UEFA (2022)" value={p=>integer(p.finalissima)}
+        help="Messi: Argentina campeona frente a Italia, 3-0. La edición 2026 fue cancelada."/>
+       <TableMetric name="Copa Artemio Franchi (1993)" value={p=>integer(p.artemioFranchi)}
+        help="Maradona: campeón ante Dinamarca; antecesora oficial del certamen moderno, mostrada por separado."/>
+       <TableMetric name="Eurocopa UEFA 🏆" value={p=>integer(p.euro)}
+        help="Portugal ganó la EURO 2016 con Cristiano; Argentina y Brasil no disputan la Eurocopa."/>
+       <TableMetric name="UEFA Nations League 🏆" value={p=>integer(p.uefaNationsLeague)}
+        help="Cristiano: Portugal campeón en 2019 y 2025 (UEFA)."/>
+       <tr class="legends-metric-group"><th colSpan={5}>🌟 Selección: cifras y categorías juveniles</th></tr>
+       <TableMetric name="Partidos con selección mayor" value={p=>integer(p.seniorCaps)}
+        help="Encuentros internacionales absolutos. Messi: CONMEBOL 06/10/2026; Cristiano: UEFA 27/09/2026."/>
+       <TableMetric name="Goles con selección mayor" value={p=>integer(p.seniorGoals)}/>
+       <TableMetric name="Asistencias con selección mayor" value={p=>integer(p.seniorAssists)}
+        help="No existe un recuento histórico homogéneo de asistencias absolutas de todas las épocas."/>
+       <TableMetric name="Mundial FIFA Sub-20 🏆" value={p=>integer(p.worldU20)}
+        help="Messi 2005; Maradona 1979. Categoría juvenil, no es un Mundial de mayores."/>
+       <TableMetric name="Oro olímpico 🥇" value={p=>integer(p.olympicGold)}
+        help="Messi ganó los Juegos de Pekín 2008, distintos de la Copa del Mundo de mayores."/>
        <tr class="legends-metric-group"><th colSpan={5}>Títulos destacados con clubes</th></tr>
        <TableMetric name="Ligas nacionales" value={p=>integer(p.domesticLeagues)}
         help="Incluye las distinciones históricas indicadas debajo de cada jugador."/>
@@ -128,6 +174,19 @@ function LegendsSummary({compact}:{compact:boolean}) {
       <p class="legends-clubs"><strong>Clubes:</strong> {p.clubs}</p>
       <h3>🏆 Palmarés con clubes</h3>
       <ul>{p.clubHonours.map(x=><li key={x}>{x}</li>)}</ul>
+      <h3>🌎 Títulos de selección mayor</h3>
+      <p class="legends-national-summary">{p.seniorNationalTitles} título(s) absoluto(s):
+       {p.worlds>0&&` Mundial FIFA ${p.worldYears};`}
+       {p.copaAmerica!==null&&p.copaAmerica>0&&` Copa América ${p.copaAmericaYears};`}
+       {p.finalissima!==null&&p.finalissima>0&&" Finalissima 2022;"}
+       {p.artemioFranchi!==null&&p.artemioFranchi>0&&" Copa Artemio Franchi 1993 (precursora);"}
+       {p.euro!==null&&p.euro>0&&" Eurocopa 2016;"}
+       {p.uefaNationsLeague!==null&&p.uefaNationsLeague>0&&" UEFA Nations League 2019 y 2025;"}
+      </p>
+      <p class="legends-national-summary">Goles en Mundiales:
+       <strong> {integer(p.worldGoals)}</strong> · Copa América:
+       <strong> {integer(p.copaAmericaGoals)}</strong>
+      </p>
       <h3>🏅 Selección y premios</h3>
       <ul>{p.honours.map(x=><li key={x}>{x}</li>)}</ul>
       {p.ballonNote&&<p class="legends-caveat">{p.ballonNote}</p>}
@@ -151,6 +210,21 @@ function LegendsSummary({compact}:{compact:boolean}) {
        ["CNN Brasil / SofaScore · registros históricos",LEGEND_SOURCES.historic],
        ["FIFA · Messi y Maradona en Mundiales",LEGEND_SOURCES.fifaMaradonaMessi],
        ["FIFA · los tres Mundiales de Pelé",LEGEND_SOURCES.fifaPele],
+       ["FIFA · goles de Messi en los Mundiales hasta 2026",LEGEND_SOURCES.fifaWorld2026],
+       ["FIFA · resumen estadístico del Mundial 2026",LEGEND_SOURCES.fifaWorld2026Summary],
+       ["Opta · goleadores históricos del Mundial 2026",LEGEND_SOURCES.optaWorldStats],
+       ["Estadísticas Mundiales · Messi vs. Cristiano",LEGEND_SOURCES.worldCupRecords],
+       ["FIFA · asistencias de Pelé en Mundiales",LEGEND_SOURCES.fifaPeleWorldAssists],
+       ["CONMEBOL · Messi: 2 Copas América y 14 goles",LEGEND_SOURCES.conmebolMessi],
+       ["CONMEBOL · Maradona: 4 goles en Copa América",LEGEND_SOURCES.conmebolMaradona],
+       ["CONMEBOL · Pelé: 8 goles en Copa América",LEGEND_SOURCES.conmebolPele],
+       ["UEFA · Finalissima Argentina-Italia 2022",LEGEND_SOURCES.uefaFinalissima],
+       ["UEFA · historial Copa Artemio Franchi 1993",LEGEND_SOURCES.uefaFinalissimaHistory],
+       ["UEFA · Finalissima 2026 cancelada",LEGEND_SOURCES.uefaFinalissima2026Cancelled],
+       ["UEFA · Portugal y Nations League 2019/2025",LEGEND_SOURCES.uefaNations],
+       ["UEFA · récords internacionales de Cristiano Ronaldo",LEGEND_SOURCES.uefaRonaldoIntl],
+       ["FIFA · campeones y Balón de Oro Sub-20",LEGEND_SOURCES.fifaYouth],
+       ["FIFA · Messi y Juegos Olímpicos 2008",LEGEND_SOURCES.fifaMessiYouthOlympics],
        ["FIFA · títulos de Maradona",LEGEND_SOURCES.fifaMaradona],
        ["UEFA · Botas de Oro",LEGEND_SOURCES.uefaShoe],
        ["UEFA · Cristiano en Champions",LEGEND_SOURCES.uefaRonaldo],
