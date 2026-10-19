@@ -2,6 +2,10 @@
  * The two catalogues share Spanish keys and intentionally leave proper names alone.
  */
 const phrases: Record<string, [string, string]> = {
+  // Main navigation: translate the full visible labels, including their icons/prefixes.
+  "📺 Dónde ver": ["📺 Where to watch", "📺 Onde assistir"],
+  "18+ Dónde apostar": ["18+ Where to bet", "18+ Onde apostar"],
+  "✦ HISTÓRICO": ["✦ HISTORY", "✦ HISTÓRICO"],
   "F1 · Posiciones, fotos y campeones históricos": ["F1 · Standings, photos and historical champions","F1 · Classificação, fotos e campeões históricos"],
   "Primera división destacada": ["Featured top division","Primeira divisão em destaque"],
   "LATENTE · AUTOMOVILISMO": ["LATENTE · MOTORSPORT","LATENTE · AUTOMOBILISMO"],
