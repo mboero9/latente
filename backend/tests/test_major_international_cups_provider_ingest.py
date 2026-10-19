@@ -90,7 +90,7 @@ def test_focused_cups_open_on_verified_results_not_empty_bracket():
     assert "No se fabrican resultados" in overview
     assert "Tabla parcial, NO oficial" in overview
     assert 'href={`#/bracket/${league.id}`}' in overview
-    assert "intlcups_2026_v1" in worker_src
+    assert "cup26v1" in worker_src
 
 
 def test_recent_champions_are_official_with_no_future_2026_27_winner():
