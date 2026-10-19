@@ -3,6 +3,7 @@
 import { EXTENDED_EN } from "./i18n-extended";
 import { EXTRA_EN } from "./i18n-en-more";
 import { PT_BR } from "./i18n-pt";
+import { SPORTS_EN, SPORTS_PT } from "./i18n-sports";
 export type Language = "es" | "en" | "pt";
 const dictionary: Record<string, string> = {
   "LATENTE.CFD - Clubes, Fútbol y Deportes": "LATENTE.CFD - Clubs, Football and Sports",
@@ -140,6 +141,7 @@ const dictionary: Record<string, string> = {
   "Último dato": "Last update",
   ...EXTENDED_EN,
   ...EXTRA_EN,
+  ...SPORTS_EN,
 };
 // Keep Spanish as source of truth so switching languages never translates an
 // already-translated DOM string (which used to break on EN → ES → EN).
@@ -229,7 +231,7 @@ export function translateText(value: string, language: Language = "en"): string 
   if (language === "es") return value;
   const trimmed = value.trim();
   if (!trimmed) return value;
-  const catalogue = language === "pt" ? PT_BR : dictionary;
+  const catalogue = language === "pt" ? { ...PT_BR, ...SPORTS_PT } : dictionary;
   let translated = catalogue[trimmed];
   if (translated === undefined) {
     translated = trimmed;
