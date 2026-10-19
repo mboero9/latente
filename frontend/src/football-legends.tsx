@@ -1,5 +1,6 @@
 import { useState } from "preact/hooks";
 import { HistoricFlag } from "./historic-flags";
+import {LEGEND_GOALS} from "./football-legends-goals";
 import {
  LEGENDS,LEGEND_SOURCES,LEGEND_SNAPSHOT,
  goalContributions,goalContributionsPerGame,
@@ -26,6 +27,38 @@ function LegendPortrait({player,large=false}:{player:Legend;large?:boolean}) {
 const integer=(n:number|null|undefined)=>n===null||n===undefined?"—":new Intl.NumberFormat("es-AR").format(n);
 const decimal=(n:number|null)=>n===null?"—":new Intl.NumberFormat("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
 
+/** A light 16:9 thumbnail, not a copied clip or autoplay.
+ * One YouTube iframe mounts only after a deliberate user click.
+ */
+function HistoricGoalVideo({id}:{id:Legend["id"]}){
+ const clip=LEGEND_GOALS[id];
+ const [play,setPlay]=useState(false);
+ const [coverBroken,setCoverBroken]=useState(false);
+ return <div class="legend-goal-video">
+  {play?<div class="legend-goal-frame">
+    <iframe title={clip.title} loading="lazy" allowFullScreen
+     referrerPolicy="strict-origin-when-cross-origin"
+     allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+     src={`https://www.youtube-nocookie.com/embed/${clip.youtubeId}?autoplay=1&rel=0`}/>
+   </div>:<button type="button" class="legend-goal-trigger"
+    aria-label={`Reproducir gol: ${clip.title}`}
+    onClick={()=>setPlay(true)}>
+    {!coverBroken?<img loading="lazy" decoding="async"
+      src={`https://i.ytimg.com/vi/${clip.youtubeId}/hqdefault.jpg`}
+      alt={clip.title} onError={()=>setCoverBroken(true)}/>:
+      <span class="legend-goal-missing">Gol histórico</span>}
+    <span class="legend-goal-play" aria-hidden="true">▶</span>
+    <span class="legend-goal-badge">VIDEO OFICIAL</span>
+   </button>}
+  <strong class="legend-goal-title">{clip.title}</strong>
+  <small>{clip.publisher}</small>
+  <div class="legend-goal-links">
+   <a href={clip.sourceUrl} target="_blank" rel="noopener noreferrer">Ver en YouTube ↗</a>
+   {clip.shortClipUrl&&<a href={clip.shortClipUrl} target="_blank"
+       rel="noopener noreferrer">Clip corto FC Barcelona ↗</a>}
+  </div>
+ </div>;
+}
 function LegendHeader({player,large=false}:{player:Legend;large?:boolean}){
  return <div class="legend-face">
   <LegendPortrait player={player} large={large}/>
@@ -53,6 +86,7 @@ function LegendsSummary({compact}:{compact:boolean}) {
   <div class="legends-people">
    {LEGENDS.map(p=><article key={p.id} class="legends-person">
       <LegendHeader player={p} large={!compact}/>
+      <HistoricGoalVideo id={p.id}/>
       <div class="legends-person-results">
        <span><strong>{integer(p.goals)}</strong><small>Goles*</small></span>
        <span><strong>{integer(p.worlds)}</strong><small>Mundiales</small></span>

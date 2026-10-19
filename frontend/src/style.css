@@ -5245,3 +5245,39 @@
   .sport-competition-actions button{min-height:44px;}
  }
 }
+
+
+/* Four tiny, rights-holder verified video cards below legend portraits.
+   Click-to-play means no external player JS until the visitor opts in. */
+@layer components {
+ .legend-goal-video{display:grid;gap:5px;min-width:0;max-width:100%;align-content:start;}
+ .legend-goal-trigger,.legend-goal-frame{position:relative;display:block;
+  width:100%;aspect-ratio:16/9;background:#101e30;overflow:hidden;
+  border-radius:9px;border:1px solid var(--line);}
+ .legend-goal-trigger{cursor:pointer;padding:0;color:white;}
+ .legend-goal-trigger img{display:block;width:100%;height:100%;object-fit:cover;}
+ .legend-goal-missing{display:grid;place-items:center;width:100%;height:100%;
+  color:white;font-size:.75rem;}
+ .legend-goal-frame iframe{width:100%;height:100%;border:0;}
+ .legend-goal-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  background:#e50a21;color:white;border-radius:11px;
+  display:grid;place-items:center;width:41px;height:29px;
+  font-size:.95rem;box-shadow:0 3px 10px #0008;}
+ .legend-goal-trigger:hover .legend-goal-play{background:#c40014;}
+ .legend-goal-badge{position:absolute;left:7px;top:7px;background:#101e30c9;
+  font-size:.59rem;font-weight:800;padding:4px 6px;border-radius:5px;letter-spacing:.05em;}
+ .legend-goal-title{font-size:.73rem;font-weight:790;line-height:1.35;overflow-wrap:anywhere;}
+ .legend-goal-video>small{font-size:.64rem;color:var(--muted);}
+ .legend-goal-links{display:flex;gap:5px;flex-wrap:wrap;}
+ .legend-goal-links a{font-size:.64rem;color:var(--green);font-weight:730;text-decoration:none;}
+ .legend-goal-links a:hover{text-decoration:underline;}
+ .legend-goal-trigger:focus-visible{outline:3px solid var(--green);outline-offset:3px;}
+}
+@layer responsive{
+ @media(max-width:640px){
+  .legends-person .legend-goal-play{width:36px;height:26px;}
+  .legend-goal-title{font-size:.69rem;}
+  .legend-goal-links a{font-size:.62rem;}
+  .legend-goal-badge{font-size:.54rem;}
+ }
+}
