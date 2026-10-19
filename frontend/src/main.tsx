@@ -1339,6 +1339,7 @@ function TeamView({ id, tz }: { id: number; tz: string }) {
                 <h1>{t.name}</h1>
               </div>
             </div>
+            <MatchMediaTabs key={m.id} match={m}/>
             <div class="team-facts">
               <div>
                 <span>Fundación</span>
@@ -1512,7 +1513,6 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
                 ))}
               </article>
             )}
-            <MatchMediaTabs key={m.id} match={m}/>
             <MatchOdds id={m.id} status={m.status} home={m.home.name} away={m.away.name} />
             <WatchGuide initialSport={/copa argentina|liga profesional/i.test(m.league.name) ? "argentina" : /libertadores|sudamericana/i.test(m.league.name) ? "libertadores" : /champions/i.test(m.league.name) ? "champions" : /la liga|laliga/i.test(m.league.name) ? "laliga" : "argentina"} />
             <MatchStats match={m} />
