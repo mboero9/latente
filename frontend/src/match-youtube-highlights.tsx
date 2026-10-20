@@ -14,7 +14,8 @@ const VIDEO_ID = /^[a-zA-Z0-9_-]{11}$/;
 
 /** Match-detail-only YouTube recap. Only verified, fixture-specific videos
  * persisted in PostgreSQL can render an actual poster and player.
- * No video is requested from YouTube until the visitor clicks Play.
+ * The highlights link opens the embedded player directly. Other match visits
+ * keep the poster until Play; neither path enables autoplay.
  */
 export function MatchYoutubeHighlights({match}:{match:Match}) {
   const [playing,setPlaying] = useState(false);
@@ -52,7 +53,7 @@ export function MatchYoutubeHighlights({match}:{match:Match}) {
     <h2>▶ Resumen de goles</h2>
     {id && video ? <div class="match-youtube-verified">
       <div class="match-youtube-player">
-        {playing ? <iframe
+        {(requested || playing) ? <iframe
           title={`Resumen: ${match.home.name} vs. ${match.away.name}`}
           src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`}
           allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
