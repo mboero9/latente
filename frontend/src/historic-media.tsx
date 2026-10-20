@@ -1,29 +1,31 @@
-import { useState } from "preact/hooks";
-import { TeamMark } from "./team-mark";
+import { IdentityImage } from "./identity-image";
+import { CLUBS_IMAGES, PLAYERS_IMAGES } from "./media-catalog";
 
-/** Profile photos use only verified API-Football player IDs.
- * Historic players outside the active coverage display honest initials.
- */
+/** Local portraits cover retired players as well as the modern API catalog. */
 export function HistoricPlayerPortrait({name,playerId}:{
   name:string; playerId?:number;
 }) {
-  const [error,setError]=useState(false);
   const initials=name.split(/\s+/).slice(0,2).map(part=>part[0] || "")
     .join("").toUpperCase();
   return <span class="historic-player-portrait" title={name}>
-    {playerId && !error ?
-      <img alt={`Foto de ${name}`} width="34" height="34" loading="lazy"
-        decoding="async" referrerPolicy="no-referrer"
-        src={`https://media.api-sports.io/football/players/${playerId}.png`}
-        onError={()=>setError(true)}/>:
-      <span aria-hidden="true">{initials}</span>}
+    <IdentityImage sources={[PLAYERS_IMAGES[name],playerId?
+      `https://media.api-sports.io/football/players/${playerId}.png`:undefined]}
+      alt={`Foto de ${name}`} width={34} height={34}
+      fallback={<span aria-hidden="true">{initials}</span>}/>
   </span>;
 }
 
 export function HistoricClubCrest({name,verifiedId,fallbackId}:{
   name:string; verifiedId?:number; fallbackId?:number;
 }) {
-  return <span class="historic-club-crest">
-    <TeamMark name={name} sport="football" teamId={verifiedId || fallbackId}/>
+  const id=verifiedId || fallbackId;
+  const initials=name.trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase();
+  return <span class="historic-club-crest" title={name}>
+    <span class="team-mark">
+      <IdentityImage sources={[CLUBS_IMAGES[name],id?
+        `https://media.api-sports.io/football/teams/${id}.png`:undefined]}
+        width={29} height={29}
+        fallback={<span class="team-mark-placeholder" aria-hidden="true">{initials}</span>}/>
+    </span>
   </span>;
 }

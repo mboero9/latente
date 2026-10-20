@@ -1,7 +1,8 @@
-import { useState } from "preact/hooks";
+import { IdentityImage } from "./identity-image";
+import { BOOKMAKERS_IMAGES } from "./media-catalog";
 
 /**
- * Published website favicons, used solely to identify the company.
+ * Same-origin copies of published website icons identify the company.
  * They are NOT sponsored placements, standalone licensed brand assets
  * or evidence that the company is authorized in the viewer's province.
  */
@@ -24,6 +25,8 @@ const BRANDS:Brand[] = [
   {label:"bwin",domain:"www.bwin.com",pattern:/^bwin\b/i},
   {label:"DraftKings",domain:"www.draftkings.com",pattern:/^draftkings\b/i},
   {label:"FanDuel",domain:"www.fanduel.com",pattern:/^fanduel\b/i},
+  {label:"SELAE · La Quiniela",domain:"www.loteriasyapuestas.es",pattern:/^selae\b/i},
+  {label:"FDJ · Parions Sport",domain:"www.fdj.fr",pattern:/^fdj\b/i},
 ];
 export function bookmakerBrand(name:string) {
   return BRANDS.find(brand=>brand.pattern.test(name.trim()));
@@ -32,18 +35,17 @@ export function BookmakerMark({
   name, compact=false, showName=true,
 }: {name:string;compact?:boolean;showName?:boolean}) {
   const brand=bookmakerBrand(name);
-  const [failed,setFailed]=useState(false);
   const label=brand?.label || name;
+  const localImage=BOOKMAKERS_IMAGES[label.split(" · ")[0]];
   const fallback=label.replace(/[^\p{L}\p{N} ]/gu,"").split(/\s+/)
     .map(x=>x[0]).slice(0,2).join("").toUpperCase() || label.slice(0,2).toUpperCase();
   return <span class={compact?"bookmaker-brand bookmaker-brand-compact":"bookmaker-brand"}
     title={label} aria-label={label}>
     <span class="bookmaker-brand-mark">
-      {brand&&!failed ? <img loading="lazy" decoding="async" alt=""
+      <IdentityImage sources={[localImage,brand?
+        `https://www.google.com/s2/favicons?domain=${encodeURIComponent(brand.domain)}&sz=128`:undefined]}
         width={compact?22:34} height={compact?22:34}
-        src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(brand.domain)}&sz=128`}
-        onError={()=>setFailed(true)}/>:
-        <span class="bookmaker-brand-initials" aria-hidden="true">{fallback}</span>}
+        fallback={<span class="bookmaker-brand-initials" aria-hidden="true">{fallback}</span>}/>
     </span>
     {showName && <strong>{label}</strong>}
   </span>;

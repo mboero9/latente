@@ -104,5 +104,6 @@ export function WorldScorersPage() {
     <HistoricalAssists/>
     <HistoricalRecords/>
     <HistoricalHonours/>
+    <p class="updated"><a href="/creditos-imagenes.html" target="_blank" rel="noopener noreferrer">Créditos de imágenes ↗</a></p>
   </div>;
 }

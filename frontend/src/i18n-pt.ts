@@ -1,5 +1,6 @@
 /** Brazilian Portuguese catalogue. Names of clubs, players, leagues and brands remain unchanged. */
 export const PT_BR: Record<string, string> = {
+  "Créditos de imágenes ↗": "Créditos das imagens ↗",
   "LATENTE.CFD - Clubes, Fútbol y Deportes": "LATENTE.CFD - Clubes, Futebol e Esportes",
   "latente.cfd - Clubes, Fútbol y Deportes": "latente.cfd - Clubes, Futebol e Esportes",
   "Clubes, Fútbol y Deportes": "Clubes, Futebol e Esportes",

@@ -129,7 +129,7 @@ export function HistoricalLeagueArchive(){
    <nav class="historic-national-tabs" aria-label="Elegir país">
      {OPTIONS.map(x=><button type="button" key={x.key}
        aria-pressed={country===x.key} class={country===x.key?"active":""}
-       onClick={()=>setCountry(x.key)}>{x.flag} {x.name}</button>)}
+       onClick={()=>setCountry(x.key)}><HistoricFlag country={x.name} compact/> {x.name}</button>)}
    </nav>
    <div class="historic-national-intro">
      <h3><HistoricFlag country={info.country} compact/>{info.competition}</h3>

@@ -75,8 +75,7 @@ function OperatorList({items,type,adult}:{
      <div class="bookmaker-directory-grid">{filtered.map(item=>
        <div key={item.name} class="bookmaker-directory-card">
          <div class="bookmaker-directory-head">
-           {type==="private"?<BookmakerMark name={item.name}/>:
-             <strong class="public-operator-mark">🏛️ {item.name}</strong>}
+           <BookmakerMark name={item.name}/>
          </div>
          <p>{item.note}</p>
          <a href={item.url} target="_blank"
@@ -133,6 +132,7 @@ export function BettingGuide({country,province:externalProvince,onProvinceChange
    <p class="odds-warning">Solo mayores de 18 años o edad superior exigida.
      Apostar puede ocasionar pérdidas. No hay ganancias garantizadas.
      Ninguna casa mostrada patrocina este directorio salvo indicación expresa.</p>
+   <p class="updated"><a href="/creditos-imagenes.html" target="_blank" rel="noopener noreferrer">Créditos de imágenes ↗</a></p>
  </section>;
 }
 export function BettingView() {

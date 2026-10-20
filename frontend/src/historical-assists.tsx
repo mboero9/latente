@@ -148,7 +148,7 @@ export function HistoricalRecords(){
       <h2>Marcas que hicieron historia</h2></div></div>
    <div class="historical-record-grid">{cards.map(c=><article class="panel historical-record-card" key={c.name}>
      <span class="historical-record-metric">{c.metric}</span>
-     <strong>{c.name}</strong>
+     <strong class="historic-scorer-name"><HistoricPlayerPortrait name={c.name}/>{c.name}</strong>
      <p>{c.desc}</p><a href={c.source} target="_blank" rel="noopener noreferrer">Verificar marca ↗</a>
    </article>)}</div>
  </section>;

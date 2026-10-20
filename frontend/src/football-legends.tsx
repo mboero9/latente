@@ -1,5 +1,7 @@
 import { useState } from "preact/hooks";
 import { HistoricFlag } from "./historic-flags";
+import { IdentityImage } from "./identity-image";
+import { PLAYERS_IMAGES } from "./media-catalog";
 import {LEGEND_GOALS} from "./football-legends-goals";
 import {
  LEGENDS,LEGEND_SOURCES,LEGEND_SNAPSHOT,
@@ -13,15 +15,14 @@ import {
  * Source links remain visible; failed images fall back to initials.
  */
 function LegendPortrait({player,large=false}:{player:Legend;large?:boolean}) {
- const [failed,setFailed]=useState(false);
  return <span class={large?"legends-portrait legends-portrait-large":"legends-portrait"}
   title={player.portraitCredit}>
-  {!failed?<img loading="lazy" decoding="async" referrerPolicy="no-referrer"
-    src={player.portraitUrl||`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(player.portraitFile)}`}
-    alt={`Retrato de ${player.name}`} onError={()=>setFailed(true)}/>:
-    <span class="legends-portrait-fallback" aria-label={`Foto no disponible: ${player.name}`}>
+  <IdentityImage sources={[player.portraitUrl,PLAYERS_IMAGES[player.name],
+      `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(player.portraitFile)}`]}
+    alt={`Retrato de ${player.name}`}
+    fallback={<span class="legends-portrait-fallback" aria-label={`Foto no disponible: ${player.name}`}>
       {player.shortName.split(" ").map(s=>s[0]).join("").slice(0,2)}
-    </span>}
+    </span>}/>
  </span>;
 }
 const integer=(n:number|null|undefined)=>n===null||n===undefined?"—":new Intl.NumberFormat("es-AR").format(n);

@@ -1,4 +1,5 @@
-import { useState } from "preact/hooks";
+import { IdentityImage } from "./identity-image";
+import { FLAGS_IMAGES } from "./media-catalog";
 
 /**
  * Real flag images rather than OS-dependent emoji glyphs (which can become
@@ -21,6 +22,9 @@ export const HISTORIC_COUNTRIES: Record<string,string> = {
   "Australia": "au", "Canadá": "ca", "Rusia": "ru", "Serbia": "rs",
   "Noruega": "no", "Corea del Sur": "kr", "Reino Unido": "gb",
   "China": "cn", "Mónaco": "mc", "Suiza": "ch", "Bermudas": "bm",
+  "Bélgica":"be", "Catar":"qa", "Irán":"ir", "India":"in",
+  "Malasia":"my", "Polonia":"pl", "Emiratos Árabes Unidos":"ae",
+  "Ecuador":"ec", "Colombia":"co", "República Checa":"cz",
 };
 export function HistoricFlag({ country, compact = false }: {
   country: string; compact?: boolean;
@@ -32,15 +36,11 @@ export function HistoricFlag({ country, compact = false }: {
 }
 
 function FlagPart({name,compact}: {name:string;compact:boolean}) {
-  const [failed, setFailed] = useState(false);
   const code = HISTORIC_COUNTRIES[name];
-  if (!code || failed)
-    return <span class="historic-flag-fallback" aria-hidden="true">
+  return <IdentityImage class={compact?"historic-flag-img compact":"historic-flag-img"}
+    width={compact?22:28} height={compact?17:21}
+    sources={[FLAGS_IMAGES[code],code?`https://flagcdn.com/40x30/${code}.png`:undefined]}
+    fallback={<span class="historic-flag-fallback" aria-hidden="true">
       {code?.split("-")[0].toUpperCase() || name.slice(0,2).toUpperCase()}
-    </span>;
-  return <img class={compact?"historic-flag-img compact":"historic-flag-img"}
-    loading="lazy" decoding="async" alt="" width={compact?22:28}
-    height={compact?17:21}
-    src={`https://flagcdn.com/${compact?"32x24":"40x30"}/${code}.png`}
-    onError={() => setFailed(true)}/>;
+    </span>}/>;
 }

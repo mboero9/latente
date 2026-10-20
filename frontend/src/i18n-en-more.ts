@@ -1,5 +1,6 @@
 /** Supplementary Spanish to English interface phrases, including dynamic JSX text-node fragments. */
 export const EXTRA_EN: Record<string, string> = {
+  "Créditos de imágenes ↗": "Image credits ↗",
   "Próximamente": "Coming up",
   "Partidos importantes en vivo": "Important live matches",
   "En vivo · primeras divisiones": "Live · top divisions",
