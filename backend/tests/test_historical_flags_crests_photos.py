@@ -33,7 +33,12 @@ def test_flags_are_actual_country_images_not_emoji_text():
     ):
         assert f'"{name}": "{code}"' in flags
     assert "https://flagcdn.com/" in flags
-    assert 'onError={() => setFailed(true)}' in flags
+    assert '<IdentityImage' in flags
+    assert 'sources={[FLAGS_IMAGES[code],code?' in flags
+    assert 'fallback={<span class="historic-flag-fallback"' in flags
+    loader = (ROOT / "frontend/src/identity-image.tsx").read_text()
+    assert 'onError={()=>setFailure({signature,index:index+1})}' in loader
+    assert 'if(!src)return <>{fallback}</>;' in loader
     assert 'country.split("/")' in flags
 
 
@@ -51,7 +56,10 @@ def test_players_clubs_and_nations_all_use_real_media_components():
     assert "HistoricFlag country={nation.name}" in honours
     assert "HistoricFlag country={club.country}" in honours
     assert 'football: "football"' in teammark
-    assert "playerId" in portraits and "onError={()=>setError(true)}" in portraits
+    assert "playerId" in portraits and "<IdentityImage" in portraits
+    assert "sources={[PLAYERS_IMAGES[name],playerId?" in portraits
+    assert "sources={[CLUBS_IMAGES[name],id?" in portraits
+    assert 'fallback={<span aria-hidden="true">{initials}</span>}' in portraits
 
 
 def test_csp_allows_flag_images_in_both_nginx_and_cloudflare():

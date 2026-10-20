@@ -15,7 +15,11 @@ def test_four_comparable_legends_and_actual_sourced_photographs():
                   "Cristiano Ronaldo, 2023.jpg","Pelé.jpg"):
         assert photo in data
     assert "commons.wikimedia.org/wiki/Special:FilePath/" in ui
-    assert "onError={()=>setFailed(true)}" in ui
+    assert '<IdentityImage sources={[player.portraitUrl,PLAYERS_IMAGES[player.name],' in ui
+    assert 'fallback={<span class="legends-portrait-fallback"' in ui
+    loader=read("frontend/src/identity-image.tsx")
+    assert 'onError={()=>setFailure({signature,index:index+1})}' in loader
+    assert 'if(!src)return <>{fallback}</>;' in loader
     assert '<HistoricFlag country={player.country}' in ui
     assert "Foto y licencia: Wikimedia Commons" in ui
 

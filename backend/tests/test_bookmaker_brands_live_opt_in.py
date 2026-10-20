@@ -14,7 +14,10 @@ def test_directory_has_resilient_real_site_icons():
                  "Sportsbet", "Stake"):
         assert f'label:"{name}"' in src
     assert "google.com/s2/favicons" in src
-    assert "onError={()=>setFailed(true)}" in src
+    assert '<IdentityImage sources={[localImage,brand?' in src
+    loader=read("frontend/src/identity-image.tsx")
+    assert 'onError={()=>setFailure({signature,index:index+1})}' in loader
+    assert 'if(!src)return <>{fallback}</>;' in loader
     assert "bookmaker-brand-initials" in src
     assert "compact?:boolean" in src
 
