@@ -10,15 +10,13 @@ def test_match_group_order_not_alphabetic_and_before_sql_limit():
         '@app.get("/api/fixtures/focus")',1)[0]
     assert 'rank=case(order,value=Fixture.league_id,else_=100)' in segment
     assert 'q.order_by(priority_bucket,rank,Fixture.kickoff,Fixture.id)' in segment
-    assert 'priority_bucket=case(' in segment and 'Fixture.status.in_(LIVE),0' in segment
+    assert 'priority_bucket=case(' in segment and '(development,3)' in segment
     assert segment.index('q.order_by(priority_bucket,rank,Fixture.kickoff,Fixture.id)')<segment.index('.limit(limit)')
-    assert segment.index('128:0')<segment.index('39:1')<segment.index('253:30')
+    assert segment.index('2:0,13:1,3:2,128:3')<segment.index('39:10')
     editorial=src("frontend/src/league-editorial.ts")
-    assert '128:0,39:1,140:2,135:3' in editorial
-    assert '2:20,13:21,11:22' in editorial
-    assert '253:30,71:31' in editorial
+    assert '2:0,13:1,3:2,128:3' in editorial
     page=src("frontend/src/main.tsx")
-    assert 'editorialLeagueRank(id,country)' in page
+    assert 'editorialLeagueRank(id,country,name)' in page
     assert 'leagueOrder(a[0]) - leagueOrder(b[0])' in page
     assert 'leaguePriority(a.id,a.country)-leaguePriority(b.id,b.country)' in page
 def test_historico_header_featured_with_shadow_and_mobile():
@@ -55,10 +53,10 @@ def test_featured_major_leagues_are_live_first_in_all_view():
     page=src("frontend/src/main.tsx")
     assert 'featuredLive = (() =>' in page
     assert '[...matches,...(focusCandidates?.data?.live||[])]' in page
-    assert 'leaguePriority(m.league_id,m.league.country)<100' in page
+    assert 'isFeaturedLeague(m.league_id,m.league.name)' in page
     assert 'featuredIds = new Set(featuredLive.map(m=>m.id))' in page
     assert 'matches.filter(m => !featuredIds.has(m.id))' in page
-    assert 'En vivo · primeras divisiones' in page
+    assert 'En vivo · competiciones principales' in page
     assert 'Number(b[1].some(m=>LIVE.has(m.status)))' in page
     assert 'Number(LIVE.has(b.status))-Number(LIVE.has(a.status))' in page
 
@@ -73,17 +71,15 @@ def test_scope_tabs_have_readable_mobile_text_and_history_after_betting():
     assert 'button[aria-pressed="true"] .assist-tab-label' in css
 
 
-def test_top_divisions_before_cups_and_minor_live_games_on_both_screens():
+def test_major_cups_and_senior_divisions_before_minor_live_games_on_both_screens():
     backend=src("backend/app/main.py")
     editorial=src("frontend/src/league-editorial.ts")
     page=src("frontend/src/main.tsx")
-    assert 'first_divisions=(128,39,140,135,78,61,94,88,179,144,203)' in backend
-    assert 'top_flight=Fixture.league_id.in_(first_divisions)' in backend
-    assert '(top_flight & Fixture.status.in_(LIVE),0)' in backend
-    assert '(top_flight,1)' in backend
-    assert '(Fixture.status.in_(LIVE),2)' in backend
+    assert '(development,3)' in backend
+    assert '(major_competitions,0)' in backend
+    assert '(Fixture.status.in_(LIVE),1)' in backend
     assert 'leagueOrder(a[0]) - leagueOrder(b[0])' in page
     assert 'isTopFlightLeague(id)' in page
     assert 'Primera división destacada' in page
-    assert 'Argentina y Europa primero' in page
-    assert '141:56' in editorial  # Spanish Segunda is not classified as Primera
+    assert 'Copas internacionales y ligas principales' in page
+    assert '141:67' in editorial  # Spanish Segunda is not classified as Primera

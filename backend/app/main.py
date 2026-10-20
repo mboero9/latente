@@ -293,28 +293,34 @@ def fixtures(
         # initial batch could omit Argentina, major Europe and the Americas.
         # This is an editorial schedule order, not an inferred audience metric.
         order={
-            # Argentina Primera A, then Europe's premier domestic leagues.
-            128:0,39:1,140:2,135:3,78:4,61:5,94:6,88:7,
-            179:8,144:9,203:10,
-            # Argentine promotion leagues immediately after the top European.
-            129:12,131:13,132:14,133:15,134:16,
-            # Major continental cups and MLS/Americas.
-            2:20,13:21,11:22,3:23,848:24,130:25,1:26,4:27,9:28,
-            253:30,71:31,262:32,72:33,239:34,265:35,268:36,
-            242:37,281:38,250:39,
-            45:55,141:56,
+            # Major senior cups and Argentine Primera precede minor live games.
+            2:0,13:1,3:2,128:3,11:4,130:5,1:6,4:7,9:8,848:9,
+            39:10,140:11,135:12,78:13,61:14,71:15,253:16,262:17,
+            94:18,88:19,16:20,179:21,144:22,203:23,
+            239:24,265:25,268:26,242:27,281:28,250:29,
+            129:60,131:61,132:62,133:63,134:64,72:65,45:66,141:67,
         }
-        first_divisions=(128,39,140,135,78,61,94,88,179,144,203)
         rank=case(order,value=Fixture.league_id,else_=100)
-        # Applies before LIMIT/OFFSET to both En vivo and Partidos:
-        # live first-division > other first-division > other live > remaining.
-        # Data comes from existing PostgreSQL rows, not new provider calls.
-        top_flight=Fixture.league_id.in_(first_divisions)
+        # Correlated on the indexed league identity; do not promote every
+        # Argentine league or a youth competition just because it is live.
+        youth_patterns=["%reserve%","%reserva%","%youth%","%juvenil%",
+                        "%academy%","%development%","%proyecci%"]
+        for age in range(15,24):
+            youth_patterns.extend((f"%u{age}%",f"%u-{age}%",f"%u {age}%",
+                                   f"%sub{age}%",f"%sub-{age}%",f"%sub {age}%"))
+        development=select(League.id).where(
+            League.source==Fixture.source, League.id==Fixture.league_id,
+            or_(*(func.lower(League.name).like(pattern) for pattern in youth_patterns)),
+        ).exists()
+        # Rank before pagination: major senior > other live > other senior
+        # > reserves/youth, even when a reserve match is in progress.
+        major_competitions=Fixture.league_id.in_(
+            tuple(league_id for league_id,position in order.items() if position<50))
         priority_bucket=case(
-            (top_flight & Fixture.status.in_(LIVE),0),
-            (top_flight,1),
-            (Fixture.status.in_(LIVE),2),
-            else_=3,
+            (development,3),
+            (major_competitions,0),
+            (Fixture.status.in_(LIVE),1),
+            else_=2,
         )
         rows = list(
             s.scalars(q.order_by(priority_bucket,rank,Fixture.kickoff,Fixture.id)
@@ -330,8 +336,9 @@ def fixtures(
 # El orden del feed se usa solo para recuperar candidatos; la selección final
 # considera clubes conocidos, estado y competición desde el frontend.
 FOCUS_LEAGUE_ORDER = (
-    128,39,140,135,78,61,94,88,179,144,203,
-    2,13,11,3,848,130,253,71,262,1,4,9,45,129,
+    2,13,3,128,11,130,1,4,9,848,
+    39,140,135,78,61,71,253,262,94,88,16,179,144,203,
+    239,265,268,242,281,250,129,131,132,133,134,72,45,
 )
 
 

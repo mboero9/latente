@@ -49,13 +49,12 @@ const SPORT_NAV_ORDER: string[] = [
 ];
 import { AdPlacement } from "./ads";
 import { WorldScorersPage, WorldScorersSection } from "./world-scorers";
-import { editorialLeagueRank, isTopFlightLeague } from "./league-editorial";
+import { editorialLeagueRank, isTopFlightLeague, isFeaturedLeague, isDevelopmentLeague } from "./league-editorial";
 import { ClubHonours, NationalHonours } from "./historical-honours";
 import { FootballLegendsCompare } from "./football-legends";
 import { RugbyHomeTables } from "./rugby-home-tables";
 
-// Editorial ordering: Argentine football and CONMEBOL cups before all other
-// leagues in the mobile shortcuts, catalog and home match list.
+// The major senior cups and Argentine Primera lead the home and shortcuts.
 const CURRENT_CLAUSURA_2026 = new Date().getFullYear() === 2026 &&
   new Date().getMonth() >= 6;
 const argentinaLeagueName = (l:League) =>
@@ -63,13 +62,15 @@ const argentinaLeagueName = (l:League) =>
     ? "Torneo Clausura 2026 · Liga Profesional"
     : l.name;
 const LATENTE_PRIMARY_LEAGUES = [
-  {id:128,label:CURRENT_CLAUSURA_2026?"🇦🇷 Torneo Clausura 2026":"🇦🇷 Primera División"},
-  {id:130,label:"🏆 Copa Argentina"},
+  {id:2,label:"🏆 Champions League"},
   {id:13,label:"🏆 Libertadores"},
+  {id:3,label:"🏆 Europa League"},
+  {id:128,label:CURRENT_CLAUSURA_2026?"🇦🇷 Torneo Clausura 2026":"🇦🇷 Primera División"},
   {id:11,label:"🏆 Sudamericana"},
+  {id:130,label:"🏆 Copa Argentina"},
 ] as const;
-const leaguePriority = (id:number,country?:string|null) =>
-  editorialLeagueRank(id,country);
+const leaguePriority = (id:number,country?:string|null,name="") =>
+  editorialLeagueRank(id,country,name);
 const LIVE = new Set(["1H", "HT", "2H", "ET", "BT", "P", "LIVE", "INT"]);
 const labels: Record<string, string> = {
   NS: "Por jugar",
@@ -531,11 +532,13 @@ function selectSpotlight(liveMatches: Match[], upcoming: Match[] = []): Match | 
   // Nunca mostrar como "en vivo" un fixture abandonado por el proveedor:
   // una duración superior a 8h no corresponde a un partido de fútbol actual.
   const active = liveMatches.filter(m =>
+    !isDevelopmentLeague(m.league.name) &&
     LIVE.has(m.status) &&
     Number.isFinite(new Date(m.kickoff).getTime()) &&
     now - new Date(m.kickoff).getTime() <= 8 * 3600000
   );
   const next = upcoming.filter(m =>
+    !isDevelopmentLeague(m.league.name) &&
     ["NS", "TBD"].includes(m.status) &&
     Number.isFinite(new Date(m.kickoff).getTime()) &&
     new Date(m.kickoff).getTime() >= now - 5 * 60000 &&
@@ -712,9 +715,9 @@ function FixturesView({
       }
       if(league || page!==0) return [] as Match[];
       return [...liveCandidates.values()]
-        .filter(m=>leaguePriority(m.league_id,m.league.country)<100)
-        .sort((a,b)=>leaguePriority(a.league_id,a.league.country) -
-                      leaguePriority(b.league_id,b.league.country)
+        .filter(m=>isFeaturedLeague(m.league_id,m.league.name))
+        .sort((a,b)=>leaguePriority(a.league_id,a.league.country,a.league.name) -
+                      leaguePriority(b.league_id,b.league.country,b.league.name)
           || focusPriority(b)-focusPriority(a)
           || a.kickoff.localeCompare(b.kickoff) || a.id-b.id)
         .slice(0,12);
@@ -724,9 +727,8 @@ function FixturesView({
   for (const m of matches.filter(m => !featuredIds.has(m.id)))
     groups.set(m.league_id, [...(groups.get(m.league_id) || []), m]);
   const leagueOrder = (id: number) => {
-    const leagueRow=leagues.find(l=>l.id===id);
-    const editorial=leaguePriority(id,leagueRow?.country);
-    return editorial < 100 ? editorial : 1000;
+    const leagueRow=groups.get(id)?.[0]?.league || leagues.find(l=>l.id===id);
+    return leaguePriority(id,leagueRow?.country,leagueRow?.name);
   };
   const sorted = [...groups].sort((a, b) => live
     ? leagueOrder(a[0]) - leagueOrder(b[0])
@@ -754,7 +756,7 @@ function FixturesView({
           )}
           {league && <LeagueRecent id={league.id} season={league.season} />}
           {!league && <nav class="argentina-conmebol-shortcuts"
-            aria-label="Acceso rápido a fútbol argentino y copas CONMEBOL">
+            aria-label="Competiciones principales">
             {LATENTE_PRIMARY_LEAGUES.filter(item=>leagues.some(l=>l.id===item.id))
               .map(item=><a href={link(`/league/${item.id}`)} key={item.id}>
                 {item.label}
@@ -763,8 +765,8 @@ function FixturesView({
           {featuredLive.length > 0 && <section class="live-highlights live-major-first"
              aria-label="Partidos importantes en vivo">
             <div class="live-highlights-heading">
-              <h2><span aria-hidden="true">🔴</span> En vivo · primeras divisiones</h2>
-              <span>Argentina y Europa primero · después copas y América</span>
+              <h2><span aria-hidden="true">🔴</span> En vivo · competiciones principales</h2>
+              <span>Copas internacionales y ligas principales</span>
             </div>
             <div class="match-group panel">
               {featuredLive.map(m => <MatchListing key={m.id}
@@ -780,7 +782,8 @@ function FixturesView({
             <MessiGoalTracker match={interMiamiFocus}/>
           </section>}
           {!league && (live || inPlay.length>0 || Boolean(focusCandidates?.data?.live.length)) && <PriorityGoals
-            matches={[...matches,...(focusCandidates?.data?.live||[])]}
+            matches={[...matches,...(focusCandidates?.data?.live||[])]
+              .filter(m=>!isDevelopmentLeague(m.league.name))}
             snapshots={liveIncidents?.data||[]} score={focusPriority}/>}
           <DatePicker day={day} setDay={setDay} tz={tz} />
           <div class="match-controls">

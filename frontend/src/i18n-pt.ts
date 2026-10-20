@@ -1,5 +1,8 @@
 /** Brazilian Portuguese catalogue. Names of clubs, players, leagues and brands remain unchanged. */
 export const PT_BR: Record<string, string> = {
+  "Competiciones principales": "Principais competições",
+  "En vivo · competiciones principales": "Ao vivo · principais competições",
+  "Copas internacionales y ligas principales": "Copas internacionais e principais ligas",
   "Créditos de imágenes ↗": "Créditos das imagens ↗",
   "LATENTE.CFD - Clubes, Fútbol y Deportes": "LATENTE.CFD - Clubes, Futebol e Esportes",
   "latente.cfd - Clubes, Fútbol y Deportes": "latente.cfd - Clubes, Futebol e Esportes",

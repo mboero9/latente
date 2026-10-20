@@ -1,5 +1,8 @@
 /** Supplementary Spanish to English interface phrases, including dynamic JSX text-node fragments. */
 export const EXTRA_EN: Record<string, string> = {
+  "Competiciones principales": "Major competitions",
+  "En vivo · competiciones principales": "Live · major competitions",
+  "Copas internacionales y ligas principales": "International cups and major leagues",
   "Créditos de imágenes ↗": "Image credits ↗",
   "Próximamente": "Coming up",
   "Partidos importantes en vivo": "Important live matches",

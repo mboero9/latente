@@ -27,13 +27,13 @@ def test_api_exposes_stale_after_final_instead_of_pretending_current():
     assert 'Resultado reciente pendiente de reflejarse.' in ui
     assert 'recent_results_pending?: boolean;' in read("frontend/src/types.ts")
 
-def test_first_argentina_second_europe_then_ascenso_before_americas():
+def test_major_cups_and_primera_precede_ascenso():
     ranks=read("frontend/src/league-editorial.ts")
     backend=read("backend/app/main.py")
     side=read("frontend/src/sidebar-featured-leagues.ts")
-    assert ranks.index('128:0,39:1,140:2')<ranks.index('129:12,131:13,132:14')
-    assert ranks.index('129:12,131:13,132:14')<ranks.index('253:30,71:31')
-    assert backend.index('129:12,131:13,132:14')<backend.index('253:30,71:31')
+    assert ranks.index('2:0,13:1,3:2,128:3')<ranks.index('129:60,131:61,132:62')
+    assert ranks.index('253:16')<ranks.index('129:60,131:61,132:62')
+    assert backend.index('2:0,13:1,3:2,128:3')<backend.index('129:60,131:61,132:62')
     assert side.index('result.push({title:"Argentina · Primera División"') < side.index('result.push({title:section.title,items})')
     assert 'section.title==="Europa" && ascenso.length' in side
     assert 'result.push({title:"Argentina · Ascenso",items:ascenso})' in side
