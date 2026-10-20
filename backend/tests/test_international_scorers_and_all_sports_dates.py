@@ -44,7 +44,7 @@ def test_most_important_live_matches_first_and_header_position():
     bet=page.index('["/bet", "18+ Dónde apostar"]')
     historic=page.index('["/world-scorers", "✦ HISTÓRICO"]')
     assert bet<historic
-    assert 'En vivo · primeras divisiones' in page
+    assert 'En vivo · competiciones principales' in page
     assert 'priority_bucket=case(' in main
     assert 'q.order_by(priority_bucket,rank,Fixture.kickoff,Fixture.id)' in main
 
