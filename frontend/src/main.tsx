@@ -20,6 +20,7 @@ import type { LiveOddsSummary } from "./match-odds";
 import { LiveIncidentStrip, type LiveIncidentSnapshot } from "./live-incidents";
 import { PriorityGoals } from "./priority-goals";
 import { MatchMediaTabs } from "./match-media-tabs";
+import { MatchHighlightsLink } from "./match-highlights-link";
 import { LiveRecentForm, type LiveTeamForm } from "./live-form";
 import { LiveBookmakers } from "./live-bookmakers";
 import { readBettingAudience, type BettingAudience } from "./betting-audience";
@@ -600,6 +601,7 @@ function MatchListing({
   const active = LIVE.has(m.status);
   return <div class={`match-row-container${featured ? " featured-live-match" : ""}`}>
     <MatchRow match={m} tz={tz} />
+    <MatchHighlightsLink match={m} />
     {active && <LiveIncidentStrip match={m} snapshot={incidents} />}
     {active && <LiveOddsMini fixtureId={m.id} home={m.home.name}
       away={m.away.name} entry={odds}
@@ -1444,9 +1446,12 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
     DISPLAY_REFRESH_MS,
   );
   const m = result?.data;
+  const returnTo = location.hash === `#/match/${id}/highlights`
+    ? routeOrigin(`/match/${id}/highlights`)
+    : routeOrigin(`/match/${id}`);
   return (
     <>
-      <a class="back-link" href={link(routeOrigin(`/match/${id}`))}>
+      <a class="back-link" href={link(returnTo)}>
         <Icon name="left" />
         Volver a partidos
       </a>

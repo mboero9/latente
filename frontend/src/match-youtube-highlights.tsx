@@ -1,4 +1,4 @@
-import { useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { useApi } from "./api";
 import type { Match } from "./types";
 
@@ -20,9 +20,22 @@ export function MatchYoutubeHighlights({match}:{match:Match}) {
   const [playing,setPlaying] = useState(false);
   const [posterFailed,setPosterFailed] = useState(false);
   const completed = FINISHED.has(match.status);
+  const recap = useRef<HTMLElement|null>(null);
+  const scrolled = useRef<number|null>(null);
+  const requested = location.hash === `#/match/${match.id}/highlights`;
   const {result,loading,error} = useApi<Video|null>(
     completed ? `/api/fixtures/${match.id}/highlights` : null,60000
   );
+  useEffect(() => {
+    if (!completed || loading || !requested || scrolled.current === match.id) return;
+    const frame = requestAnimationFrame(() => {
+      const target = recap.current;
+      if (!target) return;
+      target.scrollIntoView({block:"start", behavior:"auto"});
+      scrolled.current = match.id;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [match.id, completed, loading, requested]);
   if (!completed) return null;
 
   const video = result?.data;
@@ -35,7 +48,7 @@ export function MatchYoutubeHighlights({match}:{match:Match}) {
     "resumen goles highlights"].filter(Boolean).join(" ");
   const youtubeSearch = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
 
-  return <article class="panel match-youtube-highlights" aria-label="Resumen de goles">
+  return <article id="match-highlights" ref={recap} class="panel match-youtube-highlights" aria-label="Resumen de goles">
     <h2>▶ Resumen de goles</h2>
     {id && video ? <div class="match-youtube-verified">
       <div class="match-youtube-player">
@@ -70,7 +83,7 @@ export function MatchYoutubeHighlights({match}:{match:Match}) {
     </div> : <div class="match-youtube-unavailable">
       <p class="updated">{loading ? "Comprobando si se publicó el resumen…" :
         error ? "No pudimos consultar los resúmenes en este momento." :
-        "Todavía no hay un resumen verificado para este partido. Conservamos el minuto a minuto y revisamos los canales disponibles con el cron de 10 minutos."}</p>
+        "Todavía no hay un resumen verificado para este partido. Aparecerá cuando encontremos un video del encuentro en los canales disponibles."}</p>
       <a class="youtube-source-link" href={youtubeSearch}
         target="_blank" rel="noopener noreferrer">
         Buscar resumen de este partido en YouTube ↗

@@ -17,7 +17,7 @@ from types import SimpleNamespace
 from xml.etree import ElementTree as ET
 
 import httpx
-from sqlalchemy import select
+from sqlalchemy import case, select
 from .db import session_scope
 from .ingest import upsert
 from .models import Fixture, SportSnapshot, Team, utcnow
@@ -28,6 +28,7 @@ CHANNEL_ID = re.compile(r"^UC[A-Za-z0-9_-]{22}$")
 ATOM = "{http://www.w3.org/2005/Atom}"
 YT = "{http://www.youtube.com/xml/schemas/2015}"
 FINISHED = frozenset({"FT", "AET", "PEN"})
+INTERNATIONAL_CUPS = frozenset({2, 3, 848, 13, 11, 16})
 PRIORITY_LEAGUES = frozenset({
     128, 129, 130, 134, 13, 11, 253, 39, 140, 135, 78, 61, 2, 3,
     1, 16,
@@ -50,6 +51,7 @@ COMPETITION_MARKERS = {
     2: ("champions league",),
     3: ("europa league",),
     848: ("conference league",),
+    16: ("concacaf champions cup", "concacaf champions league", "concachampions"),
     253: ("major league soccer", "mls"),
     39: ("premier league",),
 }
@@ -85,6 +87,16 @@ CHANNELS = (
             frozenset({128,129,130,134}), "broadcaster"),
     Channel("UCSZbXT5TLLW_i-5W8FZpFsg", "Major League Soccer", frozenset({253}), "organizer"),
     Channel("UCyGa1YEx9ST66rYrJTGIKOw", "UEFA", frozenset({2,3,848,4}), "organizer"),
+    # Public channel pages verified on 20 Oct 2026:
+    # https://www.youtube.com/channel/UCqn7r-so0mBLaJTtTms9dAQ
+    # https://www.youtube.com/channel/UCET00YnetHT7tOpu12v8jxg
+    # https://www.youtube.com/channel/UC4i_9WvfPRTuRWEaWyfKuFw
+    Channel("UCqn7r-so0mBLaJTtTms9dAQ", "Concacaf",
+            frozenset({16}), "organizer"),
+    Channel("UCET00YnetHT7tOpu12v8jxg", "CBS Sports Golazo",
+            frozenset({2,3,848}), "broadcaster"),
+    Channel("UC4i_9WvfPRTuRWEaWyfKuFw", "TNT Sports Football",
+            frozenset({2,3,848}), "broadcaster"),
     Channel("UCw5-xj3AKqEizC7MvHaIPqA", "ESPN Brasil",
             frozenset({13,11,39,140,135,71,72}), "broadcaster"),
 )
@@ -138,6 +150,42 @@ def valid_title(title,home,away):
                 a in raw and b in raw and HIGHLIGHT_WORDS.search(raw) and
                 not INVALID_WORDS.search(raw))
 
+# Explicit aliases only. Never reduce a club to a generic "United", "City",
+# "Real" or "Atletico": that would confuse different fixtures and clubs.
+TEAM_NAME_GROUPS = (
+    frozenset({"manchester city", "man city"}),
+    frozenset({"manchester united", "man utd", "man united"}),
+    frozenset({"paris saint germain", "paris sg", "psg"}),
+    frozenset({"bayern munchen", "bayern munich"}),
+    frozenset({"atletico madrid", "atletico de madrid", "atleti madrid"}),
+    frozenset({"sporting", "sporting cp", "sporting lisbon", "sporting lisboa"}),
+    frozenset({"borussia monchengladbach", "borussia m gladbach"}),
+)
+
+def team_names(name):
+    canonical = norm(name)
+    for group in TEAM_NAME_GROUPS:
+        if canonical in group:
+            return group
+    return frozenset({canonical}) if len(canonical) >= 4 else frozenset()
+
+TEAM_CATEGORY = re.compile(
+    r"\b(women(?:s)?|femenin[oa]s?|feminin[oaes]*|youth|reserves?|reservas?|"
+    r"u ?(?:1[5-9]|2[0-3])|sub ?(?:1[5-9]|2[0-3]))\b")
+
+def valid_fixture_title(title, home, away):
+    raw = norm(title)
+    # Do not attach women's, youth or reserve recaps to the senior men's game.
+    if TEAM_CATEGORY.search(raw) and not TEAM_CATEGORY.search(norm(home + " " + away)):
+        return False
+    home_names, away_names = team_names(home), team_names(away)
+    if (not home_names or not away_names or norm(home) == norm(away) or
+            not HIGHLIGHT_WORDS.search(raw) or INVALID_WORDS.search(raw)):
+        return False
+    padded = " " + raw + " "
+    return any(a != b and " " + a + " " in padded and " " + b + " " in padded
+               for a in home_names for b in away_names)
+
 def parse_feed(xml_data,expected_channel,strict=False):
     if len(xml_data)>400_000:
         if strict: raise ValueError("youtube_feed_oversized")
@@ -172,7 +220,14 @@ def parse_feed(xml_data,expected_channel,strict=False):
 
 def competition_compatible(title,league_id):
     normalized = norm(title)
-    present = {marker for marker in EXCLUSIVE_MARKERS if marker in normalized}
+    padded = " " + normalized + " "
+    found = {marker for marker in EXCLUSIVE_MARKERS
+             if " " + marker + " " in padded}
+    # "CONCACAF Champions League" contains "Champions League", but is NOT UEFA.
+    # Keep the most specific phrase when competition markers overlap.
+    present = {marker for marker in found if not any(
+        marker != other and " " + marker + " " in " " + other + " "
+        for other in found)}
     expected = set(COMPETITION_MARKERS.get(league_id,()))
     # If the uploader named an explicitly different competition, reject.
     if present and not (present & expected):
@@ -189,8 +244,8 @@ def fit(video,fixture,home,away):
     if kickoff.tzinfo is None:
         kickoff = kickoff.replace(tzinfo=timezone.utc)
     stamp = video["published_at"]
-    return (kickoff-timedelta(hours=2) <= stamp <= kickoff+timedelta(days=7)
-            and valid_title(video["title"],home,away)
+    return (kickoff+timedelta(minutes=75) <= stamp <= kickoff+timedelta(days=7)
+            and valid_fixture_title(video["title"],home,away)
             and competition_compatible(video["title"],fixture.league_id))
 
 def region_rank(league_id):
@@ -204,6 +259,11 @@ def fixture_importance(fixture):
     round_name = norm(fixture.round)
     return 100 if any(x in round_name for x in (
         "final","semifinal","quarter","octavos","eliminatorias")) else 0
+
+def fixture_priority(fixture):
+    return (0 if fixture.league_id in INTERNATIONAL_CUPS else 1,
+            region_rank(fixture.league_id), -fixture_importance(fixture),
+            -fixture.kickoff.timestamp())
 
 def source_rank(source):
     return 0 if source.kind == "organizer" else 1
@@ -223,12 +283,12 @@ def sync_bounded(now,fetch=None):
             Fixture.source=="api", Fixture.status.in_(FINISHED),
             Fixture.league_id.in_(PRIORITY_LEAGUES),
             Fixture.kickoff>=now-timedelta(days=8), Fixture.kickoff<=now
-        ).order_by(Fixture.kickoff.desc()).limit(1000)))
+        ).order_by(case((Fixture.league_id.in_(INTERNATIONAL_CUPS), 0),
+                       else_=1), Fixture.kickoff.desc()).limit(1000)))
         fixtures = [SimpleNamespace(id=f.id,home_id=f.home_id,away_id=f.away_id,
             league_id=f.league_id,status=f.status,kickoff=f.kickoff,round=f.round)
             for f in fixtures]
-        fixtures.sort(key=lambda f:(region_rank(f.league_id),
-            -fixture_importance(f), -f.kickoff.timestamp()))
+        fixtures.sort(key=fixture_priority)
         fixtures = fixtures[:450]
         team_ids = {team_id for f in fixtures for team_id in (f.home_id,f.away_id)}
         teams = {t.id:t.name for t in db.scalars(select(Team).where(
@@ -261,6 +321,9 @@ def sync_bounded(now,fetch=None):
             log.info("youtube_feed_unavailable source=%s",source.name)
             continue
         attempted += 1
+        log.info("youtube_feed_checked source=%s uploads=%s latest=%s",
+                 source.name, len(videos),
+                 max((video["published_at"] for video in videos), default=None))
         for fixture in eligible:
             for video in videos:
                 if fit(video,fixture,teams[fixture.home_id],teams[fixture.away_id]):
