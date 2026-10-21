@@ -19,7 +19,9 @@ def test_match_highlights_are_postmatch_privacy_first_and_source_backed():
     worker=source("backend/app/worker.py")
     assert '<MatchMediaTabs key={m.id} match={m}/>' in main
     assert '<MatchYoutubeHighlights match={match}/>' in source("frontend/src/match-media-tabs.tsx")
-    assert '<PriorityGoals' in main
+    # The standalone goals helper still exists, but the home now keeps
+    # those incidents in each match's detail screen rather than a second feed.
+    assert "<PriorityGoals" not in main
     assert 'new Set(["FT","AET","PEN"])' in ui
     assert 'VIDEO_ID.test(video.video_id)' in ui
     assert 'youtube-nocookie.com/embed/' in ui
