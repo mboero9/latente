@@ -30,3 +30,30 @@
 @media (prefers-reduced-motion:reduce) {
   #match-highlights {scroll-behavior:auto}
 }
+
+/* Match-detail recap: visible regional fallback and thumb-friendly controls. */
+.match-youtube-backups {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px 16px;
+  margin-top:10px;
+}
+.match-youtube-next {
+  appearance:none;
+  border:1px solid #1686bb;
+  border-radius:7px;
+  background:rgba(91,191,238,.12);
+  color:inherit;
+  padding:9px 13px;
+  font:inherit;
+  font-weight:700;
+  cursor:pointer;
+}
+.match-youtube-next:hover {background:rgba(91,191,238,.24)}
+.match-youtube-next:focus-visible {outline:2px solid #178dbf;outline-offset:3px}
+.match-youtube-backups .youtube-source-link {margin:0}
+@media (max-width:600px) {
+  .match-youtube-backups {align-items:stretch;flex-direction:column;gap:8px}
+  .match-youtube-next {min-height:44px;text-align:center}
+}
