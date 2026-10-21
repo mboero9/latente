@@ -48,11 +48,11 @@ test('the official player reports restrictions, cues without autoplay, and relea
 });
 
 
-test('deep links show a poster before loading a possibly region-blocked iframe',async()=>{
+test('deep links render verified embed without autoplay and keep a regional fallback',async()=>{
   const {readFileSync}=await import('node:fs');
   const ui=readFileSync(new URL('../src/match-youtube-highlights.tsx',import.meta.url),'utf8');
-  assert.match(ui,/const showPlayer = completed && !!id && playing;/);
-  assert.match(ui,/\{playing \? <iframe/);
+  assert.match(ui,/const showPlayer = completed && !!id && \(requested \|\| playing\);/);
+  assert.match(ui,/\{showPlayer \? <iframe/);
   assert.match(ui,/availableRecap\(result\?\.data,\[\.\.\.rejectedVideos,id\]\)/);
   assert.match(ui,/onClick=\{tryNextRecap\}/);
   assert.match(ui,/\[2,5,100,101,150,153\]\.includes\(code\)/);
