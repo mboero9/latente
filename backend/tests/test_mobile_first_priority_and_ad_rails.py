@@ -90,5 +90,6 @@ def test_vertical_ads_are_prepared_not_served_to_unapproved_accounts():
 def test_unrelated_live_integrity_mechanisms_remain_in_place():
     page=read("frontend/src/main.tsx")
     assert 'if (m.stale) score -= 120' in page
-    assert '"Cuota de consultas agotada"' in page
+    assert 'status.quota_exhausted && (' in page
+    assert 'Mostramos la última información disponible; puede estar desactualizada.' in page
     assert "const warning =" in page

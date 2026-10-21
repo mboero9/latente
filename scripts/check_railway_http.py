@@ -30,7 +30,8 @@ def main():
     for agent in AGENTS:
         code, headers, body = get("/api/health", agent)
         if args.api_unavailable:
-            assert code == 502, (agent, code)  # Never fake a healthy response.
+            # Docker may refuse immediately or time out after the IP stops.
+            assert code in (502, 504), (agent, code)  # Never fake health.
         else:
             assert code == 200 and json.loads(body) == {"status": "ok"}
             assert headers["Cache-Control"] == "no-store"

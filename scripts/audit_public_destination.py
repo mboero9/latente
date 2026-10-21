@@ -9,6 +9,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import time
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -85,7 +86,25 @@ def main():
         source = body.decode("utf-8", errors="replace")
         gtm["hosts_in_source"] = sorted(set(re.findall(r"https?://([a-zA-Z0-9.-]+)", source)))
         gtm["custom_html_template_present"] = '"__html"' in source
+        resource = re.search(r'"resource"\s*:\s*', source)
+        if resource:
+            try:
+                config, _ = json.JSONDecoder().raw_decode(source[resource.end():])
+                # Container configuration is publicly served in this script;
+                # record it for review without executing its runtime.
+                gtm["published_resource"] = config
+            except ValueError:
+                gtm["resource_parse_error"] = True
     records.append(gtm)
+    # Preserve first-request failures above. A separate bounded warm sample
+    # helps distinguish quota state from an API that is still starting.
+    for delay in (2, 5, 10):
+        time.sleep(delay)
+        record, _ = fetch("https://latente.cfd/api/status", agents["browser"])
+        record["sample"] = "warm-follow-up"
+        records.append(record)
+        if record.get("status") == 200:
+            break
     summary = {"observed_at_utc": datetime.now(timezone.utc).isoformat(), "records": records}
     (output / "report.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
