@@ -49,7 +49,10 @@ def main():
         argv = [sys.executable, "-m", "uvicorn", "app.main:app", "--host", os.getenv("API_BIND_HOST", "0.0.0.0"),
                 "--port", str(port), "--no-proxy-headers"]
     elif mode == "ingest":
-        argv = [sys.executable, "-m", "app.worker", "--once", "--max-seconds", "120"]
+        # Live fixtures need a persistent worker: Railway Cron minimum is 5m.
+        # The worker itself schedules live jobs every 120 seconds and runs
+        # media/other-sports synchronization on its old 10-minute cadence.
+        argv = [sys.executable, "-m", "app.worker"]
     else:
         argv = [sys.executable, "-m", "app.worker"]
     os.execv(sys.executable, argv)
