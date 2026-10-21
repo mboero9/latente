@@ -1724,11 +1724,6 @@ function App() {
               <option value="en">🇺🇸 EN</option>
               <option value="pt">🇧🇷 PT</option>
             </select>
-            {status?.mode === "api" && (
-              <span class="api-usage" title="Solicitudes al proveedor utilizadas hoy. No incluye las consultas de los visitantes a Latente.">
-                API {status.requests_today}/{status.daily_budget}
-              </span>
-            )}
             {mode === "demo" && <span class="demo-badge">DEMO</span>}
             <button
               class="icon-button theme-button"
@@ -1853,11 +1848,6 @@ function App() {
                         : "Mostramos los últimos datos recibidos. Revisá la hora de actualización."}
               </span>
             </div>
-          )}
-          {status?.mode === "api" && status.quota_exhausted && (
-            <p class="updated" role="status">
-              Mostramos la última información disponible; puede estar desactualizada.
-            </p>
           )}
           {leaguesApi.error && (
             <ErrorBox error={leaguesApi.error} retry={leaguesApi.retry} />

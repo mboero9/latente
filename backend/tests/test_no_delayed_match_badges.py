@@ -21,8 +21,10 @@ def test_real_integrity_signals_remain_available():
     main=read("frontend/src/main.tsx")
     assert "if (m.stale) score -= 120" in main  # keep less fresh games deprioritized
     assert "meta.updated_at" in main  # readers can inspect actual update time
-    assert 'status.quota_exhausted && (' in main
-    assert 'Mostramos la última información disponible; puede estar desactualizada.' in main
+    assert 'status.quota_exhausted' not in main
+    assert 'status.requests_today' not in main
+    assert 'status.daily_budget' not in main
+    assert 'Mostramos la última información disponible; puede estar desactualizada.' not in main
     assert '"Actualización automática detenida"' in main
     assert "status.worker_online" in main
     assert "const warning =" in main
