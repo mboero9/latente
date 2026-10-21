@@ -131,10 +131,13 @@ def match_payload(s, rows):
             )
         )
     }
+    from .aggregate_scores import aggregate_scores
+    aggregates = aggregate_scores(s, rows, settings.mode)
     now = utcnow()
     return [
         {
             **public(r),
+            "aggregate": aggregates.get(r.id),
             "home": teams[r.home_id],
             "away": teams[r.away_id],
             "league": leagues[r.league_id],
