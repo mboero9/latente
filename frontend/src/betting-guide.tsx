@@ -1,6 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { useApi } from "./api";
 import { BookmakerMark } from "./bookmaker-brands";
+import { BetssonAffiliatePlacement, getBetssonPlacement } from "./betsson-affiliate";
 import { readBettingAudience, saveBettingAudience } from "./betting-audience";
 
 type Entry={name:string;url:string;note:string;kind:"private"|"public"};
@@ -8,7 +9,7 @@ const AR_CABA:Entry[]=[
  {name:"Betano",url:"https://www.betano.bet.ar/",kind:"private",note:"Comprobar habilitación del dominio y oferta en la jurisdicción"},
  {name:"bplay",url:"https://caba.bplay.bet.ar/",kind:"private",note:"Dominio específico de CABA"},
  {name:"bet365",url:"https://www.bet365.bet.ar/",kind:"private",note:"Verificar habilitación actual para CABA"},
- {name:"Betsson",url:"https://www.betsson.bet.ar/",kind:"private",note:"Confirmar licencia y restricciones territoriales"},
+ {name:"Betsson",url:"https://caba.betsson.bet.ar/",kind:"private",note:"Sitio para Ciudad de Buenos Aires · referencia informativa, no enlace afiliado"},
  {name:"BetWarrior",url:"https://caba.betwarrior.bet.ar/",kind:"private",note:"Dominio específico de CABA"},
  {name:"Codere",url:"https://m.caba.codere.bet.ar/",kind:"private",note:"Dominio específico de CABA"},
 ];
@@ -18,6 +19,8 @@ const AR_PBA:Entry[]=[
    note:"Operador con licencia provincial publicada · confirmar vigencia"},
   {name:"Stake",url:"https://pba.stake.bet.ar/",kind:"private",
    note:"Operador con licencia provincial publicada · confirmar vigencia"},
+  {name:"Betsson",url:"https://pba.betsson.bet.ar/",kind:"private",
+   note:"Sitio para Provincia de Buenos Aires · referencia informativa, no enlace afiliado"},
 ];
 const LICENSED: Record<string,Entry[]>={
  ES:[
@@ -64,10 +67,10 @@ const COUNTRY_CHOICES=[
  ["PY","Paraguay"],["EC","Ecuador"],["BO","Bolivia"],["VE","Venezuela"],
  ["DO","República Dominicana"]
 ] as const;
-function OperatorList({items,type,adult}:{
-  items:Entry[];type:"public"|"private";adult:boolean;
+function OperatorList({items,type,adult,suppressBetsson=false}:{
+  items:Entry[];type:"public"|"private";adult:boolean;suppressBetsson?:boolean;
 }) {
- const filtered=items.filter(item=>item.kind===type);
+ const filtered=items.filter(item=>item.kind===type && !(suppressBetsson && item.name==="Betsson"));
  return <section class="licensed-operators">
    <h3>{type==="private"?"Operadores privados · referencias sujetas a licencia":
      "Opciones estatales o de monopolio regulado · modalidades diferentes"}</h3>
@@ -93,8 +96,8 @@ function OperatorList({items,type,adult}:{
        :"No se confirmó una casa estatal que publique cuotas deportivas comparables. El regulador público se presenta aparte: no es una casa de apuestas."}</p>}
  </section>;
 }
-export function BettingGuide({country,province:externalProvince,onProvinceChange:externalChange,adult=false}:{
- country:string;province?:string;onProvinceChange?:(next:string)=>void;adult?:boolean;
+export function BettingGuide({country,province:externalProvince,onProvinceChange:externalChange,adult=false,geoCountry}:{
+ country:string;province?:string;onProvinceChange?:(next:string)=>void;adult?:boolean;geoCountry?:string|null;
 }) {
  const [fallbackProvince,setFallbackProvince]=useState("CABA");
  const province=externalProvince||fallbackProvince;
@@ -103,6 +106,7 @@ export function BettingGuide({country,province:externalProvince,onProvinceChange
  const blocked=country==="BR";
  const offers=country==="AR"?
    (province==="CABA"?AR_CABA:province==="PBA"?AR_PBA:[]):LICENSED[country] || [];
+ const betssonPlacement=getBetssonPlacement({country,province,geoCountry,adult});
  return <section class="betting-guide" aria-label="Información legal sobre operadores por país">
    <h2>18+ · Regulación y operadores por país</h2>
    <p class="updated">Directorio informativo, separado de las cuotas y los marcadores.
@@ -122,12 +126,14 @@ export function BettingGuide({country,province:externalProvince,onProvinceChange
       <p class="coverage-notice">No tenemos un regulador y un mercado de casas
         verificables para este país. Consultá primero la normativa local; no
         mostramos operadores sin confirmar sus autorizaciones.</p>}
+   <BetssonAffiliatePlacement placement={betssonPlacement}/>
    {blocked?<p class="coverage-notice">Brasil: por la Medida Provisoria
       1.394/2026 no mostramos operadores comerciales, logos ni enlaces
       promocionales de apuestas de cuota fija para esta jurisdicción.</p>:
       <>
         <OperatorList items={offers} type="public" adult={adult}/>
-        <OperatorList items={offers} type="private" adult={adult}/>
+        <OperatorList items={offers} type="private" adult={adult}
+          suppressBetsson={Boolean(betssonPlacement)}/>
       </>}
    <p class="odds-warning">Solo mayores de 18 años o edad superior exigida.
      Apostar puede ocasionar pérdidas. No hay ganancias garantizadas.
@@ -172,6 +178,7 @@ export function BettingView() {
    en mi jurisdicción antes de acceder a un operador.
   </label>
   <BettingGuide country={country} province={province} adult={adult}
+    geoCountry={result?.data?.country || null}
     onProvinceChange={next=>{
       setProvince(next);setAdult(false);saveBettingAudience(null);
     }}/>

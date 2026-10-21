@@ -1,0 +1,55 @@
+/* Separate, opt-in placement: never shown on the sports homepage. */
+.betsson-affiliate-ad {
+  max-width: 760px;
+  margin: 18px 0 22px;
+  border: 1px solid var(--line, #b4b9be);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--soft, #f4f7f7);
+}
+.betsson-affiliate-label {
+  padding: 9px 14px;
+  font-size: .78rem;
+  font-weight: 750;
+  color: var(--muted, #46525b);
+  letter-spacing: .015em;
+}
+.betsson-affiliate-media {
+  display: block;
+  padding: 8px 12px;
+  text-align: center;
+}
+.betsson-affiliate-media img {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  max-height: 320px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.betsson-affiliate-warning {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 74px;
+  padding: 14px 16px;
+  border-top: 2px solid currentColor;
+  background: #101a22;
+  color: #fff;
+  text-align: center;
+  font-size: clamp(.9rem, 1.45vw, 1.15rem);
+  font-weight: 800;
+  line-height: 1.45;
+}
+.betsson-affiliate-disclosure {
+  margin: 0;
+  padding: 12px 14px;
+  font-size: .8rem;
+  line-height: 1.5;
+  color: var(--muted, #46525b);
+}
+@media (max-width: 650px) {
+  .betsson-affiliate-label { font-size: .75rem; }
+  .betsson-affiliate-warning { min-height: 80px; }
+}
