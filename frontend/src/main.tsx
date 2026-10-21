@@ -48,7 +48,7 @@ const SPORT_NAV_ORDER: string[] = [
 ];
 import { AdPlacement } from "./ads";
 import { WorldScorersPage, WorldScorersSection } from "./world-scorers";
-import { editorialLeagueRank, isTopFlightLeague, isFeaturedLeague } from "./league-editorial";
+import { editorialLeagueRank, isTopFlightLeague, isFeaturedLeague, isDevelopmentLeague } from "./league-editorial";
 import { ClubHonours, NationalHonours } from "./historical-honours";
 import { FootballLegendsCompare } from "./football-legends";
 import { RugbyHomeTables } from "./rugby-home-tables";
