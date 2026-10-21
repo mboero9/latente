@@ -11,6 +11,9 @@ const FINISHED = new Set(["FT","AET","PEN"]);
  * keep the poster until Play; neither path enables autoplay.
  */
 export function MatchYoutubeHighlights({match}:{match:Match}) {
+  // Visiting a finished match through "Highlights partido" opens the
+  // verified iframe immediately, but never auto-plays copyrighted content.
+  const requested = location.hash === `#/match/${match.id}/highlights`;
   const [playing,setPlaying] = useState(false);
   const [posterFailed,setPosterFailed] = useState(false);
   const [rejectedVideos,setRejectedVideos] = useState<string[]>([]);
@@ -18,7 +21,6 @@ export function MatchYoutubeHighlights({match}:{match:Match}) {
   const player = useRef<HTMLIFrameElement|null>(null);
   const recap = useRef<HTMLElement|null>(null);
   const scrolled = useRef<number|null>(null);
-  const requested = location.hash === `#/match/${match.id}/highlights`;
   const {result,loading,error} = useApi<RecapVideo|null>(
     completed ? `/api/fixtures/${match.id}/highlights` : null,60000
   );
@@ -34,7 +36,7 @@ export function MatchYoutubeHighlights({match}:{match:Match}) {
   }, [match.id, completed, loading, requested]);
   const video = availableRecap(result?.data,rejectedVideos);
   const id = video && VIDEO_ID.test(video.video_id) ? video.video_id : null;
-  const showPlayer = completed && !!id && playing;
+  const showPlayer = completed && !!id && (requested || playing);
   // YouTube's regional rights vary by viewer: keep a verified backup handy.
   const alternative = id ? availableRecap(result?.data,[...rejectedVideos,id]) : null;
   const tryNextRecap = () => {
@@ -68,7 +70,7 @@ export function MatchYoutubeHighlights({match}:{match:Match}) {
     <h2>▶ Resumen de goles</h2>
     {id && video ? <div class="match-youtube-verified">
       <div class="match-youtube-player">
-        {playing ? <iframe key={id} ref={player}
+        {showPlayer ? <iframe key={id} ref={player}
           title={`Resumen: ${match.home.name} vs. ${match.away.name}`}
           src={`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`}
           allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
@@ -105,7 +107,7 @@ export function MatchYoutubeHighlights({match}:{match:Match}) {
         {rejectedVideos.length>0 && <small class="updated" role="status">
           El video anterior no pudo reproducirse aquí; se mostró otra opción si había una verificada.
         </small>}
-        {playing && <small class="updated" role="status">
+        {showPlayer && <small class="updated" role="status">
           Si YouTube indica que el video está bloqueado en tu país,
           usá “No se ve” para cambiarlo u obtener una búsqueda alternativa.
         </small>}
