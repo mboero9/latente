@@ -1,16 +1,9 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { useApi } from "./api";
 import type { Match } from "./types";
-
-type Video = {
-  video_id: string;
-  title: string;
-  channel: string;
-  published_at: string;
-  source_kind?: "organizer" | "broadcaster";
-};
+import { availableRecap, VIDEO_ID, type RecapVideo } from "./recap-candidates";
+import { observeYoutubePlayback } from "./youtube-playback";
 const FINISHED = new Set(["FT","AET","PEN"]);
-const VIDEO_ID = /^[a-zA-Z0-9_-]{11}$/;
 
 /** Match-detail-only YouTube recap. Only verified, fixture-specific videos
  * persisted in PostgreSQL can render an actual poster and player.
@@ -20,11 +13,13 @@ const VIDEO_ID = /^[a-zA-Z0-9_-]{11}$/;
 export function MatchYoutubeHighlights({match}:{match:Match}) {
   const [playing,setPlaying] = useState(false);
   const [posterFailed,setPosterFailed] = useState(false);
+  const [rejectedVideos,setRejectedVideos] = useState<string[]>([]);
   const completed = FINISHED.has(match.status);
+  const player = useRef<HTMLIFrameElement|null>(null);
   const recap = useRef<HTMLElement|null>(null);
   const scrolled = useRef<number|null>(null);
   const requested = location.hash === `#/match/${match.id}/highlights`;
-  const {result,loading,error} = useApi<Video|null>(
+  const {result,loading,error} = useApi<RecapVideo|null>(
     completed ? `/api/fixtures/${match.id}/highlights` : null,60000
   );
   useEffect(() => {
@@ -37,10 +32,21 @@ export function MatchYoutubeHighlights({match}:{match:Match}) {
     });
     return () => cancelAnimationFrame(frame);
   }, [match.id, completed, loading, requested]);
+  const video = availableRecap(result?.data,rejectedVideos);
+  const id = video && VIDEO_ID.test(video.video_id) ? video.video_id : null;
+  const showPlayer = completed && !!id && (requested || playing);
+  useEffect(() => {
+    if (!showPlayer || !id || !player.current) return;
+    return observeYoutubePlayback(player.current,id,() => {
+      setRejectedVideos(previous => previous.includes(id) ? previous : [...previous,id]);
+      setPosterFailed(false);
+    });
+  }, [id,showPlayer]);
   if (!completed) return null;
 
-  const video = result?.data;
-  const id = video && VIDEO_ID.test(video.video_id) ? video.video_id : null;
+  const rejected = !!result?.data && !video && rejectedVideos.length > 0;
+  const originalId = result?.data && VIDEO_ID.test(result.data.video_id)
+    ? result.data.video_id : null;
   const score = match.home_goals !== null && match.away_goals !== null
     ? `${match.home_goals} – ${match.away_goals}` : null;
   // This external search is clearly distinct from a verified clip.
@@ -53,9 +59,9 @@ export function MatchYoutubeHighlights({match}:{match:Match}) {
     <h2>▶ Resumen de goles</h2>
     {id && video ? <div class="match-youtube-verified">
       <div class="match-youtube-player">
-        {(requested || playing) ? <iframe
+        {(requested || playing) ? <iframe key={id} ref={player}
           title={`Resumen: ${match.home.name} vs. ${match.away.name}`}
-          src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`}
+          src={`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`}
           allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
           allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"/>
         : <button type="button" class="youtube-poster" onClick={()=>setPlaying(true)}
@@ -84,7 +90,11 @@ export function MatchYoutubeHighlights({match}:{match:Match}) {
     </div> : <div class="match-youtube-unavailable">
       <p class="updated">{loading ? "Comprobando si se publicó el resumen…" :
         error ? "No pudimos consultar los resúmenes en este momento." :
+        rejected ? "YouTube no permite reproducir aquí los resúmenes disponibles para este partido. Puede haber restricciones de país o de reproducción en otras páginas." :
         "Todavía no hay un resumen verificado para este partido. Aparecerá cuando encontremos un video del encuentro en los canales disponibles."}</p>
+      {rejected && originalId && <a class="youtube-source-link"
+        href={`https://www.youtube.com/watch?v=${originalId}`}
+        target="_blank" rel="noopener noreferrer">Abrir el video original en YouTube ↗</a>}
       <a class="youtube-source-link" href={youtubeSearch}
         target="_blank" rel="noopener noreferrer">
         Buscar resumen de este partido en YouTube ↗

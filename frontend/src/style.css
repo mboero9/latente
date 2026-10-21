@@ -4729,6 +4729,7 @@
   }
   .match-youtube-highlights .match-youtube-player {
     position:relative;width:100%;max-width:none;aspect-ratio:16/9;
+    min-height:200px;
     border-radius:12px;background:#10141b;overflow:hidden;
   }
   .match-youtube-poster-badge {
