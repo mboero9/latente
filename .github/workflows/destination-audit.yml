@@ -1,0 +1,21 @@
+name: Diagnóstico público de destino
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/audit_public_destination.py
+      - .github/workflows/destination-audit.yml
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/audit_public_destination.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: destination-audit
+          path: destination-audit/
+          retention-days: 7

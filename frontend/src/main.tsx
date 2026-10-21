@@ -1660,9 +1660,9 @@ function App() {
     status?.mode === "api" &&
     (!status.configured ||
       !status.worker_online ||
-      status.quota_exhausted ||
       (status.fixtures_today === 0 && (status.leagues_loaded ?? 0) > 0));
-  // Keep actionable outages visible; generic lag is for internal monitoring.
+  // Quota is operational detail. Keep freshness and independent outages
+  // visible to every visitor, without a prominent quota banner.
   return (
     <>
       <a
@@ -1835,9 +1835,7 @@ function App() {
               <strong>
                 {!status.configured
                   ? "Falta activar la fuente de datos"
-                  : status.quota_exhausted
-                    ? "Cuota de consultas agotada"
-                    : !status.worker_online
+                  : !status.worker_online
                       ? "Actualización automática detenida"
                       : (status.restricted_jobs ?? 0) > 0
                         ? "Algunas fechas o temporadas no están disponibles"
@@ -1848,15 +1846,18 @@ function App() {
               <span>
                 {!status.configured
                   ? "Configurá la clave de API en el servidor."
-                  : status.quota_exhausted
-                    ? "Se conserva la última copia; las consultas se reanudan al renovar la cuota diaria."
-                    : (status.restricted_jobs ?? 0) > 0
+                  : (status.restricted_jobs ?? 0) > 0
                       ? "Algunos datos están restringidos por el plan de cobertura contratado."
                       : status.fixtures_today === 0
                         ? "Las ligas están disponibles, pero todavía no hay partidos recibidos para esta fecha."
                         : "Mostramos los últimos datos recibidos. Revisá la hora de actualización."}
               </span>
             </div>
+          )}
+          {status?.mode === "api" && status.quota_exhausted && (
+            <p class="updated" role="status">
+              Mostramos la última información disponible; puede estar desactualizada.
+            </p>
           )}
           {leaguesApi.error && (
             <ErrorBox error={leaguesApi.error} retry={leaguesApi.retry} />

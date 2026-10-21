@@ -10,6 +10,7 @@ export type Language = "es" | "en" | "pt";
 const dictionary: Record<string, string> = {
   "LATENTE.CFD - Clubes, Fútbol y Deportes": "LATENTE.CFD - Clubs, Football and Sports",
   "Cuota de consultas agotada": "Daily API request quota exhausted",
+  "Mostramos la última información disponible; puede estar desactualizada.": "Showing the latest available information; it may be out of date.",
   "Se conserva la última copia; las consultas se reanudan al renovar la cuota diaria.": "Last saved scores remain visible; updates resume when the daily API quota resets.",
   "Dónde ver el partido": "Where to watch the match",
   "📺 Dónde ver · Plataformas oficiales": "📺 Watch · Official platforms",
@@ -192,7 +193,7 @@ const rules: Record<Exclude<Language,"es">, Array<[RegExp,string]>> = {
     [/^Última actualización /,"Last updated "],
     [/^Datos importados, cobertura según competición/,"Imported data, coverage varies by competition"],
     [/^Archivo parcial; no es un historial completo/,"Partial archive; not a complete history"],
-    [/^Cuota /,"Odds "]
+    [/^Cuota (?=\d)/,"Odds "]
   ],
   pt: [
     [/(\\d+) partidos\\b/g,"$1 jogos"],
@@ -231,7 +232,7 @@ const rules: Record<Exclude<Language,"es">, Array<[RegExp,string]>> = {
     [/^Última actualización /,"Última atualização "],
     [/^Datos importados, cobertura según competición/,"Dados importados, cobertura varia por competição"],
     [/^Archivo parcial; no es un historial completo/,"Arquivo parcial; não é um histórico completo"],
-    [/^Cuota /,"Cotação "]
+    [/^Cuota (?=\d)/,"Cotação "]
   ]
 };
 export function translateText(value: string, language: Language = "en"): string {

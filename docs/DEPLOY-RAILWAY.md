@@ -16,14 +16,14 @@ Si el proyecto `Latente` ya existe, reutilizalo. Solo para una instalación nuev
 | --- | --- | --- | --- | --- |
 | `Postgres` | PostgreSQL de Railway | — | Predeterminado del proveedor | Solo red privada |
 | `api` | `mboero9/latente` | `/backend` | `python -m app.hosted api` | Solo red privada, puerto 8000 |
-| `ingest` | `mboero9/latente` | `/backend` | `python -m app.hosted ingest` | Sin dominio; cron |
+| `ingest` | `mboero9/latente` | `/backend` | `python -m app.hosted ingest` | Sin dominio; worker continuo |
 | `nginx` | `mboero9/latente` | `/` | Usar ENTRYPOINT del Dockerfile | Dominio HTTPS público, puerto 8080 |
 
 Para `Postgres`, elegí **New → Database → PostgreSQL**. Conservá el volumen persistente que aprovisiona el proveedor. No publiques un TCP Proxy para la base: la app usa la conexión privada. Las referencias distinguen mayúsculas; adaptalas al nombre real del servicio.
 
 Para los tres servicios de código, podés elegir **New → GitHub Repo** y ajustar Settings antes de desplegar. `api` e `ingest` detectan `backend/Dockerfile` desde su directorio raíz. Para `nginx`, agregá `RAILWAY_DOCKERFILE_PATH=deploy/railway/Dockerfile`. El build de Nginx incorpora también una copia compilada del frontend; no necesita volúmenes compartidos.
 
-No se incluye un `railway.json` antiguo: Railway documenta que esa modalidad está deprecada para servicios nuevos. Los valores de esta guía se configuran en Settings/Variables o mediante la integración oficial. La configuración no crea recursos hasta aplicarla en una cuenta.
+Para los servicios existentes, el PR incluye configuraciones por servicio: en **api → Settings → Config File**, seleccionar `/deploy/railway/api.railway.json`; en **nginx**, seleccionar `/deploy/railway/nginx.railway.json`. Las rutas de configuración son relativas a la raíz del repositorio, incluso cuando el servicio tiene raíz `/backend`. Conservar las raíces, variables y dominios existentes. No asignar estos archivos a `ingest` ni a PostgreSQL. Agregar los archivos al repositorio por sí solo **no cambia** los servicios: hay que seleccionar el archivo y desplegar su commit. También se pueden aplicar los mismos campos mediante Settings.
 
 ## 2. Variables de API e ingesta
 
@@ -43,7 +43,7 @@ CORS_ORIGINS=https://latente.dimebag.workers.dev,https://latente.cfd,https://www
 
 La referencia `${{Postgres.DATABASE_URL}}` se pega literalmente en Railway. No la reemplaces por una contraseña en GitHub. El backend admite las URLs `postgresql://`, `postgres://` y `postgresql+psycopg://` sin modificar manualmente la clave. Para habilitar el catálogo global y la activación mediante clave compartida, seguir [DATOS-REALES.md](DATOS-REALES.md).
 
-En `api`, agregá `PORT=8000`. Configurá el healthcheck `/api/health`, timeout de 180 segundos, una réplica y reinicio **On Failure**, máximo 3 intentos. Habilitá **Serverless** y volvé a desplegar para que se aplique. `DB_POOL_MODE=none` evita conservar conexiones inactivas, aunque las visitas y otras conexiones pueden mantener los servicios despiertos.
+En `api`, conservar `PORT=8000`, healthcheck `/api/health`, timeout de 180 segundos, una réplica y reinicio **On Failure**, máximo 3 intentos. **Desactivar Serverless/sleep** (`deploy.sleepApplication=false`) y desplegar para que los nuevos contenedores adopten el cambio. La API es una dependencia de cada visita; dormirla introduce fallas de conexión durante el arranque. `DB_POOL_MODE=none` controla el pool de conexiones, no garantiza disponibilidad. Mantener PostgreSQL y su volumen existentes sin cambios.
 
 El comando de inicio espera la base y ejecuta `alembic upgrade head` antes de arrancar. Usa un bloqueo PostgreSQL para que API e ingesta no ejecuten migraciones simultáneamente. No hace falta un quinto servicio de migraciones.
 
@@ -53,17 +53,17 @@ En `ingest`, configurá:
 
 | Campo | Valor |
 | --- | --- |
-| Cron Schedule | `*/30 * * * *` |
+| Cron Schedule | Vacío: worker continuo |
 | Start Command | `python -m app.hosted ingest` |
-| Restart Policy | `Never` |
+| Restart Policy | `On Failure` |
 | Réplicas | `1` |
 | Healthcheck HTTP | Ninguno |
 
-Cada ejecución aplica migraciones pendientes, toma el bloqueo del worker, procesa tareas y termina. En demostración prepara los datos ficticios y sale. En modo API procesa un lote de pendientes durante unos 120 segundos, comprobando ese límite **entre trabajos**: una consulta paginada en curso puede extender la ejecución. Railway omite una nueva ejecución si la anterior sigue activa.
+El arranque aplica migraciones pendientes, toma el bloqueo del worker y ejecuta el scheduler continuamente. Este es el modo observado en producción el 21/10/2026. La configuración anterior de cron ya no corresponde al comando `app.hosted ingest`; conservar el worker continuo existente.
 
-El scheduler sigue guardando en PostgreSQL los próximos vencimientos, reintentos y cuota diaria. Los partidos activos tienen prioridad temporal por su intervalo de 30 minutos; fixtures, tablas y goleadores se consultan con intervalos mayores. La primera carga de todas las ligas puede requerir varios ciclos. Cron no garantiza precisión al segundo.
+El scheduler guarda en PostgreSQL los próximos vencimientos, reintentos y cuota diaria. Prioriza marcadores y reserva parte del presupuesto para ellos; tareas de fondo y cuotas de apuestas se posponen cuando queda poco saldo. La frecuencia efectiva depende de los intervalos configurados y del plan del proveedor. No reiniciar ni borrar contadores para intentar ampliar la cuota.
 
-El estado del worker permite el intervalo de 30 minutos más 3 minutos de tolerancia; después advierte que la actualización está detenida. No confunde una pausa normal entre ejecuciones con un fallo inmediato.
+El estado del worker usa `WORKER_EXPECTED_INTERVAL_SECONDS` para su tolerancia de heartbeat. Con worker continuo, el valor recomendado es `0` (90 segundos de tolerancia); verificar la configuración existente antes de cambiarla. Esta corrección de disponibilidad no modifica variables ni la ingesta de producción.
 
 Para datos reales, agregá `API_FOOTBALL_KEY=TU_CLAVE_API_FOOTBALL` **como secreto del servidor** y cambiá `DATA_MODE=api` en ambos servicios; luego redesplegá. En modo real, una clave ausente o cobertura restringida produce un aviso y nunca se reemplaza por resultados inventados. No uses nombres `VITE_` para claves o credenciales.
 
@@ -78,7 +78,7 @@ API_HOST=${{api.RAILWAY_PRIVATE_DOMAIN}}
 API_PORT=8000
 ```
 
-Healthcheck: `/api/health`, timeout 180 segundos, una réplica, reinicio On Failure (3 intentos). Habilitá Serverless y desplegá. En **Networking → Generate Domain**, generá el dominio público con puerto de destino `8080`. Usá la URL exacta que devuelve Railway: en los ejemplos siguientes, `TU_NGINX.up.railway.app` es un marcador.
+Healthcheck: `/api/health`, timeout 180 segundos, una réplica, reinicio On Failure (3 intentos). **Desactivar Serverless/sleep** y desplegar, igual que en la API. Conservar el dominio existente y su puerto de destino `8080`. Solo para una instalación nueva usar **Networking → Generate Domain**. `TU_NGINX.up.railway.app` es un marcador.
 
 Nginx consulta la API por la red privada y resuelve su DNS de nuevo al cambiar de contenedor. Esta configuración utiliza IPv4 privado de los proyectos nuevos de Railway. Un ambiente antiguo con red exclusivamente IPv6 requiere adaptar el listener de API y el resolver de Nginx.
 
@@ -90,7 +90,9 @@ curl --fail https://TU_NGINX.up.railway.app/api/status
 curl --fail https://TU_NGINX.up.railway.app/api/leagues
 ```
 
-`health` debe dar `{"status":"ok"}`. `status` declara `mode: demo` mientras se usen datos ficticios. También podés abrir la raíz del dominio de Nginx para comprobar frontend y API juntos. La primera petición después de dormir puede demorar o devolver 502 temporalmente; reintentá después del arranque.
+`health` debe dar `{"status":"ok"}` consultando realmente PostgreSQL. `status` declara `mode: demo` mientras se usen datos ficticios. Verificar el commit activo y estado terminal `SUCCESS` en ambos servicios. Los healthchecks de Railway solo comprueban el despliegue: no son monitoreo continuo ni eliminan fallas al despertar. Tras aplicar sleep=false, verificar también la primera petición después de más de diez minutos sin tráfico y los logs de reinicios. Un 200 con la aplicación ya caliente no demuestra la corrección.
+
+Nginx conserva timeouts de conexión/lectura de 10/30 segundos; aumentarlos no arregla una conexión rechazada de inmediato. La política `Cache-Control: no-store` de la API impide que el cache configurado en Nginx sirva respuestas antiguas: no contar con `proxy_cache_use_stale` como solución al arranque. No ignorar globalmente ese encabezado, especialmente en `/api/health`, `/api/status` y `/api/visitor/country`.
 
 ## 5. Cloudflare opcional y dominio futuro
 

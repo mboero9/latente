@@ -1,5 +1,6 @@
 name: Auditoría semanal de dependencias
 on:
+  pull_request:
   workflow_dispatch:
   schedule:
     # Monday 09:20 UTC. Failures appear as GitHub Actions notifications.

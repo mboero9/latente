@@ -1,6 +1,7 @@
 /** Brazilian Portuguese catalogue. Names of clubs, players, leagues and brands remain unchanged. */
 export const PT_BR: Record<string, string> = {
   "Cuota de consultas agotada": "Limite diário de consultas à API atingido",
+  "Mostramos la última información disponible; puede estar desactualizada.": "Mostramos as informações mais recentes disponíveis; elas podem estar desatualizadas.",
   "Se conserva la última copia; las consultas se reanudan al renovar la cuota diaria.": "Os últimos resultados permanecem visíveis; as atualizações retornam quando a cota diária da API for renovada.",
   "Competiciones principales": "Principais competições",
   "En vivo · competiciones principales": "Ao vivo · principais competições",
