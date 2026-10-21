@@ -762,6 +762,7 @@ function FixturesView({
                 {item.label}
               </a>)}
           </nav>}
+          {!league && !loading && matches.length === 0 && <MultisportHome />}
           <div class="match-controls" aria-label="Filtrar partidos">
             <div class="segmented">
               <button aria-pressed={live} class={live ? "active" : ""}
@@ -859,7 +860,7 @@ function FixturesView({
               </button>
             </div>
           )}
-          {!league && <MultisportHome />}
+          {!league && matches.length > 0 && <MultisportHome />}
           <Updated meta={result?.meta} />
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
