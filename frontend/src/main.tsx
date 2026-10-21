@@ -52,6 +52,7 @@ import { editorialLeagueRank, isTopFlightLeague, isFeaturedLeague, isDevelopment
 import { ClubHonours, NationalHonours } from "./historical-honours";
 import { FootballLegendsCompare } from "./football-legends";
 import { RugbyHomeTables } from "./rugby-home-tables";
+import { MultisportHome } from "./multisport-home";
 
 // The major senior cups and Argentine Primera lead the home and shortcuts.
 const CURRENT_CLAUSURA_2026 = new Date().getFullYear() === 2026 &&
@@ -858,6 +859,7 @@ function FixturesView({
               </button>
             </div>
           )}
+          {!league && <MultisportHome />}
           <Updated meta={result?.meta} />
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
