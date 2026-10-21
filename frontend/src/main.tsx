@@ -17,8 +17,6 @@ import "./style.css";
 import { observeLanguage, translateText, type Language } from "./i18n";
 import { MatchOdds, LiveOddsMini } from "./match-odds";
 import type { LiveOddsSummary } from "./match-odds";
-import { LiveIncidentStrip, type LiveIncidentSnapshot } from "./live-incidents";
-import { PriorityGoals } from "./priority-goals";
 import { MatchMediaTabs } from "./match-media-tabs";
 import { MatchHighlightsLink } from "./match-highlights-link";
 import { LiveRecentForm, type LiveTeamForm } from "./live-form";
@@ -50,7 +48,7 @@ const SPORT_NAV_ORDER: string[] = [
 ];
 import { AdPlacement } from "./ads";
 import { WorldScorersPage, WorldScorersSection } from "./world-scorers";
-import { editorialLeagueRank, isTopFlightLeague, isFeaturedLeague, isDevelopmentLeague } from "./league-editorial";
+import { editorialLeagueRank, isTopFlightLeague, isFeaturedLeague } from "./league-editorial";
 import { ClubHonours, NationalHonours } from "./historical-honours";
 import { FootballLegendsCompare } from "./football-legends";
 import { RugbyHomeTables } from "./rugby-home-tables";
@@ -282,7 +280,7 @@ function MatchRow({
         <Badge team={m.home} />
       </a>
       <a
-        class={`score ${live ? "live-score" : ""}${m.aggregate ? " has-aggregate" : ""}`}
+        class={`score ${live ? "live-score" : ""}`}
         href={link(`/match/${m.id}`)}
         aria-label={`Ver ${m.home.name} contra ${m.away.name}, ${number(m.home_goals)} a ${number(m.away_goals)}${m.aggregate ? `, global ${m.aggregate.home} a ${m.aggregate.away}` : ""}`}
       >
@@ -291,7 +289,6 @@ function MatchRow({
           <span class="score-divider">:</span>
           <span>{number(m.away_goals)}</span>
         </span>
-        {m.aggregate && <small class="match-aggregate">Global {m.aggregate.home}–{m.aggregate.away}</small>}
       </a>
       <a class="team away" href={link(`/team/${m.away.id}`)}>
         <Badge team={m.away} />
@@ -590,12 +587,11 @@ function Focus({ match: m, tz }: { match: Match; tz: string }) {
 }
 
 function MatchListing({
-  match: m, tz, odds, incidents, form, featured = false, audience, geoCountry,
+  match: m, tz, odds, form, featured = false, audience, geoCountry,
 }: {
   match: Match;
   tz: string;
   odds?: LiveOddsSummary;
-  incidents?: LiveIncidentSnapshot;
   form?: LiveTeamForm;
   featured?: boolean;
   audience?: BettingAudience|null;
@@ -604,8 +600,11 @@ function MatchListing({
   const active = LIVE.has(m.status);
   return <div class={`match-row-container${featured ? " featured-live-match" : ""}`}>
     <MatchRow match={m} tz={tz} />
+    {m.aggregate && <a class="match-aggregate-band" href={link(`/match/${m.id}`)}
+      aria-label={`Resultado global: ${m.aggregate.home} a ${m.aggregate.away}`}>
+      Global: {m.aggregate.home}–{m.aggregate.away}
+    </a>}
     <MatchHighlightsLink match={m} />
-    {active && <LiveIncidentStrip match={m} snapshot={incidents} />}
     {active && <LiveOddsMini fixtureId={m.id} home={m.home.name}
       away={m.away.name} entry={odds}
       visible={geoCountry==="AR"&&Boolean(audience?.adult)} />}
@@ -693,12 +692,6 @@ function FixturesView({
   }>("/api/fixtures/focus", DISPLAY_REFRESH_MS);
   const {result: liveOdds} = useApi<LiveOddsSummary[]>("/api/odds/live", 60000);
   const {result: liveForms} = useApi<LiveTeamForm[]>("/api/fixtures/live/form", 60000);
-  // Una consulta por toda la jornada: los eventos se leen de PostgreSQL.
-  // Ninguna visita a la página consume una llamada adicional a API-Football.
-  const {result: liveIncidents} = useApi<LiveIncidentSnapshot[]>(
-    "/api/fixtures/live/incidents", DISPLAY_REFRESH_MS);
-  const incidentsByFixture = new Map(
-    (liveIncidents?.data || []).map(row => [row.fixture_id, row]));
   const oddsByFixture = new Map((liveOdds?.data || []).map(row => [row.fixture_id, row]));
   const formByFixture = new Map((liveForms?.data || []).map(row => [row.fixture_id, row]));
   const matches = result?.data || [],
@@ -793,7 +786,7 @@ function FixturesView({
               {featuredLive.map(m => <MatchListing key={m.id}
                 match={m} tz={tz} featured odds={oddsByFixture.get(m.id)}
                 form={formByFixture.get(m.id)}
-                incidents={incidentsByFixture.get(m.id)}
+
                 audience={audience} geoCountry={visitor?.data?.country} />)}
             </div>
           </section>}
@@ -802,10 +795,6 @@ function FixturesView({
             <Focus match={interMiamiFocus} tz={tz}/>
             <MessiGoalTracker match={interMiamiFocus}/>
           </section>}
-          {!league && (live || inPlay.length>0 || Boolean(focusCandidates?.data?.live.length)) && <PriorityGoals
-            matches={[...matches,...(focusCandidates?.data?.live||[])]
-              .filter(m=>!isDevelopmentLeague(m.league.name))}
-            snapshots={liveIncidents?.data||[]} score={focusPriority}/>}
 
           {error && <ErrorBox error={error} retry={retry} />}
           {loading && <Loading />}
@@ -848,7 +837,7 @@ function FixturesView({
                   match={m} tz={tz}
                   odds={oddsByFixture.get(m.id)}
                   form={formByFixture.get(m.id)}
-                  incidents={incidentsByFixture.get(m.id)}
+
                   audience={audience} geoCountry={visitor?.data?.country} />)}
             </article>
           ))}
