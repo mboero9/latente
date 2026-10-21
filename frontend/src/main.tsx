@@ -753,7 +753,7 @@ function FixturesView({
             <div class="view-heading">
               <div>
                 <span class="eyebrow">{live ? "EN VIVO AHORA" : "LA JORNADA"}</span>
-                <h1>{live ? "Partidos en vivo" : "Todos los partidos y resultados"}</h1>
+                <h1>{live ? "Partidos en vivo" : "Resultados Deportivos en Vivo y Marcadores en Directo"}</h1>
               </div>
               <span class="today-label">
                 {shortDate(day + "T12:00:00Z", tz)}
