@@ -9,6 +9,8 @@ import { WATCH_SOURCES_EN, WATCH_SOURCES_PT } from "./i18n-watch-sources";
 export type Language = "es" | "en" | "pt";
 const dictionary: Record<string, string> = {
   "LATENTE.CFD - Clubes, Fútbol y Deportes": "LATENTE.CFD - Clubs, Football and Sports",
+  "Cuota de consultas agotada": "Daily API request quota exhausted",
+  "Se conserva la última copia; las consultas se reanudan al renovar la cuota diaria.": "Last saved scores remain visible; updates resume when the daily API quota resets.",
   "Dónde ver el partido": "Where to watch the match",
   "📺 Dónde ver · Plataformas oficiales": "📺 Watch · Official platforms",
   "📺 Ver": "📺 Watch",
