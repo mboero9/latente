@@ -120,7 +120,7 @@ export function MatchYoutubeHighlights({match}:{match:Match}) {
         target="_blank" rel="noopener noreferrer">Abrir el video original en YouTube ↗</a>}
       <a class="match-youtube-search-action" href={youtubeSearch}
         target="_blank" rel="noopener noreferrer">
-        ▶ Buscar videos del partido en YouTube ↗
+        ▶ Buscar resumen de este partido en YouTube ↗
       </a>
     </div>}
     <small class="updated match-youtube-disclaimer">
