@@ -282,13 +282,16 @@ function MatchRow({
         <Badge team={m.home} />
       </a>
       <a
-        class={`score ${live ? "live-score" : ""}`}
+        class={`score ${live ? "live-score" : ""}${m.aggregate ? " has-aggregate" : ""}`}
         href={link(`/match/${m.id}`)}
-        aria-label={`Ver ${m.home.name} contra ${m.away.name}, ${number(m.home_goals)} a ${number(m.away_goals)}`}
+        aria-label={`Ver ${m.home.name} contra ${m.away.name}, ${number(m.home_goals)} a ${number(m.away_goals)}${m.aggregate ? `, global ${m.aggregate.home} a ${m.aggregate.away}` : ""}`}
       >
-        <span>{number(m.home_goals)}</span>
-        <span class="score-divider">:</span>
-        <span>{number(m.away_goals)}</span>
+        <span class="match-score-line">
+          <span>{number(m.home_goals)}</span>
+          <span class="score-divider">:</span>
+          <span>{number(m.away_goals)}</span>
+        </span>
+        {m.aggregate && <small class="match-aggregate">Global {m.aggregate.home}–{m.aggregate.away}</small>}
       </a>
       <a class="team away" href={link(`/team/${m.away.id}`)}>
         <Badge team={m.away} />
@@ -663,9 +666,10 @@ function FixturesView({
   day: string;
   setDay: (d: string) => void;
 }) {
-  const [live, setLive] = useState(false),
+  const [live, setLive] = useState(!league),
     [page, setPage] = useState(0);
   const [audience,setAudience] = useState<BettingAudience|null>(null);
+  useEffect(() => setLive(!league), [league?.id]);
   useEffect(()=>{
     const sync=()=>setAudience(readBettingAudience());
     sync();
@@ -715,7 +719,7 @@ function FixturesView({
           !Number.isFinite(started) || Date.now()-started>8*3600000) continue;
         liveCandidates.set(match.id,match);
       }
-      if(league || page!==0) return [] as Match[];
+      if(league || page!==0 || live) return [] as Match[];
       return [...liveCandidates.values()]
         .filter(m=>isFeaturedLeague(m.league_id,m.league.name))
         .sort((a,b)=>leaguePriority(a.league_id,a.league.country,a.league.name) -
@@ -748,8 +752,8 @@ function FixturesView({
           ) : (
             <div class="view-heading">
               <div>
-                <span class="eyebrow">LA JORNADA</span>
-                <h1>Resultados Deportivos en Vivo y Marcadores en Directo</h1>
+                <span class="eyebrow">{live ? "EN VIVO AHORA" : "LA JORNADA"}</span>
+                <h1>{live ? "Partidos en vivo" : "Todos los partidos y resultados"}</h1>
               </div>
               <span class="today-label">
                 {shortDate(day + "T12:00:00Z", tz)}
@@ -764,6 +768,21 @@ function FixturesView({
                 {item.label}
               </a>)}
           </nav>}
+          <div class="match-controls" aria-label="Filtrar partidos">
+            <div class="segmented">
+              <button aria-pressed={live} class={live ? "active" : ""}
+                onClick={() => setLive(true)}>
+                <span class="live-dot" />
+                En vivo {live && <span>{result?.meta.total ?? "—"}</span>}
+              </button>
+              <button aria-pressed={!live} class={!live ? "active" : ""}
+                onClick={() => setLive(false)}>
+                Todos los partidos
+              </button>
+            </div>
+            <span class="zone-note">{tz === argentina ? "Hora argentina" : "Tu hora local"}</span>
+          </div>
+          {!live && <DatePicker day={day} setDay={setDay} tz={tz} />}
           {featuredLive.length > 0 && <section class="live-highlights live-major-first"
              aria-label="Partidos importantes en vivo">
             <div class="live-highlights-heading">
@@ -787,29 +806,7 @@ function FixturesView({
             matches={[...matches,...(focusCandidates?.data?.live||[])]
               .filter(m=>!isDevelopmentLeague(m.league.name))}
             snapshots={liveIncidents?.data||[]} score={focusPriority}/>}
-          <DatePicker day={day} setDay={setDay} tz={tz} />
-          <div class="match-controls">
-            <div class="segmented">
-              <button
-                aria-pressed={!live}
-                class={!live ? "active" : ""}
-                onClick={() => setLive(false)}
-              >
-                Todos <span>{!live ? (result?.meta.total ?? "—") : ""}</span>
-              </button>
-              <button
-                aria-pressed={live}
-                class={live ? "active" : ""}
-                onClick={() => setLive(true)}
-              >
-                <span class="live-dot" />
-                En vivo {inPlay.length > 0 && <span>{inPlay.length}</span>}
-              </button>
-            </div>
-            <span class="zone-note">
-              {tz === argentina ? "Hora argentina" : "Tu hora local"}
-            </span>
-          </div>
+
           {error && <ErrorBox error={error} retry={retry} />}
           {loading && <Loading />}
           {!loading && !error && matches.length === 0 && (
