@@ -35,7 +35,8 @@ services:
   ingest:
     build: ../../backend
     environment: *env
-    command: [python, -m, app.hosted, ingest]
+    # CI uses a one-shot demo seed. Production Railway ingest remains continuous.
+    command: [python, -m, app.worker, --once, --max-seconds, '90']
     depends_on:
       api: { condition: service_healthy }
   nginx:
