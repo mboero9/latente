@@ -66,7 +66,7 @@ def test_home_omits_generic_delay_but_keeps_actionable_alerts():
     assert 'status.quota_exhausted ||' not in main
     assert 'No hay partidos disponibles para hoy' in main
     assert 'Cuota de consultas agotada' not in main
-    assert 'Mostramos la última información disponible; puede estar desactualizada.' in main
+    assert 'Mostramos la última información disponible; puede estar desactualizada.' not in main
     assert 'Actualización automática detenida' in main
     assert 'Algunas actualizaciones están demoradas' not in main
     assert 'meta.updated_at' in main
