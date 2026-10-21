@@ -558,6 +558,9 @@ def tick(client):
                     ((SyncJob.kind == "standings") &
                      (SyncJob.message == "postmatch") &
                      SyncJob.params["league"].as_integer().in_((128,129,131,132,133)), -3),
+                    # Live scores always win when their two-minute slot is due.
+                    (SyncJob.key == "live", -4),
+                    (SyncJob.key == "settle", -2),
                     (SyncJob.key == "scorers:253:2026", -2),
                     (SyncJob.key == "standings:128:2026", -1),
                     (SyncJob.kind == "catalog", 0),
@@ -698,6 +701,93 @@ def capture_betting_odds(client):
         log.info("odds_unavailable kind=%s error_type=%s", kind, type(exc).__name__)
 
 
+
+
+def periodic_side_jobs():
+    """Ten-minute auxiliary ingest cadence while a continuous worker handles live scores."""
+    if settings.mode == "api":
+        # Short, source-backed rotation: MLS scorer and current Primera A
+        # positions are eligible at the start of every 10-minute cron.
+        # All requests still pass the regular provider budget and rate
+        # limiter; no additional plans/services or unbounded pollers.
+        with session_scope() as db:
+            now=utcnow()
+            queued=prioritize_recent_argentina_standings(db,now)
+            if queued:
+                log.info("postmatch_tables_priority leagues=%s",queued)
+            # Preserve existing MLS and Primera A high-priority cadence.
+            # Respect backoff after errors; do not reset failed requests.
+            for key in ("scorers:253:2026","standings:128:2026"):
+                job=db.get(SyncJob,key)
+                if job and (not job.failures or aware(job.next_run)<=now) and (
+                    job.last_success is None or
+                    aware(job.last_success) < now-timedelta(minutes=10)):
+                    job.next_run=now
+        # Match exact, recently finished fixtures to official YouTube
+        # channel RSS uploads. No YouTube key, sports quota, or viewer calls.
+        try:
+            from .youtube_highlights import sync_once as sync_youtube
+            report=sync_youtube()
+            log.info("youtube_highlights_channels=%s matched=%s pending=%s",
+                     report["channels"],report["matched"],report["pending"])
+        except Exception as exc:
+            log.info("youtube_highlights_sync_unavailable type=%s",
+                     type(exc).__name__)
+        # Official NBA/NHL/MLB/World Rugby highlights: bounded RSS and
+        # scoreboards on the same cron, NEVER on reader requests.
+        try:
+            from .multi_highlights import sync_once as sync_other_highlights
+            video_report=sync_other_highlights()
+            log.info("other_highlights_checked=%s matched=%s feeds=%s unavailable=%s",
+                     video_report["checked"],video_report["matched"],
+                     video_report["channels"],video_report["unavailable"])
+        except Exception as exc:
+            log.info("other_highlights_sync_unavailable type=%s",
+                     type(exc).__name__)
+        # Otros deportes: presupuestos separados, snapshots persistidos.
+        # Un fallo o plan no cubierto jamás detiene la ingesta de fútbol.
+        try:
+            from .sports_scheduler import sync_once
+            audit = sync_once(max_calls=3)
+            log.info("multisport_update_count=%s failed_or_uncovered=%s",
+                     len(audit["updated"]), len(audit["unavailable"]))
+        except Exception as exc:
+            log.warning("multisport_sync_error_type=%s", type(exc).__name__)
+        try:
+            from .rugby_api import sync_once as sync_rugby
+            report = sync_rugby(max_calls=3)
+            log.info("api_rugby_attempts=%s updated=%s unavailable=%s",
+                     len(report["attempted"]), len(report["updated"]), len(report["unavailable"]))
+        except Exception as exc:
+            log.warning("api_rugby_sync_error_type=%s", type(exc).__name__)
+        # ESPN bridge: fills only genuine missing rugby fixture/table data,
+        # rotates one competition per scheduled run without visitor calls.
+        try:
+            from .rugby_api import sync_espn_once
+            espn_report = sync_espn_once(max_leagues=1)
+            log.info("espn_rugby_attempts=%s updated=%s uncovered=%s",
+                     len(espn_report["attempted"]), len(espn_report["updated"]),
+                     len(espn_report["unavailable"]))
+        except Exception as exc:
+            log.warning("espn_rugby_sync_error_type=%s", type(exc).__name__)
+        try:
+            from .rugby_api import sync_sportsdb_once
+            rugby_fallback=sync_sportsdb_once(max_leagues=2)
+            log.info("thesportsdb_rugby_attempts=%s updated=%s unavailable=%s",
+                     len(rugby_fallback["attempted"]),len(rugby_fallback["updated"]),
+                     len(rugby_fallback["unavailable"]))
+        except Exception as exc:
+            log.warning("thesportsdb_rugby_error_type=%s",type(exc).__name__)
+        try:
+            from .rugbyapi_com import sync_once as sync_rugbyapi_com
+            rugbyapi_report=sync_rugbyapi_com(max_calls=3)
+            log.info("rugbyapi_com_attempts=%s updated=%s unavailable=%s",
+                     len(rugbyapi_report["attempted"]),len(rugbyapi_report["updated"]),
+                     len(rugbyapi_report["unavailable"]))
+        except Exception as exc:
+            log.warning("rugbyapi_com_sync_error_type=%s",type(exc).__name__)
+
+
 def run(once=False, max_seconds=120):
     deadline = time.monotonic() + max_seconds if once else float("inf")
     # Lock de sesión (no de transacción); liberar automáticamente al perder conexión.
@@ -795,87 +885,8 @@ def run(once=False, max_seconds=120):
                     s.execute(delete(SyncJob).where(
                         SyncJob.kind.in_(("fixtures", "teams", "standings", "scorers", "statistics"))
                     ))
-        if settings.mode == "api":
-            # Short, source-backed rotation: MLS scorer and current Primera A
-            # positions are eligible at the start of every 10-minute cron.
-            # All requests still pass the regular provider budget and rate
-            # limiter; no additional plans/services or unbounded pollers.
-            with session_scope() as db:
-                now=utcnow()
-                queued=prioritize_recent_argentina_standings(db,now)
-                if queued:
-                    log.info("postmatch_tables_priority leagues=%s",queued)
-                # Preserve existing MLS and Primera A high-priority cadence.
-                # Respect backoff after errors; do not reset failed requests.
-                for key in ("scorers:253:2026","standings:128:2026"):
-                    job=db.get(SyncJob,key)
-                    if job and (not job.failures or aware(job.next_run)<=now) and (
-                        job.last_success is None or
-                        aware(job.last_success) < now-timedelta(minutes=10)):
-                        job.next_run=now
-            # Match exact, recently finished fixtures to official YouTube
-            # channel RSS uploads. No YouTube key, sports quota, or viewer calls.
-            try:
-                from .youtube_highlights import sync_once as sync_youtube
-                report=sync_youtube()
-                log.info("youtube_highlights_channels=%s matched=%s pending=%s",
-                         report["channels"],report["matched"],report["pending"])
-            except Exception as exc:
-                log.info("youtube_highlights_sync_unavailable type=%s",
-                         type(exc).__name__)
-            # Official NBA/NHL/MLB/World Rugby highlights: bounded RSS and
-            # scoreboards on the same cron, NEVER on reader requests.
-            try:
-                from .multi_highlights import sync_once as sync_other_highlights
-                video_report=sync_other_highlights()
-                log.info("other_highlights_checked=%s matched=%s feeds=%s unavailable=%s",
-                         video_report["checked"],video_report["matched"],
-                         video_report["channels"],video_report["unavailable"])
-            except Exception as exc:
-                log.info("other_highlights_sync_unavailable type=%s",
-                         type(exc).__name__)
-            # Otros deportes: presupuestos separados, snapshots persistidos.
-            # Un fallo o plan no cubierto jamás detiene la ingesta de fútbol.
-            try:
-                from .sports_scheduler import sync_once
-                audit = sync_once(max_calls=3)
-                log.info("multisport_update_count=%s failed_or_uncovered=%s",
-                         len(audit["updated"]), len(audit["unavailable"]))
-            except Exception as exc:
-                log.warning("multisport_sync_error_type=%s", type(exc).__name__)
-            try:
-                from .rugby_api import sync_once as sync_rugby
-                report = sync_rugby(max_calls=3)
-                log.info("api_rugby_attempts=%s updated=%s unavailable=%s",
-                         len(report["attempted"]), len(report["updated"]), len(report["unavailable"]))
-            except Exception as exc:
-                log.warning("api_rugby_sync_error_type=%s", type(exc).__name__)
-            # ESPN bridge: fills only genuine missing rugby fixture/table data,
-            # rotates one competition per scheduled run without visitor calls.
-            try:
-                from .rugby_api import sync_espn_once
-                espn_report = sync_espn_once(max_leagues=1)
-                log.info("espn_rugby_attempts=%s updated=%s uncovered=%s",
-                         len(espn_report["attempted"]), len(espn_report["updated"]),
-                         len(espn_report["unavailable"]))
-            except Exception as exc:
-                log.warning("espn_rugby_sync_error_type=%s", type(exc).__name__)
-            try:
-                from .rugby_api import sync_sportsdb_once
-                rugby_fallback=sync_sportsdb_once(max_leagues=2)
-                log.info("thesportsdb_rugby_attempts=%s updated=%s unavailable=%s",
-                         len(rugby_fallback["attempted"]),len(rugby_fallback["updated"]),
-                         len(rugby_fallback["unavailable"]))
-            except Exception as exc:
-                log.warning("thesportsdb_rugby_error_type=%s",type(exc).__name__)
-            try:
-                from .rugbyapi_com import sync_once as sync_rugbyapi_com
-                rugbyapi_report=sync_rugbyapi_com(max_calls=3)
-                log.info("rugbyapi_com_attempts=%s updated=%s unavailable=%s",
-                         len(rugbyapi_report["attempted"]),len(rugbyapi_report["updated"]),
-                         len(rugbyapi_report["unavailable"]))
-            except Exception as exc:
-                log.warning("rugbyapi_com_sync_error_type=%s",type(exc).__name__)
+        periodic_side_jobs()
+        side_jobs_at = time.monotonic()
         client = FootballClient()
         try:
             if settings.mode == "api" and settings.api_key:
@@ -884,6 +895,14 @@ def run(once=False, max_seconds=120):
                 heartbeat("Falta configurar API_FOOTBALL_KEY")
                 return
             while not stop.is_set() and time.monotonic() < deadline:
+                # Railway cron cannot run every two minutes. Keep the existing
+                # heavy/media work at 10-minute intervals in this one worker,
+                # while the scheduled live job polls the provider every 120s.
+                if not once and time.monotonic() - side_jobs_at >= 600:
+                    periodic_side_jobs()
+                    side_jobs_at = time.monotonic()
+                    if settings.mode == "api" and settings.api_key:
+                        capture_betting_odds(client)
                 # Fallar y reiniciar si se pierde la conexión que mantiene el liderazgo.
                 leader.execute(text("SELECT 1"))
                 if settings.mode == "demo":
