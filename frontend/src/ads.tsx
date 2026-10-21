@@ -3,8 +3,9 @@ import { useEffect, useRef } from "preact/hooks";
 /**
  * Optional ad spaces (including two desktop-only vertical rails).
  *
- * No ad vendor is contacted until the site has an approved publisher account,
- * individual placement IDs, and an explicitly enabled privacy setup.
+ * These placements require individual IDs and an explicitly enabled privacy
+ * setup. The verification/measurement scripts in index.html load separately;
+ * disabling placements does not disable those third-party requests.
  * See docs/MONETIZACION-PUBLICIDAD.md before enabling production requests.
  */
 export type AdPlacementName = "top" | "side" | "bottom" | "rail-left" | "rail-right";

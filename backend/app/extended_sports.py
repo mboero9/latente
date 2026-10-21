@@ -29,14 +29,16 @@ def upcoming_and_team_media(sport,now=None):
     teams={}
     if sport in ("handball","volleyball"):
         with session_scope() as db:
-            snapshots=list(db.scalars(select(SportSnapshot).where(
+            # Read JSON values, not ORM instances that expire when the
+            # transaction commits and the session closes below.
+            snapshots=list(db.scalars(select(SportSnapshot.data).where(
                 SportSnapshot.sport==sport,
                 SportSnapshot.dataset=="games",
                 SportSnapshot.ref>=first_date.date().isoformat(),
                 SportSnapshot.ref<=max_date.date().isoformat(),
             ).order_by(SportSnapshot.ref).limit(45)))
         for snapshot in snapshots:
-            for row in snapshot.data or []:
+            for row in snapshot or []:
                 if not isinstance(row,dict):continue
                 for side in ("home","away"):
                     name=row.get(side)

@@ -83,6 +83,15 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8088/ads.txt)" = "200"
           curl -fsSI http://localhost:8088/ | grep -qi 'strict-transport-security:'
           curl -fsS http://localhost:8088/robots.txt | grep -q 'Sitemap: https://latente.cfd/sitemap.xml'
+      - name: Verify uniform responses and image bursts
+        run: python scripts/check_railway_http.py
+      - name: Verify readiness during an API outage and recovery
+        run: |
+          docker compose -f deploy/railway/compose.test.yml stop api
+          python scripts/check_railway_http.py --api-unavailable
+          docker compose -f deploy/railway/compose.test.yml start api
+          curl --fail --retry 30 --retry-delay 2 --retry-all-errors --retry-connrefused http://localhost:8088/api/health
+          python scripts/check_railway_http.py
       - if: always()
         run: docker compose -f deploy/railway/compose.test.yml logs --no-color
       - if: always()
