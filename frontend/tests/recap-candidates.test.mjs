@@ -46,3 +46,15 @@ test('the official player reports restrictions, cues without autoplay, and relea
   assert.deepEqual(errors,[150]);
   assert.equal(destroyed,1);
 });
+
+
+test('deep links show a poster before loading a possibly region-blocked iframe',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const ui=readFileSync(new URL('../src/match-youtube-highlights.tsx',import.meta.url),'utf8');
+  assert.match(ui,/const showPlayer = completed && !!id && playing;/);
+  assert.match(ui,/\{playing \? <iframe/);
+  assert.match(ui,/availableRecap\(result\?\.data,\[\.\.\.rejectedVideos,id\]\)/);
+  assert.match(ui,/onClick=\{tryNextRecap\}/);
+  assert.match(ui,/\[2,5,100,101,150,153\]\.includes\(code\)/);
+  assert.match(ui,/Buscar más resúmenes/);
+});
