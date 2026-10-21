@@ -1,8 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
 import { useApi } from "./api";
 import { BettingGuide } from "./betting-guide";
-import { INDEPENDENT_WATCH_SOURCES, WATCH_SOURCES_CHECKED_AT, selectIndependentSources } from "./watch-sources";
-import type { SourceRegionFilter } from "./watch-sources";
 import "./watch-guide.css";
 
 /** Guía editorial de derechos. No garantiza que un partido específico esté disponible.
@@ -201,9 +199,6 @@ export function WatchGuide({ initialSport, initialCountry = "AR" }: { initialSpo
     (categories.some(c=>c.code===initialSport) ? initialSport : "argentina") as Category
   );
   const [autoCountry,setAutoCountry]=useState(true);
-  const [sourceType,setSourceType]=useState<"all" | "official" | "independent">("all");
-  const [sourceRegion,setSourceRegion]=useState<SourceRegionFilter>("selected");
-  const [sourceQuery,setSourceQuery]=useState("");
   const {result:region}=useApi<{country:string|null}>("/api/visitor/country",0);
   useEffect(()=>{
     const code=region?.data?.country;
@@ -212,18 +207,9 @@ export function WatchGuide({ initialSport, initialCountry = "AR" }: { initialSpo
   const current = guide[country]?.[category] || [];
   const general = (directories[category]||[]).filter(s=>!current.some(x=>x.url===s.url));
   const displayed = [...current,...general];
-  const independentSources = selectIndependentSources(INDEPENDENT_WATCH_SOURCES, {
-    country, category, region: sourceRegion, query: sourceQuery,
-  });
-  const hasIndependentCoverage = selectIndependentSources(INDEPENDENT_WATCH_SOURCES, { country, category, region: "all" }).length > 0;
   return <section class="watch-guide panel">
     <h2>📺 Dónde ver los deportes</h2>
-    <p class="updated">Guía por país y competición. No confirma la transmisión de un partido concreto; los derechos pueden cambiar dentro de la temporada y existir bloqueos.</p>
-    <div class="watch-source-tabs" role="group" aria-label="Tipo de fuente">
-      <button type="button" aria-pressed={sourceType==="all"} onClick={()=>setSourceType("all")}>Todas las opciones</button>
-      <button type="button" aria-pressed={sourceType==="official"} onClick={()=>setSourceType("official")}>Oficiales</button>
-      <button type="button" aria-pressed={sourceType==="independent"} onClick={()=>setSourceType("independent")}>No oficiales</button>
-    </div>
+    <p class="updated">Solo plataformas y guías de transmisión oficiales. La disponibilidad cambia según el país, el torneo y los derechos de emisión. No confirmamos la transmisión de un partido concreto.</p>
     <div class="watch-selectors">
       <label>País<select value={country} onChange={e=>{setCountry(e.currentTarget.value as Country);setAutoCountry(false);}}>
         {countries.map(c=><option value={c.code}>{c.name}</option>)}
@@ -232,45 +218,13 @@ export function WatchGuide({ initialSport, initialCountry = "AR" }: { initialSpo
         {categories.map(c=><option value={c.code}>{c.name}</option>)}
       </select></label>
     </div>
-    {sourceType!=="independent" && <section class="watch-source-section" aria-label="Fuentes oficiales">
+    <section class="watch-source-section" aria-label="Fuentes oficiales">
     <h3>Fuentes oficiales</h3>
     {displayed.length ? <div class="watch-links">{displayed.map(c=><a href={c.url} target="_blank" rel="noopener noreferrer" key={c.name}>
       <strong>{c.name} <span aria-hidden="true">↗</span></strong><small>{c.coverage}</small>
     </a>)}</div> : <p class="coverage-notice">Todavía no hay una fuente oficial verificada para esa combinación. No asignamos DAZN, TyC o Disney+ automáticamente a cada partido.</p>}
     <p class="updated">Los enlaces incluyen guías oficiales generales cuando no se conocen derechos específicos para el país seleccionado. La plataforma real, el plan y el territorio deben confirmarse antes de cada evento.</p>
-    </section>}
-    {sourceType!=="official" && <section class="watch-source-section" aria-label="Opciones no oficiales">
-      <h3>No oficiales · Opciones independientes</h3>
-      <p class="updated">Agendas y apps de terceros, sin vínculo oficial con las ligas. Las agendas indican dónde consultar canales; no son transmisiones de Latente.</p>
-      <div class="watch-source-controls">
-        <label>Región de las opciones<select value={sourceRegion} onChange={e=>setSourceRegion(e.currentTarget.value as SourceRegionFilter)}>
-          <option value="selected">País elegido + internacionales</option>
-          <option value="all">Todas las regiones</option>
-          <option value="americas">América</option>
-          <option value="europe">Europa</option>
-          <option value="international">Internacionales y otros países</option>
-        </select></label>
-        <label>Buscar una opción<input type="search" value={sourceQuery} placeholder="Nombre o país de la opción" onInput={e=>setSourceQuery(e.currentTarget.value)} /></label>
-      </div>
-      <p class="updated">Cada tarjeta indica su país o alcance. Elegí otra región para explorar agendas de otros países.</p>
-      <div class="watch-independent-grid">
-        {independentSources.map(source=><article class="watch-independent-card" key={source.id}>
-          <div class="watch-source-badges"><span class="watch-unofficial-badge">No oficial</span><span>{source.kind==="scores" ? "App de resultados" : "Agenda de TV"}</span></div>
-          <h4 data-no-translate>{source.name}</h4>
-          <p class="watch-source-market">{source.market}</p>
-          <p>{source.description}</p>
-          <a class="watch-source-open" href={source.url} target="_blank" rel="noopener noreferrer">
-            {source.kind==="scores" ? "Ver app en Google Play" : "Abrir agenda"}<span aria-hidden="true">↗</span>
-            <span class="sr-only">{source.name} · Nueva pestaña</span>
-          </a>
-        </article>)}
-      </div>
-      {!independentSources.length && <div class="watch-sources-empty" role="status">
-        <p class="coverage-notice">{hasIndependentCoverage ? "No encontramos opciones independientes con estos filtros. No todas las agendas cubren todos los deportes." : "Por ahora no hay una opción independiente revisada para este deporte."}</p>
-        {hasIndependentCoverage && <button type="button" class="watch-source-reset" onClick={()=>{setSourceRegion("all");setSourceQuery("");}}>Ver todas las regiones y borrar búsqueda</button>}
-      </div>}
-      <p class="updated">Fuentes consultadas: <time dateTime={WATCH_SOURCES_CHECKED_AT}>19/10/2026</time>. La programación y las funciones de los sitios externos pueden cambiar.</p>
-    </section>}
+    </section>
     <BettingGuide country={country} />
   </section>;
 }
