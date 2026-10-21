@@ -22,13 +22,24 @@ export function useApi<T>(path: string | null, interval = DISPLAY_REFRESH_MS) {
       if (busy || !alive || document.hidden) return;
       busy = true;
       try {
-        const response = await fetch(`${base}${path}`, {
-          signal: controller.signal,
-          headers: { Accept: "application/json" },
-        });
-        if (!response.ok)
+        // Railway may temporarily wake its API from sleep after nginx has
+        // already served the SPA. Retry the *same* request for every visitor
+        // (including crawlers), rather than showing a broken destination.
+        // Only transient 502/503/504 are retried; never hide permanent errors.
+        let response: Response | undefined;
+        for (let attempt = 0; attempt < 4 && alive; attempt++) {
+          response = await fetch(`${base}${path}`, {
+            signal: controller.signal,
+            headers: { Accept: "application/json" },
+          });
+          if (![502, 503, 504].includes(response.status) || attempt === 3) break;
+          await new Promise<void>(resolve =>
+            window.setTimeout(resolve, [1200, 2000, 3000][attempt]));
+          if (controller.signal.aborted) return;
+        }
+        if (!response || !response.ok)
           throw new Error(
-            response.status === 404
+            response?.status === 404
               ? "No encontramos esos datos."
               : "No pudimos conectar con los resultados.",
           );
