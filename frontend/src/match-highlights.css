@@ -57,3 +57,14 @@
   .match-youtube-backups {align-items:stretch;flex-direction:column;gap:8px}
   .match-youtube-next {min-height:44px;text-align:center}
 }
+
+/* Never strand a visitor inside a geographically blocked YouTube iframe. */
+.match-youtube-search-action {
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:10px 13px;border-radius:8px;
+  border:1px solid #1686bb;background:rgba(91,191,238,.15);
+  color:inherit;font-weight:750;text-decoration:none;
+}
+.match-youtube-search-action:hover {background:rgba(91,191,238,.28)}
+.match-youtube-search-action:focus-visible {outline:2px solid #178dbf;outline-offset:3px}
+@media(max-width:600px){.match-youtube-search-action{display:flex;width:100%;text-align:center;}}
