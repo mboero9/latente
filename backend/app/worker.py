@@ -792,9 +792,27 @@ def run(once=False, max_seconds=120):
     deadline = time.monotonic() + max_seconds if once else float("inf")
     # Lock de sesión (no de transacción); liberar automáticamente al perder conexión.
     with engine.connect() as leader:
-        if not leader.scalar(text("SELECT pg_try_advisory_lock(67120834)")):
-            log.info("Ya existe un worker activo; este proceso finaliza")
-            return
+        if once:
+            # A one-shot CLI run must not compete with an active worker.
+            if not leader.scalar(text("SELECT pg_try_advisory_lock(67120834)")):
+                log.info("Ya existe un worker activo; este proceso finaliza")
+                return
+        else:
+            # During a Railway rolling deploy, the previous replica can still
+            # hold PostgreSQL's session-level leader lock. Waiting is essential:
+            # exiting successfully here leaves the new non-cron service idle.
+            warned = False
+            while not stop.is_set():
+                if leader.scalar(text("SELECT pg_try_advisory_lock(67120834)")):
+                    break
+                if not warned:
+                    log.info("Esperando el cierre del worker anterior para asumir el liderazgo")
+                    warned = True
+                stop.wait(3)
+            if stop.is_set():
+                return
+            if warned:
+                log.info("Nuevo worker asumio el liderazgo de sincronizacion")
         with session_scope() as s:
             if settings.mode == "api":
                 ensure_job(s, "catalog", "catalog", {})
