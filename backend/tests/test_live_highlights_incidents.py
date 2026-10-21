@@ -53,14 +53,21 @@ def test_compact_read_endpoint_uses_postgres_only():
     assert "Fixture.league_id.in_(settings.league_ids)" in method
 
 
-def test_live_view_prioritizes_clubs_and_shows_event_strip():
+def test_live_view_prioritizes_clubs_without_duplicate_goal_panels():
     view = (ROOT / "frontend/src/main.tsx").read_text(encoding="utf-8")
     strip = (ROOT / "frontend/src/live-incidents.tsx").read_text(encoding="utf-8")
     assert "En vivo · competiciones principales" in view
     assert "focusPriority(b) - focusPriority(a)" in view
     assert "featuredIds = new Set(featuredLive.map(m=>m.id))" in view
     assert "live ? 300 : 150" in view
-    assert '"/api/fixtures/live/incidents", DISPLAY_REFRESH_MS' in view
-    assert "LiveIncidentStrip" in view
+    # Keep the incident parser for match details, but remove duplicated
+    # goal and card panels from the small home cards.
+    assert "LiveIncidentStrip" not in view
+    assert "<PriorityGoals" not in view
+    assert 'class="match-aggregate-band"' in view
+    assert 'Global: {m.aggregate.home}–{m.aggregate.away}' in view
+    css = (ROOT / "frontend/src/style.css").read_text(encoding="utf-8")
+    assert ".match-row-container > .match-aggregate-band" in css
+    assert ".score .match-aggregate" not in css
     assert "⚽" in strip and "🟨" in strip and "🟥" in strip
     assert "Incidencias pendientes del proveedor" in strip
