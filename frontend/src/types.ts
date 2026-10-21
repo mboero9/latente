@@ -47,6 +47,7 @@ export type Match = {
   venue: string | null;
   referee: string | null;
   score: Record<string, { home: number | null; away: number | null }>;
+  aggregate?: { home: number; away: number } | null;
   updated_at: string;
   stale: boolean;
 };
