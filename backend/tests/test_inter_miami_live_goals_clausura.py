@@ -45,7 +45,7 @@ def test_clausura_2026_first_and_inter_miami_live_spotlight_at_top():
     assert 'interMiamiFocus && LIVE.has(interMiamiFocus.status)' in main
     assert '<MessiGoalTracker match={interMiamiFocus}/>' in main
     assert '"/api/fixtures/focus", DISPLAY_REFRESH_MS' in main
-    assert '"/api/fixtures/live/incidents", DISPLAY_REFRESH_MS' in main
+    # Keep the source-backed endpoint for detailed match views, but do not\n    # mount the duplicate incidents feed on compact home cards.\n    assert '"/api/fixtures/live/incidents", DISPLAY_REFRESH_MS' not in main\n    assert '@app.get("/api/fixtures/live/incidents")' in read("backend/app/main.py")
 
 def test_all_confirmed_goals_visible_even_after_five_cards():
     incidents=read("frontend/src/live-incidents.tsx")
