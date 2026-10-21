@@ -94,16 +94,20 @@ export function MatchYoutubeHighlights({match}:{match:Match}) {
             : <span> · medio deportivo verificado</span>}
         </small>
         <div class="match-youtube-backups">
-          {alternative && <button type="button" class="match-youtube-next" onClick={tryNextRecap}>
-            ▶ Probar otro resumen
-          </button>}
+          <button type="button" class="match-youtube-next" onClick={tryNextRecap}>
+            {alternative ? "▶ No se ve: probar otro video" : "⚠️ Este video no se ve"}
+          </button>
           <a class="youtube-source-link" href={`https://www.youtube.com/watch?v=${id}`}
             target="_blank" rel="noopener noreferrer">Ver video original en YouTube ↗</a>
           <a class="youtube-source-link" href={youtubeSearch}
             target="_blank" rel="noopener noreferrer">Buscar más resúmenes ↗</a>
         </div>
         {rejectedVideos.length>0 && <small class="updated" role="status">
-          El video anterior no pudo reproducirse aquí. Podés probar esta alternativa.
+          El video anterior no pudo reproducirse aquí; se mostró otra opción si había una verificada.
+        </small>}
+        {playing && <small class="updated" role="status">
+          Si YouTube indica que el video está bloqueado en tu país,
+          usá “No se ve” para cambiarlo u obtener una búsqueda alternativa.
         </small>}
       </div>
     </div> : <div class="match-youtube-unavailable">
@@ -114,9 +118,9 @@ export function MatchYoutubeHighlights({match}:{match:Match}) {
       {rejected && originalId && <a class="youtube-source-link"
         href={`https://www.youtube.com/watch?v=${originalId}`}
         target="_blank" rel="noopener noreferrer">Abrir el video original en YouTube ↗</a>}
-      <a class="youtube-source-link" href={youtubeSearch}
+      <a class="match-youtube-search-action" href={youtubeSearch}
         target="_blank" rel="noopener noreferrer">
-        Buscar resumen de este partido en YouTube ↗
+        ▶ Buscar videos del partido en YouTube ↗
       </a>
     </div>}
     <small class="updated match-youtube-disclaimer">
