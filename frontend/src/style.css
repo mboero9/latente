@@ -5284,19 +5284,26 @@
  }
 }
 
-/* Real two-leg aggregates under the scoreboard, without squeezing club names. */
+/* Knockout aggregate belongs in its own white band, NEVER inside the
+   tiny mobile 1–3 score column. Event details remain in the match detail view. */
 @layer components {
-  .score.has-aggregate {display:flex;flex-direction:column;align-items:center;gap:1px;}
   .score .match-score-line {display:flex;align-items:center;justify-content:center;gap:8px;}
-  .score .match-aggregate {
-    display:block;font-family:inherit;font-size:9px;line-height:1.2;
-    font-weight:650;letter-spacing:-.02em;color:var(--muted);white-space:nowrap;
+  .match-row-container > .match-aggregate-band {
+    display:flex;align-items:center;justify-content:center;
+    position:relative;width:100%;max-width:100%;box-sizing:border-box;
+    min-height:27px;padding:4px 14px 8px;margin:0;
+    background:var(--surface);border-bottom:1px solid var(--line);
+    color:var(--muted);font-size:.6875rem;line-height:1.25;
+    font-weight:650;text-align:center;text-decoration:none;white-space:normal;
   }
+  .match-aggregate-band:hover {color:var(--green);text-decoration:underline;}
+  .match-aggregate-band:focus-visible {outline:2px solid var(--green);outline-offset:-2px;}
   .match-controls .segmented {max-width:100%;}
   @media (max-width:760px) {
     .score .match-score-line {flex-direction:column;gap:15px;}
-    .score .match-aggregate {font-size:8px;writing-mode:horizontal-tb;white-space:nowrap;}
-    .score.has-aggregate {justify-content:space-around;gap:2px;}
+    .match-row-container > .match-aggregate-band {
+      padding:5px 10px 9px;min-height:29px;font-size:.6875rem;
+    }
     .match-controls .segmented button {white-space:normal;text-align:center;}
   }
 }
