@@ -89,6 +89,8 @@ const phrases: Record<string, [string, string]> = {
   "Buscar resumen de este partido en YouTube ↗": ["Search for this match's highlights on YouTube ↗", "Buscar resumo desta partida no YouTube ↗"],
   "Comprobando si se publicó el resumen…": ["Checking for published highlights…", "Verificando se o resumo foi publicado…"],
   "No pudimos consultar los resúmenes en este momento.": ["Highlights could not be checked right now.", "Não foi possível consultar os resumos agora."],
+  "YouTube no permite reproducir aquí los resúmenes disponibles para este partido. Puede haber restricciones de país o de reproducción en otras páginas.": ["YouTube does not allow the available recaps for this match to play here. Country or embedded playback restrictions may apply.", "O YouTube não permite reproduzir aqui os resumos disponíveis desta partida. Pode haver restrições de país ou de reprodução em outros sites."],
+  "Abrir el video original en YouTube ↗": ["Open the original video on YouTube ↗", "Abrir o vídeo original no YouTube ↗"],
   "Todavía no hay un resumen verificado para este partido. Conservamos el minuto a minuto y revisamos los canales disponibles con el cron de 10 minutos.": ["No verified highlights are available for this match yet. We keep the event timeline and check available channels every 10 minutes.", "Ainda não há um resumo verificado desta partida. Mantemos os lances e verificamos os canais disponíveis a cada 10 minutos."],
   "RESUMEN": ["HIGHLIGHTS", "RESUMO"],
   "Resultado final": ["Final score", "Placar final"],

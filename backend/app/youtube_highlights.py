@@ -39,11 +39,12 @@ EUROPE = frozenset({39, 140, 135, 78, 61, 2, 3, 848, 94, 88, 45})
 AMERICAS = PRIORITY_LEAGUES - ARGENTINA - EUROPE - {253}
 HIGHLIGHT_WORDS = re.compile(
     r"\b(highlights?|resumen(?:es)?|goles|goals|todos los goles|"
-    r"all goals|match highlights|full highlights|mejores momentos)\b", re.I)
+    r"all goals|match highlights|full highlights|mejores momentos|"
+    r"melhores momentos|resumo(?:s)?|gols)\b", re.I)
 INVALID_WORDS = re.compile(
     r"\b(preview|previa|prediction|prediccion|simulacion|simulation|"
     r"videojuego|fifa 2[0-9]|eafc|reaction|reaccion|watchalong|"
-    r"en vivo|live stream|directo|trailer)\b", re.I)
+    r"en vivo|live stream|directo|trailer|ao vivo|simulacao|previsao|reacao)\b", re.I)
 # Explicit competition contradictions must block accidental same-team matching.
 COMPETITION_MARKERS = {
     13: ("libertadores",),
@@ -140,6 +141,7 @@ def configured_channels():
 def norm(value):
     value = "".join(c for c in unicodedata.normalize("NFKD",str(value or "").casefold())
                     if not unicodedata.combining(c))
+    value = value.translate(str.maketrans({"ø":"o", "ł":"l", "ß":"ss"}))
     value = re.sub(r"\b(fc|cf|sc|ac|club de futbol|football club|soccer club)\b", " ", value)
     return re.sub(r"[^a-z0-9]+", " ", value).strip()
 
@@ -160,6 +162,11 @@ TEAM_NAME_GROUPS = (
     frozenset({"atletico madrid", "atletico de madrid", "atleti madrid"}),
     frozenset({"sporting", "sporting cp", "sporting lisbon", "sporting lisboa"}),
     frozenset({"borussia monchengladbach", "borussia m gladbach"}),
+    frozenset({"as roma", "roma"}),
+    frozenset({"psv eindhoven", "psv"}),
+    frozenset({"slavia praha", "slavia prague", "slavia praga"}),
+    frozenset({"borussia dortmund", "dortmund"}),
+    frozenset({"vfb stuttgart", "stuttgart"}),
 )
 
 def team_names(name):
@@ -270,8 +277,33 @@ def source_rank(source):
 
 def choose_video(options):
     """Quality first, publication time second. Do not confuse newer with official."""
-    return min(options,key=lambda pair:(
-        source_rank(pair[0]), -pair[1]["published_at"].timestamp()))
+    return min(options,key=video_priority)
+
+def video_priority(pair):
+    source, video = pair
+    recap = re.search(r"\b(highlights?|resumen(?:es)?|resumo(?:s)?|"
+                      r"mejores momentos|melhores momentos)\b", norm(video["title"]))
+    return (source_rank(source), 0 if recap else 1,
+            -video["published_at"].timestamp())
+
+def ranked_videos(options, limit=3):
+    """Retain trusted alternatives for regional and embedded playback failures."""
+    if limit < 1:
+        return []
+    ordered = sorted(options, key=video_priority)
+    seen, sources, result = set(), set(), []
+    # Different uploaders improve the chance of different territorial rights.
+    for diverse in (True, False):
+        for source, video in ordered:
+            if (video["video_id"] in seen or
+                    (diverse and source.channel_id in sources)):
+                continue
+            seen.add(video["video_id"])
+            sources.add(source.channel_id)
+            result.append((source, video))
+            if len(result) == limit:
+                return result
+    return result
 
 def sync_once(fetch=None, now=None):
     return sync_bounded(now or utcnow(),fetch)
@@ -297,18 +329,35 @@ def sync_bounded(now,fetch=None):
             SportSnapshot.sport=="football",SportSnapshot.dataset=="youtube",
             SportSnapshot.ref.in_([str(f.id) for f in fixtures])
         )))
-        existing = {int(row.ref):row.data[0] for row in snapshot_rows
+        existing = {int(row.ref):row.data for row in snapshot_rows
                     if row.ref.isdigit() and row.data}
-    # Still check broadcasts for upgrade to an organizer upload.
-    pending = [f for f in fixtures if f.home_id in teams and f.away_id in teams
-               and existing.get(f.id,{}).get("source_kind") != "organizer"]
+    # Even an official recap needs alternatives: regional rights can block it.
+    pending = [f for f in fixtures if f.home_id in teams and f.away_id in teams]
     if not pending:
         return {"channels":0,"matched":0,"pending":0}
     channels = configured_channels()
     # Global broadcasts are fallback only; specific organizer feeds checked first.
     channels = sorted(channels,key=lambda ch:(source_rank(ch),ch.priority,ch.name))
-    read = fetch or _fetch
+    from .youtube_upload_archive import recent_uploads
+    read = fetch or (lambda channel_id: recent_uploads(channel_id, _fetch, now))
     options = {}
+    known_channels = {source.channel_id: source for source in channels}
+    for fixture in pending:
+        for previous in existing.get(fixture.id, []):
+            if not isinstance(previous, dict):
+                continue
+            source = known_channels.get(previous.get("channel_id"))
+            if not source or fixture.league_id not in source.league_ids:
+                continue
+            try:
+                video = {**previous, "published_at": datetime.fromisoformat(
+                    previous["published_at"].replace("Z", "+00:00"))}
+            except (KeyError, ValueError, TypeError, AttributeError):
+                continue
+            if (YOUTUBE_ID.fullmatch(str(video.get("video_id"))) and
+                    video["published_at"].tzinfo and
+                    fit(video,fixture,teams[fixture.home_id],teams[fixture.away_id])):
+                options.setdefault(fixture.id, []).append((source,video))
     attempted = 0
     for source in channels:
         eligible = [f for f in pending if (not source.league_ids or
@@ -328,27 +377,29 @@ def sync_bounded(now,fetch=None):
             for video in videos:
                 if fit(video,fixture,teams[fixture.home_id],teams[fixture.away_id]):
                     options.setdefault(fixture.id,[]).append((source,video))
-    matched = 0
+    matched, covered = 0, 0
     for fixture in pending:
         eligible = options.get(fixture.id,[])
         if not eligible:
             continue
-        source,video = choose_video(eligible)
-        old = existing.get(fixture.id,{})
-        if old and (old.get("source_kind") == "organizer" or
-                    source_rank(source) >= (0 if old.get("source_kind")=="organizer" else 1)):
-            continue
-        payload = {"video_id":video["video_id"],"title":video["title"],
+        covered += 1
+        payload = [{"video_id":video["video_id"],"title":video["title"],
             "channel":source.name,"channel_id":source.channel_id,
             "source_kind":source.kind,"league_id":fixture.league_id,
             "published_at":video["published_at"].isoformat()}
+            for source,video in ranked_videos(eligible)]
+        if existing.get(fixture.id, []) == payload:
+            continue
         with session_scope() as db:
             upsert(db,SportSnapshot,dict(sport="football",dataset="youtube",
-                ref=str(fixture.id),provider="youtube_rss",source_count=1,
-                updated_at=utcnow(),data=[payload],
+                ref=str(fixture.id),provider="youtube_rss",
+                source_count=len({item["channel_id"] for item in payload}),
+                updated_at=utcnow(),data=payload,
                 note="Teams, competition and date matched against trusted channel"))
+        log.info("youtube_highlight_saved fixture=%s candidates=%s sources=%s",
+                 fixture.id, len(payload), ",".join(item["channel"] for item in payload))
         matched += 1
-    return {"channels":attempted,"matched":matched,"pending":len(pending)-matched}
+    return {"channels":attempted,"matched":matched,"pending":len(pending)-covered}
 
 def _fetch(channel_id):
     # The legacy and /xml paths both serve public Atom when reachable.
@@ -391,7 +442,11 @@ def saved_highlight(db,fixture_id):
     row=db.get(SportSnapshot,("football","youtube",str(fixture_id)))
     if not row or not row.data:
         return None
-    video=row.data[0]
-    if not YOUTUBE_ID.fullmatch(str(video.get("video_id") or "")):
+    videos=[video for video in row.data if isinstance(video,dict) and
+            YOUTUBE_ID.fullmatch(str(video.get("video_id") or ""))]
+    if not videos:
         return None
+    video=dict(videos[0])
+    if len(videos)>1:
+        video["alternatives"]=[dict(item) for item in videos[1:3]]
     return video
