@@ -440,18 +440,23 @@ def execute_job(client, kind, params):
             for league_id, year in sorted(relevant,
                                           key=lambda item: settings.league_ids.index(item[0]))[:3]:
                 enqueue_hydration(s, league_id, year)
-        return settings.live_seconds
+        # With no matches in the global live feed, reduce unnecessary
+        # requests; next-day fixtures still sync through the day job.
+        return settings.live_seconds if rows else max(600, settings.live_seconds)
     if kind in {"live", "settle"}:
         with session_scope() as s:
             now = utcnow()
             ids = live_ids(s, now, now - timedelta(seconds=max(120, settings.live_seconds * 2)) if kind == "settle" else None)
+        # Finishes and penalty results need occasional reconciliation, not
+        # a second simultaneous 2-minute poll that doubles the daily spend.
+        settle_seconds = max(600, settings.live_seconds) if kind == "settle" else settings.live_seconds
         if not ids:
-            return min(settings.live_seconds, 300)
+            return settle_seconds if kind == "settle" else min(settings.live_seconds, 300)
         rows = client.get("/fixtures", {"ids": "-".join(map(str, ids))})
         with session_scope() as s:
             sync_fixture_rows(s, rows)
             cache_extended_fixtures(s, rows)
-        return settings.live_seconds
+        return settle_seconds
     endpoint = {
         "fixtures": "/fixtures",
         "teams": "/teams",
@@ -529,6 +534,27 @@ def prioritize_recent_argentina_standings(s, now=None):
     return sorted(set(scheduled))
 
 
+def budget_reserved_for_live():
+    """Keep scarce requests for live scores instead of odds and old seasons.
+
+    A local budget is NOT an API-Football entitlement. The provider's own
+    remaining count is an independent hard limit checked by reserve().
+    """
+    return max(0, min(settings.daily_budget - 1,
+                      max(12, min(120, int(settings.daily_budget * 0.65)))))
+
+
+def may_spend_on_background(db):
+    usage = db.get(ApiUsage, utcnow().date())
+    if usage is None:
+        return True
+    reserve = budget_reserved_for_live()
+    local_remaining = settings.daily_budget - usage.requests
+    provider_remaining = usage.provider_remaining
+    return (local_remaining > reserve and
+            (provider_remaining is None or provider_remaining > reserve))
+
+
 def tick(client):
     global background_turn
     # Cuatro turnos: marcadores, ligas, fichas por lotes y estadísticas.
@@ -597,6 +623,14 @@ def tick(client):
         if not job:
             return False
         key, kind, params, failures = job.key, job.kind, job.params, job.failures
+        # All-league live feed is one batched provider request. Never let
+        # historical imports, odds, full match details or archival rankings
+        # consume the final live-score allowance.
+        essential = kind in {"live", "settle"} or key == "day:0"
+        if not essential and not may_spend_on_background(s):
+            job.next_run = utcnow() + timedelta(minutes=30)
+            job.message = "Sincronización secundaria pospuesta para reservar cuota a partidos en vivo"
+            return True
     try:
         seconds = execute_job(client, kind, params)
         with session_scope() as s:
@@ -643,6 +677,10 @@ def capture_betting_odds(client):
     """
     if settings.mode != "api" or settings.profile != "live":
         return
+    with session_scope() as db:
+        if not may_spend_on_background(db):
+            log.info("odds_skipped_for_live_quota_reserve")
+            return
     from .odds import prematch, inplay, persist
     from .provider import ProviderError, Deferred
     now = utcnow()
