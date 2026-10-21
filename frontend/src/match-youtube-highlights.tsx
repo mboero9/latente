@@ -34,12 +34,21 @@ export function MatchYoutubeHighlights({match}:{match:Match}) {
   }, [match.id, completed, loading, requested]);
   const video = availableRecap(result?.data,rejectedVideos);
   const id = video && VIDEO_ID.test(video.video_id) ? video.video_id : null;
-  const showPlayer = completed && !!id && (requested || playing);
+  const showPlayer = completed && !!id && playing;
+  // YouTube's regional rights vary by viewer: keep a verified backup handy.
+  const alternative = id ? availableRecap(result?.data,[...rejectedVideos,id]) : null;
+  const tryNextRecap = () => {
+    if (!id) return;
+    setRejectedVideos(previous => previous.includes(id) ? previous : [...previous,id]);
+    setPlaying(false);
+    setPosterFailed(false);
+  };
   useEffect(() => {
     if (!showPlayer || !id || !player.current) return;
-    return observeYoutubePlayback(player.current,id,() => {
-      setRejectedVideos(previous => previous.includes(id) ? previous : [...previous,id]);
-      setPosterFailed(false);
+    return observeYoutubePlayback(player.current,id,(code) => {
+      // The iframe API reports removed, region-blocked and non-embeddable
+      // videos via these error codes. Never leave a failed player on screen.
+      if ([2,5,100,101,150,153].includes(code)) tryNextRecap();
     });
   }, [id,showPlayer]);
   if (!completed) return null;
@@ -59,7 +68,7 @@ export function MatchYoutubeHighlights({match}:{match:Match}) {
     <h2>▶ Resumen de goles</h2>
     {id && video ? <div class="match-youtube-verified">
       <div class="match-youtube-player">
-        {(requested || playing) ? <iframe key={id} ref={player}
+        {playing ? <iframe key={id} ref={player}
           title={`Resumen: ${match.home.name} vs. ${match.away.name}`}
           src={`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`}
           allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
@@ -84,8 +93,18 @@ export function MatchYoutubeHighlights({match}:{match:Match}) {
           {video.source_kind==="organizer" ? <span> · canal del organizador</span>
             : <span> · medio deportivo verificado</span>}
         </small>
-        <a class="youtube-source-link" href={`https://www.youtube.com/watch?v=${id}`}
-          target="_blank" rel="noopener noreferrer">Ver video original en YouTube ↗</a>
+        <div class="match-youtube-backups">
+          {alternative && <button type="button" class="match-youtube-next" onClick={tryNextRecap}>
+            ▶ Probar otro resumen
+          </button>}
+          <a class="youtube-source-link" href={`https://www.youtube.com/watch?v=${id}`}
+            target="_blank" rel="noopener noreferrer">Ver video original en YouTube ↗</a>
+          <a class="youtube-source-link" href={youtubeSearch}
+            target="_blank" rel="noopener noreferrer">Buscar más resúmenes ↗</a>
+        </div>
+        {rejectedVideos.length>0 && <small class="updated" role="status">
+          El video anterior no pudo reproducirse aquí. Podés probar esta alternativa.
+        </small>}
       </div>
     </div> : <div class="match-youtube-unavailable">
       <p class="updated">{loading ? "Comprobando si se publicó el resumen…" :
