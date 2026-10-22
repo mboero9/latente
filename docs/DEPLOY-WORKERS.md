@@ -1,5 +1,7 @@
 # Latente en Cloudflare Workers
 
+> **Opción actual recomendada (octubre 2026):** frontend Workers + proxy `/api/*` a nginx de Railway, sin desplegar nuevamente Railway. Ver [guía operativa](CLOUDFLARE-RAILWAY-FRONTEND.md). Las instrucciones de VPS y túnel de este documento son una alternativa distinta y no un paso previo obligatorio para el Worker actual.
+
 Frontend previsto: `https://latente.dimebag.workers.dev/`. Dominio final: `https://latente.cfd/`.
 
 ## 1. Corregir la pantalla en blanco

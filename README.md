@@ -1,5 +1,9 @@
 # Latente
 
+## Ruta alternativa de publicación durante pausas de Railway
+
+El Worker `latente` ya tiene configurado un **proxy same-origin de solo lectura** a la API pública de Railway. Esto permite publicar las correcciones del frontend con Cloudflare Workers sin reconstruir nginx. Ver [procedimiento de Cloudflare y Railway](docs/CLOUDFLARE-RAILWAY-FRONTEND.md). La integración comercial Betsson permanece bloqueada hasta recibir enlaces y aprobación escritos.
+
 **Sitio publicado: [latente.cfd](https://latente.cfd/).**
 
 **Monetización publicitaria (preparada, aún no activa):** tres ubicaciones discretas de AdSense con vista previa local. La activación requiere cuenta aprobada, consentimiento y CSP compatible. Ver [guía de publicidad](docs/MONETIZACION-PUBLICIDAD.md). El dominio principal ya está asociado a Railway; [URL alternativa de Railway](https://nginx-production-c1c2.up.railway.app/).
