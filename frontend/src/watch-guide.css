@@ -15,3 +15,15 @@
     .watch-guide .watch-selectors select { font-size: 16px; }
   }
 }
+
+@layer components {
+  .watch-official-source {
+    display: flex !important; align-items: center; gap: .7rem;
+  }
+  .watch-official-logo {
+    width: 28px; height: 28px; flex: 0 0 28px;
+    object-fit: contain; border-radius: 5px; background: #fff;
+  }
+  .watch-official-copy { display: grid; gap: .2rem; min-width: 0; }
+  .watch-official-copy small { line-height: 1.35; }
+}

@@ -12,6 +12,7 @@ ESPN_TABLES = "https://site.api.espn.com/apis/v2/sports"
 US_SPORTS = {
     "nba": "basketball/nba", "wnba": "basketball/wnba",
     "mlb": "baseball/mlb", "nhl": "hockey/nhl", "nfl": "football/nfl",
+    "tennis": "tennis/atp",
 }
 # IDs confirmed on ESPN's rugby calendar, not conjectural API-Sports IDs.
 RUGBY_LEAGUES = {
@@ -50,18 +51,33 @@ def normalize_games(data, league):
         def side(which):
             return next((t for t in competitors if t.get("homeAway") == which), {})
         home, away = side("home"), side("away")
+        # ATP uses athlete competitors; homeAway is not always populated.
+        if league == "TENNIS" and (not home or not away) and len(competitors) >= 2:
+            home, away = competitors[0], competitors[1]
         if not home or not away:
             continue
-        status = (contest.get("status") or event.get("status") or {}).get("type") or {}
+        raw_status = contest.get("status") or event.get("status") or {}
+        status = raw_status.get("type") or {}
+        def player_name(row):
+            info = row.get("team") or row.get("athlete") or {}
+            return info.get("displayName") or info.get("fullName") or "Participante"
+        def player_logo(row):
+            info = row.get("team") or row.get("athlete") or {}
+            headshot = info.get("headshot") or {}
+            if isinstance(headshot, dict):
+                return headshot.get("href")
+            return info.get("logo") or next((x.get("href") for x in info.get("logos", []) if isinstance(x, dict) and x.get("href")), None)
         start = event.get("date") or contest.get("date")
         matches.append({
             "id": str(event.get("id") or ""), "league": league,
-            "date": start, "home": (home.get("team") or {}).get("displayName") or "Local",
-            "away": (away.get("team") or {}).get("displayName") or "Visitante",
-            "home_logo": (home.get("team") or {}).get("logo") or next((x.get("href") for x in (home.get("team") or {}).get("logos", []) if isinstance(x, dict) and x.get("href")), None),
-            "away_logo": (away.get("team") or {}).get("logo") or next((x.get("href") for x in (away.get("team") or {}).get("logos", []) if isinstance(x, dict) and x.get("href")), None),
+            "date": start, "home": player_name(home),
+            "away": player_name(away),
+            "home_logo": player_logo(home),
+            "away_logo": player_logo(away),
             "home_score": _number(home.get("score")), "away_score": _number(away.get("score")),
             "status": status.get("description") or status.get("name") or "No informado",
+            "status_detail": raw_status.get("type",{}).get("detail") or raw_status.get("detail"),
+            "period": raw_status.get("period"), "clock": raw_status.get("displayClock"),
             "completed": bool(status.get("completed")), "state": status.get("state") or "",
         })
     return sorted(matches, key=lambda item: (item["date"] or "", item["id"]))

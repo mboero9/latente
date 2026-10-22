@@ -1,0 +1,35 @@
+@layer components {
+  .live-priority-widget {
+    padding: 0.8rem;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: 0 5px 16px rgba(4, 27, 44, .13), 0 1px 3px rgba(4, 27, 44, .1);
+    width: 100%; max-width: 100%;
+    display: grid; gap: .65rem;
+  }
+  .live-priority-head, .live-priority-league, .live-priority-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: .45rem;
+  }
+  .live-priority-league { justify-content: flex-start; font-size: .84rem; }
+  .live-priority-league :is(img,.sport-nav-pictogram) { width: 24px; height: 22px; object-fit: contain; }
+  .live-priority-pill {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: .35rem;
+    border-radius: 999px; background: rgba(196,28,46,.09); color: #bd2535;
+    padding: .25rem .45rem; font-size: .66rem; font-weight: 800; letter-spacing: .03em;
+  }
+  .live-priority-match { display: grid; gap: .35rem; }
+  .live-priority-team {
+    display: grid; grid-template-columns: 26px minmax(0,1fr) auto;
+    align-items: center; gap: .5rem; min-width: 0; font-size: .83rem;
+  }
+  .live-priority-team :is(img,.team-mark) { max-width: 24px; max-height: 24px; object-fit: contain; }
+  .live-priority-team > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .live-priority-team > strong { font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .live-priority-foot {
+    padding-top: .48rem; border-top: 1px solid var(--line); font-size: .73rem;
+  }
+  .live-priority-foot small { font-size: .73rem; color: var(--muted); }
+  .live-priority-foot a { white-space: nowrap; color: var(--accent, #1787c9); text-decoration: none; font-weight: 700; }
+  @media(max-width:740px){.live-priority-widget { margin-bottom: .6rem; }}
+}

@@ -51,8 +51,8 @@ import { WorldScorersPage, WorldScorersSection } from "./world-scorers";
 import { editorialLeagueRank, isTopFlightLeague, isFeaturedLeague, isDevelopmentLeague } from "./league-editorial";
 import { ClubHonours, NationalHonours } from "./historical-honours";
 import { FootballLegendsCompare } from "./football-legends";
-import { RugbyHomeTables } from "./rugby-home-tables";
 import { MultisportHome } from "./multisport-home";
+import { LivePriorityWidget } from "./live-priority-widget";
 
 // The major senior cups and Argentine Primera lead the home and shortcuts.
 const CURRENT_CLAUSURA_2026 = new Date().getFullYear() === 2026 &&
@@ -864,11 +864,11 @@ function FixturesView({
           <Updated meta={result?.meta} />
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
+          {!league && <LivePriorityWidget />}
           {spotlight && !(interMiamiFocus && LIVE.has(interMiamiFocus.status))
             && <Focus match={spotlight} tz={tz} />}
           <MiniTable league={league || leagues.find(l => l.id === 128) || leagues.find(l => l.country === "Argentina" && l.kind?.toLowerCase() === "league") || leagues[0]} />
           {!league && <AdPlacement placement="side" />}
-          {!league && <RugbyHomeTables/>}
           {!league && <a class="f1-home-feature panel" href={link("/sport/f1")}
             aria-label="Abrir Fórmula 1, campeonato 2026 y campeones históricos">
             <span class="f1-home-icon" aria-hidden="true"><SportNavLogo slug="f1" fallback="F1"/></span>

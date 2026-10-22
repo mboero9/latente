@@ -6,7 +6,7 @@ import "./watch-guide.css";
 /** Guía editorial de derechos. No garantiza que un partido específico esté disponible.
  * Fuentes oficiales 2026, revisables al cambiar los acuerdos.
  */
-type Channel = { name: string; url: string; coverage: string };
+type Channel = { name: string; url: string; coverage: string; logoDomain?: string };
 type Country = "AR"|"BR"|"US"|"CA"|"MX"|"ES"|"GB"|"AU"|"CL"|"CO"|"PE"|"UY"|"PY"|"EC"|"BO"|"VE"|"NZ"|"IT"|"DE"|"FR"|"DO";
 type Category = string;
 const countries: {code:Country; name:string}[] = [
@@ -50,7 +50,7 @@ const categories: {code:Category; name:string}[] = [
   {code:"f1-support",name:"Fórmula 2 / Fórmula 3 / categorías motor"},
 
 ];
-const ch=(name:string,url:string,coverage:string):Channel=>({name,url,coverage});
+const ch=(name:string,url:string,coverage:string,logoDomain?:string):Channel=>({name,url,coverage,logoDomain});
 const guide: Partial<Record<Country,Partial<Record<Category,Channel[]>>>> = {
   AR:{
     argentina:[ch("TyC Sports Play","https://play.tycsports.com/","Copa Argentina: acceso con cableoperador; verificar programación"),ch("ESPN Premium","https://www.espn.com.ar/","Partidos seleccionados de Liga Profesional; requiere pack fútbol")],
@@ -160,6 +160,48 @@ guide.DO = {
   nfl:[ch("NFL Game Pass · DAZN","https://www.dazn.com/","Consultar disponibilidad local")],
 };
 
+// Partner listing verified against UEFA's published 2026/27 country-by-country guide.
+// The page is a schedule directory; it never promises that a specific game is shown.
+// https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league-tv-broadcast-partners-streams/
+const CHAMPIONS_PARTNERS_2026: Partial<Record<Country,Channel[]>> = {
+  AR:[ch("ESPN / Disney+","https://www.disneyplus.com/es-ar","Socio de Champions en Argentina; consultar señal y encuentro","disneyplus.com")],
+  BR:[], // No asignar socios sin confirmación de esta jurisdicción.
+  US:[ch("Paramount+","https://www.paramountplus.com/","Cobertura autorizada de Champions en Estados Unidos"),
+      ch("TUDN","https://www.tudn.com/","Transmisión en español según encuentro"),
+      ch("DAZN","https://www.dazn.com/","Socio oficial listado por UEFA; verificar programación")],
+  MX:[ch("Max","https://www.max.com/","Socio oficial Champions en México"),
+      ch("FOX","https://www.foxsports.com.mx/","Derechos de Champions según programación")],
+  ES:[ch("Movistar Plus+","https://www.movistarplus.es/","Operador Telefónica: UEFA Champions League")],
+  GB:[ch("TNT Sports","https://www.tntsports.co.uk/","Socio de Champions League"),
+      ch("Prime Video","https://www.primevideo.com/","Partidos seleccionados")],
+  IT:[ch("Sky Italia","https://www.sky.it/","Champions League según paquete"),
+      ch("Prime Video","https://www.primevideo.com/","Partidos seleccionados")],
+  FR:[ch("Canal+","https://www.canalplus.com/","Socio oficial de Champions League")],
+  DE:[ch("DAZN","https://www.dazn.com/","Derechos de Champions League"),
+      ch("Prime Video","https://www.primevideo.com/","Selección de partidos")],
+  CA:[ch("DAZN","https://www.dazn.com/","Champions League según territorio")],
+  AU:[ch("Stan Sport","https://www.stan.com.au/sport","Operador de Champions League")],
+};
+for (const [country, partners] of Object.entries(CHAMPIONS_PARTNERS_2026)) {
+  if(partners?.length) guide[country as Country] = {
+    ...guide[country as Country], champions:partners,
+  };
+}
+// International league-operated streaming options, always subject to blackouts.
+for(const code of ["AR","BR","US","MX","ES","GB","IT","FR","DE"] as Country[]){
+  const schedule=guide[code]||{};
+  guide[code]={
+    ...schedule,
+    nba:[...(schedule.nba||[]),ch("NBA League Pass","https://www.nba.com/watch/league-pass-stream/","Servicio oficial NBA; bloqueos por derechos locales")],
+    mlb:[...(schedule.mlb||[]),ch("MLB.TV","https://www.mlb.com/live-stream-games/","Servicio oficial MLB, consultar bloqueos")],
+    nhl:[...(schedule.nhl||[]),ch("NHL · dónde ver","https://www.nhl.com/info/how-to-watch-and-stream-nhl-games","Directorio oficial NHL; ofertas por país")],
+    nfl:[...(schedule.nfl||[]),ch("NFL · dónde ver","https://www.nfl.com/ways-to-watch/","Guía oficial de operadores y pases según país")],
+  };
+}
+// ESPN confirms NBA fixtures on Disney+ Premium in South America in Oct 2026.
+// https://latinamerica.espnpressroom.com/press-releases/2026/10/espn-trae-una-nueva-temporada-de-la-nba-con-grandes-duelos-y-las-principales-estrellas-de-la-liga/
+guide.AR!.nba!.unshift(ch("ESPN / Disney+ Premium","https://www.disneyplus.com/es-ar","Partidos NBA seleccionados para Argentina","disneyplus.com"));
+
 // Official global schedules and rights directories, never a claim that a
 // specific event is broadcast by an unverified platform in a given country.
 const directories: Partial<Record<Category,Channel[]>> = {
@@ -206,7 +248,8 @@ export function WatchGuide({ initialSport, initialCountry = "AR" }: { initialSpo
   },[region?.data?.country,autoCountry]);
   const current = guide[country]?.[category] || [];
   const general = (directories[category]||[]).filter(s=>!current.some(x=>x.url===s.url));
-  const displayed = [...current,...general];
+  const displayed = [...current,...general].filter((c,i,items)=>
+    items.findIndex(other=>other.name===c.name && other.url===c.url)===i);
   return <section class="watch-guide panel">
     <h2>📺 Dónde ver los deportes</h2>
     <p class="updated">Solo plataformas y guías de transmisión oficiales. La disponibilidad cambia según el país, el torneo y los derechos de emisión. No confirmamos la transmisión de un partido concreto.</p>
@@ -220,8 +263,11 @@ export function WatchGuide({ initialSport, initialCountry = "AR" }: { initialSpo
     </div>
     <section class="watch-source-section" aria-label="Fuentes oficiales">
     <h3>Fuentes oficiales</h3>
-    {displayed.length ? <div class="watch-links">{displayed.map(c=><a href={c.url} target="_blank" rel="noopener noreferrer" key={c.name}>
-      <strong>{c.name} <span aria-hidden="true">↗</span></strong><small>{c.coverage}</small>
+    {displayed.length ? <div class="watch-links">{displayed.map(c=><a class="watch-official-source" href={c.url} target="_blank" rel="noopener noreferrer" key={c.name+c.url}>
+      <img class="watch-official-logo" src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(c.logoDomain || new URL(c.url).hostname)}&sz=64`}
+        alt="" width="28" height="28" loading="lazy" decoding="async"
+        onError={e=>{e.currentTarget.style.display="none";}} />
+      <span class="watch-official-copy"><strong>{c.name} <span aria-hidden="true">↗</span></strong><small>{c.coverage}</small></span>
     </a>)}</div> : <p class="coverage-notice">Todavía no hay una fuente oficial verificada para esa combinación. No asignamos DAZN, TyC o Disney+ automáticamente a cada partido.</p>}
     <p class="updated">Los enlaces incluyen guías oficiales generales cuando no se conocen derechos específicos para el país seleccionado. La plataforma real, el plan y el territorio deben confirmarse antes de cada evento.</p>
     </section>
