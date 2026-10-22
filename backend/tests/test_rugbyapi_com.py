@@ -59,7 +59,8 @@ def test_home_country_override_and_argentina_independent_card():
     assert '<MiniRugbyTable slug="urba" title="Argentina · URBA Top 14"/>' in home
     assert 'slug:"currie-cup"' in home
     assert 'slug:"npc-nz"' in home
-    assert '<RugbyHomeTables/>' in main
+    assert '<RugbyHomeTables/>' not in main
+    assert '<LivePriorityWidget />' in main
     assert 'País sugerido por Cloudflare' in home
     assert 'slug:"japan"' not in home
     assert 'slug:"chile"' not in home

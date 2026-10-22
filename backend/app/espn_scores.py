@@ -64,8 +64,8 @@ def normalize_games(data, league):
         def player_logo(row):
             info = row.get("team") or row.get("athlete") or {}
             headshot = info.get("headshot") or {}
-            if isinstance(headshot, dict):
-                return headshot.get("href")
+            if isinstance(headshot, dict) and headshot.get("href"):
+                return headshot["href"]
             return info.get("logo") or next((x.get("href") for x in info.get("logos", []) if isinstance(x, dict) and x.get("href")), None)
         start = event.get("date") or contest.get("date")
         matches.append({
@@ -76,7 +76,7 @@ def normalize_games(data, league):
             "away_logo": player_logo(away),
             "home_score": _number(home.get("score")), "away_score": _number(away.get("score")),
             "status": status.get("description") or status.get("name") or "No informado",
-            "status_detail": raw_status.get("type",{}).get("detail") or raw_status.get("detail"),
+            "status_detail": status.get("detail") or raw_status.get("detail"),
             "period": raw_status.get("period"), "clock": raw_status.get("displayClock"),
             "completed": bool(status.get("completed")), "state": status.get("state") or "",
         })
