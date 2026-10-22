@@ -1,6 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { useApi } from "./api";
 import { BettingGuide } from "./betting-guide";
+import { priorityOfficialChannels } from "./official-broadcasters";
 import "./watch-guide.css";
 
 /** Guía editorial de derechos. No garantiza que un partido específico esté disponible.
@@ -24,6 +25,8 @@ const categories: {code:Category; name:string}[] = [
   {code:"champions",name:"Champions League"},
   {code:"laliga",name:"LaLiga"},
   {code:"nba",name:"NBA"},
+  {code:"tennis",name:"Tenis · ATP / Grand Slam"},
+  {code:"brasileirao",name:"Brasileirão · Serie A (Brasil)"},
   {code:"nfl",name:"NFL"},
   {code:"nhl",name:"NHL"},
   {code:"mlb",name:"MLB"},
@@ -219,6 +222,8 @@ const directories: Partial<Record<Category,Channel[]>> = {
   basquet:[ch("FIBA · Courtside 1891","https://www.courtside1891.basketball/","Competiciones FIBA según derechos"),ch("EuroLeague TV","https://tv.euroleague.net/","Partidos de Euroliga con restricciones territoriales")],
   handball:[ch("EHF TV","https://www.ehftv.com/","Partidos EHF según derechos regionales"),ch("IHF · Handball","https://www.ihf.info/","Información oficial de Mundiales")],
   volleyball:[ch("VBTV · Volleyball World","https://subscribe.volleyballworld.com/","VNL y competiciones según disponibilidad"),ch("CEV","https://www.cev.eu/","Información oficial de competencias europeas")],
+  tennis:[ch("ATP · programación de TV","https://www.atptour.com/en/tournaments/tv-schedule","Consultá el socio oficial por territorio y torneo","atptour.com"),ch("Tennis TV · ATP","https://www.tennistv.com/","Partidos del ATP Tour con restricciones; no incluye todos los Grand Slam","tennistv.com")],
+  brasileirao:[ch("CBF · derechos Brasileirão","https://www.cbf.com.br/","Ver operadores y partidos por edición de Brasileirão","cbf.com.br")],
   cricket:[ch("ICC · Cricket","https://www.icc-cricket.com/","Información de broadcaster oficial por torneo")],
   "rugby-cups":[ch("RugbyPass TV","https://rugbypass.tv/","Solo eventos habilitados para tu país"),ch("World Rugby","https://www.world.rugby/","Programación y titulares de derechos")],
   "rugby-clubs":[ch("RugbyPass TV","https://rugbypass.tv/","Consultar Top 14, URC y Super Rugby según territorio"),ch("World Rugby","https://www.world.rugby/","Fuentes oficiales de competiciones")],
@@ -246,10 +251,12 @@ export function WatchGuide({ initialSport, initialCountry = "AR" }: { initialSpo
     const code=region?.data?.country;
     if(autoCountry&&code&&countries.some(c=>c.code===code)) setCountry(code as Country);
   },[region?.data?.country,autoCountry]);
+  const verified = priorityOfficialChannels(country,category);
   const current = guide[country]?.[category] || [];
   const general = (directories[category]||[]).filter(s=>!current.some(x=>x.url===s.url));
-  const displayed = [...current,...general].filter((c,i,items)=>
-    items.findIndex(other=>other.name===c.name && other.url===c.url)===i);
+  const displayed = [...verified,...current,...general].filter((c,i,items)=>
+    // Named provider is unique per country / sport; verified local entries win.
+    items.findIndex(other=>other.name===c.name)===i);
   return <section class="watch-guide panel">
     <h2>📺 Dónde ver los deportes</h2>
     <p class="updated">Solo plataformas y guías de transmisión oficiales. La disponibilidad cambia según el país, el torneo y los derechos de emisión. No confirmamos la transmisión de un partido concreto.</p>
@@ -262,14 +269,14 @@ export function WatchGuide({ initialSport, initialCountry = "AR" }: { initialSpo
       </select></label>
     </div>
     <section class="watch-source-section" aria-label="Fuentes oficiales">
-    <h3>Fuentes oficiales</h3>
+    <h3>Fuentes oficiales · {countries.find(item=>item.code===country)?.name}</h3>
     {displayed.length ? <div class="watch-links">{displayed.map(c=><a class="watch-official-source" href={c.url} target="_blank" rel="noopener noreferrer" key={c.name+c.url}>
       <img class="watch-official-logo" src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(c.logoDomain || new URL(c.url).hostname)}&sz=64`}
         alt="" width="28" height="28" loading="lazy" decoding="async"
         onError={e=>{e.currentTarget.style.display="none";}} />
       <span class="watch-official-copy"><strong>{c.name} <span aria-hidden="true">↗</span></strong><small>{c.coverage}</small></span>
     </a>)}</div> : <p class="coverage-notice">Todavía no hay una fuente oficial verificada para esa combinación. No asignamos DAZN, TyC o Disney+ automáticamente a cada partido.</p>}
-    <p class="updated">Los enlaces incluyen guías oficiales generales cuando no se conocen derechos específicos para el país seleccionado. La plataforma real, el plan y el territorio deben confirmarse antes de cada evento.</p>
+    <p class="updated">Primero aparecen las señales documentadas para el país y torneo elegidos; luego, las guías oficiales de la competición. Los derechos pueden cambiar por fecha, paquete y zona. Un directorio internacional no garantiza transmisión local.</p>
     </section>
     <BettingGuide country={country} />
   </section>;
