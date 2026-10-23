@@ -5381,3 +5381,25 @@
  .afa-roadmap-round{position:relative;z-index:1;pointer-events:none;}
  .afa-slot{pointer-events:auto;}
 }
+
+/* Unified sports rules; official rankings are never overwritten by simulation. */
+@layer components {
+ .competition-rules-panel{display:grid;gap:12px;padding:14px 17px;border:1px solid var(--line);
+   border-radius:11px;background:var(--surface);margin:14px 0;}
+ .competition-rules-panel summary{cursor:pointer;color:var(--green);font-size:.84rem;font-weight:750;}
+ .rule-content{display:grid;gap:8px;font-size:.79rem;line-height:1.5;color:var(--text);margin-top:12px;}
+ .rule-content p,.rule-content small{margin:0;}
+ .rule-content small{color:var(--muted);}
+ .rule-warning{padding:9px 11px;background:var(--soft);border-left:3px solid var(--green);
+   font-size:.75rem;font-weight:650;}
+ .rule-mode-switch{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;}
+ .rule-mode-switch button{border:1px solid var(--line);background:var(--surface);
+   color:var(--muted);padding:8px 11px;border-radius:8px;font-size:.74rem;}
+ .rule-mode-switch button.selected{background:var(--green-soft);color:var(--green);
+   border-color:var(--green);font-weight:760;}
+ .match-decision-note{display:flex;flex-direction:column;gap:4px;
+   padding:11px 14px;margin:12px 0 9px;border:1px solid var(--line);
+   border-radius:10px;text-align:center;color:var(--text);font-size:.8rem;}
+ .match-decision-note strong{color:var(--green);}
+ .match-decision-note small{font-size:.7rem;color:var(--muted);}
+}

@@ -2,6 +2,7 @@ import { useState } from "preact/hooks";
 import { useApi } from "./api";
 import { TeamMark } from "./team-mark";
 import { SportMatchHighlights } from "./sport-match-highlights";
+import {CompetitionRulesPanel} from "./competition-rules";
 
 type Game={
   id:string;league:string;date:string;home:string;away:string;
@@ -103,6 +104,7 @@ export function ScoreboardPanel({sport}:{sport:string}){
   };
   return <section class="sport-fixtures-panel" aria-label="Partidos de la liga">
     <h2 class="sport-section-title">Partidos · en vivo, próximos y anteriores</h2>
+    <CompetitionRulesPanel sport={sport} format="league" />
     <p class="updated">Marcadores y calendario de ESPN · horario argentino.
       Solo encuentros publicados por el proveedor.</p>
     {loading&&calendarLoading&&<p>Cargando calendario y marcadores…</p>}

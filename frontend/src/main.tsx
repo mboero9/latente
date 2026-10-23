@@ -23,6 +23,7 @@ import { LiveRecentForm, type LiveTeamForm } from "./live-form";
 import { LiveBookmakers } from "./live-bookmakers";
 import { PenaltyIncidentLine, type PenaltySnapshot } from "./penalty-incidents";
 import { verifiedShootout } from "./penalty-score";
+import {CompetitionRulesPanel,MatchDecisionNote} from "./competition-rules";
 import { readBettingAudience, type BettingAudience } from "./betting-audience";
 import { CupBracket } from "./cup-bracket";
 import {InternationalCupOverview, INTERNATIONAL_CUP_IDS} from "./international-cups";
@@ -1135,6 +1136,8 @@ function TableView({ league }: { league: League }) {
       {argentina2026 && <div class="argentina-annual-inline">
         <ArgentinaAnnual/>
       </div>}
+      <CompetitionRulesPanel sport="football" format={league.kind?.toLowerCase()==="league"?"league":"groups"}
+        season={season} leagueId={league.id}/>
       <p class="table-key">
         PTS: puntos · PJ: jugados · {ascensoAverage
           ? "PTS/PJ: puntos por partido, estadística informativa (no determina descensos) · "
@@ -1495,6 +1498,7 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
                 </a>
               </div>
               {shootout && <p class="detail-penalties">Tanda de penales: {shootout.home}–{shootout.away}</p>}
+              <MatchDecisionNote match={m}/>
               <a class="watch-detail-link" href={link(`/watch/${m.id}`)}>📺 Dónde ver · Plataformas oficiales</a>
               <Updated meta={result.meta} />
             </article>
@@ -1537,6 +1541,9 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
             )}
             <MatchOdds id={m.id} status={m.status} home={m.home.name} away={m.away.name} />
             <WatchGuide initialSport={/copa argentina|liga profesional/i.test(m.league.name) ? "argentina" : /libertadores|sudamericana/i.test(m.league.name) ? "libertadores" : /champions/i.test(m.league.name) ? "champions" : /la liga|laliga/i.test(m.league.name) ? "laliga" : "argentina"} />
+            <CompetitionRulesPanel sport="football"
+              format={m.resolution?.standings_effect==="none"?"knockout":"league"}
+              season={m.season} leagueId={m.league_id}/>
             <MatchStats match={m} />
           </>
         )

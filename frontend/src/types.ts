@@ -30,6 +30,18 @@ export type League = {
   loaded_seasons: number[];
   coverage: Record<string, boolean>;
 };
+export type MatchResolution={
+  status:string;completed:boolean;
+  regulation_score:{home:number;away:number}|null;
+  final_game_score:{home:number;away:number}|null;
+  extra_time_score:{home:number;away:number}|null;
+  shootout_score:{home:number;away:number}|null;
+  winner_id:number|null;
+  decision_method:"regulation"|"extra_time"|"shootout"|"draw"|"unconfirmed"|"pending";
+  advancement_confirmed:boolean;
+  points_awarded:{home:number;away:number}|null;
+  model:string;points_are_official:boolean;standings_effect:string;note:string;
+};
 export type Match = {
   id: number;
   league_id: number;
@@ -48,6 +60,7 @@ export type Match = {
   referee: string | null;
   score: Record<string, { home: number | null; away: number | null }>;
   aggregate?: { home: number; away: number } | null;
+  resolution?: MatchResolution;
   updated_at: string;
   stale: boolean;
 };
