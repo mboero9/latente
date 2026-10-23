@@ -3,6 +3,7 @@ import { useApi } from "./api";
 import { TeamMark } from "./team-mark";
 import { SportMatchHighlights } from "./sport-match-highlights";
 import { RugbyLeagueTables } from "./rugby-league-tables";
+import {CompetitionRulesPanel} from "./competition-rules";
 
 type Match = {
   id: string; date: string; home: string; away: string;
@@ -69,6 +70,7 @@ export function RugbyHub() {
       <h1>🏉 Rugby · Torneos y selecciones</h1>
       <p>Los Pumas, clubes argentinos y grandes competiciones del mundo. Partidos, resultados y posiciones confirmadas.</p>
     </div></div>
+    <CompetitionRulesPanel sport="rugby" format="league"/>
     <a class="us-feature-more rugby-matches-jump" href="#rugby-match-list">Ver en vivo, anteriores y próximos ↓</a>
     <div class="grid rugby-filters">
       <label class="season-label">Competición

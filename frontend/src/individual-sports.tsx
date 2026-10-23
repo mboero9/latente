@@ -1,5 +1,6 @@
 import { useState } from "preact/hooks";
 import { HistoricFlag } from "./historic-flags";
+import {CompetitionRulesPanel} from "./competition-rules";
 import { INDIVIDUAL_SPORTS } from "./individual-sports-data";
 import {
   eventStatus, rankingNeedsReview, selectEvents, selectPlayers,
@@ -113,6 +114,7 @@ export function IndividualSportPage({slug}:{slug:IndividualSport}) {
     </div><label class="season-label" for={`${slug}-season`}>Temporada
       <select id={`${slug}-season`} value={data.season}><option value={data.season}>{data.season}</option></select>
     </label></div>
+    <CompetitionRulesPanel sport={slug} format="knockout"/>
     <nav class="individual-related-sports" aria-label="Más deportes">
       {[ ["f1","Fórmula 1"],["tennis","Tenis"],["golf","Golf"],["cricket","Cricket"],["volleyball","Vóley"] ].map(([id,name])=>
         <a href={`#/sport/${id}`} aria-current={id===slug?"page":undefined} key={id}>{name}</a>)}

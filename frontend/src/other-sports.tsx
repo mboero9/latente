@@ -1,6 +1,7 @@
 import { useState } from "preact/hooks";
 import { useApi } from "./api";
 import { SportsStandings } from "./sports-standings";
+import {CompetitionRulesPanel} from "./competition-rules";
 import {SportLeagueDetail} from "./sport-league-detail";
 import { ExtendedChampions, ExtendedSchedule } from "./extended-sports";
 import { WatchGuide } from "./watch-guide";
@@ -128,6 +129,7 @@ export function SportPage({ slug }: { slug: string }) {
     <div class="view-heading"><div><span class="eyebrow">LATENTE · DEPORTES</span>
       <h1>{sport.emoji} {sport.name}</h1>
       <p>Partidos, equipos y resultados recientes con información real del proveedor. Elegí una liga argentina o internacional en los filtros.</p></div></div>
+    <CompetitionRulesPanel sport={slug} format="league"/>
     {multiCountry && slug !== "basketball" && countryExplorer}
     {multiCountry && slug !== "basketball" && detail}
     {(slug==="handball"||slug==="volleyball")&&<>

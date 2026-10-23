@@ -2,6 +2,7 @@ import { useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import { useApi } from "./api";
 import { ScoreboardPanel } from "./scoreboards";
+import {CompetitionRulesPanel} from "./competition-rules";
 import { TeamMark } from "./team-mark";
 import { F1CountryFlag, F1Portrait, F1TeamLogo } from "./f1-media";
 import { F1Champions } from "./f1-champions";
@@ -68,6 +69,7 @@ export function ReferenceSportPage({slug}:{slug:string}) {
         isUS?"Clasificaciones de temporada, récords y archivo histórico":
         "Cricket internacional, IPL, ICC y resultados verificados"}</p>
     </div></div>
+    <CompetitionRulesPanel sport={slug} format="league"/>
     {isCricket ? <label class="season-label">Competición
       <select value={competition} onChange={e=>setCompetition(e.currentTarget.value)}>
         <option value="ipl">Indian Premier League (IPL)</option>
