@@ -285,6 +285,7 @@ export function localizePage(language: Language, scope?: Element) {
     ? [root, ...Array.from(root.querySelectorAll(selector))]
     : Array.from(root.querySelectorAll(selector));
   nodes.forEach(el => {
+    if (el.closest('[data-no-translate], [translate="no"]')) return;
     for (const attr of ["placeholder","aria-label","title","aria-description","data-tooltip","alt"]) {
       const current = el.getAttribute(attr);
       if (current == null || current === "") continue;
