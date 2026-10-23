@@ -1,0 +1,64 @@
+name: Auditoría de históricos de Latente
+on:
+  schedule:
+    - cron: "35 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: latente-history-audit
+  cancel-in-progress: false
+
+jobs:
+  historical-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Download Latente
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compare verified totals, age and official Saudi league headline
+        run: python3 scripts/audit-latente-history.py --output /tmp/historical-audit.json
+
+      - name: Save audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: latente-historical-audit
+          path: /tmp/historical-audit.json
+          retention-days: 30
+
+      - name: Open one issue for verified review, never auto-increment a record
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          data=json.loads(Path("/tmp/historical-audit.json").read_text())
+          if not data["requires_review"]:
+              print("Historical archive is within review windows")
+              raise SystemExit(0)
+          title="Latente: revisar históricos y goles de jugadores activos"
+          existing=subprocess.run(["gh","issue","list","--state","open","--search",f'{title} in:title',"--json","number,title"],check=True,capture_output=True,text=True)
+          matches=[x for x in json.loads(existing.stdout) if x["title"]==title]
+          if matches:
+              print("Existing historical-review issue:",matches[0]["number"])
+              raise SystemExit(0)
+          body=(
+            "Auditoría automática de los históricos; no altera cifras ni bases de datos.\n\n"
+            "### Registros que requieren contraste\n"+
+            "\n".join(f"- {item}" for item in data["issues"])+
+            "\n\n### Totales actualmente publicados\n"+
+            "\n".join(f"- {name}: {item['total']} (corte {item['as_of']})" for name,item in data["players"].items())+
+            "\n\nAntes de publicar, comprobar acta oficial, criterios de cómputo, duplicados y goles anulados.\n"
+            "Fuente oficial de SPL: "+data["source"]+
+            "\nAuditoría generada: "+data["checked_at"]+"\n"
+          )
+          subprocess.run(["gh","issue","create","--title",title,"--body",body],check=True)
+          PY
