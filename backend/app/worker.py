@@ -214,6 +214,11 @@ def enqueue_hydration(s, league_id, season, limit_batches=2):
         return
     if league_tier(league_id, configured_ids=settings.league_ids, featured_cups=FEATURED_CUPS) > 1:
         return
+    league = s.get(League, ("api", league_id))
+    if league and season < league.season:
+        # Historical fixture events already imported remain in PostgreSQL.
+        # Do not continuously hydrate older seasons at the expense of live.
+        return
     active = s.scalar(select(func.count()).select_from(SyncJob).where(
         SyncJob.kind == "hydrate",
         SyncJob.params["league"].as_integer() == league_id,
@@ -412,7 +417,11 @@ def execute_job(client, kind, params):
         rows = client.get("/fixtures/statistics", {"fixture": params["fixture"]})
         with session_scope() as s:
             save_statistics(s, rows, params["fixture"])
-        return None if close_snapshot else (3600 if terminal else settings.statistics_seconds)
+        tier = league_tier(fixture.league_id, configured_ids=settings.league_ids,
+                           featured_cups=FEATURED_CUPS)
+        return None if close_snapshot else (3600 if terminal else max(
+            settings.statistics_seconds, 300 if tier == 0 else 900
+        ))
     if kind == "catalog":
         rows = client.get("/leagues", {})
         log.info("provider_catalog_rows=%s", len(rows))
@@ -1021,6 +1030,18 @@ def run(once=False, max_seconds=120):
                         if catalog:
                             catalog.next_run = utcnow()
                         log.info("pro_backfill_catalog_required: no season jobs queued")
+                # One-time policy migration: refresh the catalogue so
+                # obsolete historical SyncJob rows are pruned on the next
+                # legitimate supplier fetch. Persisted standings and fixtures
+                # remain untouched. WorkerState.source max length is 8.
+                if settings.profile == "live" and not s.get(WorkerState, "tier26v1"):
+                    catalog = s.get(SyncJob, "catalog")
+                    if catalog:
+                        catalog.next_run = utcnow()
+                    s.add(WorkerState(
+                        source="tier26v1", heartbeat=utcnow(),
+                        message="Planificador por niveles 2026",
+                    ))
                 # Una única recuperación adicional: también adelantar tareas
                 # por temporada que quedaron programadas para el día siguiente
                 # cuando aún se usaba el perfil Free.
