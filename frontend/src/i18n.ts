@@ -254,12 +254,17 @@ export function translateText(value: string, language: Language = "en"): string 
   const trimmed = value.trim();
   if (!trimmed) return value;
   const catalogue = language === "pt" ? portugueseCatalogue : dictionary;
-  let translated = catalogue[trimmed];
+  // JSX often formats a complete paragraph across several source lines.
+  // Normalize whitespace before dictionary lookup so those paragraphs translate.
+  const normalized = trimmed.replace(/\s+/g, " ");
+  let translated = catalogue[trimmed] ?? catalogue[normalized];
   if (translated === undefined) {
-    translated = trimmed;
+    translated = normalized;
     for (const [pattern, replacement] of rules[language]) {
       translated = translated.replace(pattern, replacement);
     }
+    // Keep unrecognized proper names and source text exactly as provided.
+    if (translated === normalized) translated = trimmed;
   }
   return value.replace(trimmed, translated);
 }
