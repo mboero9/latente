@@ -13,6 +13,7 @@ const SPORT_LOGOS: Record<string,{file:string;kind:"shield"|"wide"|"tall";label:
   motogp: {file:"Moto GP logo.svg",kind:"wide",label:"MotoGP"},
   tennis: {file:"International Tennis Federation logo.svg",kind:"wide",label:"Federación Internacional de Tenis (ITF)"},
   golf: {file:"International Golf Federation logo.svg",kind:"wide",label:"Federación Internacional de Golf (IGF)"},
+  badminton: {file:"2012 BWF logo.svg",kind:"wide",label:"Badminton World Federation (BWF)"},
   nfl: {file:"NFL wordmark logo 2008.svg",kind:"shield",label:"NFL"},
   nhl: {file:"National Hockey League shield.svg",kind:"shield",label:"NHL"},
   mlb: {file:"Major League Baseball logo.svg",kind:"wide",label:"MLB"},
