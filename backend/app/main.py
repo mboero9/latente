@@ -22,6 +22,7 @@ from .models import (
     utcnow,
 )
 from .ingest import LIVE
+from .live_window import current_live_window
 from .provider import aware
 from .partial_standings import partial_standings
 
@@ -290,7 +291,7 @@ def fixtures(
         if league_id:
             q = q.where(Fixture.league_id == league_id)
         if live:
-            q = q.where(Fixture.status.in_(LIVE))
+            q = q.where(Fixture.status.in_(LIVE), current_live_window())
         total = s.scalar(select(func.count()).select_from(q.subquery()))
         # Rank BEFORE SQL LIMIT/OFFSET; an alphabetical or kickoff-first
         # initial batch could omit Argentina, major Europe and the Americas.
@@ -363,7 +364,7 @@ def fixture_focus_candidates():
         if settings.mode == "api" and not settings.all_leagues:
             base = base.where(Fixture.league_id.in_(settings.league_ids))
         live_rows = list(s.scalars(
-            base.where(Fixture.status.in_(LIVE))
+            base.where(Fixture.status.in_(LIVE), current_live_window(now))
                 .order_by(priority, Fixture.kickoff.desc(), Fixture.id)
                 .limit(160)
         ))
@@ -427,7 +428,8 @@ def live_incident_summary():
             select(FixtureDetails, Fixture)
             .join(Fixture, (FixtureDetails.source == Fixture.source) &
                   (FixtureDetails.fixture_id == Fixture.id))
-            .where(Fixture.source == settings.mode, Fixture.status.in_(LIVE))
+            .where(Fixture.source == settings.mode, Fixture.status.in_(LIVE),
+                   current_live_window())
         )
         if settings.mode == "api" and not settings.all_leagues:
             query = query.where(Fixture.league_id.in_(settings.league_ids))
