@@ -56,6 +56,7 @@ const SPORT_LINKS = [
   {slug:"motogp",title:"MotoGP",icon:"🏍️"},
   {slug:"tennis",title:"Tenis",icon:"🎾"},
   {slug:"golf",title:"Golf",icon:"⛳"},
+  {slug:"badminton",title:"Bádminton",icon:"🏸"},
   {slug:"cricket",title:"Cricket",icon:"🏏"},
 ] as const;
 
