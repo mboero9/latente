@@ -20,7 +20,7 @@ export function BadmintonPage(){
       <h1><SportNavLogo slug="badminton" fallback="🏸"/> Bádminton</h1>
       <p>Ranking mundial, torneos, últimos resultados y campeones históricos de la Federación Mundial de Bádminton (BWF).</p>
     </div></div>
-    <nav class="sports-tabs" role="group" aria-label="Secciones de bádminton">
+    <nav class="sports-tabs" aria-label="Secciones de bádminton">
       {sections.map(section=><button type="button" key={section.id}
         class={tab===section.id?"active":""} aria-pressed={tab===section.id}
         onClick={()=>setTab(section.id)}>{section.label}</button>)}
