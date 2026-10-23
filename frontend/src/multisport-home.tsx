@@ -115,8 +115,8 @@ function GameCard({ game }: { game: HomeGame }) {
     </div>
     <div class="multi-home-game-score">
       <div class="multi-home-teams">
-        <span><TeamMark name={game.home} logo={game.homeLogo} sport={game.sport.slug}/><span translate="no">{game.home}</span></span>
-        <span><TeamMark name={game.away} logo={game.awayLogo} sport={game.sport.slug}/><span translate="no">{game.away}</span></span>
+        <span><TeamMark name={game.home} logo={game.homeLogo} sport={game.sport.slug}/><span data-no-translate>{game.home}</span></span>
+        <span><TeamMark name={game.away} logo={game.awayLogo} sport={game.sport.slug}/><span data-no-translate>{game.away}</span></span>
       </div>
       <strong aria-label={scoreAvailable ? "Marcador" : "Marcador pendiente"}>
         {scoreAvailable ? String(game.homeScore) + " : " + String(game.awayScore) : "— : —"}
