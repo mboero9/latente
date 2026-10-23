@@ -1,0 +1,13 @@
+.latente-consent{position:fixed;z-index:9999;bottom:12px;left:12px;right:12px;
+  width:min(660px,calc(100% - 24px));margin:0 auto;padding:16px 19px;
+  background:#fff;color:#15344c;border:1px solid #c6deed;border-radius:12px;
+  box-shadow:0 5px 25px #0b293b34;font:14px/1.5 system-ui,sans-serif;}
+.latente-consent strong{font-size:1rem;}
+.latente-consent p{margin:7px 0 9px;font-size:.86rem;}
+.latente-consent a{font-weight:650;color:#086db1;text-decoration:underline;}
+.latente-consent-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.latente-consent-actions button{cursor:pointer;border:1px solid #8db4cd;
+  background:#f3faff;color:#13344d;border-radius:8px;padding:8px 12px;font:600 .83rem system-ui,sans-serif;}
+.latente-consent-actions button:last-child{color:#fff;background:#0879b8;border-color:#0879b8;}
+.latente-consent-actions button:focus-visible{outline:3px solid #50b8fa;outline-offset:2px;}
+@media(max-width:440px){.latente-consent-actions button{flex:1 1 auto;}}

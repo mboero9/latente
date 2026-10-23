@@ -1,0 +1,71 @@
+/* Latente first-party consent preferences (not a certified IAB TCF CMP).
+ * Default deny is pushed before Google tags; do not remove this script
+ * while measurement is enabled. For EEA/UK/CH advertising use a certified CMP.
+ */
+(function () {
+  "use strict";
+  var key = "latente-cookie-preferences-v1";
+  var dataLayer = window.dataLayer = window.dataLayer || [];
+  function consent(command, settings) { dataLayer.push(["consent", command, settings]); }
+  var denied = {ad_storage:"denied",analytics_storage:"denied",
+    ad_user_data:"denied",ad_personalization:"denied"};
+  consent("default", Object.assign({}, denied, {wait_for_update:500}));
+  function stored() {
+    try {
+      var value = JSON.parse(localStorage.getItem(key) || "null");
+      return ["all","analytics","none"].includes(value) ? value : null;
+    } catch (_) {return null;}
+  }
+  function settings(value) {
+    return {ad_storage:value==="all"?"granted":"denied",
+      analytics_storage:value==="all"||value==="analytics"?"granted":"denied",
+      ad_user_data:value==="all"?"granted":"denied",
+      ad_personalization:value==="all"?"granted":"denied"};
+  }
+  var initial = stored();
+  if (initial) consent("update",settings(initial));
+  function language() {
+    var choice;
+    try {choice = localStorage.getItem("latente-language");} catch (_){}
+    return choice==="en"||choice==="pt"?choice:"es";
+  }
+  var messages = {
+    es:["Privacidad y cookies","Usamos herramientas de medición y publicidad de Google. Elegí qué almacenamiento opcional permitir; podés cambiarlo después.","Rechazar","Solo analíticas","Aceptar todo","Política de privacidad"],
+    en:["Privacy and cookies","We use Google analytics and advertising tools. Choose optional storage preferences; you can change them later.","Reject","Analytics only","Accept all","Privacy policy"],
+    pt:["Privacidade e cookies","Usamos ferramentas de análise e publicidade do Google. Escolha o armazenamento opcional e altere depois, se quiser.","Rejeitar","Só análise","Aceitar tudo","Política de privacidade"]
+  };
+  var notice = null;
+  function show() {
+    if (!document.body) return;
+    if (notice) notice.remove();
+    var lang = language(), t=messages[lang];
+    notice = document.createElement("section");
+    notice.className="latente-consent";
+    notice.setAttribute("role","dialog");
+    notice.setAttribute("aria-label",t[0]);
+    notice.setAttribute("aria-modal","false");
+    var heading=document.createElement("strong");heading.textContent=t[0];
+    var copy=document.createElement("p");copy.textContent=t[1];
+    var more=document.createElement("a");
+    more.href=lang==="en"?"/en/privacidad.html":lang==="pt"?"/pt/privacidad.html":"/privacidad.html";
+    more.textContent=t[5];
+    var choices=document.createElement("div");choices.className="latente-consent-actions";
+    [["none",t[2]],["analytics",t[3]],["all",t[4]]].forEach(function(choice){
+      var button=document.createElement("button");
+      button.type="button";button.textContent=choice[1];button.dataset.choice=choice[0];
+      button.addEventListener("click",function(){
+        consent("update",settings(choice[0]));
+        try {localStorage.setItem(key,JSON.stringify(choice[0]));} catch (_){}
+        notice.remove();notice=null;
+      });
+      choices.appendChild(button);
+    });
+    notice.append(heading,copy,more,choices);
+    document.body.appendChild(notice);
+  }
+  window.latenteManageCookies=show;
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){
+    if(!initial||new URLSearchParams(location.search).get("consent")==="manage")show();
+  },{once:true});
+  else if(!initial||new URLSearchParams(location.search).get("consent")==="manage")show();
+})();
