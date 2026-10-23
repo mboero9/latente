@@ -744,14 +744,17 @@ function FixturesView({
           {league ? (
             <LeagueHeader league={league} view="league" />
           ) : (
-            <div class="view-heading">
-              <div>
-                <span class="eyebrow">{live ? "EN VIVO AHORA" : "LA JORNADA"}</span>
-                <h1>{live ? "Partidos en vivo" : "Resultados Deportivos en Vivo y Marcadores en Directo"}</h1>
+            <div class="home-match-heading">
+              <div class="view-heading home-match-title">
+                <div>
+                  <span class="eyebrow">{live ? "EN VIVO AHORA" : "LA JORNADA"}</span>
+                  <h1>{live ? "Partidos en vivo" : "Resultados Deportivos en Vivo y Marcadores en Directo"}</h1>
+                </div>
+                <span class="today-label">
+                  {shortDate(day + "T12:00:00Z", tz)}
+                </span>
               </div>
-              <span class="today-label">
-                {shortDate(day + "T12:00:00Z", tz)}
-              </span>
+              <LivePriorityWidget />
             </div>
           )}
           {league && <LeagueRecent id={league.id} season={league.season} />}
@@ -864,7 +867,6 @@ function FixturesView({
           <Updated meta={result?.meta} />
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
-          {!league && <LivePriorityWidget />}
           {spotlight && !(interMiamiFocus && LIVE.has(interMiamiFocus.status))
             && <Focus match={spotlight} tz={tz} />}
           <MiniTable league={league || leagues.find(l => l.id === 128) || leagues.find(l => l.country === "Argentina" && l.kind?.toLowerCase() === "league") || leagues[0]} />
