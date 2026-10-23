@@ -128,3 +128,24 @@ def test_bracket_frontend_draws_tie_edges_not_each_fixture():
     assert "cruces ·" in src
     assert ".knockout-links path" in css
     assert ".knockout-round-body" in css
+
+
+def test_argentina_2026_apertura_and_clausura_do_not_mix():
+    from app.brackets import filter_argentina_edition
+    early=match(11,"Octavos de final",10,12)
+    late=match(12,"Octavos de final",20,21)
+    late["kickoff"]="2026-11-21T20:00:00Z"
+    named=match(13,"Torneo Apertura - Quarter-finals",10,22)
+    named["kickoff"]="2026-11-21T20:00:00Z"
+    rows=[early,late,named]
+    assert [x["id"] for x in filter_argentina_edition(rows,"clausura")]==[12]
+    assert [x["id"] for x in filter_argentina_edition(rows,"apertura")]==[11,13]
+
+def test_finished_single_leg_advances_without_following_fixture():
+    rows=bracket_rows([
+        match(1,"Octavos de Final",10,11,1,1,"PEN",{"home":5,"away":4}),
+        match(2,"Octavos de Final",12,13,None,None,"NS"),
+    ])
+    games={m["id"]:m for s in rows for m in s["matches"]}
+    assert games[1]["qualified_team_id"]==10
+    assert "qualified_team_id" not in games[2]

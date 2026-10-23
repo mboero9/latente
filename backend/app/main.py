@@ -455,9 +455,11 @@ def live_match_recent_form():
 
 
 @app.get("/api/leagues/{league_id}/bracket")
-def league_bracket(league_id: int, season: int | None = None):
+def league_bracket(league_id: int, season: int | None = None, edition: str = "clausura"):
     """Bracket de encuentros realmente importados, no un fixture inventado."""
-    from .brackets import bracket_rows
+    from .brackets import bracket_rows, filter_argentina_edition
+    if league_id == 128 and edition not in {"clausura", "apertura"}:
+        raise HTTPException(422, "Edición desconocida")
     with session_scope() as db:
         league = league_or_404(db, league_id)
         year = season or league.season
@@ -467,9 +469,12 @@ def league_bracket(league_id: int, season: int | None = None):
             Fixture.season == year,
         ).order_by(Fixture.kickoff, Fixture.id)))
         matches = match_payload(db, fixtures)
+        if league_id == 128 and year == 2026:
+            matches = filter_argentina_edition(matches, edition)
         stages = bracket_rows(matches)
         return {
-            "data": {"stages": stages, "season": year, "league": league.name},
+            "data": {"stages": stages, "season": year, "league": league.name,
+                     "edition": edition if league_id == 128 and year == 2026 else None},
             "meta": meta(fixtures, coverage=bool(stages),
                          verified_matches=sum(len(x["matches"]) for x in stages),
                          note="Conexiones verificadas por clubes presentes en rondas consecutivas; sin sorteos futuros inventados"),

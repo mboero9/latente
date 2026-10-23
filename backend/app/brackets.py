@@ -87,6 +87,15 @@ def bracket_rows(fixtures):
             group["matches"].sort(key=lambda x: (x["kickoff"], x["id"]))
         grouped.append(groups)
         stage["tie_count"] = len(groups)
+        # A finished single-leg tie can be decided before the next round is published.
+        # Two-leg ties still require a confirmed later opponent or a full series result.
+        for group in groups:
+            if len(group["matches"]) == 1:
+                row = group["matches"][0]
+                winner = winner_id(row)
+                if winner is not None:
+                    row["qualified_team_id"] = winner
+                    row["winner_id"] = winner
 
     # Work backwards: order each round by its confirmed destination so
     # connectors don't cross needlessly when API-Football's kickoff order
@@ -133,3 +142,22 @@ def bracket_rows(fixtures):
         stage["matches"] = [match for group in current_groups for match in group["matches"]]
 
     return ordered
+
+
+def filter_argentina_edition(fixtures, edition="clausura"):
+    """League 128 hosts Apertura and Clausura; do not merge their rounds."""
+    if edition not in {"apertura", "clausura"}:
+        raise ValueError("Invalid edition")
+    result = []
+    for row in fixtures:
+        label = str(row.get("round") or "").casefold()
+        if "clausura" in label:
+            phase = "clausura"
+        elif "apertura" in label:
+            phase = "apertura"
+        else:
+            # LPF 2026 edition falls on opposite sides of the July boundary.
+            phase = "clausura" if str(row.get("kickoff") or "")[:10] >= "2026-07-01" else "apertura"
+        if phase == edition:
+            result.append(row)
+    return result
