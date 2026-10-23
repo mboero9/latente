@@ -10,8 +10,8 @@ const SPORT_LOGOS: Record<string,{file:string;kind:"shield"|"wide"|"tall";label:
   nba: {file:"National Basketball Association logo 2017-present.svg",kind:"tall",label:"NBA"},
   mls: {file:"Major League Soccer logo.svg",kind:"shield",label:"Major League Soccer"},
   f1: {file:"Formula One logo.svg",kind:"wide",label:"Fórmula 1"},
-  motogp: {file:"Moto GP logo.svg",kind:"wide",label:"MotoGP"},
-  tennis: {file:"International Tennis Federation logo.svg",kind:"wide",label:"Federación Internacional de Tenis (ITF)"},
+  motogp: {file:"MotoGP logo (2024).svg",kind:"wide",label:"MotoGP"},
+  tennis: {file:"World tennis logo.svg",kind:"wide",label:"World Tennis (ex ITF)"},
   golf: {file:"International Golf Federation logo.svg",kind:"wide",label:"Federación Internacional de Golf (IGF)"},
   badminton: {file:"2012 BWF logo.svg",kind:"wide",label:"Badminton World Federation (BWF)"},
   nfl: {file:"NFL wordmark logo 2008.svg",kind:"shield",label:"NFL"},
@@ -23,17 +23,28 @@ const SPORT_LOGOS: Record<string,{file:string;kind:"shield"|"wide"|"tall";label:
   volleyball: {file:"Fédération Internationale de Volleyball logo.svg",kind:"wide",label:"Federación Internacional de Vóley"},
 };
 
+/** Current primary brands are copied to /public/logos during the production build.
+ * Remote originals are fallbacks if an asset could not be cached.
+ */
+const PREFERRED_LOGOS: Record<string,{local:string;remote:string}> = {
+  motogp:{local:"/logos/motogp.svg",remote:"https://commons.wikimedia.org/wiki/Special:FilePath/MotoGP_logo_%282024%29.svg"},
+  tennis:{local:"/logos/world-tennis.svg",remote:"https://itftennis-ep.azureedge.net/media/assets/images/world_tennis_logo.svg"},
+  golf:{local:"/logos/golf-igf.jpg",remote:"https://www.paralympic.org/sites/default/files/styles/large_original/public/images/151218142537909_IGF_RGB.jpg?itok=-uZtDZdy"},
+};
 export function SportNavLogo({slug,fallback}:{slug:string;fallback:string}) {
   const [failed,setFailed]=useState(false);
   const [mlsBackup,setMlsBackup]=useState(false);
+  const [externalBackup,setExternalBackup]=useState(false);
   const item=SPORT_LOGOS[slug];
   if(!item||failed) return <span class="sport-nav-pictogram" aria-hidden="true">{fallback}</span>;
   // Same MLS crest as the provider's league table, with verified Commons fallback.
   const commons=`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(item.file)}`;
-  const url=slug==="mls"&&!mlsBackup
-    ? "https://media.api-sports.io/football/leagues/253.png" : commons;
+  const preferred=PREFERRED_LOGOS[slug];
+  const url=preferred ? (externalBackup ? preferred.remote : preferred.local)
+    : slug==="mls"&&!mlsBackup
+      ? "https://media.api-sports.io/football/leagues/253.png" : commons;
   return <img class={`sport-nav-logo sport-nav-logo--${item.kind}`}
     src={url} alt="" title={item.label} width="26" height="24"
     loading="lazy" decoding="async" referrerPolicy="no-referrer"
-    onError={()=>{if(slug==="mls"&&!mlsBackup)setMlsBackup(true);else setFailed(true);}}/>;
+    onError={()=>{if(preferred&&!externalBackup)setExternalBackup(true);else if(slug==="mls"&&!mlsBackup)setMlsBackup(true);else setFailed(true);}}/>;
 }
