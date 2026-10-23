@@ -9,7 +9,8 @@ def test_google_ads_creatives_are_paused_and_genuine():
     data=json.loads(p.read_text(encoding="utf-8"))
     assert data["campaign_id"] == "24369630170"
     assert data["campaign_status"] == "PAUSED"
-    assert data["readiness"] == "NOT_APPROVED_NO_ADS_SUBMITTED"
+    assert data["readiness"] == "5_EXISTING_SEARCH_ADS_DISAPPROVED_NO_NEW_SUBMISSIONS_ALLOWED"
+    assert "NOT_ELIGIBLE" in data["campaign_live_status_20261023"]
     assert data["daily_budget_ars"] == 1000
     assert data["geo"] == "AR"
     assert data["language"] == "es"
