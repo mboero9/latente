@@ -1,9 +1,16 @@
 """Regressions for major competitions being displaced before SQL pagination."""
 from datetime import date, datetime, timezone
+import pytest
 
 from app.db import session_scope
 from app.main import fixtures
 from app.models import Fixture, League, Team
+
+
+@pytest.fixture(autouse=True)
+def seeded_live_clock(monkeypatch):
+    # Ranking tests run during this seeded matchday, not days after it.
+    monkeypatch.setattr("app.live_window.utcnow", lambda: datetime(2026,10,20,20,30,tzinfo=timezone.utc))
 
 
 def seed_day(all_live=False):
@@ -32,7 +39,8 @@ def seed_day(all_live=False):
             early=id in (906,14,1200,703,701,308)
             db.add(Fixture(source="demo",id=id,league_id=id,season=2026,
                 kickoff=datetime(2026,10,20,10 if early else 20,tzinfo=timezone.utc),
-                home_id=1,away_id=2,status="LIVE" if early or all_live else "NS"))
+                home_id=1,away_id=2,status="LIVE" if early or all_live else "NS",
+                updated_at=datetime(2026,10,20,20,30,tzinfo=timezone.utc)))
 
 
 def feed(limit=300,offset=0,live=False,league_id=None):

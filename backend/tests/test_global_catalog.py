@@ -77,6 +77,8 @@ def test_free_plan_preserves_catalog_but_bounds_background_jobs(db, monkeypatch)
 
 def test_global_api_exposes_unlisted_leagues_and_separates_demo(monkeypatch):
     all_settings(monkeypatch)
+    # This fixture is live at the seeded time, regardless of the runner's date.
+    monkeypatch.setattr("app.live_window.utcnow", lambda: datetime(2026, 10, 12, 20, 15, tzinfo=timezone.utc))
     with session_scope() as s:
         worker.save_catalog(s, [catalog_row(999, "Spain"), catalog_row(888)])
         save_fixtures(s, [match()], None)
