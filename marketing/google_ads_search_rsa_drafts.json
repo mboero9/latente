@@ -2,9 +2,9 @@
   "schema_version": 1,
   "account": "304-553-2429",
   "campaign_id": "24369630170",
-  "campaign_status": "PAUSED",
+  "campaign_status": "ENABLED_NOT_ELIGIBLE_AS_OF_2026_10_23",
   "daily_budget_ars": 1000,
-  "readiness": "NOT_APPROVED_NO_ADS_SUBMITTED",
+  "readiness": "5_EXISTING_SEARCH_ADS_DISAPPROVED_NO_NEW_SUBMISSIONS_ALLOWED",
   "not_before": "Google Ads policy approval + advertiser verification + true conversion tracking",
   "original_campaign": "24346846761",
   "policy_blockers": [
@@ -120,6 +120,8 @@
     "Offline creative drafts only. Do not submit these ads or enable the campaign until the original rejection is properly resolved.",
     "No guarantee of approval, placement or profit. Ads are only traffic acquisition; income requires genuine AdSense/sponsor/affiliate revenue.",
     "Conversion action Vista de página remains a primary Google Ads goal as last checked. Must be changed in Google Ads UI.",
-    "No cloaking, alternate domains or destination variations to evade Google Ads policy enforcement."
+    "No cloaking, alternate domains or destination variations to evade Google Ads policy enforcement.",
+    "2026-10-23 live Ads data: five search ads in campaign 24369630170 were already submitted and all DISAPPROVED for CIRCUMVENTING_SYSTEMS + COMPROMISED_SITE. This JSON holds only offline drafts, not a confirmed suitable replacement. No new campaign or ad may be created to avoid existing enforcement.",
+    "Advertiser verification succeeded Oct 19, 2026; independent GTM security and landing-page validation remain unresolved."
   ]
 }

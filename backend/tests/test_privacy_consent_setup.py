@@ -13,6 +13,9 @@ def test_google_consent_is_pushed_before_tags():
     for category in ("ad_storage","analytics_storage","ad_user_data","ad_personalization"):
         assert category in js
     assert "latenteManageCookies" in js
+    assert "dataLayer.push(arguments)" in js
+    assert "dataLayer.push([\"consent\"" not in js
+    assert 'gtag("consent", command, settings)' in js
 
 def test_three_privacy_languages_and_navigation():
     sitemap=read("frontend/public/sitemap.xml")

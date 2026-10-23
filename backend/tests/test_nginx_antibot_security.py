@@ -27,3 +27,12 @@ def test_google_ads_and_legitimate_visitors_are_not_cloaked():
     assert "google-adsense-account" in index
     assert "AdsBot-Google" not in conf  # Never treat bots by spoofable User-Agent
     assert "User-Agent" in conf
+
+
+def test_unknown_html_does_not_return_the_homepage():
+    """Phishing/scanner paths must not be disguised as valid HTML documents."""
+    for name in ("deploy/nginx/nginx.conf", "deploy/railway/nginx.conf.template"):
+        conf=(ROOT/name).read_text(encoding="utf-8")
+        assert "location ~* \\.html$ { try_files $uri =404; }" in conf
+        assert "location = /index.html" in conf
+    # The actual index and editorial HTML remain accessible by try_files.

@@ -6,7 +6,10 @@
   "use strict";
   var key = "latente-cookie-preferences-v1";
   var dataLayer = window.dataLayer = window.dataLayer || [];
-  function consent(command, settings) { dataLayer.push(["consent", command, settings]); }
+  // Google gtag/GTM consumes argument objects, not arbitrary array messages.
+  // Queue both defaults and changes before or after the tag initializes.
+  function gtag() { dataLayer.push(arguments); }
+  function consent(command, settings) { gtag("consent", command, settings); }
   var denied = {ad_storage:"denied",analytics_storage:"denied",
     ad_user_data:"denied",ad_personalization:"denied"};
   consent("default", Object.assign({}, denied, {wait_for_update:500}));
