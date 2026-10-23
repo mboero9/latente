@@ -5332,3 +5332,40 @@
   }
   .home-penalty-event {overflow-wrap:anywhere;}
 }
+
+
+/* Argentine championship: fixed statutory bracket, without invented winners. */
+@layer components {
+ .argentine-edition-switch{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+ .argentine-edition-switch button{padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);font-size:.8rem;font-weight:750;}
+ .argentine-edition-switch button.selected{background:var(--green-soft);color:var(--green);border-color:var(--green);}
+ .argentine-confirmed-heading{font-size:1.01rem;margin:20px 0 0;}
+ .afa-roadmap{display:grid;gap:12px;min-width:0;}
+ .afa-roadmap-summary{display:flex;flex-wrap:wrap;gap:6px 17px;font-size:.78rem;color:var(--muted);}
+ .afa-roadmap-summary strong{color:var(--green);}
+ .afa-roadmap-scroll{overflow-x:auto;max-width:100%;padding:9px 2px 20px;}
+ .afa-roadmap-grid{display:grid;grid-template-columns:repeat(4,230px);gap:23px;width:max-content;}
+ .afa-roadmap-round{min-width:0;}
+ .afa-roadmap-round h3{font-size:1rem;margin:0 0 4px;}
+ .afa-roadmap-round>small{font-size:.69rem;color:var(--muted);}
+ .afa-roadmap-slots{display:flex;flex-direction:column;justify-content:space-around;gap:10px;height:960px;}
+ .afa-slot{display:grid;gap:5px;min-height:87px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:var(--shadow);}
+ .afa-slot.has-confirmed{border-color:var(--green);}
+ .afa-slot-header{display:flex;justify-content:space-between;align-items:baseline;gap:6px;color:var(--muted);font-size:.68rem;}
+ .afa-slot-header small{font-size:.65rem;}
+ .afa-slot-team{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.79rem;line-height:1.4;}
+ .afa-slot-team span{min-width:0;overflow-wrap:anywhere;}
+ .afa-slot-team b{font-size:.8rem;min-width:18px;text-align:right;}
+ .afa-slot-team.advancing{color:var(--green);font-weight:800;}
+ .afa-slot-footer{font-size:.66rem;color:var(--muted);}
+ .afa-slot-footer a{color:var(--green);text-decoration:underline;text-underline-offset:2px;}
+ .afa-roadmap-source{font-size:.73rem;color:var(--muted);line-height:1.6;}
+ .afa-roadmap-source a{color:var(--green);text-decoration:underline;}
+}
+@layer responsive {
+ @media(max-width:660px){
+  .afa-roadmap-grid{grid-template-columns:repeat(4,202px);gap:12px;}
+  .afa-roadmap-slots{height:910px;}
+  .afa-slot{padding:9px;min-height:80px;}
+ }
+}

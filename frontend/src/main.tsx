@@ -319,7 +319,7 @@ function LeagueTabs({ league, view }: { league: League; view: string }) {
         ["scorers", "Goleadores"],
         ["assists", "Asistencias"],
         ["teams", "Equipos"],
-        ...(league.kind?.toLowerCase() !== "league" ? [["bracket", "Cuadro de copa"]] : []),
+        ...(league.kind?.toLowerCase() !== "league" || league.id===128 ? [["bracket",league.id===128?"Cuadro de playoffs":"Cuadro de copa"]] : []),
         ["history", "Históricos"],
         ["analytics", "Estadísticas"],
         ...(league.id === 128 ? [["promedios", "Promedios"], ["annual", "Tabla anual"], ["alltime", "Tabla histórica"]] : []),
@@ -778,6 +778,7 @@ function FixturesView({
               .map(item=><a href={link(`/league/${item.id}`)} key={item.id}>
                 {item.label}
               </a>)}
+            <a href={link("/bracket/128")}>🏆 Cuadro del Clausura · Playoffs</a>
           </nav>}
           {!league && !loading && matches.length === 0 && <MultisportHome />}
           <div class="match-controls" aria-label="Filtrar partidos">
