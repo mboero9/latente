@@ -152,11 +152,11 @@ export function SportPage({ slug }: { slug: string }) {
       <p class="updated">Partidos reales disponibles para la selección: {filtered.length} · fechas consultadas: {result?.data.dates_checked.length ?? 0}. La importación gratuita se completa progresivamente.</p>
       <h2 class="sport-section-title">{tab === "past" ? "Últimos resultados" : tab === "today" ? "Partidos de hoy" : "Próximos encuentros"}</h2>
       {visible.length ? <div class="sports-games">{visible.map((game, idx) => <article class="panel sport-game" key={game.id ?? idx}>
-        <small class="sport-game-league">{game.league_logo && <img src={game.league_logo} alt="" loading="lazy" onError={e => {e.currentTarget.style.display = "none";}}/>}{game.league || "Competición"}</small>
+        <small class="sport-game-league">{game.league_logo && <img src={game.league_logo} alt="" loading="lazy" onError={e => {e.currentTarget.style.display = "none";}}/>}<span translate="no">{game.league || "Competición"}</span></small>
         <div class="sport-game-teams">
-          <strong class="sport-team"><TeamMark name={game.home} logo={game.home_logo} sport={slug} teamId={game.home_id}/>{game.home}</strong>
+          <strong class="sport-team"><TeamMark name={game.home} logo={game.home_logo} sport={slug} teamId={game.home_id}/><span translate="no">{game.home}</span></strong>
           <span>{game.home_score ?? "—"} : {game.away_score ?? "—"}</span>
-          <strong class="sport-team sport-team-away"><TeamMark name={game.away} logo={game.away_logo} sport={slug} teamId={game.away_id}/>{game.away}</strong>
+          <strong class="sport-team sport-team-away"><TeamMark name={game.away} logo={game.away_logo} sport={slug} teamId={game.away_id}/><span translate="no">{game.away}</span></strong>
         </div>
         <small>{game.status || "Estado no informado"}</small>
 
