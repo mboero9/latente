@@ -414,10 +414,11 @@ def execute_job(client, kind, params):
             if fixture.status not in LIVE | FINISHED:
                 return None
             close_snapshot = terminal and utcnow() >= aware(fixture.kickoff) + timedelta(hours=4)
+            fixture_league_id = fixture.league_id
         rows = client.get("/fixtures/statistics", {"fixture": params["fixture"]})
         with session_scope() as s:
             save_statistics(s, rows, params["fixture"])
-        tier = league_tier(fixture.league_id, configured_ids=settings.league_ids,
+        tier = league_tier(fixture_league_id, configured_ids=settings.league_ids,
                            featured_cups=FEATURED_CUPS)
         return None if close_snapshot else (3600 if terminal else max(
             settings.statistics_seconds, 300 if tier == 0 else 900
