@@ -545,6 +545,35 @@ def budget_reserved_for_live(now=None):
                       max(12, min(math.floor(settings.daily_budget * .88), desired_slots))))
 
 
+def wake_live_after_local_budget_upgrade(db, now=None):
+    """Resume a match poll deferred by Latente's old local budget.
+
+    Never override a provider-reported zero quota, active upstream cooldown,
+    or a generic retry/backoff. Existing ApiUsage requests remain intact.
+    """
+    now = now or utcnow()
+    if settings.mode != "api" or settings.profile != "live":
+        return False
+    usage = db.get(ApiUsage, now.date())
+    job = db.get(SyncJob, "live")
+    if not usage or not job or job.failures:
+        return False
+    if usage.requests >= settings.daily_budget or usage.provider_remaining == 0:
+        return False
+    if usage.blocked_until and aware(usage.blocked_until) > now:
+        return False
+    if not (job.message or "").startswith("Cuota diaria agotada"):
+        return False
+    if aware(job.next_run) <= now + timedelta(minutes=10):
+        return False
+    if job.last_success and aware(job.last_success) >= now - timedelta(minutes=10):
+        return False
+    job.next_run = now
+    job.message = "Reanudación tras ampliar presupuesto interno"
+    log.info("live_requeued_after_budget_upgrade")
+    return True
+
+
 def quota_safe_live_interval(now=None):
     """Adapt global 2-3-minute polling when remaining quota cannot last all day."""
     from .provider import tomorrow
@@ -877,6 +906,7 @@ def run(once=False, max_seconds=120):
             if settings.mode == "api":
                 ensure_job(s, "catalog", "catalog", {})
                 ensure_job(s, "live", "live", {}, utcnow() + timedelta(seconds=60))
+                wake_live_after_local_budget_upgrade(s)
                 # La cola de goles debe existir incluso si el fixture completo
                 # se importó horas antes de activar la nueva versión.
                 if settings.profile == "live":
