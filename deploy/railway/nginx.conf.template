@@ -122,7 +122,7 @@ http {
     location = /index.html { expires -1; }
     # Existing editorial HTML is served normally; nonexistent HTML must not
     # appear as a successful page or search/spam destination.
-    location ~* \\.html$ { try_files $uri =404; }
+    location ~* \.html$ { try_files $uri =404; }
     location / {
       # SPA HTML is revalidated on every navigation after a deployment;
       # only content-hashed /assets/ paths get long-lived browser caching.
