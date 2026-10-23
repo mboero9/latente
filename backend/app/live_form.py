@@ -7,6 +7,7 @@ from datetime import timedelta
 from sqlalchemy import select, union_all, func
 from .models import Fixture, utcnow
 from .ingest import LIVE
+from .live_window import current_live_window
 
 FINISHED = ("FT", "AET", "PEN")
 
@@ -68,6 +69,7 @@ def live_form_summaries(db, source):
     live = list(db.scalars(select(Fixture).where(
         Fixture.source == source,
         Fixture.status.in_(LIVE),
+        current_live_window(),
     ).order_by(Fixture.kickoff.desc(), Fixture.id.desc()).limit(150)))
     clubs = {team for match in live for team in (match.home_id, match.away_id)}
     forms = recent_team_form(db, source, clubs)
