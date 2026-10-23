@@ -53,6 +53,7 @@ const SPORT_LINKS = [
   {slug:"volleyball",title:"Vóley",icon:"🏐"},
   {slug:"handball",title:"Handball",icon:"🤾"},
   {slug:"f1",title:"F1",icon:"🏎️"},
+  {slug:"motogp",title:"MotoGP",icon:"🏍️"},
   {slug:"tennis",title:"Tenis",icon:"🎾"},
   {slug:"golf",title:"Golf",icon:"⛳"},
   {slug:"cricket",title:"Cricket",icon:"🏏"},
@@ -154,13 +155,13 @@ export function MultisportHome() {
 
   const sports: Sport[] = [
     {slug:"nba",title:"NBA",icon:"🏀",rank:0,games:nba?.data?.games || []},
-    {slug:"rugby",title:"Rugby",icon:"🏉",rank:1,games:[
+    {slug:"rugby",title:"Rugby",icon:"🏉",rank:7,games:[
       ...(rugbyUrba?.data?.games || []), ...(rugbyChampionship?.data?.games || [])]},
-    {slug:"basketball",title:"Básquet",icon:"🏀",rank:2,games:basketball?.data?.matches || []},
-    {slug:"wnba",title:"WNBA",icon:"🏀",rank:3,games:wnba?.data?.games || []},
-    {slug:"nfl",title:"NFL",icon:"🏈",rank:4,games:nfl?.data?.games || []},
-    {slug:"nhl",title:"NHL",icon:"🏒",rank:5,games:nhl?.data?.games || []},
-    {slug:"mlb",title:"MLB",icon:"⚾",rank:6,games:mlb?.data?.games || []},
+    {slug:"basketball",title:"Básquet",icon:"🏀",rank:6,games:basketball?.data?.matches || []},
+    {slug:"wnba",title:"WNBA",icon:"🏀",rank:5,games:wnba?.data?.games || []},
+    {slug:"nfl",title:"NFL",icon:"🏈",rank:2,games:nfl?.data?.games || []},
+    {slug:"nhl",title:"NHL",icon:"🏒",rank:4,games:nhl?.data?.games || []},
+    {slug:"mlb",title:"MLB",icon:"⚾",rank:3,games:mlb?.data?.games || []},
     {slug:"volleyball",title:"Vóley",icon:"🏐",rank:7,games:volleyball?.data?.matches || []},
     {slug:"handball",title:"Handball",icon:"🤾",rank:8,games:handball?.data?.matches || []},
   ];
