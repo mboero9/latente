@@ -681,12 +681,12 @@ function FixturesView({
   day: string;
   setDay: (d: string) => void;
 }) {
-  // Default to live results on both home and league pages.
-  const [live, setLive] = useState(true),
+  // Show the entire matchday by default; Live stays as an optional filter.
+  const [live, setLive] = useState(false),
     [page, setPage] = useState(0);
   const [audience,setAudience] = useState<BettingAudience|null>(null);
-  // When entering another league, restore the preferred live-first view.
-  useEffect(() => setLive(true), [league?.id]);
+  // When entering another league, restore the all-matches default.
+  useEffect(() => setLive(false), [league?.id]);
   useEffect(()=>{
     const sync=()=>setAudience(readBettingAudience());
     sync();
