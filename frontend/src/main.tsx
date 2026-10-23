@@ -21,7 +21,7 @@ import { MatchMediaTabs } from "./match-media-tabs";
 import { MatchHighlightsLink } from "./match-highlights-link";
 import { LiveRecentForm, type LiveTeamForm } from "./live-form";
 import { LiveBookmakers } from "./live-bookmakers";
-import { LiveIncidentStrip, type LiveIncidentSnapshot } from "./live-incidents";
+import { PenaltyIncidentLine, type PenaltySnapshot } from "./penalty-incidents";
 import { verifiedShootout } from "./penalty-score";
 import { readBettingAudience, type BettingAudience } from "./betting-audience";
 import { CupBracket } from "./cup-bracket";
@@ -592,7 +592,7 @@ function Focus({ match: m, tz }: { match: Match; tz: string }) {
 }
 
 function MatchListing({
-  match: m, tz, odds, form, featured = false, audience, geoCountry, incidents,
+  match: m, tz, odds, form, featured = false, audience, geoCountry, penalties,
 }: {
   match: Match;
   tz: string;
@@ -601,7 +601,7 @@ function MatchListing({
   featured?: boolean;
   audience?: BettingAudience|null;
   geoCountry?: string|null;
-  incidents?: LiveIncidentSnapshot;
+  penalties?: PenaltySnapshot;
 }) {
   const active = LIVE.has(m.status);
   const shootout = verifiedShootout(m);
@@ -616,7 +616,7 @@ function MatchListing({
       aria-label={`Tanda de penales: ${shootout.home} a ${shootout.away}`}>
       Tanda de penales: {shootout.home}–{shootout.away}
     </a>}
-    {active && incidents?.events?.length ? <LiveIncidentStrip match={m} snapshot={incidents} /> : null}
+    {active && penalties?.penalties?.length ? <PenaltyIncidentLine match={m} snapshot={penalties} /> : null}
     <MatchHighlightsLink match={m} />
     {active && <LiveOddsMini fixtureId={m.id} home={m.home.name}
       away={m.away.name} entry={odds}
@@ -705,8 +705,8 @@ function FixturesView({
   }>("/api/fixtures/focus", DISPLAY_REFRESH_MS);
   const {result: liveOdds} = useApi<LiveOddsSummary[]>("/api/odds/live", 60000);
   const {result: liveForms} = useApi<LiveTeamForm[]>("/api/fixtures/live/form", 60000);
-  const {result: liveIncidents} = useApi<LiveIncidentSnapshot[]>("/api/fixtures/live/incidents", 30000);
-  const incidentsByFixture = new Map((liveIncidents?.data || []).map(row=>[row.fixture_id,row]));
+  const {result: livePenalties} = useApi<PenaltySnapshot[]>("/api/fixtures/live/incidents", 30000);
+  const penaltiesByFixture = new Map((livePenalties?.data || []).map(row=>[row.fixture_id,row]));
   const oddsByFixture = new Map((liveOdds?.data || []).map(row => [row.fixture_id, row]));
   const formByFixture = new Map((liveForms?.data || []).map(row => [row.fixture_id, row]));
   const matches = result?.data || [],
@@ -805,7 +805,7 @@ function FixturesView({
               {featuredLive.map(m => <MatchListing key={m.id}
                 match={m} tz={tz} featured odds={oddsByFixture.get(m.id)}
                 form={formByFixture.get(m.id)}
-                incidents={incidentsByFixture.get(m.id)}
+                penalties={penaltiesByFixture.get(m.id)}
                 audience={audience} geoCountry={visitor?.data?.country} />)}
             </div>
           </section>}
@@ -856,7 +856,7 @@ function FixturesView({
                   match={m} tz={tz}
                   odds={oddsByFixture.get(m.id)}
                   form={formByFixture.get(m.id)}
-                  incidents={incidentsByFixture.get(m.id)}
+                  penalties={penaltiesByFixture.get(m.id)}
                   audience={audience} geoCountry={visitor?.data?.country} />)}
             </article>
           ))}

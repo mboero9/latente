@@ -1,7 +1,7 @@
 import type { Match } from "./types";
 
 export type LiveIncident = {
-  kind: "goal" | "penalty_missed" | "yellow" | "red";
+  kind: "goal" | "yellow" | "red";
   minute: number | null;
   extra: number | null;
   team_id: number;
@@ -32,23 +32,23 @@ export function LiveIncidentStrip({
   const incidents = snapshot?.events ?? [];
   // Show EVERY verified goal; cap only cards, so Messi or late goals are not hidden.
   const visible = [
-    ...incidents.filter(event=>event.kind==="goal"||event.kind==="penalty_missed"),
-    ...incidents.filter(event=>event.kind!=="goal"&&event.kind!=="penalty_missed").slice(0,5),
+    ...incidents.filter(event=>event.kind==="goal"),
+    ...incidents.filter(event=>event.kind!=="goal").slice(0,5),
   ].sort((a,b)=>(a.minute??999)-(b.minute??999)||
     (a.extra??0)-(b.extra??0));
   const pending = !snapshot?.checked_at;
 
   return (
-    <div class="live-incidents" aria-label={`Goles, penales y tarjetas: ${match.home.name} contra ${match.away.name}`}>
+    <div class="live-incidents" aria-label={`Goles y tarjetas: ${match.home.name} contra ${match.away.name}`}>
       {visible.length ? <>
-        <span class="live-incidents-caption">Goles, penales y tarjetas</span>
+        <span class="live-incidents-caption">Goles y tarjetas</span>
         <span class="live-incidents-items">
           {visible.map((event, index) => {
             const name = event.team_id === match.home.id ? match.home.name
               : event.team_id === match.away.id ? match.away.name : "Equipo";
-            const icon = event.kind === "goal" ? "⚽" : event.kind === "penalty_missed" ? "❌" : event.kind === "red" ? "🟥" : "🟨";
-            const qualifier = event.kind === "penalty_missed" ? " · penal no convertido"
-              : event.own_goal ? " · e/c" : event.penalty ? " · penal" : "";
+            const icon = event.kind === "goal" ? "⚽" : event.kind === "red" ? "🟥" : "🟨";
+            const qualifier = event.own_goal ? " · e/c"
+              : event.penalty ? " · penal" : "";
             return <span key={`${event.team_id}-${event.minute}-${index}`}
               class="live-incident" title={`${name}: ${event.player || "Autor sin informar"}${qualifier}`}>
               <span aria-hidden="true">{icon}</span>

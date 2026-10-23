@@ -23,12 +23,12 @@ test('never invent shootout tallies or present regular-time scores as penalties'
   assert.equal(verifiedShootout({status:'PEN',score:{}}), null);
 });
 
-test('home and focus show shootouts and provider-verified live incidents', () => {
+test('home shows shootouts and penalty-only notes', () => {
   const main = readFileSync(new URL('../src/main.tsx',import.meta.url),'utf8');
-  const incidents = readFileSync(new URL('../src/live-incidents.tsx',import.meta.url),'utf8');
-  assert.match(main,/Tanda de penales: \{shootout\.home\}/);
-  assert.match(main,/incidents=\{incidentsByFixture\.get\(m\.id\)\}/);
-  assert.match(main,/LiveIncidentStrip/);
-  assert.match(incidents,/penalty_missed/);
-  assert.match(incidents,/penal no convertido/);
+  const penalties = readFileSync(new URL('../src/penalty-incidents.tsx',import.meta.url),'utf8');
+  assert.ok(main.includes('Tanda de penales: {shootout.home}'));
+  assert.ok(main.includes('penalties={penaltiesByFixture.get(m.id)}'));
+  assert.match(main,/PenaltyIncidentLine/);
+  assert.doesNotMatch(main,/LiveIncidentStrip/);
+  assert.match(penalties,/no convertido/);
 });

@@ -422,7 +422,7 @@ def live_incident_summary():
     Events for live matches only. Empty/missing snapshots remain unknown, never
     inferred from the scoreline (which is a separate provider datum).
     """
-    from .live_incidents import compact_live_incidents
+    from .live_incidents import compact_live_incidents, compact_live_penalties
     with session_scope() as s:
         query = (
             select(FixtureDetails, Fixture)
@@ -437,6 +437,7 @@ def live_incident_summary():
         result = [{
             "fixture_id": fixture.id,
             "events": compact_live_incidents(snapshot.events),
+            "penalties": compact_live_penalties(snapshot.events),
             "checked_at": snapshot.events_checked_at,
         } for snapshot, fixture in pairs]
         return {"data": result, "meta": meta([snap for snap, _ in pairs],
