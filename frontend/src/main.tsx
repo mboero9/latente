@@ -47,7 +47,7 @@ import { SportNavLogo } from "./sport-nav-logo";
 // Editorial prominence is not claimed to be a measured global audience ranking.
 const SPORT_NAV_ORDER: string[] = [
   "nba", "f1", "motogp", "nfl", "mlb", "rugby", "nhl",
-  "wnba", "basketball", "tennis", "golf", "cricket", "volleyball", "handball",
+  "wnba", "basketball", "tennis", "golf", "badminton", "cricket", "volleyball", "handball",
 ];
 import { AdPlacement } from "./ads";
 import { WorldScorersPage, WorldScorersSection } from "./world-scorers";
