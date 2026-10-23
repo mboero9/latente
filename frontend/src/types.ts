@@ -8,6 +8,7 @@ export type Meta = {
   provisional?: boolean;
   matches_used?: number;
   stale?: boolean;
+  available?: boolean;
   recent_results_pending?: boolean;
 };
 export type Result<T> = { data: T; meta: Meta };
