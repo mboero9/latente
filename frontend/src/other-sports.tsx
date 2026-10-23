@@ -11,6 +11,7 @@ import { IndividualSportPage } from "./individual-sports";
 import { RugbyHub } from "./rugby-hub";
 import { TeamMark } from "./team-mark";
 import { MotoGPPage } from "./motogp-page";
+import { BadmintonPage } from "./badminton-page";
 import { leagueHonours } from "./league-honours";
 import { SportCountryExplorer, countryForGame, matchesCompetition,
   normalizedSportCountry, competitionKey, type SportCompetition } from "./sport-country-explorer";
@@ -26,6 +27,7 @@ export const sports = [
   { slug: "f1", name: "Fórmula 1", emoji: "🏎️" },
   { slug: "motogp", name: "MotoGP", emoji: "🏍️" },
   { slug: "tennis", name: "Tenis", emoji: "🎾" },
+  { slug: "badminton", name: "Bádminton", emoji: "🏸" },
   { slug: "cricket", name: "Cricket", emoji: "🏏" },
   { slug: "golf", name: "Golf", emoji: "⛳" },
   { slug: "nfl", name: "NFL", emoji: "🏈" },
@@ -125,6 +127,7 @@ export function SportPage({ slug }: { slug: string }) {
     competitions={competitions} loading={catalogLoading} numberOfGames={filtered.length}/> : null;
   if (!sport) return <p>Deporte no disponible.</p>;
   if (slug === "motogp") return <MotoGPPage />;
+  if (slug === "badminton") return <BadmintonPage />;
   if (slug === "tennis" || slug === "golf") return <IndividualSportPage key={slug} slug={slug}/>;
   if (slug === "rugby") return <RugbyHub />;
   if (["f1", "nba", "wnba", "mlb", "nhl", "nfl", "cricket"].includes(slug)) return <ReferenceSportPage slug={slug} />;
