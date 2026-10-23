@@ -5369,3 +5369,15 @@
   .afa-slot{padding:9px;min-height:80px;}
  }
 }
+
+@layer components {
+ .afa-roadmap-grid{position:relative;}
+ .afa-roadmap-wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+   pointer-events:none;z-index:0;}
+ .afa-roadmap-wires path{fill:none;stroke:var(--muted);stroke-opacity:.48;
+   stroke-dasharray:5 5;stroke-width:1.5;}
+ .afa-roadmap-wires path.confirmed{stroke:var(--green);stroke-opacity:.95;
+   stroke-dasharray:none;stroke-width:2.3;}
+ .afa-roadmap-round{position:relative;z-index:1;pointer-events:none;}
+ .afa-slot{pointer-events:auto;}
+}

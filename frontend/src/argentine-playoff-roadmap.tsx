@@ -1,4 +1,4 @@
-import {useMemo} from "preact/hooks";
+import {useEffect,useMemo,useRef,useState} from "preact/hooks";
 import {useApi} from "./api";
 import type {League,Match,Standing} from "./types";
 
@@ -26,6 +26,12 @@ const NEXT=[
  {name:"Final",ids:["F"],pairs:[[0,1]]},
 ] as const;
 const FINISHED=new Set(["FT","AET","PEN"]);
+const ROUTES:[string,string][]=[
+ ["O1","C1"],["O8","C1"],["O2","C2"],["O7","C2"],
+ ["O3","C3"],["O6","C3"],["O4","C4"],["O5","C4"],
+ ["C1","S1"],["C4","S1"],["C2","S2"],["C3","S2"],
+ ["S1","F"],["S2","F"],
+];
 
 function phaseZone(group:string,edition:Edition):"A"|"B"|null{
  const g=group.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -98,7 +104,7 @@ function FixtureSlot({slot}:{slot:Slot}){
  const score=(id?:number)=>!done||!id?"":String((match!.home.id===id
    ?match!.home_goals:match!.away_goals)??"");
  const shootout=done&&match?.status==="PEN"?match.score?.penalty:null;
- return <article class={"afa-slot"+(match?" has-confirmed":"")}>
+ return <article data-bracket-slot={slot.id} class={"afa-slot"+(match?" has-confirmed":"")}>
    <div class="afa-slot-header"><strong>{slot.id}</strong>
      <small>{match?"Partido verificado":"Por definir"}</small></div>
    <div class={"afa-slot-team"+(slot.winnerId&&slot.winnerId===slot.leftId?" advancing":"")}>
@@ -119,6 +125,40 @@ export function ArgentinePlayoffRoadmap({league,season,edition,stages}:{
  const {all,seedCount,finalWinner}=useMemo(
    ()=>makeRoadmap(stages,result?.data||[],edition),[stages,result?.data,edition]);
  const count=stages.reduce((total,s)=>total+s.matches.length,0);
+ const chart=useRef<HTMLDivElement>(null);
+ const [wires,setWires]=useState<{id:string;d:string;confirmed:boolean}[]>([]);
+ useEffect(()=>{
+  const update=()=>{
+   const root=chart.current;
+   if(!root)return;
+   const frame=root.getBoundingClientRect();
+   const data=new Map(all.flat().map(slot=>[slot.id,slot]));
+   const paths=[] as {id:string;d:string;confirmed:boolean}[];
+   for(const [from,to] of ROUTES){
+    const left=root.querySelector<HTMLElement>("[data-bracket-slot="+from+"]");
+    const right=root.querySelector<HTMLElement>("[data-bracket-slot="+to+"]");
+    if(!left||!right)continue;
+    const a=left.getBoundingClientRect(),b=right.getBoundingClientRect();
+    const x1=a.right-frame.left,y1=a.top+a.height/2-frame.top;
+    const x2=b.left-frame.left,y2=b.top+b.height/2-frame.top;
+    if(x2<=x1)continue;
+    const xmid=(x1+x2)/2;
+    const source=data.get(from),destination=data.get(to);
+    const winnerId=source?.winnerId;
+    const real=Boolean(winnerId&&destination?.match&&
+      (destination.match.home.id===winnerId||destination.match.away.id===winnerId));
+    paths.push({id:from+"-"+to,
+      d:"M "+x1+" "+y1+" H "+xmid+" V "+y2+" H "+x2,confirmed:real});
+   }
+   setWires(old=>JSON.stringify(old)===JSON.stringify(paths)?old:paths);
+  };
+  const frame=requestAnimationFrame(update);
+  const observer=typeof ResizeObserver!=="undefined"?new ResizeObserver(update):null;
+  if(chart.current){observer?.observe(chart.current);
+    chart.current.querySelectorAll(".afa-slot").forEach(el=>observer?.observe(el));}
+  window.addEventListener("resize",update);
+  return ()=>{cancelAnimationFrame(frame);observer?.disconnect();window.removeEventListener("resize",update);};
+ },[all]);
  return <section class="afa-roadmap" aria-label={"Cuadro clasificatorio del "+edition}>
    <p class="coverage-notice">
      El reglamento fija ocho cruces de octavos, cuatro de cuartos,
@@ -133,7 +173,11 @@ export function ArgentinePlayoffRoadmap({league,season,edition,stages}:{
    </div>
    <div class="afa-roadmap-scroll" tabIndex={0} role="region"
        aria-label="Cuadro de playoffs completo; desplazamiento horizontal disponible">
-     <div class="afa-roadmap-grid">
+     <div class="afa-roadmap-grid" ref={chart}>
+       <svg class="afa-roadmap-wires" aria-hidden="true">
+         {wires.map(wire=><path key={wire.id}
+           class={wire.confirmed?"confirmed":""} d={wire.d}/>)}
+       </svg>
        {all.map((slots,i)=><section class="afa-roadmap-round" key={i}>
          <h3>{["Octavos de final","Cuartos de final","Semifinales","Final"][i]}</h3>
          <small>{slots.length} {slots.length===1?"cruce":"cruces"}</small>
