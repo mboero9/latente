@@ -22,8 +22,8 @@ export function MatchMediaTabs({match}:{match:Match}) {
       aria-labelledby={tab==="summary"?"match-tab-summary":"match-tab-lineup"}>
       {tab==="summary" ? <>
         <MatchYoutubeHighlights match={match}/>
-        <MatchExtras id={match.id} teams={teams} mode="summary"/>
-      </> : <MatchExtras id={match.id} teams={teams} mode="lineup"/>}
+        <MatchExtras id={match.id} teams={teams} mode="summary" stale={match.stale}/>
+      </> : <MatchExtras id={match.id} teams={teams} mode="lineup" stale={match.stale}/>}
     </div>
   </section>;
 }
