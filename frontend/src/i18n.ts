@@ -6,6 +6,7 @@ import { PT_BR } from "./i18n-pt";
 import { SPORTS_EN, SPORTS_PT } from "./i18n-sports";
 import { INDIVIDUAL_EN, INDIVIDUAL_PT } from "./i18n-individual-sports";
 import { WATCH_SOURCES_EN, WATCH_SOURCES_PT } from "./i18n-watch-sources";
+import { UI_COMPLETIONS_EN, UI_COMPLETIONS_PT } from "./i18n-editorial-completions";
 export type Language = "es" | "en" | "pt";
 const dictionary: Record<string, string> = {
   "LATENTE.CFD - Clubes, Fútbol y Deportes": "LATENTE.CFD - Clubs, Football and Sports",
@@ -149,14 +150,21 @@ const dictionary: Record<string, string> = {
   ...SPORTS_EN,
   ...INDIVIDUAL_EN,
   ...WATCH_SOURCES_EN,
+  ...UI_COMPLETIONS_EN,
 };
 // Keep Spanish as source of truth so switching languages never translates an
 // already-translated DOM string (which used to break on EN → ES → EN).
-const portugueseCatalogue: Record<string,string> = { ...PT_BR, ...SPORTS_PT, ...INDIVIDUAL_PT, ...WATCH_SOURCES_PT };
+const portugueseCatalogue: Record<string,string> = { ...PT_BR, ...SPORTS_PT, ...INDIVIDUAL_PT, ...WATCH_SOURCES_PT, ...UI_COMPLETIONS_PT };
 const originals = new WeakMap<Text, { original: string; translated: string }>();
 const attributeOriginals = new WeakMap<Element, Map<string,{original:string;translated:string}>>();
 const rules: Record<Exclude<Language,"es">, Array<[RegExp,string]>> = {
   en: [
+    [/^Ver (.+) ↗$/,"View $1 ↗"],
+    [/^Dónde ver (.+) contra (.+)$/,"Where to watch $1 vs $2"],
+    [/^Abrir detalles de (.+) contra (.+)$/,"Open details for $1 vs $2"],
+    [/^Secciones de (.+)$/,"Sections of $1"],
+    [/^Posiciones de (.+), (.+), temporada (\d+)$/,"Standings for $1, $2, season $3"],
+    [/^Máximos asistidores · (.+)$/,"Top assists · $1"],
     [/(\\d+) partidos\\b/g,"$1 matches"],
     [/(\\d+) torneos\\b/g,"$1 tournaments"],
     [/(\\d+) competiciones\\b/g,"$1 competitions"],
@@ -196,6 +204,12 @@ const rules: Record<Exclude<Language,"es">, Array<[RegExp,string]>> = {
     [/^Cuota (?=\d)/,"Odds "]
   ],
   pt: [
+    [/^Ver (.+) ↗$/,"Ver $1 ↗"],
+    [/^Dónde ver (.+) contra (.+)$/,"Onde assistir $1 contra $2"],
+    [/^Abrir detalles de (.+) contra (.+)$/,"Abrir detalhes de $1 contra $2"],
+    [/^Secciones de (.+)$/,"Seções de $1"],
+    [/^Posiciones de (.+), (.+), temporada (\d+)$/,"Classificação de $1, $2, temporada $3"],
+    [/^Máximos asistidores · (.+)$/,"Líderes de assistências · $1"],
     [/(\\d+) partidos\\b/g,"$1 jogos"],
     [/(\\d+) torneos\\b/g,"$1 torneios"],
     [/(\\d+) competiciones\\b/g,"$1 competições"],
