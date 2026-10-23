@@ -22,18 +22,10 @@ def classify_round(label):
 
 
 def winner_id(match):
-    """No adjudicar empates ni llaves de ida/vuelta sin marcador definitorio."""
-    if match.get("status") not in ("FT", "AET", "PEN"):
-        return None
-    home, away = match.get("home_goals"), match.get("away_goals")
-    if home is None or away is None:
-        return None
-    if home == away:
-        penalties = (match.get("score") or {}).get("penalty") or {}
-        home, away = penalties.get("home"), penalties.get("away")
-        if home is None or away is None or home == away:
-            return None
-    return (match.get("home") or {}).get("id") if home > away else (match.get("away") or {}).get("id")
+    """Ganador confirmado de partido único; tanda no se mezcla con goles."""
+    from .competition_rules import rule_for, match_resolution
+    outcome = match_resolution(match, rule_for("football", "knockout"))
+    return outcome["winner_id"]
 
 
 def _tie_groups(matches):

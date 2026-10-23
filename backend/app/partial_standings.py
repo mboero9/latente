@@ -4,6 +4,7 @@ Nunca sustituir la clasificación oficial por esta estimación sin etiquetarla:
 la API gratuita puede entregar apenas algunas fechas de la temporada.
 """
 from collections import defaultdict
+from .competition_rules import football_points
 
 REGULAR_FINAL = {"FT"}
 
@@ -29,19 +30,18 @@ def partial_standings(fixtures, teams):
         home["goals_against"] += ag
         away["goals_for"] += ag
         away["goals_against"] += hg
+        hp, ap = football_points(hg, ag)
+        home["points"] += hp
+        away["points"] += ap
         if hg == ag:
             home["drawn"] += 1
             away["drawn"] += 1
-            home["points"] += 1
-            away["points"] += 1
         elif hg > ag:
             home["won"] += 1
             away["lost"] += 1
-            home["points"] += 3
         else:
             away["won"] += 1
             home["lost"] += 1
-            away["points"] += 3
 
     ordered = sorted(
         board.items(),

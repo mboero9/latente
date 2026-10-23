@@ -25,6 +25,7 @@ from .ingest import LIVE
 from .live_window import current_live_window
 from .provider import aware
 from .partial_standings import partial_standings
+from .competition_rules import rule_for, describe, match_resolution, sport_resolution
 
 
 @asynccontextmanager
@@ -146,9 +147,28 @@ def match_payload(s, rows):
             and r.status in LIVE
             and (now - aware(r.updated_at)).total_seconds()
             > max(120, settings.live_seconds * 2),
+            "resolution": _football_match_resolution(r, leagues[r.league_id]),
         }
         for r in rows
     ]
+
+
+
+def _football_match_resolution(fixture, league):
+    """Interpretación no destructiva, sin consultas al proveedor."""
+    from .brackets import classify_round
+    title = str(fixture.round or "").lower()
+    if classify_round(fixture.round):
+        mode = "knockout"
+    elif str(league.get("kind", "")).lower() == "league":
+        mode = "league"
+    elif "group" in title or "grupo" in title or "league stage" in title:
+        mode = "groups"
+    else:
+        mode = "knockout"  # Unknown cup phases receive no league points.
+    return match_resolution(fixture, rule_for("football", mode,
+                            season=fixture.season, league_id=fixture.league_id),
+                            league_kind=league.get("kind", "League"))
 
 
 def date_window(day: date, tz: str):
@@ -160,6 +180,28 @@ def date_window(day: date, tz: str):
     return start.astimezone(timezone.utc), (start + timedelta(days=1)).astimezone(
         timezone.utc
     )
+
+
+@app.get("/api/competition-rules")
+def competition_rule_catalog():
+    """Catálogo informativo, sin modificar resultados ni puestos oficiales."""
+    from .competition_rules import SPORTS
+    return {"data": [{"sport": key, "label": label} for key, (label, *_)
+                     in SPORTS.items()], "meta": meta([])}
+
+
+@app.get("/api/competition-rules/{sport}")
+def competition_rule_detail(sport: str,
+                            format: str = Query("league", pattern="^(league|groups|knockout)$"),
+                            model: str = Query("official", pattern="^(official|unified_3210)$"),
+                            season: int | None = Query(None, ge=1900, le=2200),
+                            league_id: int | None = Query(None, ge=1)):
+    try:
+        rule = rule_for(sport, format, model, season, league_id)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return {"data": describe(rule), "meta": meta([], informational=True,
+            not_official_standings=True)}
 
 
 @app.get("/api/health")
@@ -1416,6 +1458,11 @@ def reference_scoreboard(sport: str, day: date | None = None):
         info = us_scoreboard(sport, day.isoformat() if day else None)
     except ValueError:
         raise HTTPException(422, "Deporte o fecha inválidos")
+    # Provider league points remain untouched. This adds only read-only interpretation.
+    info = dict(info)
+    info["games"] = [
+        {**g, "resolution": sport_resolution(g, sport)} for g in info.get("games", [])
+    ]
     return {"data": info, "meta": meta([], coverage=info.get("available", False))}
 
 
