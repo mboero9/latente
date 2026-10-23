@@ -1,5 +1,10 @@
 name: Auditoría de históricos de Latente
 on:
+  push:
+    paths:
+      - 'frontend/src/historical-verified-events.json'
+      - 'scripts/audit-latente-history.py'
+      - '.github/workflows/latente-historical-audit.yml'
   schedule:
     - cron: "35 11 * * *"
   workflow_dispatch:
