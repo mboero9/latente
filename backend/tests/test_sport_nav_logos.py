@@ -10,6 +10,7 @@ def test_all_branded_leagues_include_confirmed_assets():
         "nba":"National Basketball Association logo 2017-present.svg",
         "mls":"Major League Soccer logo.svg",
         "f1":"Formula One logo.svg",
+        "badminton":"2012 BWF logo.svg",
         "nfl":"NFL wordmark logo 2008.svg",
         "nhl":"National Hockey League shield.svg",
         "mlb":"Major League Baseball logo.svg",
@@ -39,8 +40,8 @@ def test_header_keeps_routes_order_and_accessible_labels():
     assert 'fallback={navSport.emoji}' in main
     assert "sport.name])" in main
     assert '.flatMap(([path,label])=>path==="/sport/nba"' in main
-    assert '"nba", "f1", "nfl", "mlb"' in main
-    assert '"tennis", "golf", "cricket", "volleyball"' in main
+    assert '"nba", "f1", "motogp", "nfl", "mlb"' in main
+    assert '"tennis", "golf", "badminton", "cricket", "volleyball"' in main
     assert 'href={link(path)}' in main
     assert 'aria-current={active ? "page" : undefined}' in main
     assert 'SPORT_NAV_ORDER.indexOf(a.slug)' in main
