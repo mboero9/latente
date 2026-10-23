@@ -96,8 +96,8 @@ function description(e: MatchEvent) {
   return { icon: "•", label: e.type || "Incidencia" };
 }
 
-export function MatchExtras({ id, teams, mode="full" }: {
-  id: number; teams: MatchNames; mode?:"summary"|"lineup"|"full"
+export function MatchExtras({ id, teams, mode="full", stale=false }: {
+  id: number; teams: MatchNames; mode?:"summary"|"lineup"|"full"; stale?:boolean
 }) {
   const { result, loading, error, retry } = useApi<Detail>(`/api/fixtures/${id}/details`, 30_000);
   const data = result?.data;
@@ -105,11 +105,16 @@ export function MatchExtras({ id, teams, mode="full" }: {
   const goals = events.filter(e => e.type.toLowerCase() === "goal");
   const lineup = data?.lineups || [];
   const best = data?.best_rated_player;
+  const noProviderDetail = result?.meta.available === false;
   return (
     <section class="match-extras" aria-label="Detalles del partido">
       {mode!=="lineup" && <article class="panel match-detail-panel">
         <h2>Autores de los goles</h2>
-        {goals.length ? <div class="goal-authors">
+        {loading ? <p>Cargando autores de los goles…</p>
+          : error ? <p>{error} <button onClick={retry}>Reintentar</button></p>
+          : stale ? <p class="match-details-unavailable">Actualización del partido demorada. No podemos confirmar aún los autores de los goles.</p>
+          : noProviderDetail ? <p class="match-details-unavailable">El proveedor todavía no entregó detalles de goles para este partido. Puede deberse a cobertura limitada o a una sincronización pendiente.</p>
+          : goals.length ? <div class="goal-authors">
           {[teams.home, teams.away].map(team => <div key={team.id} class="goal-team">
             <strong>{team.name}</strong>
             {goals.filter(g => g.team_id === team.id).map((goal, index) => <div class="goal-author" key={index}>
@@ -125,6 +130,8 @@ export function MatchExtras({ id, teams, mode="full" }: {
       {mode!=="lineup" && <article class="panel match-detail-panel">
         <h2>Goles, tarjetas y jugadas</h2>
         {loading ? <p>Cargando incidencias…</p> : error ? <p>{error} <button onClick={retry}>Reintentar</button></p>
+         : stale ? <p class="match-details-unavailable">La copia del partido está desactualizada; las incidencias pueden ser anteriores o incompletas.</p>
+         : noProviderDetail ? <p class="match-details-unavailable">No hay incidencias disponibles en la última copia. Eso no significa que el partido no haya tenido goles o tarjetas.</p>
          : events.length ? <div class="match-timeline">
             {events.map((e, i) => {
               const item = description(e);
