@@ -146,7 +146,7 @@ def match_payload(s, rows):
             "stale": settings.mode == "api"
             and r.status in LIVE
             and (now - aware(r.updated_at)).total_seconds()
-            > max(120, settings.live_seconds * 2),
+            > max(600, settings.live_seconds * 3),
             "resolution": _football_match_resolution(r, leagues[r.league_id]),
         }
         for r in rows
