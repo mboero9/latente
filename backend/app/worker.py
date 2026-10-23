@@ -13,6 +13,7 @@ from sqlalchemy import select, text, delete, update, or_, case, func
 from .config import settings
 from .db import engine, session_scope
 from .featured_cups import FEATURED_CUPS
+from .priority_budget import league_tier, historic_season_count, refresh_seconds, extra_quota_headroom, cooldown_seconds, PRIMARY_LEAGUES
 from .models import League, Fixture, FixtureStatistics, FixtureDetails, FixtureOdds, SyncJob, WorkerState, ApiUsage, utcnow
 from .ingest import (
     upsert,
@@ -115,6 +116,7 @@ def save_catalog(s, rows):
         # Railway's older LEAGUE_IDS environment variable omits Europa,
         # Conference or CONCACAF. Only use IDs present in the real catalogue.
         is_featured_cup = league["id"] in FEATURED_CUPS and league.get("type") == "Cup"
+        tier = league_tier(league["id"], country, settings.league_ids, FEATURED_CUPS)
         is_priority = league["id"] in settings.league_ids or is_argentina or (
             international_focus and main_division
         ) or is_featured_cup
@@ -180,7 +182,7 @@ def save_catalog(s, rows):
             # Historial de prioridades previas; nuevas ligas empiezan por
             # una sola temporada para no desplazar marcadores y otras tablas.
             history = [y["year"] for y in seasons if y["year"] < season["year"] and y["year"] >= 2024]
-            years.extend(sorted(history, reverse=True)[:2])
+            years.extend(sorted(history, reverse=True)[:historic_season_count(tier)])
         for year in dict.fromkeys(years):
             season_info = next((x for x in seasons if x["year"] == year), None)
             coverage = (season_info or {}).get("coverage") or {}
@@ -209,6 +211,8 @@ def enqueue_hydration(s, league_id, season, limit_batches=2):
     lote; nunca se programa una temporada entera de golpe.
     """
     if settings.profile != "live" or league_id not in settings.league_ids:
+        return
+    if league_tier(league_id, configured_ids=settings.league_ids, featured_cups=FEATURED_CUPS) > 1:
         return
     active = s.scalar(select(func.count()).select_from(SyncJob).where(
         SyncJob.kind == "hydrate",
@@ -297,6 +301,8 @@ def sync_fixture_rows(s, rows):
         fixture = s.get(Fixture, ("api", fixture_id))
         if not fixture or not settings.accepts_league(fixture.league_id):
             continue
+        if league_tier(fixture.league_id, configured_ids=settings.league_ids, featured_cups=FEATURED_CUPS) > 1:
+            continue
         old = s.get(FixtureDetails, ("api", fixture_id))
         if old and (settings.profile == "free" or fixture.status in FINISHED):
             continue
@@ -312,6 +318,8 @@ def sync_fixture_rows(s, rows):
             continue
         fixture = s.get(Fixture, ("api", raw["fixture"]["id"]))
         if not fixture or fixture.status not in LIVE | FINISHED:
+            continue
+        if league_tier(fixture.league_id, configured_ids=settings.league_ids, featured_cups=FEATURED_CUPS) > 1:
             continue
         # No generar miles de trabajos históricos al importar una temporada.
         if aware(fixture.kickoff) < now - timedelta(days=2):
@@ -479,16 +487,31 @@ def execute_job(client, kind, params):
         elif kind == "assists":
             from .ingest import save_assists
             save_assists(s, rows, params["league"], params["season"])
-    interval = {
-        "fixtures": settings.fixtures_seconds,
-        "teams": 604800,
-        "standings": settings.tables_seconds,
-        "scorers": settings.scorers_seconds,
-        "assists": settings.scorers_seconds,
-    }[kind]
-    if settings.all_leagues and params["league"] not in settings.league_ids:
-        # Miles de competiciones no deben multiplicar el refresco horario.
-        interval = max(interval, 86400)
+    if settings.profile == "free":
+        return {
+            "fixtures": settings.fixtures_seconds,
+            "teams": 604800,
+            "standings": settings.tables_seconds,
+            "scorers": settings.scorers_seconds,
+            "assists": settings.scorers_seconds,
+        }[kind]
+    now = utcnow()
+    with session_scope() as s:
+        competition = s.get(League, ("api", params["league"]))
+        tier = league_tier(params["league"], competition.country if competition else "",
+                           settings.league_ids, FEATURED_CUPS)
+        archived = bool(competition and params["season"] < competition.season)
+        # One indexed PostgreSQL lookup, not another API request.
+        activity = s.scalar(select(Fixture.id).where(
+            Fixture.source == "api",
+            Fixture.league_id == params["league"],
+            Fixture.season == params["season"],
+            Fixture.kickoff >= now - timedelta(hours=5),
+            Fixture.kickoff <= now + timedelta(hours=24),
+        ).limit(1)) is not None if not archived and kind != "teams" else False
+    interval = refresh_seconds(kind, tier, has_games=activity, archived=archived)
+    log.info("adaptive_interval kind=%s league=%s tier=%s activity=%s archived=%s seconds=%s",
+             kind, params["league"], tier, activity, archived, interval)
     return interval
 
 
@@ -602,6 +625,38 @@ def may_spend_on_background(db):
             (provider_remaining is None or provider_remaining > reserve))
 
 
+def budget_allows_tier(db, tier: int) -> bool:
+    """Skip low-value work before it consumes the live-score reserve."""
+    if not may_spend_on_background(db):
+        return False
+    if settings.profile != "live" or tier == 0:
+        return True
+    usage = db.get(ApiUsage, utcnow().date())
+    if not usage:
+        return True
+    remaining = settings.daily_budget - usage.requests
+    if usage.provider_remaining is not None:
+        remaining = min(remaining, usage.provider_remaining)
+    return remaining > budget_reserved_for_live() + extra_quota_headroom(tier, settings.daily_budget)
+
+
+def job_priority_tier(db, kind: str, params: dict) -> int:
+    if kind == "day":
+        offset = abs(int(params.get("offset", 0)))
+        return 0 if offset == 0 else 1 if offset == 1 else 2
+    if kind == "catalog":
+        return 2
+    league_id = params.get("league")
+    if league_id is None and kind in ("statistics", "details"):
+        match = db.get(Fixture, ("api", params.get("fixture")))
+        league_id = match.league_id if match else None
+    if league_id is None:
+        return 2
+    row = db.get(League, ("api", league_id))
+    return league_tier(league_id, row.country if row else "",
+                       settings.league_ids, FEATURED_CUPS)
+
+
 def tick(client):
     global background_turn
     # Cuatro turnos: marcadores, ligas, fichas por lotes y estadísticas.
@@ -651,6 +706,12 @@ def tick(client):
                     else_=1,
                 ),
                 case(
+                    (SyncJob.params["league"].as_integer().in_(tuple(PRIMARY_LEAGUES)), 0),
+                    (SyncJob.params["league"].as_integer().in_(tuple(settings.league_ids)), 1),
+                    (SyncJob.params["league"].as_integer().in_(tuple(FEATURED_CUPS)), 1),
+                    else_=2,
+                ),
+                case(
                     *[(SyncJob.params["league"].as_integer() == league_id, rank)
                       for rank, league_id in enumerate(featured_order)],
                     else_=len(featured_order) + 1,
@@ -674,9 +735,11 @@ def tick(client):
         # historical imports, odds, full match details or archival rankings
         # consume the final live-score allowance.
         essential = kind in {"live", "settle"}
-        # The date import must not drain quota reserved for real-time scores.
-        if not essential and not may_spend_on_background(s):
-            job.next_run = utcnow() + timedelta(minutes=30)
+        tier = job_priority_tier(s, kind, params) if not essential else 0
+        # Reserve all future live-score polls, and an extra buffer for lower
+        # priority ranks; never inflate the provider's actual quota headers.
+        if not essential and not budget_allows_tier(s, tier):
+            job.next_run = utcnow() + timedelta(seconds=cooldown_seconds(tier))
             job.message = "Sincronización secundaria pospuesta para reservar cuota a partidos en vivo"
             return True
     try:
