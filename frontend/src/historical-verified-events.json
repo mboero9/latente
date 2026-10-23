@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "methodology": "Only newly confirmed senior competitive match goals after player baseline, never season goals added to career totals. Match IDs prevent double-counting. Sources must attribute goals officially; exclude overturned/VAR-disallowed goals, shootout penalties and friendlies.",
+  "events": [
+    {
+      "event_id": "spl-2026-10-23-al-faisaly-al-nassr-cristiano-49",
+      "player": "Cristiano Ronaldo",
+      "date": "2026-10-23",
+      "competition": "Saudi Pro League",
+      "opponent": "Al-Faisaly",
+      "club": "Al Nassr",
+      "goals": 1,
+      "minute": "49",
+      "official_source": "https://www.spl.com.sa/en/videos/youtube/ronaldo-gets-goal-982-as-al-nassr-triumph-powered-by-toyota",
+      "verified_total": 982,
+      "verified_at": "2026-10-23"
+    }
+  ]
+}
