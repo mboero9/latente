@@ -282,7 +282,7 @@ function MatchRow({
         {live && <a class="watch-live-link" href={link(`/watch/${m.id}`)} title="Opciones oficiales para ver este partido" aria-label={`Dónde ver ${m.home.name} contra ${m.away.name}`}>📺 Ver</a>}
       </div>
       <a class="team home" href={link(`/team/${m.home.id}`)}>
-        <span translate="no">{m.home.name}</span>
+        <span data-no-translate>{m.home.name}</span>
         <Badge team={m.home} />
       </a>
       <a
@@ -298,7 +298,7 @@ function MatchRow({
       </a>
       <a class="team away" href={link(`/team/${m.away.id}`)}>
         <Badge team={m.away} />
-        <span translate="no">{m.away.name}</span>
+        <span data-no-translate>{m.away.name}</span>
       </a>
       <a
         class="match-more"
@@ -358,7 +358,7 @@ function LeagueHeader({
           <span class="eyebrow">
             <LeagueLogo league={league} /> {cn(league.country)}
           </span>
-          <h1 translate="no">{league.id===128 && (season??league.season)===2026
+          <h1 data-no-translate>{league.id===128 && (season??league.season)===2026
             ? argentinaLeagueName(league) : league.name}</h1>
         </div>
         {setSeason ? (
@@ -569,11 +569,11 @@ function Focus({ match: m, tz }: { match: Match; tz: string }) {
         <span>EN FOCO</span>
         <span class="live-pill">{LIVE.has(m.status) ? "En juego" : "Próximamente"}</span>
       </div>
-      <p translate="no">{m.league.name}</p>
+      <p data-no-translate>{m.league.name}</p>
       <div class="focus-score">
         <div>
           <Badge team={m.home} large />
-          <strong translate="no">{m.home.name}</strong>
+          <strong data-no-translate>{m.home.name}</strong>
         </div>
         <a href={link(`/match/${m.id}`)}>
           {number(m.home_goals)}
@@ -582,7 +582,7 @@ function Focus({ match: m, tz }: { match: Match; tz: string }) {
         </a>
         <div>
           <Badge team={m.away} large />
-          <strong translate="no">{m.away.name}</strong>
+          <strong data-no-translate>{m.away.name}</strong>
         </div>
       </div>
       {shootout && <p class="focus-penalties">Tanda de penales · {shootout.home}–{shootout.away}</p>}
@@ -643,7 +643,7 @@ function MiniTable({ league }: { league: League | undefined }) {
         <Icon name="cup" />
       </div>
       <div class="mini-caption">
-        <strong translate="no">{league.name}</strong>
+        <strong data-no-translate>{league.name}</strong>
         <span>{group}</span>
       </div>
       <div class="mini-head">
@@ -657,7 +657,7 @@ function MiniTable({ league }: { league: League | undefined }) {
           <a class="mini-row" href={link(`/team/${r.team.id}`)}>
             <span class="rank">{r.rank}</span>
             <Badge team={r.team} />
-            <span translate="no">{r.team.name}</span>
+            <span data-no-translate>{r.team.name}</span>
             <strong>{r.points}</strong>
           </a>
         ))}
@@ -1477,7 +1477,7 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
           <>
             <article class="detail-score panel">
               <a class="eyebrow" href={link(`/league/${m.league_id}`)}>
-                <LeagueLogo league={m.league} /> <span translate="no">{m.league.name}</span> · {cn(m.league.country)}
+                <LeagueLogo league={m.league} /> <span data-no-translate>{m.league.name}</span> · {cn(m.league.country)}
               </a>
               <p>
                 {m.round || "Partido"} · {shortDate(m.kickoff, tz)} ·{" "}
@@ -1486,7 +1486,7 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
               <div class="big-score">
                 <a href={link(`/team/${m.home.id}`)}>
                   <Badge team={m.home} large />
-                  <h1 translate="no">{m.home.name}</h1>
+                  <h1 data-no-translate>{m.home.name}</h1>
                 </a>
                 <div>
                   <strong>
@@ -1499,7 +1499,7 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
                 </div>
                 <a href={link(`/team/${m.away.id}`)}>
                   <Badge team={m.away} large />
-                  <h1 translate="no">{m.away.name}</h1>
+                  <h1 data-no-translate>{m.away.name}</h1>
                 </a>
               </div>
               {LIVE.has(m.status) && m.stale && (
