@@ -194,6 +194,11 @@ const phrases: Record<string, [string, string]> = {
   "Llave de playoffs": ["Playoff bracket", "Chave dos playoffs"],
   "Cargando cuadro de copa…": ["Loading cup bracket…", "Carregando chave da copa…"],
   "Esta edición todavía no dispone de rondas eliminatorias identificables en las fechas importadas.": ["No knockout rounds have been identified in the imported fixtures for this edition yet.", "Ainda não foram identificadas fases eliminatórias nos jogos importados desta edição."],
+  "Cargando autores de los goles…": ["Loading goal scorers…", "Carregando autores dos gols…"],
+  "Actualización del partido demorada. No podemos confirmar aún los autores de los goles.": ["Match updates are delayed. Goal scorers cannot be confirmed yet.", "A atualização da partida está atrasada. Ainda não é possível confirmar os autores dos gols."],
+  "El proveedor todavía no entregó detalles de goles para este partido. Puede deberse a cobertura limitada o a una sincronización pendiente.": ["The data provider has not supplied goal details for this match. Coverage may be limited or synchronization may still be pending.", "O fornecedor ainda não enviou detalhes dos gols desta partida. A cobertura pode ser limitada ou a sincronização pode estar pendente."],
+  "La copia del partido está desactualizada; las incidencias pueden ser anteriores o incompletas.": ["The match snapshot is outdated; incidents may be old or incomplete.", "A cópia da partida está desatualizada; os lances podem estar antigos ou incompletos."],
+  "No hay incidencias disponibles en la última copia. Eso no significa que el partido no haya tenido goles o tarjetas.": ["No incidents are available in the latest snapshot. This does not mean the match had no goals or cards.", "Não há lances disponíveis na cópia mais recente. Isso não significa que a partida não teve gols ou cartões."],
 };
 export const UI_COMPLETIONS_EN: Record<string,string> = Object.fromEntries(
   Object.entries(phrases).map(([original, translations])=>[original, translations[0]])
