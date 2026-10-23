@@ -357,13 +357,15 @@ def available_standings():
         seasons=comp.get("seasons") or []
         year=next((y for y in seasons if y<=this_year),this_year)
         by_slug.append((comp["slug"],year,comp.get("league_id")))
+    # Access ORM attributes before closing the session: returning detached
+    # SportSnapshot instances and reading them later caused HTTP 500.
     with session_scope() as db:
         cached=list(db.scalars(select(SportSnapshot).where(
             SportSnapshot.sport=="rugby",
             SportSnapshot.dataset.in_(("standings","espn_standings","rugbyapi_tables")),
             SportSnapshot.source_count > 0,
         )))
-    sources={(row.dataset,row.ref):row.data for row in cached}
+        sources={(row.dataset,row.ref):row.data for row in cached}
     available=[]
     for slug,year,league_id in by_slug:
         candidates=(("rugbyapi_tables",f"{slug}:{year}"),
