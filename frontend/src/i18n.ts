@@ -263,9 +263,9 @@ export function translateText(value: string, language: Language = "en"): string 
   }
   return value.replace(trimmed, translated);
 }
-export function localizePage(language: Language) {
+export function localizePage(language: Language, scope?: Element) {
   document.documentElement.lang = language === "pt" ? "pt-BR" : language;
-  const root = document.getElementById("app") || document.body;
+  const root = scope || document.getElementById("app") || document.body;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   let node: Node | null;
   while ((node = walker.nextNode())) {
@@ -280,9 +280,11 @@ export function localizePage(language: Language) {
     if (txt.data !== desired) txt.data = desired;
     originals.set(txt, {original, translated: desired});
   }
-  root.querySelectorAll(
-    "[placeholder],[aria-label],[title],[aria-description],[data-tooltip],img[alt]"
-  ).forEach(el => {
+  const selector = "[placeholder],[aria-label],[title],[aria-description],[data-tooltip],img[alt]";
+  const nodes = root.matches(selector)
+    ? [root, ...Array.from(root.querySelectorAll(selector))]
+    : Array.from(root.querySelectorAll(selector));
+  nodes.forEach(el => {
     for (const attr of ["placeholder","aria-label","title","aria-description","data-tooltip","alt"]) {
       const current = el.getAttribute(attr);
       if (current == null || current === "") continue;
@@ -297,20 +299,44 @@ export function localizePage(language: Language) {
     }
   });
 }
+/** Translate only DOM fragments that have changed, not the entire home on each
+ * live-score refresh. A full pass still runs whenever the locale is selected.
+ */
 export function observeLanguage(language: Language) {
   localizePage(language);
   const root = document.getElementById("app") || document.body;
   let working = false;
-  const observer = new MutationObserver(() => {
+  const options: MutationObserverInit = {
+    subtree: true, childList: true, characterData: true, attributes: true,
+    attributeFilter: ["placeholder","aria-label","title","aria-description","data-tooltip","alt"],
+  };
+  const observer = new MutationObserver(changes => {
     if (working) return;
+    const targets = new Set<Element>();
+    for (const change of changes) {
+      if (change.type === "characterData") {
+        if (change.target.parentElement) targets.add(change.target.parentElement);
+      } else if (change.type === "attributes") {
+        if (change.target instanceof Element) targets.add(change.target);
+      } else {
+        for (const node of change.addedNodes) {
+          if (node instanceof Element) targets.add(node);
+          else if (node.parentElement) targets.add(node.parentElement);
+        }
+      }
+    }
+    if (!targets.size) return;
     working = true;
     observer.disconnect();
-    try { localizePage(language); }
-    finally {
-      observer.observe(root, { subtree: true, childList: true, characterData: true });
+    try {
+      const unique = [...targets].filter(el =>
+        root.contains(el) && ![...targets].some(other => other !== el && other.contains(el)));
+      for (const element of unique) localizePage(language, element);
+    } finally {
+      observer.observe(root, options);
       working = false;
     }
   });
-  observer.observe(root, { subtree: true, childList: true, characterData: true });
+  observer.observe(root, options);
   return () => observer.disconnect();
 }
