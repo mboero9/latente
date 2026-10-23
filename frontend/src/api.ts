@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import type { Result } from "./types";
 
 const base = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
-// Browser reads the stored DB every 30 s; this does not spend provider requests.\nexport const DISPLAY_REFRESH_MS = 30000;
+// Browser reads the stored DB every 30 s; this does not spend provider requests.
+export const DISPLAY_REFRESH_MS = 30000;
 export function useApi<T>(path: string | null, interval = DISPLAY_REFRESH_MS) {
   const [result, setResult] = useState<Result<T> | null>(null);
   const [error, setError] = useState("");

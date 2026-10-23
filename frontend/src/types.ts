@@ -105,7 +105,12 @@ export type Status = {
   heartbeat: string | null;
   message: string;
   configured: boolean;
-  quota_exhausted: boolean;\n  provider_remaining?: number | null;\n  quota_reset_at?: string | null;\n  live_last_success?: string | null;\n  live_next_run?: string | null;\n  live_data_delayed?: boolean;
+  quota_exhausted: boolean;
+  provider_remaining?: number | null;
+  quota_reset_at?: string | null;
+  live_last_success?: string | null;
+  live_next_run?: string | null;
+  live_data_delayed?: boolean;
   failed_jobs: number;
   leagues_loaded?: number;
   fixtures_loaded?: number;
