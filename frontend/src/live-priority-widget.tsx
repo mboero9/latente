@@ -38,12 +38,12 @@ export function LivePriorityWidget(){
     <div class="live-priority-match">
       <div class="live-priority-team">
         <TeamMark name={game.home} logo={game.home_logo} sport={league.slug}/>
-        <span title={game.home}>{game.home}</span>
+        <span translate="no" title={game.home}>{game.home}</span>
         <strong>{game.home_score??"—"}</strong>
       </div>
       <div class="live-priority-team">
         <TeamMark name={game.away} logo={game.away_logo} sport={league.slug}/>
-        <span title={game.away}>{game.away}</span>
+        <span translate="no" title={game.away}>{game.away}</span>
         <strong>{game.away_score??"—"}</strong>
       </div>
     </div>
