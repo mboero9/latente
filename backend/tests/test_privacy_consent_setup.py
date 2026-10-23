@@ -1,0 +1,28 @@
+"""Consent and privacy pages are real, indexable and connected to the website."""
+from pathlib import Path
+
+BASE=Path(__file__).resolve().parents[2]
+def read(p):return (BASE/p).read_text(encoding="utf-8")
+
+def test_google_consent_is_pushed_before_tags():
+    html=read("frontend/index.html")
+    js=read("frontend/public/consent.js")
+    assert html.index('/consent.js') < html.index('<!-- Google Tag Manager -->')
+    assert html.index('/consent.js') < html.index('/google-tag.js')
+    assert 'consent("default"' in js and 'consent("update"' in js
+    for category in ("ad_storage","analytics_storage","ad_user_data","ad_personalization"):
+        assert category in js
+    assert "latenteManageCookies" in js
+
+def test_three_privacy_languages_and_navigation():
+    sitemap=read("frontend/public/sitemap.xml")
+    main=read("frontend/src/main.tsx")
+    for language,prefix in (("es",""),("en","en/"),("pt","pt/")):
+        url=prefix+"privacidad.html"
+        html=read("frontend/public/"+url)
+        assert "mailto:" in html
+        assert "consent=manage" in html
+        assert "https://latente.cfd/"+url in sitemap
+        assert "/"+url in main
+        for name in ("sobre-latente.html","metodologia.html","publicidad.html"):
+            assert "/"+url in read("frontend/public/"+prefix+name)
