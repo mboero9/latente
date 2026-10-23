@@ -5307,3 +5307,18 @@
     .match-controls .segmented button {white-space:normal;text-align:center;}
   }
 }
+
+/* Provider-confirmed penalty shootouts: separate from regular-time score. */
+@layer components {
+  .match-row-container > .match-penalty-band {
+    color:var(--green);font-weight:760;background:var(--soft);
+  }
+  .focus-penalties {
+    text-align:center;color:var(--lime);font-size:.8rem;
+    font-weight:700;margin:8px 0 0;
+  }
+  .detail-penalties {
+    text-align:center;color:var(--green);font-size:.85rem;font-weight:740;
+    margin:9px 0;
+  }
+}
