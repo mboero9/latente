@@ -28,7 +28,9 @@ def test_all_branded_leagues_include_confirmed_assets():
     # Rugby is a sport, not one single league or trademark; its ball remains.
     assert "rugby:" not in nav
     assert "commons.wikimedia.org/wiki/Special:FilePath/" in nav
-    assert 'if(preferred&&!externalBackup)setExternalBackup(true)' in nav\n    assert 'else if(slug==="mls"&&!mlsBackup)setMlsBackup(true)' in nav\n    assert 'else setFailed(true)' in nav
+    assert 'if(preferred&&!externalBackup)setExternalBackup(true)' in nav
+    assert 'else if(slug==="mls"&&!mlsBackup)setMlsBackup(true)' in nav
+    assert 'else setFailed(true)' in nav
     assert "sport-nav-pictogram" in nav
     assert 'loading="lazy"' in nav
     assert "referrerPolicy=\"no-referrer\"" in nav
