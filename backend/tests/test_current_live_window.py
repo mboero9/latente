@@ -26,10 +26,11 @@ def test_time_bounds_keep_midnight_and_recent_interruptions_but_exclude_stale_re
     for match in db.scalars(select(Fixture)):
         match.updated_at = now - timedelta(minutes=1)
     db.get(Fixture, ("api", 4)).updated_at = now - timedelta(hours=7)
+    db.get(Fixture, ("api", 2)).updated_at = now - timedelta(minutes=11)
     db.flush()
     ids = set(db.scalars(select(Fixture.id).where(current_live_window(now))))
     # Even a freshly reimported old INT remains archived, not live.
-    assert ids == {1, 2}
+    assert ids == {1}
 
 
 def test_live_lists_filter_before_count_and_limit_but_preserve_the_match_archive(monkeypatch):

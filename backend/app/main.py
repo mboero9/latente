@@ -23,7 +23,7 @@ from .models import (
 )
 from .ingest import LIVE
 from .live_window import current_live_window
-from .provider import aware
+from .provider import aware, tomorrow
 from .partial_standings import partial_standings
 from .competition_rules import rule_for, describe, match_resolution, sport_resolution
 
@@ -228,6 +228,10 @@ def status():
             if settings.mode == "api"
             else None
         )
+        live_job = s.get(SyncJob, "live") if settings.mode == "api" else None
+        now = utcnow()
+        recent_live = bool(live_job and live_job.last_success and
+            (now - aware(live_job.last_success)).total_seconds() <= max(600, settings.live_seconds * 3))
         healthy = bool(
             state
             and (utcnow() - aware(state.heartbeat)).total_seconds()
@@ -268,6 +272,15 @@ def status():
                         or usage.provider_remaining == 0
                     )
                 ),
+                "provider_remaining": usage.provider_remaining if usage else None,
+                "quota_reset_at": (
+                    tomorrow(now) if usage and
+                    (usage.requests >= settings.daily_budget or usage.provider_remaining == 0)
+                    else None
+                ),
+                "live_last_success": live_job.last_success if live_job else None,
+                "live_next_run": live_job.next_run if live_job else None,
+                "live_data_delayed": bool(settings.mode == "api" and healthy and not recent_live),
                 "live_interval_seconds": settings.live_seconds,
                 "statistics_interval_seconds": settings.statistics_seconds,
                 "display_refresh_seconds": 5,

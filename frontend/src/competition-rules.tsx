@@ -66,7 +66,7 @@ export function CompetitionRulesPanel({sport,format="league",season,leagueId}:{
 
 export function MatchDecisionNote({match}:{match:Match}){
   const decision=match.resolution;
-  if(!decision)return null;
+  if(!decision || !decision.completed)return null;
   const via=methods[decision.decision_method]||"Sin definición confirmada";
   const winner=decision.winner_id===match.home.id?match.home.name:
     decision.winner_id===match.away.id?match.away.name:null;

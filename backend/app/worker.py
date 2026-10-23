@@ -1,6 +1,7 @@
 """Scheduler persistente, un líder por PostgreSQL; no requiere Redis ni Celery."""
 
 import logging
+import math
 import argparse
 import os
 import signal
@@ -442,7 +443,7 @@ def execute_job(client, kind, params):
                 enqueue_hydration(s, league_id, year)
         # With no matches in the global live feed, reduce unnecessary
         # requests; next-day fixtures still sync through the day job.
-        return settings.live_seconds if rows else max(600, settings.live_seconds)
+        return quota_safe_live_interval() if rows else max(600, settings.live_seconds)
     if kind in {"live", "settle"}:
         with session_scope() as s:
             now = utcnow()
@@ -534,14 +535,31 @@ def prioritize_recent_argentina_standings(s, now=None):
     return sorted(set(scheduled))
 
 
-def budget_reserved_for_live():
-    """Keep scarce requests for live scores instead of odds and old seasons.
-
-    A local budget is NOT an API-Football entitlement. The provider's own
-    remaining count is an independent hard limit checked by reserve().
-    """
+def budget_reserved_for_live(now=None):
+    """Reserve the remaining live polling slots without inventing provider quota."""
+    from .provider import tomorrow
+    now = now or utcnow()
+    seconds_left = max(0, (tomorrow(now) - now).total_seconds())
+    desired_slots = math.ceil(seconds_left / max(120, settings.live_seconds))
     return max(0, min(settings.daily_budget - 1,
-                      max(12, min(120, int(settings.daily_budget * 0.65)))))
+                      max(12, min(math.floor(settings.daily_budget * .88), desired_slots))))
+
+
+def quota_safe_live_interval(now=None):
+    """Adapt global 2-3-minute polling when remaining quota cannot last all day."""
+    from .provider import tomorrow
+    now = now or utcnow()
+    with session_scope() as db:
+        usage = db.get(ApiUsage, now.date())
+        local = settings.daily_budget - (usage.requests if usage else 0)
+        provider = usage.provider_remaining if usage else None
+    remaining = min(local, provider) if provider is not None else local
+    if remaining <= 0:
+        return max(180, settings.live_seconds)
+    # Allow 12% for fresh schedule discoveries and final reconciliation.
+    usable = max(1, int(remaining * .88))
+    seconds_left = max(0, (tomorrow(now) - now).total_seconds())
+    return max(120, settings.live_seconds, math.ceil(seconds_left / usable))
 
 
 def may_spend_on_background(db):
@@ -626,7 +644,8 @@ def tick(client):
         # All-league live feed is one batched provider request. Never let
         # historical imports, odds, full match details or archival rankings
         # consume the final live-score allowance.
-        essential = kind in {"live", "settle"} or key == "day:0"
+        essential = kind in {"live", "settle"}
+        # The date import must not drain quota reserved for real-time scores.
         if not essential and not may_spend_on_background(s):
             job.next_run = utcnow() + timedelta(minutes=30)
             job.message = "Sincronización secundaria pospuesta para reservar cuota a partidos en vivo"
@@ -649,6 +668,9 @@ def tick(client):
             job = s.get(SyncJob, key)
             job.next_run, job.message = exc.until, exc.message
         heartbeat(exc.message)
+        if kind == "live":
+            log.warning("live_delayed reason=%s next_attempt=%s",
+                        exc.message, exc.until.isoformat())
     except Exception as exc:
         # Restricciones de temporada/plan no se resuelven reintentando cada minuto.
         plan_blocked = isinstance(exc, ProviderError) and ": plan" in str(exc)

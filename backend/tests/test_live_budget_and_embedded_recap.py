@@ -52,6 +52,6 @@ def test_no_destructive_cache_or_postgres_cleanup_in_live_worker():
     worker = (ROOT / "backend/app/worker.py").read_text()
     assert "budget_reserved_for_live()" in worker
     assert "settle_seconds = max(600, settings.live_seconds)" in worker
-    assert "if rows else max(600, settings.live_seconds)" in worker
+    assert "quota_safe_live_interval() if rows else max(600, settings.live_seconds)" in worker
     assert "TRUNCATE " not in worker
     assert "DROP TABLE" not in worker

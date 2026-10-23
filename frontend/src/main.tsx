@@ -261,7 +261,7 @@ function MatchRow({
   tz: string;
   withDate?: boolean;
 }) {
-  const live = LIVE.has(m.status);
+  const live = LIVE.has(m.status) && !m.stale;
   const minute =
     m.elapsed == null
       ? "En juego"
@@ -271,7 +271,9 @@ function MatchRow({
       <div class="match-time">
         {withDate && <span class="match-day">{shortDate(m.kickoff, tz)}</span>}
         <span class={live ? "live-text" : ""}>
-          {live
+          {m.stale && LIVE.has(m.status)
+            ? "Último reporte"
+            : live
             ? labels[m.status] || minute
             : m.status === "NS"
               ? hour(m.kickoff, tz)
@@ -1473,7 +1475,7 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
           <>
             <article class="detail-score panel">
               <a class="eyebrow" href={link(`/league/${m.league_id}`)}>
-                <LeagueLogo league={m.league} /> {m.league.name}
+                <LeagueLogo league={m.league} /> {m.league.name} · {cn(m.league.country)}
               </a>
               <p>
                 {m.round || "Partido"} · {shortDate(m.kickoff, tz)} ·{" "}
@@ -1488,8 +1490,9 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
                   <strong>
                     {number(m.home_goals)} <em>:</em> {number(m.away_goals)}
                   </strong>
-                  <span class={LIVE.has(m.status) ? "live-text" : ""}>
-                    {labels[m.status] || `${m.elapsed ?? "—"}′`}
+                  <span class={LIVE.has(m.status) && !m.stale ? "live-text" : ""}>
+                    {LIVE.has(m.status) && m.stale ? "Sin confirmación reciente" :
+                      labels[m.status] || `${m.elapsed ?? "—"}′`}
                   </span>
                 </div>
                 <a href={link(`/team/${m.away.id}`)}>
@@ -1497,6 +1500,17 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
                   <h1>{m.away.name}</h1>
                 </a>
               </div>
+              {LIVE.has(m.status) && m.stale && (
+                <div class="notice warning" role="status">
+                  <strong>Marcador desactualizado</strong>
+                  <span>La última copia recibida es de
+                    {" "}{new Date(m.updated_at).toLocaleString("es-AR",
+                      {day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}.
+                    No se puede confirmar el estado actual del encuentro:
+                    puede faltar cuota del proveedor o cobertura del partido.
+                  </span>
+                </div>
+              )}
               {shootout && <p class="detail-penalties">Tanda de penales: {shootout.home}–{shootout.away}</p>}
               <MatchDecisionNote match={m}/>
               <a class="watch-detail-link" href={link(`/watch/${m.id}`)}>📺 Dónde ver · Plataformas oficiales</a>
