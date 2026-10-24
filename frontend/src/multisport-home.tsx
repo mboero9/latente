@@ -51,8 +51,6 @@ const SPORT_LINKS = [
   {slug:"nfl",title:"NFL",icon:"🏈"},
   {slug:"nhl",title:"NHL",icon:"🏒"},
   {slug:"mlb",title:"MLB",icon:"⚾"},
-  {slug:"volleyball",title:"Vóley",icon:"🏐"},
-  {slug:"handball",title:"Handball",icon:"🤾"},
   {slug:"f1",title:"F1",icon:"🏎️"},
   {slug:"motogp",title:"MotoGP",icon:"🏍️"},
   {slug:"tennis",title:"Tenis",icon:"🎾"},
@@ -152,8 +150,6 @@ export function MultisportHome() {
   const { result:rugbyUrba } = useApi<RugbyFeed>("/api/rugby/urba", 300000);
   const { result:rugbyChampionship } = useApi<RugbyFeed>("/api/rugby/championship", 300000);
   const { result:basketball } = useApi<SnapshotFeed>("/api/sports/basketball/overview", 300000);
-  const { result:volleyball } = useApi<SnapshotFeed>("/api/sports/volleyball/overview", 300000);
-  const { result:handball } = useApi<SnapshotFeed>("/api/sports/handball/overview", 300000);
 
   const sports: Sport[] = [
     {slug:"nba",title:"NBA",icon:"🏀",rank:0,games:nba?.data?.games || []},
@@ -164,8 +160,6 @@ export function MultisportHome() {
     {slug:"nfl",title:"NFL",icon:"🏈",rank:2,games:nfl?.data?.games || []},
     {slug:"nhl",title:"NHL",icon:"🏒",rank:4,games:nhl?.data?.games || []},
     {slug:"mlb",title:"MLB",icon:"⚾",rank:3,games:mlb?.data?.games || []},
-    {slug:"volleyball",title:"Vóley",icon:"🏐",rank:7,games:volleyball?.data?.matches || []},
-    {slug:"handball",title:"Handball",icon:"🤾",rank:8,games:handball?.data?.matches || []},
   ];
   const now = new Date();
   const today = dayAR(now);
