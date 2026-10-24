@@ -1299,6 +1299,13 @@ def f1_driver_media_archive(season: int | None = Query(None, ge=1950, le=2100)):
             "meta":meta([],source="openf1_verified_media")}
 
 
+@app.get("/api/f1/live-timing")
+def f1_live_timing_endpoint():
+    """Cached licensed live classification; no free-data commercial redistribution."""
+    from .f1_live_timing import f1_live_timing
+    return {"data": f1_live_timing(), "meta": meta([], source="sportmonks_licensed_optional")}
+
+
 @app.get("/api/f1/champions")
 def f1_champions_archive():
     """F1 world title winners, all *finished* seasons; cached Jolpica data."""
