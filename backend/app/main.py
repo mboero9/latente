@@ -1303,7 +1303,12 @@ def f1_driver_media_archive(season: int | None = Query(None, ge=1950, le=2100)):
 def f1_live_timing_endpoint():
     """Cached licensed live classification; no free-data commercial redistribution."""
     from .f1_live_timing import f1_live_timing
-    return {"data": f1_live_timing(), "meta": meta([], source="sportmonks_licensed_optional")}
+    from .f1_session_schedule import austin_weekend
+    # The public session timetable remains useful without a commercial token.
+    # Its schedule window alone must never be interpreted as live timing.
+    data = f1_live_timing()
+    return {"data": {**data, "weekend": austin_weekend()},
+            "meta": meta([], source="sportmonks_licensed_optional")}
 
 
 @app.get("/api/f1/champions")

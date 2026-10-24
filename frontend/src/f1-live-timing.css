@@ -39,3 +39,17 @@
  .f1-live-mini{margin-top:7px;}
  .f1-live-mini-labels,.f1-live-mini-row{grid-template-columns:23px minmax(0,1fr) 40px 34px minmax(63px,auto);}
 }
+
+/* An organizer's scheduled window is never marked as a confirmed LIVE feed. */
+.f1-live-mini-planned{color:#92bee0;}
+.f1-live-mini-date{display:block;margin-top:5px;font-size:.68rem!important;color:#d5e7fb!important;font-weight:650;}
+.f1-live-mini-awaiting{display:flex;flex-direction:column;gap:5px;padding:11px 8px;
+  border:1px solid #36506b;border-radius:9px;background:#1b2a3a;color:#d9e8f5;}
+.f1-live-mini-awaiting strong{font-size:.72rem;color:#f2f6fb;}
+.f1-live-mini-awaiting span{font-size:.67rem;}
+.f1-live-mini-awaiting small{font-size:.62rem;color:#b2c7dc;line-height:1.45;}
+.f1-live-mini-next{display:flex;justify-content:space-between;gap:8px;align-items:center;
+  margin:9px 0;padding:8px;border-radius:8px;background:#263b4e;font-size:.66rem;
+  color:#d1e8fd;flex-wrap:wrap;}
+.f1-live-mini-next strong{color:#fff;}
+.f1-live-mini-source{display:inline-block;margin-top:5px;font-size:.62rem;color:#91c8fc!important;}
