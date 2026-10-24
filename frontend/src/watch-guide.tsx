@@ -45,8 +45,6 @@ const categories: {code:Category; name:string}[] = [
   {code:"libertadores-fem",name:"Fútbol femenino internacional"},
   {code:"wnba",name:"WNBA"},
   {code:"basquet",name:"Básquet / Euroliga / FIBA / AmeriCup"},
-  {code:"handball",name:"Handball / Mundial / EHF"},
-  {code:"volleyball",name:"Vóley / VNL / Mundial / CEV"},
   {code:"cricket",name:"Cricket / ICC / ligas"},
   {code:"rugby-cups",name:"Rugby Championship / Mundial / Seis Naciones"},
   {code:"rugby-clubs",name:"Top 14 / URC / Super Rugby / Premiership"},
