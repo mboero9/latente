@@ -48,6 +48,8 @@ def test_finished_unstarted_and_unrelated_series_cannot_be_live():
 
 
 def test_commercial_permission_missing_sends_zero_provider_requests(monkeypatch):
+    monkeypatch.delenv("API_FOOTBALL_KEY",raising=False)
+    monkeypatch.delenv("FORMULA1_API_KEY",raising=False)
     monkeypatch.setenv("SPORTMONKS_MOTORSPORT_TOKEN","fake-unit-test")
     monkeypatch.delenv("F1_LIVE_COMMERCIAL_APPROVED",raising=False)
     assert f1_live_timing(fetch=lambda: (_ for _ in ()).throw(
@@ -65,3 +67,4 @@ def test_provider_failure_is_non_live_and_not_simulated(monkeypatch):
     bad=f1_live_timing(fetch=lambda: {"data":"invalid"})
     assert bad["active"] is False and bad["drivers"]==[]
     f1._cache.update(expires=0,snapshot=None)
+

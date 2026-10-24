@@ -27,6 +27,7 @@ type F1LiveResponse = {
   active:boolean;configured:boolean;session?:string;state?:string;
   drivers:F1LiveDriver[];total_laps?:number|null;
   updated_at?:string;provider?:string;weekend?:F1Weekend|null;
+  reason_code?:string;
   completed?:CompletedResults|null;
 };
 const lang=()=>uiLocale().startsWith("pt")?"pt":uiLocale().startsWith("en")?"en":"es";
@@ -40,9 +41,12 @@ const content={
     practice:"Práctica libre",qualifying:"Clasificación",race:"Carrera",next:"Después",
     upcoming:"Próxima sesión",window:"En horario de sesión",
     waiting:"Todavía no hay tiempos en vivo verificados para esta sesión.",
-    awaiting:"Para mostrar posiciones y tiempos en directo se necesita habilitar el servicio comercial de F1.",
+    awaiting:"Los tiempos de esta sesión todavía no están disponibles.",
+    planUnavailable:"El plan de F1 actual no habilita los datos de esta sesión.",
+    quotaUnavailable:"El proveedor de F1 alcanzó su límite de consultas. Se reanudará al renovarse la cuota.",
+    providerUnavailable:"El proveedor de F1 no está entregando tiempos en este momento.",
     official:"Los horarios son oficiales. La sesión programada no confirma por sí sola que haya telemetría disponible.",
-    timing:"La tabla depende de la cobertura comercial; no inventamos velocidad ni DRS.",
+    timing:"Posiciones y tiempos según la actualización del proveedor.",
     calendar:"Calendario oficial"},
   en:{live:"LIVE",interrupted:"INTERRUPTED",schedule:"OFFICIAL SCHEDULE",
     published:"RESULTS PUBLISHED",publishedTitle:"Results",unofficial:"Jolpica results, not live timing.",
@@ -53,9 +57,12 @@ const content={
     practice:"Free practice",qualifying:"Qualifying",race:"Race",next:"Next",
     upcoming:"Next session",window:"Scheduled session window",
     waiting:"Verified live timing is not yet available for this session.",
-    awaiting:"A commercially licensed F1 data feed is required for live positions and lap times.",
+    awaiting:"Timing for this session is not available yet.",
+    planUnavailable:"The current F1 plan does not include data for this session.",
+    quotaUnavailable:"The F1 provider has reached its request limit. Updates resume when the quota resets.",
+    providerUnavailable:"The F1 provider is not delivering timing data right now.",
     official:"Official scheduled times do not in themselves confirm a live timing feed.",
-    timing:"Timing depends on licensed coverage; speed and DRS are not invented.",
+    timing:"Positions and timing follow the provider's updates.",
     calendar:"Official timetable"},
   pt:{live:"AO VIVO",interrupted:"INTERROMPIDA",schedule:"HORÁRIO OFICIAL",
     published:"RESULTADOS PUBLICADOS",publishedTitle:"Resultados",unofficial:"Resultados da Jolpica, não tempos ao vivo.",
@@ -66,9 +73,12 @@ const content={
     practice:"Treino livre",qualifying:"Classificação",race:"Corrida",next:"Depois",
     upcoming:"Próxima sessão",window:"Horário previsto da sessão",
     waiting:"Ainda não há tempos ao vivo verificados para esta sessão.",
-    awaiting:"É necessário habilitar o serviço comercial da F1 para posições e tempos ao vivo.",
+    awaiting:"Os tempos desta sessão ainda não estão disponíveis.",
+    planUnavailable:"O plano atual de F1 não inclui dados desta sessão.",
+    quotaUnavailable:"O provedor de F1 atingiu o limite de consultas. As atualizações voltam quando a cota for renovada.",
+    providerUnavailable:"O provedor de F1 não está fornecendo tempos neste momento.",
     official:"Horários oficiais não confirmam, por si só, a disponibilidade de telemetria.",
-    timing:"Os tempos dependem do provedor licenciado; velocidade e DRS não são inventados.",
+    timing:"Posições e tempos conforme as atualizações do provedor.",
     calendar:"Calendário oficial"},
 };
 const tyreNames:Record<string,string>={SOFT:"S",MEDIUM:"M",HARD:"H",INTERMEDIATE:"I",WET:"W"};
@@ -106,6 +116,10 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
   const published=Boolean(!verified && completed?.available && completed.rows.length>0);
   if(!verified && !weekend && !published) return null;
   const t=content[lang()];
+  const unavailable=data?.reason_code==="plan_required"?t.planUnavailable:
+    data?.reason_code==="quota_exhausted"?t.quotaUnavailable:
+    ["authentication_failed","provider_unavailable","provider_rejected","invalid_response"].includes(data?.reason_code||"")
+      ?t.providerUnavailable:t.waiting;
   const planned=weekend?.session;
   const kind=verified?(actualKind(data?.session)||planned?.kind||"race"):(planned?.kind||"race");
   const displayName=verified&&data?.session
@@ -139,7 +153,7 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
     </div>
     {!verified&&!published&&planned&&<div class="f1-live-mini-awaiting" role="status">
       <strong>{planned.status==="scheduled_window"?t.window:t.upcoming}</strong>
-      <span>{t.waiting}</span>
+      <span>{unavailable}</span>
       {!data?.configured&&<small>{t.awaiting}</small>}
     </div>}
     {verified&&<div class="f1-live-mini-table" role="region" aria-label={t.position}>
@@ -207,3 +221,4 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
       target="_blank" rel="noopener noreferrer">{t.calendar} ↗</a>}
   </section>;
 }
+

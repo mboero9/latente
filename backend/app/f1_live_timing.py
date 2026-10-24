@@ -1,9 +1,9 @@
-"""Licensed F1 live timing: optional Sportmonks Motorsport adapter.
+"""F1 live timing: licensed Sportmonks or the existing API-Sports subscription.
 
 No scraping of F1 Telemetry, unofficial F1 timing sockets, or use of OpenF1
 non-commercial data on Latente. This source is separate from API-Football.
-No paid request is sent until both the Motorsport token and an explicit
-commercial-rights flag are configured.
+Sportmonks requests require its Motorsport token and commercial-rights flag.
+API-Sports uses the same existing account key as the other sports adapters.
 """
 from datetime import datetime, timezone
 import os
@@ -152,8 +152,8 @@ def f1_live_timing(fetch=None):
     token = os.getenv("SPORTMONKS_MOTORSPORT_TOKEN", "").strip()
     approved = os.getenv("F1_LIVE_COMMERCIAL_APPROVED", "").lower() == "true"
     if not token or not approved:
-        return {"active": False, "configured": False, "drivers": [],
-                "reason": "Provider comercial de tiempos en vivo pendiente de habilitación"}
+        from .f1_api_sports import api_sports_timing
+        return api_sports_timing()
     with _lock:
         moment = time.monotonic()
         if _cache["snapshot"] is not None and moment < _cache["expires"]:
@@ -182,3 +182,4 @@ def f1_live_timing(fetch=None):
         _cache["snapshot"] = snapshot
         _cache["expires"] = moment + (15 if snapshot["active"] else 120)
         return dict(snapshot)
+
