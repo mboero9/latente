@@ -5411,3 +5411,45 @@
 
 /* Federation marks are hosted locally so CSP, hotlinks and external errors cannot hide them. */
 .sport-nav-logo--local{background:#fff;border-radius:5px;padding:3px;box-sizing:content-box;}
+
+/* Matchday verified scorers and cards: compact, responsive and readable in focus. */
+@layer components {
+  .match-row-container > .live-incidents-compact {
+    padding-top: 7px;
+    padding-bottom: 9px;
+    background: var(--soft);
+  }
+  .live-incidents-compact .live-incident {
+    font-size: .75rem;
+    color: var(--text);
+    gap: 5px;
+  }
+  .live-incidents-compact .live-incidents-caption {
+    font-size: .73rem;
+    white-space: normal;
+  }
+  .focus-card .live-incidents-compact {
+    padding: 10px 0;
+    margin: 12px 0 0;
+    min-height: 0;
+    border-top: 1px solid #ffffff40;
+    border-bottom: 1px solid #ffffff40;
+    color: #edf8ff;
+  }
+  .focus-card .live-incidents-compact .live-incidents-caption,
+  .focus-card .live-incidents-compact .live-incident,
+  .focus-card .live-incidents-compact .live-incidents-detail,
+  .focus-card .live-incidents-compact .live-incidents-more {
+    color: #edf8ff;
+  }
+}
+@layer responsive {
+  @media (max-width: 650px) {
+    .match-row-container > .live-incidents-compact {
+      padding: 9px 12px 10px;
+    }
+    .focus-card .live-incidents-compact {
+      padding: 9px 0;
+    }
+  }
+}
