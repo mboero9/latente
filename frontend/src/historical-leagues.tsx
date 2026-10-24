@@ -152,7 +152,7 @@ export function HistoricalLeagueArchive(){
          <div class="historic-national-item" key={club.name}>
            <span class="historic-national-rank">{i+1}</span>
            <HistoricClubCrest name={club.name}/>
-           <strong>{club.name}</strong>
+           <strong><span data-no-translate>{club.name}</span></strong>
            <span class="historic-national-number">{club.count}<small>títulos</small></span>
          </div>)}</div>
        <a href={info.titlesSource} target="_blank" rel="noopener noreferrer">Fuente de campeonatos ↗</a>
@@ -163,7 +163,7 @@ export function HistoricalLeagueArchive(){
          <div class="historic-national-item" key={p.name}>
            <span class="historic-national-rank">{i+1}</span>
            <HistoricPlayerPortrait name={p.name}/>
-           <strong>{p.name}</strong>
+           <strong><span data-no-translate>{p.name}</span></strong>
            <span class="historic-national-number">{p.goals}<small>goles</small></span>
          </div>)}</div>
        <a href={info.goalsSource} target="_blank" rel="noopener noreferrer">Fuente de goleadores ↗</a>

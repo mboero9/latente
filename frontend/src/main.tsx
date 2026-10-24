@@ -1,3 +1,4 @@
+import { uiLocale } from "./ui-locale";
 import { render, type ComponentChildren } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { routeOrigin, restoreRouteScroll, trackHashNavigation } from "./scroll-preservation";
@@ -141,14 +142,14 @@ function shiftDay(day: string, delta: number) {
   return d.toISOString().slice(0, 10);
 }
 const hour = (date: string, tz: string) =>
-  new Intl.DateTimeFormat("es-AR", {
+  new Intl.DateTimeFormat(uiLocale(), {
     hour: "2-digit",
     minute: "2-digit",
     hourCycle: "h23",
     timeZone: tz,
   }).format(new Date(date));
 const shortDate = (date: string, tz: string) =>
-  new Intl.DateTimeFormat("es-AR", {
+  new Intl.DateTimeFormat(uiLocale(), {
     day: "numeric",
     month: "short",
     timeZone: tz,
@@ -246,7 +247,7 @@ function Updated({ meta }: { meta: Meta | undefined }) {
       {meta.mode === "demo"
         ? "Datos ficticios de demostración"
         : meta.updated_at
-          ? `Último dato: ${new Date(meta.updated_at).toLocaleString("es-AR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}`
+          ? `Último dato: ${new Date(meta.updated_at).toLocaleString(uiLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}`
           : "Esperando datos del proveedor"}
     </span>
   );
@@ -398,7 +399,7 @@ function DatePicker({
         <div>
           <Icon name="calendar" />
           <strong>
-            {new Intl.DateTimeFormat("es-AR", {
+            {new Intl.DateTimeFormat(uiLocale(), {
               month: "long",
               year: "numeric",
               timeZone: "UTC",
@@ -438,7 +439,7 @@ function DatePicker({
               <span>
                 {d === today
                   ? "Hoy"
-                  : new Intl.DateTimeFormat("es-AR", {
+                  : new Intl.DateTimeFormat(uiLocale(), {
                       weekday: "short",
                       timeZone: "UTC",
                     })
@@ -1101,7 +1102,7 @@ function TableView({ league }: { league: League }) {
                         <th scope="row" class="club-cell">
                           <a href={link(`/team/${r.team.id}`)}>
                             <Badge team={r.team} />
-                            {r.team.name}
+                            <span data-no-translate>{r.team.name}</span>
                           </a>
                           <ZoneTag zone={zone}/>
                           {r.description && <small>{r.description}</small>}
@@ -1111,7 +1112,7 @@ function TableView({ league }: { league: League }) {
                         {ascensoAverage && <td class="ascenso-ppg-cell"
                           title="Puntos divididos por partidos jugados; no es un promedio oficial de descenso">
                           {r.played>0 && Number.isFinite(r.points)
-                            ? (r.points/r.played).toLocaleString("es-AR",
+                            ? (r.points/r.played).toLocaleString(uiLocale(),
                                 {minimumFractionDigits:3,maximumFractionDigits:3})
                             : "—"}
                         </td>}
@@ -1214,12 +1215,12 @@ function ScorersView({ league }: { league: League }) {
                       <div class="player">
                         <Badge team={r.team} />
                         <div>
-                          {r.name}
+                          <span data-no-translate>{r.name}</span>
                           <a
                             class="player-team"
                             href={link(`/team/${r.team.id}`)}
                           >
-                            {r.team.name}
+                            <span data-no-translate>{r.team.name}</span>
                           </a>
                         </div>
                       </div>
@@ -1267,7 +1268,7 @@ function AssistsView({ league }: {league:League}) {
             <td class="rank">{row.rank}</td>
             <th scope="row" class="club-cell"><span class="sport-team-inline">
               <img alt="" loading="lazy" src={`https://media.api-sports.io/football/teams/${row.team_id}.png`} onError={e=>{e.currentTarget.style.display="none";}}/>
-              <span>{row.name}<small class="player-team">{row.team}</small></span>
+              <span><span data-no-translate>{row.name}</span><small class="player-team"><span data-no-translate>{row.team}</span></small></span>
             </span></th>
             <td class="goal-count">{row.assists}</td><td>{row.goals??"—"}</td><td>{row.appearances??"—"}</td>
           </tr>)}
@@ -1325,7 +1326,7 @@ function TeamsView({ league }: { league: League }) {
           {teams.map((t) => (
             <a class="team-card panel" href={link(`/team/${t.id}`)}>
               <Badge team={t} large />
-              <h2>{t.name}</h2>
+              <h2><span data-no-translate>{t.name}</span></h2>
               <p>{t.city || cn(t.country || league.country)}</p>
               <span>
                 Ver equipo <Icon name="right" />
@@ -1360,7 +1361,7 @@ function TeamView({ id, tz }: { id: number; tz: string }) {
               <Badge team={t} large />
               <div>
                 <span class="eyebrow">{cn(t.country || "Equipo")}</span>
-                <h1>{t.name}</h1>
+                <h1><span data-no-translate>{t.name}</span></h1>
               </div>
             </div>
             <div class="team-facts">
@@ -1378,7 +1379,7 @@ function TeamView({ id, tz }: { id: number; tz: string }) {
               </div>
               <div>
                 <span>Capacidad</span>
-                <strong>{t.capacity?.toLocaleString("es-AR") || "—"}</strong>
+                <strong>{t.capacity?.toLocaleString(uiLocale()) || "—"}</strong>
               </div>
             </div>
             {[
@@ -1433,7 +1434,7 @@ function MatchStats({ match }: { match: Match }) {
         <>
           <table>
             <caption class="sr-only">Comparación de estadísticas entre los dos equipos</caption>
-            <thead><tr><th scope="col">{match.home.name}</th><th scope="col">Estadística</th><th scope="col">{match.away.name}</th></tr></thead>
+            <thead><tr><th scope="col"><span data-no-translate>{match.home.name}</span></th><th scope="col">Estadística</th><th scope="col"><span data-no-translate>{match.away.name}</span></th></tr></thead>
             <tbody>{types.map((type) => (
               <tr key={type}>
                 <td>{home.find((row) => row.type === type)?.value ?? "—"}</td>
@@ -1506,7 +1507,7 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
                 <div class="notice warning" role="status">
                   <strong>Marcador desactualizado</strong>
                   <span>La última copia recibida es de
-                    {" "}{new Date(m.updated_at).toLocaleString("es-AR",
+                    {" "}{new Date(m.updated_at).toLocaleString(uiLocale(),
                       {day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}.
                     No se puede confirmar el estado actual del encuentro:
                     puede faltar cuota del proveedor o cobertura del partido.
@@ -1992,3 +1993,4 @@ function App() {
 }
 
 render(<App />, document.getElementById("app")!);
+

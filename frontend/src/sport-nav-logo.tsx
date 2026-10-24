@@ -27,8 +27,11 @@ const SPORT_LOGOS: Record<string,{file:string;kind:"shield"|"wide"|"tall";label:
  * Remote originals are fallbacks if an asset could not be cached.
  */
 const PREFERRED_LOGOS: Record<string,{local:string;remote:string}> = {
-  motogp:{local:"/logos/motogp.svg",remote:"https://commons.wikimedia.org/wiki/Special:FilePath/MotoGP_logo_%282024%29.svg"},
-  tennis:{local:"/logos/world-tennis.svg",remote:"https://itftennis-ep.azureedge.net/media/assets/images/world_tennis_logo.svg"},
+  badminton:{local:"/sports/bwf.svg",remote:"https://bwfbadminton.com/wp-content/plugins/bwf-menu-system/images/logo-bwf-rgb.svg"},
+  handball:{local:"/sports/ihf.png",remote:"https://www.ihf.info/themes/ihf_theme/assets/img/logo.png"},
+  volleyball:{local:"/sports/fivb.svg",remote:"https://www.fivb.com/wp-content/uploads/2023/09/logotipo_FIVB.svg"},
+  motogp:{local:"/sports/motogp.svg",remote:"https://commons.wikimedia.org/wiki/Special:FilePath/MotoGP_logo_%282024%29.svg"},
+  tennis:{local:"/sports/world-tennis.svg",remote:"https://itftennis-ep.azureedge.net/media/assets/images/world_tennis_logo.svg"},
   golf:{local:"/logos/golf-igf.jpg",remote:"https://www.paralympic.org/sites/default/files/styles/large_original/public/images/151218142537909_IGF_RGB.jpg?itok=-uZtDZdy"},
 };
 export function SportNavLogo({slug,fallback}:{slug:string;fallback:string}) {
@@ -43,8 +46,9 @@ export function SportNavLogo({slug,fallback}:{slug:string;fallback:string}) {
   const url=preferred ? (externalBackup ? preferred.remote : preferred.local)
     : slug==="mls"&&!mlsBackup
       ? "https://media.api-sports.io/football/leagues/253.png" : commons;
-  return <img class={`sport-nav-logo sport-nav-logo--${item.kind}`}
+  return <img class={`sport-nav-logo sport-nav-logo--${item.kind}${preferred?" sport-nav-logo--local":""}`}
     src={url} alt="" title={item.label} width="26" height="24"
     loading="lazy" decoding="async" referrerPolicy="no-referrer"
     onError={()=>{if(preferred&&!externalBackup)setExternalBackup(true);else if(slug==="mls"&&!mlsBackup)setMlsBackup(true);else setFailed(true);}}/>;
 }
+

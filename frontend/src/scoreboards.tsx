@@ -1,3 +1,4 @@
+import { uiLocale } from "./ui-locale";
 import { useState } from "preact/hooks";
 import { useApi } from "./api";
 import { TeamMark } from "./team-mark";
@@ -23,7 +24,7 @@ function argentinaDay(iso:string){
 function argentinaTime(iso:string){
   const dt=new Date(iso);
   return Number.isNaN(dt.getTime())?"Horario pendiente":
-    new Intl.DateTimeFormat("es-AR",{timeZone:"America/Argentina/Buenos_Aires",
+    new Intl.DateTimeFormat(uiLocale(),{timeZone:"America/Argentina/Buenos_Aires",
       weekday:"short",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"
     }).format(dt)+" (ARG)";
 }
@@ -45,11 +46,11 @@ function SportGame({game,sport}:{game:Game;sport:string}){
     </div>
     <div class="sport-game-teams">
       <strong class="sport-team">
-        <TeamMark name={game.home} logo={game.home_logo} sport={sport}/>{game.home}
+        <TeamMark name={game.home} logo={game.home_logo} sport={sport}/><span data-no-translate>{game.home}</span>
       </strong>
       <span>{game.home_score??"—"} : {game.away_score??"—"}</span>
       <strong class="sport-team sport-team-away">
-        <TeamMark name={game.away} logo={game.away_logo} sport={sport}/>{game.away}
+        <TeamMark name={game.away} logo={game.away_logo} sport={sport}/><span data-no-translate>{game.away}</span>
       </strong>
     </div>
     {["nba","nhl","mlb"].includes(sport)&&<SportMatchHighlights
@@ -127,7 +128,8 @@ export function ScoreboardPanel({sport}:{sport:string}){
           Los partidos visibles provienen de respuestas verificadas.</p>}
     </>}
     {result?.data?.updated_at&&<p class="updated">Consulta:
-      {new Date(result.data.updated_at).toLocaleString("es-AR")}
+      {new Date(result.data.updated_at).toLocaleString(uiLocale())}
       {result.data.stale?" · Última copia disponible":""}</p>}
   </section>;
 }
+

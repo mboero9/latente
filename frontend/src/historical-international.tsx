@@ -106,7 +106,7 @@ export function InternationalHistoricGoals(){
     <div class="historic-national-item" key={r.name}>
      <span class="historic-national-rank">{i+1}</span>
      <HistoricPlayerPortrait name={r.name}/>
-     <div class="historic-goals-person"><strong>{r.name}</strong>
+     <div class="historic-goals-person"><strong><span data-no-translate>{r.name}</span></strong>
        <small><HistoricFlag country={r.country} compact/>{r.country}</small></div>
      <span class="historic-national-number">{r.goals}<small>goles</small></span>
     </div>)}

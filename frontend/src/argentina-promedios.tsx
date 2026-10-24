@@ -1,3 +1,4 @@
+import { uiLocale } from "./ui-locale";
 import { useApi } from "./api";
 import type { League } from "./types";
 import { ZoneLegend, ZoneTag, lowPosition } from "./argentina-table-zones";
@@ -68,14 +69,14 @@ export function PromediosPage({league}:{league:League}) {
               <tbody>{data.rows.map(row=>{
                 const zone=lowPosition(row.rank,data.rows.length,14);
                 return <tr key={row.team_id} class={zone?`table-zone-row table-zone-row--${zone.tone}`:undefined}>
-                <td>{row.rank}</td><th scope="row" title={row.team.name}>{row.team.name}<ZoneTag zone={zone}/></th>
+                <td>{row.rank}</td><th scope="row" title={row.team.name}><span data-no-translate>{row.team.name}</span><ZoneTag zone={zone}/></th>
                 {[2024,2025,2026].map(year=><td key={year}
                   title={row.seasons[String(year)]?.played
                     ? `${row.seasons[String(year)].played} partidos importados en ${year}`
                     : `Faltan datos verificados de ${year}`}>
                   {seasonPoints(row,year)}</td>)}
                 <td>{row.points}</td><td>{row.played}</td>
-                <td class="promedios-number">{row.average.toLocaleString("es-AR",
+                <td class="promedios-number">{row.average.toLocaleString(uiLocale(),
                   {minimumFractionDigits:3,maximumFractionDigits:3})}</td>
                 <td><span class="promedios-validation">
                   {row.verified?"Coincide con LPF":row.reference

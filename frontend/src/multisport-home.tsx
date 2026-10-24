@@ -1,3 +1,4 @@
+import { uiLocale } from "./ui-locale";
 import { useApi } from "./api";
 import { TeamMark } from "./team-mark";
 import "./multisport-home.css";
@@ -67,7 +68,7 @@ const dayAR = (date: Date): string =>
     timeZone: ARG, year: "numeric", month: "2-digit", day: "2-digit",
   }).format(date);
 const clockAR = (date: Date): string =>
-  new Intl.DateTimeFormat("es-AR", {
+  new Intl.DateTimeFormat(uiLocale(), {
     timeZone: ARG, day: "2-digit", month: "short",
     hour: "2-digit", minute: "2-digit",
   }).format(date);

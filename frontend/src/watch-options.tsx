@@ -68,7 +68,7 @@ export function WatchView({ id }: { id: number }) {
     <div class="view-heading"><div>
       <span class="eyebrow">LATENTE.CFD · TRANSMISIONES LEGALES</span>
       <h1>📺 Dónde ver el partido</h1>
-      {match && <p>{match.home.name} vs. {match.away.name} · {match.league.name}</p>}
+      {match && <p><span data-no-translate>{match.home.name}</span> vs. <span data-no-translate>{match.away.name}</span> · {match.league.name}</p>}
     </div></div>
     {loading ? <article class="panel watch-panel">Cargando partido…</article>
       : error ? <article class="panel watch-panel">{error} <button onClick={retry}>Reintentar</button></article>

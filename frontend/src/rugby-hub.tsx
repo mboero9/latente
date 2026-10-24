@@ -1,3 +1,4 @@
+import { uiLocale } from "./ui-locale";
 import { useEffect, useState } from "preact/hooks";
 import { useApi } from "./api";
 import { TeamMark } from "./team-mark";
@@ -62,7 +63,7 @@ export function RugbyHub() {
       .toLocaleLowerCase("es").includes(search.toLocaleLowerCase("es"))))
     .sort((a,b) => tab === "past" ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
   const seasons = current?.seasons?.length ? current.seasons : data?.seasons || [];
-  const updated = data?.updated_at ? new Date(data.updated_at).toLocaleString("es-AR") : null;
+  const updated = data?.updated_at ? new Date(data.updated_at).toLocaleString(uiLocale()) : null;
 
   return <section class="sport-landing">
     <div class="view-heading"><div>
@@ -117,7 +118,7 @@ export function RugbyHub() {
       <p class="updated">{data.clubs_note} {data.clubs_source_url && <a href={data.clubs_source_url} target="_blank" rel="noopener noreferrer">Consultar la organización ↗</a>}</p>
       <div class="rugby-clubs-list">{data.verified_clubs.map(club => <div key={club.group + club.team} class="panel rugby-club-entry">
         <TeamMark name={club.team} sport="rugby" logo={club.logo}/>
-        <span><strong>{club.team}</strong><small>{club.group}</small></span>
+        <span><strong><span data-no-translate>{club.team}</span></strong><small>{club.group}</small></span>
       </div>)}</div>
     </section> : null}
     {!data?.verified_clubs?.length && data?.clubs_source_url && <p class="updated">Fuente federativa: <a href={data.clubs_source_url} target="_blank" rel="noopener noreferrer">Fixture y cobertura oficial ↗</a></p>}
@@ -126,7 +127,7 @@ export function RugbyHub() {
       <table><thead><tr>
         <th>#</th><th>Equipo</th><th>Grupo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>Pts</th>
       </tr></thead><tbody>{data.official.map((r,i)=><tr key={(r.team_id || r.team) + r.group}>
-        <td>{r.rank ?? i+1}</td><th scope="row"><span class="sport-team-inline"><TeamMark name={r.team} logo={r.logo} sport="rugby" teamId={r.team_id}/>{r.team}</span></th><td>{r.group || "—"}</td>
+        <td>{r.rank ?? i+1}</td><th scope="row"><span class="sport-team-inline"><TeamMark name={r.team} logo={r.logo} sport="rugby" teamId={r.team_id}/><span data-no-translate>{r.team}</span></span></th><td>{r.group || "—"}</td>
         <td>{r.played ?? "—"}</td><td>{r.won ?? "—"}</td><td>{r.drawn ?? "—"}</td>
         <td>{r.lost ?? "—"}</td><td>{r.points ?? "—"}</td>
       </tr>)}</tbody></table>
@@ -136,7 +137,7 @@ export function RugbyHub() {
         <h3>Rendimiento registrado · partidos disponibles (no es la tabla oficial)</h3>
         <div class="panel table-scroll"><table><thead><tr><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>A favor</th><th>En contra</th></tr></thead>
           <tbody>{data!.statistics!.map(row=><tr key={row.team}>
-            <th scope="row"><span class="sport-team-inline"><TeamMark name={row.team} sport="rugby"/>{row.team}</span></th>
+            <th scope="row"><span class="sport-team-inline"><TeamMark name={row.team} sport="rugby"/><span data-no-translate>{row.team}</span></span></th>
             <td>{row.pj}</td><td>{row.g}</td><td>{row.e}</td><td>{row.p}</td>
             <td>{row.for}</td><td>{row.against}</td>
           </tr>)}</tbody>
@@ -150,7 +151,7 @@ export function RugbyHub() {
       <p class="updated">Fechas y emparejamientos publicados para la edición {data?.season}. No son resultados ni partidos en vivo. Consultá la <a href={data?.clubs_source_url || "https://uar.com.ar/categoria/torneos/interior/"} target="_blank" rel="noopener noreferrer">UAR oficial ↗</a> para resultados y modificaciones.</p>
       <div class="rugby-calendar-rows">{data?.published_schedule?.map((match,i) => <div class="rugby-calendar-match" key={match.date + match.home + match.away + i}>
         <small>F{match.round} · {match.date.slice(8,10)}/{match.date.slice(5,7)}/{match.date.slice(0,4)}</small>
-        <span>{match.home}</span><span class="rugby-calendar-vs">vs.</span><span>{match.away}</span>
+        <span><span data-no-translate>{match.home}</span></span><span class="rugby-calendar-vs">vs.</span><span><span data-no-translate>{match.away}</span></span>
       </div>)}</div>
     </details>}
     <h2 id="rugby-match-list" class="sport-section-title">En vivo, partidos anteriores y próximos</h2>
@@ -165,10 +166,10 @@ export function RugbyHub() {
         onInput={e=>{setSearch(e.currentTarget.value);setShown(70);}}/>
     </label>
     {games.length ? <div class="sports-games">{games.slice(0,shown).map(m=><article class="panel sport-game" key={m.id}>
-      <small class="sport-game-league">{m.date ? new Date(m.date).toLocaleDateString("es-AR") : "—"} · {m.status}</small>
-      <div class="sport-game-teams"><strong class="sport-team"><TeamMark name={m.home} logo={m.home_logo} sport="rugby"/>{m.home}</strong>
+      <small class="sport-game-league">{m.date ? new Date(m.date).toLocaleDateString(uiLocale()) : "—"} · {m.status}</small>
+      <div class="sport-game-teams"><strong class="sport-team"><TeamMark name={m.home} logo={m.home_logo} sport="rugby"/><span data-no-translate>{m.home}</span></strong>
         <span>{m.completed || /in progress|half.?time|live|playing/i.test(m.status) ? (m.home_score ?? "—") : "—"} : {m.completed || /in progress|half.?time|live|playing/i.test(m.status) ? (m.away_score ?? "—") : "—"}</span>
-        <strong class="sport-team sport-team-away"><TeamMark name={m.away} logo={m.away_logo} sport="rugby"/>{m.away}</strong></div>
+        <strong class="sport-team sport-team-away"><TeamMark name={m.away} logo={m.away_logo} sport="rugby"/><span data-no-translate>{m.away}</span></strong></div>
       <SportMatchHighlights sport="rugby" eventId={`${competition}~${m.id}`} finished={m.completed}/>
     </article>)}</div> : <p class="coverage-notice">
       No hay partidos {tab === "past" ? "finalizados" : tab==="future" ? "programados" : tab==="today" ? "de hoy" : "verificados"} disponibles con el filtro seleccionado.
@@ -185,3 +186,4 @@ export function RugbyHub() {
     {options.length>0&&<RugbyLeagueTables competitions={options}/>}
   </section>;
 }
+

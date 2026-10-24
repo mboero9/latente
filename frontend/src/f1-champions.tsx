@@ -114,7 +114,7 @@ export function F1Champions({compact=false}:{compact?:boolean}) {
         <td class="f1-champ-year">{row.year}</td>
         <th scope="row"><span class="f1-identity">
          {type==="constructors"?<F1TeamLogo name={row.name}/>:null}
-         <span>{row.name}{type==="drivers"&&row.team&&<small>{row.team}</small>}</span>
+         <span><span data-no-translate>{row.name}</span>{type==="drivers"&&row.team&&<small><span data-no-translate>{row.team}</span></small>}</span>
         </span></th>
         <td><span class="f1-nationality"><F1CountryFlag name={country}/>{country}</span></td>
         <td>{row.points??"—"}</td><td>{row.wins??"—"}</td>
@@ -128,7 +128,7 @@ export function F1Champions({compact=false}:{compact?:boolean}) {
          <span class="f1-champ-year">{row.year}</span>
          {type==="constructors"&&<F1TeamLogo name={row.name}/>}
          <div class="f1-history-mobile-copy">
-           <strong>{row.name}</strong>
+           <strong><span data-no-translate>{row.name}</span></strong>
            <small><F1CountryFlag name={country}/>{country}
              {type==="drivers"&&row.team ? ` · ${row.team}` : ""}</small>
          </div>

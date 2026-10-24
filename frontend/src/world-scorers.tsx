@@ -1,3 +1,4 @@
+import { uiLocale } from "./ui-locale";
 /** Historical snapshots dated individually, with sourced Messi update 17 Oct 2026.
  * All other retired players retain the IFFHS March 2023 historical cutoff.
  * Career goals include competitive senior clubs and senior international matches;
@@ -62,7 +63,7 @@ export function WorldScorersTeaser() {
     <p class="updated">Messi: al menos {liveRows.find(p=>p.name==="Lionel Messi")?.goals} goles (corte 17/10/2026 o dato posterior verificado); Ronaldo: {liveRows.find(p=>p.name==="Cristiano Ronaldo")?.goals} goles al {liveRows.find(p=>p.name==="Cristiano Ronaldo")?.asOf}. Otros registros: IFFHS.</p>
     {liveRows.slice(0,2).map((p,i)=><div class="world-scorer-line" key={p.name}>
       <span>{i+1}.</span><ReferenceBadge name={p.name} playerId={p.playerId} country={p.country} />
-      <strong>{p.name}</strong><span class="world-scorer-count">{p.goals}</span>
+      <strong><span data-no-translate>{p.name}</span></strong><span class="world-scorer-count">{p.goals}</span>
     </div>)}
     <a class="world-scorer-link" href="#/world-scorers">Ver goleadores y copas internacionales →</a>
   </section>;
@@ -83,14 +84,14 @@ export function WorldScorersSection() {
         <td>{i+1}</td>
         <th scope="row"><span class="historic-scorer-name">
           <HistoricPlayerPortrait name={p.name} playerId={p.playerId}/>
-          <span>{p.name}</span>
+          <span><span data-no-translate>{p.name}</span></span>
         </span></th>
         <td><span class="historic-country-cell"><HistoricFlag country={p.country}/>{p.country}</span></td>
         <td><span class="historic-scorer-club">
           <HistoricClubCrest name={p.club.split(" (")[0]}
             verifiedId={logos[p.club.split(" (")[0]]} fallbackId={p.teamId}/>
           <span>{p.club}</span>
-        </span></td><td><strong>{p.goals.toLocaleString("es-AR")}</strong></td><td>{p.asOf}</td>
+        </span></td><td><strong>{p.goals.toLocaleString(uiLocale())}</strong></td><td>{p.asOf}</td>
       </tr>)}</tbody></table>
     </div>
     <p class="updated">Fuentes: <a href="https://messivsronaldo17.com/" target="_blank" rel="noopener noreferrer">recuento base de Ronaldo y Messi, 12/10/2026 ↗</a> · <a href="https://www.spl.com.sa/en/videos/youtube/ronaldo-gets-goal-982-as-al-nassr-triumph-powered-by-toyota" target="_blank" rel="noopener noreferrer">Saudi Pro League, gol 982 de Ronaldo (23/10/2026) ↗</a> · <a href="https://as.com/us/futbol/lionel-messi-firma-un-doblete-y-guia-la-victoria-del-inter-miami-ante-atlanta-united-f202610-n/" target="_blank" rel="noopener noreferrer">Messi, doblete 17/10/2026 ↗</a> · <a href="https://www.iffhs.com/posts/2670" target="_blank" rel="noopener noreferrer">IFFHS, históricos retirados ↗</a>. Se actualizarán los jugadores activos cuando se verifiquen nuevos goles.</p>

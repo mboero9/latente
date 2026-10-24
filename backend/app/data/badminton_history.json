@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-10-24",
+  "through": 2026,
+  "scope": "Senior national teams. Thomas Cup through 2026, Uber Cup through 2026, Sudirman Cup through 2025. Individual titles, Olympics and continental championships excluded.",
+  "sources": [
+    {"name": "BWF Thomas & Uber Cup history", "url": "https://bwfthomasubercups.bwfbadminton.com/history/"},
+    {"name": "BWF Sudirman Cup history", "url": "https://bwfsudirmancup.bwfbadminton.com/history/"},
+    {"name": "2026 finals · Yonex", "url": "https://www.yonex.com/news/badminton/china-and-korea-triumph-at-thomas-uber-cup-finals-2026/"},
+    {"name": "2025 Sudirman Cup · Badminton Asia", "url": "https://badmintonasia.org/2025/05/04/china-clinch-fourth-straight-sudirman-cup-title/"}
+  ],
+  "rows": [
+    {"name":"China","country_code":"CN","thomas":12,"uber":16,"sudirman":14},
+    {"name":"Indonesia","country_code":"ID","thomas":14,"uber":3,"sudirman":1},
+    {"name":"Korea","country_code":"KR","thomas":0,"uber":3,"sudirman":4},
+    {"name":"Japan","country_code":"JP","thomas":1,"uber":6,"sudirman":0},
+    {"name":"Malaysia","country_code":"MY","thomas":5,"uber":0,"sudirman":0},
+    {"name":"United States","country_code":"US","thomas":0,"uber":3,"sudirman":0},
+    {"name":"Denmark","country_code":"DK","thomas":1,"uber":0,"sudirman":0},
+    {"name":"India","country_code":"IN","thomas":1,"uber":0,"sudirman":0}
+  ]
+}

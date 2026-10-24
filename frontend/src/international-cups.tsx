@@ -1,3 +1,4 @@
+import { uiLocale } from "./ui-locale";
 import {useState} from "preact/hooks";
 import {useApi} from "./api";
 import {leagueHonours} from "./league-honours";
@@ -7,7 +8,7 @@ import type {League, Match, Standing, Scorer} from "./types";
 export const INTERNATIONAL_CUP_IDS = new Set([13,11,2,3,848,16]);
 
 type Recent = {recent:Match[];upcoming:Match[]};
-const day = (date:string) => new Date(date).toLocaleDateString("es-AR",
+const day = (date:string) => new Date(date).toLocaleDateString(uiLocale(),
   {day:"2-digit",month:"short",timeZone:"America/Argentina/Buenos_Aires"});
 function MatchList({games,upcoming}:{games:Match[];upcoming:boolean}) {
  if (!games.length) return <p class="updated">Todavía no hay {upcoming?
@@ -15,10 +16,10 @@ function MatchList({games,upcoming}:{games:Match[];upcoming:boolean}) {
  return <div class="intlcup-match-list">{games.slice(0,8).map(m=>
    <a class="intlcup-match" href={`#/match/${m.id}`} key={m.id}>
     <span class="intlcup-match-date">{day(m.kickoff)}</span>
-    <strong class="intlcup-team" title={m.home.name}>{m.home.name}</strong>
+    <strong class="intlcup-team" title={m.home.name}><span data-no-translate>{m.home.name}</span></strong>
     <span class="intlcup-match-score">{upcoming?"vs":
       (m.home_goals==null||m.away_goals==null?"—":`${m.home_goals} : ${m.away_goals}`)}</span>
-    <strong class="intlcup-team" title={m.away.name}>{m.away.name}</strong>
+    <strong class="intlcup-team" title={m.away.name}><span data-no-translate>{m.away.name}</span></strong>
     <span class="intlcup-match-next" aria-hidden="true">›</span>
    </a>)}</div>;
 }
@@ -91,7 +92,7 @@ export function InternationalCupOverview({league}:{league:League}) {
          <table><thead><tr><th>#</th><th>Club</th><th>PJ</th><th>Pts.</th></tr></thead>
           <tbody>{positions.filter(r=>r.group===group).slice(0,6).map(r=><tr
             key={r.team.id}><td>{r.rank}</td>
-            <th scope="row">{r.team.name}</th><td>{r.played}</td><td>{r.points}</td>
+            <th scope="row"><span data-no-translate>{r.team.name}</span></th><td>{r.played}</td><td>{r.points}</td>
           </tr>)}</tbody></table></div>
        </section>)}</>:
        <p class="coverage-notice">Aún no se importó una tabla confirmada para esta
@@ -110,7 +111,7 @@ export function InternationalCupOverview({league}:{league:League}) {
           aria-label="Máximos goleadores de esta copa">
          <table><thead><tr><th>#</th><th>Jugador</th><th>Club</th><th>Goles</th></tr></thead>
           <tbody>{players.slice(0,8).map(x=><tr key={x.player_id}>
-           <td>{x.rank}</td><th scope="row">{x.name}</th><td>{x.team.name}</td>
+           <td>{x.rank}</td><th scope="row">{x.name}</th><td><span data-no-translate>{x.team.name}</span></td>
            <td><strong>{x.goals}</strong></td>
           </tr>)}</tbody></table></div></>:
        <p class="coverage-notice">Aún no hay goleadores confirmados por la API

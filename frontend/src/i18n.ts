@@ -1,12 +1,13 @@
 // Bilingual presentation: Spanish content remains canonical, with explicit English
 // phrases and safe rules for dynamic UI strings. No paid translation API.
-import { EXTENDED_EN } from "./i18n-extended";
-import { EXTRA_EN } from "./i18n-en-more";
-import { PT_BR } from "./i18n-pt";
-import { SPORTS_EN, SPORTS_PT } from "./i18n-sports";
-import { INDIVIDUAL_EN, INDIVIDUAL_PT } from "./i18n-individual-sports";
-import { WATCH_SOURCES_EN, WATCH_SOURCES_PT } from "./i18n-watch-sources";
-import { UI_COMPLETIONS_EN, UI_COMPLETIONS_PT } from "./i18n-editorial-completions";
+import { EXTENDED_EN } from "./i18n-extended.ts";
+import { EXTRA_EN } from "./i18n-en-more.ts";
+import { PT_BR } from "./i18n-pt.ts";
+import { SPORTS_EN, SPORTS_PT } from "./i18n-sports.ts";
+import { INDIVIDUAL_EN, INDIVIDUAL_PT } from "./i18n-individual-sports.ts";
+import { WATCH_SOURCES_EN, WATCH_SOURCES_PT } from "./i18n-watch-sources.ts";
+import { UI_COMPLETIONS_EN, UI_COMPLETIONS_PT } from "./i18n-editorial-completions.ts";
+import { UI_AUDIT_EN, UI_AUDIT_PT } from "./i18n-ui-audit.ts";
 export type Language = "es" | "en" | "pt";
 const dictionary: Record<string, string> = {
   "LATENTE.CFD - Clubes, Fútbol y Deportes": "LATENTE.CFD - Clubs, Football and Sports",
@@ -151,10 +152,11 @@ const dictionary: Record<string, string> = {
   ...INDIVIDUAL_EN,
   ...WATCH_SOURCES_EN,
   ...UI_COMPLETIONS_EN,
+  ...UI_AUDIT_EN,
 };
 // Keep Spanish as source of truth so switching languages never translates an
 // already-translated DOM string (which used to break on EN → ES → EN).
-const portugueseCatalogue: Record<string,string> = { ...PT_BR, ...SPORTS_PT, ...INDIVIDUAL_PT, ...WATCH_SOURCES_PT, ...UI_COMPLETIONS_PT };
+const portugueseCatalogue: Record<string,string> = { ...PT_BR, ...SPORTS_PT, ...INDIVIDUAL_PT, ...WATCH_SOURCES_PT, ...UI_COMPLETIONS_PT, ...UI_AUDIT_PT };
 const originals = new WeakMap<Text, { original: string; translated: string }>();
 const attributeOriginals = new WeakMap<Element, Map<string,{original:string;translated:string}>>();
 const rules: Record<Exclude<Language,"es">, Array<[RegExp,string]>> = {
@@ -249,24 +251,78 @@ const rules: Record<Exclude<Language,"es">, Array<[RegExp,string]>> = {
     [/^Cuota (?=\d)/,"Cotação "]
   ]
 };
+const normalized = (value:string) => value.replace(/\s+/g," ").trim();
+const foldedCatalogues = {
+  en: new Map(Object.entries(dictionary).map(([key,value])=>[normalized(key).toLowerCase(),value])),
+  pt: new Map(Object.entries(portugueseCatalogue).map(([key,value])=>[normalized(key).toLowerCase(),value])),
+};
+const dynamic:Record<Exclude<Language,"es">,Array<[RegExp,string]>> = {
+  en:[
+    [/\b(\d+) minutos\b/g,"$1 minutes"],[/\b(\d+) minuto\b/g,"$1 minute"],
+    [/\b1 victorias\b/g,"1 win"],[/\b(\d+) victorias\b/g,"$1 wins"],[/\b(\d+) títulos\b/g,"$1 titles"],
+    [/\b(\d+) jugadores\b/g,"$1 players"],[/\b(\d+) temporadas\b/g,"$1 seasons"],
+    [/^En vivo, /,"Live, "],[/^En vivo \(/,"Live ("],[/^Período (\d+)/,"Period $1"],
+    [/^Grupo ([A-Z0-9]+)$/,"Group $1"],[/^Grupo /,"Group "],
+    [/^Apertura - /,"Apertura - "],[/^Clausura - /,"Clausura - "],
+    [/^Torneo Clausura (\d{4})/,"$1 Clausura Tournament"],[/^Torneo Apertura (\d{4})/,"$1 Apertura Tournament"],
+    [/^Clausura (\d{4}) primero, Apertura (\d{4}) debajo\./,"Clausura $1 first, Apertura $2 below."],
+    [/^Consulta: /,"Checked: "],[/^Actualización: /,"Updated: "],[/^Anterior: /,"Previous: "],
+    [/^Ranking histórico de títulos de pilotos/,"All-time drivers' championship ranking"],
+    [/^Campeones mundiales hasta /,"World champions through "],[/^Ver todos los campeones /,"Show all champions "],
+    [/^Mostrar los últimos /,"Show the latest "],[/^Ver más partidos /,"Show more matches "],
+    [/^Mostrar más ligas /,"Show more leagues "],[/^Explorar todas las ligas /,"Explore all leagues "],
+    [/^Equipos encontrados /,"Teams found "],[/^Equipos identificados /,"Identified teams "],
+    [/^Tabla completa de /,"Full table of "],[/^Secciones de /,"Sections of "],
+    [/^Abrir detalles de (.+) contra (.+)$/,"Open details for $1 vs $2"],
+    [/^Dónde ver (.+) contra (.+)$/,"Where to watch $1 vs $2"],
+    [/^Ver (.+) contra (.+), (\d+) a (\d+)(.*)$/,"View $1 vs $2, $3–$4$5"],
+    [/^Ver equipo /,"View team "],[/^Tanda de penales: /,"Penalty shootout: "],
+    [/^Resultado global: (\d+) a (\d+)$/,"Aggregate score: $1–$2"],
+    [/^Promedios de puntos por partido: /,"Points-per-match averages: "],
+    [/^Retrato de /,"Portrait of "],[/^Retrato no disponible: /,"Portrait unavailable: "],
+    [/^Retrato: /,"Portrait: "],[/^Top 15 (.+) para celulares$/,"Top 15 $1 on mobile"],
+    [/^Tabla completa: /,"Full table: "],[/^(\d+) de (\d+) jugadores/,"$1 of $2 players"],
+    [/^Calendario (\d{4}) completo$/,"Complete $1 calendar"],
+  ],
+  pt:[
+    [/\b(\d+) minutos\b/g,"$1 minutos"],[/^En vivo, /,"Ao vivo, "],
+    [/^Período (\d+)/,"Período $1"],[/^Grupo /,"Grupo "],[/^Consulta: /,"Consulta: "],
+    [/^Anterior: /,"Anterior: "],[/^Ver todos los campeones /,"Ver todos os campeões "],
+    [/^Mostrar los últimos /,"Mostrar os últimos "],[/^Secciones de /,"Seções de "],
+    [/^Ver más partidos /,"Ver mais jogos "],[/^Mostrar más ligas /,"Mostrar mais ligas "],
+    [/^Explorar todas las ligas /,"Explorar todas as ligas "],[/^Equipos encontrados /,"Equipes encontradas "],
+    [/^Abrir detalles de (.+) contra (.+)$/,"Abrir detalhes de $1 contra $2"],
+    [/^Dónde ver (.+) contra (.+)$/,"Onde assistir $1 contra $2"],
+    [/^Tanda de penales: /,"Disputa de pênaltis: "],[/^Retrato de /,"Retrato de "],
+  ],
+};
+function catalogueValue(value:string,language:Exclude<Language,"es">):string|undefined {
+  const key=normalized(value);
+  const catalogue=language==="pt"?portugueseCatalogue:dictionary;
+  const exact=catalogue[key];
+  if(exact!==undefined)return exact;
+  const folded=foldedCatalogues[language].get(key.toLowerCase());
+  return folded===undefined?undefined:key===key.toUpperCase()?folded.toUpperCase():folded;
+}
 export function translateText(value: string, language: Language = "en"): string {
-  if (language === "es") return value;
-  const trimmed = value.trim();
-  if (!trimmed) return value;
-  const catalogue = language === "pt" ? portugueseCatalogue : dictionary;
-  // JSX often formats a complete paragraph across several source lines.
-  // Normalize whitespace before dictionary lookup so those paragraphs translate.
-  const normalized = trimmed.replace(/\s+/g, " ");
-  let translated = catalogue[trimmed] ?? catalogue[normalized];
-  if (translated === undefined) {
-    translated = normalized;
-    for (const [pattern, replacement] of rules[language]) {
-      translated = translated.replace(pattern, replacement);
-    }
-    // Keep unrecognized proper names and source text exactly as provided.
-    if (translated === normalized) translated = trimmed;
+  if(language==="es")return value;
+  const trimmed=value.trim();
+  if(!trimmed)return value;
+  const direct=catalogueValue(trimmed,language);
+  if(direct!==undefined)return value.replace(trimmed,direct);
+  let translated=trimmed;
+  for(const [pattern,replacement] of [...rules[language],...dynamic[language]]){
+    translated=translated.replace(pattern,replacement);
   }
-  return value.replace(trimmed, translated);
+  // Translate complete UI segments rather than words inside proper names.
+  // This also handles mixed provider labels such as "Internacional · 1 partidos".
+  translated=translated.split(/(\s*·\s*|\s*:\s*)/).map(piece=>{
+    const text=piece.trim();
+    if(!text)return piece;
+    const known=catalogueValue(text,language);
+    return known===undefined?piece:piece.replace(text,known);
+  }).join("");
+  return value.replace(trimmed,translated);
 }
 export function localizePage(language: Language, scope?: Element) {
   document.documentElement.lang = language === "pt" ? "pt-BR" : language;
@@ -346,3 +402,4 @@ export function observeLanguage(language: Language) {
   observer.observe(root, options);
   return () => observer.disconnect();
 }
+

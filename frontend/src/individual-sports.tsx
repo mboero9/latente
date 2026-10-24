@@ -1,4 +1,6 @@
+import { uiLocale } from "./ui-locale";
 import { useState } from "preact/hooks";
+import { SportNavLogo } from "./sport-nav-logo";
 import { HistoricFlag } from "./historic-flags";
 import {CompetitionRulesPanel} from "./competition-rules";
 import { INDIVIDUAL_SPORTS } from "./individual-sports-data";
@@ -8,10 +10,10 @@ import {
 } from "./individual-sports-model";
 import "./individual-sports.css";
 
-const dateLabel = (date: string) => new Date(date + "T12:00:00Z").toLocaleDateString("es-AR", {
+const dateLabel = (date: string) => new Date(date + "T12:00:00Z").toLocaleDateString(uiLocale(), {
   day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
 });
-const number = (value: number, decimals = 0) => new Intl.NumberFormat("es-AR", {
+const number = (value: number, decimals = 0) => new Intl.NumberFormat(uiLocale(), {
   minimumFractionDigits: decimals, maximumFractionDigits: decimals,
 }).format(value);
 function SourceLink({href,children}:{href:string;children:string}) {
@@ -44,7 +46,7 @@ function PlayerRanking({slug,query,sort}:{slug:IndividualSport;query:string;sort
         {rows.map(player=><article class="individual-mobile-row" key={player.id}>
           <span class="individual-rank">{player.rank}</span>
           <PlayerPortrait player={player}/>
-          <div class="individual-player-copy"><a href={player.profile} target="_blank" rel="noopener noreferrer">{player.name} ↗</a>
+          <div class="individual-player-copy"><a href={player.profile} target="_blank" rel="noopener noreferrer"><span data-no-translate>{player.name}</span> ↗</a>
             <PlayerCountry player={player}/><small>Anterior: {player.previous}</small></div>
           <div class="individual-player-metric"><strong>{metric(player)}</strong><small>{golf?"promedio OWGR":"puntos ATP"}</small>
             {golf&&<small>{player.events} torneos</small>}</div>
@@ -58,7 +60,7 @@ function PlayerRanking({slug,query,sort}:{slug:IndividualSport;query:string;sort
           <th scope="col">Anterior</th></tr></thead>
           <tbody>{rows.map(player=><tr key={player.id}><td>{player.rank}</td>
             <th scope="row"><a class="individual-player-link" href={player.profile} target="_blank" rel="noopener noreferrer">
-              <PlayerPortrait player={player}/><span>{player.name} ↗</span></a></th>
+              <PlayerPortrait player={player}/><span><span data-no-translate>{player.name}</span> ↗</span></a></th>
             <td><PlayerCountry player={player}/></td><td>{metric(player)}</td>
             {golf&&<><td>{number(player.points,2)}</td><td>{player.events}</td></>}
             <td>{player.previous}</td></tr>)}</tbody>
@@ -109,7 +111,7 @@ export function IndividualSportPage({slug}:{slug:IndividualSport}) {
     tab==="major"?golf?"Los cuatro majors":"Los cuatro Grand Slam":tab==="tour"?golf?"Circuito PGA TOUR":"Circuito ATP":"Calendario de torneos";
   return <section class="sport-landing individual-sport" aria-labelledby={`${slug}-heading`}>
     <div class="view-heading"><div><span class="eyebrow">LATENTE · DEPORTES</span>
-      <h1 id={`${slug}-heading`}><span aria-hidden="true">{data.icon}</span> {data.name}</h1>
+      <h1 class="sport-title-with-brand" id={`${slug}-heading`}><SportNavLogo slug={slug} fallback={data.icon}/> {data.name}</h1>
       <p>{golf?"Majors, circuito PGA TOUR y los 15 mejores del ranking mundial":"Grand Slam, circuito ATP y los 15 mejores del ranking"}</p>
     </div><label class="season-label" for={`${slug}-season`}>Temporada
       <select id={`${slug}-season`} value={data.season}><option value={data.season}>{data.season}</option></select>
@@ -165,3 +167,4 @@ export function IndividualSportPage({slug}:{slug:IndividualSport}) {
     </aside>
   </section>;
 }
+

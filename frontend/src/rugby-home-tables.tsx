@@ -46,7 +46,7 @@ function MiniRugbyTable({slug,title}:{slug:string;title:string}) {
         <table><thead><tr><th>#</th><th>Club</th><th>PJ</th><th>Pts</th></tr></thead><tbody>
           {rows.map((row,i)=><tr key={row.team}>
             <td>{row.rank??i+1}</td><th scope="row"><span class="sport-team-inline">
-              <TeamMark name={row.team} logo={row.logo} sport="rugby" teamId={row.team_id}/>{row.team}
+              <TeamMark name={row.team} logo={row.logo} sport="rugby" teamId={row.team_id}/><span data-no-translate>{row.team}</span>
             </span></th><td>{row.played??"—"}</td><td>{row.points??"—"}</td>
           </tr>)}
         </tbody></table></div>:

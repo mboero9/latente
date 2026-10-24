@@ -34,7 +34,8 @@ def test_standings_show_numeric_average_only_on_request_leagues():
     assert 'class="ascenso-promedios-quick-link"' in ui
     assert 'ascensoAverage==="d"' in ui
     assert 'Primera D · archivo hasta 2023' in ui
-    assert 'toLocaleString("es-AR"' in ui
+    assert 'toLocaleString(uiLocale()' in ui
+    assert 'import { uiLocale }' in ui
 
 
 def test_sidebar_and_table_link_responsive_styles_are_present():

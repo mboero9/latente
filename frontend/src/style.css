@@ -5403,3 +5403,7 @@
  .match-decision-note strong{color:var(--green);}
  .match-decision-note small{font-size:.7rem;color:var(--muted);}
 }
+
+
+/* Federation marks are hosted locally so CSP, hotlinks and external errors cannot hide them. */
+.sport-nav-logo--local{background:#fff;border-radius:5px;padding:3px;box-sizing:content-box;}

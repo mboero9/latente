@@ -68,7 +68,7 @@ function Pitch({ lineup, name }: { lineup: Lineup; name: string }) {
             const x = ((order + 1) / (mates + 1)) * 100;
             const y = 9 + ((position.row - 1) / 4) * 80;
             return <div class="pitch-player" key={player.id} style={{ left: `${x}%`, top: `${y}%` }}>
-              <b>{player.number ?? "•"}</b><small>{player.name}</small>
+              <b>{player.number ?? "•"}</b><small><span data-no-translate>{player.name}</span></small>
             </div>;
           })}
         </div>
@@ -76,13 +76,13 @@ function Pitch({ lineup, name }: { lineup: Lineup; name: string }) {
       <div class="match-squad">
         <strong>Once inicial</strong>
         {lineup.start.length ? lineup.start.map(p => (
-          <div key={p.id} class="squad-player"><span>{p.number ?? "—"}</span>{p.name}<small>{p.position || ""}</small></div>
+          <div key={p.id} class="squad-player"><span>{p.number ?? "—"}</span><span data-no-translate>{p.name}</span><small>{p.position || ""}</small></div>
         )) : <p>Once inicial todavía no disponible.</p>}
         {lineup.coach && <p>DT: {lineup.coach}</p>}
         {lineup.bench.length > 0 && <button class="lineup-toggle" onClick={() => setShowBench(!showBench)}>
           {showBench ? "Ocultar suplentes" : `Ver suplentes (${lineup.bench.length})`}
         </button>}
-        {showBench && lineup.bench.map(p => <div key={p.id} class="squad-player"><span>{p.number ?? "—"}</span>{p.name}</div>)}
+        {showBench && lineup.bench.map(p => <div key={p.id} class="squad-player"><span>{p.number ?? "—"}</span><span data-no-translate>{p.name}</span></div>)}
       </div>
     </div>
   );
@@ -116,7 +116,7 @@ export function MatchExtras({ id, teams, mode="full", stale=false }: {
           : noProviderDetail ? <p class="match-details-unavailable">El proveedor todavía no entregó detalles de goles para este partido. Puede deberse a cobertura limitada o a una sincronización pendiente.</p>
           : goals.length ? <div class="goal-authors">
           {[teams.home, teams.away].map(team => <div key={team.id} class="goal-team">
-            <strong>{team.name}</strong>
+            <strong><span data-no-translate>{team.name}</span></strong>
             {goals.filter(g => g.team_id === team.id).map((goal, index) => <div class="goal-author" key={index}>
               <span aria-hidden="true">⚽</span>
               <span>{goal.player || "Autor no informado"}</span>

@@ -115,7 +115,7 @@ export function HistoricalAssists(){
      <tbody>{board.data.map((player,i)=><tr key={player.name}>
        <td class="rank">{i+1}</td>
        <th scope="row"><span class="historic-scorer-name">
-         <HistoricPlayerPortrait name={player.name}/>{player.name}</span></th>
+         <HistoricPlayerPortrait name={player.name}/><span data-no-translate>{player.name}</span></span></th>
        <td><span class="historic-country-cell"><HistoricFlag country={player.country}/>{player.country}</span></td>
        <td class="points"><strong>{player.assists}</strong></td>
      </tr>)}</tbody></table>
@@ -125,7 +125,7 @@ export function HistoricalAssists(){
        <span class="historical-assist-rank">{i+1}</span>
        <HistoricPlayerPortrait name={player.name}/>
        <div class="historical-assist-player">
-         <strong>{player.name}</strong>
+         <strong><span data-no-translate>{player.name}</span></strong>
          <small><HistoricFlag country={player.country} compact/>{player.country}</small>
        </div>
        <span class="historical-assist-value">{player.assists}<small>asist.</small></span>

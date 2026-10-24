@@ -27,7 +27,7 @@ def test_bilingual_odds_and_major_sports_labels():
         if spanish != "Rugby":
             assert spanish in extra, spanish
             assert english in extra, english
-    assert 'import { EXTENDED_EN } from "./i18n-extended"' in base
+    assert 'import { EXTENDED_EN } from "./i18n-extended.ts"' in base
     assert "...EXTENDED_EN," in base
     assert "translateText(value:" in base
     assert '"title","aria-description","data-tooltip","alt"' in base
