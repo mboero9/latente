@@ -26,23 +26,34 @@ export function useApi<T>(path: string | null, interval = DISPLAY_REFRESH_MS) {
         // Railway may temporarily wake its API from sleep after nginx has
         // already served the SPA. Retry the *same* request for every visitor
         // (including crawlers), rather than showing a broken destination.
-        // Only transient 502/503/504 are retried; never hide permanent errors.
+        // Retry only temporary overload (429) or upstream outages (502/503/504).
+        // A 429 from our own nginx throttle is not a missing sports result.
         let response: Response | undefined;
         for (let attempt = 0; attempt < 4 && alive; attempt++) {
           response = await fetch(`${base}${path}`, {
             signal: controller.signal,
             headers: { Accept: "application/json" },
           });
-          if (![502, 503, 504].includes(response.status) || attempt === 3) break;
+          if (![429, 502, 503, 504].includes(response.status) || attempt === 3) break;
+          const retryAfter = response.headers.get("Retry-After");
+          const retryAfterSeconds = retryAfter === null ? NaN : Number(retryAfter);
+          const fallbackMs = response.status === 429
+            ? [1200, 2400, 4800][attempt] + Math.floor(Math.random() * 300)
+            : [1200, 2000, 3000][attempt];
+          const delayMs = Number.isFinite(retryAfterSeconds) && retryAfterSeconds >= 0
+            ? Math.min(8000, retryAfterSeconds * 1000)
+            : fallbackMs;
           await new Promise<void>(resolve =>
-            window.setTimeout(resolve, [1200, 2000, 3000][attempt]));
+            window.setTimeout(resolve, delayMs));
           if (controller.signal.aborted) return;
         }
         if (!response || !response.ok)
           throw new Error(
             response?.status === 404
               ? "No encontramos esos datos."
-              : "No pudimos conectar con los resultados.",
+              : response?.status === 429
+                ? "Hay muchas consultas simultáneas. Reintentá en unos segundos."
+                : "No pudimos conectar con los resultados.",
           );
         if (!response.headers.get("content-type")?.includes("application/json"))
           throw new Error("El servicio de resultados todavía no está disponible.");
