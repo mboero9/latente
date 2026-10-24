@@ -72,13 +72,16 @@ def rugby_dashboard(now=None, load=None, catalog=None):
             )))
             # Materialize inside session to avoid detached/expired rows.
             load = [(r.dataset, r.ref, r.data, aware(r.updated_at)) for r in rows]
+    from .rugby_api import BY_SLUG, catalog as rugby_catalog
     if catalog is None:
-        from .rugby_api import catalog as rugby_catalog
         catalog = rugby_catalog()
     league_ids = {str(c["league_id"]): c["slug"] for c in catalog
                   if isinstance(c, dict) and c.get("league_id") and c.get("slug")}
-    league_names = {c["slug"]: c.get("name") or c["slug"] for c in catalog
-                    if isinstance(c, dict) and c.get("slug")}
+    # Many competitions are sourced from ESPN without an API-Rugby catalogue.
+    # Preserve their human-readable names instead of showing raw slugs.
+    league_names = {slug: entry[0] for slug, entry in BY_SLUG.items()}
+    league_names.update({c["slug"]: c.get("name") or c["slug"] for c in catalog
+                         if isinstance(c, dict) and c.get("slug")})
     earliest, latest = now - timedelta(days=14), now + timedelta(days=42)
     fixtures = {}
     tables = {}
