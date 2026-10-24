@@ -181,3 +181,14 @@
 .f1-live-mini-result-time small{font-size:.53rem;color:#a0c2dc;text-align:right;overflow-wrap:anywhere;line-height:1.3;}
 .f1-live-mini-official-results{display:inline-block;border:1px solid #47749a;border-radius:8px;
   background:#1e3c56;padding:7px 9px;margin-right:10px;font-size:.7rem;font-weight:750;}
+
+.f1-live-mini-table[data-positions-only] .f1-live-mini-row,
+.f1-live-mini-table[data-positions-only] .f1-live-mini-labels,
+.f1-live-mini-results[data-positions-only] .f1-live-mini-result-row,
+.f1-live-mini-results[data-positions-only] .f1-live-mini-result-labels{grid-template-columns:24px minmax(0,1fr)}
+.f1-live-mini-table[data-positions-only] .f1-live-mini-tyre,
+.f1-live-mini-table[data-positions-only] .f1-live-mini-pits,
+.f1-live-mini-table[data-positions-only] .f1-live-mini-gap,
+.f1-live-mini-table[data-positions-only] .f1-live-mini-labels>span:nth-child(n+3),
+.f1-live-mini-results[data-positions-only] .f1-live-mini-result-time,
+.f1-live-mini-results[data-positions-only] .f1-live-mini-result-labels>span:nth-child(n+3){display:none}

@@ -22,18 +22,19 @@ type F1Weekend = {
 type CompletedRow = {rank:number;driver:string;number:string;team:string;
   q1:string|null;q2:string|null;q3:string|null;time:string;};
 type CompletedResults = {available:boolean;authorized:boolean;kind:"qualifying"|"race"|null;
-  rows:CompletedRow[];provider?:string;official_url:string;stale?:boolean;};
+  rows:CompletedRow[];provider?:string;official_url:string;stale?:boolean;positions_only?:boolean;};
 type F1LiveResponse = {
   active:boolean;configured:boolean;session?:string;state?:string;
   drivers:F1LiveDriver[];total_laps?:number|null;
   updated_at?:string;provider?:string;weekend?:F1Weekend|null;
-  reason_code?:string;
+  reason_code?:string;positions_only?:boolean;event?:string;
   completed?:CompletedResults|null;
 };
 const lang=()=>uiLocale().startsWith("pt")?"pt":uiLocale().startsWith("en")?"en":"es";
 const content={
   es:{live:"EN VIVO",interrupted:"INTERRUMPIDA",schedule:"HORARIO OFICIAL",
-    published:"RESULTADOS PUBLICADOS",publishedTitle:"Resultados",unofficial:"Resultados de Jolpica, no tiempos en vivo.",
+    published:"RESULTADOS PUBLICADOS",publishedTitle:"Resultados",unofficial:"Resultados de la sesión, publicados por el proveedor.",
+    positionsOnly:"Posiciones actualizadas. Tiempos de vuelta pendientes del proveedor.",
     officialResults:"Ver resultados oficiales F1",stale:"Datos anteriores conservados durante una interrupción.",
     position:"Posiciones",driver:"Piloto",tyre:"Neum.",pits:"Boxes",gap:"Diferencia",
     last:"Últ.",fast:"Mejor",full:"Ver todos",less:"Ver menos",pit:"EN BOXES",
@@ -49,7 +50,8 @@ const content={
     timing:"Posiciones y tiempos según la actualización del proveedor.",
     calendar:"Calendario oficial"},
   en:{live:"LIVE",interrupted:"INTERRUPTED",schedule:"OFFICIAL SCHEDULE",
-    published:"RESULTS PUBLISHED",publishedTitle:"Results",unofficial:"Jolpica results, not live timing.",
+    published:"RESULTS PUBLISHED",publishedTitle:"Results",unofficial:"Session results published by the provider.",
+    positionsOnly:"Updated positions. Lap times are pending from the provider.",
     officialResults:"Official F1 results",stale:"Previous data retained during provider outage.",
     position:"Running order",driver:"Driver",tyre:"Tyre",pits:"Pits",gap:"Gap",
     last:"Last",fast:"Best",full:"Show all",less:"Show less",pit:"IN PIT",
@@ -65,7 +67,8 @@ const content={
     timing:"Positions and timing follow the provider's updates.",
     calendar:"Official timetable"},
   pt:{live:"AO VIVO",interrupted:"INTERROMPIDA",schedule:"HORÁRIO OFICIAL",
-    published:"RESULTADOS PUBLICADOS",publishedTitle:"Resultados",unofficial:"Resultados da Jolpica, não tempos ao vivo.",
+    published:"RESULTADOS PUBLICADOS",publishedTitle:"Resultados",unofficial:"Resultados da sessão publicados pelo provedor.",
+    positionsOnly:"Posições atualizadas. Tempos de volta pendentes do provedor.",
     officialResults:"Resultados oficiais F1",stale:"Dados anteriores mantidos durante uma interrupção.",
     position:"Posições",driver:"Piloto",tyre:"Pneu",pits:"Boxes",gap:"Diferença",
     last:"Últ.",fast:"Melhor",full:"Ver todos",less:"Ver menos",pit:"NOS BOXES",
@@ -123,7 +126,10 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
   const planned=weekend?.session;
   const kind=verified?(actualKind(data?.session)||planned?.kind||"race"):(planned?.kind||"race");
   const displayName=verified&&data?.session
-    ? data.session
+    ? actualKind(data.session)==="qualifying"?t.qualifying:
+      actualKind(data.session)==="race"?t.race:
+      actualKind(data.session)==="practice"?`${t.practice} ${data.session.match(/\d/)?.[0]||""}`.trim():data.session
+    : published?(completed?.kind==="qualifying"?t.qualifying:t.race)
     : planned?sessionName(planned,t):"F1";
   const rows=verified?(all?data!.drivers:data!.drivers.slice(0,compact?8:22)):[];
   const completedRows=published?(all?completed!.rows:completed!.rows.slice(0,compact?8:22)):[];
@@ -146,7 +152,7 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
             published?t.published:t.schedule}
         </span>
         <h2>{displayName}</h2>
-        {weekend&&<small data-no-translate>{weekend.event}</small>}
+        {(data?.event||weekend)&&<small data-no-translate>{data?.event||weekend?.event}</small>}
         {planned&&<small class="f1-live-mini-date">{argentinaTime(planned.start_at,true)}–{argentinaTime(planned.end_at)} ARG</small>}
       </div>
       <a class="f1-live-mini-link" href="#/sport/f1" aria-label="Abrir Fórmula 1">↗</a>
@@ -156,7 +162,7 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
       <span>{unavailable}</span>
       {!data?.configured&&<small>{t.awaiting}</small>}
     </div>}
-    {verified&&<div class="f1-live-mini-table" role="region" aria-label={t.position}>
+    {verified&&<div class="f1-live-mini-table" data-positions-only={data?.positions_only||undefined} role="region" aria-label={t.position}>
       <div class="f1-live-mini-labels" aria-hidden="true">
         <span>#</span><span>{t.driver}</span><span>{t.tyre}</span><span>{t.pits}</span><span>{kind==="race"?t.gap:t.fast}</span>
       </div>
@@ -187,7 +193,8 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
         </div>
       </div>)}
     </div>}
-    {published&&<div class="f1-live-mini-results" role="region" aria-label={t.publishedTitle}>
+    {verified&&data?.positions_only&&<small class="f1-live-mini-foot">{t.positionsOnly}</small>}
+    {published&&<div class="f1-live-mini-results" data-positions-only={completed?.positions_only||undefined} role="region" aria-label={t.publishedTitle}>
       <h3>{t.publishedTitle} · {completed!.kind==="qualifying"?t.qualifying:t.race}</h3>
       <div class="f1-live-mini-result-labels" aria-hidden="true">
         <span>#</span><span>{t.driver}</span><span>{completed!.kind==="qualifying"?"Q1 / Q2 / Q3":t.gap}</span>
@@ -202,7 +209,7 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
             <small>Q1 {row.q1||"—"} · Q2 {row.q2||"—"} · Q3 {row.q3||"—"}</small>}
         </div>
       </div>)}
-      <small class="f1-live-mini-foot">{t.unofficial} · Jolpica F1</small>
+      <small class="f1-live-mini-foot">{t.unofficial} · {completed?.provider||"F1"}</small>
       {completed!.stale&&<small class="f1-live-mini-foot">{t.stale}</small>}
     </div>}
     {canExpand&&<button class="f1-live-mini-toggle" type="button" aria-expanded={all}

@@ -1311,15 +1311,21 @@ def f1_driver_media_archive(season: int | None = Query(None, ge=1950, le=2100)):
 
 @app.get("/api/f1/live-timing")
 def f1_live_timing_endpoint():
-    """Cached licensed live classification; no free-data commercial redistribution."""
+    """Cached provider-confirmed F1 session order and optional detailed timing."""
     from .f1_live_timing import f1_live_timing
     from .f1_session_schedule import austin_weekend
     from .f1_completed_results import completed_f1_results
+    from .f1_espn import espn_f1_timing
     # The public timetable and official-results hyperlink work without licenses.
     # The completed results fallback only contacts Jolpica after commercial approval.
     live = f1_live_timing()
-    completed = (None if live.get("active") and live.get("drivers")
-                 else completed_f1_results())
+    if not (live.get("active") and live.get("drivers")):
+        fallback = espn_f1_timing()
+        if fallback.get("active") or (fallback.get("completed") or {}).get("available"):
+            live = fallback
+    completed = live.pop("completed", None)
+    if completed is None and not (live.get("active") and live.get("drivers")):
+        completed = completed_f1_results()
     return {"data": {**live, "weekend": austin_weekend(),
                      "completed": completed},
             "meta": meta([], source="f1_timing_optional_and_results_authorized")}
@@ -1532,4 +1538,5 @@ def rugby_reference_feed(competition: str, season: int | None = Query(None, ge=2
     except ValueError:
         raise HTTPException(422, "Competición o temporada inválida")
     return {"data": data, "meta": meta([], coverage=data.get("available", False))}
+
 
