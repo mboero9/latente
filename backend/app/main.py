@@ -796,6 +796,15 @@ def sport_verified_league(sport:str,league_id:int=Query(...,gt=0),
             coverage=data["data_available"],partial=True)}
 
 
+@app.get("/api/rugby/dashboard")
+def rugby_dashboard_summary():
+    """Snapshot-only near-future rugby across competitions, without provider calls."""
+    from .rugby_dashboard import rugby_dashboard
+    data = rugby_dashboard()
+    return {"data": data, "meta": meta([], coverage=data["available"],
+                                       source="rugby_postgresql_aggregated")}
+
+
 @app.get("/api/sports/{sport}/overview")
 def sport_overview(sport: str):
     """Calendario de 15 días desde PostgreSQL, sin consultas por visitante."""
