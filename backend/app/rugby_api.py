@@ -641,3 +641,87 @@ def sync_sportsdb_once(max_leagues=2, fetch=None):
             result["unavailable"].append(slug)
         _write("tsdb_diagnostic",ref,[{"attempted":True}],1)
     return result
+
+
+
+# Faster near-term scores without repeatedly crawling a full calendar year.
+# ESPN coverage is unofficial and can disappear; only real responses are saved.
+ESPN_FAST_PRIORITY = ("premiership", "top-14", "urc", "championship",
+                      "urba", "six-nations", "super-rugby", "champions",
+                      "test-matches", "mlr")
+
+
+def sync_espn_active_once(max_leagues=1, fetch=None, now=None):
+    """Refresh one near-term rugby league per worker rotation (no user API calls).
+
+    Live-week competitions may be retried every 15m; others get a 3h
+    cooldown. This supplements, never replaces, the verified season backfill.
+    """
+    from datetime import timedelta
+    import httpx
+    from .espn_scores import ESPN_SITE, RUGBY_LEAGUES, normalize_games
+    from .public_sports import _get
+    now = now or utcnow()
+    if fetch is None:
+        def fetch(slug, first, last):
+            label, ident = RUGBY_LEAGUES[slug]
+            raw = _get(f"{ESPN_SITE}/rugby/{ident}/scoreboard", {
+                "dates": first.strftime("%Y%m%d") + "-" + last.strftime("%Y%m%d"),
+                "limit": 250,
+            })
+            return normalize_games(raw, label)
+    year = now.year
+    candidates = []
+    for slug in ESPN_FAST_PRIORITY:
+        ref = f"{slug}:{year}"
+        last = _snapshot("espn_fast_probe", ref)
+        games = _snapshot("espn_games", ref)
+        nearest = any(
+            isinstance(g,dict) and not g.get("completed") and
+            (when := _game_dt(g.get("date"))) is not None and
+            now-timedelta(hours=3) <= when <= now+timedelta(days=3)
+            for g in (games.data if games else [])
+        )
+        cooldown = timedelta(minutes=15) if nearest else timedelta(hours=3)
+        if _fresh(last, cooldown):
+            continue
+        age = aware(last.updated_at) if last else datetime(2000,1,1,tzinfo=timezone.utc)
+        candidates.append((0 if nearest else 1, age, slug))
+    report = {"attempted":[], "updated":[], "unavailable":[]}
+    for _,_,slug in sorted(candidates)[:max_leagues]:
+        ref = f"{slug}:{year}"
+        report["attempted"].append(slug)
+        try:
+            # Scan a short genuine range; do not create fixtures for empty dates.
+            items = fetch(slug, (now-timedelta(days=1)).date(),
+                          (now+timedelta(days=14)).date())
+            if not isinstance(items, list):
+                raise ValueError("Invalid ESPN scoreboard")
+            clean = [v for v in items if isinstance(v,dict) and
+                     v.get("home") and v.get("away") and v.get("date") and v.get("id")]
+            if clean:
+                old = _snapshot("espn_games",ref)
+                merged = {str(g["id"]):g for g in (old.data if old else [])
+                          if isinstance(g,dict) and g.get("id")}
+                for game in clean:
+                    key = str(game["id"])
+                    if key not in merged or game.get("completed") or not merged[key].get("completed"):
+                        merged[key] = game
+                # Past season matches remain available without repeated calls.
+                _write("espn_games",ref,sorted(merged.values(),key=lambda g:g.get("date") or "")[-650:],
+                       len(merged),"ESPN nearby scoreboard & full-year archive")
+                report["updated"].append(slug)
+            else:
+                report["unavailable"].append(slug)
+        except (httpx.HTTPError,ValueError,TypeError,KeyError,OSError):
+            report["unavailable"].append(slug)
+        _write("espn_fast_probe",ref,[{"checked":True}],1)
+    return report
+
+
+def _game_dt(value):
+    try:
+        value = datetime.fromisoformat(str(value or "").replace("Z","+00:00"))
+        return value if value.tzinfo is not None else value.replace(tzinfo=timezone.utc)
+    except (TypeError,ValueError):
+        return None
