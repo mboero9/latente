@@ -11,8 +11,8 @@ import { InternationalHistoricGoals, ImportedLeagueScorers } from "./historical-
 import { useApi } from "./api";
 import { HistoricFlag } from "./historic-flags";
 import { HistoricClubCrest, HistoricPlayerPortrait } from "./historic-media";
-import historicalEvents from "./historical-verified-events.json";
-type HistoricScorer = {name:string;country:string;flag:string;goals:number;club:string;teamId?:number;playerId?:number;asOf:string;source?:string};
+import { useCareerTotals } from "./career-goal-totals";
+type HistoricScorer = {name:string;country:string;flag:string;goals:number;club:string;teamId?:number;playerId?:number;asOf:string;source?:string;disputedNote?:string;disputedSource?:string};
 const rows: HistoricScorer[] = [
   { name: "Cristiano Ronaldo", country: "Portugal", flag: "🇵🇹", goals: 981, club: "Al Nassr (2026)", teamId: 2939, playerId: 874, asOf: "12/10/2026", source: "https://messivsronaldo17.com/" },
   { name: "Lionel Messi", country: "Argentina", flag: "🇦🇷", goals: 936, club: "Inter Miami CF (actual, 2026)", teamId: 9568, playerId: 154, asOf: "17/10/2026", source: "https://as.com/us/futbol/lionel-messi-firma-un-doblete-y-guia-la-victoria-del-inter-miami-ante-atlanta-united-f202610-n/" },
@@ -26,25 +26,13 @@ const rows: HistoricScorer[] = [
   { name: "Abe Lenstra", country: "Países Bajos", flag: "🇳🇱", goals: 624, club: "SC Heerenveen (histórico)", asOf: "31/03/2023" },
   { name: "Eusébio", country: "Portugal", flag: "🇵🇹", goals: 619, club: "Benfica (histórico)", teamId: 211, asOf: "31/03/2023" },
 ];
-type MessiReport={career_best_known:number|null};
-function useVerifiedWorldRows(){
-  const {result}=useApi<MessiReport>("/api/players/messi/goals?season=2026",60000);
-  const seen=new Set<string>();
-  return rows.map(r=>{
-    const events=historicalEvents.events.filter(event=>{
-      if(event.player!==r.name||seen.has(event.event_id))return false;
-      seen.add(event.event_id);
-      // Do not count events dated before the documented career baseline.
-      const [day,month,year]=r.asOf.split("/");
-      return event.date > `${year}-${month}-${day}`
-        && Number.isInteger(event.goals) && event.goals>0;
-    });
-    const verified=events.reduce((sum,event)=>sum+event.goals,0);
-    const last=events.at(-1);
-    const dated=last?.date.split("-").reverse().join("/")||r.asOf;
-    const updated={...r,goals:r.goals+verified,asOf:dated,source:last?.official_source||r.source};
-    return r.name==="Lionel Messi"&&result?.data?.career_best_known!=null
-      ? {...updated,goals:Math.max(updated.goals,result.data.career_best_known)} : updated;
+/** One selector for the homepage teaser and the complete scorers table. */
+function useVerifiedWorldRows(): HistoricScorer[] {
+  const totals = useCareerTotals();
+  return rows.map(row => {
+    const id = row.name === "Lionel Messi" ? "messi"
+      : row.name === "Cristiano Ronaldo" ? "cristiano" : null;
+    return id ? {...row, ...totals[id]} : row;
   });
 }
 function ReferenceBadge({ name, playerId, country }: {
@@ -60,11 +48,13 @@ export function WorldScorersTeaser() {
   return <section class="panel world-scorers-teaser">
     <span class="eyebrow">ARCHIVO DEL FÚTBOL</span>
     <h2>Goleadores históricos del mundo</h2>
-    <p class="updated">Messi: al menos {liveRows.find(p=>p.name==="Lionel Messi")?.goals} goles (corte 17/10/2026 o dato posterior verificado); Ronaldo: {liveRows.find(p=>p.name==="Cristiano Ronaldo")?.goals} goles al {liveRows.find(p=>p.name==="Cristiano Ronaldo")?.asOf}. Otros registros: IFFHS.</p>
+    <p class="updated">Messi: {liveRows.find(p=>p.name==="Lionel Messi")?.goals} goles al {liveRows.find(p=>p.name==="Lionel Messi")?.asOf}; Ronaldo: {liveRows.find(p=>p.name==="Cristiano Ronaldo")?.goals} al {liveRows.find(p=>p.name==="Cristiano Ronaldo")?.asOf} (criterio de la liga saudí). Otros registros: IFFHS.</p>
     {liveRows.slice(0,2).map((p,i)=><div class="world-scorer-line" key={p.name}>
       <span>{i+1}.</span><ReferenceBadge name={p.name} playerId={p.playerId} country={p.country} />
       <strong><span data-no-translate>{p.name}</span></strong><span class="world-scorer-count">{p.goals}</span>
     </div>)}
+    {liveRows.find(p=>p.name==="Cristiano Ronaldo")?.disputedNote&&
+     <small class="coverage-notice">{liveRows.find(p=>p.name==="Cristiano Ronaldo")?.disputedNote}</small>}
     <a class="world-scorer-link" href="#/world-scorers">Ver goleadores y copas internacionales →</a>
   </section>;
 }
@@ -74,10 +64,12 @@ export function WorldScorersSection() {
   const {result: crestResult}=useApi<Record<string,number>>("/api/history/club-crests",0);
   const logos=crestResult?.data || {};
   const ronaldo=liveRows.find(p=>p.name==="Cristiano Ronaldo");
+  const messi=liveRows.find(p=>p.name==="Lionel Messi");
   return <section class="world-scorers-section" id="goleadores-historicos">
 
     <div class="view-heading"><div><span class="eyebrow">ARCHIVO DEPORTIVO · GOLES Y COPAS</span><h2>Goleadores históricos del mundo</h2></div></div>
-    <p class="coverage-notice">Goles oficiales de carrera, clubes y selección mayor. Ronaldo tiene corte al <strong>{ronaldo?.asOf||"12/10/2026"}</strong>; Messi, al menos 936 goles confirmados al <strong>17 de octubre de 2026</strong>, más goles MLS posteriores verificados cuando estén importados; para los demás jugadores retirados se conserva el registro IFFHS histórico del 31 de marzo de 2023. Las cifras son una fotografía fechada, no un marcador en vivo, y pueden variar por el criterio estadístico. Clubes mostrados: los actuales de Messi y Ronaldo; los de los demás jugadores son de referencia histórica.</p>
+    <p class="coverage-notice">Goles oficiales de carrera, clubes y selección mayor. Ronaldo tiene corte al <strong>{ronaldo?.asOf}</strong>; Messi, al <strong>{messi?.asOf}</strong>; ambas cifras se actualizan desde el mismo recuento verificado utilizado en las tarjetas de leyendas. para los demás jugadores retirados se conserva el registro IFFHS histórico del 31 de marzo de 2023. Las cifras son una fotografía fechada, no un marcador en vivo, y pueden variar por el criterio estadístico. Clubes mostrados: los actuales de Messi y Ronaldo; los de los demás jugadores son de referencia histórica.</p>
+    {ronaldo?.disputedNote&&<p class="coverage-notice">{ronaldo.disputedNote} <a href={ronaldo.source} target="_blank" rel="noopener noreferrer">Saudi Pro League ↗</a> · <a href={ronaldo.disputedSource} target="_blank" rel="noopener noreferrer">Opta ↗</a></p>}
     <div class="panel table-scroll">
       <table class="scorers-table"><thead><tr><th>#</th><th>Jugador</th><th>País</th><th>Club mostrado</th><th>Goles oficiales</th><th>Actualizado</th></tr></thead>
       <tbody>{liveRows.map((p,i)=><tr key={p.name}>
