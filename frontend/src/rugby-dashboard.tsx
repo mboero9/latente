@@ -59,13 +59,13 @@ export function RugbyDashboardPanel(){
   {data?.upcoming?.length?<><h3>Próximos partidos ({data.coverage?.with_upcoming??data.upcoming.length})</h3>
     <div class="rugby-dashboard-grid">{data.upcoming.slice(0,12).map(g=><Fixture key={g.id+g.competition} game={g}/>)}</div>
   </>:<p class="rugby-dashboard-note">Sin próximos partidos importados: la cobertura de cada liga depende del proveedor.</p>}
-  {data?.recent?.length>0&&<details class="rugby-dashboard-details">
+  {(data?.recent?.length||0)>0&&<details class="rugby-dashboard-details">
     <summary>Últimos resultados</summary>
-    <div class="rugby-dashboard-grid">{data.recent.slice(0,8).map(g=><Fixture key={g.id+g.competition} game={g}/>)}</div>
+    <div class="rugby-dashboard-grid">{(data?.recent||[]).slice(0,8).map(g=><Fixture key={g.id+g.competition} game={g}/>)}</div>
   </details>}
-  {data?.tables?.length>0&&<details class="rugby-dashboard-details" open>
-    <summary>Tablas oficiales disponibles ({data.tables.length})</summary>
-    <div class="rugby-dashboard-tables">{data.tables.slice(0,6).map(table=>
+  {(data?.tables?.length||0)>0&&<details class="rugby-dashboard-details" open>
+    <summary>Tablas oficiales disponibles ({data?.tables?.length||0})</summary>
+    <div class="rugby-dashboard-tables">{(data?.tables||[]).slice(0,6).map(table=>
       <div class="rugby-dashboard-table" key={table.competition+table.season}>
        <h4>{table.name} · {table.season}</h4>
        <div class="table-scroll"><table><thead><tr><th>Pos.</th><th>Equipo</th><th>PJ</th><th>Pts.</th></tr></thead>
