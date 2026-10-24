@@ -23,6 +23,7 @@ import { MatchHighlightsLink } from "./match-highlights-link";
 import { LiveRecentForm, type LiveTeamForm } from "./live-form";
 import { LiveBookmakers } from "./live-bookmakers";
 import { PenaltyIncidentLine, type PenaltySnapshot } from "./penalty-incidents";
+import { LiveIncidentStrip, type LiveIncidentSnapshot } from "./live-incidents";
 import { verifiedShootout } from "./penalty-score";
 import {CompetitionRulesPanel,MatchDecisionNote} from "./competition-rules";
 import { readBettingAudience, type BettingAudience } from "./betting-audience";
@@ -563,7 +564,7 @@ function selectSpotlight(liveMatches: Match[], upcoming: Match[] = []): Match | 
   )[0];
 }
 
-function Focus({ match: m, tz }: { match: Match; tz: string }) {
+function Focus({ match: m, tz, incidents }: { match: Match; tz: string; incidents?: LiveIncidentSnapshot }) {
   const shootout = verifiedShootout(m);
   return (
     <article class="focus-card">
@@ -588,6 +589,7 @@ function Focus({ match: m, tz }: { match: Match; tz: string }) {
         </div>
       </div>
       {shootout && <p class="focus-penalties">Tanda de penales · {shootout.home}–{shootout.away}</p>}
+      {LIVE.has(m.status) && <LiveIncidentStrip match={m} snapshot={incidents} compact />}
       <div class="focus-footer">
         <span>{LIVE.has(m.status) ? (labels[m.status] || `${m.elapsed ?? "—"} minutos`) : `Comienza ${shortDate(m.kickoff, tz)} · ${hour(m.kickoff, tz)}`}</span>
         <a href={link(`/match/${m.id}`)}>Ver partido</a>
@@ -597,7 +599,7 @@ function Focus({ match: m, tz }: { match: Match; tz: string }) {
 }
 
 function MatchListing({
-  match: m, tz, odds, form, featured = false, audience, geoCountry, penalties,
+  match: m, tz, odds, form, featured = false, audience, geoCountry, penalties, incidents,
 }: {
   match: Match;
   tz: string;
@@ -607,6 +609,7 @@ function MatchListing({
   audience?: BettingAudience|null;
   geoCountry?: string|null;
   penalties?: PenaltySnapshot;
+  incidents?: LiveIncidentSnapshot;
 }) {
   const active = LIVE.has(m.status);
   const shootout = verifiedShootout(m);
@@ -622,6 +625,8 @@ function MatchListing({
       Tanda de penales: {shootout.home}–{shootout.away}
     </a>}
     {active && penalties?.penalties?.length ? <PenaltyIncidentLine match={m} snapshot={penalties} /> : null}
+    {(active || ["FT", "AET", "PEN"].includes(m.status)) &&
+      <LiveIncidentStrip match={m} snapshot={incidents} compact />}
     <MatchHighlightsLink match={m} />
     {active && <LiveOddsMini fixtureId={m.id} home={m.home.name}
       away={m.away.name} entry={odds}
@@ -713,13 +718,25 @@ function FixturesView({
   const {result: liveOdds} = useApi<LiveOddsSummary[]>("/api/odds/live", 60000);
   const {result: liveForms} = useApi<LiveTeamForm[]>("/api/fixtures/live/form", 60000);
   const {result: livePenalties} = useApi<PenaltySnapshot[]>("/api/fixtures/live/incidents", 30000);
+  // Reuse the stored incident snapshots for current and final matches.
+  // One bounded DB batch, not an API-Football request for each visitor/match.
+  const focusIncidentMatch = selectSpotlight(
+    focusCandidates?.data?.live || (result?.data || []).filter(m=>LIVE.has(m.status)),
+    focusCandidates?.data?.upcoming || []);
+  const incidentMatchIds = [...new Set([
+    ...(result?.data || []).map(m=>m.id),
+    ...(focusIncidentMatch ? [focusIncidentMatch.id] : []),
+    ...(focusCandidates?.data?.live || [])
+      .filter(m=>LIVE.has(m.status) && !m.stale).slice(0,12).map(m=>m.id),
+  ])].slice(0,350).sort((a,b)=>a-b);
+  const {result:matchdayIncidents} = useApi<LiveIncidentSnapshot[]>(
+    incidentMatchIds.length ? `/api/fixtures/incidents?ids=${incidentMatchIds.join(",")}` : null, 30000);
+  const incidentsByFixture = new Map((matchdayIncidents?.data || []).map(row=>[row.fixture_id,row]));
   const penaltiesByFixture = new Map((livePenalties?.data || []).map(row=>[row.fixture_id,row]));
   const oddsByFixture = new Map((liveOdds?.data || []).map(row => [row.fixture_id, row]));
   const formByFixture = new Map((liveForms?.data || []).map(row => [row.fixture_id, row]));
   const matches = result?.data || [],
-    inPlay = matches.filter((m) => LIVE.has(m.status)),
-    spotlight = selectSpotlight(focusCandidates?.data?.live || inPlay,
-      focusCandidates?.data?.upcoming || []),
+    spotlight = focusIncidentMatch,
     interMiamiFocus = spotlight && isInterMiamiMatch(spotlight) ? spotlight : undefined,
     // Este orden es editorial (torneos y popularidad aproximada), no
     // una estimación de ventas ni una medición de audiencia.
@@ -814,6 +831,7 @@ function FixturesView({
                 match={m} tz={tz} featured odds={oddsByFixture.get(m.id)}
                 form={formByFixture.get(m.id)}
                 penalties={penaltiesByFixture.get(m.id)}
+                incidents={incidentsByFixture.get(m.id)}
                 audience={audience} geoCountry={visitor?.data?.country} />)}
             </div>
           </section>}
@@ -864,6 +882,7 @@ function FixturesView({
                   odds={oddsByFixture.get(m.id)}
                   form={formByFixture.get(m.id)}
                   penalties={penaltiesByFixture.get(m.id)}
+                  incidents={incidentsByFixture.get(m.id)}
                   audience={audience} geoCountry={visitor?.data?.country} />)}
             </article>
           ))}
@@ -888,7 +907,7 @@ function FixturesView({
           <Updated meta={result?.meta} />
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
-          {spotlight && <Focus match={spotlight} tz={tz} />}
+          {spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}
           {league && <MiniTable league={league} />}
           {!league && <AdPlacement placement="side" />}
           {!league && <a class="f1-home-feature panel" href={link("/sport/f1")}
