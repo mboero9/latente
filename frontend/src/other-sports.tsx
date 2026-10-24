@@ -8,6 +8,7 @@ import { WatchGuide } from "./watch-guide";
 import { RugbyCompetitions } from "./rugby-competitions";
 import { ReferenceSportPage } from "./reference-sports";
 import { IndividualSportPage } from "./individual-sports";
+import { SportNavLogo } from "./sport-nav-logo";
 import { RugbyHub } from "./rugby-hub";
 import { TeamMark } from "./team-mark";
 import { MotoGPPage } from "./motogp-page";
@@ -63,7 +64,7 @@ export function SportPage({ slug }: { slug: string }) {
   const {result, loading, error, retry} = useApi<{
     matches: OtherGame[]; dates_checked: string[]; snapshot_count: number;
     period: {from:string;to:string};
-  }>(sport && !["f1", "nba", "cricket", "mlb", "nhl", "nfl", "wnba", "tennis", "golf"].includes(slug) ? `/api/sports/${sport.slug}/overview` : null, 120000);
+  }>(sport && !["motogp", "badminton", "f1", "nba", "cricket", "mlb", "nhl", "nfl", "wnba", "tennis", "golf"].includes(slug) ? `/api/sports/${sport.slug}/overview` : null, 120000);
   const all = result?.data.matches || [];
   // Only imported fixtures, scoped to the explicitly chosen country/league.
   // A federation link alone never becomes a fake schedule or league table.
@@ -133,7 +134,7 @@ export function SportPage({ slug }: { slug: string }) {
   if (["f1", "nba", "wnba", "mlb", "nhl", "nfl", "cricket"].includes(slug)) return <ReferenceSportPage slug={slug} />;
   return <section class="sport-landing">
     <div class="view-heading"><div><span class="eyebrow">LATENTE · DEPORTES</span>
-      <h1>{sport.emoji} {sport.name}</h1>
+      <h1 class="sport-title-with-brand"><SportNavLogo slug={slug} fallback={sport.emoji}/> {sport.name}</h1>
       <p>Partidos, equipos y resultados recientes con información real del proveedor. Elegí una liga argentina o internacional en los filtros.</p></div></div>
     <CompetitionRulesPanel sport={slug} format="league"/>
     {multiCountry && slug !== "basketball" && countryExplorer}
@@ -274,7 +275,7 @@ export function HistoryPage({ league }: { league: League }) {
              <th>#</th><th>Club</th><th>PJ</th><th>G</th><th>E</th><th>P</th>
              <th>GF</th><th>GC</th></tr></thead>
              <tbody>{records.clubs.slice(0,15).map((club,i)=><tr key={club.team_id}>
-               <td>{i+1}</td><th scope="row">{club.team}</th>
+               <td>{i+1}</td><th scope="row"><span data-no-translate>{club.team}</span></th>
                <td>{club.played}</td><td><strong>{club.wins}</strong></td>
                <td>{club.draws}</td><td>{club.losses}</td>
                <td>{club.goals_for}</td><td>{club.goals_against}</td>
@@ -301,7 +302,7 @@ export function HistoryPage({ league }: { league: League }) {
             <th>#</th><th>Jugador</th><th>Goles registrados</th><th>Temporadas</th>
           </tr></thead><tbody>{records.scorers.slice(0,15).map((player,i)=>
             <tr key={player.player_id}><td>{i+1}</td>
-              <th scope="row">{player.name}</th><td><strong>{player.goals}</strong></td>
+              <th scope="row"><span data-no-translate>{player.name}</span></th><td><strong>{player.goals}</strong></td>
               <td>{player.seasons_recorded}</td></tr>)}</tbody></table>
         </div>
       </>:<p class="match-details-unavailable">Aún no se importaron
@@ -318,7 +319,7 @@ export function HistoryPage({ league }: { league: League }) {
             <p><strong>{row.matches_loaded}</strong> partidos finalizados guardados</p>
             {row.official_leader&&<p>Primer puesto en
               {row.official_leader.group?" "+row.official_leader.group:" la tabla"}:
-              {" "}<strong>{row.official_leader.team.name}</strong>
+              {" "}<strong><span data-no-translate>{row.official_leader.team.name}</span></strong>
               <small> (no implica título de campeón)</small></p>}
             {row.leading_scorer&&<p>Máximo goleador registrado:
               {" "}<strong>{row.leading_scorer.name}</strong>
@@ -332,3 +333,4 @@ export function HistoryPage({ league }: { league: League }) {
     </article>
   </section>;
 }
+

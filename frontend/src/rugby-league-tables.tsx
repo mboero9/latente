@@ -1,3 +1,4 @@
+import { uiLocale } from "./ui-locale";
 import { useState } from "preact/hooks";
 import { useApi } from "./api";
 import { TeamMark } from "./team-mark";
@@ -34,13 +35,13 @@ function LeagueTable({comp}:{comp:Comp}) {
       </tr></thead><tbody>
       {rows.map((r,i)=><tr key={String(r.team_id||r.team)}>
        <td>{r.rank??i+1}</td>
-       <th scope="row"><span class="sport-team-inline"><TeamMark name={r.team} logo={r.logo} sport="rugby" teamId={r.team_id}/>{r.team}</span></th>
+       <th scope="row"><span class="sport-team-inline"><TeamMark name={r.team} logo={r.logo} sport="rugby" teamId={r.team_id}/><span data-no-translate>{r.team}</span></span></th>
        <td>{r.played??"—"}</td><td>{r.won??"—"}</td><td>{r.drawn??"—"}</td><td>{r.lost??"—"}</td>
        <td>{r.bonus??"—"}</td><td><strong>{r.points??"—"}</strong></td>
       </tr>)}
       </tbody></table></div>:
      <p class="coverage-notice">Tabla oficial pendiente de sincronización. No se calculan posiciones ni puntos bonus a partir de resultados parciales.</p>}
-   {rows.length>0&&<p class="updated">Temporada {data?.season} · Fuente: {data?.provider}{data?.updated_at?` · ${new Date(data.updated_at).toLocaleString("es-AR")}`:""}</p>}
+   {rows.length>0&&<p class="updated">Temporada {data?.season} · Fuente: {data?.provider}{data?.updated_at?` · ${new Date(data.updated_at).toLocaleString(uiLocale())}`:""}</p>}
  </article>;
 }
 

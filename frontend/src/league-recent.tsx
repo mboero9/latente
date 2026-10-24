@@ -1,13 +1,14 @@
+import { uiLocale } from "./ui-locale";
 import { useApi } from "./api";
 import type { Match } from "./types";
 type Feed = { recent: Match[]; upcoming: Match[] };
 function GameList({ matches, upcoming }: { matches: Match[]; upcoming: boolean }) {
   return matches.length ? <div class="league-recent-games">
     {matches.map(m => <a href={`#/match/${m.id}`} class="league-recent-game" key={m.id}>
-      <span class="league-recent-date">{new Date(m.kickoff).toLocaleDateString("es-AR", {day: "2-digit", month: "2-digit"})}</span>
-      <span class="league-recent-team">{m.home.name}</span>
+      <span class="league-recent-date">{new Date(m.kickoff).toLocaleDateString(uiLocale(), {day: "2-digit", month: "2-digit"})}</span>
+      <span class="league-recent-team"><span data-no-translate>{m.home.name}</span></span>
       <strong>{m.home_goals ?? "–"} : {m.away_goals ?? "–"}</strong>
-      <span class="league-recent-team">{m.away.name}</span>
+      <span class="league-recent-team"><span data-no-translate>{m.away.name}</span></span>
       <span class="league-recent-detail">{upcoming ? "Programado" : m.status}</span>
     </a>)}
   </div> : <p class="updated">Todavía no hay encuentros de esta sección importados para la temporada.</p>;

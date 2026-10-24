@@ -1,3 +1,4 @@
+import { uiLocale } from "./ui-locale";
 import { useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import { useApi } from "./api";
@@ -36,7 +37,7 @@ type Historic = {rows:{team:string;team_id:number;pj:number;pg:number;pe:number;
 
 const seasons = Array.from({length:12}, (_,i)=>new Date().getFullYear()-i);
 function Status({ stamp, stale }: {stamp?:string;stale?:boolean}) {
-  return <p class="updated">{stamp ? `Consulta: ${new Date(stamp).toLocaleString("es-AR")}` : "Datos pendientes"}
+  return <p class="updated">{stamp ? `Consulta: ${new Date(stamp).toLocaleString(uiLocale())}` : "Datos pendientes"}
     {stale && " · Se conserva la última actualización válida"}
   </p>;
 }
@@ -162,9 +163,9 @@ function F1MobileRows({data,tab}:{data:F1;tab:"drivers"|"constructors"|"results"
       <span class="f1-mobile-rank">{d.rank}</span>
       <div class="f1-mobile-portrait"><F1Portrait name={d.name} photo={d.photo}/></div>
       <div class="f1-mobile-driver">
-        <strong>{d.name}</strong>
+        <strong><span data-no-translate>{d.name}</span></strong>
         <span class="f1-mobile-sub"><F1Nationality value={d.nationality}/></span>
-        <span class="f1-mobile-team"><F1TeamLogo name={d.team}/>{d.team}</span>
+        <span class="f1-mobile-team"><F1TeamLogo name={d.team}/><span data-no-translate>{d.team}</span></span>
       </div>
       <div class="f1-mobile-points"><b>{d.points}</b><small>pts</small>
         <span>{d.wins} vic.</span></div>
@@ -172,7 +173,7 @@ function F1MobileRows({data,tab}:{data:F1;tab:"drivers"|"constructors"|"results"
     {tab==="constructors"&&data.constructors.map(t=><article class="f1-mobile-row f1-mobile-constructor" key={t.rank}>
       <span class="f1-mobile-rank">{t.rank}</span>
       <div class="f1-mobile-portrait"><F1TeamLogo name={t.name}/></div>
-      <div class="f1-mobile-driver"><strong>{t.name}</strong>
+      <div class="f1-mobile-driver"><strong><span data-no-translate>{t.name}</span></strong>
         <span class="f1-mobile-sub"><F1Nationality value={t.nationality}/></span>
         <small>{t.wins} victorias</small></div>
       <div class="f1-mobile-points"><b>{t.points}</b><small>pts</small></div>
@@ -180,9 +181,9 @@ function F1MobileRows({data,tab}:{data:F1;tab:"drivers"|"constructors"|"results"
     {tab==="results"&&data.last_race?.results.map(d=><article class="f1-mobile-row" key={d.position}>
       <span class="f1-mobile-rank">{d.position}</span>
       <div class="f1-mobile-portrait"><F1Portrait name={d.driver} photo={data.drivers.find(p=>p.name===d.driver)?.photo}/></div>
-      <div class="f1-mobile-driver"><strong>{d.driver}</strong>
+      <div class="f1-mobile-driver"><strong><span data-no-translate>{d.driver}</span></strong>
         <span class="f1-mobile-sub"><F1Nationality value={d.nationality}/></span>
-        <span class="f1-mobile-team"><F1TeamLogo name={d.team}/>{d.team}</span></div>
+        <span class="f1-mobile-team"><F1TeamLogo name={d.team}/><span data-no-translate>{d.team}</span></span></div>
       <div class="f1-mobile-points f1-mobile-race-time"><b>{d.time||"—"}</b><small>resultado</small></div>
     </article>)}
     {tab==="results"&&!data.last_race?.results.length&&<Notice>No hay resultados completos para la última carrera.</Notice>}
@@ -198,7 +199,7 @@ function F1Content({data,tab,setTab}:{data:F1;tab:"drivers"|"constructors"|"resu
       <h2>{data.last_race.name} · {data.last_race.date}</h2>
       <p>{data.last_race.circuit}</p>
       <div class="sports-clubs">{data.last_race.podium.map(p=><span class="sports-club" key={p.position}>
-        {p.position===1?"🏆 ":""}<F1Portrait name={p.name} photo={data.drivers.find(d=>d.name===p.name)?.photo}/>{p.position}º {p.name} <F1Nationality value={p.nationality}/> · <F1TeamLogo name={p.team}/>{p.team} <F1Nationality value={p.team_nationality}/></span>)}</div>
+        {p.position===1?"🏆 ":""}<F1Portrait name={p.name} photo={data.drivers.find(d=>d.name===p.name)?.photo}/>{p.position}º <span data-no-translate>{p.name}</span> <F1Nationality value={p.nationality}/> · <F1TeamLogo name={p.team}/><span data-no-translate>{p.team}</span> <F1Nationality value={p.team_nationality}/></span>)}</div>
     </article>}
     <div class="sports-tabs" role="group" aria-label="Clasificación F1">
       <button class={tab==="drivers"?"active":""} onClick={()=>setTab("drivers")}>Pilotos</button>
@@ -219,19 +220,19 @@ function F1Content({data,tab,setTab}:{data:F1;tab:"drivers"|"constructors"|"resu
       </tr></thead>
       <tbody>
         {tab==="drivers"&&data.drivers.map(d=><tr key={d.rank}>
-          <td>{d.rank}</td><th scope="row"><span class="f1-identity"><F1Portrait name={d.name} photo={d.photo}/><span>{d.name}</span></span></th>
+          <td>{d.rank}</td><th scope="row"><span class="f1-identity"><F1Portrait name={d.name} photo={d.photo}/><span><span data-no-translate>{d.name}</span></span></span></th>
           <td><F1Nationality value={d.nationality}/></td>
-          <td><span class="f1-identity"><F1TeamLogo name={d.team}/>{d.team}</span></td>
+          <td><span class="f1-identity"><F1TeamLogo name={d.team}/><span data-no-translate>{d.team}</span></span></td>
           <td><F1TeamNationalities values={d.team_nationalities}/></td>
           <td>{d.points}</td><td>{d.wins}</td>
         </tr>)}
         {tab==="constructors"&&data.constructors.map(t=><tr key={t.rank}>
-          <td>{t.rank}</td><th scope="row"><span class="f1-identity"><F1TeamLogo name={t.name}/>{t.name}</span></th>
+          <td>{t.rank}</td><th scope="row"><span class="f1-identity"><F1TeamLogo name={t.name}/><span data-no-translate>{t.name}</span></span></th>
           <td><F1Nationality value={t.nationality}/></td><td>{t.wins}</td><td>{t.points}</td>
         </tr>)}
         {tab==="results"&&data.last_race?.results.map(d=><tr key={d.position}>
-          <td>{d.position}</td><th scope="row"><span class="f1-identity"><F1Portrait name={d.driver} photo={data.drivers.find(p=>p.name===d.driver)?.photo}/>{d.driver}</span></th>
-          <td><F1Nationality value={d.nationality}/></td><td><span class="f1-identity"><F1TeamLogo name={d.team}/>{d.team}</span></td>
+          <td>{d.position}</td><th scope="row"><span class="f1-identity"><F1Portrait name={d.driver} photo={data.drivers.find(p=>p.name===d.driver)?.photo}/><span data-no-translate>{d.driver}</span></span></th>
+          <td><F1Nationality value={d.nationality}/></td><td><span class="f1-identity"><F1TeamLogo name={d.team}/><span data-no-translate>{d.team}</span></span></td>
           <td><F1Nationality value={d.team_nationality}/></td><td>{d.time||"—"}</td>
         </tr>)}
       </tbody>
@@ -258,7 +259,7 @@ function NBAContent({data,sport,sort,setSort}:{data:NBA;sport:string;sort:"wins"
           {rank(rows).map((team,i)=><article class="us-standing-card" key={team.id||team.name}>
             <span class="us-standing-rank">{team.rank??i+1}</span>
             <TeamMark name={team.name} logo={team.logo} sport={sport}/>
-            <div class="us-standing-name"><strong>{team.name}</strong>
+            <div class="us-standing-name"><strong><span data-no-translate>{team.name}</span></strong>
               <small>{team.wins??"—"} ganados · {team.losses??"—"} perdidos</small></div>
             <div class="us-standing-record"><strong>
               {team.win_pct==null?"—":(Number(team.win_pct)*100).toFixed(1)+"%"}</strong>
@@ -266,7 +267,7 @@ function NBAContent({data,sport,sort,setSort}:{data:NBA;sport:string;sort:"wins"
           </article>)}
         </div><div class="panel table-scroll us-standings-desktop"><table>
           <thead><tr><th>#</th><th>Equipo</th><th>G</th><th>P</th><th>%V</th><th>Dif.</th></tr></thead>
-        <tbody>{rank(rows).map((team,i)=><tr key={team.id||team.name}><td>{i+1}</td><th scope="row"><span class="sport-team-inline"><TeamMark name={team.name} logo={team.logo} sport={sport} />{team.name}</span></th>
+        <tbody>{rank(rows).map((team,i)=><tr key={team.id||team.name}><td>{i+1}</td><th scope="row"><span class="sport-team-inline"><TeamMark name={team.name} logo={team.logo} sport={sport} /><span data-no-translate>{team.name}</span></span></th>
           <td>{team.wins??"—"}</td><td>{team.losses??"—"}</td>
           <td>{team.win_pct==null?"—":(Number(team.win_pct)*100).toFixed(1)+"%"}</td>
           <td>{team.games_back??"—"}</td></tr>)}</tbody></table></div></>:
@@ -295,7 +296,7 @@ function CricketContent({data}:{data?:Cricket}) {
     <h2 class="sport-section-title">Tabla de posiciones por competición</h2>
     {data?.rows?.length ? <div class="panel table-scroll"><table>
       <thead><tr><th>#</th><th>Equipo</th><th>Grupo</th><th>G</th><th>P</th><th>%V</th></tr></thead><tbody>
-      {data.rows.map((team,i)=><tr key={team.id||i}><td>{team.rank??i+1}</td><th scope="row"><span class="sport-team-inline"><TeamMark name={team.name} logo={("logo" in team && typeof team.logo === "string") ? team.logo : undefined}/>{team.name}</span></th>
+      {data.rows.map((team,i)=><tr key={team.id||i}><td>{team.rank??i+1}</td><th scope="row"><span class="sport-team-inline"><TeamMark name={team.name} logo={("logo" in team && typeof team.logo === "string") ? team.logo : undefined}/><span data-no-translate>{team.name}</span></span></th>
         <td>{team.group}</td><td>{team.wins??"—"}</td><td>{team.losses??"—"}</td>
         <td>{team.win_pct??"—"}</td></tr>)}</tbody></table></div> :
       <Notice>El proveedor todavía no entregó una clasificación fiable para esta competición. No se asignan posiciones ficticias.</Notice>}
@@ -331,7 +332,7 @@ export function ArgentinaAlltime() {
         <button class={sort==="win_pct"?"active":""} onClick={()=>setSort("win_pct")}>% victorias</button></div>
       <div class="panel table-scroll"><table><thead><tr><th>#</th><th>Equipo</th><th>Pts3V</th>
         <th>PJ</th><th>PG</th><th>PE</th><th>PP</th><th>GF</th><th>GC</th><th>DG</th><th>%PG</th></tr></thead>
-        <tbody>{rows.map((r,i)=><tr key={r.team_id}><td>{i+1}</td><th scope="row">{r.team}</th>
+        <tbody>{rows.map((r,i)=><tr key={r.team_id}><td>{i+1}</td><th scope="row"><span data-no-translate>{r.team}</span></th>
           <td>{r.points_3v}</td><td>{r.pj}</td><td>{r.pg}</td><td>{r.pe}</td><td>{r.pp}</td>
           <td>{r.gf}</td><td>{r.gc}</td><td>{r.difference}</td><td>{r.win_pct}%</td></tr>)}</tbody></table></div>
       <p>Para la tabla histórica completa de Primera División, que incluye las épocas anteriores a los datos importados,
@@ -340,3 +341,4 @@ export function ArgentinaAlltime() {
     </>}
   </section>;
 }
+

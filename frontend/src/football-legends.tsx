@@ -1,3 +1,4 @@
+import { uiLocale } from "./ui-locale";
 import { useState } from "preact/hooks";
 import { HistoricFlag } from "./historic-flags";
 import { IdentityImage } from "./identity-image";
@@ -25,8 +26,8 @@ function LegendPortrait({player,large=false}:{player:Legend;large?:boolean}) {
     </span>}/>
  </span>;
 }
-const integer=(n:number|null|undefined)=>n===null||n===undefined?"—":new Intl.NumberFormat("es-AR").format(n);
-const decimal=(n:number|null)=>n===null?"—":new Intl.NumberFormat("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+const integer=(n:number|null|undefined)=>n===null||n===undefined?"—":new Intl.NumberFormat(uiLocale()).format(n);
+const decimal=(n:number|null)=>n===null?"—":new Intl.NumberFormat(uiLocale(),{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
 
 /** FIFA-restricted uploads open directly on their official YouTube page.
  * Other clips load an embedded player only after a deliberate click.
@@ -72,7 +73,7 @@ function HistoricGoalVideo({id}:{id:Legend["id"]}){
 function LegendHeader({player,large=false}:{player:Legend;large?:boolean}){
  return <div class="legend-face">
   <LegendPortrait player={player} large={large}/>
-  <div class="legend-face-copy"><strong>{player.name}</strong>
+  <div class="legend-face-copy"><strong><span data-no-translate>{player.name}</span></strong>
    <span><HistoricFlag country={player.country} compact/>{player.country}</span>
    {large&&<small>{player.era}</small>}
   </div>

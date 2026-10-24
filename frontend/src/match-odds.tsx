@@ -1,3 +1,4 @@
+import { uiLocale } from "./ui-locale";
 import { useApi } from "./api";
 import { BookmakerMark } from "./bookmaker-brands";
 
@@ -89,7 +90,7 @@ function BookmakerComparison({quotes,stale}: {quotes:Quote[];stale:boolean}) {
       <div class="odds-house-title">
         <BookmakerMark name={q.bookmaker!}/>
         <small>Fuente: API-Football · {q.captured_at
-          ? new Date(q.captured_at).toLocaleString("es-AR") : "hora no disponible"}</small>
+          ? new Date(q.captured_at).toLocaleString(uiLocale()) : "hora no disponible"}</small>
       </div>
       <div class="odds-choices">
         {OUTCOMES.map(o => {

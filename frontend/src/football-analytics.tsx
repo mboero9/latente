@@ -42,7 +42,7 @@ export function FootballAnalytics({ league }: { league: League }) {
           <th>GF/PJ</th><th>GC/PJ</th><th>Goles totales/PJ</th><th>Puntos/PJ estimados</th>
         </tr></thead><tbody>
           {metrics.teams.map(team => <tr key={team.team_id}>
-            <th scope="row">{team.name}</th><td>{team.played}</td><td>{team.won}</td>
+            <th scope="row"><span data-no-translate>{team.name}</span></th><td>{team.played}</td><td>{team.won}</td>
             <td>{team.drawn}</td><td>{team.lost}</td>
             <td>{metric(team.goals_for_per_game)}</td>
             <td>{metric(team.goals_against_per_game)}</td>
@@ -56,7 +56,7 @@ export function FootballAnalytics({ league }: { league: League }) {
       </div><div class="table-scroll"><table><thead><tr>
         <th>Jugador</th><th>Goles</th><th>Partidos</th><th>Goles/partido</th>
       </tr></thead><tbody>{metrics.players.map(player => <tr key={player.player_id + "-" + player.team_id}>
-        <th scope="row">{player.name}</th><td>{player.goals}</td>
+        <th scope="row"><span data-no-translate>{player.name}</span></th><td>{player.goals}</td>
         <td>{player.appearances ?? "—"}</td><td>{metric(player.goals_per_appearance)}</td>
       </tr>)}</tbody></table></div></article>
       <p class="updated">{metrics.scope}</p>

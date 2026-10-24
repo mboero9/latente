@@ -56,7 +56,7 @@ function MatchupCard({tie,top}:{tie:Tie;top:number}) {
       </span>)}
     </div>
     {tie.teams.map(team=><div class="knockout-team" key={team.id}>
-      <span title={team.name}>{team.name}</span>
+      <span title={team.name}><span data-no-translate>{team.name}</span></span>
       <div class="knockout-leg-scores">
         {legs.map(match=><b key={match.id}>{legScore(match,team)}</b>)}
       </div>
@@ -190,3 +190,4 @@ export function CupBracket({league}:{league:League}) {
       </div>}
   </section>;
 }
+

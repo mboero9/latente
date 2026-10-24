@@ -1,3 +1,4 @@
+import { uiLocale } from "./ui-locale";
 import { useState } from "preact/hooks";
 import { useApi } from "./api";
 import { TeamMark } from "./team-mark";
@@ -12,7 +13,7 @@ type Schedule={games:Match[];recent?:Match[];live?:Match[];teams:Team[];source:s
 function dateAR(value:string){
  const d=new Date(value);
  return Number.isNaN(d.getTime())?"Fecha pendiente":
-   new Intl.DateTimeFormat("es-AR",{timeZone:"America/Argentina/Buenos_Aires",
+   new Intl.DateTimeFormat(uiLocale(),{timeZone:"America/Argentina/Buenos_Aires",
      weekday:"short",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}).format(d)+" (ARG)";
 }
 export function ExtendedChampions({sport}:{sport:ExtendedSport}){
@@ -49,9 +50,9 @@ export function ExtendedSchedule({sport}:{sport:"cricket"|"handball"|"volleyball
      <article class="us-upcoming-game" key={m.id}>
        <span class="us-game-when">{dateAR(m.date)} · {m.league} · {m.status}</span>
        <div class="us-game-match">
-         <span><TeamMark name={m.home} logo={m.home_logo} sport={sport}/><strong>{m.home}</strong></span>
+         <span><TeamMark name={m.home} logo={m.home_logo} sport={sport}/><strong><span data-no-translate>{m.home}</span></strong></span>
          <strong class="us-game-score">{m.home_score??"—"} : {m.away_score??"—"}</strong>
-         <span><TeamMark name={m.away} logo={m.away_logo} sport={sport}/><strong>{m.away}</strong></span>
+         <span><TeamMark name={m.away} logo={m.away_logo} sport={sport}/><strong><span data-no-translate>{m.away}</span></strong></span>
        </div>
      </article>)}</div>:
      !loading&&!error&&<p class="coverage-notice">Todavía no hay partidos en vivo confirmados.</p>}
@@ -63,9 +64,9 @@ export function ExtendedSchedule({sport}:{sport:"cricket"|"handball"|"volleyball
        <article class="us-upcoming-game" key={m.id}>
          <span class="us-game-when">{dateAR(m.date)} · {m.league}</span>
          <div class="us-game-match">
-           <span><TeamMark name={m.home} logo={m.home_logo} sport={sport}/><strong>{m.home}</strong></span>
+           <span><TeamMark name={m.home} logo={m.home_logo} sport={sport}/><strong><span data-no-translate>{m.home}</span></strong></span>
            <small>vs.</small>
-           <span><TeamMark name={m.away} logo={m.away_logo} sport={sport}/><strong>{m.away}</strong></span>
+           <span><TeamMark name={m.away} logo={m.away_logo} sport={sport}/><strong><span data-no-translate>{m.away}</span></strong></span>
          </div>
        </article>)}</div>:
        <p class="coverage-notice">{data?.message||"No hay próximos encuentros verificados."}</p>}
@@ -79,9 +80,9 @@ export function ExtendedSchedule({sport}:{sport:"cricket"|"handball"|"volleyball
      {(data?.recent||[]).slice(0,12).map(m=><article class="us-upcoming-game us-completed-game" key={m.id}>
        <span class="us-game-when">{dateAR(m.date)} · {m.league}</span>
        <div class="us-game-match">
-         <span><TeamMark name={m.home} logo={m.home_logo} sport={sport}/><strong>{m.home}</strong></span>
+         <span><TeamMark name={m.home} logo={m.home_logo} sport={sport}/><strong><span data-no-translate>{m.home}</span></strong></span>
          <strong class="us-game-score">{m.home_score??"—"} : {m.away_score??"—"}</strong>
-         <span><TeamMark name={m.away} logo={m.away_logo} sport={sport}/><strong>{m.away}</strong></span>
+         <span><TeamMark name={m.away} logo={m.away_logo} sport={sport}/><strong><span data-no-translate>{m.away}</span></strong></span>
        </div>
      </article>)}
    </div>:!loading&&!error&&<p class="coverage-notice">
@@ -90,7 +91,7 @@ export function ExtendedSchedule({sport}:{sport:"cricket"|"handball"|"volleyball
    {teams.length>0&&<>
      <h3>Escudos verificados de equipos</h3>
      <div class="sports-clubs">{teams.map(t=><span class="sports-club" key={t.name}>
-       <TeamMark name={t.name} logo={t.logo} sport={sport}/>{t.name}</span>)}</div>
+       <TeamMark name={t.name} logo={t.logo} sport={sport}/><span data-no-translate>{t.name}</span></span>)}</div>
    </>}
    <p class="updated">{data?.source||"Sin fuente confirmada"}. No se muestran
      fotos de jugadores ni partidos sin una fuente verificable.</p>

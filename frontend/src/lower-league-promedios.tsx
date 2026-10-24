@@ -1,3 +1,4 @@
+import { uiLocale } from "./ui-locale";
 import { useState } from "preact/hooks";
 import { useApi } from "./api";
 import type { League } from "./types";
@@ -37,7 +38,7 @@ type Averages={
   official_url:string;rule:string;note:string;
 };
 function threeDigits(n:number) {
-  return n.toLocaleString("es-AR",{minimumFractionDigits:3,maximumFractionDigits:3});
+  return n.toLocaleString(uiLocale(),{minimumFractionDigits:3,maximumFractionDigits:3});
 }
 
 export function LowerLeaguePromedios({league}:{league:League}) {
@@ -97,7 +98,7 @@ export function LowerLeaguePromedios({league}:{league:League}) {
                 return <tr key={row.team_id} class={zone?`table-zone-row table-zone-row--${zone.tone}`:undefined}>
                 <td>{row.rank}</td>
                 <th scope="row" class="club-cell">
-                  <a href={`#/team/${row.team_id}`}>{row.team.name}</a>
+                  <a href={`#/team/${row.team_id}`}><span data-no-translate>{row.team.name}</span></a>
                   <ZoneTag zone={zone}/>
                 </th>
                 <td>{row.points}</td><td>{row.played}</td>

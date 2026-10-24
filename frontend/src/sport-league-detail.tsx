@@ -1,3 +1,4 @@
+import { uiLocale } from "./ui-locale";
 import {useState} from "preact/hooks";
 import {useApi} from "./api";
 import {TeamMark} from "./team-mark";
@@ -30,9 +31,9 @@ function Games({items,empty}:{items:Game[];empty:string}){
  return <div class="ms-league-games">{items.map((g,i)=>
   <div class="ms-league-game" key={g.id??i}>
    <small>{day(g)}</small>
-   <strong><TeamMark name={g.home} logo={g.home_logo}/>{g.home}</strong>
+   <strong><TeamMark name={g.home} logo={g.home_logo}/><span data-no-translate>{g.home}</span></strong>
    <b>{g.home_score===null||g.away_score===null?"vs":`${g.home_score} : ${g.away_score}`}</b>
-   <strong><TeamMark name={g.away} logo={g.away_logo}/>{g.away}</strong>
+   <strong><TeamMark name={g.away} logo={g.away_logo}/><span data-no-translate>{g.away}</span></strong>
    <small>{g.status}</small>
   </div>)}</div>;
 }
@@ -54,7 +55,7 @@ export function SportLeagueDetail({sport,competition}:{sport:string;competition:
     <h2>{competition.name}</h2>
     <p class="updated">{competition.provider_id===null?
       "La federación está verificada, pero no existe una correspondencia segura con un ID de API-Sports.":
-      d?.updated_at?`Actualizado: ${new Date(d.updated_at).toLocaleString("es-AR")}`:
+      d?.updated_at?`Actualizado: ${new Date(d.updated_at).toLocaleString(uiLocale())}`:
       "Esperando la primera sincronización de esta liga."}</p>
    </div>
    {years.length>0&&<label class="season-label">Temporada
@@ -92,7 +93,7 @@ export function SportLeagueDetail({sport,competition}:{sport:string;competition:
      <table><thead><tr><th>#</th><th>Club</th><th>Grupo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>PF</th><th>PC</th><th>Pts</th></tr></thead>
       <tbody>{d.standings.map((r,i)=><tr key={r.team_id+"-"+r.group}>
        <td>{number(r.rank)=== "—"?i+1:number(r.rank)}</td>
-       <th scope="row"><TeamMark name={r.team} logo={r.logo} sport={sport}/>{r.team}</th>
+       <th scope="row"><TeamMark name={r.team} logo={r.logo} sport={sport}/><span data-no-translate>{r.team}</span></th>
        <td>{r.group||"General"}</td><td>{number(r.played)}</td>
        <td>{number(r.won)}</td><td>{number(r.drawn)}</td><td>{number(r.lost)}</td>
        <td>{number(r.scored)}</td><td>{number(r.conceded)}</td>
@@ -104,7 +105,7 @@ export function SportLeagueDetail({sport,competition}:{sport:string;competition:
     <div class="ms-table-scroll" role="region" tabIndex={0} aria-label="Estadísticas reales por equipo">
      <table><thead><tr><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>Puntos a favor</th><th>En contra</th></tr></thead>
       <tbody>{d.statistics.map(r=><tr key={r.team}>
-       <th scope="row">{r.team}</th><td>{r.played}</td><td>{r.won}</td>
+       <th scope="row"><span data-no-translate>{r.team}</span></th><td>{r.played}</td><td>{r.won}</td>
        <td>{r.drawn}</td><td>{r.lost}</td><td>{r.scored}</td><td>{r.conceded}</td>
       </tr>)}</tbody></table></div></>:
     <p class="coverage-notice">Sin suficientes resultados finales importados para elaborar estadísticas verificables.</p>}

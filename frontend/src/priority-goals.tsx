@@ -59,7 +59,7 @@ export function PriorityGoals({matches,snapshots,score}:{
        href={`#/match/${g.match.id}`}>
        <span class="priority-goal-region">{LABELS[g.region]}</span>
        <strong>{g.player}</strong><span>{g.minute??"—"}′{g.extra?`+${g.extra}`:""}</span>
-       <small>{g.team} · {g.match.home.name} {g.match.home_goals??"—"}–{g.match.away_goals??"—"} {g.match.away.name}
+       <small>{g.team} · <span data-no-translate>{g.match.home.name}</span> {g.match.home_goals??"—"}–{g.match.away_goals??"—"} <span data-no-translate>{g.match.away.name}</span>
          {g.own_goal?" · e/c":g.penalty?" · penal":""}</small>
      </a>)}
    </div>

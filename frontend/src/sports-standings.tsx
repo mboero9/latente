@@ -1,3 +1,4 @@
+import { uiLocale } from "./ui-locale";
 import { useState } from "preact/hooks";
 import { useApi } from "./api";
 import { TeamMark } from "./team-mark";
@@ -94,7 +95,7 @@ export function SportsStandings({sport,country="all",leagueSelection="all",compe
               </tbody></table>
           </div>:
           <p class="coverage-notice">La clasificación todavía no contiene registros de equipos.</p>}
-        <p class="updated">Fuente: API-Sports · última actualización {new Date(current.updated_at).toLocaleString("es-AR")}.
+        <p class="updated">Fuente: API-Sports · última actualización {new Date(current.updated_at).toLocaleString(uiLocale())}.
           Los valores ausentes se muestran como —; no se reemplazan por estadísticas ficticias.</p>
       </>}
     <h2 class="sport-section-title">Estadísticas y líderes</h2>

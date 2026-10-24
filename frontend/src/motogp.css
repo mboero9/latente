@@ -1,0 +1,13 @@
+.motogp-race-highlights,.motogp-calendar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0;}
+.motogp-race-card{min-width:0;}.motogp-race-card h2{font-size:1.13rem;line-height:1.4;}
+.motogp-country{display:inline-flex;gap:7px;align-items:center;font-size:.78rem;}.motogp-country img{object-fit:contain;flex-shrink:0;}
+.motogp-identity{display:flex;align-items:center;gap:10px;min-width:0;}.motogp-identity>span:last-child{display:grid;gap:4px;}
+.motogp-identity small{font-weight:400;color:var(--muted);}.motogp-number{width:34px;min-width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--green);font-weight:800;}
+.motogp-points{font-weight:800;color:var(--green);}.motogp-podium{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}.motogp-podium>div{flex:1 1 100px;display:grid;gap:5px;font-size:.8rem;}.motogp-podium small{color:var(--muted);}
+.motogp-history{margin-top:36px;}.motogp-history h3{margin:24px 0 12px;}.motogp-history th .motogp-country{display:flex;margin-top:4px;font-weight:400;}.motogp-history-ranking{min-width:350px;}
+.motogp-mobile{display:none;}.motogp-mobile-metric{display:grid;gap:4px;text-align:right;max-width:100px;}.motogp-mobile-metric small{font-size:.7rem;color:var(--muted);}
+@media(max-width:700px){.motogp-race-highlights,.motogp-calendar{grid-template-columns:1fr;}.motogp-desktop{display:none;}.motogp-mobile{display:grid;gap:9px;}.motogp-mobile-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;padding:13px 10px;align-items:center;}.motogp-identity{gap:7px;font-size:.82rem;}.motogp-number{width:26px;min-width:26px;height:26px;font-size:.75rem;}.motogp-page .sports-tabs button{min-height:44px;}.motogp-page h1{flex-wrap:wrap;}}
+
+.motogp-manufacturer{display:inline-flex;gap:6px;align-items:center;font-size:.8rem;font-weight:400;}.motogp-manufacturer img{object-fit:contain;background:#fff;border-radius:5px;padding:3px;}.motogp-history-brands{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px;}.motogp-upcoming{display:grid;gap:12px;}.motogp-upcoming article{display:flex;gap:14px;align-items:center;padding-top:10px;border-top:1px solid var(--line);}.motogp-upcoming article>div{display:grid;gap:4px;min-width:0;}.motogp-upcoming small{color:var(--muted);}@media(max-width:600px){.motogp-upcoming article{align-items:flex-start;}.motogp-upcoming .motogp-country>span{display:none;}}
+
+.motogp-page .sport-intro,.badminton-hub .sport-intro{padding:18px 20px;}.motogp-race-card>small{display:block;margin-top:10px;}.motogp-upcoming strong{overflow-wrap:anywhere;}

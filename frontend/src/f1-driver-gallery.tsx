@@ -25,8 +25,8 @@ export function F1DriverGallery({compact=false}:{compact?:boolean}){
          <div class="f1-gallery-picture">
            <F1Portrait name={d.name} photo={d.photo}/>
          </div>
-         <div class="f1-gallery-info"><strong>{d.name}</strong>
-           <span><F1TeamLogo name={d.team}/>{d.team}</span>
+         <div class="f1-gallery-info"><strong><span data-no-translate>{d.name}</span></strong>
+           <span><F1TeamLogo name={d.team}/><span data-no-translate>{d.team}</span></span>
            <small>{d.number?"#"+d.number:"Piloto"}</small>
          </div>
        </article>)}

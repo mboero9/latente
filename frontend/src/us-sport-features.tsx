@@ -1,3 +1,4 @@
+import { uiLocale } from "./ui-locale";
 import { useState } from "preact/hooks";
 import { useApi } from "./api";
 import { TeamMark } from "./team-mark";
@@ -81,7 +82,7 @@ export function USChampionHistory({sport}:{sport:USSport}){
 function matchDate(iso:string){
  const dt=new Date(iso);
  return Number.isNaN(dt.getTime())?"Horario pendiente":
-   new Intl.DateTimeFormat("es-AR",{timeZone:"America/Argentina/Buenos_Aires",
+   new Intl.DateTimeFormat(uiLocale(),{timeZone:"America/Argentina/Buenos_Aires",
      day:"2-digit",month:"short",weekday:"short",hour:"2-digit",minute:"2-digit",
    }).format(dt)+" (ARG)";
 }
@@ -101,9 +102,9 @@ export function USUpcomingGames({sport}:{sport:USSport}){
        <article class="us-upcoming-game" key={game.id}>
          <span class="us-game-when">{matchDate(game.date)}</span>
          <div class="us-game-match">
-           <span><TeamMark name={game.home} sport={sport} logo={game.home_logo}/><strong>{game.home}</strong></span>
+           <span><TeamMark name={game.home} sport={sport} logo={game.home_logo}/><strong><span data-no-translate>{game.home}</span></strong></span>
            <small>vs.</small>
-           <span><TeamMark name={game.away} sport={sport} logo={game.away_logo}/><strong>{game.away}</strong></span>
+           <span><TeamMark name={game.away} sport={sport} logo={game.away_logo}/><strong><span data-no-translate>{game.away}</span></strong></span>
          </div>
        </article>)}</div>:
        <p class="coverage-notice">{data?.message||"No hay partidos futuros confirmados."}</p>}
@@ -121,17 +122,17 @@ export function USUpcomingGames({sport}:{sport:USSport}){
        <span class="us-game-when">{matchDate(game.date)} · Finalizado</span>
        <div class="us-game-match">
         <span><TeamMark name={game.home} sport={sport} logo={game.home_logo}/>
-          <strong>{game.home}</strong></span>
+          <strong><span data-no-translate>{game.home}</span></strong></span>
         <strong class="us-game-score">{game.home_score??"—"} : {game.away_score??"—"}</strong>
         <span><TeamMark name={game.away} sport={sport} logo={game.away_logo}/>
-          <strong>{game.away}</strong></span>
+          <strong><span data-no-translate>{game.away}</span></strong></span>
        </div>
      </article>)}
    </div> : !loading && !error && <p class="coverage-notice">
      {data?.recent_message||"No hay resultados recientes confirmados."}
    </p>}
    {data?.updated_at&&<p class="updated">Calendario ESPN ·
-     {new Date(data.updated_at).toLocaleString("es-AR")}.
+     {new Date(data.updated_at).toLocaleString(uiLocale())}.
      {data.partial?" Cobertura parcial del proveedor.":""}</p>}
  </section>;
 }

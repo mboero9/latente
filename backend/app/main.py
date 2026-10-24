@@ -1307,12 +1307,18 @@ def f1_champions_archive():
 
 
 @app.get("/api/reference/{sport}")
-def reference_sport(sport: str, season: int | None = Query(None, ge=1950, le=2100),
+def reference_sport(sport: str, season: int | None = Query(None, ge=1949, le=2100),
                     competition: str = Query("ipl", max_length=32)):
     """Cached reference rankings independent of paid API-Sports subscriptions."""
     from .public_sports import formula_one, nba, cricket, us_league
     try:
-        if sport == "f1":
+        if sport == "badminton":
+            from .badminton import badminton
+            data = badminton()
+        elif sport == "motogp":
+            from .motogp import motogp
+            data = motogp(season)
+        elif sport == "f1":
             data = formula_one(season)
         elif sport == "nba":
             data = nba(season)
@@ -1500,3 +1506,4 @@ def rugby_reference_feed(competition: str, season: int | None = Query(None, ge=2
     except ValueError:
         raise HTTPException(422, "Competición o temporada inválida")
     return {"data": data, "meta": meta([], coverage=data.get("available", False))}
+

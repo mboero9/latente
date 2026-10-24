@@ -27,7 +27,7 @@ export function ArgentinaAnnual() {
     </tr></thead><tbody>{result.data.map((row,i)=>{
       const zone=annualCupZone(row.rank,result.data.length) || lowPosition(row.rank,result.data.length,20);
       return <tr key={row.team_id} class={zone?`table-zone-row table-zone-row--${zone.tone}`:undefined}>
-      <td>{row.rank}</td><th scope="row">{row.team.name}<ZoneTag zone={zone}/></th><td>{row.played}</td>
+      <td>{row.rank}</td><th scope="row"><span data-no-translate>{row.team.name}</span><ZoneTag zone={zone}/></th><td>{row.played}</td>
       <td>{row.won}</td><td>{row.drawn}</td><td>{row.lost}</td>
       <td>{row.difference}</td><td>{row.points}</td>
     </tr>})}</tbody></table></div>}

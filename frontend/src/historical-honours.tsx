@@ -75,7 +75,7 @@ function ClubMark({club,logos}:{club:ClubTitle;logos:Record<string,number>}) {
   return <span class="historic-club-name">
     <HistoricClubCrest name={club.name} verifiedId={logos[club.name]}
       fallbackId={club.teamId}/>
-    <span class="historic-club-text">{club.name}
+    <span class="historic-club-text"><span data-no-translate>{club.name}</span>
       <small><HistoricFlag country={club.country} compact/>{club.country}</small>
     </span>
   </span>;

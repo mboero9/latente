@@ -1,0 +1,3544 @@
+{
+  "available": true,
+  "rankings": {
+    "TEAM": {
+      "rows": [
+        {
+          "rank": 1,
+          "previous": 1,
+          "name": "China",
+          "country": "China",
+          "country_code": "CN",
+          "players": [],
+          "points": 16700,
+          "tournaments": null
+        },
+        {
+          "rank": 2,
+          "previous": 2,
+          "name": "Korea",
+          "country": "Korea",
+          "country_code": "KR",
+          "players": [],
+          "points": 13000,
+          "tournaments": null
+        },
+        {
+          "rank": 3,
+          "previous": 3,
+          "name": "Japan",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [],
+          "points": 11900,
+          "tournaments": null
+        },
+        {
+          "rank": 4,
+          "previous": 4,
+          "name": "Indonesia",
+          "country": "Indonesia",
+          "country_code": "ID",
+          "players": [],
+          "points": 11150,
+          "tournaments": null
+        },
+        {
+          "rank": 5,
+          "previous": 6,
+          "name": "Chinese Taipei",
+          "country": "Chinese Taipei",
+          "country_code": "TW",
+          "players": [],
+          "points": 9900,
+          "tournaments": null
+        },
+        {
+          "rank": 6,
+          "previous": 5,
+          "name": "DENAMRK",
+          "country": "Denmark",
+          "country_code": "DK",
+          "players": [],
+          "points": 9450,
+          "tournaments": null
+        },
+        {
+          "rank": 7,
+          "previous": 10,
+          "name": "India",
+          "country": "India",
+          "country_code": "IN",
+          "players": [],
+          "points": 9150,
+          "tournaments": null
+        },
+        {
+          "rank": 8,
+          "previous": 7,
+          "name": "Malaysai",
+          "country": "Malaysia",
+          "country_code": "MY",
+          "players": [],
+          "points": 9100,
+          "tournaments": null
+        },
+        {
+          "rank": 9,
+          "previous": 8,
+          "name": "Thailand",
+          "country": "Thailand",
+          "country_code": "TH",
+          "players": [],
+          "points": 8900,
+          "tournaments": null
+        },
+        {
+          "rank": 10,
+          "previous": 9,
+          "name": "France",
+          "country": "France",
+          "country_code": "FR",
+          "players": [],
+          "points": 8268,
+          "tournaments": null
+        },
+        {
+          "rank": 11,
+          "previous": 11,
+          "name": "Canada",
+          "country": "Canada",
+          "country_code": "CA",
+          "players": [],
+          "points": 6450,
+          "tournaments": null
+        },
+        {
+          "rank": 12,
+          "previous": 12,
+          "name": "Hong Kong",
+          "country": "Hong Kong China",
+          "country_code": "HK",
+          "players": [],
+          "points": 6025,
+          "tournaments": null
+        },
+        {
+          "rank": 13,
+          "previous": 14,
+          "name": "U.S.A.",
+          "country": "USA",
+          "country_code": null,
+          "players": [],
+          "points": 5300,
+          "tournaments": null
+        },
+        {
+          "rank": 14,
+          "previous": 13,
+          "name": "England",
+          "country": "England",
+          "country_code": "GB",
+          "players": [],
+          "points": 5088,
+          "tournaments": null
+        },
+        {
+          "rank": 15,
+          "previous": 15,
+          "name": "Germany",
+          "country": "Germany",
+          "country_code": "DE",
+          "players": [],
+          "points": 4460,
+          "tournaments": null
+        },
+        {
+          "rank": 16,
+          "previous": 16,
+          "name": "Spain",
+          "country": "Spain",
+          "country_code": "ES",
+          "players": [],
+          "points": 4378,
+          "tournaments": null
+        },
+        {
+          "rank": 17,
+          "previous": 17,
+          "name": "Singapore",
+          "country": "Singapore",
+          "country_code": "SG",
+          "players": [],
+          "points": 4050,
+          "tournaments": null
+        },
+        {
+          "rank": 18,
+          "previous": 18,
+          "name": "Australia",
+          "country": "Australia",
+          "country_code": "AU",
+          "players": [],
+          "points": 3825,
+          "tournaments": null
+        },
+        {
+          "rank": 19,
+          "previous": 21,
+          "name": "Turkey",
+          "country": "Turkiye",
+          "country_code": null,
+          "players": [],
+          "points": 3488,
+          "tournaments": null
+        },
+        {
+          "rank": 20,
+          "previous": 19,
+          "name": "Bulgaria",
+          "country": "Bulgaria",
+          "country_code": "BG",
+          "players": [],
+          "points": 3388,
+          "tournaments": null
+        },
+        {
+          "rank": 21,
+          "previous": 22,
+          "name": "Czech Republic",
+          "country": "Czechia",
+          "country_code": null,
+          "players": [],
+          "points": 3325,
+          "tournaments": null
+        },
+        {
+          "rank": 22,
+          "previous": 20,
+          "name": "Brazil",
+          "country": "Brazil",
+          "country_code": "BR",
+          "players": [],
+          "points": 3250,
+          "tournaments": null
+        },
+        {
+          "rank": 23,
+          "previous": 23,
+          "name": "Algeria",
+          "country": "Algeria",
+          "country_code": null,
+          "players": [],
+          "points": 3013,
+          "tournaments": null
+        },
+        {
+          "rank": 24,
+          "previous": 24,
+          "name": "Sweden",
+          "country": "Sweden",
+          "country_code": "SE",
+          "players": [],
+          "points": 2788,
+          "tournaments": null
+        },
+        {
+          "rank": 25,
+          "previous": 25,
+          "name": "Ukraine",
+          "country": "Ukraine",
+          "country_code": "UA",
+          "players": [],
+          "points": 2613,
+          "tournaments": null
+        }
+      ],
+      "date": "2026-10-06",
+      "source": "https://bwfbadminton.com/rankings/"
+    },
+    "MS": {
+      "rows": [
+        {
+          "rank": 1,
+          "previous": 1,
+          "name": "Kunlavut VITIDSARN",
+          "country": "Thailand",
+          "country_code": "TH",
+          "players": [
+            {
+              "id": "64032",
+              "name": "Kunlavut VITIDSARN",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1689644372/assets/players/thumbnail/64032.jpg",
+              "country": "Thailand",
+              "country_code": "TH"
+            }
+          ],
+          "points": 91115,
+          "tournaments": 17
+        },
+        {
+          "rank": 2,
+          "previous": 2,
+          "name": "Anders ANTONSEN",
+          "country": "Denmark",
+          "country_code": "DK",
+          "players": [
+            {
+              "id": "91554",
+              "name": "Anders ANTONSEN",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1697434685/assets/players/thumbnail/91554.jpg",
+              "country": "Denmark",
+              "country_code": "DK"
+            }
+          ],
+          "points": 90105,
+          "tournaments": 17
+        },
+        {
+          "rank": 3,
+          "previous": 3,
+          "name": "Christo POPOV",
+          "country": "France",
+          "country_code": "FR",
+          "players": [
+            {
+              "id": "72885",
+              "name": "Christo POPOV",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1719991249/assets/players/thumbnail/72885.jpg",
+              "country": "France",
+              "country_code": "FR"
+            }
+          ],
+          "points": 88282,
+          "tournaments": 19
+        },
+        {
+          "rank": 4,
+          "previous": 6,
+          "name": "CHOU Tien Chen",
+          "country": "Chinese Taipei",
+          "country_code": "TW",
+          "players": [
+            {
+              "id": "34810",
+              "name": "CHOU Tien Chen",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1658715713/assets/players/thumbnail/34810.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            }
+          ],
+          "points": 82230,
+          "tournaments": 26
+        },
+        {
+          "rank": 5,
+          "previous": 8,
+          "name": "Alex LANIER",
+          "country": "France",
+          "country_code": "FR",
+          "players": [
+            {
+              "id": "94580",
+              "name": "Alex LANIER",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1693891862/assets/players/thumbnail/94580.jpg",
+              "country": "France",
+              "country_code": "FR"
+            }
+          ],
+          "points": 80285,
+          "tournaments": 15
+        },
+        {
+          "rank": 6,
+          "previous": 4,
+          "name": "Jonatan CHRISTIE",
+          "country": "Indonesia",
+          "country_code": "ID",
+          "players": [
+            {
+              "id": "73442",
+              "name": "Jonatan CHRISTIE",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1697434451/assets/players/thumbnail/73442.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            }
+          ],
+          "points": 80031,
+          "tournaments": 17
+        },
+        {
+          "rank": 7,
+          "previous": 9,
+          "name": "Victor LAI",
+          "country": "Canada",
+          "country_code": "CA",
+          "players": [
+            {
+              "id": "94151",
+              "name": "Victor LAI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1773746408/assets/players/thumbnail/94151.jpg",
+              "country": "Canada",
+              "country_code": "CA"
+            }
+          ],
+          "points": 79845,
+          "tournaments": 18
+        },
+        {
+          "rank": 8,
+          "previous": 5,
+          "name": "SHI Yu Qi",
+          "country": "China",
+          "country_code": "CN",
+          "players": [
+            {
+              "id": "57945",
+              "name": "SHI Yu Qi",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1697434141/assets/players/thumbnail/57945.jpg",
+              "country": "China",
+              "country_code": "CN"
+            }
+          ],
+          "points": 79525,
+          "tournaments": 13
+        },
+        {
+          "rank": 9,
+          "previous": 7,
+          "name": "Kodai NARAOKA",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "62063",
+              "name": "Kodai NARAOKA",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1689644343/assets/players/thumbnail/62063.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 78740,
+          "tournaments": 18
+        },
+        {
+          "rank": 10,
+          "previous": 10,
+          "name": "Alwi FARHAN",
+          "country": "Indonesia",
+          "country_code": "ID",
+          "players": [
+            {
+              "id": "58089",
+              "name": "Alwi FARHAN",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1693964609/assets/players/thumbnail/58089.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            }
+          ],
+          "points": 73699,
+          "tournaments": 17
+        },
+        {
+          "rank": 11,
+          "previous": 11,
+          "name": "LOH Kean Yew",
+          "country": "Singapore",
+          "country_code": "SG",
+          "players": [
+            {
+              "id": "76115",
+              "name": "LOH Kean Yew",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1671091040/assets/players/thumbnail/76115.jpg",
+              "country": "Singapore",
+              "country_code": "SG"
+            }
+          ],
+          "points": 69020,
+          "tournaments": 18
+        },
+        {
+          "rank": 12,
+          "previous": 12,
+          "name": "LIN Chun-Yi",
+          "country": "Chinese Taipei",
+          "country_code": "TW",
+          "players": [
+            {
+              "id": "86114",
+              "name": "LIN Chun-Yi",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1658715639/assets/players/thumbnail/86114.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            }
+          ],
+          "points": 64924,
+          "tournaments": 19
+        },
+        {
+          "rank": 13,
+          "previous": 15,
+          "name": "Toma Junior POPOV",
+          "country": "France",
+          "country_code": "FR",
+          "players": [
+            {
+              "id": "61628",
+              "name": "Toma Junior POPOV",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1719991294/assets/players/thumbnail/61628.jpg",
+              "country": "France",
+              "country_code": "FR"
+            }
+          ],
+          "points": 62697,
+          "tournaments": 19
+        },
+        {
+          "rank": 14,
+          "previous": 13,
+          "name": "LI Shi Feng",
+          "country": "China",
+          "country_code": "CN",
+          "players": [
+            {
+              "id": "95476",
+              "name": "LI Shi Feng",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1697425579/assets/players/thumbnail/95476.jpg",
+              "country": "China",
+              "country_code": "CN"
+            }
+          ],
+          "points": 62083,
+          "tournaments": 16
+        },
+        {
+          "rank": 15,
+          "previous": 14,
+          "name": "Lakshya SEN",
+          "country": "India",
+          "country_code": "IN",
+          "players": [
+            {
+              "id": "68870",
+              "name": "Lakshya SEN",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1636508099/assets/players/thumbnail/68870.jpg",
+              "country": "India",
+              "country_code": "IN"
+            }
+          ],
+          "points": 61563,
+          "tournaments": 20
+        },
+        {
+          "rank": 16,
+          "previous": 16,
+          "name": "Koki WATANABE",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "97174",
+              "name": "Koki WATANABE",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604895755/assets/players/thumbnail/97174.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 60950,
+          "tournaments": 19
+        },
+        {
+          "rank": 17,
+          "previous": 17,
+          "name": "Yushi TANAKA",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "86672",
+              "name": "Yushi TANAKA",
+              "photo": "https://img.bwfbadminton.com/image/upload/assets/players/thumbnail/profile_male.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 58585,
+          "tournaments": 21
+        },
+        {
+          "rank": 18,
+          "previous": 18,
+          "name": "Panitchaphon TEERARATSAKUL",
+          "country": "Thailand",
+          "country_code": "TH",
+          "players": [
+            {
+              "id": "85845",
+              "name": "Panitchaphon TEERARATSAKUL",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1667175084/assets/players/thumbnail/85845.jpg",
+              "country": "Thailand",
+              "country_code": "TH"
+            }
+          ],
+          "points": 58015,
+          "tournaments": 16
+        },
+        {
+          "rank": 19,
+          "previous": 19,
+          "name": "LEE Cheuk Yiu",
+          "country": "Hong Kong China",
+          "country_code": "HK",
+          "players": [
+            {
+              "id": "94780",
+              "name": "LEE Cheuk Yiu",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1636512114/assets/players/thumbnail/94780.jpg",
+              "country": "Hong Kong China",
+              "country_code": "HK"
+            }
+          ],
+          "points": 53423,
+          "tournaments": 17
+        },
+        {
+          "rank": 20,
+          "previous": 20,
+          "name": "Ayush SHETTY",
+          "country": "India",
+          "country_code": "IN",
+          "players": [
+            {
+              "id": "68322",
+              "name": "Ayush SHETTY",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1696904230/assets/players/thumbnail/68322.jpg",
+              "country": "India",
+              "country_code": "IN"
+            }
+          ],
+          "points": 52899,
+          "tournaments": 20
+        },
+        {
+          "rank": 21,
+          "previous": 23,
+          "name": "Yudai OKIMOTO",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "90735",
+              "name": "Yudai OKIMOTO",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1783922515/assets/players/thumbnail/90735.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 50864,
+          "tournaments": 19
+        },
+        {
+          "rank": 22,
+          "previous": 22,
+          "name": "Jason GUNAWAN",
+          "country": "Hong Kong China",
+          "country_code": "HK",
+          "players": [
+            {
+              "id": "65634",
+              "name": "Jason GUNAWAN",
+              "photo": "https://img.bwfbadminton.com/image/upload/assets/players/thumbnail/profile_male.jpg",
+              "country": "Hong Kong China",
+              "country_code": "HK"
+            }
+          ],
+          "points": 50850,
+          "tournaments": 19
+        },
+        {
+          "rank": 23,
+          "previous": 21,
+          "name": "CHI Yu Jen",
+          "country": "Chinese Taipei",
+          "country_code": "TW",
+          "players": [
+            {
+              "id": "77848",
+              "name": "CHI Yu Jen",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1689649468/assets/players/thumbnail/77848.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            }
+          ],
+          "points": 49687,
+          "tournaments": 23
+        },
+        {
+          "rank": 24,
+          "previous": 27,
+          "name": "Rasmus GEMKE",
+          "country": "Denmark",
+          "country_code": "DK",
+          "players": [
+            {
+              "id": "62855",
+              "name": "Rasmus GEMKE",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896110/assets/players/thumbnail/62855.jpg",
+              "country": "Denmark",
+              "country_code": "DK"
+            }
+          ],
+          "points": 48644,
+          "tournaments": 15
+        },
+        {
+          "rank": 25,
+          "previous": 25,
+          "name": "Nhat NGUYEN",
+          "country": "Ireland",
+          "country_code": null,
+          "players": [
+            {
+              "id": "85095",
+              "name": "Nhat NGUYEN",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1719990852/assets/players/thumbnail/85095.jpg",
+              "country": "Ireland",
+              "country_code": null
+            }
+          ],
+          "points": 48121,
+          "tournaments": 17
+        }
+      ],
+      "date": "2026-10-20",
+      "source": "https://bwfbadminton.com/rankings/"
+    },
+    "WS": {
+      "rows": [
+        {
+          "rank": 1,
+          "previous": 1,
+          "name": "AN Se Young",
+          "country": "Korea",
+          "country_code": "KR",
+          "players": [
+            {
+              "id": "87442",
+              "name": "AN Se Young",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1697765036/assets/players/thumbnail/87442.jpg",
+              "country": "Korea",
+              "country_code": "KR"
+            }
+          ],
+          "points": 122287,
+          "tournaments": 15
+        },
+        {
+          "rank": 2,
+          "previous": 3,
+          "name": "Akane YAMAGUCHI",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "96312",
+              "name": "Akane YAMAGUCHI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1689647088/assets/players/thumbnail/96312.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 103726,
+          "tournaments": 17
+        },
+        {
+          "rank": 3,
+          "previous": 2,
+          "name": "WANG Zhi Yi",
+          "country": "China",
+          "country_code": "CN",
+          "players": [
+            {
+              "id": "61854",
+              "name": "WANG Zhi Yi",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1697435902/assets/players/thumbnail/61854.jpg",
+              "country": "China",
+              "country_code": "CN"
+            }
+          ],
+          "points": 103039,
+          "tournaments": 16
+        },
+        {
+          "rank": 4,
+          "previous": 4,
+          "name": "CHEN Yu Fei",
+          "country": "China",
+          "country_code": "CN",
+          "players": [
+            {
+              "id": "78778",
+              "name": "CHEN Yu Fei",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1689647649/assets/players/thumbnail/78778.jpg",
+              "country": "China",
+              "country_code": "CN"
+            }
+          ],
+          "points": 87351,
+          "tournaments": 14
+        },
+        {
+          "rank": 5,
+          "previous": 5,
+          "name": "Ratchanok INTANON",
+          "country": "Thailand",
+          "country_code": "TH",
+          "players": [
+            {
+              "id": "35642",
+              "name": "Ratchanok INTANON",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1791619363/assets/players/thumbnail/35642.jpg",
+              "country": "Thailand",
+              "country_code": "TH"
+            }
+          ],
+          "points": 77546,
+          "tournaments": 19
+        },
+        {
+          "rank": 6,
+          "previous": 6,
+          "name": "Putri Kusuma WARDANI",
+          "country": "Indonesia",
+          "country_code": "ID",
+          "players": [
+            {
+              "id": "76890",
+              "name": "Putri Kusuma WARDANI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1766038573/assets/players/thumbnail/76890.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            }
+          ],
+          "points": 71653,
+          "tournaments": 17
+        },
+        {
+          "rank": 7,
+          "previous": 7,
+          "name": "Tomoka MIYAZAKI",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "82070",
+              "name": "Tomoka MIYAZAKI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1667175143/assets/players/thumbnail/82070.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 71456,
+          "tournaments": 22
+        },
+        {
+          "rank": 8,
+          "previous": 9,
+          "name": "Pornpawee CHOCHUWONG",
+          "country": "Thailand",
+          "country_code": "TH",
+          "players": [
+            {
+              "id": "84062",
+              "name": "Pornpawee CHOCHUWONG",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1697765882/assets/players/thumbnail/84062.jpg",
+              "country": "Thailand",
+              "country_code": "TH"
+            }
+          ],
+          "points": 68897,
+          "tournaments": 17
+        },
+        {
+          "rank": 9,
+          "previous": 11,
+          "name": "Nozomi OKUHARA",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "96713",
+              "name": "Nozomi OKUHARA",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604895749/assets/players/thumbnail/96713.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 67280,
+          "tournaments": 18
+        },
+        {
+          "rank": 10,
+          "previous": 8,
+          "name": "HAN Yue",
+          "country": "China",
+          "country_code": "CN",
+          "players": [
+            {
+              "id": "92967",
+              "name": "HAN Yue",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604895840/assets/players/thumbnail/92967.jpg",
+              "country": "China",
+              "country_code": "CN"
+            }
+          ],
+          "points": 66348,
+          "tournaments": 12
+        },
+        {
+          "rank": 11,
+          "previous": 10,
+          "name": "PUSARLA V. Sindhu",
+          "country": "India",
+          "country_code": "IN",
+          "players": [
+            {
+              "id": "73173",
+              "name": "PUSARLA V. Sindhu",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1627948657/assets/players/thumbnail/73173.jpg",
+              "country": "India",
+              "country_code": "IN"
+            }
+          ],
+          "points": 65951,
+          "tournaments": 15
+        },
+        {
+          "rank": 12,
+          "previous": 12,
+          "name": "Line CHRISTOPHERSEN",
+          "country": "Denmark",
+          "country_code": "DK",
+          "players": [
+            {
+              "id": "85302",
+              "name": "Line CHRISTOPHERSEN",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896471/assets/players/thumbnail/85302.jpg",
+              "country": "Denmark",
+              "country_code": "DK"
+            }
+          ],
+          "points": 60040,
+          "tournaments": 21
+        },
+        {
+          "rank": 13,
+          "previous": 13,
+          "name": "KIM Ga Eun",
+          "country": "Korea",
+          "country_code": "KR",
+          "players": [
+            {
+              "id": "70930",
+              "name": "KIM Ga Eun",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604895484/assets/players/thumbnail/70930.jpg",
+              "country": "Korea",
+              "country_code": "KR"
+            }
+          ],
+          "points": 59041,
+          "tournaments": 15
+        },
+        {
+          "rank": 14,
+          "previous": 14,
+          "name": "Mia BLICHFELDT",
+          "country": "Denmark",
+          "country_code": "DK",
+          "players": [
+            {
+              "id": "91224",
+              "name": "Mia BLICHFELDT",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1721630981/assets/players/thumbnail/91224.jpg",
+              "country": "Denmark",
+              "country_code": "DK"
+            }
+          ],
+          "points": 55253,
+          "tournaments": 11
+        },
+        {
+          "rank": 15,
+          "previous": 15,
+          "name": "Michelle LI",
+          "country": "Canada",
+          "country_code": "CA",
+          "players": [
+            {
+              "id": "84523",
+              "name": "Michelle LI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1721630779/assets/players/thumbnail/84523.jpg",
+              "country": "Canada",
+              "country_code": "CA"
+            }
+          ],
+          "points": 53597,
+          "tournaments": 20
+        },
+        {
+          "rank": 16,
+          "previous": 16,
+          "name": "SIM Yu Jin",
+          "country": "Korea",
+          "country_code": "KR",
+          "players": [
+            {
+              "id": "99069",
+              "name": "SIM Yu Jin",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1636594223/assets/players/thumbnail/99069.jpg",
+              "country": "Korea",
+              "country_code": "KR"
+            }
+          ],
+          "points": 52884,
+          "tournaments": 11
+        },
+        {
+          "rank": 17,
+          "previous": 17,
+          "name": "LIN Hsiang Ti",
+          "country": "Chinese Taipei",
+          "country_code": "TW",
+          "players": [
+            {
+              "id": "96725",
+              "name": "LIN Hsiang Ti",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1689666295/assets/players/thumbnail/96725.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            }
+          ],
+          "points": 51629,
+          "tournaments": 24
+        },
+        {
+          "rank": 18,
+          "previous": 18,
+          "name": "Unnati HOODA",
+          "country": "India",
+          "country_code": "IN",
+          "players": [
+            {
+              "id": "59687",
+              "name": "Unnati HOODA",
+              "photo": "https://img.bwfbadminton.com/image/upload/assets/players/thumbnail/profile_female.jpg",
+              "country": "India",
+              "country_code": "IN"
+            }
+          ],
+          "points": 50380,
+          "tournaments": 20
+        },
+        {
+          "rank": 19,
+          "previous": 21,
+          "name": "Riko GUNJI",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "76079",
+              "name": "Riko GUNJI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604897768/assets/players/thumbnail/76079.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 49803,
+          "tournaments": 20
+        },
+        {
+          "rank": 20,
+          "previous": 19,
+          "name": "Pitchamon OPATNIPUTH",
+          "country": "Thailand",
+          "country_code": "TH",
+          "players": [
+            {
+              "id": "69463",
+              "name": "Pitchamon OPATNIPUTH",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1689667791/assets/players/thumbnail/69463.jpg",
+              "country": "Thailand",
+              "country_code": "TH"
+            }
+          ],
+          "points": 49168,
+          "tournaments": 11
+        },
+        {
+          "rank": 21,
+          "previous": 24,
+          "name": "Tanvi SHARMA",
+          "country": "India",
+          "country_code": "IN",
+          "players": [
+            {
+              "id": "99042",
+              "name": "Tanvi SHARMA",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1728625354/assets/players/thumbnail/99042.jpg",
+              "country": "India",
+              "country_code": "IN"
+            }
+          ],
+          "points": 48795,
+          "tournaments": 21
+        },
+        {
+          "rank": 22,
+          "previous": 22,
+          "name": "Hina AKECHI",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "68479",
+              "name": "Hina AKECHI",
+              "photo": "https://img.bwfbadminton.com/image/upload/assets/players/thumbnail/profile_female.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 48010,
+          "tournaments": 21
+        },
+        {
+          "rank": 23,
+          "previous": 25,
+          "name": "HUANG Yu-Hsun",
+          "country": "Chinese Taipei",
+          "country_code": "TW",
+          "players": [
+            {
+              "id": "97685",
+              "name": "HUANG Yu-Hsun",
+              "photo": "https://img.bwfbadminton.com/image/upload/assets/players/thumbnail/profile_female.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            }
+          ],
+          "points": 47654,
+          "tournaments": 21
+        },
+        {
+          "rank": 24,
+          "previous": 20,
+          "name": "CHIU Pin-Chian",
+          "country": "Chinese Taipei",
+          "country_code": "TW",
+          "players": [
+            {
+              "id": "80862",
+              "name": "CHIU Pin-Chian",
+              "photo": "https://img.bwfbadminton.com/image/upload/assets/players/thumbnail/profile_female.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            }
+          ],
+          "points": 47628,
+          "tournaments": 23
+        },
+        {
+          "rank": 25,
+          "previous": 23,
+          "name": "Line Højmark KJAERSFELDT",
+          "country": "Denmark",
+          "country_code": "DK",
+          "players": [
+            {
+              "id": "63437",
+              "name": "Line Højmark KJAERSFELDT",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1634092546/assets/players/thumbnail/63437.jpg",
+              "country": "Denmark",
+              "country_code": "DK"
+            }
+          ],
+          "points": 46793,
+          "tournaments": 15
+        }
+      ],
+      "date": "2026-10-20",
+      "source": "https://bwfbadminton.com/rankings/"
+    },
+    "MD": {
+      "rows": [
+        {
+          "rank": 1,
+          "previous": 1,
+          "name": "KIM Won Ho / SEO Seung Jae",
+          "country": "Korea",
+          "country_code": "KR",
+          "players": [
+            {
+              "id": "61444",
+              "name": "KIM Won Ho",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604895351/assets/players/thumbnail/61444.jpg",
+              "country": "Korea",
+              "country_code": "KR"
+            },
+            {
+              "id": "66513",
+              "name": "SEO Seung Jae",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604895418/assets/players/thumbnail/66513.jpg",
+              "country": "Korea",
+              "country_code": "KR"
+            }
+          ],
+          "points": 114099,
+          "tournaments": 15
+        },
+        {
+          "rank": 2,
+          "previous": 3,
+          "name": "Fajar ALFIAN / Muhammad Shohibul FIKRI",
+          "country": "Indonesia",
+          "country_code": "ID",
+          "players": [
+            {
+              "id": "88876",
+              "name": "Fajar ALFIAN",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1689648880/assets/players/thumbnail/88876.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            },
+            {
+              "id": "91440",
+              "name": "Muhammad Shohibul FIKRI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604895889/assets/players/thumbnail/91440.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            }
+          ],
+          "points": 96703,
+          "tournaments": 15
+        },
+        {
+          "rank": 3,
+          "previous": 2,
+          "name": "LIANG Wei Keng / WANG Chang",
+          "country": "China",
+          "country_code": "CN",
+          "players": [
+            {
+              "id": "90531",
+              "name": "LIANG Wei Keng",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896511/assets/players/thumbnail/90531.jpg",
+              "country": "China",
+              "country_code": "CN"
+            },
+            {
+              "id": "55414",
+              "name": "WANG Chang",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896024/assets/players/thumbnail/55414.jpg",
+              "country": "China",
+              "country_code": "CN"
+            }
+          ],
+          "points": 95089,
+          "tournaments": 16
+        },
+        {
+          "rank": 4,
+          "previous": 4,
+          "name": "Aaron CHIA / SOH Wooi Yik",
+          "country": "Malaysia",
+          "country_code": "MY",
+          "players": [
+            {
+              "id": "56203",
+              "name": "Aaron CHIA",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1627949889/assets/players/thumbnail/56203.jpg",
+              "country": "Malaysia",
+              "country_code": "MY"
+            },
+            {
+              "id": "99389",
+              "name": "SOH Wooi Yik",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1627949962/assets/players/thumbnail/99389.jpg",
+              "country": "Malaysia",
+              "country_code": "MY"
+            }
+          ],
+          "points": 89154,
+          "tournaments": 15
+        },
+        {
+          "rank": 5,
+          "previous": 6,
+          "name": "GOH Sze Fei / Nur IZZUDDIN",
+          "country": "Malaysia",
+          "country_code": "MY",
+          "players": [
+            {
+              "id": "90768",
+              "name": "GOH Sze Fei",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1636512672/assets/players/thumbnail/90768.jpg",
+              "country": "Malaysia",
+              "country_code": "MY"
+            },
+            {
+              "id": "94814",
+              "name": "Nur IZZUDDIN",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1636512792/assets/players/thumbnail/94814.jpg",
+              "country": "Malaysia",
+              "country_code": "MY"
+            }
+          ],
+          "points": 77617,
+          "tournaments": 20
+        },
+        {
+          "rank": 6,
+          "previous": 5,
+          "name": "Satwiksairaj RANKIREDDY / Chirag SHETTY",
+          "country": "India",
+          "country_code": "IN",
+          "players": [
+            {
+              "id": "72435",
+              "name": "Satwiksairaj RANKIREDDY",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1697771308/assets/players/thumbnail/72435.jpg",
+              "country": "India",
+              "country_code": "IN"
+            },
+            {
+              "id": "70500",
+              "name": "Chirag SHETTY",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1697771565/assets/players/thumbnail/70500.jpg",
+              "country": "India",
+              "country_code": "IN"
+            }
+          ],
+          "points": 74831,
+          "tournaments": 16
+        },
+        {
+          "rank": 7,
+          "previous": 7,
+          "name": "Sabar Karyaman GUTAMA / Moh Reza Pahlevi ISFAHANI",
+          "country": "Indonesia",
+          "country_code": "ID",
+          "players": [
+            {
+              "id": "87432",
+              "name": "Sabar Karyaman GUTAMA",
+              "photo": "https://img.bwfbadminton.com/image/upload/assets/players/thumbnail/profile_male.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            },
+            {
+              "id": "86136",
+              "name": "Moh Reza Pahlevi ISFAHANI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604895633/assets/players/thumbnail/86136.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            }
+          ],
+          "points": 72396,
+          "tournaments": 17
+        },
+        {
+          "rank": 8,
+          "previous": 9,
+          "name": "Ben LANE / Sean VENDY",
+          "country": "England",
+          "country_code": "GB",
+          "players": [
+            {
+              "id": "76278",
+              "name": "Ben LANE",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604895527/assets/players/thumbnail/76278.jpg",
+              "country": "England",
+              "country_code": "GB"
+            },
+            {
+              "id": "72478",
+              "name": "Sean VENDY",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896409/assets/players/thumbnail/72478.jpg",
+              "country": "England",
+              "country_code": "GB"
+            }
+          ],
+          "points": 64041,
+          "tournaments": 18
+        },
+        {
+          "rank": 9,
+          "previous": 11,
+          "name": "KANG Min Hyuk / KI Dong Ju",
+          "country": "Korea",
+          "country_code": "KR",
+          "players": [
+            {
+              "id": "77262",
+              "name": "KANG Min Hyuk",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896028/assets/players/thumbnail/77262.jpg",
+              "country": "Korea",
+              "country_code": "KR"
+            },
+            {
+              "id": "82494",
+              "name": "KI Dong Ju",
+              "photo": "https://img.bwfbadminton.com/image/upload/assets/players/thumbnail/profile_male.jpg",
+              "country": "Korea",
+              "country_code": "KR"
+            }
+          ],
+          "points": 63153,
+          "tournaments": 14
+        },
+        {
+          "rank": 10,
+          "previous": 10,
+          "name": "CHEN Bo Yang / LIU Yi",
+          "country": "China",
+          "country_code": "CN",
+          "players": [
+            {
+              "id": "93130",
+              "name": "CHEN Bo Yang",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1690181900/assets/players/thumbnail/93130.jpg",
+              "country": "China",
+              "country_code": "CN"
+            },
+            {
+              "id": "71223",
+              "name": "LIU Yi",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1690181939/assets/players/thumbnail/71223.jpg",
+              "country": "China",
+              "country_code": "CN"
+            }
+          ],
+          "points": 62715,
+          "tournaments": 15
+        },
+        {
+          "rank": 11,
+          "previous": 12,
+          "name": "MAN Wei Chong / TEE Kai Wun",
+          "country": "Malaysia",
+          "country_code": "MY",
+          "players": [
+            {
+              "id": "78409",
+              "name": "MAN Wei Chong",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1697420743/assets/players/thumbnail/78409.jpg",
+              "country": "Malaysia",
+              "country_code": "MY"
+            },
+            {
+              "id": "85129",
+              "name": "TEE Kai Wun",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1697443452/assets/players/thumbnail/85129.jpg",
+              "country": "Malaysia",
+              "country_code": "MY"
+            }
+          ],
+          "points": 62313,
+          "tournaments": 12
+        },
+        {
+          "rank": 12,
+          "previous": 13,
+          "name": "Daniel LUNDGAARD / Mads VESTERGAARD",
+          "country": "Denmark",
+          "country_code": "DK",
+          "players": [
+            {
+              "id": "68134",
+              "name": "Daniel LUNDGAARD",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896020/assets/players/thumbnail/68134.jpg",
+              "country": "Denmark",
+              "country_code": "DK"
+            },
+            {
+              "id": "60507",
+              "name": "Mads VESTERGAARD",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1724635601/assets/players/thumbnail/60507.jpg",
+              "country": "Denmark",
+              "country_code": "DK"
+            }
+          ],
+          "points": 60975,
+          "tournaments": 21
+        },
+        {
+          "rank": 13,
+          "previous": 8,
+          "name": "Takuro HOKI / Yugo KOBAYASHI",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "81657",
+              "name": "Takuro HOKI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604895591/assets/players/thumbnail/81657.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            },
+            {
+              "id": "67903",
+              "name": "Yugo KOBAYASHI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604895430/assets/players/thumbnail/67903.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 60700,
+          "tournaments": 15
+        },
+        {
+          "rank": 14,
+          "previous": 14,
+          "name": "Raymond INDRA / Nikolaus JOAQUIN",
+          "country": "Indonesia",
+          "country_code": "ID",
+          "players": [
+            {
+              "id": "99781",
+              "name": "Raymond INDRA",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1784013460/assets/players/thumbnail/99781.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            },
+            {
+              "id": "55669",
+              "name": "Nikolaus JOAQUIN",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1784013139/assets/players/thumbnail/55669.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            }
+          ],
+          "points": 59286,
+          "tournaments": 15
+        },
+        {
+          "rank": 15,
+          "previous": 15,
+          "name": "CHIU Hsiang Chieh / WANG Chi-Lin",
+          "country": "Chinese Taipei",
+          "country_code": "TW",
+          "players": [
+            {
+              "id": "92913",
+              "name": "CHIU Hsiang Chieh",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1690182196/assets/players/thumbnail/92913.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            },
+            {
+              "id": "96514",
+              "name": "WANG Chi-Lin",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1627949747/assets/players/thumbnail/96514.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            }
+          ],
+          "points": 57335,
+          "tournaments": 20
+        },
+        {
+          "rank": 16,
+          "previous": 16,
+          "name": "LEE Jhe-Huei / YANG Po-Hsuan",
+          "country": "Chinese Taipei",
+          "country_code": "TW",
+          "players": [
+            {
+              "id": "99102",
+              "name": "LEE Jhe-Huei",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896182/assets/players/thumbnail/99102.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            },
+            {
+              "id": "76275",
+              "name": "YANG Po-Hsuan",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1657773412/assets/players/thumbnail/76275.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            }
+          ],
+          "points": 57076,
+          "tournaments": 21
+        },
+        {
+          "rank": 17,
+          "previous": 17,
+          "name": "Kim ASTRUP / Anders Skaarup RASMUSSEN",
+          "country": "Denmark",
+          "country_code": "DK",
+          "players": [
+            {
+              "id": "92980",
+              "name": "Kim ASTRUP",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1636531494/assets/players/thumbnail/92980.jpg",
+              "country": "Denmark",
+              "country_code": "DK"
+            },
+            {
+              "id": "44414",
+              "name": "Anders Skaarup RASMUSSEN",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1636531127/assets/players/thumbnail/44414.jpg",
+              "country": "Denmark",
+              "country_code": "DK"
+            }
+          ],
+          "points": 53309,
+          "tournaments": 17
+        },
+        {
+          "rank": 18,
+          "previous": 19,
+          "name": "Kakeru KUMAGAI / Hiroki NISHI",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "79906",
+              "name": "Kakeru KUMAGAI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1784012833/assets/players/thumbnail/79906.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            },
+            {
+              "id": "63530",
+              "name": "Hiroki NISHI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1784012718/assets/players/thumbnail/63530.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 52788,
+          "tournaments": 19
+        },
+        {
+          "rank": 19,
+          "previous": 21,
+          "name": "Fang-Chih LEE / Fang-Jen LEE",
+          "country": "Chinese Taipei",
+          "country_code": "TW",
+          "players": [
+            {
+              "id": "57424",
+              "name": "Fang-Chih LEE",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1696985623/assets/players/thumbnail/57424.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            },
+            {
+              "id": "70231",
+              "name": "Fang-Jen LEE",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1696985654/assets/players/thumbnail/70231.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            }
+          ],
+          "points": 49971,
+          "tournaments": 21
+        },
+        {
+          "rank": 20,
+          "previous": 22,
+          "name": "HU Ke Yuan / LIN Xiang Yi",
+          "country": "China",
+          "country_code": "CN",
+          "players": [
+            {
+              "id": "97601",
+              "name": "HU Ke Yuan",
+              "photo": "https://img.bwfbadminton.com/image/upload/assets/players/thumbnail/profile_male.jpg",
+              "country": "China",
+              "country_code": "CN"
+            },
+            {
+              "id": "62220",
+              "name": "LIN Xiang Yi",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1728624398/assets/players/thumbnail/62220.jpg",
+              "country": "China",
+              "country_code": "CN"
+            }
+          ],
+          "points": 49703,
+          "tournaments": 18
+        },
+        {
+          "rank": 21,
+          "previous": 20,
+          "name": "Junaidi ARIF / YAP Roy King",
+          "country": "Malaysia",
+          "country_code": "MY",
+          "players": [
+            {
+              "id": "67949",
+              "name": "Junaidi ARIF",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1654675738/assets/players/thumbnail/67949.jpg",
+              "country": "Malaysia",
+              "country_code": "MY"
+            },
+            {
+              "id": "88322",
+              "name": "YAP Roy King",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1654675882/assets/players/thumbnail/88322.jpg",
+              "country": "Malaysia",
+              "country_code": "MY"
+            }
+          ],
+          "points": 49314,
+          "tournaments": 14
+        },
+        {
+          "rank": 22,
+          "previous": 18,
+          "name": "KANG Khai Xing / Aaron TAI",
+          "country": "Malaysia",
+          "country_code": "MY",
+          "players": [
+            {
+              "id": "74331",
+              "name": "KANG Khai Xing",
+              "photo": "https://img.bwfbadminton.com/image/upload/assets/players/thumbnail/profile_male.jpg",
+              "country": "Malaysia",
+              "country_code": "MY"
+            },
+            {
+              "id": "57397",
+              "name": "Aaron TAI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1696905765/assets/players/thumbnail/57397.jpg",
+              "country": "Malaysia",
+              "country_code": "MY"
+            }
+          ],
+          "points": 49080,
+          "tournaments": 13
+        },
+        {
+          "rank": 23,
+          "previous": 23,
+          "name": "Christo POPOV / Toma Junior POPOV",
+          "country": "France",
+          "country_code": "FR",
+          "players": [
+            {
+              "id": "72885",
+              "name": "Christo POPOV",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1719991249/assets/players/thumbnail/72885.jpg",
+              "country": "France",
+              "country_code": "FR"
+            },
+            {
+              "id": "61628",
+              "name": "Toma Junior POPOV",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1719991294/assets/players/thumbnail/61628.jpg",
+              "country": "France",
+              "country_code": "FR"
+            }
+          ],
+          "points": 46481,
+          "tournaments": 18
+        },
+        {
+          "rank": 24,
+          "previous": 28,
+          "name": "Christian Faust KJÆR / Rasmus KJÆR",
+          "country": "Denmark",
+          "country_code": "DK",
+          "players": [
+            {
+              "id": "75049",
+              "name": "Christian Faust KJÆR",
+              "photo": "https://img.bwfbadminton.com/image/upload/assets/players/thumbnail/profile_male.jpg",
+              "country": "Denmark",
+              "country_code": "DK"
+            },
+            {
+              "id": "64729",
+              "name": "Rasmus KJÆR",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604899224/assets/players/thumbnail/64729.jpg",
+              "country": "Denmark",
+              "country_code": "DK"
+            }
+          ],
+          "points": 44400,
+          "tournaments": 14
+        },
+        {
+          "rank": 25,
+          "previous": 26,
+          "name": "Leo Rolly CARNANDO / Daniel MARTHIN",
+          "country": "Indonesia",
+          "country_code": "ID",
+          "players": [
+            {
+              "id": "68633",
+              "name": "Leo Rolly CARNANDO",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896458/assets/players/thumbnail/68633.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            },
+            {
+              "id": "84786",
+              "name": "Daniel MARTHIN",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896456/assets/players/thumbnail/84786.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            }
+          ],
+          "points": 44090,
+          "tournaments": 8
+        }
+      ],
+      "date": "2026-10-20",
+      "source": "https://bwfbadminton.com/rankings/"
+    },
+    "WD": {
+      "rows": [
+        {
+          "rank": 1,
+          "previous": 1,
+          "name": "LIU Sheng Shu / TAN Ning",
+          "country": "China",
+          "country_code": "CN",
+          "players": [
+            {
+              "id": "81599",
+              "name": "LIU Sheng Shu",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1667177004/assets/players/thumbnail/81599.jpg",
+              "country": "China",
+              "country_code": "CN"
+            },
+            {
+              "id": "59880",
+              "name": "TAN Ning",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1690355943/assets/players/thumbnail/59880.jpg",
+              "country": "China",
+              "country_code": "CN"
+            }
+          ],
+          "points": 114167,
+          "tournaments": 13
+        },
+        {
+          "rank": 2,
+          "previous": 2,
+          "name": "BAEK Ha Na / LEE So Hee",
+          "country": "Korea",
+          "country_code": "KR",
+          "players": [
+            {
+              "id": "56706",
+              "name": "BAEK Ha Na",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604897799/assets/players/thumbnail/56706.jpg",
+              "country": "Korea",
+              "country_code": "KR"
+            },
+            {
+              "id": "91292",
+              "name": "LEE So Hee",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604895692/assets/players/thumbnail/91292.jpg",
+              "country": "Korea",
+              "country_code": "KR"
+            }
+          ],
+          "points": 101684,
+          "tournaments": 13
+        },
+        {
+          "rank": 3,
+          "previous": 3,
+          "name": "Yuki FUKUSHIMA / Mayu MATSUMOTO",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "71023",
+              "name": "Yuki FUKUSHIMA",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1657872319/assets/players/thumbnail/71023.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            },
+            {
+              "id": "81609",
+              "name": "Mayu MATSUMOTO",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1658132498/assets/players/thumbnail/81609.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 95906,
+          "tournaments": 15
+        },
+        {
+          "rank": 4,
+          "previous": 5,
+          "name": "Pearly TAN / THINAAH Muralitharan",
+          "country": "Malaysia",
+          "country_code": "MY",
+          "players": [
+            {
+              "id": "85551",
+              "name": "Pearly TAN",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1657779588/assets/players/thumbnail/85551.jpg",
+              "country": "Malaysia",
+              "country_code": "MY"
+            },
+            {
+              "id": "68628",
+              "name": "THINAAH Muralitharan",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1634281515/assets/players/thumbnail/68628.jpg",
+              "country": "Malaysia",
+              "country_code": "MY"
+            }
+          ],
+          "points": 84500,
+          "tournaments": 17
+        },
+        {
+          "rank": 5,
+          "previous": 6,
+          "name": "Rin IWANAGA / Kie NAKANISHI",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "88135",
+              "name": "Rin IWANAGA",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1636436056/assets/players/thumbnail/88135.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            },
+            {
+              "id": "87428",
+              "name": "Kie NAKANISHI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1636436026/assets/players/thumbnail/87428.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 72764,
+          "tournaments": 18
+        },
+        {
+          "rank": 6,
+          "previous": 7,
+          "name": "HSU Yin-Hui / LIN Jhih Yun",
+          "country": "Chinese Taipei",
+          "country_code": "TW",
+          "players": [
+            {
+              "id": "96973",
+              "name": "HSU Yin-Hui",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1690356124/assets/players/thumbnail/96973.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            },
+            {
+              "id": "69009",
+              "name": "LIN Jhih Yun",
+              "photo": "https://img.bwfbadminton.com/image/upload/assets/players/thumbnail/profile_female.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            }
+          ],
+          "points": 65944,
+          "tournaments": 27
+        },
+        {
+          "rank": 7,
+          "previous": 10,
+          "name": "Rachel Allessya ROSE / Febi SETIANINGRUM",
+          "country": "Indonesia",
+          "country_code": "ID",
+          "players": [
+            {
+              "id": "94567",
+              "name": "Rachel Allessya ROSE",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1667177307/assets/players/thumbnail/94567.png",
+              "country": "Indonesia",
+              "country_code": "ID"
+            },
+            {
+              "id": "55481",
+              "name": "Febi SETIANINGRUM",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1784087861/assets/players/thumbnail/55481.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            }
+          ],
+          "points": 62676,
+          "tournaments": 16
+        },
+        {
+          "rank": 8,
+          "previous": 11,
+          "name": "Febriana Dwipuji KUSUMA / Meilysa Trias PUSPITASARI",
+          "country": "Indonesia",
+          "country_code": "ID",
+          "players": [
+            {
+              "id": "79664",
+              "name": "Febriana Dwipuji KUSUMA",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604897782/assets/players/thumbnail/79664.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            },
+            {
+              "id": "82364",
+              "name": "Meilysa Trias PUSPITASARI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1667177276/assets/players/thumbnail/82364.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            }
+          ],
+          "points": 61254,
+          "tournaments": 17
+        },
+        {
+          "rank": 9,
+          "previous": 13,
+          "name": "Gabriela STOEVA / Stefani STOEVA",
+          "country": "Bulgaria",
+          "country_code": "BG",
+          "players": [
+            {
+              "id": "43840",
+              "name": "Gabriela STOEVA",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896208/assets/players/thumbnail/43840.jpg",
+              "country": "Bulgaria",
+              "country_code": "BG"
+            },
+            {
+              "id": "46169",
+              "name": "Stefani STOEVA",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896206/assets/players/thumbnail/46169.jpg",
+              "country": "Bulgaria",
+              "country_code": "BG"
+            }
+          ],
+          "points": 60166,
+          "tournaments": 18
+        },
+        {
+          "rank": 10,
+          "previous": 9,
+          "name": "LI Yi Jing / LUO Xu Min",
+          "country": "China",
+          "country_code": "CN",
+          "players": [
+            {
+              "id": "85540",
+              "name": "LI Yi Jing",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604897785/assets/players/thumbnail/85540.jpg",
+              "country": "China",
+              "country_code": "CN"
+            },
+            {
+              "id": "65300",
+              "name": "LUO Xu Min",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604897783/assets/players/thumbnail/65300.jpg",
+              "country": "China",
+              "country_code": "CN"
+            }
+          ],
+          "points": 59957,
+          "tournaments": 8
+        },
+        {
+          "rank": 11,
+          "previous": 12,
+          "name": "HSIEH Pei Shan / HUNG En-Tzu",
+          "country": "Chinese Taipei",
+          "country_code": "TW",
+          "players": [
+            {
+              "id": "95062",
+              "name": "HSIEH Pei Shan",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1696987227/assets/players/thumbnail/95062.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            },
+            {
+              "id": "62639",
+              "name": "HUNG En-Tzu",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1696987097/assets/players/thumbnail/62639.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            }
+          ],
+          "points": 59515,
+          "tournaments": 17
+        },
+        {
+          "rank": 12,
+          "previous": 8,
+          "name": "KIM Hye Jeong / KONG Hee Yong",
+          "country": "Korea",
+          "country_code": "KR",
+          "players": [
+            {
+              "id": "83419",
+              "name": "KIM Hye Jeong",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1657778970/assets/players/thumbnail/83419.jpg",
+              "country": "Korea",
+              "country_code": "KR"
+            },
+            {
+              "id": "71391",
+              "name": "KONG Hee Yong",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1658733080/assets/players/thumbnail/71391.jpg",
+              "country": "Korea",
+              "country_code": "KR"
+            }
+          ],
+          "points": 55637,
+          "tournaments": 8
+        },
+        {
+          "rank": 13,
+          "previous": 24,
+          "name": "Sumire NAKADE / Miyu TAKAHASHI",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "19726",
+              "name": "Sumire NAKADE",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1784077390/assets/players/thumbnail/19726.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            },
+            {
+              "id": "70692",
+              "name": "Miyu TAKAHASHI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1784077281/assets/players/thumbnail/70692.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 54320,
+          "tournaments": 9
+        },
+        {
+          "rank": 14,
+          "previous": 14,
+          "name": "Rui HIROKAMI / Sayaka HOBARA",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "84159",
+              "name": "Rui HIROKAMI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1658500458/assets/players/thumbnail/84159.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            },
+            {
+              "id": "59014",
+              "name": "Sayaka HOBARA",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1658731272/assets/players/thumbnail/59014.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 53800,
+          "tournaments": 16
+        },
+        {
+          "rank": 15,
+          "previous": 15,
+          "name": "Amallia Cahaya PRATIWI / Siti Fadia Silva RAMADHANTI",
+          "country": "Indonesia",
+          "country_code": "ID",
+          "players": [
+            {
+              "id": "67761",
+              "name": "Amallia Cahaya PRATIWI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604897780/assets/players/thumbnail/67761.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            },
+            {
+              "id": "88097",
+              "name": "Siti Fadia Silva RAMADHANTI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1636509375/assets/players/thumbnail/88097.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            }
+          ],
+          "points": 53363,
+          "tournaments": 14
+        },
+        {
+          "rank": 16,
+          "previous": 21,
+          "name": "Hinata SUZUKI / Nao YAMAKITA",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "76295",
+              "name": "Hinata SUZUKI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1658731499/assets/players/thumbnail/76295.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            },
+            {
+              "id": "66794",
+              "name": "Nao YAMAKITA",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1780352601/assets/players/thumbnail/66794.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 53307,
+          "tournaments": 13
+        },
+        {
+          "rank": 17,
+          "previous": 16,
+          "name": "HSU Ya Ching / SUNG Yu-Hsuan",
+          "country": "Chinese Taipei",
+          "country_code": "TW",
+          "players": [
+            {
+              "id": "74561",
+              "name": "HSU Ya Ching",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604897535/assets/players/thumbnail/74561.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            },
+            {
+              "id": "65349",
+              "name": "SUNG Yu-Hsuan",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1784087635/assets/players/thumbnail/65349.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            }
+          ],
+          "points": 53129,
+          "tournaments": 25
+        },
+        {
+          "rank": 18,
+          "previous": 17,
+          "name": "Lauren LAM / Allison Quynh LEE",
+          "country": "USA",
+          "country_code": null,
+          "players": [
+            {
+              "id": "69091",
+              "name": "Lauren LAM",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1675735492/assets/players/thumbnail/69091.jpg",
+              "country": "USA",
+              "country_code": null
+            },
+            {
+              "id": "65708",
+              "name": "Allison Quynh LEE",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1675734827/assets/players/thumbnail/65708.jpg",
+              "country": "USA",
+              "country_code": null
+            }
+          ],
+          "points": 53019,
+          "tournaments": 20
+        },
+        {
+          "rank": 19,
+          "previous": 18,
+          "name": "Treesa JOLLY / GAYATRI GOPICHAND PULLELA",
+          "country": "India",
+          "country_code": "IN",
+          "players": [
+            {
+              "id": "71612",
+              "name": "Treesa JOLLY",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1648717096/assets/players/thumbnail/71612.jpg",
+              "country": "India",
+              "country_code": "IN"
+            },
+            {
+              "id": "59966",
+              "name": "GAYATRI GOPICHAND PULLELA",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896462/assets/players/thumbnail/59966.jpg",
+              "country": "India",
+              "country_code": "IN"
+            }
+          ],
+          "points": 52422,
+          "tournaments": 12
+        },
+        {
+          "rank": 20,
+          "previous": 28,
+          "name": "Sayaka HIROTA / Ayako SAKURAMOTO",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "94519",
+              "name": "Sayaka HIROTA",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1633938972/assets/players/thumbnail/94519.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            },
+            {
+              "id": "83211",
+              "name": "Ayako SAKURAMOTO",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896000/assets/players/thumbnail/83211.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 51800,
+          "tournaments": 9
+        },
+        {
+          "rank": 21,
+          "previous": 30,
+          "name": "BAO Li Jing / CAO Zi Han",
+          "country": "China",
+          "country_code": "CN",
+          "players": [
+            {
+              "id": "62277",
+              "name": "BAO Li Jing",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1784016344/assets/players/thumbnail/62277.jpg",
+              "country": "China",
+              "country_code": "CN"
+            },
+            {
+              "id": "18889",
+              "name": "CAO Zi Han",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1728626153/assets/players/thumbnail/18889.jpg",
+              "country": "China",
+              "country_code": "CN"
+            }
+          ],
+          "points": 51060,
+          "tournaments": 8
+        },
+        {
+          "rank": 22,
+          "previous": 19,
+          "name": "YEUNG Nga Ting / YEUNG Pui Lam",
+          "country": "Hong Kong China",
+          "country_code": "HK",
+          "players": [
+            {
+              "id": "68015",
+              "name": "YEUNG Nga Ting",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604895439/assets/players/thumbnail/68015.jpg",
+              "country": "Hong Kong China",
+              "country_code": "HK"
+            },
+            {
+              "id": "75864",
+              "name": "YEUNG Pui Lam",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1690356623/assets/players/thumbnail/75864.jpg",
+              "country": "Hong Kong China",
+              "country_code": "HK"
+            }
+          ],
+          "points": 50034,
+          "tournaments": 16
+        },
+        {
+          "rank": 23,
+          "previous": 22,
+          "name": "Kaho OSAWA / Mai TANABE",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "67816",
+              "name": "Kaho OSAWA",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604897787/assets/players/thumbnail/67816.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            },
+            {
+              "id": "92279",
+              "name": "Mai TANABE",
+              "photo": "https://img.bwfbadminton.com/image/upload/assets/players/thumbnail/profile_female.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 47550,
+          "tournaments": 18
+        },
+        {
+          "rank": 24,
+          "previous": 20,
+          "name": "LUO Yi / WANG Ting Ge",
+          "country": "China",
+          "country_code": "CN",
+          "players": [
+            {
+              "id": "97313",
+              "name": "LUO Yi",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1784086070/assets/players/thumbnail/97313.jpg",
+              "country": "China",
+              "country_code": "CN"
+            },
+            {
+              "id": "62035",
+              "name": "WANG Ting Ge",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1667177024/assets/players/thumbnail/62035.jpg",
+              "country": "China",
+              "country_code": "CN"
+            }
+          ],
+          "points": 46843,
+          "tournaments": 16
+        },
+        {
+          "rank": 25,
+          "previous": 25,
+          "name": "Bengisu ERCETIN / Nazlıcan INCI",
+          "country": "Turkiye",
+          "country_code": null,
+          "players": [
+            {
+              "id": "62426",
+              "name": "Bengisu ERCETIN",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896034/assets/players/thumbnail/62426.jpg",
+              "country": "Turkiye",
+              "country_code": null
+            },
+            {
+              "id": "73023",
+              "name": "Nazlıcan INCI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896036/assets/players/thumbnail/73023.jpg",
+              "country": "Turkiye",
+              "country_code": null
+            }
+          ],
+          "points": 46552,
+          "tournaments": 18
+        }
+      ],
+      "date": "2026-10-20",
+      "source": "https://bwfbadminton.com/rankings/"
+    },
+    "XD": {
+      "rows": [
+        {
+          "rank": 1,
+          "previous": 1,
+          "name": "FENG Yan Zhe / HUANG Dong Ping",
+          "country": "China",
+          "country_code": "CN",
+          "players": [
+            {
+              "id": "65267",
+              "name": "FENG Yan Zhe",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1697420441/assets/players/thumbnail/65267.jpg",
+              "country": "China",
+              "country_code": "CN"
+            },
+            {
+              "id": "89426",
+              "name": "HUANG Dong Ping",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1697424201/assets/players/thumbnail/89426.jpg",
+              "country": "China",
+              "country_code": "CN"
+            }
+          ],
+          "points": 109950,
+          "tournaments": 16
+        },
+        {
+          "rank": 2,
+          "previous": 2,
+          "name": "JIANG Zhen Bang / WEI Ya Xin",
+          "country": "China",
+          "country_code": "CN",
+          "players": [
+            {
+              "id": "63029",
+              "name": "JIANG Zhen Bang",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604897791/assets/players/thumbnail/63029.jpg",
+              "country": "China",
+              "country_code": "CN"
+            },
+            {
+              "id": "57246",
+              "name": "WEI Ya Xin",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896551/assets/players/thumbnail/57246.jpg",
+              "country": "China",
+              "country_code": "CN"
+            }
+          ],
+          "points": 93600,
+          "tournaments": 14
+        },
+        {
+          "rank": 3,
+          "previous": 3,
+          "name": "Mathias CHRISTIANSEN / Alexandra BØJE",
+          "country": "Denmark",
+          "country_code": "DK",
+          "players": [
+            {
+              "id": "99521",
+              "name": "Mathias CHRISTIANSEN",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896070/assets/players/thumbnail/99521.jpg",
+              "country": "Denmark",
+              "country_code": "DK"
+            },
+            {
+              "id": "88779",
+              "name": "Alexandra BØJE",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1635909299/assets/players/thumbnail/88779.jpg",
+              "country": "Denmark",
+              "country_code": "DK"
+            }
+          ],
+          "points": 89270,
+          "tournaments": 19
+        },
+        {
+          "rank": 4,
+          "previous": 4,
+          "name": "Thom GICQUEL / Delphine DELRUE",
+          "country": "France",
+          "country_code": "FR",
+          "players": [
+            {
+              "id": "68544",
+              "name": "Thom GICQUEL",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604895451/assets/players/thumbnail/68544.jpg",
+              "country": "France",
+              "country_code": "FR"
+            },
+            {
+              "id": "70762",
+              "name": "Delphine DELRUE",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604895480/assets/players/thumbnail/70762.jpg",
+              "country": "France",
+              "country_code": "FR"
+            }
+          ],
+          "points": 86200,
+          "tournaments": 17
+        },
+        {
+          "rank": 5,
+          "previous": 5,
+          "name": "Dechapol PUAVARANUKROH / Supissara PAEWSAMPRAN",
+          "country": "Thailand",
+          "country_code": "TH",
+          "players": [
+            {
+              "id": "61731",
+              "name": "Dechapol PUAVARANUKROH",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1636447436/assets/players/thumbnail/61731.jpg",
+              "country": "Thailand",
+              "country_code": "TH"
+            },
+            {
+              "id": "74980",
+              "name": "Supissara PAEWSAMPRAN",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1784100613/assets/players/thumbnail/74980.jpg",
+              "country": "Thailand",
+              "country_code": "TH"
+            }
+          ],
+          "points": 84870,
+          "tournaments": 16
+        },
+        {
+          "rank": 6,
+          "previous": 6,
+          "name": "GUO Xin Wa / CHEN Fang Hui",
+          "country": "China",
+          "country_code": "CN",
+          "players": [
+            {
+              "id": "81844",
+              "name": "GUO Xin Wa",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896470/assets/players/thumbnail/81844.jpg",
+              "country": "China",
+              "country_code": "CN"
+            },
+            {
+              "id": "50469",
+              "name": "CHEN Fang Hui",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1690357071/assets/players/thumbnail/50469.jpg",
+              "country": "China",
+              "country_code": "CN"
+            }
+          ],
+          "points": 78020,
+          "tournaments": 17
+        },
+        {
+          "rank": 7,
+          "previous": 7,
+          "name": "YE Hong Wei / Nicole Gonzales CHAN",
+          "country": "Chinese Taipei",
+          "country_code": "TW",
+          "players": [
+            {
+              "id": "81108",
+              "name": "YE Hong Wei",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1670203491/assets/players/thumbnail/81108.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            },
+            {
+              "id": "62713",
+              "name": "Nicole Gonzales CHAN",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1784100449/assets/players/thumbnail/62713.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            }
+          ],
+          "points": 68010,
+          "tournaments": 20
+        },
+        {
+          "rank": 8,
+          "previous": 9,
+          "name": "CHENG Xing / ZHANG Chi",
+          "country": "China",
+          "country_code": "CN",
+          "players": [
+            {
+              "id": "58931",
+              "name": "CHENG Xing",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1690356982/assets/players/thumbnail/58931.jpg",
+              "country": "China",
+              "country_code": "CN"
+            },
+            {
+              "id": "88450",
+              "name": "ZHANG Chi",
+              "photo": "https://img.bwfbadminton.com/image/upload/assets/players/thumbnail/profile_female.jpg",
+              "country": "China",
+              "country_code": "CN"
+            }
+          ],
+          "points": 65840,
+          "tournaments": 19
+        },
+        {
+          "rank": 9,
+          "previous": 10,
+          "name": "GOH Soon Huat / LAI Shevon Jemie",
+          "country": "Malaysia",
+          "country_code": "MY",
+          "players": [
+            {
+              "id": "92593",
+              "name": "GOH Soon Huat",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896123/assets/players/thumbnail/92593.jpg",
+              "country": "Malaysia",
+              "country_code": "MY"
+            },
+            {
+              "id": "56352",
+              "name": "LAI Shevon Jemie",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1633672620/assets/players/thumbnail/56352.jpg",
+              "country": "Malaysia",
+              "country_code": "MY"
+            }
+          ],
+          "points": 60000,
+          "tournaments": 19
+        },
+        {
+          "rank": 10,
+          "previous": 11,
+          "name": "TANG Chun Man / TSE Ying Suet",
+          "country": "Hong Kong China",
+          "country_code": "HK",
+          "players": [
+            {
+              "id": "77689",
+              "name": "TANG Chun Man",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1658733477/assets/players/thumbnail/77689.jpg",
+              "country": "Hong Kong China",
+              "country_code": "HK"
+            },
+            {
+              "id": "61435",
+              "name": "TSE Ying Suet",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1658733507/assets/players/thumbnail/61435.jpg",
+              "country": "Hong Kong China",
+              "country_code": "HK"
+            }
+          ],
+          "points": 59770,
+          "tournaments": 11
+        },
+        {
+          "rank": 11,
+          "previous": 13,
+          "name": "YANG Po-Hsuan / HU Ling Fang",
+          "country": "Chinese Taipei",
+          "country_code": "TW",
+          "players": [
+            {
+              "id": "76275",
+              "name": "YANG Po-Hsuan",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1657773412/assets/players/thumbnail/76275.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            },
+            {
+              "id": "87176",
+              "name": "HU Ling Fang",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1657773544/assets/players/thumbnail/87176.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            }
+          ],
+          "points": 59310,
+          "tournaments": 20
+        },
+        {
+          "rank": 12,
+          "previous": 14,
+          "name": "Amri SYAHNAWI / Nita Violina MARWAH",
+          "country": "Indonesia",
+          "country_code": "ID",
+          "players": [
+            {
+              "id": "76281",
+              "name": "Amri SYAHNAWI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604897653/assets/players/thumbnail/76281.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            },
+            {
+              "id": "60838",
+              "name": "Nita Violina MARWAH",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604897612/assets/players/thumbnail/60838.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            }
+          ],
+          "points": 57750,
+          "tournaments": 16
+        },
+        {
+          "rank": 13,
+          "previous": 12,
+          "name": "Yuta WATANABE / Maya TAGUCHI",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "58240",
+              "name": "Yuta WATANABE",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1627952995/assets/players/thumbnail/58240.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            },
+            {
+              "id": "60335",
+              "name": "Maya TAGUCHI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1696906156/assets/players/thumbnail/60335.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 57560,
+          "tournaments": 17
+        },
+        {
+          "rank": 14,
+          "previous": 8,
+          "name": "CHEN Tang Jie / TOH Ee Wei",
+          "country": "Malaysia",
+          "country_code": "MY",
+          "players": [
+            {
+              "id": "91090",
+              "name": "CHEN Tang Jie",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896192/assets/players/thumbnail/91090.jpg",
+              "country": "Malaysia",
+              "country_code": "MY"
+            },
+            {
+              "id": "59621",
+              "name": "TOH Ee Wei",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896515/assets/players/thumbnail/59621.jpg",
+              "country": "Malaysia",
+              "country_code": "MY"
+            }
+          ],
+          "points": 55200,
+          "tournaments": 9
+        },
+        {
+          "rank": 15,
+          "previous": 15,
+          "name": "Yuichi SHIMOGAMI / Sayaka HOBARA",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "79501",
+              "name": "Yuichi SHIMOGAMI",
+              "photo": "https://img.bwfbadminton.com/image/upload/assets/players/thumbnail/profile_male.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            },
+            {
+              "id": "59014",
+              "name": "Sayaka HOBARA",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1658731272/assets/players/thumbnail/59014.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 54160,
+          "tournaments": 14
+        },
+        {
+          "rank": 16,
+          "previous": 16,
+          "name": "Presley SMITH / Jennie GAI",
+          "country": "USA",
+          "country_code": null,
+          "players": [
+            {
+              "id": "63739",
+              "name": "Presley SMITH",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1696986069/assets/players/thumbnail/63739.jpg",
+              "country": "USA",
+              "country_code": null
+            },
+            {
+              "id": "83074",
+              "name": "Jennie GAI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1719991965/assets/players/thumbnail/83074.jpg",
+              "country": "USA",
+              "country_code": null
+            }
+          ],
+          "points": 53520,
+          "tournaments": 20
+        },
+        {
+          "rank": 17,
+          "previous": 18,
+          "name": "Akira KOGA / Natsu SAITO",
+          "country": "Japan",
+          "country_code": "JP",
+          "players": [
+            {
+              "id": "88405",
+              "name": "Akira KOGA",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1784099807/assets/players/thumbnail/88405.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            },
+            {
+              "id": "55417",
+              "name": "Natsu SAITO",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896443/assets/players/thumbnail/55417.jpg",
+              "country": "Japan",
+              "country_code": "JP"
+            }
+          ],
+          "points": 52890,
+          "tournaments": 17
+        },
+        {
+          "rank": 18,
+          "previous": 17,
+          "name": "Pakkapon TEERARATSAKUL / Sapsiree TAERATTANACHAI",
+          "country": "Thailand",
+          "country_code": "TH",
+          "players": [
+            {
+              "id": "65674",
+              "name": "Pakkapon TEERARATSAKUL",
+              "photo": "https://img.bwfbadminton.com/image/upload/assets/players/thumbnail/profile_male.jpg",
+              "country": "Thailand",
+              "country_code": "TH"
+            },
+            {
+              "id": "67158",
+              "name": "Sapsiree TAERATTANACHAI",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1636447113/assets/players/thumbnail/67158.jpg",
+              "country": "Thailand",
+              "country_code": "TH"
+            }
+          ],
+          "points": 52880,
+          "tournaments": 20
+        },
+        {
+          "rank": 19,
+          "previous": 19,
+          "name": "Jafar HIDAYATULLAH / Felisha Alberta Nathaniel PASARIBU",
+          "country": "Indonesia",
+          "country_code": "ID",
+          "players": [
+            {
+              "id": "65854",
+              "name": "Jafar HIDAYATULLAH",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1784100143/assets/players/thumbnail/65854.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            },
+            {
+              "id": "69193",
+              "name": "Felisha Alberta Nathaniel PASARIBU",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1784100076/assets/players/thumbnail/69193.jpg",
+              "country": "Indonesia",
+              "country_code": "ID"
+            }
+          ],
+          "points": 49530,
+          "tournaments": 11
+        },
+        {
+          "rank": 20,
+          "previous": 21,
+          "name": "ZHU Yi Jun / LI Qian",
+          "country": "China",
+          "country_code": "CN",
+          "players": [
+            {
+              "id": "82167",
+              "name": "ZHU Yi Jun",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1667175488/assets/players/thumbnail/82167.png",
+              "country": "China",
+              "country_code": "CN"
+            },
+            {
+              "id": "82367",
+              "name": "LI Qian",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1667179347/assets/players/thumbnail/82367.jpg",
+              "country": "China",
+              "country_code": "CN"
+            }
+          ],
+          "points": 49490,
+          "tournaments": 12
+        },
+        {
+          "rank": 21,
+          "previous": 20,
+          "name": "DHRUV KAPILA / Tanisha CRASTO",
+          "country": "India",
+          "country_code": "IN",
+          "players": [
+            {
+              "id": "57372",
+              "name": "DHRUV KAPILA",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604895867/assets/players/thumbnail/57372.jpg",
+              "country": "India",
+              "country_code": "IN"
+            },
+            {
+              "id": "94165",
+              "name": "Tanisha CRASTO",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1721631181/assets/players/thumbnail/94165.jpg",
+              "country": "India",
+              "country_code": "IN"
+            }
+          ],
+          "points": 47840,
+          "tournaments": 15
+        },
+        {
+          "rank": 22,
+          "previous": 23,
+          "name": "KIM Jae Hyeon / JANG Ha Jeong",
+          "country": "Korea",
+          "country_code": "KR",
+          "players": [
+            {
+              "id": "80293",
+              "name": "KIM Jae Hyeon",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1784098171/assets/players/thumbnail/80293.jpg",
+              "country": "Korea",
+              "country_code": "KR"
+            },
+            {
+              "id": "64819",
+              "name": "JANG Ha Jeong",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604896437/assets/players/thumbnail/64819.jpg",
+              "country": "Korea",
+              "country_code": "KR"
+            }
+          ],
+          "points": 47170,
+          "tournaments": 12
+        },
+        {
+          "rank": 23,
+          "previous": 26,
+          "name": "LIU Kuang Heng / HSU Yin-Hui",
+          "country": "Chinese Taipei",
+          "country_code": "TW",
+          "players": [
+            {
+              "id": "59609",
+              "name": "LIU Kuang Heng",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1791956677/assets/players/thumbnail/59609.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            },
+            {
+              "id": "96973",
+              "name": "HSU Yin-Hui",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1690356124/assets/players/thumbnail/96973.jpg",
+              "country": "Chinese Taipei",
+              "country_code": "TW"
+            }
+          ],
+          "points": 46790,
+          "tournaments": 10
+        },
+        {
+          "rank": 24,
+          "previous": 22,
+          "name": "Ruttanapak OUPTHONG / Jhenicha SUDJAIPRAPARAT",
+          "country": "Thailand",
+          "country_code": "TH",
+          "players": [
+            {
+              "id": "75904",
+              "name": "Ruttanapak OUPTHONG",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1604895803/assets/players/thumbnail/75904.jpg",
+              "country": "Thailand",
+              "country_code": "TH"
+            },
+            {
+              "id": "72504",
+              "name": "Jhenicha SUDJAIPRAPARAT",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1620708539/assets/players/thumbnail/72504.tif",
+              "country": "Thailand",
+              "country_code": "TH"
+            }
+          ],
+          "points": 45430,
+          "tournaments": 16
+        },
+        {
+          "rank": 25,
+          "previous": 24,
+          "name": "CHAN Yin Chak / NG Tsz Yau",
+          "country": "Hong Kong China",
+          "country_code": "HK",
+          "players": [
+            {
+              "id": "57924",
+              "name": "CHAN Yin Chak",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1693968011/assets/players/thumbnail/57924.jpg",
+              "country": "Hong Kong China",
+              "country_code": "HK"
+            },
+            {
+              "id": "61986",
+              "name": "NG Tsz Yau",
+              "photo": "https://img.bwfbadminton.com/image/upload/v1658731805/assets/players/thumbnail/61986.jpg",
+              "country": "Hong Kong China",
+              "country_code": "HK"
+            }
+          ],
+          "points": 44230,
+          "tournaments": 14
+        }
+      ],
+      "date": "2026-10-20",
+      "source": "https://bwfbadminton.com/rankings/"
+    }
+  },
+  "calendar": [
+    {
+      "id": 5227,
+      "name": "PETRONAS Malaysia Open 2026",
+      "start": "2026-01-06",
+      "end": "2026-01-11",
+      "country": "Malaysia",
+      "country_code": "MY",
+      "location": "Kuala Lumpur, Malaysia",
+      "category": "HSBC BWF World Tour Super 1000",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1761794597/assets/tournaments/logo/41287386-9043-4062-99C8-3FFBB9B26C1E.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5227/petronas-malaysia-open-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5269,
+      "name": "YONEX-SUNRISE India Open 2026",
+      "start": "2026-01-13",
+      "end": "2026-01-18",
+      "country": "India",
+      "country_code": "IN",
+      "location": "New Delhi, India",
+      "category": "HSBC BWF World Tour Super 750",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1759289547/assets/tournaments/logo/2DFC9259-FA31-48EB-A9F3-5A7C98457593.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5269/yonex-sunrise-india-open-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5529,
+      "name": "DAIHATSU Indonesia Masters 2026",
+      "start": "2026-01-20",
+      "end": "2026-01-25",
+      "country": "Indonesia",
+      "country_code": "ID",
+      "location": "Jakarta, Indonesia",
+      "category": "HSBC BWF World Tour Super 500",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1761532441/assets/tournaments/logo/407A6757-08F0-4A1C-A4EE-4024BC3D01E2.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5529/daihatsu-indonesia-masters-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5226,
+      "name": "Thailand Masters 2026",
+      "start": "2026-01-27",
+      "end": "2026-02-01",
+      "country": "Thailand",
+      "country_code": "TH",
+      "location": "Bangkok, Thailand",
+      "category": "HSBC BWF World Tour Super 300",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1768184633/assets/tournaments/logo/8D53F15B-5128-41EE-801E-8D9B130BC222.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5226/thailand-masters-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5246,
+      "name": "YONEX German Open 2026",
+      "start": "2026-02-24",
+      "end": "2026-03-01",
+      "country": "Germany",
+      "country_code": "DE",
+      "location": "Mülheim an der Ruhr, Germany",
+      "category": "HSBC BWF World Tour Super 300",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1761809978/assets/tournaments/logo/0E719D29-897E-4BB9-86A7-A9A9C52A3B7A.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5246/yonex-german-open-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5515,
+      "name": "All England Open Badminton Championships 2026",
+      "start": "2026-03-03",
+      "end": "2026-03-08",
+      "country": "England",
+      "country_code": "GB",
+      "location": "Birmingham, England",
+      "category": "HSBC BWF World Tour Super 1000",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1767677545/assets/tournaments/logo/1A1AB550-BF1E-4CE9-A774-82414E3D4405.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5515/all-england-open-badminton-championships-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5209,
+      "name": "YONEX Swiss Open 2026",
+      "start": "2026-03-10",
+      "end": "2026-03-15",
+      "country": "Switzerland",
+      "country_code": "CH",
+      "location": "Basel, Switzerland",
+      "category": "HSBC BWF World Tour Super 300",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1769476800/assets/tournaments/logo/CB5214B2-C4BB-42B6-B01A-C235234AD3DB.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5209/yonex-swiss-open-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5270,
+      "name": "Orleans Masters Badminton 2026 presented by VICTOR",
+      "start": "2026-03-17",
+      "end": "2026-03-22",
+      "country": "France",
+      "country_code": "FR",
+      "location": "Orléans, France",
+      "category": "HSBC BWF World Tour Super 300",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1767677967/assets/tournaments/logo/FE0B73DA-C309-4636-9A64-C98F30A38315.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5270/orleans-masters-badminton-2026-presented-by-victor/",
+      "status": "post"
+    },
+    {
+      "id": 5230,
+      "name": "TOYOTA Thailand Open 2026",
+      "start": "2026-05-12",
+      "end": "2026-05-17",
+      "country": "Thailand",
+      "country_code": "TH",
+      "location": "Patumwan, Thailand",
+      "category": "HSBC BWF World Tour Super 500",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1778465510/assets/tournaments/logo/3B8847C8-A4D7-4C65-B3E1-EA2314FD304B.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5230/toyota-thailand-open-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5229,
+      "name": "PERODUA Malaysia Masters 2026",
+      "start": "2026-05-19",
+      "end": "2026-05-24",
+      "country": "Malaysia",
+      "country_code": "MY",
+      "location": "Kuala Lumpur, Malaysia",
+      "category": "HSBC BWF World Tour Super 500",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1770622796/assets/tournaments/logo/71AC3AB2-C072-444C-B479-4AC73C756C14.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5229/perodua-malaysia-masters-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5649,
+      "name": "KFF Singapore Badminton Open 2026",
+      "start": "2026-05-26",
+      "end": "2026-05-31",
+      "country": "Singapore",
+      "country_code": "SG",
+      "location": "Singapore, Singapore",
+      "category": "HSBC BWF World Tour Super 750",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1772584408/assets/tournaments/logo/034085E6-A6C1-4D5D-AACF-1CA3EDB1C582.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5649/kff-singapore-badminton-open-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5528,
+      "name": "POLYTRON Indonesia Open 2026",
+      "start": "2026-06-02",
+      "end": "2026-06-07",
+      "country": "Indonesia",
+      "country_code": "ID",
+      "location": "Jakarta, Indonesia",
+      "category": "HSBC BWF World Tour Super 1000",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1779154822/assets/tournaments/logo/5A719D43-A131-43FC-9A7F-BAFBC0B551E8.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5528/polytron-indonesia-open-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5215,
+      "name": "SATHIO GROUP Australian Badminton Open 2026",
+      "start": "2026-06-09",
+      "end": "2026-06-14",
+      "country": "Australia",
+      "country_code": "AU",
+      "location": "Sydney, Australia",
+      "category": "HSBC BWF World Tour Super 500",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1768179633/assets/tournaments/logo/C8385C7E-F4AB-48C7-881B-122DE3304633.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5215/sathio-group-australian-badminton-open-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5214,
+      "name": "SANDS CHINA LTD. Macau Open 2026",
+      "start": "2026-06-16",
+      "end": "2026-06-21",
+      "country": "Macau China",
+      "country_code": null,
+      "location": "Macau, Macau China",
+      "category": "HSBC BWF World Tour Super 300",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1775790024/assets/tournaments/logo/0FE7A0E9-A04C-47A4-A042-85A48ED966EC.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5214/sands-china-ltd-macau-open-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5701,
+      "name": "YONEX US Open 2026",
+      "start": "2026-06-23",
+      "end": "2026-06-28",
+      "country": "USA",
+      "country_code": null,
+      "location": "Fullerton, CA, USA",
+      "category": "HSBC BWF World Tour Super 300",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1776911773/assets/tournaments/logo/61701B09-39B5-4491-9DE3-40E927472370.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5701/yonex-us-open-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5271,
+      "name": "YONEX Canada Open 2026",
+      "start": "2026-06-30",
+      "end": "2026-07-05",
+      "country": "Canada",
+      "country_code": "CA",
+      "location": "Markham Ontario, Canada",
+      "category": "HSBC BWF World Tour Super 300",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1767678521/assets/tournaments/logo/E3ED5EB9-7873-4ACF-9738-C5C6ECE01F96.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5271/yonex-canada-open-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5213,
+      "name": "DAIHATSU Japan Open 2026",
+      "start": "2026-07-14",
+      "end": "2026-07-19",
+      "country": "Japan",
+      "country_code": "JP",
+      "location": "Tokyo, Japan",
+      "category": "HSBC BWF World Tour Super 750",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1778032423/assets/tournaments/logo/A05984E7-69C8-46AD-ACB8-906CA66D6913.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5213/daihatsu-japan-open-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5622,
+      "name": "VICTOR China Open 2026",
+      "start": "2026-07-21",
+      "end": "2026-07-26",
+      "country": "China",
+      "country_code": "CN",
+      "location": "Changzhou, China",
+      "category": "HSBC BWF World Tour Super 1000",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1767679023/assets/tournaments/logo/718B4055-FCD5-4652-B599-D9E6DFD256AB.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5622/victor-china-open-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5514,
+      "name": "YONEX Taipei Open 2026",
+      "start": "2026-07-28",
+      "end": "2026-08-02",
+      "country": "Chinese Taipei",
+      "country_code": "TW",
+      "location": "Taipei, Chinese Taipei",
+      "category": "HSBC BWF World Tour Super 300",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1767679088/assets/tournaments/logo/97FF954D-0A47-498D-81D1-B9105D891B59.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5514/yonex-taipei-open-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5596,
+      "name": "VICTOR Korea Masters 2026",
+      "start": "2026-08-04",
+      "end": "2026-08-09",
+      "country": "Korea",
+      "country_code": "KR",
+      "location": "Asan, Korea",
+      "category": "HSBC BWF World Tour Super 300",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1781505765/assets/tournaments/logo/5A942038-9A9E-4202-886D-539B48CB0867.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5596/victor-korea-masters-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5625,
+      "name": "LI-NING China Masters 2026",
+      "start": "2026-09-01",
+      "end": "2026-09-06",
+      "country": "China",
+      "country_code": "CN",
+      "location": "Shenzhen, China",
+      "category": "HSBC BWF World Tour Super 750",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1767680913/assets/tournaments/logo/593CF690-836C-47A7-A710-4FF599A473F3.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5625/li-ning-china-masters-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5594,
+      "name": "CLASH OF CLANS Arctic Open 2026 powered by YONEX",
+      "start": "2026-10-06",
+      "end": "2026-10-11",
+      "country": "Finland",
+      "country_code": "FI",
+      "location": "Vantaa, Finland",
+      "category": "HSBC BWF World Tour Super 500",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1767681284/assets/tournaments/logo/A0E6DE07-D611-4333-BAF3-2D53D2C3A0E1.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5594/clash-of-clans-arctic-open-2026-powered-by-yonex/",
+      "status": "post"
+    },
+    {
+      "id": 5210,
+      "name": "VICTOR Denmark Open 2026",
+      "start": "2026-10-13",
+      "end": "2026-10-18",
+      "country": "Denmark",
+      "country_code": "DK",
+      "location": "Odense, Denmark",
+      "category": "HSBC BWF World Tour Super 750",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1767681395/assets/tournaments/logo/280293F8-8DB0-437B-8290-4A65B4A3A494.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5210/victor-denmark-open-2026/",
+      "status": "post"
+    },
+    {
+      "id": 5272,
+      "name": "YONEX French Open 2026",
+      "start": "2026-10-20",
+      "end": "2026-10-25",
+      "country": "France",
+      "country_code": "FR",
+      "location": "Tremblay-en-France, France",
+      "category": "HSBC BWF World Tour Super 750",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1767681524/assets/tournaments/logo/02C81098-27CE-498C-AABD-8C520607CEAD.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5272/yonex-french-open-2026/",
+      "status": "live"
+    },
+    {
+      "id": 5273,
+      "name": "HYLO Open 2026",
+      "start": "2026-10-27",
+      "end": "2026-11-01",
+      "country": "Germany",
+      "country_code": "DE",
+      "location": "Saarbrücken, Germany",
+      "category": "HSBC BWF World Tour Super 500",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1767681599/assets/tournaments/logo/A2064CBE-3609-4248-82A6-A51558F34FB9.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5273/hylo-open-2026/",
+      "status": "future"
+    },
+    {
+      "id": 5597,
+      "name": "YEOSU VICTOR Korea Open 2026",
+      "start": "2026-11-03",
+      "end": "2026-11-08",
+      "country": "Korea",
+      "country_code": "KR",
+      "location": "Yeosu city, Korea",
+      "category": "HSBC BWF World Tour Super 500",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1790041436/assets/tournaments/logo/3637F0DA-82DE-4E51-9E12-FE7BB9C79E36.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5597/yeosu-victor-korea-open-2026/",
+      "status": "future"
+    },
+    {
+      "id": 5216,
+      "name": "Kumamoto Masters Japan 2026",
+      "start": "2026-11-10",
+      "end": "2026-11-15",
+      "country": "Japan",
+      "country_code": "JP",
+      "location": "Kumamoto, Japan",
+      "category": "HSBC BWF World Tour Super 500",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1767681813/assets/tournaments/logo/5CC4D285-D8E0-4747-A6BF-A2D271B94BC7.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5216/kumamoto-masters-japan-2026/",
+      "status": "future"
+    },
+    {
+      "id": 5218,
+      "name": "LI-NING Hong Kong Open 2026",
+      "start": "2026-11-17",
+      "end": "2026-11-22",
+      "country": "Hong Kong China",
+      "country_code": "HK",
+      "location": "Hong Kong, China, Hong Kong China",
+      "category": "HSBC BWF World Tour Super 500",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1747966851/assets/tournaments/logo/3D2C5586-BB65-4575-8C38-47E290442887.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5218/li-ning-hong-kong-open-2026/",
+      "status": "future"
+    },
+    {
+      "id": 5274,
+      "name": "Syed Modi India International 2026",
+      "start": "2026-11-24",
+      "end": "2026-11-29",
+      "country": "India",
+      "country_code": "IN",
+      "location": "Lucknow, India",
+      "category": "HSBC BWF World Tour Super 300",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1767682175/assets/tournaments/logo/C7F5AAA6-8A74-40A0-A7B3-EF072887354C.png",
+      "url": "https://bwfworldtour.bwfbadminton.com/tournament/5274/syed-modi-india-international-2026/",
+      "status": "future"
+    },
+    {
+      "id": 5602,
+      "name": "HSBC BWF World Tour Finals 2026",
+      "start": "2026-12-09",
+      "end": "2026-12-13",
+      "country": "China",
+      "country_code": "CN",
+      "location": "Hangzhou, China",
+      "category": "HSBC BWF World Tour Finals",
+      "logo": "https://img.bwfbadminton.com/image/upload/v1767682390/assets/tournaments/logo/A7F79D23-D70B-4062-9629-E0DD2B1A968D.png",
+      "url": "https://bwfworldtourfinals.bwfbadminton.com/tournament/5602/hsbc-bwf-world-tour-finals-2026/",
+      "status": "future"
+    }
+  ],
+  "season": 2026,
+  "upcoming_matches": [],
+  "retrieved_at": "2026-10-24T05:49:00.930969+00:00",
+  "history": {
+    "checked_at": "2026-10-24",
+    "through": 2026,
+    "scope": "Senior national teams. Thomas Cup through 2026, Uber Cup through 2026, Sudirman Cup through 2025. Individual titles, Olympics and continental championships excluded.",
+    "sources": [
+      {
+        "name": "BWF Thomas & Uber Cup history",
+        "url": "https://bwfthomasubercups.bwfbadminton.com/history/"
+      },
+      {
+        "name": "BWF Sudirman Cup history",
+        "url": "https://bwfsudirmancup.bwfbadminton.com/history/"
+      },
+      {
+        "name": "2026 finals · Yonex",
+        "url": "https://www.yonex.com/news/badminton/china-and-korea-triumph-at-thomas-uber-cup-finals-2026/"
+      },
+      {
+        "name": "2025 Sudirman Cup · Badminton Asia",
+        "url": "https://badmintonasia.org/2025/05/04/china-clinch-fourth-straight-sudirman-cup-title/"
+      }
+    ],
+    "rows": [
+      {
+        "name": "China",
+        "country_code": "CN",
+        "thomas": 12,
+        "uber": 16,
+        "sudirman": 14
+      },
+      {
+        "name": "Indonesia",
+        "country_code": "ID",
+        "thomas": 14,
+        "uber": 3,
+        "sudirman": 1
+      },
+      {
+        "name": "Korea",
+        "country_code": "KR",
+        "thomas": 0,
+        "uber": 3,
+        "sudirman": 4
+      },
+      {
+        "name": "Japan",
+        "country_code": "JP",
+        "thomas": 1,
+        "uber": 6,
+        "sudirman": 0
+      },
+      {
+        "name": "Malaysia",
+        "country_code": "MY",
+        "thomas": 5,
+        "uber": 0,
+        "sudirman": 0
+      },
+      {
+        "name": "United States",
+        "country_code": "US",
+        "thomas": 0,
+        "uber": 3,
+        "sudirman": 0
+      },
+      {
+        "name": "Denmark",
+        "country_code": "DK",
+        "thomas": 1,
+        "uber": 0,
+        "sudirman": 0
+      },
+      {
+        "name": "India",
+        "country_code": "IN",
+        "thomas": 1,
+        "uber": 0,
+        "sudirman": 0
+      }
+    ]
+  },
+  "stale": false,
+  "source": "BWF public fan-site feeds"
+}

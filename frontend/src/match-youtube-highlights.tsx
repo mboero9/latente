@@ -89,7 +89,7 @@ export function MatchYoutubeHighlights({match}:{match:Match}) {
       <div class="match-youtube-video-copy">
         <strong class="match-youtube-video-title" data-no-translate>{video.title}</strong>
         <span class="match-youtube-fixture">
-          {match.home.name} – {match.away.name} · {match.league.name}
+          <span data-no-translate>{match.home.name}</span> – <span data-no-translate>{match.away.name}</span> · {match.league.name}
         </span>
         <small class="updated"><span>Fuente:</span> {video.channel}
           {video.source_kind==="organizer" ? <span> · canal del organizador</span>
