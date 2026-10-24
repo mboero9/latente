@@ -1,6 +1,7 @@
 import { uiLocale } from "./ui-locale";
 import { useApi } from "./api";
 import { TeamMark } from "./team-mark";
+import type { RugbyDashboardData } from "./rugby-dashboard";
 import "./multisport-home.css";
 
 type RawGame = {
@@ -16,11 +17,18 @@ type RawGame = {
   status?: string | null;
   state?: string | null;
   completed?: boolean;
+  live?: boolean;
 };
 
 type ScoreFeed = { games?: RawGame[] };
 type SnapshotFeed = { matches?: RawGame[] };
-type RugbyFeed = { games?: RawGame[] };
+type MotoGPFeed = {available:boolean;stale?:boolean;calendar?:{
+  id:string;name:string;start:string;date:string;status:string;circuit:string;}[];
+  upcoming?:{id:string;name:string;start:string;date:string;status:string;circuit:string;}[];
+  updated_at?:string;};
+type F1ScheduleFeed = {active:boolean;weekend?:{session?:{
+  kind:string;number:number|null;start_at:string;end_at:string;status:string
+  };event:string}|null};
 type Sport = {
   slug: string;
   title: string;
@@ -84,7 +92,7 @@ function normalizedGames(sports: Sport[], now: Date): HomeGame[] {
     const finished = !!game.completed ||
       /^(ft|aet|pen|final|finished|ended|completed|full time|after overtime|post)$/i.test(status) ||
       state === "post";
-    const claimsLive = state === "in" || state === "live" ||
+    const claimsLive = game.live === true || state === "in" || state === "live" ||
       /^(live|playing|in progress|in play|1h|2h|ht|et|q[1-4]|p[1-4])$/i.test(status);
     const live = !finished && claimsLive &&
       Math.abs(now.getTime() - when.getTime()) < 12 * 3600000;
@@ -147,14 +155,16 @@ export function MultisportHome() {
   const { result:nfl } = useApi<ScoreFeed>("/api/scoreboard/nfl", 180000);
   const { result:nhl } = useApi<ScoreFeed>("/api/scoreboard/nhl", 180000);
   const { result:mlb } = useApi<ScoreFeed>("/api/scoreboard/mlb", 180000);
-  const { result:rugbyUrba } = useApi<RugbyFeed>("/api/rugby/urba", 300000);
-  const { result:rugbyChampionship } = useApi<RugbyFeed>("/api/rugby/championship", 300000);
+  const { result:rugby } = useApi<RugbyDashboardData>("/api/rugby/dashboard", 60000);
+  const { result:motogp } = useApi<MotoGPFeed>("/api/reference/motogp?season="+new Date().getFullYear(), 300000);
+  const { result:f1 } = useApi<F1ScheduleFeed>("/api/f1/live-timing", 60000);
   const { result:basketball } = useApi<SnapshotFeed>("/api/sports/basketball/overview", 300000);
 
   const sports: Sport[] = [
     {slug:"nba",title:"NBA",icon:"🏀",rank:0,games:nba?.data?.games || []},
     {slug:"rugby",title:"Rugby",icon:"🏉",rank:7,games:[
-      ...(rugbyUrba?.data?.games || []), ...(rugbyChampionship?.data?.games || [])]},
+      ...(rugby?.data?.live || []), ...(rugby?.data?.upcoming || []),
+      ...(rugby?.data?.recent || [])]},
     {slug:"basketball",title:"Básquet",icon:"🏀",rank:6,games:basketball?.data?.matches || []},
     {slug:"wnba",title:"WNBA",icon:"🏀",rank:5,games:wnba?.data?.games || []},
     {slug:"nfl",title:"NFL",icon:"🏈",rank:2,games:nfl?.data?.games || []},
@@ -175,6 +185,13 @@ export function MultisportHome() {
     .sort((a,b)=>a.date.localeCompare(b.date) || byRank(a,b)).slice(0,8);
   const recent = all.filter(game=>game.finished && dayAR(new Date(game.date))!==today)
     .sort((a,b)=>b.date.localeCompare(a.date) || byRank(a,b)).slice(0,8);
+  // Racing sessions are events, not fabricated team-vs-team fixtures.
+  const races = (motogp?.data?.upcoming || []).filter(event=>event.id&&event.date&&
+    new Date(event.date+"T23:59:59Z").getTime()>=now.getTime()).slice(0,3);
+  const raceInProgress = races.filter(event=>/^(live|in.progress|in progress)$/i.test(event.status));
+  const f1session=f1?.data?.weekend?.session;
+  const f1Date=f1session?.start_at?new Date(f1session.start_at):null;
+  const f1NotOld=f1Date&&f1Date.getTime()+3*3600000>now.getTime();
   return <section class="multi-home panel" aria-label="Marcadores de otros deportes">
     <div class="multi-home-heading">
       <div>
@@ -193,11 +210,32 @@ export function MultisportHome() {
       <p class="multi-home-empty">No hay otros partidos en vivo confirmados por las fuentes en este momento.</p>}
     <GameStrip title="Partidos de hoy" games={todayGames}/>
     <GameStrip title="Próximos encuentros" games={upcoming}/>
+    {(races.length>0||f1NotOld)&&<section class="multi-home-strip" aria-label="Próximas carreras y sesiones">
+      <h3>Próximas carreras y sesiones</h3>
+      <div class="multi-home-grid">
+        {f1NotOld&&f1session&&<article class="multi-home-game">
+          <div class="multi-home-game-top"><span>🏎️ Fórmula 1 · {f1?.data?.active?"EN VIVO CONFIRMADO":"Horario oficial"}</span>
+            <span>{clockAR(f1Date!)}</span></div>
+          <strong>{f1session.kind==="practice"?"Práctica libre "+f1session.number:
+            f1session.kind==="qualifying"?"Clasificación":"Carrera"}</strong>
+          <p class="multi-home-event-sub" data-no-translate>{f1?.data?.weekend?.event}</p>
+          <a class="multi-home-game-link" href="#/sport/f1">Ver Fórmula 1 ↗</a>
+        </article>}
+        {races.map(event=><article class="multi-home-game" key={event.id}>
+          <div class="multi-home-game-top"><span>🏍️ MotoGP · {raceInProgress.includes(event)?"EN CURSO":"Próximo GP"}</span>
+            <span>{new Date(event.start+"T12:00:00Z").toLocaleDateString(uiLocale(),{timeZone:"UTC",day:"numeric",month:"short"})}</span>
+          </div>
+          <strong data-no-translate>{event.name}</strong>
+          <p class="multi-home-event-sub" data-no-translate>{event.circuit}</p>
+          <small class="multi-home-event-sub">Fecha del GP confirmada · hora de largada pendiente</small>
+          <a class="multi-home-game-link" href="#/sport/motogp">Ver MotoGP ↗</a>
+        </article>)}
+      </div>
+    </section>}
     <GameStrip title="Últimos resultados" games={recent}/>
     {!all.length && <p class="multi-home-empty">Los resultados aparecerán cuando las fuentes
       publiquen datos confirmados. Mientras tanto, podés entrar a cada deporte.</p>}
-    <p class="multi-home-footer">Fuente: ESPN (ligas estadounidenses) y registros importados
-      de API-Sports (otros deportes). Los datos se conservan si se agota una cuota;
+    <p class="multi-home-footer">Fuente: ESPN (ligas estadounidenses), Rugby en PostgreSQL y calendario MotoGP. Los datos se conservan si se agota una cuota;
       la frecuencia efectiva depende del proveedor.</p>
   </section>;
 }
