@@ -13,9 +13,9 @@ def test_f1_has_real_mobile_cards_with_full_driver_names():
     styles=read("frontend/src/style.css")
     assert 'function F1MobileRows({data,tab}' in f1
     assert '<F1MobileRows data={data} tab={tab}/>' in f1
-    assert '<strong>{d.name}</strong>' in f1
-    assert '<strong>{t.name}</strong>' in f1
-    assert '<strong>{d.driver}</strong>' in f1
+    assert '<strong><span data-no-translate>{d.name}</span></strong>' in f1
+    assert '<strong><span data-no-translate>{t.name}</span></strong>' in f1
+    assert '<strong><span data-no-translate>{d.driver}</span></strong>' in f1
     assert '<F1Portrait name={d.name} photo={d.photo}/>' in f1
     assert '<F1Nationality value={d.nationality}/>' in f1
     assert '<F1TeamLogo name={d.team}/>' in f1
