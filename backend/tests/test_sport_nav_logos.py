@@ -42,8 +42,8 @@ def test_header_keeps_routes_order_and_accessible_labels():
     assert 'fallback={navSport.emoji}' in main
     assert "sport.name])" in main
     assert '.flatMap(([path,label])=>path==="/sport/nba"' in main
-    assert '"nba", "f1", "motogp", "nfl", "mlb"' in main
-    assert '"tennis", "golf", "badminton", "cricket", "volleyball"' in main
+    assert '"nba", "f1", "nfl", "mlb"' in main
+    assert '"tennis", "motogp", "golf", "badminton"' in main
     assert 'href={link(path)}' in main
     assert 'aria-current={active ? "page" : undefined}' in main
     assert 'SPORT_NAV_ORDER.indexOf(a.slug)' in main

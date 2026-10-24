@@ -37,6 +37,6 @@ test("the translation switch uses EN and PT dictionaries and skips proper-name e
   const sports=source("other-sports.tsx");
   const main=source("main.tsx");
   assert.match(sports,/slug: "badminton"/);
-  assert.match(main,/"tennis", "golf", "badminton"/);
+  assert.match(main,/"tennis", "motogp", "golf", "badminton"/);
   assert.match(sports,/if \(slug === "badminton"\) return <BadmintonPage \/>/);
 });
