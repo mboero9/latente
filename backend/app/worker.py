@@ -932,6 +932,15 @@ def periodic_side_jobs():
                      len(espn_report["unavailable"]))
         except Exception as exc:
             log.warning("espn_rugby_sync_error_type=%s", type(exc).__name__)
+        # Lightweight 15-minute near-match ESPN rugby refresh. The provider
+        # is queried only by the worker; API/frontend read PostgreSQL snapshots.
+        try:
+            from .rugby_api import sync_espn_active_once
+            fresh = sync_espn_active_once(max_leagues=1)
+            log.info("espn_rugby_nearby attempts=%s updated=%s",
+                     len(fresh["attempted"]), len(fresh["updated"]))
+        except Exception as exc:
+            log.warning("espn_rugby_nearby_error_type=%s", type(exc).__name__)
         try:
             from .rugby_api import sync_sportsdb_once
             rugby_fallback=sync_sportsdb_once(max_leagues=2)
