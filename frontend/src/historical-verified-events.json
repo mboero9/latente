@@ -13,7 +13,9 @@
       "minute": "49",
       "official_source": "https://www.spl.com.sa/en/videos/youtube/ronaldo-gets-goal-982-as-al-nassr-triumph-powered-by-toyota",
       "verified_total": 982,
-      "verified_at": "2026-10-23"
+      "verified_at": "2026-10-23",
+      "disputed_note": "La Saudi Pro League acredita el gol 982 a Cristiano; Opta registra el tanto como autogol de Andrei Girotto (981 según ese criterio).",
+      "disputed_with": "https://optaplayerstats.statsperform.com/en_GB/soccer/saudi-league-2026-2027/4vs6oaojacz5bwo1320rkk844/match/view/8fbi6f4rcgt20vxbhhl53s9hw/opta-points"
     }
   ]
 }
