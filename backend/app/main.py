@@ -816,7 +816,8 @@ def sport_overview(sport: str):
         raise HTTPException(404, "Deporte no disponible")
     today = utcnow().astimezone(ZoneInfo("America/Argentina/Buenos_Aires")).date()
     from_date = (today - timedelta(days=7)).isoformat()
-    to_date = (today + timedelta(days=7)).isoformat()
+    # Include four weeks of real upcoming games, not just the next seven days.
+    to_date = (today + timedelta(days=28)).isoformat()
     with session_scope() as s:
         records = list(s.scalars(select(SportSnapshot).where(
             SportSnapshot.sport == sport,
