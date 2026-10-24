@@ -1,6 +1,7 @@
 import { useState } from "preact/hooks";
 import { useApi } from "./api";
 import { F1TeamLogo } from "./f1-media";
+import { SportNavLogo } from "./sport-nav-logo";
 import { uiLocale } from "./ui-locale";
 import "./f1-live-timing.css";
 
@@ -105,13 +106,19 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
     : null;
   return <section class="f1-live-mini panel" aria-label="F1 session and live timing">
     <div class="f1-live-mini-head">
-      <div><span class={verified?"f1-live-mini-status":"f1-live-mini-status f1-live-mini-planned"}>
-        ● {verified?(data?.state==="INTERRUPTED"?t.interrupted:t.live):t.schedule}</span>
-        <h2>🏎 {displayName}</h2>
+      <span class="f1-live-mini-brand" aria-hidden="true">
+        <SportNavLogo slug="f1" fallback="F1"/>
+      </span>
+      <div class="f1-live-mini-head-copy">
+        <span class={verified?"f1-live-mini-status f1-live-mini-status--live":"f1-live-mini-status f1-live-mini-planned"}>
+          <span class="f1-live-mini-dot" aria-hidden="true"/>
+          {verified?(data?.state==="INTERRUPTED"?t.interrupted:t.live):t.schedule}
+        </span>
+        <h2>{displayName}</h2>
         {weekend&&<small data-no-translate>{weekend.event}</small>}
         {planned&&<small class="f1-live-mini-date">{argentinaTime(planned.start_at,true)}–{argentinaTime(planned.end_at)} ARG</small>}
       </div>
-      <a href="#/sport/f1" aria-label="Abrir Fórmula 1">↗</a>
+      <a class="f1-live-mini-link" href="#/sport/f1" aria-label="Abrir Fórmula 1">↗</a>
     </div>
     {!verified&&planned&&<div class="f1-live-mini-awaiting" role="status">
       <strong>{planned.status==="scheduled_window"?t.window:t.upcoming}</strong>

@@ -33,3 +33,15 @@ test("F1 timing is tiny and responsive in the home rail",()=>{
  assert.match(css,/max-width:550px/);
  assert.match(css,/minmax\(0,1fr\)/);
 });
+
+test("F1 live module has its official logo and never mislabels scheduled sessions as live",()=>{
+ const page=source("f1-live-timing.tsx");
+ const css=source("f1-live-timing.css");
+ assert.match(page,/<SportNavLogo slug="f1" fallback="F1"\/>/);
+ assert.match(page,/verified\?"f1-live-mini-status f1-live-mini-status--live":"f1-live-mini-status f1-live-mini-planned"/);
+ assert.match(page,/verified\?\(data\?\.state==="INTERRUPTED"\?t.interrupted:t.live\):t.schedule/);
+ assert.match(css,/\.f1-live-mini\{[\s\S]*?box-shadow:/);
+ assert.match(css,/\.f1-live-mini-brand\s*\{/);
+ assert.match(css,/\.f1-live-mini-status--live\{/);
+ assert.match(css,/\.f1-home-feature\{/);
+});
