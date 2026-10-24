@@ -1,4 +1,5 @@
 import { useState } from "preact/hooks";
+import { canonicalF1TeamKey, F1_TEAM_LOGO_FILES } from "./f1-team-identity";
 
 /** F1 photos are provided by OpenF1 as optional *source URLs* for recent
  * sessions. Never construct unknown or fake player portraits.
@@ -20,8 +21,10 @@ const VERIFIED_LOGOS: Record<string,string> = {
 
 };
 const EXTERNAL_VERIFIED_LOGOS:Record<string,string> = {
-  // Independently catalogued CC0 artwork, not an F1 corporate asset.
-  "ferrari":"https://www.svgrepo.com/show/303485/ferrari-logo.svg",
+  // Provider team marks, downloaded with the other same-origin assets.
+  "ferrari":"https://media.api-sports.io/formula-1/teams/3.png",
+  "mercedes":"https://media.api-sports.io/formula-1/teams/5.png",
+  "mclaren":"https://media.api-sports.io/formula-1/teams/2.png",
   // Distinct constructors: Red Bull Racing (UK) and Racing Bulls (Italy).
   // Identification only; image rights and team trademarks remain with owners.
   "red bull":"https://upload.wikimedia.org/wikipedia/en/f/fa/Red_Bull_Racing_Logo_2026.svg",
@@ -80,25 +83,28 @@ export function F1Portrait({name,photo}:{name:string;photo?:string|null}) {
  </span>;
 }
 export function F1TeamLogo({name}:{name:string}) {
- const [bad,setBad]=useState(false);
+ const [failed,setFailed]=useState<string[]>([]);
  // Joins like McLaren / Mercedes are not a single constructor emblem.
  // Data providers use different sponsor/team suffixes for the same
- // current constructor. Match only these two unambiguous team families.
- const normalized=name.toLowerCase().trim().replace(/\s+/g," ");
+ // current constructor. Resolve verified API-Sports and ESPN aliases first.
+ const normalized=canonicalF1TeamKey(name);
  const key=/\bcadillac\b/.test(normalized) ? "cadillac"
    : /\baston martin\b/.test(normalized) ? "aston martin" : normalized;
  const filename=VERIFIED_LOGOS[key];
  const initials=name.split(/\s+/).slice(0,2).map(s=>s[0]).join("").toUpperCase();
  const colour=TEAM_COLOURS[key]||"#5e86a5";
- const url=filename?
-  `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(filename)}`:
-  EXTERNAL_VERIFIED_LOGOS[key] || null;
+ const local=F1_TEAM_LOGO_FILES[key];
+ const remote=EXTERNAL_VERIFIED_LOGOS[key] || (filename?
+  `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(filename)}`:null);
+ const sources=[local?`/logos/f1/${local}`:null,remote].filter((url):url is string=>Boolean(url));
+ const url=sources.find(source=>!failed.includes(source));
  const redBullGroup = ["red bull","red bull racing","oracle red bull racing",
     "racing bulls","rb f1 team","visa cash app racing bulls","visa cash app rb","rb"].includes(key);
  return <span class={redBullGroup?"f1-team-logo f1-redbull-logo":"f1-team-logo"} title={name}>
-  {url&&!bad?<img alt="" src={url} loading="lazy" decoding="async"
-    referrerPolicy="no-referrer" onError={()=>setBad(true)}/>:
+  {url?<img key={url} alt="" src={url} loading="lazy" decoding="async"
+    referrerPolicy="no-referrer" onError={()=>setFailed(previous=>[...previous,url])}/>:
     <span class="f1-team-fallback" style={{borderColor:colour,color:colour}}
       aria-hidden="true">{initials||"F1"}</span>}
  </span>;
 }
+

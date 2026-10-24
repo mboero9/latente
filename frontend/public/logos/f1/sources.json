@@ -1,0 +1,90 @@
+[
+  {
+    "team": "alpine",
+    "file": "alpine.png",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/4/4a/BWT_Alpine_F1_Team_Logo.png",
+    "type": "image/png",
+    "bytes": 74992,
+    "ok": true
+  },
+  {
+    "team": "haas",
+    "file": "haas.svg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/5/54/Haas_F1_Team_Logo.svg",
+    "type": "image/svg+xml",
+    "bytes": 6039,
+    "ok": true
+  },
+  {
+    "team": "williams",
+    "file": "williams.png",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Williams_F1_logo_2026.png",
+    "type": "image/png",
+    "bytes": 120936,
+    "ok": true
+  },
+  {
+    "team": "audi",
+    "file": "audi.svg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/03/Audif1.com_logo17_%28cropped%29.svg",
+    "type": "image/svg+xml",
+    "bytes": 7823,
+    "ok": true
+  },
+  {
+    "team": "cadillac",
+    "file": "cadillac.png",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Cadillac_Formula_1_Team_logo.png",
+    "type": "image/png",
+    "bytes": 50376,
+    "ok": true
+  },
+  {
+    "team": "aston-martin",
+    "file": "aston-martin.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/03/Aston_Martin_F1_Team_logo_2024.jpg",
+    "type": "image/jpeg",
+    "bytes": 14323,
+    "ok": true
+  },
+  {
+    "team": "ferrari",
+    "file": "ferrari.png",
+    "source": "https://media.api-sports.io/formula-1/teams/3.png",
+    "type": "image/png",
+    "bytes": 66945,
+    "ok": true
+  },
+  {
+    "team": "mercedes",
+    "file": "mercedes.png",
+    "source": "https://media.api-sports.io/formula-1/teams/5.png",
+    "type": "image/png",
+    "bytes": 160687,
+    "ok": true
+  },
+  {
+    "team": "mclaren",
+    "file": "mclaren.png",
+    "source": "https://media.api-sports.io/formula-1/teams/2.png",
+    "type": "image/png",
+    "bytes": 110810,
+    "ok": true
+  },
+  {
+    "team": "red-bull",
+    "file": "red-bull.svg",
+    "source": "https://upload.wikimedia.org/wikipedia/en/f/fa/Red_Bull_Racing_Logo_2026.svg",
+    "type": "image/svg+xml",
+    "bytes": 27041,
+    "ok": true
+  },
+  {
+    "team": "racing-bulls",
+    "file": "racing-bulls.svg",
+    "source": "https://upload.wikimedia.org/wikipedia/en/2/2b/VCARB_F1_logo.svg",
+    "type": "image/svg+xml",
+    "bytes": 17580,
+    "ok": true
+  }
+]

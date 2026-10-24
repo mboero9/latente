@@ -819,7 +819,6 @@ function FixturesView({
           </section>}
           {!league && interMiamiFocus && LIVE.has(interMiamiFocus.status) && <section
             class="inter-miami-live-focus" aria-label="Inter Miami destacado en vivo">
-            <Focus match={interMiamiFocus} tz={tz}/>
             <MessiGoalTracker match={interMiamiFocus}/>
           </section>}
 
@@ -889,9 +888,8 @@ function FixturesView({
           <Updated meta={result?.meta} />
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
-          {spotlight && !(interMiamiFocus && LIVE.has(interMiamiFocus.status))
-            && <Focus match={spotlight} tz={tz} />}
-          <MiniTable league={league || leagues.find(l => l.id === 128) || leagues.find(l => l.country === "Argentina" && l.kind?.toLowerCase() === "league") || leagues[0]} />
+          {spotlight && <Focus match={spotlight} tz={tz} />}
+          {league && <MiniTable league={league} />}
           {!league && <AdPlacement placement="side" />}
           {!league && <a class="f1-home-feature panel" href={link("/sport/f1")}
             aria-label="Abrir Fórmula 1, campeonato 2026 y campeones históricos">
@@ -1995,4 +1993,5 @@ function App() {
 }
 
 render(<App />, document.getElementById("app")!);
+
 

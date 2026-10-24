@@ -1,4 +1,4 @@
-"""Three independent historical rankings follow Argentina standings in the RIGHT sidebar."""
+"""Home keeps En foco and F1 above the three independent historical rankings."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -12,12 +12,15 @@ def test_home_renders_three_full_historical_tables_in_order():
     assert 'class="home-historics"' in fixture_home
     assert 'home-content-columns' in fixture_home
     aside = fixture_home.index('aria-label="Resumen de la jornada e históricos"')
-    mini = fixture_home.index('<MiniTable league={league || leagues.find(l => l.id === 128)')
+    focus = fixture_home.index('{spotlight && <Focus match={spotlight} tz={tz} />}')
+    mini = fixture_home.index('{league && <MiniTable league={league} />}')
+    f1 = fixture_home.index('<F1LiveTiming compact/>')
     historical = fixture_home.index('class="home-historics"')
     note = fixture_home.index('<div class="quiet-note">')
-    assert fixture_home.index('</section>\n        <aside') < aside < mini < historical < note
+    assert fixture_home.index('</section>\n        <aside') < aside < focus < mini < f1 < historical < note
     assert 'home-right-column' in fixture_home
-    assert 'league || leagues.find(l => l.id === 128)' in fixture_home
+    assert 'league || leagues.find(l => l.id === 128)' not in fixture_home
+    assert '<Focus match={interMiamiFocus}' not in fixture_home
     assert fixture_home.index('<WorldScorersSection/>') < fixture_home.index('<ClubHonours/>') < fixture_home.index('<NationalHonours/>')
     assert fixture_home.count('<WorldScorersSection/>') == 1
     assert '<WorldScorersTeaser />' not in fixture_home
@@ -70,4 +73,5 @@ def test_home_omits_generic_delay_but_keeps_actionable_alerts():
     assert 'Actualización automática detenida' in main
     assert 'Algunas actualizaciones están demoradas' not in main
     assert 'meta.updated_at' in main
+
 
