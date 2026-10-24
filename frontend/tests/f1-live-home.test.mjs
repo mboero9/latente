@@ -1,0 +1,30 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const source=path=>readFileSync(new URL("../src/"+path,import.meta.url),"utf8");
+test("F1 live panel renders only real active classifications",()=>{
+ const page=source("f1-live-timing.tsx");
+ assert.match(page,/if\(!data\?\.active \|\| !data\.drivers\?\.length\) return null/);
+ assert.match(page,/\/api\/f1\/live-timing/);
+ assert.match(page,/20000/);
+ assert.match(page,/driver\.tyre/);
+ assert.match(page,/driver\.in_pit/);
+ assert.match(page,/driver\.interval/);
+ assert.match(page,/driver\.gap/);
+ assert.match(page,/driver\.lap_time/);
+ assert.doesNotMatch(page,/Math\.random|mockData|placeholder.*drivers/i);
+});
+test("F1 widget follows existing home card and precedes archive",()=>{
+ const main=source("main.tsx");
+ const feature=main.indexOf('class="f1-home-feature panel"');
+ const widget=main.indexOf("<F1LiveTiming compact/>");
+ const archive=main.indexOf("<F1Champions compact/>");
+ assert.ok(feature>=0 && widget>feature && archive>widget);
+ assert.match(main,/!league && <F1LiveTiming compact\/>/);
+});
+test("F1 timing is tiny and responsive in the home rail",()=>{
+ const css=source("f1-live-timing.css");
+ assert.match(css,/\.f1-live-mini-row/);
+ assert.match(css,/max-width:550px/);
+ assert.match(css,/minmax\(0,1fr\)/);
+});
