@@ -45,3 +45,16 @@ test("F1 live module has its official logo and never mislabels scheduled session
  assert.match(css,/\.f1-live-mini-status--live\{/);
  assert.match(css,/\.f1-home-feature\{/);
 });
+
+test("F1 post-session fallback never masquerades as live and always links official results",()=>{
+ const page=source("f1-live-timing.tsx");
+ assert.match(page,/const published=Boolean\(!verified && completed\?\.available/);
+ assert.match(page,/published\?t\.published:t\.schedule/);
+ assert.match(page,/\{published&&<div class="f1-live-mini-results"/);
+ assert.match(page,/!verified&&!published&&planned/);
+ assert.match(page,/formula1\.com\/en\/racing\/2026\/united-states/);
+ assert.match(page,/completed!\.kind==="qualifying"/);
+ const css=source("f1-live-timing.css");
+ assert.match(css,/\.f1-live-mini-status--published/);
+ assert.match(css,/\.f1-live-mini-result-row/);
+});
