@@ -24,9 +24,11 @@ function timeLabel(event: LiveIncident) {
 export function LiveIncidentStrip({
   match,
   snapshot,
+  compact = false,
 }: {
   match: Match;
   snapshot?: LiveIncidentSnapshot;
+  compact?: boolean;
 }) {
   // Missing and empty event reports are NOT zero goals or zero cards.
   const incidents = snapshot?.events ?? [];
@@ -37,9 +39,12 @@ export function LiveIncidentStrip({
   ].sort((a,b)=>(a.minute??999)-(b.minute??999)||
     (a.extra??0)-(b.extra??0));
   const pending = !snapshot?.checked_at;
+  // In the matchday list omit empty or unverified reports instead of adding
+  // a placeholder to every match. The detailed view stays available.
+  if (compact && (!snapshot?.checked_at || visible.length === 0)) return null;
 
   return (
-    <div class="live-incidents" aria-label={`Goles y tarjetas: ${match.home.name} contra ${match.away.name}`}>
+    <div class={`live-incidents${compact ? " live-incidents-compact" : ""}`} aria-label={`Goles y tarjetas: ${match.home.name} contra ${match.away.name}`}>
       {visible.length ? <>
         <span class="live-incidents-caption">Goles y tarjetas</span>
         <span class="live-incidents-items">

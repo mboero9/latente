@@ -60,9 +60,11 @@ def test_live_view_prioritizes_clubs_without_duplicate_goal_panels():
     assert "focusPriority(b) - focusPriority(a)" in view
     assert "featuredIds = new Set(featuredLive.map(m=>m.id))" in view
     assert "live ? 300 : 150" in view
-    # Keep the incident parser for match details, but remove duplicated
-    # goal and card panels from the small home cards.
-    assert "LiveIncidentStrip" not in view
+    # Show compact, provider-verified incidents for live and finished games.
+    # This replaces the former no-incidents-on-home editorial preference.
+    assert 'LiveIncidentStrip match={m} snapshot={incidents} compact' in view
+    assert '["FT", "AET", "PEN"].includes(m.status)' in view
+    assert '/api/fixtures/incidents?ids=' in view
     assert "<PriorityGoals" not in view
     assert 'class="match-aggregate-band"' in view
     assert 'Global: {m.aggregate.home}–{m.aggregate.away}' in view
@@ -71,3 +73,61 @@ def test_live_view_prioritizes_clubs_without_duplicate_goal_panels():
     assert ".score .match-aggregate" not in css
     assert "⚽" in strip and "🟨" in strip and "🟥" in strip
     assert "Incidencias pendientes del proveedor" in strip
+
+
+def test_matchday_incidents_include_live_and_finished_with_no_fake_authors(monkeypatch):
+    from dataclasses import replace
+    from fastapi.testclient import TestClient
+    from app import main
+    from app.db import session_scope
+    from app.ingest import save_fixtures
+    from app.match_details import store_details
+    from test_application import league, fixture
+
+    fake = replace(main.settings, mode="api", league_scope="all", league_ids=(128,))
+    monkeypatch.setattr(main, "settings", fake)
+    with session_scope() as db:
+        league(db)
+        save_fixtures(db, [
+            fixture(1, "2H", goals={"home": 1, "away": 0}),
+            fixture(2, "FT", goals={"home": 2, "away": 1}),
+            fixture(3, "FT", goals={"home": 1, "away": 0}),
+            fixture(4, "NS"),
+        ], [128])
+        store_details(db, 1, [{
+            "time": {"elapsed": 23}, "team": {"id": 1},
+            "player": {"name": "Goleador en vivo"}, "type": "Goal",
+            "detail": "Normal Goal",
+        }], [])
+        store_details(db, 2, [{
+            "time": {"elapsed": 48}, "team": {"id": 2},
+            "player": {"name": "Autor final"}, "type": "Goal",
+            "detail": "Penalty",
+        }, {
+            "time": {"elapsed": 79}, "team": {"id": 1},
+            "player": {"name": "Expulsado"}, "type": "Card",
+            "detail": "Red Card",
+        }], [])
+    with TestClient(main.app) as client:
+        response = client.get("/api/fixtures/incidents?ids=1,2,3,4")
+        assert response.status_code == 200
+        by_id = {x["fixture_id"]: x for x in response.json()["data"]}
+        assert set(by_id) == {1, 2}
+        assert by_id[1]["events"][0]["player"] == "Goleador en vivo"
+        assert [x["kind"] for x in by_id[2]["events"]] == ["goal", "red"]
+        assert by_id[2]["events"][0]["penalty"] is True
+        assert by_id[2]["events"][1]["player"] == "Expulsado"
+        assert client.get("/api/fixtures/incidents?ids=1,nope").status_code == 422
+        assert client.get("/api/fixtures/incidents?ids=" +
+                          ",".join(str(i) for i in range(1, 352))).status_code == 422
+
+
+def test_matchday_incident_endpoint_does_not_call_provider():
+    main = (ROOT / "backend/app/main.py").read_text(encoding="utf-8")
+    method = main.split('@app.get("/api/fixtures/incidents")', 1)[1].split(
+        '@app.get(', 1)[0]
+    assert "select(FixtureDetails, Fixture)" in method
+    assert "Fixture.status.in_(" in method
+    assert '"FT", "AET", "PEN"' in method
+    assert "client.get(" not in method
+    assert "Fixture.league_id.in_(settings.league_ids)" in method

@@ -29,6 +29,6 @@ test('home shows shootouts and penalty-only notes', () => {
   assert.ok(main.includes('Tanda de penales: {shootout.home}'));
   assert.ok(main.includes('penalties={penaltiesByFixture.get(m.id)}'));
   assert.match(main,/PenaltyIncidentLine/);
-  assert.doesNotMatch(main,/LiveIncidentStrip/);
+  assert.match(main,/LiveIncidentStrip/);
   assert.match(penalties,/no convertido/);
 });
