@@ -37,6 +37,7 @@ import { argentinePositionZone, ZoneTag, ZoneLegend } from "./argentina-table-zo
 import { lowerLeagueCode, LowerLeaguePromedios } from "./lower-league-promedios";
 import { ArgentinaAnnual } from "./argentina-annual";
 import { F1Champions } from "./f1-champions";
+import { F1LiveTiming } from "./f1-live-timing";
 import { MessiGoalTracker } from "./messi-goal-tracker";
 import { ArgentinaAlltime } from "./reference-sports";
 import { FootballAnalytics } from "./football-analytics";
@@ -907,6 +908,7 @@ function FixturesView({
             <span class="f1-home-mobile-copy">F1 · Posiciones, fotos y campeones históricos</span>
             <span class="f1-home-mobile-arrow" aria-hidden="true">↗</span>
           </a>}
+          {!league && <F1LiveTiming compact/>}
           {!league && <F1Champions compact/>}
           {!league && (
             <div class="home-historics" aria-label="Tablas históricas del fútbol">
