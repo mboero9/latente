@@ -88,6 +88,15 @@ def normalize_live_timing(fixtures, now=None):
         if start is None or not (-120 <= now.timestamp() - start <= 6 * 3600):
             continue
         rows = []
+        # Only 2026: reuse the previously verified driver/team roster for
+        # team labels when Sportmonks supplies just a team_id. Live provider
+        # team names always override the archived roster.
+        if now.year == 2026:
+            from .f1_driver_media_2026 import saved_2026_media
+            known_teams = {entry["driver_number"]: entry["team_name"]
+                           for entry in saved_2026_media()}
+        else:
+            known_teams = {}
         all_results = {}
         for result in race.get("results") or []:
             if not isinstance(result, dict):
@@ -118,7 +127,7 @@ def normalize_live_timing(fixtures, now=None):
                 "number": lineup.get("driver_number"),
                 "driver": name.strip()[:90],
                 "team": ((lineup.get("team") or {}).get("name") if isinstance(lineup.get("team"), dict)
-                         else lineup.get("team_name")) or None,
+                         else lineup.get("team_name")) or known_teams.get(lineup.get("driver_number")),
                 "tyre": tyre, "tyre_laps": age,
                 "pits": _number(_extract_value(values.get("PITSTOPS"), ("pitstops", "number", "count", "value"))),
                 "in_pit": _extract_value(values.get("IN_PIT"), ("in_pit", "value")) is True,
