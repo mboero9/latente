@@ -57,10 +57,15 @@ def austin_weekend(now=None):
     chosen = current or upcoming or last
     if chosen is None:
         return None
+    # The next planned session follows the current/upcoming one,
+    # so practice -> qualifying -> race is always visible.
+    index = next((i for i, item in enumerate(sessions)
+                  if item["start_at"] == chosen["start_at"]), None)
+    following = sessions[index + 1] if index is not None and index + 1 < len(sessions) else None
     return {
         "event": "Gran Premio de Estados Unidos · Austin",
         "session": chosen,
-        "next_session": upcoming if current else None,
+        "next_session": dict(following, status="upcoming") if following else None,
         "time_zone": "America/Argentina/Buenos_Aires",
         "official_schedule_source": AUSTIN_2026_SOURCE,
         "schedule_is_live_confirmation": False,
