@@ -470,6 +470,42 @@ def messi_goals(season: int = Query(2026, ge=2020, le=2100)):
         )}
 
 
+@app.get("/api/fixtures/incidents")
+def matchday_incident_summaries(ids: str = Query("", max_length=3600)):
+    """Verified scorers and cards for the visible live/finished fixtures.
+
+    The client supplies only fixture IDs already visible on the page. This is
+    one bounded PostgreSQL read and never spends API-Football requests per view.
+    Missing snapshots are not interpreted as zero goals or zero cards.
+    """
+    from .live_incidents import compact_live_incidents
+
+    parts = ids.split(",") if ids else []
+    if len(parts) > 350 or any(not value.isdecimal() or int(value) <= 0 for value in parts):
+        raise HTTPException(422, "Lista de partidos inválida")
+    requested = list(dict.fromkeys(int(value) for value in parts))
+    if not requested:
+        return {"data": [], "meta": meta([], coverage=False)}
+    with session_scope() as s:
+        query = (
+            select(FixtureDetails, Fixture)
+            .join(Fixture, (FixtureDetails.source == Fixture.source) &
+                  (FixtureDetails.fixture_id == Fixture.id))
+            .where(Fixture.source == settings.mode, Fixture.id.in_(requested),
+                   Fixture.status.in_(tuple(sorted(set(LIVE) | {"FT", "AET", "PEN"}))))
+        )
+        if settings.mode == "api" and not settings.all_leagues:
+            query = query.where(Fixture.league_id.in_(settings.league_ids))
+        pairs = s.execute(query.limit(350)).all()
+        result = [{
+            "fixture_id": fixture.id,
+            "events": compact_live_incidents(snapshot.events),
+            "checked_at": snapshot.events_checked_at,
+        } for snapshot, fixture in pairs]
+        return {"data": result, "meta": meta([snap for snap, _ in pairs],
+                                               coverage=bool(result))}
+
+
 @app.get("/api/fixtures/live/incidents")
 def live_incident_summary():
     """Single bounded PostgreSQL read, no vendor API calls per page refresh.
