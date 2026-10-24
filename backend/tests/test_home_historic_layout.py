@@ -12,7 +12,7 @@ def test_home_renders_three_full_historical_tables_in_order():
     assert 'class="home-historics"' in fixture_home
     assert 'home-content-columns' in fixture_home
     aside = fixture_home.index('aria-label="Resumen de la jornada e históricos"')
-    focus = fixture_home.index('{spotlight && <Focus match={spotlight} tz={tz} />}')
+    focus = fixture_home.index('{spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}')
     mini = fixture_home.index('{league && <MiniTable league={league} />}')
     f1 = fixture_home.index('<F1LiveTiming compact/>')
     historical = fixture_home.index('class="home-historics"')
