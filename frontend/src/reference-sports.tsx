@@ -7,6 +7,7 @@ import {CompetitionRulesPanel} from "./competition-rules";
 import { TeamMark } from "./team-mark";
 import { F1CountryFlag, F1Portrait, F1TeamLogo } from "./f1-media";
 import { F1Champions } from "./f1-champions";
+import { F1LiveTiming } from "./f1-live-timing";
 import { F1DriverGallery } from "./f1-driver-gallery";
 import { USPlayerGallery, USChampionHistory, USUpcomingGames } from "./us-sport-features";
 import { ExtendedChampions, ExtendedSchedule } from "./extended-sports";
@@ -57,7 +58,7 @@ export function ReferenceSportPage({slug}:{slug:string}) {
   const isUS=["nhl","mlb","nfl","wnba"].includes(slug);
   const query = isCricket ? `?competition=${competition}` : `?season=${season}`;
   const {result,loading,error,retry} = useApi<F1 | NBA | Cricket>(
-    isF1||isNba||isCricket||isUS ? `/api/reference/${slug}${query}` : null, 3600000);
+    isF1||isNba||isCricket||isUS ? `/api/reference/${slug}${query}` : null, isF1 ? 60000 : 3600000);
   const data=result?.data;
   const heading=isF1?"Fórmula 1":isNba?"NBA":isCricket?"Cricket":({nhl:"NHL · Hockey",mlb:"MLB · Béisbol",nfl:"NFL",wnba:"WNBA"} as Record<string,string>)[slug]||"Deportes";
   return <section class="sport-landing">
@@ -87,6 +88,7 @@ export function ReferenceSportPage({slug}:{slug:string}) {
       <Notice>La API no responde: {error} <button onClick={retry}>Reintentar</button></Notice> :
       !data?.available ? <Notice>{data?.message || "No hay posiciones verificadas disponibles para esta selección."}</Notice> : null}
     {(isNba||isUS) && <ScoreboardPanel sport={slug} />}
+    {isF1 && <F1LiveTiming compact={false}/>}
     {isF1 && data?.available && <F1Content data={data as F1} tab={f1Tab} setTab={setF1Tab}/>}
     {isF1 && <F1DriverGallery/>}
     {isF1 && <p class="updated f1-logo-credits">Logotipos de escuderías:
