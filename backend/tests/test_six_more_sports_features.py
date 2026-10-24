@@ -42,7 +42,7 @@ def test_us_gallery_and_upcoming_support_five_sports():
 def test_handball_volley_calendar_no_guesses_and_quota_stays_20():
     scheduler=src("backend/app/sports_scheduler.py")
     backend=src("backend/app/extended_sports.py")
-    assert "(0, -1, 1, -2, 2, 7, 14, 21)" in scheduler
+    assert "(0, -1, 1, -2, 2, 7, 14, 21, 28)" in scheduler
     assert "def reserve_quota(sport, cap=20)" in scheduler
     assert 'SportSnapshot.dataset=="games"' in backend
     assert "home_score" in backend and "away_score" in backend
