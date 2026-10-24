@@ -838,6 +838,10 @@
     padding: 21px 20px 16px;
     background: var(--focus);
     color: #f5ffed;
+    box-shadow: 0 10px 26px #06375729, 0 3px 8px #0637571f;
+  }
+  :root[data-theme="dark"] .focus-card {
+    box-shadow: 0 12px 28px #0006, 0 3px 9px #0004;
   }
   .focus-label {
     display: flex;
