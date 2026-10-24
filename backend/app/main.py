@@ -796,6 +796,15 @@ def sport_verified_league(sport:str,league_id:int=Query(...,gt=0),
             coverage=data["data_available"],partial=True)}
 
 
+@app.get("/api/rugby/dashboard")
+def rugby_dashboard_summary():
+    """Snapshot-only near-future rugby across competitions, without provider calls."""
+    from .rugby_dashboard import rugby_dashboard
+    data = rugby_dashboard()
+    return {"data": data, "meta": meta([], coverage=data["available"],
+                                       source="rugby_postgresql_aggregated")}
+
+
 @app.get("/api/sports/{sport}/overview")
 def sport_overview(sport: str):
     """Calendario de 15 días desde PostgreSQL, sin consultas por visitante."""
@@ -807,7 +816,8 @@ def sport_overview(sport: str):
         raise HTTPException(404, "Deporte no disponible")
     today = utcnow().astimezone(ZoneInfo("America/Argentina/Buenos_Aires")).date()
     from_date = (today - timedelta(days=7)).isoformat()
-    to_date = (today + timedelta(days=7)).isoformat()
+    # Include four weeks of real upcoming games, not just the next seven days.
+    to_date = (today + timedelta(days=28)).isoformat()
     with session_scope() as s:
         records = list(s.scalars(select(SportSnapshot).where(
             SportSnapshot.sport == sport,

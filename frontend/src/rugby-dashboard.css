@@ -1,0 +1,23 @@
+.rugby-dashboard{display:grid;gap:10px;margin:18px 0 25px;min-width:0;}
+.rugby-dashboard-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+.rugby-dashboard-heading h2{font-size:clamp(1rem,2.6vw,1.22rem);margin:5px 0 0;}
+.rugby-dashboard-heading a{font-size:.72rem;color:var(--green);text-decoration:none;}
+.rugby-dashboard h3{font-size:.91rem;margin:8px 0 0;}
+.rugby-dashboard-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:9px;}
+.rugby-dashboard-game{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px;min-width:0;box-shadow:0 3px 12px rgba(0,0,0,.05);}
+.rugby-dashboard-game-live{border-color:#d35b62;}
+.rugby-dashboard-game-top{display:flex;gap:9px;justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:.67rem;padding-bottom:8px;}
+.rugby-dashboard-game-live .rugby-dashboard-game-top span{color:#e24a57;font-weight:800;}
+.rugby-dashboard-game-body{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center;text-align:center;}
+.rugby-dashboard-game-body>div{display:flex;align-items:center;flex-direction:column;gap:4px;min-width:0;font-size:.74rem;}
+.rugby-dashboard-game-body>div strong{overflow-wrap:anywhere;}
+.rugby-dashboard-game-body .team-mark{max-width:25px;max-height:24px;}
+.rugby-dashboard-game-body>b{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.82rem;color:var(--ink);}
+.rugby-dashboard-note{font-size:.77rem;color:var(--muted);margin:0;}
+.rugby-dashboard-details{padding:10px 0;border-top:1px solid var(--line);}
+.rugby-dashboard-details summary{cursor:pointer;font-size:.82rem;font-weight:800;margin-bottom:10px;}
+.rugby-dashboard-tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:10px;}
+.rugby-dashboard-table{padding:9px;border:1px solid var(--line);border-radius:10px;min-width:0;}
+.rugby-dashboard-table h4{font-size:.8rem;line-height:1.3;margin:2px 0 9px;}
+.rugby-dashboard-table table{font-size:.7rem;width:100%;}
+.rugby-dashboard-table th,.rugby-dashboard-table td{padding:5px;text-align:left;}

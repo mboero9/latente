@@ -4,6 +4,7 @@ import { useApi } from "./api";
 import { TeamMark } from "./team-mark";
 import { SportMatchHighlights } from "./sport-match-highlights";
 import { RugbyLeagueTables } from "./rugby-league-tables";
+import { RugbyDashboardPanel } from "./rugby-dashboard";
 import {CompetitionRulesPanel} from "./competition-rules";
 
 type Match = {
@@ -35,7 +36,7 @@ type RugbyData = {
 export function RugbyHub() {
   const [competition, setCompetition] = useState("urba");
   const [year, setYear] = useState<number | null>(null);
-  const [tab, setTab] = useState<"all" | "past" | "today" | "future">("today");
+  const [tab, setTab] = useState<"all" | "past" | "today" | "future">("future");
   const [shown,setShown] = useState(70);
   const [search,setSearch] = useState("");
   useEffect(()=>{setShown(70);setSearch("");},[competition,year,tab]);
@@ -154,6 +155,7 @@ export function RugbyHub() {
         <span><span data-no-translate>{match.home}</span></span><span class="rugby-calendar-vs">vs.</span><span><span data-no-translate>{match.away}</span></span>
       </div>)}</div>
     </details>}
+    <RugbyDashboardPanel/>
     <h2 id="rugby-match-list" class="sport-section-title">En vivo, partidos anteriores y próximos</h2>
     <div class="sports-tabs" role="group" aria-label="Mostrar partidos de rugby">
       <button class={tab === "all" ? "active" : ""} onClick={()=>setTab("all")}>Todos ({allGames.length})</button>

@@ -200,8 +200,10 @@ def due_jobs(today=None):
         # panel can gain actual events without increasing the 20-call/day cap.
         # These are real API queries when due, never synthesized fixtures.
         offsets = ((0,) if sport == "f1" else
-                   (0, -1, 1, -2, 2, 7, 14, 21)
-                   if sport in {"handball","volleyball"} else
+                   (0, -1, 1, -2, 2, 7, 14, 21, 28)
+                   if sport in {"basketball","handball","volleyball"} else
+                   (0, -1, 1, -2, 2, 7, 14)
+                   if sport in {"nfl","nba","nhl","mlb"} else
                    (0, -1, 1, -2, 2))
         for offset in offsets:
             target = today + timedelta(days=offset)
