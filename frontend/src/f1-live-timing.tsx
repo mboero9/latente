@@ -19,14 +19,21 @@ type F1Weekend = {
   event:string;session:F1Session;next_session?:F1Session|null;
   official_schedule_source:string;schedule_is_live_confirmation:false;
 };
+type CompletedRow = {rank:number;driver:string;number:string;team:string;
+  q1:string|null;q2:string|null;q3:string|null;time:string;};
+type CompletedResults = {available:boolean;authorized:boolean;kind:"qualifying"|"race"|null;
+  rows:CompletedRow[];provider?:string;official_url:string;stale?:boolean;};
 type F1LiveResponse = {
   active:boolean;configured:boolean;session?:string;state?:string;
   drivers:F1LiveDriver[];total_laps?:number|null;
   updated_at?:string;provider?:string;weekend?:F1Weekend|null;
+  completed?:CompletedResults|null;
 };
 const lang=()=>uiLocale().startsWith("pt")?"pt":uiLocale().startsWith("en")?"en":"es";
 const content={
   es:{live:"EN VIVO",interrupted:"INTERRUMPIDA",schedule:"HORARIO OFICIAL",
+    published:"RESULTADOS PUBLICADOS",publishedTitle:"Resultados",unofficial:"Resultados de Jolpica, no tiempos en vivo.",
+    officialResults:"Ver resultados oficiales F1",stale:"Datos anteriores conservados durante una interrupción.",
     position:"Posiciones",driver:"Piloto",tyre:"Neum.",pits:"Boxes",gap:"Diferencia",
     last:"Últ.",fast:"Mejor",full:"Ver todos",less:"Ver menos",pit:"EN BOXES",
     source:"Fuente",time:"Consulta",leader:"LÍDER",
@@ -38,6 +45,8 @@ const content={
     timing:"La tabla depende de la cobertura comercial; no inventamos velocidad ni DRS.",
     calendar:"Calendario oficial"},
   en:{live:"LIVE",interrupted:"INTERRUPTED",schedule:"OFFICIAL SCHEDULE",
+    published:"RESULTS PUBLISHED",publishedTitle:"Results",unofficial:"Jolpica results, not live timing.",
+    officialResults:"Official F1 results",stale:"Previous data retained during provider outage.",
     position:"Running order",driver:"Driver",tyre:"Tyre",pits:"Pits",gap:"Gap",
     last:"Last",fast:"Best",full:"Show all",less:"Show less",pit:"IN PIT",
     source:"Source",time:"Fetched",leader:"LEADER",
@@ -49,6 +58,8 @@ const content={
     timing:"Timing depends on licensed coverage; speed and DRS are not invented.",
     calendar:"Official timetable"},
   pt:{live:"AO VIVO",interrupted:"INTERROMPIDA",schedule:"HORÁRIO OFICIAL",
+    published:"RESULTADOS PUBLICADOS",publishedTitle:"Resultados",unofficial:"Resultados da Jolpica, não tempos ao vivo.",
+    officialResults:"Resultados oficiais F1",stale:"Dados anteriores mantidos durante uma interrupção.",
     position:"Posições",driver:"Piloto",tyre:"Pneu",pits:"Boxes",gap:"Diferença",
     last:"Últ.",fast:"Melhor",full:"Ver todos",less:"Ver menos",pit:"NOS BOXES",
     source:"Fonte",time:"Consulta",leader:"LÍDER",
@@ -91,7 +102,9 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
   const data=result?.data;
   const weekend=data?.weekend;
   const verified=Boolean(data?.active && data.drivers?.length);
-  if(!verified && !weekend) return null;
+  const completed=data?.completed;
+  const published=Boolean(!verified && completed?.available && completed.rows.length>0);
+  if(!verified && !weekend && !published) return null;
   const t=content[lang()];
   const planned=weekend?.session;
   const kind=verified?(actualKind(data?.session)||planned?.kind||"race"):(planned?.kind||"race");
@@ -99,7 +112,8 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
     ? data.session
     : planned?sessionName(planned,t):"F1";
   const rows=verified?(all?data!.drivers:data!.drivers.slice(0,compact?8:22)):[];
-  const canExpand=verified&&compact&&(data?.drivers.length||0)>8;
+  const completedRows=published?(all?completed!.rows:completed!.rows.slice(0,compact?8:22)):[];
+  const canExpand=compact&&(verified?(data?.drivers.length||0)>8:published&&(completed?.rows.length||0)>8);
   const fetched=data?.updated_at?new Date(data.updated_at):null;
   const fetchedLabel=fetched&&!Number.isNaN(fetched.getTime())
     ? fetched.toLocaleTimeString(uiLocale(),{hour:"2-digit",minute:"2-digit",timeZone:"America/Argentina/Buenos_Aires"})
@@ -110,9 +124,12 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
         <SportNavLogo slug="f1" fallback="F1"/>
       </span>
       <div class="f1-live-mini-head-copy">
-        <span class={verified?"f1-live-mini-status f1-live-mini-status--live":"f1-live-mini-status f1-live-mini-planned"}>
+        <span class={verified?"f1-live-mini-status f1-live-mini-status--live":
+          published?"f1-live-mini-status f1-live-mini-status--published":
+          "f1-live-mini-status f1-live-mini-planned"}>
           <span class="f1-live-mini-dot" aria-hidden="true"/>
-          {verified?(data?.state==="INTERRUPTED"?t.interrupted:t.live):t.schedule}
+          {verified?(data?.state==="INTERRUPTED"?t.interrupted:t.live):
+            published?t.published:t.schedule}
         </span>
         <h2>{displayName}</h2>
         {weekend&&<small data-no-translate>{weekend.event}</small>}
@@ -120,7 +137,7 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
       </div>
       <a class="f1-live-mini-link" href="#/sport/f1" aria-label="Abrir Fórmula 1">↗</a>
     </div>
-    {!verified&&planned&&<div class="f1-live-mini-awaiting" role="status">
+    {!verified&&!published&&planned&&<div class="f1-live-mini-awaiting" role="status">
       <strong>{planned.status==="scheduled_window"?t.window:t.upcoming}</strong>
       <span>{t.waiting}</span>
       {!data?.configured&&<small>{t.awaiting}</small>}
@@ -156,8 +173,26 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
         </div>
       </div>)}
     </div>}
+    {published&&<div class="f1-live-mini-results" role="region" aria-label={t.publishedTitle}>
+      <h3>{t.publishedTitle} · {completed!.kind==="qualifying"?t.qualifying:t.race}</h3>
+      <div class="f1-live-mini-result-labels" aria-hidden="true">
+        <span>#</span><span>{t.driver}</span><span>{completed!.kind==="qualifying"?"Q1 / Q2 / Q3":t.gap}</span>
+      </div>
+      {completedRows.map(row=><div class="f1-live-mini-result-row" key={row.rank+"-"+row.driver}>
+        <strong>{row.rank}</strong>
+        <div class="f1-live-mini-result-driver"><strong data-no-translate>{abbrev(row.driver)}</strong>
+          <small data-no-translate>{row.team||"F1"}</small>
+        </div>
+        <div class="f1-live-mini-result-time"><b>{row.time}</b>
+          {completed!.kind==="qualifying"&&
+            <small>Q1 {row.q1||"—"} · Q2 {row.q2||"—"} · Q3 {row.q3||"—"}</small>}
+        </div>
+      </div>)}
+      <small class="f1-live-mini-foot">{t.unofficial} · Jolpica F1</small>
+      {completed!.stale&&<small class="f1-live-mini-foot">{t.stale}</small>}
+    </div>}
     {canExpand&&<button class="f1-live-mini-toggle" type="button" aria-expanded={all}
-      onClick={()=>setAll(!all)}>{all?t.less:t.full} ({data!.drivers.length})</button>}
+      onClick={()=>setAll(!all)}>{all?t.less:t.full} ({verified?data!.drivers.length:completed!.rows.length})</button>}
     {weekend?.next_session&&<div class="f1-live-mini-next">
       <span>{t.next}: <strong>{sessionName(weekend.next_session,t)}</strong></span>
       <span>{argentinaTime(weekend.next_session.start_at,true)} ARG</span>
@@ -165,6 +200,9 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
     <small class="f1-live-mini-foot">{verified?t.timing:t.official}</small>
     {verified&&<small class="f1-live-mini-foot">{t.source}: {data?.provider||"F1"}
       {fetchedLabel&&` · ${t.time} ${fetchedLabel} ARG`}</small>}
+    {(weekend||published)&&<a class="f1-live-mini-source f1-live-mini-official-results"
+      href="https://www.formula1.com/en/racing/2026/united-states"
+      target="_blank" rel="noopener noreferrer">{t.officialResults} ↗</a>}
     {weekend&&<a class="f1-live-mini-source" href={weekend.official_schedule_source}
       target="_blank" rel="noopener noreferrer">{t.calendar} ↗</a>}
   </section>;

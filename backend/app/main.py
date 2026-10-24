@@ -1304,11 +1304,15 @@ def f1_live_timing_endpoint():
     """Cached licensed live classification; no free-data commercial redistribution."""
     from .f1_live_timing import f1_live_timing
     from .f1_session_schedule import austin_weekend
-    # The public session timetable remains useful without a commercial token.
-    # Its schedule window alone must never be interpreted as live timing.
-    data = f1_live_timing()
-    return {"data": {**data, "weekend": austin_weekend()},
-            "meta": meta([], source="sportmonks_licensed_optional")}
+    from .f1_completed_results import completed_f1_results
+    # The public timetable and official-results hyperlink work without licenses.
+    # The completed results fallback only contacts Jolpica after commercial approval.
+    live = f1_live_timing()
+    completed = (None if live.get("active") and live.get("drivers")
+                 else completed_f1_results())
+    return {"data": {**live, "weekend": austin_weekend(),
+                     "completed": completed},
+            "meta": meta([], source="f1_timing_optional_and_results_authorized")}
 
 
 @app.get("/api/f1/champions")

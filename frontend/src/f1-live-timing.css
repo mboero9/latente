@@ -150,3 +150,34 @@
   .f1-live-mini-brand .sport-nav-logo{width:45px;height:29px;}
   .f1-live-mini-status{font-size:.56rem;padding:4px 7px;}
 }
+
+/* Published F1 session results are different from live timing: no red LIVE pill. */
+.f1-live-mini-status--published{
+  border:1px solid #4b946b;
+  background:rgba(55,130,91,.21);
+  color:#b3ead0;
+}
+.f1-live-mini-status--published .f1-live-mini-dot{background:#87dcb1;}
+.f1-live-mini-results{padding:2px 0 5px;min-width:0;}
+.f1-live-mini-results h3{margin:5px 0 10px;color:#e4f2fa;font-size:.77rem;font-weight:800;}
+.f1-live-mini-result-labels,.f1-live-mini-result-row{
+  display:grid;grid-template-columns:23px minmax(75px,1fr) minmax(80px,1.1fr);
+  gap:5px;align-items:center;
+}
+.f1-live-mini-result-labels{
+  color:#94aec4;font-size:.59rem;text-transform:uppercase;
+  padding:3px 1px 6px;border-bottom:1px solid #38536b;
+}
+.f1-live-mini-result-labels>span:last-child{text-align:right;}
+.f1-live-mini-result-row{
+  padding:7px 1px;border-bottom:1px solid #273f55;font-size:.71rem;
+  font-variant-numeric:tabular-nums;color:#e7f1f9;
+}
+.f1-live-mini-result-driver{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.f1-live-mini-result-driver strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.f1-live-mini-result-driver small{font-size:.61rem;color:#99b9d1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.f1-live-mini-result-time{display:flex;flex-direction:column;gap:3px;align-items:flex-end;min-width:0;}
+.f1-live-mini-result-time b{font-size:.7rem;white-space:nowrap;}
+.f1-live-mini-result-time small{font-size:.53rem;color:#a0c2dc;text-align:right;overflow-wrap:anywhere;line-height:1.3;}
+.f1-live-mini-official-results{display:inline-block;border:1px solid #47749a;border-radius:8px;
+  background:#1e3c56;padding:7px 9px;margin-right:10px;font-size:.7rem;font-weight:750;}
