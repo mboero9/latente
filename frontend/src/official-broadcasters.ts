@@ -117,3 +117,38 @@ export const PRIORITY_OFFICIALS: Record<string,OfficialMarket> = {
 export function priorityOfficialChannels(country:string,category:string):OfficialChannel[] {
   return PRIORITY_OFFICIALS[country]?.[category] || [];
 }
+
+
+/**
+ * Map football fixtures to a rights category, not directly to a streaming brand.
+ * League IDs are API-Football IDs; names only support renamed competitions.
+ * Unknown tournaments intentionally remain unmapped.
+ */
+export function footballBroadcastCategory(
+  fixture: { league_id:number; league?:{name?:string;country?:string}|null },
+): string|null {
+  const mapped:Record<number,string> = {
+    128:"argentina", 129:"argentina", 130:"argentina",
+    71:"brasileirao", 2:"champions", 3:"europa-league",
+    11:"sudamericana", 13:"libertadores", 140:"laliga",
+    39:"premier-league", 135:"serie-a", 78:"bundesliga", 61:"ligue1",
+    253:"mls", 1:"mundial", 9:"copa-america", 848:"europa-league",
+  };
+  if (mapped[fixture.league_id]) return mapped[fixture.league_id];
+  const name=(fixture.league?.name||"").toLowerCase();
+  if (/copa argentina|primera nacional|liga profesional/.test(name)) return "argentina";
+  if (/brasileir[aã]o|brasileiro s[eé]rie a/.test(name)) return "brasileirao";
+  if (/sudamericana|recopa sudamericana/.test(name)) return "sudamericana";
+  if (/libertadores/.test(name)) return "libertadores";
+  if (/champions league/.test(name) && !/afc|concacaf|caf|ofc/.test(name)) return "champions";
+  if (/europa league|conference league/.test(name)) return "europa-league";
+  if (/premier league/.test(name) && /england|inglaterra/i.test(fixture.league?.country||"")) return "premier-league";
+  if (/laliga|la liga|primera divisi[oó]n.*espa[nñ]a/.test(name)) return "laliga";
+  if (/bundesliga/.test(name)) return "bundesliga";
+  if (/ligue 1/.test(name)) return "ligue1";
+  if (/serie a/.test(name) && /italy|italia/i.test(fixture.league?.country||"")) return "serie-a";
+  if (/mls|major league soccer/.test(name)) return "mls";
+  if (/copa am[eé]rica/.test(name)) return "copa-america";
+  if (/world cup|copa mundial/.test(name)) return "mundial";
+  return null;
+}
