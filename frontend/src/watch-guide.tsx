@@ -228,7 +228,7 @@ const directories: Partial<Record<Category,Channel[]>> = {
   "rugby-cups":[ch("RugbyPass TV","https://rugbypass.tv/","Solo eventos habilitados para tu país"),ch("World Rugby","https://www.world.rugby/","Programación y titulares de derechos")],
   "rugby-clubs":[ch("RugbyPass TV","https://rugbypass.tv/","Consultar Top 14, URC y Super Rugby según territorio"),ch("World Rugby","https://www.world.rugby/","Fuentes oficiales de competiciones")],
 };
-directories.argentina=guide.AR?.argentina;
+directories.argentina=[ch("Liga Profesional · programación oficial","https://www.ligaprofesional.ar/","Consultar fixture y canales anunciados por los organizadores; no acredita transmisión internacional")];
 directories.champions=[ch("UEFA · dónde ver","https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league/","Revisar derechos por país")];
 directories.libertadores=[ch("CONMEBOL","https://www.conmebol.com/","Consultar derechos oficiales del evento")];
 directories.laliga=[ch("LaLiga","https://www.laliga.com/","Revisar transmisiones en tu país")];
@@ -239,6 +239,22 @@ directories.mlb=[ch("MLB.TV","https://www.mlb.com/live-stream-games/","Blackouts
 directories.f1=[ch("Formula 1 · Where to Watch","https://www.formula1.com/en/toolbar/broadcast-information.html","Derechos por país")];
 directories.rugby=directories["rugby-cups"];
 directories.afl=[ch("AFL · Broadcast Guide","https://www.afl.com.au/matches/broadcast-guide/watch-afl","Programación local e internacional")];
+
+/** Country options and verified sources shared by the live-match viewing page. */
+export const WATCH_COUNTRIES = countries;
+
+export function officialViewingForMatch(country:string, category:string):{
+  local:Channel[]; directory:Channel[];
+} {
+  // A provider for one market must never be copied to another market.
+  const market = [...priorityOfficialChannels(country,category),
+    ...(guide[country as Country]?.[category] || [])];
+  const local = market.filter((source,index,all)=>
+    all.findIndex(row=>row.name===source.name)===index);
+  const directory = (directories[category]||[]).filter(source=>
+    !local.some(row=>row.name===source.name || row.url===source.url));
+  return {local,directory};
+}
 
 export function WatchGuide({ initialSport, initialCountry = "AR" }: { initialSport?: string; initialCountry?: Country }) {
   const [country,setCountry] = useState<Country>(initialCountry);
