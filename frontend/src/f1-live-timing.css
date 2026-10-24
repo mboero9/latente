@@ -1,0 +1,41 @@
+/* Compact F1 timing appears ONLY during a source-verified active session.
+   Fits the home sidebar and mobile without copying third-party layouts. */
+.f1-live-mini{margin:0 0 16px;padding:11px!important;min-width:0;overflow:hidden;
+  color:#e9f2fb;background:#101923!important;border:1px solid #233649!important;border-radius:14px;}
+.f1-live-mini-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px;}
+.f1-live-mini-head h2{font-size:1rem!important;margin:3px 0;color:#fff!important;}
+.f1-live-mini-head small{font-size:.65rem;color:#a4bad0;}
+.f1-live-mini-head>a{color:#9ccaff;font-size:1.2rem;text-decoration:none;}
+.f1-live-mini-status{font-size:.66rem;color:#ff6979;font-weight:800;letter-spacing:.1em;}
+.f1-live-mini-labels,.f1-live-mini-row{display:grid;grid-template-columns:21px minmax(0,1fr) 34px 33px 65px;gap:4px;align-items:center;}
+.f1-live-mini-labels{font-size:.58rem;color:#93a8bb;letter-spacing:.02em;text-transform:uppercase;border-bottom:1px solid #354557;padding:5px 1px;}
+.f1-live-mini-labels>span:nth-child(n+3){text-align:center;}
+.f1-live-mini-row{padding:7px 1px;border-bottom:1px solid #283748;font-size:.67rem;font-variant-numeric:tabular-nums;}
+.f1-live-mini-rank{font-size:.86rem;color:white;}
+.f1-live-mini-pilot{min-width:0;display:flex;flex-direction:column;gap:2px;}
+.f1-live-mini-pilot>div{display:flex;gap:4px;align-items:center;min-width:0;white-space:nowrap;}
+.f1-live-mini-pilot strong{overflow:hidden;text-overflow:ellipsis;color:#fff;}
+.f1-live-mini-number{font-size:.61rem;color:#99b4d1;}
+.f1-live-mini-pilot small{display:flex;align-items:center;gap:3px;min-width:0;color:#aac1da;}
+.f1-live-mini-pilot small>span:last-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.f1-live-mini-pilot .f1-team-logo{width:16px;height:14px;flex-basis:16px;}
+.f1-live-mini-pilot .f1-team-logo img{width:14px;max-width:14px;max-height:14px;}
+.f1-live-mini-pilot .f1-team-fallback{width:14px;height:14px;font-size:.45rem;}
+.f1-live-mini-laps{display:flex;flex-wrap:wrap;gap:2px 6px;font-size:.6rem;color:#8fb7d3;}
+.f1-live-mini-tyre{display:flex;align-items:center;flex-direction:column;gap:2px;color:#e5ebf1;}
+.f1-live-mini-tyre small{font-size:.54rem;color:#a9b8c9;}
+.f1-live-compound{width:20px;height:20px;border-radius:100%;border:2px solid currentColor;display:grid;place-items:center;font-size:.6rem;font-weight:800;}
+.f1-live-compound-soft{color:#fd4f5c}.f1-live-compound-medium{color:#ffde4d}
+.f1-live-compound-hard{color:#fff}.f1-live-compound-intermediate{color:#62e8a5}
+.f1-live-compound-wet{color:#5ca8ff}
+.f1-live-mini-pits{justify-self:center;text-align:center;color:#a5d1ed;font-size:.62rem;}
+.f1-live-mini-gap{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:0;color:#f1f5fa;}
+.f1-live-mini-gap>b{font-size:.65rem;white-space:nowrap;overflow:hidden;max-width:100%;text-overflow:ellipsis;}
+.f1-live-mini-gap>small{font-size:.58rem;color:#7edbb4;}
+.f1-live-mini-toggle{display:block;margin:10px auto;background:#263d56;color:#f3f9ff;border:1px solid #52708d;
+  border-radius:15px;padding:5px 13px;font-weight:650;font-size:.7rem;}
+.f1-live-mini-foot{display:block;color:#9ab1c7;font-size:.59rem;line-height:1.4;margin-top:5px;}
+@media(max-width:550px){
+ .f1-live-mini{margin-top:7px;}
+ .f1-live-mini-labels,.f1-live-mini-row{grid-template-columns:23px minmax(0,1fr) 40px 34px minmax(63px,auto);}
+}
