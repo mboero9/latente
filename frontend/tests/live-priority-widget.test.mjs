@@ -7,7 +7,7 @@ const widget=readFileSync(new URL("../src/live-priority-widget.tsx", import.meta
 const guide=readFileSync(new URL("../src/watch-guide.tsx", import.meta.url),"utf8");
 test("Rugby disappears from desktop right rail but remains a sport",()=>{
   assert.doesNotMatch(main,/RugbyHomeTables/);
-  assert.match(main,/\.filter\(sport=>sport\.slug!=="rugby"\)/);
+  assert.match(main,/\.filter\(sport=>!\["rugby","volleyball","handball"\]\.includes\(sport\.slug\)\)/);
   assert.match(main,/LivePriorityWidget/);
 });
 test("A single confirmed game follows NBA, MLB, NFL, tennis, NHL priority with fallback",()=>{
