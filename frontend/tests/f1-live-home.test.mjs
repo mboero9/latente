@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 const source=path=>readFileSync(new URL("../src/"+path,import.meta.url),"utf8");
 test("F1 live panel renders only real active classifications",()=>{
  const page=source("f1-live-timing.tsx");
- assert.match(page,/if\(!verified && !weekend && !published\) return null/);
+ assert.match(page,/if \(!weekend \|\| weekend.session.status==="finished_window"/);
  assert.match(page,/Boolean\(data\?\.active && data\.drivers\?\.length\)/);
  assert.match(page,/\{verified&&<div class="f1-live-mini-table"/);
  assert.match(page,/!verified&&!published&&planned&&<div class="f1-live-mini-awaiting"/);
