@@ -116,8 +116,10 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
   const weekend=data?.weekend;
   const verified=Boolean(data?.active && data.drivers?.length);
   const completed=data?.completed;
-  const published=Boolean(!verified && completed?.available && completed.rows.length>0);
-  if(!verified && !weekend && !published) return null;
+  const published=Boolean(!verified && completed?.available && completed.rows.length>0 &&
+    !weekend?.next_session && weekend?.session?.status==="finished_window");
+  // Hide the weekend sidebar after the race: historical results remain on the F1 page.
+  if (!weekend || weekend.session.status==="finished_window" && !weekend.next_session) return null;
   const t=content[lang()];
   const unavailable=data?.reason_code==="plan_required"?t.planUnavailable:
     data?.reason_code==="quota_exhausted"?t.quotaUnavailable:
