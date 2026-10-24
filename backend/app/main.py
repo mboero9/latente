@@ -409,7 +409,21 @@ def fixture_focus_candidates():
     Filtering happens before LIMIT, unlike the former global first-300 query.
     """
     now = utcnow()
+    # Select the spotlight-worthy MLS club before the bounded candidate
+    # batches. Otherwise 160 other live fixtures from higher-ranked leagues
+    # can hide a confirmed Inter Miami match, even though the UI ranks it #1.
+    miami_match = (
+        select(Team.id)
+        .where(
+            Team.source == Fixture.source,
+            Team.id.in_((Fixture.home_id, Fixture.away_id)),
+            func.lower(Team.name).like("inter miami%"),
+        )
+        .correlate(Fixture)
+        .exists()
+    )
     priority = case(
+        (miami_match, -1),
         *((Fixture.league_id == league_id, i)
           for i, league_id in enumerate(FOCUS_LEAGUE_ORDER)),
         else_=len(FOCUS_LEAGUE_ORDER),

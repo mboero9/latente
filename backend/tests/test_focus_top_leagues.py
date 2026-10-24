@@ -16,6 +16,7 @@ def test_spotlight_candidates_are_database_only_and_unpaginated():
     assert "Fixture.kickoff <= now + timedelta(hours=36)" in block
     assert ".order_by(priority, Fixture.kickoff.desc(), Fixture.id)" in block
     assert ".limit(160)" in block
+    assert "func.lower(Team.name).like(\"inter miami%\")" in block
     assert "match_payload(s, live_rows)" in block
     assert "client.get" not in block  # no API-Football call per visitor
 
@@ -39,3 +40,53 @@ def test_premier_league_clubs_receive_high_editorial_priority():
     assert '"man. city"' in frontend
     assert 'score += 135' in frontend
     assert "if (m.stale) score -= 120" in frontend
+
+
+def test_inter_miami_is_in_spotlight_even_after_160_other_live_games(monkeypatch):
+    """The SQL LIMIT must not hide Red Bull New York v Inter Miami."""
+    from dataclasses import replace
+    from datetime import timedelta
+    from fastapi.testclient import TestClient
+    from app import main
+    from app.db import session_scope
+    from app.ingest import save_fixtures, upsert
+    from app.models import League, utcnow
+    from test_application import fixture
+
+    monkeypatch.setattr(main, "settings", replace(
+        main.settings, mode="api", league_scope="all"))
+    kickoff = utcnow() - timedelta(minutes=25)
+    with session_scope() as db:
+        for league_id, name, country in (
+            (2, "UEFA Champions League", "World"),
+            (253, "Major League Soccer", "USA"),
+        ):
+            upsert(db, League, {
+                "source": "api", "id": league_id, "name": name,
+                "country": country, "kind": "League", "season": 2026,
+                "seasons": [2026], "coverage": {}, "updated_at": utcnow(),
+            })
+
+        crowded = []
+        for i in range(165):
+            game = fixture(1000 + i, "1H", kickoff,
+                           {"home": 0, "away": 0})
+            game["league"]["id"] = 2
+            game["teams"]["home"] = {"id": 2000 + i, "name": f"Local {i}"}
+            game["teams"]["away"] = {"id": 3000 + i, "name": f"Visita {i}"}
+            crowded.append(game)
+        save_fixtures(db, crowded, [2, 253])
+        miami = fixture(99001, "2H", kickoff, {"home": 0, "away": 1})
+        miami["league"]["id"] = 253
+        miami["teams"]["home"] = {"id": 50001, "name": "Red Bull New York"}
+        miami["teams"]["away"] = {"id": 50002, "name": "Inter Miami CF"}
+        save_fixtures(db, [miami], [2, 253])
+
+    with TestClient(main.app) as client:
+        response = client.get("/api/fixtures/focus")
+    assert response.status_code == 200
+    live = response.json()["data"]["live"]
+    assert len(live) == 160
+    assert live[0]["id"] == 99001
+    assert live[0]["away"]["name"] == "Inter Miami CF"
+    assert live[0]["status"] == "2H"
