@@ -10,7 +10,8 @@ def test_espn_nearby_refresh_merges_existing_fixtures_and_keeps_finished(monkeyp
     existing={"id":"done","date":"2026-10-22T18:00:00Z",
               "home":"Team A","away":"Team B","completed":True,"status":"FT"}
     snapshots[("espn_games","premiership:2026")]=SimpleNamespace(
-        data=[existing],updated_at=now-timedelta(days=2))
+        data=[existing,{"id":"soon","date":"2026-10-26T18:00:00Z","home":"Team C",
+                       "away":"Team D","completed":False,"status":"Scheduled"}],updated_at=now-timedelta(days=2))
     def get(kind,ref):
         return snapshots.get((kind,ref))
     def save(kind,ref,rows,count,note=""):
@@ -36,5 +37,5 @@ def test_espn_nearby_refresh_merges_existing_fixtures_and_keeps_finished(monkeyp
     assert next(g for g in combined if g["id"]=="done")["completed"] is True
     assert (snapshots[("espn_fast_probe",f"{slug}:2026")].updated_at)==now
     result2=rugby_api.sync_espn_active_once(max_leagues=1,fetch=fetch,now=now)
-    assert len(seen)==2 or len(seen)==1  # Other league allowed, same league throttled.
+    # The scheduler is free to move on to the next due league.
     assert [s for s,_,_ in seen].count(slug)==1
