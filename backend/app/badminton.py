@@ -8,6 +8,7 @@ priority applies to the tournament list only.
 """
 import html
 import json
+import logging
 import math
 import os
 import re
@@ -24,9 +25,11 @@ BASE = "https://extranet-lv.bwfbadminton.com/api/"
 DISCIPLINES = {"TEAM": (3, 11, False), "MS": (2, 6, False), "WS": (2, 7, False),
                "MD": (2, 8, True), "WD": (2, 9, True), "XD": (2, 10, True)}
 _CACHE = {}
+_FAILED_UNTIL = {}
 _LOCKS = {}
 _GUARD = threading.Lock()
 _ERRORS = (httpx.HTTPError, ValueError, KeyError, TypeError, IndexError)
+_LOGGER = logging.getLogger(__name__)
 COUNTRIES = {
     "China": "CN", "Korea": "KR", "South Korea": "KR", "Japan": "JP", "Indonesia": "ID",
     "Denmark": "DK", "Malaysia": "MY", "India": "IN", "Thailand": "TH", "Chinese Taipei": "TW",
@@ -57,8 +60,18 @@ def _resource(path, ttl=21600, **params):
         cached = _CACHE.get(key)
         if cached and cached[0] > time.monotonic():
             return cached[1]
-        data = _request(path, **params)
+        if _FAILED_UNTIL.get(key, 0) > time.monotonic():
+            raise ValueError("BWF resource retry cooldown")
+        try:
+            data = _request(path, **params)
+        except _ERRORS as exc:
+            _FAILED_UNTIL[key] = time.monotonic() + 300
+            # No credentials, payloads or response bodies in operational logs.
+            status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
+            _LOGGER.warning("BWF public resource unavailable path=%s kind=%s status=%s", path, type(exc).__name__, status)
+            raise
         _CACHE[key] = (time.monotonic() + ttl, data)
+        _FAILED_UNTIL.pop(key, None)
         return data
 
 

@@ -99,3 +99,16 @@ def test_fixture_failures_share_the_hourly_budget_and_drop_started_matches(monke
             assert [row["id"] for row in rows] == ["future"]
             assert status == "temporarily_unavailable"
         assert get.call_count == 1
+
+
+def test_bwf_failed_public_resources_back_off_without_logging_payloads(monkeypatch, caplog):
+    monkeypatch.setattr(bwf, "_CACHE", {})
+    monkeypatch.setattr(bwf, "_FAILED_UNTIL", {})
+    request = httpx.Request("GET", bwf.BASE + "vue-rankingdata")
+    response = httpx.Response(503, request=request)
+    error = httpx.HTTPStatusError("temporary source failure", request=request, response=response)
+    with patch.object(bwf, "_request", side_effect=error) as get:
+        with pytest.raises(httpx.HTTPStatusError): bwf._resource("vue-rankingdata", rankId=2)
+        with pytest.raises(ValueError): bwf._resource("vue-rankingdata", rankId=2)
+        assert get.call_count == 1
+    assert "status=503" in caplog.text
