@@ -21,6 +21,6 @@ test("rugby has a real multi-league panel and opens on upcoming fixtures",()=>{
  assert.match(summary,/\/api\/rugby\/dashboard/);
  assert.match(summary,/data\?\.upcoming/);
  assert.match(summary,/data\.live/);
- assert.match(summary,/data\.tables/);
+ assert.match(summary,/data\?\.tables/);
  assert.match(summary,/No se inventan partidos/);
 });
