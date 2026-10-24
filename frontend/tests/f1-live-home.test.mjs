@@ -4,10 +4,10 @@ import {readFileSync} from "node:fs";
 const source=path=>readFileSync(new URL("../src/"+path,import.meta.url),"utf8");
 test("F1 live panel renders only real active classifications",()=>{
  const page=source("f1-live-timing.tsx");
- assert.match(page,/if\(!verified && !weekend\) return null/);
+ assert.match(page,/if\(!verified && !weekend && !published\) return null/);
  assert.match(page,/Boolean\(data\?\.active && data\.drivers\?\.length\)/);
  assert.match(page,/\{verified&&<div class="f1-live-mini-table"/);
- assert.match(page,/!verified&&planned&&<div class="f1-live-mini-awaiting"/);
+ assert.match(page,/!verified&&!published&&planned&&<div class="f1-live-mini-awaiting"/);
  assert.match(page,/sessionName\(weekend.next_session,t\)/);
  assert.match(page,/kind==="race"\?t.gap:t.fast/);
  assert.match(page,/\/api\/f1\/live-timing/);
@@ -38,8 +38,9 @@ test("F1 live module has its official logo and never mislabels scheduled session
  const page=source("f1-live-timing.tsx");
  const css=source("f1-live-timing.css");
  assert.match(page,/<SportNavLogo slug="f1" fallback="F1"\/>/);
- assert.match(page,/verified\?"f1-live-mini-status f1-live-mini-status--live":"f1-live-mini-status f1-live-mini-planned"/);
- assert.match(page,/verified\?\(data\?\.state==="INTERRUPTED"\?t.interrupted:t.live\):t.schedule/);
+ assert.ok(page.includes('published?"f1-live-mini-status f1-live-mini-status--published"'));
+ assert.match(page,/verified\?\(data\?\.state==="INTERRUPTED"\?t.interrupted:t.live\):/);
+ assert.ok(page.includes("published?t.published:t.schedule"));
  assert.match(css,/\.f1-live-mini\{[\s\S]*?box-shadow:/);
  assert.match(css,/\.f1-live-mini-brand\s*\{/);
  assert.match(css,/\.f1-live-mini-status--live\{/);
