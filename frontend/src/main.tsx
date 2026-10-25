@@ -39,6 +39,7 @@ import { lowerLeagueCode, LowerLeaguePromedios } from "./lower-league-promedios"
 import { ArgentinaAnnual } from "./argentina-annual";
 import { F1Champions } from "./f1-champions";
 import { F1LiveTiming } from "./f1-live-timing";
+import { CombatSportsPanel } from "./combat-sports";
 import { MessiGoalTracker } from "./messi-goal-tracker";
 import { ArgentinaAlltime } from "./reference-sports";
 import { FootballAnalytics } from "./football-analytics";
@@ -49,7 +50,7 @@ import { SportNavLogo } from "./sport-nav-logo";
 // Only the HEADER order changes. Keep the sport catalog and its routes intact.
 // Editorial prominence is not claimed to be a measured global audience ranking.
 const SPORT_NAV_ORDER: string[] = [
-  "nba", "f1", "nfl", "mlb", "nhl", "rugby",
+  "nba", "f1", "nfl", "mlb", "nhl", "rugby", "mma", "boxing",
   "wnba", "basketball", "tennis", "motogp", "golf", "badminton", "cricket",
 ];
 import { AdPlacement } from "./ads";
@@ -927,6 +928,7 @@ function FixturesView({
           </a>}
           {!league && <F1LiveTiming compact/>}
           {!league && <F1Champions compact/>}
+          {!league && <CombatSportsPanel compact/>}
           {!league && (
             <div class="home-historics" aria-label="Tablas históricas del fútbol">
               <div class="view-heading home-historics-heading">
@@ -1757,7 +1759,7 @@ function App() {
               ["/world-scorers", "✦ HISTÓRICO"],
               ...[...sports].sort((a,b) => SPORT_NAV_ORDER.indexOf(a.slug) -
                 SPORT_NAV_ORDER.indexOf(b.slug))
-                .filter(sport=>!["rugby","volleyball","handball"].includes(sport.slug))
+                .filter(sport=>!["volleyball","handball"].includes(sport.slug))
                 .map(sport => [`/sport/${sport.slug}`, sport.name])
                 .flatMap(([path,label])=>path==="/sport/nba"
                   ? [[path,label],["/league/253","MLS"]]
