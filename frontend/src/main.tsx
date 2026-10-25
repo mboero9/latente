@@ -560,7 +560,11 @@ function selectSpotlight(liveMatches: Match[], upcoming: Match[] = []): Match | 
   // En vivo SIEMPRE tiene prioridad sobre un futuro, incluso si no
   // pertenece a una liga TOP. Entre vivos, gana el más relevante.
   const selection = active.length ? active : next;
+  // Prioridad editorial para Barcelona–Real Madrid del 25/10/2026.
+  // Solo aplica mientras el fixture siga entre los candidatos activos.
+  const preferredFixtureId = 1570426;
   return [...selection].sort((a,b) =>
+    Number(b.id === preferredFixtureId) - Number(a.id === preferredFixtureId) ||
     focusPriority(b) - focusPriority(a) ||
     a.kickoff.localeCompare(b.kickoff) || a.id - b.id
   )[0];
