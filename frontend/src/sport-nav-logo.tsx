@@ -16,6 +16,7 @@ const SPORT_LOGOS: Record<string,{file:string;kind:"shield"|"wide"|"tall";label:
   badminton: {file:"2012 BWF logo.svg",kind:"wide",label:"Badminton World Federation (BWF)"},
   nfl: {file:"NFL wordmark logo 2008.svg",kind:"shield",label:"NFL"},
   nhl: {file:"National Hockey League shield.svg",kind:"shield",label:"NHL"},
+  rugby: {file:"World Rugby mark",kind:"shield",label:"World Rugby"},
   mlb: {file:"Major League Baseball logo.svg",kind:"wide",label:"MLB"},
   wnba: {file:"WNBA logo.png",kind:"wide",label:"WNBA"},
   cricket: {file:"ICC logo (2026).svg",kind:"wide",label:"Consejo Internacional de Cricket"},
@@ -44,6 +45,7 @@ export function SportNavLogo({slug,fallback}:{slug:string;fallback:string}) {
   const commons=`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(item.file)}`;
   const preferred=PREFERRED_LOGOS[slug];
   const url=preferred ? (externalBackup ? preferred.remote : preferred.local)
+    : slug==="rugby" ? "https://images.squarespace-cdn.com/content/v1/5eecf2af511bd46e2d95cd57/1600973933741-APIJNIT1BTTCT8UODBV6/7.png"
     : slug==="mls"&&!mlsBackup
       ? "https://media.api-sports.io/football/leagues/253.png" : commons;
   return <img class={`sport-nav-logo sport-nav-logo--${item.kind}${preferred?" sport-nav-logo--local":""}`}
