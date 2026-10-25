@@ -12,6 +12,7 @@ import { SportNavLogo } from "./sport-nav-logo";
 import { RugbyHub } from "./rugby-hub";
 import { TeamMark } from "./team-mark";
 import { MotoGPPage } from "./motogp-page";
+import { CombatSportsPanel } from "./combat-sports";
 import { BadmintonPage } from "./badminton-page";
 import { leagueHonours } from "./league-honours";
 import { SportCountryExplorer, countryForGame, matchesCompetition,
@@ -33,6 +34,8 @@ export const sports = [
   { slug: "golf", name: "Golf", emoji: "⛳" },
   { slug: "nfl", name: "NFL", emoji: "🏈" },
   { slug: "rugby", name: "Rugby", emoji: "🏉" },
+  { slug: "mma", name: "MMA · UFC", emoji: "🥋" },
+  { slug: "boxing", name: "Boxeo", emoji: "🥊" },
 ] as const;
 /** Consultas oficiales: no se conoce la señal del partido individual. */
 type SportStatus = { name: string; configured: boolean; note: string };
@@ -131,6 +134,10 @@ export function SportPage({ slug }: { slug: string }) {
   if (slug === "badminton") return <BadmintonPage />;
   if (slug === "tennis" || slug === "golf") return <IndividualSportPage key={slug} slug={slug}/>;
   if (slug === "rugby") return <RugbyHub />;
+  if (slug === "mma" || slug === "boxing") return <section class="combat-sport-page">
+    <h1>{slug==="mma"?"MMA · UFC":"Boxeo · WBC"}</h1>
+    <CombatSportsPanel initial={slug}/>
+  </section>;
   if (["f1", "nba", "wnba", "mlb", "nhl", "nfl", "cricket"].includes(slug)) return <ReferenceSportPage slug={slug} />;
   return <section class="sport-landing">
     <div class="view-heading"><div><span class="eyebrow">LATENTE · DEPORTES</span>
