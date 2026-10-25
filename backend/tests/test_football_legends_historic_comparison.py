@@ -70,3 +70,16 @@ def test_no_invented_sources_or_personal_data():
                  "www.fcbarcelona.com","www.cnnbrasil.com.br"):
         assert host in data
     assert 'Cristiano Ronaldo (Portugal), not Ronaldo Nazário (Brazil)' in data
+
+
+def test_legends_goal_totals_share_world_scorers_verified_ledger():
+    world=read("frontend/src/world-scorers.tsx")
+    ui=read("frontend/src/football-legends.tsx")
+    assert "export function useVerifiedWorldRows()" in world
+    assert 'import { useVerifiedWorldRows } from "./world-scorers"' in ui
+    assert "const worldRows=useVerifiedWorldRows();" in ui
+    assert "goals:verified.goals" in ui
+    assert "players={currentLegends}" in ui
+    assert "players.map(p=><td key={p.id}" in ui
+    assert "currentLegends.map(p=><article key={p.id}" in ui
+    assert "LEGENDS.map(p=><article" not in ui
