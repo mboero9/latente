@@ -98,7 +98,8 @@ def test_future_round_is_selected_by_date_not_austin_constant():
               "competition": {"name": "São Paulo Grand Prix"}}
     now = datetime(2026, 11, 7, 20, tzinfo=timezone.utc)
     calls = []
-    data = grid.current_race_grid(now, mock_provider(calls, races=[brazil]),
+    data = grid.current_race_grid(now, mock_provider(calls, races=[brazil],
+                                      rankings=[{**item, "race_id": 9911} for item in GRID]),
                                   lambda *a, **kw: True)
     assert data["weekend"]["event"] == "São Paulo Grand Prix"
     assert data["completed"]["rows"][0]["rank"] == 1
