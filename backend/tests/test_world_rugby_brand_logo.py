@@ -5,7 +5,11 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def test_rugby_uses_original_nonbranded_ball():
     nav = (ROOT/"frontend/src/sport-nav-logo.tsx").read_text(encoding="utf-8")
-    assert 'if(slug==="rugby")return <svg' in nav
+    assert 'if(slug==="rugby")return <img' in nav
+    assert 'src="/sports/rugby-ball-latente.svg"' in nav
+    asset=(ROOT/"frontend/public/sports/rugby-ball-latente.svg").read_text(encoding="utf-8")
+    assert "<svg" in asset and "RUGBY" in asset
+    assert "GILBERT" not in asset and "World Rugby" not in asset
     assert "Pelota de rugby" in nav
     assert 'World Rugby mark' not in nav
     assert "images.squarespace-cdn.com" not in nav
