@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 92" role="img" aria-labelledby="title">
+<title id="title">Pelota de rugby</title>
+<defs><clipPath id="ball"><path d="M7 73C9 44 44 12 86 8c13-1 23 5 27 16 8 24-19 48-56 59C32 91 13 87 7 73Z"/></clipPath></defs>
+<path d="M7 73C9 44 44 12 86 8c13-1 23 5 27 16 8 24-19 48-56 59C32 91 13 87 7 73Z" fill="#f9faf8" stroke="#15263b" stroke-width="3"/>
+<g clip-path="url(#ball)"><path d="M-4 72Q53 70 110-5" fill="none" stroke="#1161a0" stroke-width="15"/><path d="M-8 65Q52 63 105-9" fill="none" stroke="#357c45" stroke-width="7"/><path d="M23 99Q79 70 126 15" fill="none" stroke="#192c72" stroke-width="12"/><path d="M24 103Q82 75 132 21" fill="none" stroke="#367b44" stroke-width="4"/><path d="M26 59Q66 51 101 21" fill="none" stroke="#192c72" stroke-width="3"/></g>
+<g transform="rotate(-31 65 43)"><text x="65" y="46" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="17" fill="#202327" letter-spacing="1">RUGBY</text></g>
+</svg>
