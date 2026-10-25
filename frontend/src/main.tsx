@@ -2013,7 +2013,13 @@ function App() {
               © {new Date().getFullYear()} Latente. Todos los derechos reservados.
             </span>
             <span class="footer-links"><a href="/partidos-hoy/">{language === "en" ? "Today's fixtures" : language === "pt" ? "Jogos de hoje" : "Partidos de hoy"}</a><a href="/guias-de-futbol.html">Guías de fútbol</a><a href={language === "en" ? "/en/sobre-latente.html" : language === "pt" ? "/pt/sobre-latente.html" : "/sobre-latente.html"}>Sobre Latente</a><a href={language === "en" ? "/en/metodologia.html" : language === "pt" ? "/pt/metodologia.html" : "/metodologia.html"}>Fuentes</a><a href={language === "en" ? "/en/publicidad.html" : language === "pt" ? "/pt/publicidad.html" : "/publicidad.html"}>Publicidad</a><a href={language === "en" ? "/en/privacidad.html" : language === "pt" ? "/pt/privacidad.html" : "/privacidad.html"}>{language === "en" ? "Privacy" : language === "pt" ? "Privacidade" : "Privacidad"}</a></span>
-            <span>Hecho para seguir el juego.</span>
+            <span class="footer-tagline">Hecho para seguir el juego.</span>
+            <div class="footer-developer">
+              <span>{language === "en" ? "Developed by" : language === "pt" ? "Desenvolvido por" : "Desarrollado por"}</span>
+              <a href="https://mbdevs.xyz" target="_blank" rel="noopener noreferrer" aria-label="MBDevs">
+                <img src="/mbdevs-logo.webp" width="70" height="14" alt="MBDevs" loading="lazy" decoding="async" />
+              </a>
+            </div>
           </footer>
         </main>
       </div>

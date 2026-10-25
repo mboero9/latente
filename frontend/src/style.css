@@ -328,7 +328,7 @@
     font-size: 0.75rem;
     color: var(--muted);
   }
-  footer span:last-child {
+  footer .footer-tagline {
     margin-left: auto;
   }
   .footer-brand {
@@ -1574,7 +1574,7 @@
     .league-card > svg {
       display: none;
     }
-    footer span:last-child {
+    footer .footer-tagline {
       display: none;
     }
     .subnav {
@@ -3173,6 +3173,35 @@
   footer .footer-links { display: inline-flex; gap: 12px; flex-wrap: wrap; }
   footer .footer-links a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
   footer .footer-links a:hover { color: var(--green); }
+  footer { flex-wrap: wrap; }
+  footer .footer-developer {
+    display: flex;
+    flex: 0 0 100%;
+    order: 4;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    width: 100%;
+    margin-top: -6px;
+    color: var(--muted);
+    font-size: 0.625rem;
+    line-height: 1.3;
+  }
+  footer .footer-developer a {
+    display: inline-flex;
+    align-items: center;
+    opacity: 0.82;
+    transition: opacity 150ms ease;
+  }
+  footer .footer-developer a:hover,
+  footer .footer-developer a:focus-visible { opacity: 1; }
+  footer .footer-developer img {
+    display: block;
+    width: 70px;
+    height: 14px;
+    object-fit: contain;
+    border-radius: 2px;
+  }
 }
 @layer responsive {
   @media (max-width: 800px) {
