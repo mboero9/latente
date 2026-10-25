@@ -73,7 +73,7 @@ export function F1Portrait({name,photo}:{name:string;photo?:string|null}) {
  const [bad,setBad]=useState(false);
  let safe=false;
  try { const parsed=new URL(photo||""); safe=parsed.protocol==="https:" &&
-   ["media.formula1.com","www.formula1.com"].includes(parsed.hostname); }
+   ["media.formula1.com","www.formula1.com","media.api-sports.io"].includes(parsed.hostname); }
  catch { /* empty portrait */ }
  const initials=name.trim().split(/\s+/).slice(0,2).map(v=>v[0]||"").join("").toUpperCase();
  return <span class="f1-driver-photo" title={photo&&!bad?"Retrato: "+name:"Retrato no disponible"}>
