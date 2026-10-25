@@ -1367,6 +1367,7 @@ def f1_live_timing_endpoint():
     from .f1_completed_results import completed_f1_results
     from .f1_espn import espn_f1_timing
     from .f1_race_grid import current_race_grid
+    from .f1_official_austin import austin_qualifying_snapshot
     # API-Sports schedule and starting grid work across every future round.
     # Austin's verified organizer schedule remains a fallback if the provider
     # does not have a session in its permitted plan.
@@ -1379,7 +1380,8 @@ def f1_live_timing_endpoint():
             live = fallback
     completed = live.pop("completed", None)
     if not (live.get("active") and live.get("drivers")):
-        completed = grid.get("completed") or completed or completed_f1_results()
+        completed = (grid.get("completed") or austin_qualifying_snapshot() or
+                     completed or completed_f1_results())
     return {"data": {**live, "weekend": austin_weekend() or grid.get("weekend"),
                      "completed": completed},
             "meta": meta([], source="f1_timing_and_metered_starting_grid")}
