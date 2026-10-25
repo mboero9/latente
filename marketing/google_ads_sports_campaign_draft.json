@@ -1,0 +1,141 @@
+{
+  "account": "304-553-2429",
+  "campaign_id": "24400970137",
+  "state": "PAUSED",
+  "budget_ars_per_day_if_enabled": 1500,
+  "policy_gate": "Google Ads: Elusión de sistemas y Sitios web vulnerados aún bajo revisión. AdSense: contenido de poco valor. No activar ni subir nuevos anuncios antes de resolver políticas, probar destinos y obtener nueva revisión.",
+  "geo": "AR",
+  "language": "es",
+  "bidding": "MANUAL_CPC",
+  "headline_max": 30,
+  "description_max": 90,
+  "auto_apply_trends": false,
+  "ads": [
+    {
+      "group": "ARG | Promedios y descenso",
+      "landing": "https://latente.cfd/analisis/promedios-descenso.html",
+      "headlines": [
+        "Promedios del Descenso",
+        "Tabla y Promedios Argentina",
+        "Cómo Leer los Promedios"
+      ],
+      "descriptions": [
+        "Conocé cómo se calculan los promedios y qué los diferencia de la tabla anual.",
+        "Consultá la guía y accedé a las estadísticas disponibles de la Liga Profesional."
+      ]
+    },
+    {
+      "group": "ARG | Partidos y posiciones",
+      "landing": "https://latente.cfd/partidos-hoy/",
+      "headlines": [
+        "Partidos de Hoy en Argentina",
+        "Resultados de Fútbol",
+        "Agenda y Posiciones"
+      ],
+      "descriptions": [
+        "Consultá la agenda deportiva de hoy con horarios de Argentina y resultados disponibles.",
+        "Explorá fútbol argentino, copas y ligas con datos sujetos a las fuentes deportivas."
+      ]
+    },
+    {
+      "group": "Copas | Libertadores y Argentina",
+      "landing": "https://latente.cfd/guias-de-futbol.html",
+      "headlines": [
+        "Guías de Copas y Fútbol",
+        "Libertadores y Copa Argentina",
+        "Entendé los Torneos"
+      ],
+      "descriptions": [
+        "Guías para interpretar las fases de copa, calendarios, cruces y clasificaciones.",
+        "Accedé a las competiciones disponibles y revisá sus estadísticas en Latente."
+      ]
+    },
+    {
+      "group": "MLS | Messi e Inter Miami",
+      "landing": "https://latente.cfd/analisis/messi-inter-miami-mls.html",
+      "headlines": [
+        "Messi e Inter Miami en MLS",
+        "Tabla MLS y Resultados",
+        "Goles y Partidos Verificados"
+      ],
+      "descriptions": [
+        "Cómo seguir a Messi e Inter Miami: resultados, tabla, goles y formato de MLS.",
+        "Leé el contexto de la liga y accedé a los datos deportivos disponibles en Latente."
+      ]
+    },
+    {
+      "group": "Histórico | Messi y Ronaldo",
+      "landing": "https://latente.cfd/analisis/como-comparar-goleadores.html",
+      "headlines": [
+        "Messi y Cristiano Ronaldo",
+        "Cómo Comparar Goleadores",
+        "Estadísticas con Contexto"
+      ],
+      "descriptions": [
+        "Compará goles entre épocas con criterios claros sobre partidos, torneos y fuentes.",
+        "Conocé qué revisar antes de interpretar récords y cifras históricas en Latente."
+      ]
+    },
+    {
+      "group": "F1 | Colapinto y GP",
+      "landing": "https://latente.cfd/analisis/formula1-colapinto.html",
+      "headlines": [
+        "F1: Colapinto y Pilotos",
+        "Guía de Clasificación F1",
+        "Parrilla, GP y Posiciones"
+      ],
+      "descriptions": [
+        "Guía de Colapinto en F1: sesiones, horarios, clasificación, pilotos y carreras.",
+        "Entendé la parrilla y consultá los datos de F1 disponibles en Latente."
+      ]
+    },
+    {
+      "group": "F1 | Otros pilotos",
+      "landing": "https://latente.cfd/analisis/formula1-colapinto.html",
+      "headlines": [
+        "Pilotos F1 y Clasificación",
+        "Verstappen, Norris y Piastri",
+        "Datos y Calendario F1"
+      ],
+      "descriptions": [
+        "Seguí la F1 con contexto sobre los pilotos, constructores y tipos de sesión.",
+        "Accedé a la guía de clasificación y a los datos de Fórmula 1 de Latente."
+      ]
+    },
+    {
+      "group": "MotoGP | Calendario y tabla",
+      "landing": null,
+      "headlines": [],
+      "descriptions": [],
+      "reason": "Pendiente de página editorial indexable y validación de cobertura: no generar anuncios todavía."
+    },
+    {
+      "group": "NBA | Resultados y tabla",
+      "landing": null,
+      "headlines": [],
+      "descriptions": [],
+      "reason": "Pendiente de página editorial indexable y validación de cobertura: no generar anuncios todavía."
+    },
+    {
+      "group": "USA | NFL NHL MLB",
+      "landing": null,
+      "headlines": [],
+      "descriptions": [],
+      "reason": "Pendiente de página editorial indexable y validación de cobertura: no generar anuncios todavía."
+    },
+    {
+      "group": "Rugby | URBA y mundial",
+      "landing": null,
+      "headlines": [],
+      "descriptions": [],
+      "reason": "Pendiente de página editorial indexable y validación de cobertura: no generar anuncios todavía."
+    },
+    {
+      "group": "Otros | Tenis MMA Boxeo",
+      "landing": null,
+      "headlines": [],
+      "descriptions": [],
+      "reason": "Pendiente de página editorial indexable y validación de cobertura: no generar anuncios todavía."
+    }
+  ]
+}
