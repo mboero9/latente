@@ -5453,3 +5453,7 @@
     }
   }
 }
+
+/* Rugby identifier in the top navigation: keep the supplied emblem legible. */
+.header .top-nav-items .sport-nav-logo[title="World Rugby"]{width:28px;height:28px;object-fit:contain;flex:0 0 28px;background:#fff;border-radius:4px;}
+@media(max-width:720px){.header .top-nav-items .sport-nav-logo[title="World Rugby"]{width:24px;height:24px;flex-basis:24px;}}
