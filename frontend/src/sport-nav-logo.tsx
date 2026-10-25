@@ -17,6 +17,7 @@ const SPORT_LOGOS: Record<string,{file:string;kind:"shield"|"wide"|"tall";label:
   nfl: {file:"NFL wordmark logo 2008.svg",kind:"shield",label:"NFL"},
   nhl: {file:"National Hockey League shield.svg",kind:"shield",label:"NHL"},
   mma: {file:"UFC logo",kind:"wide",label:"UFC · MMA"},
+  boxing: {file:"",kind:"shield",label:"World Boxing Council (WBC)"},
   mlb: {file:"Major League Baseball logo.svg",kind:"wide",label:"MLB"},
   wnba: {file:"WNBA logo.png",kind:"wide",label:"WNBA"},
   cricket: {file:"ICC logo (2026).svg",kind:"wide",label:"Consejo Internacional de Cricket"},
@@ -29,6 +30,7 @@ const SPORT_LOGOS: Record<string,{file:string;kind:"shield"|"wide"|"tall";label:
  */
 const PREFERRED_LOGOS: Record<string,{local:string;remote:string}> = {
   badminton:{local:"/sports/bwf.svg",remote:"https://bwfbadminton.com/wp-content/plugins/bwf-menu-system/images/logo-bwf-rgb.svg"},
+  boxing:{local:"/logos/wbc.png",remote:"https://wbcboxing.com/wp-content/uploads/wbclogo-1.png"},
   handball:{local:"/sports/ihf.png",remote:"https://www.ihf.info/themes/ihf_theme/assets/img/logo.png"},
   volleyball:{local:"/sports/fivb.svg",remote:"https://www.fivb.com/wp-content/uploads/2023/09/logotipo_FIVB.svg"},
   motogp:{local:"/sports/motogp.svg",remote:"https://commons.wikimedia.org/wiki/Special:FilePath/MotoGP_logo_%282024%29.svg"},
@@ -48,8 +50,8 @@ export function SportNavLogo({slug,fallback}:{slug:string;fallback:string}) {
     <path d="M12 13l3.2 4m1.7-7l3.2 4m1.7-7l3 4" stroke="#fff"
       stroke-width="1.6" stroke-linecap="round"/>
   </svg>;
-  if(slug==="boxing")return <span class="sport-boxing-logo" aria-label="Boxeo">
-    <span aria-hidden="true">🥊</span></span>;
+  // If both official image sources fail, keep a legible WBC wordmark.
+  if(slug==="boxing"&&failed)return <span class="sport-boxing-logo" aria-label="World Boxing Council">WBC</span>;
   const item=SPORT_LOGOS[slug];
   if(!item||failed) return <span class="sport-nav-pictogram" aria-hidden="true">{fallback}</span>;
   // Same MLS crest as the provider's league table, with verified Commons fallback.
@@ -59,7 +61,7 @@ export function SportNavLogo({slug,fallback}:{slug:string;fallback:string}) {
     : slug==="mma" ? "https://a.espncdn.com/i/teamlogos/leagues/500/ufc.png"
     : slug==="mls"&&!mlsBackup
       ? "https://media.api-sports.io/football/leagues/253.png" : commons;
-  return <img class={`sport-nav-logo sport-nav-logo--${item.kind}${preferred?" sport-nav-logo--local":""}`}
+  return <img class={`sport-nav-logo sport-nav-logo--${item.kind} sport-nav-logo--${slug}${preferred?" sport-nav-logo--local":""}`}
     src={url} alt="" title={item.label} width="26" height="24"
     loading="lazy" decoding="async" referrerPolicy="no-referrer"
     onError={()=>{if(preferred&&!externalBackup)setExternalBackup(true);else if(slug==="mls"&&!mlsBackup)setMlsBackup(true);else setFailed(true);}}/>;
