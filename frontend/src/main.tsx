@@ -1,4 +1,5 @@
 import { uiLocale } from "./ui-locale";
+import { OrganicDiscovery, ShareActions } from "./share-actions";
 import { render, type ComponentChildren } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { routeOrigin, restoreRouteScroll, trackHashNavigation } from "./scroll-preservation";
@@ -1498,6 +1499,8 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
         m && (
           <>
             <article class="detail-score panel">
+              <ShareActions title={`${m.home.name} vs ${m.away.name} · ${m.league.name} · Latente`}
+                path={`/#/match/${m.id}`} kind="partido" />
               <a class="eyebrow" href={link(`/league/${m.league_id}`)}>
                 <LeagueLogo league={m.league} /> <span data-no-translate>{m.league.name}</span> · {cn(m.league.country)}
               </a>
@@ -1857,6 +1860,7 @@ function App() {
             Explorar todas las ligas ({leagues.length})
           </a>
           <a class="panel-link" href="/guias-de-futbol.html">Guías para entender cada torneo ↗</a>
+          <a class="panel-link" href="/partidos-hoy/">{language === "en" ? "Today's fixtures ↗" : language === "pt" ? "Jogos de hoje ↗" : "Partidos de hoy ↗"}</a>
           <div class="sidebar-bottom">
             <img class="source-logo" src="/latente-mark.png?v=3" width="40" height="40" alt="" />
             <div>
@@ -1884,6 +1888,10 @@ function App() {
             </label>
           </div>
           {view !== "bet" && view !== "match" && <AdPlacement placement="top" />}
+          {!view && <OrganicDiscovery language={language} />}
+          {view && view !== "bet" && view !== "match" &&
+            <ShareActions title={`${league?.name || (view === "sport" ? rawId.toUpperCase() : language === "en" ? "Sports results and statistics" : language === "pt" ? "Resultados e estatísticas esportivas" : "Resultados y estadísticas deportivas")} · Latente`}
+              path={`/#${route}`} kind="seccion" language={language} />}
           {mode === "demo" && (
             <div class="notice demo-notice">
               <strong>Modo demostración</strong>
@@ -2004,7 +2012,7 @@ function App() {
             <span>
               © {new Date().getFullYear()} Latente. Todos los derechos reservados.
             </span>
-            <span class="footer-links"><a href="/guias-de-futbol.html">Guías de fútbol</a><a href={language === "en" ? "/en/sobre-latente.html" : language === "pt" ? "/pt/sobre-latente.html" : "/sobre-latente.html"}>Sobre Latente</a><a href={language === "en" ? "/en/metodologia.html" : language === "pt" ? "/pt/metodologia.html" : "/metodologia.html"}>Fuentes</a><a href={language === "en" ? "/en/publicidad.html" : language === "pt" ? "/pt/publicidad.html" : "/publicidad.html"}>Publicidad</a><a href={language === "en" ? "/en/privacidad.html" : language === "pt" ? "/pt/privacidad.html" : "/privacidad.html"}>{language === "en" ? "Privacy" : language === "pt" ? "Privacidade" : "Privacidad"}</a></span>
+            <span class="footer-links"><a href="/partidos-hoy/">{language === "en" ? "Today's fixtures" : language === "pt" ? "Jogos de hoje" : "Partidos de hoy"}</a><a href="/guias-de-futbol.html">Guías de fútbol</a><a href={language === "en" ? "/en/sobre-latente.html" : language === "pt" ? "/pt/sobre-latente.html" : "/sobre-latente.html"}>Sobre Latente</a><a href={language === "en" ? "/en/metodologia.html" : language === "pt" ? "/pt/metodologia.html" : "/metodologia.html"}>Fuentes</a><a href={language === "en" ? "/en/publicidad.html" : language === "pt" ? "/pt/publicidad.html" : "/publicidad.html"}>Publicidad</a><a href={language === "en" ? "/en/privacidad.html" : language === "pt" ? "/pt/privacidad.html" : "/privacidad.html"}>{language === "en" ? "Privacy" : language === "pt" ? "Privacidade" : "Privacidad"}</a></span>
             <span>Hecho para seguir el juego.</span>
           </footer>
         </main>

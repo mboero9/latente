@@ -2,6 +2,7 @@
  * without a remote translation service or a page reload.
  */
 const phrases = [
+["Partidos de hoy: horarios de Argentina y resultados ↗","Today's fixtures: Argentina times and scores ↗","Jogos de hoje: horários da Argentina e resultados ↗"],
 ["Guías de fútbol","Football guides","Guias de futebol"],
 ["Idioma","Language","Idioma"],
 ["Guías deportivas","Sports guides","Guias esportivos"],
