@@ -36,7 +36,7 @@ test("compact navigation hides volley and handball and places MotoGP directly be
   const nav=main.split("const SPORT_NAV_ORDER: string[] = [",2)[1].split("];",1)[0];
   assert.match(nav,/"tennis", "motogp", "golf"/);
   assert.doesNotMatch(nav,/"volleyball"|"handball"/);
-  assert.match(main,/\["rugby","volleyball","handball"\]\.includes\(sport\.slug\)/);
+  assert.match(main,/\["volleyball","handball"\]\.includes\(sport\.slug\)/);
   const home=source("multisport-home.tsx");
   assert.doesNotMatch(home,/\/api\/sports\/(volleyball|handball)\/overview/);
   assert.doesNotMatch(home,/(slug:"volleyball"|slug:"handball")/);
