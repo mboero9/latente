@@ -55,3 +55,18 @@ def test_adsense_verification_unchanged():
     assert 'ca-pub-9760821039036895' in html
     assert html.count('client=ca-pub-9760821039036895') == 1
     assert "VITE_ADSENSE_ENABLED=false" in (ROOT / ".env.example").read_text(encoding="utf-8")
+
+
+def test_original_analysis_pages_are_linked_and_indexable():
+    hub = (PUBLIC / "guias-de-futbol.html").read_text(encoding="utf-8")
+    sitemap = (PUBLIC / "sitemap.xml").read_text(encoding="utf-8")
+    for slug in ("como-comparar-goleadores", "leer-tabla-posiciones"):
+        path = PUBLIC / "analisis" / f"{slug}.html"
+        page = path.read_text(encoding="utf-8")
+        url = f"https://latente.cfd/analisis/{slug}.html"
+        assert path.exists() and len(page) > 3300
+        assert f'<link rel="canonical" href="{url}"' in page
+        assert '<h1>' in page and page.count("<h2>") >= 3
+        assert 'name="robots" content="index,follow"' in page
+        assert url in sitemap and f'/analisis/{slug}.html' in hub
+        assert 'href="/metodologia.html"' in page
