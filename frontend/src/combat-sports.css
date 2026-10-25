@@ -11,6 +11,7 @@
  color:var(--text,#eaf5ff);font-weight:800;flex:1;justify-content:center;cursor:pointer;}
 .combat-disciplines button.active{background:#22577e;border-color:#65b4ee;color:#fff;}
 .combat-disciplines .sport-nav-logo{width:28px;height:22px;object-fit:contain;}
+.combat-disciplines .sport-nav-logo--boxing{width:32px;height:28px;}
 .combat-disciplines .sport-boxing-logo{font-size:1.1rem;}
 .combat-weight-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
 .combat-weight-head label{font-size:.77rem;font-weight:750;}
