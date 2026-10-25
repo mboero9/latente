@@ -2,6 +2,11 @@
  * without a remote translation service or a page reload.
  */
 const phrases = [
+["Lecturas para interpretar los datos, no solo verlos","Reading the data beyond the score","Interpretando os dados além do placar"],
+["Una tabla no cuenta toda la historia. Estas explicaciones editoriales de Latente permiten entender cuándo una posición es comparable, qué cambia entre un torneo de liga y uno de eliminación, y por qué una estadística histórica necesita contexto.","A table never tells the whole story. These original Latente explainers show when rankings can be compared, how league and knockout competitions differ, and why historical statistics need context.","Uma tabela não conta toda a história. Estas análises do Latente explicam quando é possível comparar classificações, as diferenças entre ligas e mata-matas e por que estatísticas históricas exigem contexto."],
+["Comparar goleadores de distintas épocas","Compare scorers across eras","Comparar artilheiros de épocas diferentes"],
+["Interpretar una tabla sin conclusiones engañosas","Understand standings without misleading conclusions","Interpretar classificações sem conclusões enganosas"],
+
 ["Partidos de hoy: horarios de Argentina y resultados ↗","Today's fixtures: Argentina times and scores ↗","Jogos de hoje: horários da Argentina e resultados ↗"],
 ["Guías de fútbol","Football guides","Guias de futebol"],
 ["Idioma","Language","Idioma"],
