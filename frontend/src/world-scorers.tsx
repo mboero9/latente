@@ -27,7 +27,7 @@ const rows: HistoricScorer[] = [
   { name: "Eusébio", country: "Portugal", flag: "🇵🇹", goals: 619, club: "Benfica (histórico)", teamId: 211, asOf: "31/03/2023" },
 ];
 type MessiReport={career_best_known:number|null};
-function useVerifiedWorldRows(){
+export function useVerifiedWorldRows(){
   const {result}=useApi<MessiReport>("/api/players/messi/goals?season=2026",60000);
   const seen=new Set<string>();
   return rows.map(r=>{
@@ -94,6 +94,7 @@ export function WorldScorersSection() {
         </span></td><td><strong>{p.goals.toLocaleString(uiLocale())}</strong></td><td>{p.asOf}</td>
       </tr>)}</tbody></table>
     </div>
+    <p class="updated">Nota sobre Ronaldo: la Saudi Pro League acredita el gol 982 del 23/10/2026, pero Opta lo clasifica como autogol de Andrei Girotto (981). Latente sigue la atribución oficial de la competición y conserva la discrepancia documentada. <a href="https://www.spl.com.sa/en/videos/youtube/ronaldo-gets-goal-982-as-al-nassr-triumph-powered-by-toyota" target="_blank" rel="noopener noreferrer">Saudi Pro League ↗</a> · <a href="https://www.espn.com/soccer/story/_/id/46751020/cristiano-ronaldo-goal-tracker-road-1000-career-goals" target="_blank" rel="noopener noreferrer">ESPN / Opta ↗</a>.</p>
     <p class="updated">Fuentes: <a href="https://messivsronaldo17.com/" target="_blank" rel="noopener noreferrer">recuento base de Ronaldo y Messi, 12/10/2026 ↗</a> · <a href="https://www.spl.com.sa/en/videos/youtube/ronaldo-gets-goal-982-as-al-nassr-triumph-powered-by-toyota" target="_blank" rel="noopener noreferrer">Saudi Pro League, gol 982 de Ronaldo (23/10/2026) ↗</a> · <a href="https://as.com/us/futbol/lionel-messi-firma-un-doblete-y-guia-la-victoria-del-inter-miami-ante-atlanta-united-f202610-n/" target="_blank" rel="noopener noreferrer">Messi, doblete 17/10/2026 ↗</a> · <a href="https://www.iffhs.com/posts/2670" target="_blank" rel="noopener noreferrer">IFFHS, históricos retirados ↗</a>. Se actualizarán los jugadores activos cuando se verifiquen nuevos goles.</p>
   </section>;
 }
