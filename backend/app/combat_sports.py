@@ -37,7 +37,7 @@ MMA = {
 }
 BOXING = {
     "heavyweight": ("Tyson Fury", "Anthony Joshua", "Frank Sanchez", "Deontay Wilder", "Moses Itauma"),
-    "cruiserweight": ("Jai Opetaia", "Chris Billam-Smith", "Gilberto Ramirez", "Lenar Perez", "Norair Mikaeljan"),
+    "cruiserweight": ("Chris Billam-Smith", "Robin Sirwan Safar", "Viddal Riley", "Noel Mikaelian", "Yuniel Dorticos"),
     "light-heavyweight": ("David Benavidez", "Artur Beterbiev", "Ben Whittaker", "Joshua Buatsi", "Radivoje Kalajdzic"),
     "middleweight": ("Meiirim Nursultanov", "Yoenli Hernandez", "Tim Tszyu", "Fiodor Czerkaszyn", "Vito Mielnicki Jr."),
     "welterweight": ("Souleymane Cissokho", "Raul Curiel", "Brian Norman Jr.", "Rolando Romero", "Richardson Hitchins"),
