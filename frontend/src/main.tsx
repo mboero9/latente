@@ -49,7 +49,7 @@ import { SportNavLogo } from "./sport-nav-logo";
 // Only the HEADER order changes. Keep the sport catalog and its routes intact.
 // Editorial prominence is not claimed to be a measured global audience ranking.
 const SPORT_NAV_ORDER: string[] = [
-  "nba", "f1", "nfl", "mlb", "rugby", "nhl",
+  "nba", "f1", "nfl", "mlb", "nhl", "rugby",
   "wnba", "basketball", "tennis", "motogp", "golf", "badminton", "cricket",
 ];
 import { AdPlacement } from "./ads";
