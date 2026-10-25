@@ -1366,19 +1366,25 @@ def f1_live_timing_endpoint():
     from .f1_session_schedule import austin_weekend
     from .f1_completed_results import completed_f1_results
     from .f1_espn import espn_f1_timing
-    # The public timetable and official-results hyperlink work without licenses.
-    # The completed results fallback only contacts Jolpica after commercial approval.
+    from .f1_race_grid import current_race_grid
+    from .f1_official_austin import austin_qualifying_snapshot
+    # API-Sports schedule and starting grid work across every future round.
+    # Austin's verified organizer schedule remains a fallback if the provider
+    # does not have a session in its permitted plan.
+    grid = current_race_grid() if settings.mode == "api" else {
+        "weekend": None, "completed": None}
     live = f1_live_timing()
     if not (live.get("active") and live.get("drivers")):
         fallback = espn_f1_timing()
         if fallback.get("active") or (fallback.get("completed") or {}).get("available"):
             live = fallback
     completed = live.pop("completed", None)
-    if completed is None and not (live.get("active") and live.get("drivers")):
-        completed = completed_f1_results()
-    return {"data": {**live, "weekend": austin_weekend(),
+    if not (live.get("active") and live.get("drivers")):
+        completed = (grid.get("completed") or austin_qualifying_snapshot() or
+                     completed or completed_f1_results())
+    return {"data": {**live, "weekend": austin_weekend() or grid.get("weekend"),
                      "completed": completed},
-            "meta": meta([], source="f1_timing_optional_and_results_authorized")}
+            "meta": meta([], source="f1_timing_and_metered_starting_grid")}
 
 
 @app.get("/api/f1/champions")

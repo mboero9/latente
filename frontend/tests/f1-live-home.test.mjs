@@ -53,7 +53,9 @@ test("F1 post-session fallback never masquerades as live and always links offici
  assert.match(page,/published\?t\.published:t\.schedule/);
  assert.match(page,/\{published&&<div class="f1-live-mini-results"/);
  assert.match(page,/!verified&&!published&&planned/);
- assert.match(page,/formula1\.com\/en\/racing\/2026\/united-states/);
+ assert.match(page,/completed\?\.official_url\|\|weekend\?\.official_schedule_source/);
+ assert.match(page,/href="#\/sport\/f1"/);
+ assert.match(page,/F1Portrait name=\{row.driver\}/);
  assert.match(page,/completed!\.kind==="qualifying"/);
  const css=source("f1-live-timing.css");
  assert.match(css,/\.f1-live-mini-status--published/);
