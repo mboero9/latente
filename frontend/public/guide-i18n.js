@@ -2,6 +2,12 @@
  * without a remote translation service or a page reload.
  */
 const phrases = [
+["Estadísticas, figuras y automovilismo","Statistics, players and motorsport","Estatísticas, atletas e automobilismo"],
+["También publicamos análisis independientes para interpretar los promedios del fútbol argentino, las competiciones de Messi en Inter Miami y las sesiones de Fórmula 1. Cada explicación se complementa con enlaces a los datos disponibles en Latente.","We also publish independent explainers on Argentine football relegation averages, Messi and Inter Miami competitions, and Formula 1 sessions. Each guide links to available sports data on Latente.","Também publicamos análises independentes sobre médias de rebaixamento no futebol argentino, Messi e as competições do Inter Miami, e sessões de Fórmula 1. Cada guia leva aos dados disponíveis no Latente."],
+["Promedios del descenso argentino","Argentine relegation averages","Médias de rebaixamento argentino"],
+["Messi e Inter Miami en MLS","Messi and Inter Miami in MLS","Messi e Inter Miami na MLS"],
+["F1 y Franco Colapinto","F1 and Franco Colapinto","F1 e Franco Colapinto"],
+
 ["Lecturas para interpretar los datos, no solo verlos","Reading the data beyond the score","Interpretando os dados além do placar"],
 ["Una tabla no cuenta toda la historia. Estas explicaciones editoriales de Latente permiten entender cuándo una posición es comparable, qué cambia entre un torneo de liga y uno de eliminación, y por qué una estadística histórica necesita contexto.","A table never tells the whole story. These original Latente explainers show when rankings can be compared, how league and knockout competitions differ, and why historical statistics need context.","Uma tabela não conta toda a história. Estas análises do Latente explicam quando é possível comparar classificações, as diferenças entre ligas e mata-matas e por que estatísticas históricas exigem contexto."],
 ["Comparar goleadores de distintas épocas","Compare scorers across eras","Comparar artilheiros de épocas diferentes"],

@@ -1,0 +1,27 @@
+name: Latente · Tendencias deportivas (revisión manual)
+on:
+  workflow_dispatch:
+  schedule:
+    # Todos los días 09:00 Buenos Aires (UTC-3).
+    - cron: "0 12 * * *"
+permissions:
+  contents: read
+jobs:
+  trends-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exportar tendencias deportivas de Argentina sin modificar Ads
+        run: python marketing/trends_sports_review.py --output reports/google-trends-sports.json
+      - name: Guardar propuestas para revisión editorial
+        uses: actions/upload-artifact@v4
+        with:
+          name: tendencias-deportivas-argentina
+          path: |
+            reports/google-trends-sports.json
+            reports/google-trends-sports.md
+          retention-days: 14

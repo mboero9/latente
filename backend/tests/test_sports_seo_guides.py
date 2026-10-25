@@ -50,6 +50,23 @@ def test_navigation_links_to_editorial_hub():
     assert 'href="/guias-de-futbol.html"' in source
 
 
+def test_sports_campaign_landing_pages_are_original_and_discoverable():
+    sitemap = (PUBLIC / "sitemap.xml").read_text(encoding="utf-8")
+    hub = (PUBLIC / "guias-de-futbol.html").read_text(encoding="utf-8")
+    for slug in ("promedios-descenso", "formula1-colapinto", "messi-inter-miami-mls"):
+        path = PUBLIC / "analisis" / f"{slug}.html"
+        content = path.read_text(encoding="utf-8")
+        url = f"https://latente.cfd/analisis/{slug}.html"
+        assert len(content) > 4800
+        assert content.count("<h2>") >= 5
+        assert f'<link rel="canonical" href="{url}"' in content
+        assert 'name="robots" content="index,follow' in content
+        assert 'href="/metodologia.html"' in content
+        assert url in sitemap
+        assert f'href="/analisis/{slug}.html"' in hub
+        assert "<script type=\"application/ld+json\">" in content
+
+
 def test_adsense_verification_unchanged():
     html = (ROOT / "frontend/index.html").read_text(encoding="utf-8")
     assert 'ca-pub-9760821039036895' in html
