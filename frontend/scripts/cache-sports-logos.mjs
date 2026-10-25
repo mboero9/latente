@@ -14,6 +14,7 @@ const commons = name => {
   return "https://upload.wikimedia.org/wikipedia/commons/"+md5[0]+"/"+md5.slice(0,2)+"/"+encodeURIComponent(file);
 };
 export const MARKS = [
+  {name:"wbc.png",url:"https://wbcboxing.com/wp-content/uploads/wbclogo-1.png",type:"png"},
   {name:"motogp.svg",url:commons("MotoGP_logo_(2024).svg"),type:"svg"},
   {name:"world-tennis.svg",url:"https://itftennis-ep.azureedge.net/media/assets/images/world_tennis_logo.svg",type:"svg"},
   {name:"golf-igf.jpg",url:"https://www.paralympic.org/sites/default/files/styles/large_original/public/images/151218142537909_IGF_RGB.jpg?itok=-uZtDZdy",type:"jpeg"},
@@ -34,6 +35,9 @@ await Promise.all(MARKS.map(async mark=>{
       if(!str.includes("<svg")||!contentType.includes("svg")&&!contentType.includes("xml")&&!contentType.includes("text/plain"))
         throw new Error("Source is not an SVG");
       if(/<script|onload\s*=|javascript:|<foreignObject/i.test(str)) throw new Error("Unsafe SVG markup");
+    } else if(mark.type==="png"){
+      if(!bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))
+        throw new Error("Source is not a PNG");
     } else if(bytes[0]!==0xff||bytes[1]!==0xd8||bytes[2]!==0xff){
       throw new Error("Source is not a JPEG");
     }
