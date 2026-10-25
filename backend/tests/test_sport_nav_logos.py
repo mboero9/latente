@@ -35,6 +35,17 @@ def test_all_branded_leagues_include_confirmed_assets():
     assert 'loading="lazy"' in nav
     assert "referrerPolicy=\"no-referrer\"" in nav
 
+def test_boxing_uses_wbc_logo_with_local_cache_and_text_fallback():
+    nav=read("frontend/src/sport-nav-logo.tsx")
+    assert 'boxing: {file:"",kind:"shield",label:"World Boxing Council (WBC)"}' in nav
+    assert 'boxing:{local:"/logos/wbc.png",remote:"https://wbcboxing.com/wp-content/uploads/wbclogo-1.png"}' in nav
+    assert 'slug==="boxing"&&failed' in nav
+    assert 'aria-label="World Boxing Council">WBC' in nav
+    cache=read("frontend/scripts/cache-sports-logos.mjs")
+    assert 'name:"wbc.png"' in cache
+    assert 'Source is not a PNG' in cache
+
+
 def test_header_keeps_routes_order_and_accessible_labels():
     main=read("frontend/src/main.tsx")
     assert 'import { SportNavLogo } from "./sport-nav-logo";' in main
