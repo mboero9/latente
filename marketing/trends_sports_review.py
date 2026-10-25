@@ -27,7 +27,7 @@ GROUPS = (
     ("F1 | Colapinto y GP", r"\bcolapinto\b|\bformula 1\b|\bf1\b|\bparrilla de salida\b", "/analisis/formula1-colapinto.html"),
     ("Histórico | Messi y Ronaldo", r"\bcristiano ronaldo\b|\bmaximos goleadores historicos\b", "/analisis/como-comparar-goleadores.html"),
     ("ARG | Partidos y posiciones", r"\bro[s]?ario central\b|\bhuracan\b|\bsan lorenzo\b|\bnewells\b|\briver plate\b|\bboca juniors\b|\btalleres\b|\bracing club\b", "/partidos-hoy/"),
-    ("Copas | Libertadores y Argentina", r"\blibertadores\b|\bcopa argentina\b", "/guias/copa-libertadores.html"),
+    ("Copas | Libertadores y Argentina", r"\blibertadores\b|\bcopa argentina\b", "/guias-de-futbol.html"),
     ("MotoGP | Calendario y tabla", r"\bmoto ?gp\b", None),
     ("NBA | Resultados y tabla", r"\bnba\b|\bmavericks\b|\bspurs\b|\blakers\b", None),
     ("USA | NFL NHL MLB", r"\bnfl\b|\bnhl\b|\bmlb\b", None),
