@@ -43,7 +43,7 @@ def test_boxing_uses_wbc_logo_with_local_cache_and_text_fallback():
     match=re.search(r'const WBC_BADGE_PNG = "data:image/png;base64,([^"]+)"',nav)
     assert match, "WBC badge must ship within the built JS, not on a blocked CDN"
     png=base64.b64decode(match.group(1),validate=True)
-    assert png.startswith(b"\\x89PNG\\r\\n\\x1a\\n")
+    assert png.startswith(bytes.fromhex("89504e470d0a1a0a"))
     assert len(png)>1000
     assert 'if(slug==="boxing")return failed' in nav
     assert 'aria-label="World Boxing Council">WBC' in nav
