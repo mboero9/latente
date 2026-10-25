@@ -41,15 +41,8 @@ export function SportNavLogo({slug,fallback}:{slug:string;fallback:string}) {
   const [failed,setFailed]=useState(false);
   const [mlsBackup,setMlsBackup]=useState(false);
   const [externalBackup,setExternalBackup]=useState(false);
-  // Original, independent rugby ball: no World Rugby trademark or CDN.
-  if(slug==="rugby")return <svg class="sport-nav-ball" xmlns="http://www.w3.org/2000/svg"
-    width="28" height="22" viewBox="0 0 36 26" role="img" aria-label="Pelota de rugby">
-    <path d="M3 21C4 11 15 3 33 4 32 16 20 25 3 21Z"
-      fill="#bf7441" stroke="#52301d" stroke-width="1.6"/>
-    <path d="M7 19C14 12 22 8 29 7" fill="none" stroke="#fff" stroke-width="1.9"/>
-    <path d="M12 13l3.2 4m1.7-7l3.2 4m1.7-7l3 4" stroke="#fff"
-      stroke-width="1.6" stroke-linecap="round"/>
-  </svg>;
+  // Clear rugby-ball silhouette designed for Latente; locally served, no external CDN.
+  if(slug==="rugby")return <img class="sport-nav-logo sport-nav-logo--rugby" src="/sports/rugby-ball-latente.svg" alt="Pelota de rugby" width="28" height="24" loading="lazy" decoding="async"/>;
   // If both official image sources fail, keep a legible WBC wordmark.
   if(slug==="boxing"&&failed)return <span class="sport-boxing-logo" aria-label="World Boxing Council">WBC</span>;
   const item=SPORT_LOGOS[slug];
