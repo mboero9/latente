@@ -1,6 +1,6 @@
 import { useState } from "preact/hooks";
 import { useApi } from "./api";
-import { F1TeamLogo } from "./f1-media";
+import { F1TeamLogo, F1Portrait } from "./f1-media";
 import { SportNavLogo } from "./sport-nav-logo";
 import { uiLocale } from "./ui-locale";
 import "./f1-live-timing.css";
@@ -20,9 +20,9 @@ type F1Weekend = {
   official_schedule_source:string;schedule_is_live_confirmation:false;
 };
 type CompletedRow = {rank:number;driver:string;number:string;team:string;
-  q1:string|null;q2:string|null;q3:string|null;time:string;};
+  q1:string|null;q2:string|null;q3:string|null;time:string;photo?:string|null;};
 type CompletedResults = {available:boolean;authorized:boolean;kind:"qualifying"|"race"|null;
-  rows:CompletedRow[];provider?:string;official_url:string;stale?:boolean;positions_only?:boolean;};
+  rows:CompletedRow[];provider?:string;official_url:string;stale?:boolean;positions_only?:boolean;grid?:boolean;};
 type F1LiveResponse = {
   active:boolean;configured:boolean;session?:string;state?:string;
   drivers:F1LiveDriver[];total_laps?:number|null;
@@ -48,7 +48,7 @@ const content={
     providerUnavailable:"El proveedor de F1 no está entregando tiempos en este momento.",
     official:"Los horarios son oficiales. La sesión programada no confirma por sí sola que haya telemetría disponible.",
     timing:"Posiciones y tiempos según la actualización del proveedor.",
-    calendar:"Calendario oficial"},
+    calendar:"Calendario oficial",toF1:"Ir a la sección F1",grid:"Parrilla de salida",gridCaveat:"Orden provisional: puede cambiar por sanciones."},
   en:{live:"LIVE",interrupted:"INTERRUPTED",schedule:"OFFICIAL SCHEDULE",
     published:"RESULTS PUBLISHED",publishedTitle:"Results",unofficial:"Session results published by the provider.",
     positionsOnly:"Updated positions. Lap times are pending from the provider.",
@@ -65,7 +65,7 @@ const content={
     providerUnavailable:"The F1 provider is not delivering timing data right now.",
     official:"Official scheduled times do not in themselves confirm a live timing feed.",
     timing:"Positions and timing follow the provider's updates.",
-    calendar:"Official timetable"},
+    calendar:"Official timetable",toF1:"Go to F1",grid:"Starting grid",gridCaveat:"Provisional order: penalties may change the grid."},
   pt:{live:"AO VIVO",interrupted:"INTERROMPIDA",schedule:"HORÁRIO OFICIAL",
     published:"RESULTADOS PUBLICADOS",publishedTitle:"Resultados",unofficial:"Resultados da sessão publicados pelo provedor.",
     positionsOnly:"Posições atualizadas. Tempos de volta pendentes do provedor.",
@@ -82,7 +82,7 @@ const content={
     providerUnavailable:"O provedor de F1 não está fornecendo tempos neste momento.",
     official:"Horários oficiais não confirmam, por si só, a disponibilidade de telemetria.",
     timing:"Posições e tempos conforme as atualizações do provedor.",
-    calendar:"Calendário oficial"},
+    calendar:"Calendário oficial",toF1:"Ir à seção F1",grid:"Grid de largada",gridCaveat:"Ordem provisória: penalidades podem alterá-la."},
 };
 const tyreNames:Record<string,string>={SOFT:"S",MEDIUM:"M",HARD:"H",INTERMEDIATE:"I",WET:"W"};
 const abbrev=(name:string)=>name.trim().split(/\s+/).slice(-1)[0]||name;
@@ -116,8 +116,13 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
   const weekend=data?.weekend;
   const verified=Boolean(data?.active && data.drivers?.length);
   const completed=data?.completed;
+  // Show a paid-provider starting grid between qualifying and the race.
+  // Unlike a published qualifying result, grid positions may reflect penalties.
   const published=Boolean(!verified && completed?.available && completed.rows.length>0 &&
-    !weekend?.next_session && weekend?.session?.status==="finished_window");
+    ((completed.grid && weekend?.session?.kind==="race" &&
+      weekend?.session?.status==="upcoming") ||
+     (completed.kind==="qualifying" && weekend?.session?.kind==="race" &&
+      weekend?.session?.status==="upcoming")));
   // Hide the weekend sidebar after the race: historical results remain on the F1 page.
   if (!weekend || weekend.session.status==="finished_window" && !weekend.next_session) return null;
   const t=content[lang()];
@@ -131,7 +136,7 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
     ? actualKind(data.session)==="qualifying"?t.qualifying:
       actualKind(data.session)==="race"?t.race:
       actualKind(data.session)==="practice"?`${t.practice} ${data.session.match(/\d/)?.[0]||""}`.trim():data.session
-    : published?(completed?.kind==="qualifying"?t.qualifying:t.race)
+    : published?(completed?.grid?t.grid:completed?.kind==="qualifying"?t.qualifying:t.race)
     : planned?sessionName(planned,t):"F1";
   const rows=verified?(all?data!.drivers:data!.drivers.slice(0,compact?8:22)):[];
   const completedRows=published?(all?completed!.rows:completed!.rows.slice(0,compact?8:22)):[];
@@ -197,21 +202,21 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
     </div>}
     {verified&&data?.positions_only&&<small class="f1-live-mini-foot">{t.positionsOnly}</small>}
     {published&&<div class="f1-live-mini-results" data-positions-only={completed?.positions_only||undefined} role="region" aria-label={t.publishedTitle}>
-      <h3>{t.publishedTitle} · {completed!.kind==="qualifying"?t.qualifying:t.race}</h3>
+      <h3>{completed?.grid?t.grid:`${t.publishedTitle} · ${completed!.kind==="qualifying"?t.qualifying:t.race}`}</h3>
       <div class="f1-live-mini-result-labels" aria-hidden="true">
         <span>#</span><span>{t.driver}</span><span>{completed!.kind==="qualifying"?"Q1 / Q2 / Q3":t.gap}</span>
       </div>
       {completedRows.map(row=><div class="f1-live-mini-result-row" key={row.rank+"-"+row.driver}>
         <strong>{row.rank}</strong>
-        <div class="f1-live-mini-result-driver"><strong data-no-translate>{abbrev(row.driver)}</strong>
-          <small data-no-translate>{row.team||"F1"}</small>
+        <div class="f1-live-mini-result-driver"><div class="f1-live-mini-driver-identity"><F1Portrait name={row.driver} photo={row.photo}/><strong data-no-translate>{abbrev(row.driver)}</strong></div>
+          <small class="f1-live-mini-constructor"><F1TeamLogo name={row.team}/><span data-no-translate>{row.team||"F1"}</span></small>
         </div>
         <div class="f1-live-mini-result-time"><b>{row.time}</b>
           {completed!.kind==="qualifying"&&
             <small>Q1 {row.q1||"—"} · Q2 {row.q2||"—"} · Q3 {row.q3||"—"}</small>}
         </div>
       </div>)}
-      <small class="f1-live-mini-foot">{t.unofficial} · {completed?.provider||"F1"}</small>
+      <small class="f1-live-mini-foot">{completed?.grid?t.gridCaveat:t.unofficial} · {completed?.provider||"F1"}</small>
       {completed!.stale&&<small class="f1-live-mini-foot">{t.stale}</small>}
     </div>}
     {canExpand&&<button class="f1-live-mini-toggle" type="button" aria-expanded={all}
@@ -224,10 +229,11 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
     {verified&&<small class="f1-live-mini-foot">{t.source}: {data?.provider||"F1"}
       {fetchedLabel&&` · ${t.time} ${fetchedLabel} ARG`}</small>}
     {(weekend||published)&&<a class="f1-live-mini-source f1-live-mini-official-results"
-      href="https://www.formula1.com/en/racing/2026/united-states"
+      href={completed?.official_url||weekend?.official_schedule_source||"https://www.formula1.com/en/racing/2026"}
       target="_blank" rel="noopener noreferrer">{t.officialResults} ↗</a>}
     {weekend&&<a class="f1-live-mini-source" href={weekend.official_schedule_source}
       target="_blank" rel="noopener noreferrer">{t.calendar} ↗</a>}
-  </section>;
+    <a class="f1-live-mini-section-link" href="#/sport/f1">{t.toF1} ↗</a>
+  </section>
 }
 
