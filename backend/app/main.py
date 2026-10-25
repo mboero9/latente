@@ -775,6 +775,22 @@ def audit_coverage(country: str = Query("Argentina", max_length=60),
             note="Cobertura real importada; cero no significa que el proveedor no cubra ese dato.")}
 
 
+@app.get("/api/combat/overview")
+def combat_overview(discipline: str = Query("mma", max_length=12),
+                    weight: str = Query("heavyweight", max_length=32)):
+    """UFC/WBC dated weight rankings and cached upcoming fight announcements.
+
+    No live false positives and no vendor calls for boxing; UFC calendar is
+    fetched at most once per worker per hour.
+    """
+    from .combat_sports import overview
+    try:
+        data = overview(discipline, weight)
+    except ValueError:
+        raise HTTPException(status_code=422, detail="Disciplina o peso no disponible")
+    return {"data": data, "meta": meta([], source="official_rankings_snapshot_espn_calendar")}
+
+
 @app.get("/api/sports/status")
 def sports_status():
     from .other_sports import status

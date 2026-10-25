@@ -25,8 +25,8 @@ def test_all_branded_leagues_include_confirmed_assets():
     assert 'if (slug==="basketball")' not in nav
     assert 'src="/lab-mark.svg"' not in nav
     assert '"Básquet"' in read("frontend/src/other-sports.tsx")
-    # Rugby now uses World Rugby as the editorial federation identifier.
-    assert 'rugby: {file:"World Rugby mark",kind:"shield",label:"World Rugby"}' in nav
+    # Rugby keeps an original ball rather than an association logo.
+    assert 'if(slug==="rugby")return <svg' in nav
     assert "commons.wikimedia.org/wiki/Special:FilePath/" in nav
     assert 'if(preferred&&!externalBackup)setExternalBackup(true)' in nav
     assert 'else if(slug==="mls"&&!mlsBackup)setMlsBackup(true)' in nav

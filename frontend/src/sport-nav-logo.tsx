@@ -16,7 +16,7 @@ const SPORT_LOGOS: Record<string,{file:string;kind:"shield"|"wide"|"tall";label:
   badminton: {file:"2012 BWF logo.svg",kind:"wide",label:"Badminton World Federation (BWF)"},
   nfl: {file:"NFL wordmark logo 2008.svg",kind:"shield",label:"NFL"},
   nhl: {file:"National Hockey League shield.svg",kind:"shield",label:"NHL"},
-  rugby: {file:"World Rugby mark",kind:"shield",label:"World Rugby"},
+  mma: {file:"UFC logo",kind:"wide",label:"UFC · MMA"},
   mlb: {file:"Major League Baseball logo.svg",kind:"wide",label:"MLB"},
   wnba: {file:"WNBA logo.png",kind:"wide",label:"WNBA"},
   cricket: {file:"ICC logo (2026).svg",kind:"wide",label:"Consejo Internacional de Cricket"},
@@ -39,13 +39,24 @@ export function SportNavLogo({slug,fallback}:{slug:string;fallback:string}) {
   const [failed,setFailed]=useState(false);
   const [mlsBackup,setMlsBackup]=useState(false);
   const [externalBackup,setExternalBackup]=useState(false);
+  // Original, independent rugby ball: no World Rugby trademark or CDN.
+  if(slug==="rugby")return <svg class="sport-nav-ball" xmlns="http://www.w3.org/2000/svg"
+    width="28" height="22" viewBox="0 0 36 26" role="img" aria-label="Pelota de rugby">
+    <path d="M3 21C4 11 15 3 33 4 32 16 20 25 3 21Z"
+      fill="#bf7441" stroke="#52301d" stroke-width="1.6"/>
+    <path d="M7 19C14 12 22 8 29 7" fill="none" stroke="#fff" stroke-width="1.9"/>
+    <path d="M12 13l3.2 4m1.7-7l3.2 4m1.7-7l3 4" stroke="#fff"
+      stroke-width="1.6" stroke-linecap="round"/>
+  </svg>;
+  if(slug==="boxing")return <span class="sport-boxing-logo" aria-label="Boxeo">
+    <span aria-hidden="true">🥊</span></span>;
   const item=SPORT_LOGOS[slug];
   if(!item||failed) return <span class="sport-nav-pictogram" aria-hidden="true">{fallback}</span>;
   // Same MLS crest as the provider's league table, with verified Commons fallback.
   const commons=`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(item.file)}`;
   const preferred=PREFERRED_LOGOS[slug];
   const url=preferred ? (externalBackup ? preferred.remote : preferred.local)
-    : slug==="rugby" ? "https://images.squarespace-cdn.com/content/v1/5eecf2af511bd46e2d95cd57/1600973933741-APIJNIT1BTTCT8UODBV6/7.png"
+    : slug==="mma" ? "https://a.espncdn.com/i/teamlogos/leagues/500/ufc.png"
     : slug==="mls"&&!mlsBackup
       ? "https://media.api-sports.io/football/leagues/253.png" : commons;
   return <img class={`sport-nav-logo sport-nav-logo--${item.kind}${preferred?" sport-nav-logo--local":""}`}

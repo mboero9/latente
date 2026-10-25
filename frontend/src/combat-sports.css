@@ -1,0 +1,48 @@
+/* One compact elevated combat-sports card shared by home, MMA and Boxing. */
+.combat-card{padding:15px 14px;border:1px solid var(--border,#31516a);
+  border-radius:15px;box-shadow:0 12px 30px rgba(4,20,38,.23),0 3px 7px rgba(0,0,0,.1);
+  min-width:0;overflow:hidden;}
+.combat-card-head{margin-bottom:12px;}
+.combat-card-head h2{font-size:1.07rem;margin:4px 0 3px;}
+.combat-card-head p{font-size:.77rem;color:var(--muted,#90a6b8);margin:0;}
+.combat-disciplines{display:flex;gap:9px;margin-bottom:12px;}
+.combat-disciplines button{display:flex;align-items:center;gap:8px;padding:8px 11px;
+ border-radius:10px;border:1px solid #526b80;background:var(--soft,#172c3e);
+ color:var(--text,#eaf5ff);font-weight:800;flex:1;justify-content:center;cursor:pointer;}
+.combat-disciplines button.active{background:#22577e;border-color:#65b4ee;color:#fff;}
+.combat-disciplines .sport-nav-logo{width:28px;height:22px;object-fit:contain;}
+.combat-disciplines .sport-boxing-logo{font-size:1.1rem;}
+.combat-weight-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
+.combat-weight-head label{font-size:.77rem;font-weight:750;}
+.combat-weight-head select{border:1px solid #5882a1;background:var(--soft,#162e42);
+ color:var(--text,#eef7ff);padding:7px 11px;border-radius:8px;min-width:132px;max-width:66%;}
+.combat-card h3{font-size:.86rem;margin:12px 0 7px;}
+.combat-stats{display:flex;gap:9px;flex-wrap:wrap;}
+.combat-stats span{font-size:.7rem;padding:6px 8px;border-radius:7px;
+ border:1px solid #4d7693;flex:1;min-width:105px;}
+.combat-stats strong{font-size:.85rem;margin-right:3px;}
+.combat-champion{background:rgba(58,127,170,.13);border-left:3px solid #6aa9ce;
+ border-radius:5px;padding:6px 10px;font-size:.74rem;display:flex;gap:6px;flex-wrap:wrap;}
+.combat-champion>span{color:var(--muted,#95b2c9);}
+.combat-rank-row{display:grid;grid-template-columns:38px minmax(0,1fr);
+ padding:7px 8px;align-items:center;border-bottom:1px solid rgba(120,146,170,.23);font-size:.8rem;}
+.combat-rank-row strong{font-variant-numeric:tabular-nums;color:#4da6d5;}
+.combat-rank-row:last-child{border-bottom:0;}
+.combat-fights{display:grid;gap:8px;margin-top:7px;}
+.combat-fight{padding:9px 10px;border:1px solid rgba(116,156,190,.2);border-radius:9px;
+ display:flex;flex-direction:column;gap:4px;background:rgba(80,118,142,.08);}
+.combat-fight strong{font-size:.78rem;}
+.combat-fight small{font-size:.68rem;color:var(--muted,#92afc5);}
+.combat-source{display:block;font-size:.66rem;line-height:1.45;color:var(--muted,#92aab9);margin:7px 0;}
+.combat-source a{color:var(--link,#4eaddc);}
+.combat-message{font-size:.75rem;line-height:1.5;}
+.combat-details-link{display:block;border-radius:8px;border:1px solid #4b8fc0;text-align:center;
+ padding:8px 12px;font-size:.75rem;font-weight:700;text-decoration:none;margin-top:13px;}
+.combat-sport-page{max-width:850px;margin:0 auto;padding:14px;}
+.combat-sport-page h1{font-size:1.5rem;margin:3px 0 8px;}
+.combat-card--compact{margin-top:12px;}
+@media(max-width:520px){
+ .combat-card{padding:12px 10px;box-shadow:0 8px 24px rgba(4,20,38,.22);}
+ .combat-card-head h2{font-size:1rem;}
+ .combat-weight-head select{min-width:0;}
+}
