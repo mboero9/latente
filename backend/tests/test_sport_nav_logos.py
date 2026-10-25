@@ -26,7 +26,8 @@ def test_all_branded_leagues_include_confirmed_assets():
     assert 'src="/lab-mark.svg"' not in nav
     assert '"Básquet"' in read("frontend/src/other-sports.tsx")
     # Rugby keeps an original ball rather than an association logo.
-    assert 'if(slug==="rugby")return <svg' in nav
+    assert 'if(slug==="rugby")return <img' in nav
+    assert 'src="/sports/rugby-ball-latente.svg"' in nav
     assert "commons.wikimedia.org/wiki/Special:FilePath/" in nav
     assert 'if(preferred&&!externalBackup)setExternalBackup(true)' in nav
     assert 'else if(slug==="mls"&&!mlsBackup)setMlsBackup(true)' in nav
@@ -38,12 +39,18 @@ def test_all_branded_leagues_include_confirmed_assets():
 def test_boxing_uses_wbc_logo_with_local_cache_and_text_fallback():
     nav=read("frontend/src/sport-nav-logo.tsx")
     assert 'boxing: {file:"",kind:"shield",label:"World Boxing Council (WBC)"}' in nav
-    assert 'boxing:{local:"/logos/wbc.png",remote:"https://wbcboxing.com/wp-content/uploads/wbclogo-1.png"}' in nav
-    assert 'slug==="boxing"&&failed' in nav
+    import base64, re
+    match=re.search(r'const WBC_BADGE_PNG = "data:image/png;base64,([^"]+)"',nav)
+    assert match, "WBC badge must ship within the built JS, not on a blocked CDN"
+    png=base64.b64decode(match.group(1),validate=True)
+    assert png.startswith(b"\\x89PNG\\r\\n\\x1a\\n")
+    assert len(png)>1000
+    assert 'if(slug==="boxing")return failed' in nav
     assert 'aria-label="World Boxing Council">WBC' in nav
+    assert 'onError={()=>setFailed(true)}' in nav
+    assert 'boxing:{local:' not in nav
     cache=read("frontend/scripts/cache-sports-logos.mjs")
-    assert 'name:"wbc.png"' in cache
-    assert 'Source is not a PNG' in cache
+    assert 'name:"wbc.png"' not in cache
 
 
 def test_header_keeps_routes_order_and_accessible_labels():

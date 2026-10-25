@@ -14,7 +14,6 @@ const commons = name => {
   return "https://upload.wikimedia.org/wikipedia/commons/"+md5[0]+"/"+md5.slice(0,2)+"/"+encodeURIComponent(file);
 };
 export const MARKS = [
-  {name:"wbc.png",url:"https://wbcboxing.com/wp-content/uploads/wbclogo-1.png",type:"png"},
   {name:"motogp.svg",url:commons("MotoGP_logo_(2024).svg"),type:"svg"},
   {name:"world-tennis.svg",url:"https://itftennis-ep.azureedge.net/media/assets/images/world_tennis_logo.svg",type:"svg"},
   {name:"golf-igf.jpg",url:"https://www.paralympic.org/sites/default/files/styles/large_original/public/images/151218142537909_IGF_RGB.jpg?itok=-uZtDZdy",type:"jpeg"},
