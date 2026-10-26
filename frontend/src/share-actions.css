@@ -5,3 +5,6 @@
 .share-actions a:hover,.share-actions button:hover{border-color:#40a9dd}.share-actions a:focus-visible,.share-actions button:focus-visible{outline:3px solid #3daee9;outline-offset:3px}.share-feedback{font-size:.78rem;color:var(--muted,#58748b)}.share-feedback:empty{display:none}
 .share-clipboard-fallback{position:fixed;inset:0 auto auto 0;width:1px;height:1px;opacity:0}
 @media(max-width:700px){.organic-discovery{align-items:flex-start;flex-direction:column}.organic-discovery .share-actions{width:100%}.share-actions a,.share-actions button{min-height:42px}}
+
+.organic-discovery-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+@media(max-width:700px){.organic-discovery-actions{width:100%;justify-content:flex-start}}
