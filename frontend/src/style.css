@@ -5490,3 +5490,66 @@
 .header .sport-nav-logo--boxing{width:28px;height:26px;object-fit:contain;}
 .header .top-nav-items > a:has(.sport-nav-ball),
 .header .top-nav-items > a:has(.sport-boxing-logo){display:inline-flex;align-items:center;gap:6px;}
+
+
+/* The historic nav CTA and scrubber override the legacy unlayered nav/input
+ * styles. Keep the archive link readable and the slider small at every width. */
+.header .nav-rail .top-nav-items > a.nav-history-feature {
+  color: #251e40;
+  background: #ffe7aa;
+  border-color: #bb8634;
+  text-shadow: none;
+  box-shadow: 0 1px 5px #00000019;
+}
+.header .nav-rail .top-nav-items > a.nav-history-feature > span {
+  color: inherit;
+  text-shadow: none;
+}
+.header .nav-rail .top-nav-items > a.nav-history-feature:hover,
+.header .nav-rail .top-nav-items > a.nav-history-feature.active {
+  color: #241b3f;
+  background: #ffd47a;
+  border-color: #ae7426;
+  text-shadow: none;
+  box-shadow: 0 2px 8px #b7813944;
+}
+.header .nav-rail .nav-rail-slider input[type="range"] {
+  box-sizing: border-box;
+  height: 22px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  border-radius: 0;
+}
+footer .footer-cause {
+  flex: 0 0 100%;
+  order: 4;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+footer .footer-cause a {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 30px;
+  color: var(--muted);
+  text-decoration: none;
+}
+footer .footer-cause a:hover,
+footer .footer-cause a:focus-visible { color: var(--green); text-decoration: underline; }
+footer .footer-cause img {
+  display: block;
+  width: 112px;
+  height: auto;
+  object-fit: contain;
+}
+footer .footer-developer { order: 5; }

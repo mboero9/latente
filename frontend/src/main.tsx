@@ -1777,7 +1777,8 @@ function App() {
                 : ((view === "" && path === "/") || path.split("/")[1] === view);
               return <a key={path} class={(active ? "active " : "") +
                   (path==="/world-scorers"?"nav-history-feature":"")}
-                aria-current={active ? "page" : undefined} href={link(path)}>
+                aria-current={active ? "page" : undefined} href={link(path)}
+                title={path==="/world-scorers" ? "Abrir histórico del fútbol" : undefined}>
                   {navSport && <SportNavLogo slug={navSport.slug} fallback={navSport.emoji}/>}
                   {path==="/league/253" && <SportNavLogo slug="mls" fallback="⚽"/>}
                   <span>{translateText(label, language)}</span>
@@ -1935,7 +1936,7 @@ function App() {
               No pudimos verificar el estado de actualización.
             </div>
           )}
-          {leaguesApi.loading ? (
+          {leaguesApi.loading && (isLeagueView || view === "" || view === "leagues") ? (
             <Loading />
           ) : isLeagueView ? (
             league ? (
@@ -2016,6 +2017,17 @@ function App() {
             </span>
             <span class="footer-links"><a href="/partidos-hoy/">{language === "en" ? "Today's fixtures" : language === "pt" ? "Jogos de hoje" : "Partidos de hoy"}</a><a href="/guias-de-futbol.html">Guías de fútbol</a><a href={language === "en" ? "/en/sobre-latente.html" : language === "pt" ? "/pt/sobre-latente.html" : "/sobre-latente.html"}>Sobre Latente</a><a href={language === "en" ? "/en/metodologia.html" : language === "pt" ? "/pt/metodologia.html" : "/metodologia.html"}>Fuentes</a><a href={language === "en" ? "/en/publicidad.html" : language === "pt" ? "/pt/publicidad.html" : "/publicidad.html"}>Publicidad</a><a href={language === "en" ? "/en/privacidad.html" : language === "pt" ? "/pt/privacidad.html" : "/privacidad.html"}>{language === "en" ? "Privacy" : language === "pt" ? "Privacidade" : "Privacidad"}</a></span>
             <span class="footer-tagline">Hecho para seguir el juego.</span>
+            <div class="footer-cause">
+              <span>{language === "en" ? "Community spotlight" : language === "pt" ? "Espaço solidário" : "Espacio solidario"}</span>
+              <a href="http://heardnothurt.org/" target="_blank" rel="noopener noreferrer"
+                aria-label="Heard Not Hurt · Contra el bullying y la discriminación">
+                <img src="/heardnothurt-logo.png" width="112" height="27" alt="Heard Not Hurt"
+                  loading="lazy" decoding="async" />
+                <span>{language === "en" ? "Against bullying and discrimination" :
+                  language === "pt" ? "Contra o bullying e a discriminação" :
+                  "Contra el bullying y la discriminación"}</span>
+              </a>
+            </div>
             <div class="footer-developer">
               <span>{language === "en" ? "Developed by" : language === "pt" ? "Desenvolvido por" : "Desarrollado por"}</span>
               <a href="https://mbdevs.xyz" target="_blank" rel="noopener noreferrer" aria-label="MBDevs">
