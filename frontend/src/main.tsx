@@ -1,3 +1,4 @@
+import "./style.css";
 import { uiLocale } from "./ui-locale";
 import { WhatsAppChannel } from "./whatsapp-channel";
 import { OrganicDiscovery, ShareActions } from "./share-actions";
@@ -16,7 +17,6 @@ import type {
   Status,
   Meta,
 } from "./types";
-import "./style.css";
 import { observeLanguage, translateText, type Language } from "./i18n";
 import { MatchOdds, LiveOddsMini } from "./match-odds";
 import type { LiveOddsSummary } from "./match-odds";

@@ -1,3 +1,7 @@
+/* Establish the site-wide cascade before any component declares a layer.
+   Otherwise mobile responsive rules can lose to desktop layout rules. */
+@layer base,layout,components,responsive;
+
 @layer components {
   .header .whatsapp-channel {
     display: inline-flex;

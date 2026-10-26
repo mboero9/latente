@@ -5553,3 +5553,71 @@ footer .footer-cause img {
   object-fit: contain;
 }
 footer .footer-developer { order: 5; }
+
+
+/* Responsive recovery: keep the wordmark and the new WhatsApp/language/theme
+ * actions on a single mobile row, with the sports nav on its own scrollable row.
+ * This rule is in the declared responsive layer, not an unlayered override. */
+@layer responsive {
+  @media (max-width: 800px) {
+    .header .header-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "brand actions" "nav nav";
+      align-items: center;
+      column-gap: 8px;
+      row-gap: 0;
+      width: 100%;
+      min-width: 0;
+      height: auto;
+    }
+    .header .brand { grid-area: brand; min-width: 0; max-width: 100%; justify-self: start; }
+    .header .header-actions {
+      grid-area: actions;
+      min-width: 0;
+      margin-left: 0;
+      justify-self: end;
+      gap: clamp(4px, 1.6vw, 9px);
+    }
+    .header .nav-rail {
+      grid-area: nav;
+      order: initial;
+      flex: none;
+      width: 100%;
+      min-width: 0;
+      margin-top: 7px;
+    }
+    .header .nav-rail-row, .header .top-nav { min-width: 0; max-width: 100%; }
+  }
+  @media (max-width: 420px) {
+    .header .header-inner { padding-inline: 10px; column-gap: 4px; }
+    .header .brand { gap: 4px; }
+    .header .brand > img { width: 31px; height: 31px; }
+    .header .brand .brand-wordmark {
+      font-size: clamp(1.12rem, 5.2vw, 1.32rem);
+      letter-spacing: -1px;
+    }
+    .header .header-actions { gap: 4px; }
+    .header .header-actions .whatsapp-channel {
+      width: 36px;
+      min-width: 36px;
+      min-height: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      padding: 0;
+    }
+    .header .header-actions .whatsapp-channel svg { width: 21px; height: 21px; }
+    .header .header-actions .language-toggle {
+      min-width: 56px;
+      max-width: 56px;
+      font-size: .72rem;
+      padding: 4px 1px;
+    }
+    .header .header-actions .theme-button {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      padding: 6px;
+    }
+  }
+}
