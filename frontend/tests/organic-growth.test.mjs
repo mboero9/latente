@@ -88,3 +88,14 @@ test("opening WhatsApp reports intent, and cancelling the native dialog reports 
   assert.equal(native.events.length,0);
   assert.ok(!whatsapp.events.some(x=>x[1]==="conversion"));
 });
+
+// The home agenda already has a permanent WhatsApp channel in the header.
+// Its card stays compact without suppressing WhatsApp from other share actions.
+test("home agenda keeps copy and native share without the redundant WhatsApp action",async()=>{
+  const component=await readFile(new URL("../src/share-actions.tsx",import.meta.url),"utf8");
+  assert.match(component,/showWhatsApp = true/);
+  assert.match(component,/showWhatsApp && <a class="share-whatsapp"/);
+  assert.match(component,/<ShareActions title=\{t\.agenda \+ " · Latente"\} path=\{path\} kind="agenda" language=\{language\} showWhatsApp=\{false\}\/>/);
+  assert.match(component,/onClick=\{\(\) => void send\("copy"\)\}/);
+  assert.match(component,/onClick=\{\(\) => void send\("native"\)\}/);
+});
