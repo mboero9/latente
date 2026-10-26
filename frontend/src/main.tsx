@@ -1,4 +1,5 @@
 import { uiLocale } from "./ui-locale";
+import { WhatsAppChannel } from "./whatsapp-channel";
 import { OrganicDiscovery, ShareActions } from "./share-actions";
 import { render, type ComponentChildren } from "preact";
 import { useEffect, useState } from "preact/hooks";
@@ -1784,6 +1785,7 @@ function App() {
             })}
           </NavRail>
           <div class="header-actions">
+            <WhatsAppChannel language={language}/>
             <select class="language-toggle" data-no-translate
               aria-label="Idioma / Language / Idioma" title="Idioma / Language / Idioma"
               value={language} onChange={(event) => {
