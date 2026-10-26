@@ -23,8 +23,8 @@ function currentLanguage(): Language {
   return locale.startsWith("en") ? "en" : locale.startsWith("pt") ? "pt" : "es";
 }
 
-export function ShareActions({title, path, kind = "pagina", language = currentLanguage()}: {
-  title: string; path: string; kind?: string; language?: Language;
+export function ShareActions({title, path, kind = "pagina", language = currentLanguage(), showWhatsApp = true}: {
+  title: string; path: string; kind?: string; language?: Language; showWhatsApp?: boolean;
 }) {
   const [status, setStatus] = useState("");
   useEffect(() => setStatus(""), [path, language]);
@@ -40,11 +40,11 @@ export function ShareActions({title, path, kind = "pagina", language = currentLa
     }
   };
   return <div class="share-actions" role="group" aria-label={t.label} data-no-translate>
-    <a class="share-whatsapp" href={window.LatenteShare?.urlFor(path, "whatsapp", kind)
+    {showWhatsApp && <a class="share-whatsapp" href={window.LatenteShare?.urlFor(path, "whatsapp", kind)
       ? `https://wa.me/?text=${encodeURIComponent(`${title}\n${window.LatenteShare.urlFor(path, "whatsapp", kind)}`)}`
       : `https://wa.me/?text=${encodeURIComponent(`${title}\nhttps://latente.cfd${path}`)}`}
       target="_blank" rel="noopener noreferrer nofollow"
-      onClick={e => {e.preventDefault(); void send("whatsapp");}}>WhatsApp ↗</a>
+      onClick={e => {e.preventDefault(); void send("whatsapp");}}>WhatsApp ↗</a>}
     <button type="button" onClick={() => void send("copy")}>{t.link}</button>
     {typeof navigator.share === "function" &&
       <button type="button" onClick={() => void send("native")}>{t.native}</button>}
@@ -57,6 +57,6 @@ export function OrganicDiscovery({language}: {language: Language}) {
   const path = `/partidos-hoy/${language === "es" ? "" : `?lang=${language}`}`;
   return <section class="organic-discovery" aria-label={t.agenda} data-no-translate>
     <div><a class="organic-agenda-title" href={path}>{t.agenda} ↗</a><p>{t.detail}</p></div>
-    <ShareActions title={t.agenda + " · Latente"} path={path} kind="agenda" language={language}/>
+    <ShareActions title={t.agenda + " · Latente"} path={path} kind="agenda" language={language} showWhatsApp={false}/>
   </section>;
 }
