@@ -2,6 +2,7 @@ import { useEffect, useState } from "preact/hooks";
 import { uiLocale } from "./ui-locale";
 import type { Language } from "./i18n";
 import "./share-actions.css";
+import { WhatsAppChannel } from "./whatsapp-channel";
 
 declare global {
   interface Window {
@@ -57,6 +58,9 @@ export function OrganicDiscovery({language}: {language: Language}) {
   const path = `/partidos-hoy/${language === "es" ? "" : `?lang=${language}`}`;
   return <section class="organic-discovery" aria-label={t.agenda} data-no-translate>
     <div><a class="organic-agenda-title" href={path}>{t.agenda} ↗</a><p>{t.detail}</p></div>
-    <ShareActions title={t.agenda + " · Latente"} path={path} kind="agenda" language={language}/>
+    <div class="organic-discovery-actions">
+      <WhatsAppChannel language={language}/>
+      <ShareActions title={t.agenda + " · Latente"} path={path} kind="agenda" language={language}/>
+    </div>
   </section>;
 }
