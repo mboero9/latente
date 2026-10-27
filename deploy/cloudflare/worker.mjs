@@ -33,7 +33,7 @@ export default {
     if (!SAFE_METHODS.has(request.method)) {
       return replyJSON({ detail: "Method Not Allowed" }, 405);
     }
-    if (url.pathname === "/api/docs" || url.pathname === "/api/openapi.json") {
+    if (/^\/api\/(?:docs|openapi\.json)(?:\/|$)/i.test(url.pathname)) {
       return replyJSON({ detail: "Not Found" }, 404);
     }
     if (url.pathname === "/api/visitor/country") {
