@@ -31,8 +31,17 @@ test("visitor country comes from Cloudflare edge, not attacker-provided headers"
 test("unsafe methods and developer documentation are blocked at edge",async()=>{
   const bad=await worker.fetch(mockRequest("/api/fixtures/123","POST"),env);
   assert.equal(bad.status,405);
-  const docs=await worker.fetch(mockRequest("/api/docs"),env);
-  assert.equal(docs.status,404);
+  const previous=globalThis.fetch;
+  globalThis.fetch=async()=>{throw new Error("Documentation must not reach the origin");};
+  try {
+    for (const path of ["/api/docs", "/api/docs/", "/api/docs/oauth2-redirect",
+                        "/api/openapi.json", "/api/openapi.json/", "/api/DOCS/"]) {
+      const docs=await worker.fetch(mockRequest(path),env);
+      assert.equal(docs.status,404,path);
+      assert.equal(docs.headers.get("location"),null,path);
+      assert.equal(docs.headers.get("cache-control"),"no-store",path);
+    }
+  } finally {globalThis.fetch=previous;}
 });
 
 test("public API is proxied to fixed Railway domain without credentials",async()=>{

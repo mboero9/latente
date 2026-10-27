@@ -41,8 +41,10 @@ async def lifespan(app):
 app = FastAPI(
     title="Latente API",
     version="1.0.0",
-    docs_url="/api/docs",
-    openapi_url="/api/openapi.json",
+    # Public, read-only API: do not expose an interactive explorer or schema.
+    # Enforce this in the application too, independently of the reverse proxy.
+    docs_url=None,
+    openapi_url=None,
     redoc_url=None,
     lifespan=lifespan,
 )

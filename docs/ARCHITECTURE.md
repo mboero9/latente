@@ -85,7 +85,7 @@ Todos los endpoints de datos devuelven `{ data, meta }`; `meta` indica modo, pro
 | `GET /api/leagues/{id}/scorers` | `season` opcional | Ranking sincronizado de goleadores |
 | `GET /api/teams` | `league_id` requerido; `season`, `q` opcionales | Directorio de equipos |
 | `GET /api/teams/{id}` | — | Perfil y hasta 8 partidos anteriores y 8 próximos |
-| `GET /api/docs` | — | Explorador OpenAPI |
+| `/api/docs`, `/api/openapi.json` | — | Deshabilitados en la aplicación y bloqueados por el proxy |
 
 Los partidos en vivo con una antigüedad mayor a `max(120 s, 2 × LIVE_INTERVAL_SECONDS)` se marcan demorados. Esta señal no certifica que los restantes marcadores sean instantáneos: mide la última consulta de la aplicación, no la latencia interna del proveedor.
 

@@ -64,7 +64,7 @@ Requisitos: Docker Engine/Desktop con **Docker Compose v2**, Git y un puerto loc
 
    PostgreSQL debe estar saludable; `migrate` y `frontend`, finalizados con código 0. La API espera las migraciones; Nginx espera la API y el frontend. En el primer inicio se descargan y compilan imágenes.
 
-3. Abrí [http://localhost:8080](http://localhost:8080). Se verán datos ficticios de ayer, hoy y los próximos dos días. Los monogramas de equipos son elementos de la interfaz, no escudos oficiales. Documentación interactiva: [http://localhost:8080/api/docs](http://localhost:8080/api/docs).
+3. Abrí [http://localhost:8080](http://localhost:8080). Se verán datos ficticios de ayer, hoy y los próximos dos días. Los monogramas de equipos son elementos de la interfaz, no escudos oficiales. Los contratos de la API están en `docs/ARCHITECTURE.md`; el explorador interactivo y el esquema OpenAPI no se publican.
 
 4. Verificá servicios y sincronización:
 
