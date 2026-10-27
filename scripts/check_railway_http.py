@@ -3,16 +3,21 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 BASE = "http://127.0.0.1:8088"
 AGENTS = ("Mozilla/5.0 (availability-test)", "AdsBot-Google", "Googlebot")
 
 
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
 def get(path, agent=AGENTS[0]):
     request = Request(BASE + path, headers={"User-Agent": agent})
     try:
-        response = urlopen(request, timeout=40)
+        response = build_opener(NoRedirect).open(request, timeout=40)
     except HTTPError as error:
         response = error
     with response:
@@ -27,6 +32,25 @@ def main():
         samples = [get(path, agent) for agent in AGENTS]
         assert all(row[0] == 200 for row in samples), (path, [r[0] for r in samples])
         assert len({row[2] for row in samples}) == 1, path
+    # These paths must fail closed at the edge, even when the API is down.
+    for path in ("/api/docs", "/api/docs/", "/api/docs/oauth2-redirect",
+                 "/api/openapi.json", "/api/openapi.json/", "/api/DOCS/"):
+        code, headers, _ = get(path)
+        assert code == 404 and not headers.get("Location"), (path, code)
+    for path in ("/", "/publicidad.html", "/api/docs/"):
+        _, headers, _ = get(path)
+        directives = {parts[0]: set(parts[1:]) for part in
+                      headers["Content-Security-Policy"].split(";")
+                      if (parts := part.split())}
+        connections = directives["connect-src"]
+        assert "'self'" in connections
+        assert not connections.intersection({"https:", "http:", "*", "data:"})
+        assert all(source == "'self'" or source.startswith("https://")
+                   for source in connections)
+        assert "https://www.googletagmanager.com" in connections
+        assert "https://*.google-analytics.com" in connections
+        assert "'unsafe-inline'" not in directives["script-src"]
+        assert "'unsafe-eval'" not in directives["script-src"]
     for agent in AGENTS:
         code, headers, body = get("/api/health", agent)
         if args.api_unavailable:
