@@ -33,9 +33,10 @@ test("home has verified publisher metadata and honest no-JS navigation", () => {
   assert.match(read("public/ads.txt"), /^google\.com, pub-9760821039036895, DIRECT,/);
 });
 
-test("no catch-all Cloudflare rewrite makes fabricated URLs return the SPA as HTTP 200", () => {
-  assert.equal(existsSync(resolve(root, "public/_redirects")), false);
-  // Real SPA navigation remains on /#/... and named editorial HTML paths exist.
+test("external audit checks that missing HTML routes return real HTTP 404", () => {
+  const audit = readFileSync(resolve(root, "../scripts/check_adsense_public.py"), "utf8");
+  assert.match(audit, /__adsense-audit-nonexistent-page-2026\.html/);
+  assert.match(audit, /\b404\b/);
   assert.match(read("src/main.tsx"), /const link = \(path: string\)/);
 });
 
