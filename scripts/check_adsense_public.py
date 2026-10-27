@@ -22,7 +22,7 @@ CHECKS = (
     ("/metodologia.html", 200, "text/html", ("<h1>", "metodolog")),
     ("/privacidad.html", 200, "text/html", ("<h1>", "Privacidad")),
     ("/guias/futbol-argentino.html", 200, "text/html", ("<h1>", "Liga Profesional")),
-    ("/analisis/promedios-descenso.html", 200, "text/html", ("<h1>", "Ejemplo ilustrativo")),
+    ("/analisis/promedios-descenso.html", 200, "text/html", ("<h1>", "Ejemplo hipotético")),
     ("/__adsense-audit-nonexistent-page-2026.html", 404, None, ()),
 )
 BOTS = ("Mediapartners-Google", "AdsBot-Google", "Googlebot")
