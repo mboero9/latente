@@ -5494,24 +5494,35 @@
 
 /* The historic nav CTA and scrubber override the legacy unlayered nav/input
  * styles. Keep the archive link readable and the slider small at every width. */
+/* Gold accent: bright enough to stand out without overpowering the sports rail. */
 .header .nav-rail .top-nav-items > a.nav-history-feature {
-  color: #251e40;
-  background: #ffe7aa;
-  border-color: #bb8634;
-  text-shadow: none;
-  box-shadow: 0 1px 5px #00000019;
+  color: #332204;
+  background: linear-gradient(145deg, #fff3be 0%, #edcb76 48%, #c99635 100%);
+  border: 1px solid #bb8d34;
+  text-shadow: 0 1px 0 #fff6d19c;
+  box-shadow: 0 2px 6px #9b701d26, 0 0 8px #efca6d26;
+  animation: latente-history-gold-glow 3.8s ease-in-out infinite;
 }
 .header .nav-rail .top-nav-items > a.nav-history-feature > span {
   color: inherit;
-  text-shadow: none;
+  text-shadow: inherit;
 }
 .header .nav-rail .top-nav-items > a.nav-history-feature:hover,
 .header .nav-rail .top-nav-items > a.nav-history-feature.active {
-  color: #241b3f;
-  background: #ffd47a;
-  border-color: #ae7426;
-  text-shadow: none;
-  box-shadow: 0 2px 8px #b7813944;
+  color: #2b1c00;
+  background: linear-gradient(145deg, #fff7cf 0%, #f3d487 48%, #d5a748 100%);
+  border-color: #a87925;
+  text-shadow: 0 1px 0 #fff6d19c;
+  box-shadow: 0 2px 8px #9b701d40, 0 0 13px #eac36a66;
+}
+@keyframes latente-history-gold-glow {
+  0%, 100% { box-shadow: 0 2px 6px #9b701d26, 0 0 8px #efca6d26; }
+  50% { box-shadow: 0 2px 8px #9b701d36, 0 0 13px #f5cf745c; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header .nav-rail .top-nav-items > a.nav-history-feature {
+    animation: none;
+  }
 }
 .header .nav-rail .nav-rail-slider input[type="range"] {
   box-sizing: border-box;
