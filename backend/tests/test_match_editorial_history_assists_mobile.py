@@ -60,11 +60,11 @@ def test_featured_major_leagues_are_live_first_in_all_view():
     assert 'Number(b[1].some(m=>LIVE.has(m.status)))' in page
     assert 'Number(LIVE.has(b.status))-Number(LIVE.has(a.status))' in page
 
-def test_scope_tabs_have_readable_mobile_text_and_history_after_betting():
+def test_scope_tabs_have_readable_mobile_text_and_history_after_tv():
     page=src("frontend/src/main.tsx")
     css=src("frontend/src/style.css")
     aids=src("frontend/src/historical-assists.tsx")
-    assert page.index('["/bet", "18+ Dónde apostar"]')<page.index('["/world-scorers", "✦ HISTÓRICO"]')
+    assert page.index('["/tv", "📺 Dónde ver"]')<page.index('["/world-scorers", "✦ HISTÓRICO"]')
     assert 'assist-tab-label' in aids
     assert 'Carrera mundial</span>' in aids
     assert 'grid-template-columns:repeat(2,minmax(0,1fr))' in css

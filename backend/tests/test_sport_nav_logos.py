@@ -66,7 +66,7 @@ def test_header_keeps_routes_order_and_accessible_labels():
     assert 'aria-current={active ? "page" : undefined}' in main
     assert 'SPORT_NAV_ORDER.indexOf(a.slug)' in main
     assert '.map(sport =>' in main
-    assert '"18+ Dónde apostar"' in main
+    assert '"18+ Dónde apostar"' not in main
 
 def test_mobile_nav_remains_scrollable_and_names_do_not_wrap():
     css=read("frontend/src/style.css")

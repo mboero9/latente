@@ -28,7 +28,7 @@ def test_world_assists_default_and_distinct_scope_switcher():
     assert 'board.official?' in s
     assert 'compilación orientativa, no homologada por FIFA' in s
 
-def test_six_national_leagues_and_history_header_after_betting():
+def test_six_national_leagues_and_history_header_after_tv():
     archive=read("frontend/src/historical-leagues.tsx")
     for key in ("argentina","england","spain","italy","france","brazil"):
         assert key+":{" in archive
@@ -37,10 +37,10 @@ def test_six_national_leagues_and_history_header_after_betting():
     assert '<HistoricalAssists/>' in world
     assert 'asistencias-historicas' in world
     main=read("frontend/src/main.tsx")
-    bet='["/bet", "18+ Dónde apostar"]'
+    tv='["/tv", "📺 Dónde ver"]'
     history='["/world-scorers", "✦ HISTÓRICO"]'
-    assert main.index(bet) < main.index(history)
-    assert len(main[main.index(bet):main.index(history)].splitlines())==2
+    assert main.index(tv) < main.index(history)
+    assert len(main[main.index(tv):main.index(history)].splitlines())==2
 
 def test_responsive_four_tabs_world_ranking_mobile_cards():
     css=read("frontend/src/style.css")

@@ -41,9 +41,9 @@ def test_loaded_league_goals_explicitly_partial():
 def test_most_important_live_matches_first_and_header_position():
     page=file("frontend/src/main.tsx")
     main=file("backend/app/main.py")
-    bet=page.index('["/bet", "18+ Dónde apostar"]')
+    tv=page.index('["/tv", "📺 Dónde ver"]')
     historic=page.index('["/world-scorers", "✦ HISTÓRICO"]')
-    assert bet<historic
+    assert tv<historic
     assert 'En vivo · competiciones principales' in page
     assert 'priority_bucket=case(' in main
     assert 'q.order_by(priority_bucket,rank,Fixture.kickoff,Fixture.id)' in main

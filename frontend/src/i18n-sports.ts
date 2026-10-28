@@ -47,7 +47,6 @@ const phrases: Record<string, [string, string]> = {
   "Asistencias con selección mayor": ["Senior international assists","Assistências pela seleção principal"],
   "Mundial FIFA Sub-20 🏆": ["FIFA U-20 World Cup 🏆","Copa do Mundo FIFA Sub-20 🏆"],
   "Oro olímpico 🥇": ["Olympic gold 🥇","Ouro olímpico 🥇"],
-
   "ESPECIALES · HISTÓRICOS DEL FÚTBOL": ["SPECIALS · FOOTBALL HISTORY","ESPECIAIS · HISTÓRIA DO FUTEBOL"],
   "⚽ Cuatro leyendas frente a frente": ["⚽ Four legends face to face","⚽ Quatro lendas frente a frente"],
   "Ver comparación completa": ["View full comparison","Ver comparação completa"],
@@ -96,7 +95,6 @@ const phrases: Record<string, [string, string]> = {
   "Resultado final": ["Final score", "Placar final"],
   // Main navigation: translate the full visible labels, including their icons/prefixes.
   "📺 Dónde ver": ["📺 Where to watch", "📺 Onde assistir"],
-  "18+ Dónde apostar": ["18+ Where to bet", "18+ Onde apostar"],
   "✦ HISTÓRICO": ["✦ HISTORY", "✦ HISTÓRICO"],
   "F1 · Posiciones, fotos y campeones históricos": ["F1 · Standings, photos and historical champions","F1 · Classificação, fotos e campeões históricos"],
   "Primera división destacada": ["Featured top division","Primeira divisão em destaque"],

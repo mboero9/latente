@@ -2,7 +2,7 @@
 
 ## Ruta alternativa de publicación durante pausas de Railway
 
-El Worker `latente` ya tiene configurado un **proxy same-origin de solo lectura** a la API pública de Railway. Esto permite publicar las correcciones del frontend con Cloudflare Workers sin reconstruir nginx. Ver [procedimiento de Cloudflare y Railway](docs/CLOUDFLARE-RAILWAY-FRONTEND.md). La integración comercial Betsson permanece bloqueada hasta recibir enlaces y aprobación escritos.
+El Worker `latente` ya tiene configurado un **proxy same-origin de solo lectura** a la API pública de Railway. Esto permite publicar las correcciones del frontend con Cloudflare Workers sin reconstruir nginx. Ver [procedimiento de Cloudflare y Railway](docs/CLOUDFLARE-RAILWAY-FRONTEND.md). Latente retiró el directorio de apuestas, las comparaciones de cuotas y los enlaces a operadores. Los endpoints antiguos de cuotas responden 410 y el worker ya no consulta esos mercados.
 
 **Sitio publicado: [latente.cfd](https://latente.cfd/).**
 
