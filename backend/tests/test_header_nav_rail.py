@@ -58,7 +58,7 @@ def test_copa_argentina_libertadores_sudamericana_only_in_home_shortcuts():
     assert '["/", "Partidos"]' in header
     assert '["/leagues", "Ligas"]' in header
     assert '["/tv", "📺 Dónde ver"]' in header
-    assert '["/bet", "18+ Dónde apostar"]' in header
+    assert '["/tv", "📺 Dónde ver"]' in header
     assert '...[...sports].sort(' in header
 
     # The homepage still displays real, functional shortcuts to all cups.

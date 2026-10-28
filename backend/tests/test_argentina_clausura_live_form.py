@@ -78,19 +78,14 @@ def test_current_clausura_is_first_not_fake_api_competition():
     assert 'id:130,label:"🏆 Copa Argentina"' in page
 
 
-def test_live_graph_requires_genuine_live_market_and_age_region():
+def test_live_form_keeps_real_sport_results_without_odds():
     mainview=(ROOT/"frontend/src/main.tsx").read_text()
-    odds=(ROOT/"frontend/src/match-odds.tsx").read_text()
     form=(ROOT/"frontend/src/live-form.tsx").read_text()
     stylesheet=(ROOT/"frontend/src/style.css").read_text()
     api=(ROOT/"backend/app/live_form.py").read_text()
     assert '"/api/fixtures/live/form", 60000' in mainview
     assert "formByFixture.get(m.id)" in mainview
     assert "active && <LiveRecentForm" in mainview
-    assert 'visible={geoCountry==="AR"&&Boolean(audience?.adult)}' in mainview
-    assert "if (!visible || !entry) return null" in odds
-    assert "const normalized=values.map(n=>n/total*100)" in odds
-    assert "No es un pronóstico" in odds
     assert 'class="live-form-panel"' in form
     assert "form={entry.home||[]}" in form and "form={entry.away||[]}" in form
     assert ".live-form-grid" in stylesheet

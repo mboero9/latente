@@ -1,6 +1,5 @@
 import { useEffect, useState } from "preact/hooks";
 import { useApi } from "./api";
-import { BettingGuide } from "./betting-guide";
 import { priorityOfficialChannels } from "./official-broadcasters";
 import "./watch-guide.css";
 
@@ -292,6 +291,5 @@ export function WatchGuide({ initialSport, initialCountry = "AR" }: { initialSpo
     </a>)}</div> : <p class="coverage-notice">Todavía no hay una fuente oficial verificada para esa combinación. No asignamos DAZN, TyC o Disney+ automáticamente a cada partido.</p>}
     <p class="updated">Primero aparecen las señales documentadas para el país y torneo elegidos; luego, las guías oficiales de la competición. Los derechos pueden cambiar por fecha, paquete y zona. Un directorio internacional no garantiza transmisión local.</p>
     </section>
-    <BettingGuide country={country} />
   </section>;
 }

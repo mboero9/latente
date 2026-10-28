@@ -18,21 +18,16 @@ import type {
   Meta,
 } from "./types";
 import { observeLanguage, translateText, type Language } from "./i18n";
-import { MatchOdds, LiveOddsMini } from "./match-odds";
-import type { LiveOddsSummary } from "./match-odds";
 import { MatchMediaTabs } from "./match-media-tabs";
 import { MatchHighlightsLink } from "./match-highlights-link";
 import { LiveRecentForm, type LiveTeamForm } from "./live-form";
-import { LiveBookmakers } from "./live-bookmakers";
 import { PenaltyIncidentLine, type PenaltySnapshot } from "./penalty-incidents";
 import { LiveIncidentStrip, type LiveIncidentSnapshot } from "./live-incidents";
 import { verifiedShootout } from "./penalty-score";
 import {CompetitionRulesPanel,MatchDecisionNote} from "./competition-rules";
-import { readBettingAudience, type BettingAudience } from "./betting-audience";
 import { CupBracket } from "./cup-bracket";
 import {InternationalCupOverview, INTERNATIONAL_CUP_IDS} from "./international-cups";
 import { WatchGuide } from "./watch-guide";
-import { BettingView } from "./betting-guide";
 import { LeagueRecent } from "./league-recent";
 import { WatchView } from "./watch-options";
 import { PromediosPage } from "./argentina-promedios";
@@ -602,15 +597,12 @@ function Focus({ match: m, tz, incidents }: { match: Match; tz: string; incident
 }
 
 function MatchListing({
-  match: m, tz, odds, form, featured = false, audience, geoCountry, penalties, incidents,
+  match: m, tz, form, featured = false, penalties, incidents,
 }: {
   match: Match;
   tz: string;
-  odds?: LiveOddsSummary;
   form?: LiveTeamForm;
   featured?: boolean;
-  audience?: BettingAudience|null;
-  geoCountry?: string|null;
   penalties?: PenaltySnapshot;
   incidents?: LiveIncidentSnapshot;
 }) {
@@ -631,11 +623,7 @@ function MatchListing({
     {(active || ["FT", "AET", "PEN"].includes(m.status)) &&
       <LiveIncidentStrip match={m} snapshot={incidents} compact />}
     <MatchHighlightsLink match={m} />
-    {active && <LiveOddsMini fixtureId={m.id} home={m.home.name}
-      away={m.away.name} entry={odds}
-      visible={geoCountry==="AR"&&Boolean(audience?.adult)} />}
     {active && <LiveRecentForm match={m} entry={form} />}
-    {active && <LiveBookmakers audience={audience||null} geoCountry={geoCountry}/>} 
   </div>;
 }
 
@@ -694,17 +682,8 @@ function FixturesView({
   // Show the entire matchday by default; Live stays as an optional filter.
   const [live, setLive] = useState(false),
     [page, setPage] = useState(0);
-  const [audience,setAudience] = useState<BettingAudience|null>(null);
   // When entering another league, restore the all-matches default.
   useEffect(() => setLive(false), [league?.id]);
-  useEffect(()=>{
-    const sync=()=>setAudience(readBettingAudience());
-    sync();
-    window.addEventListener("latente:betting-audience",sync);
-    return ()=>window.removeEventListener("latente:betting-audience",sync);
-  },[]);
-  const {result:visitor} = useApi<{country:string|null}>(
-    "/api/visitor/country",0);
   useEffect(() => {
     setPage(0);
   }, [day, league?.id, live]);
@@ -718,7 +697,6 @@ function FixturesView({
   const { result: focusCandidates } = useApi<{
     live: Match[]; upcoming: Match[];
   }>("/api/fixtures/focus", DISPLAY_REFRESH_MS);
-  const {result: liveOdds} = useApi<LiveOddsSummary[]>("/api/odds/live", 60000);
   const {result: liveForms} = useApi<LiveTeamForm[]>("/api/fixtures/live/form", 60000);
   const {result: livePenalties} = useApi<PenaltySnapshot[]>("/api/fixtures/live/incidents", 30000);
   // Reuse the stored incident snapshots for current and final matches.
@@ -736,7 +714,6 @@ function FixturesView({
     incidentMatchIds.length ? `/api/fixtures/incidents?ids=${incidentMatchIds.join(",")}` : null, 30000);
   const incidentsByFixture = new Map((matchdayIncidents?.data || []).map(row=>[row.fixture_id,row]));
   const penaltiesByFixture = new Map((livePenalties?.data || []).map(row=>[row.fixture_id,row]));
-  const oddsByFixture = new Map((liveOdds?.data || []).map(row => [row.fixture_id, row]));
   const formByFixture = new Map((liveForms?.data || []).map(row => [row.fixture_id, row]));
   const matches = result?.data || [],
     spotlight = focusIncidentMatch,
@@ -831,11 +808,10 @@ function FixturesView({
             </div>
             <div class="match-group panel">
               {featuredLive.map(m => <MatchListing key={m.id}
-                match={m} tz={tz} featured odds={oddsByFixture.get(m.id)}
+                match={m} tz={tz} featured
                 form={formByFixture.get(m.id)}
                 penalties={penaltiesByFixture.get(m.id)}
-                incidents={incidentsByFixture.get(m.id)}
-                audience={audience} geoCountry={visitor?.data?.country} />)}
+                incidents={incidentsByFixture.get(m.id)} />)}
             </div>
           </section>}
           {!league && interMiamiFocus && LIVE.has(interMiamiFocus.status) && <section
@@ -882,11 +858,9 @@ function FixturesView({
                 a.kickoff.localeCompare(b.kickoff) || a.id-b.id)
                 .map(m => <MatchListing key={m.id}
                   match={m} tz={tz}
-                  odds={oddsByFixture.get(m.id)}
                   form={formByFixture.get(m.id)}
                   penalties={penaltiesByFixture.get(m.id)}
-                  incidents={incidentsByFixture.get(m.id)}
-                  audience={audience} geoCountry={visitor?.data?.country} />)}
+                  incidents={incidentsByFixture.get(m.id)} />)}
             </article>
           ))}
           {(result?.meta.total || 0) > pageSize && (
@@ -1581,7 +1555,6 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
                 ))}
               </article>
             )}
-            <MatchOdds id={m.id} status={m.status} home={m.home.name} away={m.away.name} />
             <WatchGuide initialSport={/copa argentina|liga profesional/i.test(m.league.name) ? "argentina" : /libertadores|sudamericana/i.test(m.league.name) ? "libertadores" : /champions/i.test(m.league.name) ? "champions" : /la liga|laliga/i.test(m.league.name) ? "laliga" : "argentina"} />
             <CompetitionRulesPanel sport="football"
               format={m.resolution?.standings_effect==="none"?"knockout":"league"}
@@ -1759,7 +1732,6 @@ function App() {
               [`/table/${first}`, "Posiciones"],
               [`/scorers/${first}`, "Goleadores"],
               ["/tv", "📺 Dónde ver"],
-              ["/bet", "18+ Dónde apostar"],
               ["/world-scorers", "✦ HISTÓRICO"],
               ...[...sports].sort((a,b) => SPORT_NAV_ORDER.indexOf(a.slug) -
                 SPORT_NAV_ORDER.indexOf(b.slug))
@@ -1985,7 +1957,9 @@ function App() {
           ) : view === "sport" ? (
             <SportPage slug={rawId} />
           ) : view === "bet" ? (
-            <BettingView />
+            <Empty title="Sección retirada">
+              <a href={link("/")}>Ver partidos</a>
+            </Empty>
           ) : view === "tv" ? (
             <WatchGuide />
           ) : view === "legends" ? (
@@ -2042,5 +2016,3 @@ function App() {
 }
 
 render(<App />, document.getElementById("app")!);
-
-

@@ -1,5 +1,6 @@
 /** Supplementary Spanish to English interface phrases, including dynamic JSX text-node fragments. */
 export const EXTRA_EN: Record<string, string> = {
+  "Sección retirada": "Section removed",
   "Competiciones principales": "Major competitions",
   "En vivo · competiciones principales": "Live · major competitions",
   "Copas internacionales y ligas principales": "International cups and major leagues",
@@ -12,7 +13,6 @@ export const EXTRA_EN: Record<string, string> = {
   "LATENTE · DEPORTES": "LATENTE · SPORTS",
   "HISTÓRICO": "HISTORY",
   "Histórico": "History",
-  "Dónde apostar": "Where to bet",
   "Guías de fútbol": "Football guides",
   "Sobre Latente": "About Latente",
   "Hecho para seguir el juego.": "Made for following the game.",

@@ -182,20 +182,14 @@ const rules: Record<Exclude<Language,"es">, Array<[RegExp,string]>> = {
     [/^Última importación: /,"Last import: "],
     [/^Último dato: /,"Last update: "],
     [/^Última consulta: /,"Last request: "],
-    [/^Última captura previa: /,"Last pre-match snapshot: "],
     [/^Actualizado: /,"Updated: "],
     [/^Importación pendiente\./,"Import pending."],
-    [/^Cuota decimal · /,"Decimal odds · "],
-    [/^Local · 1 · cuota /,"Home · 1 · odds "],
-    [/^Empate · X · cuota /,"Draw · X · odds "],
-    [/^Visitante · 2 · cuota /,"Away · 2 · odds "],
     [/^M(\d+) · /,"R$1 · "],
     [/^Partidos reales disponibles: /,"Available verified matches: "],
     [/ · fechas consultadas: /," · dates checked: "],
     [/^La importación gratuita se completa progresivamente\./,"Free-tier imports are completed progressively."],
     [/^Sin tabla oficial sincronizada /,"No official standings synchronized "],
     [/^Esperando datos del proveedor/,"Waiting for provider data"],
-    [/^Ver información de cuotas/,"View odds information"],
     [/^Catálogo temporalmente no disponible: /,"Catalogue temporarily unavailable: "],
     [/^No hay partidos finalizados disponibles/,"No completed matches available"],
     [/^No hay partidos programados disponibles/,"No scheduled matches available"],
@@ -203,7 +197,6 @@ const rules: Record<Exclude<Language,"es">, Array<[RegExp,string]>> = {
     [/^Última actualización /,"Last updated "],
     [/^Datos importados, cobertura según competición/,"Imported data, coverage varies by competition"],
     [/^Archivo parcial; no es un historial completo/,"Partial archive; not a complete history"],
-    [/^Cuota (?=\d)/,"Odds "]
   ],
   pt: [
     [/^Ver (.+) ↗$/,"Ver $1 ↗"],
@@ -227,20 +220,14 @@ const rules: Record<Exclude<Language,"es">, Array<[RegExp,string]>> = {
     [/^Última importación: /,"Última importação: "],
     [/^Último dato: /,"Última atualização: "],
     [/^Última consulta: /,"Última consulta: "],
-    [/^Última captura previa: /,"Último registro pré-jogo: "],
     [/^Actualizado: /,"Atualizado: "],
     [/^Importación pendiente\./,"Importação pendente."],
-    [/^Cuota decimal · /,"Cotação decimal · "],
-    [/^Local · 1 · cuota /,"Mandante · 1 · cotação "],
-    [/^Empate · X · cuota /,"Empate · X · cotação "],
-    [/^Visitante · 2 · cuota /,"Visitante · 2 · cotação "],
     [/^M(\d+) · /,"R$1 · "],
     [/^Partidos reales disponibles: /,"Jogos reais disponíveis: "],
     [/ · fechas consultadas: /," · datas consultadas: "],
     [/^La importación gratuita se completa progresivamente\./,"A importação gratuita é concluída progressivamente."],
     [/^Sin tabla oficial sincronizada /,"Sem classificação oficial sincronizada "],
     [/^Esperando datos del proveedor/,"Aguardando dados do fornecedor"],
-    [/^Ver información de cuotas/,"Ver informações sobre cotações"],
     [/^Catálogo temporalmente no disponible: /,"Catálogo temporariamente indisponível: "],
     [/^No hay partidos finalizados disponibles/,"Não há jogos encerrados disponíveis"],
     [/^No hay partidos programados disponibles/,"Não há jogos programados disponíveis"],
@@ -248,7 +235,6 @@ const rules: Record<Exclude<Language,"es">, Array<[RegExp,string]>> = {
     [/^Última actualización /,"Última atualização "],
     [/^Datos importados, cobertura según competición/,"Dados importados, cobertura varia por competição"],
     [/^Archivo parcial; no es un historial completo/,"Arquivo parcial; não é um histórico completo"],
-    [/^Cuota (?=\d)/,"Cotação "]
   ]
 };
 const normalized = (value:string) => value.replace(/\s+/g," ").trim();
@@ -402,4 +388,3 @@ export function observeLanguage(language: Language) {
   observer.observe(root, options);
   return () => observer.disconnect();
 }
-

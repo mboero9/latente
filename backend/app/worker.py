@@ -14,7 +14,7 @@ from .config import settings
 from .db import engine, session_scope
 from .featured_cups import FEATURED_CUPS
 from .priority_budget import league_tier, historic_season_count, refresh_seconds, extra_quota_headroom, cooldown_seconds, PRIMARY_LEAGUES
-from .models import League, Fixture, FixtureStatistics, FixtureDetails, FixtureOdds, SyncJob, WorkerState, ApiUsage, utcnow
+from .models import League, Fixture, FixtureStatistics, FixtureDetails, SyncJob, WorkerState, ApiUsage, utcnow
 from .ingest import (
     upsert,
     save_fixtures,
@@ -792,79 +792,6 @@ def tick(client):
     return True
 
 
-def capture_betting_odds(client):
-    """One bounded odds request per ten-minute Railway cron execution.
-
-    Calling /odds/live and /odds without spacing was rejected by the
-    global API minimum gap; alternate between markets across executions.
-    Only capture supported matches already imported, never on page view.
-    """
-    if settings.mode != "api" or settings.profile != "live":
-        return
-    with session_scope() as db:
-        if not may_spend_on_background(db):
-            log.info("odds_skipped_for_live_quota_reserve")
-            return
-    from .odds import prematch, inplay, persist
-    from .provider import ProviderError, Deferred
-    now = utcnow()
-    live_mode = (now.minute // 10) % 2 == 0
-    kind, endpoint, params, normalize = "live", "/odds/live", {}, inplay
-    if live_mode:
-        with session_scope() as db:
-            count = db.scalar(select(func.count()).select_from(Fixture).where(
-                Fixture.source == "api", Fixture.status.in_(LIVE)
-            )) or 0
-        if not count:
-            # No local live fixture to match: avoid unnecessary paid API calls.
-            return
-    else:
-        with session_scope() as db:
-            upcoming = db.scalars(select(Fixture).where(
-                Fixture.source == "api",
-                Fixture.status.in_(("NS", "TBD")),
-                Fixture.kickoff >= now,
-                Fixture.kickoff < now + timedelta(days=2),
-            ).order_by(Fixture.kickoff).limit(50)).all()
-            chosen = None
-            for match in upcoming:
-                if not settings.accepts_league(match.league_id):
-                    continue
-                old = db.get(FixtureOdds, ("api", match.id, "prematch"))
-                if old and (now - aware(old.updated_at)).total_seconds() < 10800:
-                    continue
-                chosen = match.id
-                break
-        if chosen is None:
-            return
-        kind, endpoint, params, normalize = "prematch", "/odds", {"fixture": chosen}, prematch
-
-    try:
-        rows = client.get(endpoint, params)
-        stored = 0
-        with session_scope() as db:
-            for raw in rows[:100]:
-                fixture_id = (raw.get("fixture") or {}).get("id")
-                if not isinstance(fixture_id, int) or fixture_id <= 0:
-                    continue
-                match = db.get(Fixture, ("api", fixture_id))
-                if not match or not settings.accepts_league(match.league_id):
-                    continue
-                if kind == "live" and match.status not in LIVE:
-                    continue
-                if kind == "prematch" and match.status not in ("NS", "TBD"):
-                    continue
-                prices = normalize([raw])
-                if prices and persist(db, fixture_id, kind, prices):
-                    stored += 1
-        log.info("odds_snapshot kind=%s provider_rows=%s stored_fixtures=%s",
-                 kind, len(rows), stored)
-    except (ProviderError, Deferred, ValueError, TypeError, KeyError) as exc:
-        log.info("odds_unavailable kind=%s error_type=%s", kind, type(exc).__name__)
-
-
-
-
 def periodic_side_jobs():
     """Ten-minute auxiliary ingest cadence while a continuous worker handles live scores."""
     if settings.mode == "api":
@@ -1091,8 +1018,6 @@ def run(once=False, max_seconds=120):
         side_jobs_at = time.monotonic()
         client = FootballClient()
         try:
-            if settings.mode == "api" and settings.api_key:
-                capture_betting_odds(client)
             if once and settings.mode == "api" and not settings.api_key:
                 heartbeat("Falta configurar API_FOOTBALL_KEY")
                 return
@@ -1103,8 +1028,6 @@ def run(once=False, max_seconds=120):
                 if not once and time.monotonic() - side_jobs_at >= 600:
                     periodic_side_jobs()
                     side_jobs_at = time.monotonic()
-                    if settings.mode == "api" and settings.api_key:
-                        capture_betting_odds(client)
                 # Fallar y reiniciar si se pierde la conexión que mantiene el liderazgo.
                 leader.execute(text("SELECT 1"))
                 if settings.mode == "demo":

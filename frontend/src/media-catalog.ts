@@ -1,25 +1,5 @@
 /** Same-origin identification assets. Provenance: /images/media-sources.json. */
-export const BOOKMAKERS_IMAGES: Record<string,string> = {
-  "Betano": "/images/bookmakers/betano.webp",
-  "bplay": "/images/bookmakers/bplay.webp",
-  "bet365": "/images/bookmakers/bet365.webp",
-  "Betsson": "/images/bookmakers/betsson.webp",
-  "Codere": "/images/bookmakers/codere.webp",
-  "Sportsbet": "/images/bookmakers/sportsbet.webp",
-  "Stake": "/images/bookmakers/stake.webp",
-  "Betfair": "/images/bookmakers/betfair.webp",
-  "Winamax": "/images/bookmakers/winamax.webp",
-  "Betclic": "/images/bookmakers/betclic.webp",
-  "PMU": "/images/bookmakers/pmu.webp",
-  "Sportium": "/images/bookmakers/sportium.webp",
-  "Unibet": "/images/bookmakers/unibet.webp",
-  "bwin": "/images/bookmakers/bwin.webp",
-  "DraftKings": "/images/bookmakers/draftkings.webp",
-  "FanDuel": "/images/bookmakers/fanduel.webp",
-  "SELAE": "/images/bookmakers/selae.webp",
-  "FDJ": "/images/bookmakers/fdj.webp",
-  "BetWarrior": "/images/bookmakers/betwarrior.webp"
-};
+
 export const FLAGS_IMAGES: Record<string,string> = {
   "ae": "/images/flags/ae.webp",
   "ar": "/images/flags/ar.webp",

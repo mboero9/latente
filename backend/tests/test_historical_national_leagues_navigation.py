@@ -5,10 +5,10 @@ ROOT=Path(__file__).resolve().parents[2]
 def src(path):
     return (ROOT/path).read_text(encoding="utf-8")
 
-def test_historico_follows_betting_before_sports():
+def test_historico_follows_tv_before_sports():
     main=src("frontend/src/main.tsx")
     nav=main.split('<NavRail activePath={route}>',1)[1].split('... [...sports]',1)[0]
-    assert nav.index('["/bet", "18+ Dónde apostar"]')<nav.index('["/world-scorers", "✦ HISTÓRICO"]')
+    assert nav.index('["/tv", "📺 Dónde ver"]')<nav.index('["/world-scorers", "✦ HISTÓRICO"]')
     assert 'nav-history-feature' in main
 
 def test_six_country_archives_titles_scorers_and_recent_seasons():

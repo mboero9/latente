@@ -11,7 +11,7 @@ def test_header_reorders_without_changing_other_sports_catalog():
     prefix=[
         '["/", "Partidos"]', '["/leagues", "Ligas"]',
         '"Posiciones"', '"Goleadores"',
-        '["/tv", "📺 Dónde ver"]', '["/bet", "18+ Dónde apostar"]',
+        '["/tv", "📺 Dónde ver"]',
         '...[...sports].sort(',
     ]
     positions=[opening.index(marker) for marker in prefix]

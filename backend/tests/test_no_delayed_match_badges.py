@@ -29,9 +29,3 @@ def test_real_integrity_signals_remain_available():
     assert "status.worker_online" in main
     assert "const warning =" in main
     assert "status.failed_jobs > 0 ||" not in main
-
-def test_outdated_betting_prices_remain_clearly_labeled():
-    odds=read("frontend/src/match-odds.tsx")
-    assert "if (stale)" in odds
-    assert "Últimas cuotas registradas: datos anteriores" in odds
-    assert "Cuotas históricas sin comparación vigente" in odds

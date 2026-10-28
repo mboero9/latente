@@ -2544,53 +2544,13 @@
 }
 
 
-/* Verified sportsbook 1X2 quotes and live match mini-bars. */
 @layer components {
   .match-row-container { border-top: 1px solid var(--line); }
   .match-row-container > .match-row { border-top: 0; }
-  .live-odds-teaser { display: block; margin: -2px 12px 9px; padding: 7px 10px; border-radius: 7px;
-    background: var(--surface); font-size: .76rem; text-decoration: none; color: var(--muted); }
-  .live-odds-teaser:hover { color: var(--ink); text-decoration: underline; }
-  .live-odds-mini { padding: 3px 12px 11px; display: grid; gap: 5px; }
-  .live-odds-label { color: var(--muted); font-size: .72rem; }
-  .live-odds-mini > a { display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
-    text-decoration: none; color: var(--ink); font-size: .78rem; }
-  .live-odds-mini > a > span { padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px;
-    font-variant-numeric: tabular-nums; background: var(--surface); }
-  .live-odds-mini > a small { color: var(--muted); margin-left: 4px; }
-  .live-odds-mini > a .odds-more { color: var(--green); border: none; background: transparent; }
-  .match-odds { display: grid; gap: 12px; padding: 18px; }
-  .match-odds-heading { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
-  .match-odds-heading h2 { font-size: 1.15rem; margin: 0; }
-  .match-odds-heading small { font-size: .78rem; color: var(--muted); }
-  .match-odds p { margin: 0; }
-  .odds-scroll { overflow-x: auto; width: 100%; }
-  .odds-table { border-collapse: collapse; width: 100%; min-width: 540px; font-size: .85rem; }
-  .odds-table th, .odds-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); }
-  .odds-table th { text-align: left; }
-  .odds-table thead th:not(:first-child), .odds-table td { text-align: center; }
-  .odds-table td strong { display: block; font-variant-numeric: tabular-nums; font-size: 1.05rem; }
-  .odds-table td small { display: block; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .odds-external { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 0; font-size: .8rem; }
-  .odds-external > span { color: var(--muted); flex-basis: 100%; }
-  .odds-external a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px;
-    padding: 5px 8px; border-radius: 5px; background: var(--surface); border: 1px solid var(--line); }
-  .odds-external > small { flex-basis: 100%; color: var(--muted); }
-  .odds-warning { font-size: .74rem; color: var(--muted); line-height: 1.55; }
 }
 
 
 @layer components {
-  .odds-bookmakers { display:grid; gap:13px; }
-  .odds-house { border:1px solid var(--line); border-radius:10px; padding:13px; background:var(--surface); display:grid; gap:9px; }
-  .odds-choices { display:grid; gap:10px; grid-template-columns:repeat(3,minmax(0,1fr)); }
-  .odds-choices > div { display:grid; gap:6px; min-width:0; }
-  .odds-choices small { color:var(--muted); font-size:.74rem; }
-  .odds-percent { display:flex; align-items:center; gap:7px; font-variant-numeric:tabular-nums; }
-  .odds-percent-track { display:block; position:relative; flex:1; height:9px; border-radius:999px; background:var(--line); min-width:20px; overflow:hidden; }
-  .odds-percent-track > span { display:block; height:100%; border-radius:999px; background:var(--green); }
-  .odds-percent strong { font-size:.84rem; min-width:47px; text-align:right; }
-  @media(max-width:580px) { .odds-choices { grid-template-columns:1fr; } }
 }
 
 
@@ -3006,8 +2966,7 @@
     color:var(--muted); background:var(--surface); letter-spacing:-.02em;
     font-size:.67rem; font-weight:800; line-height:1; }
   .sport-team .team-mark, .sport-team-inline .team-mark, .sports-club .team-mark { margin-right:3px; }
-  .sport-team-inline .team-mark img, .sport-team .team-mark img,
-  .sports-club .team-mark img { width:100%; height:100%; object-fit:contain; }
+  .sport-team-inline .team-mark img, .sport-team .team-mark img, .sports-club .team-mark img { width:100%; height:100%; object-fit:contain; }
   .sports-club .team-mark { width:26px; height:26px; min-width:26px; flex-basis:26px; }
 }
 
@@ -3299,25 +3258,8 @@
     .featured-live-match {transition:none;}
   }
 }
-
-
-/* Explicitly verified bookmakers: site favicons (not a claim of logo licence).
-   Bars compare gross decimal-odds payout for the same stake, not win chance. */
 @layer components {
-  .bookmaker-brand { display:inline-flex;align-items:center;gap:9px;min-width:0; }
-  .bookmaker-brand img {display:block;width:26px;height:26px;object-fit:contain;border-radius:6px;flex-shrink:0;}
-  .bookmaker-brand img[hidden] {display:none;}
-  .bookmaker-brand > strong {font-size:.88rem;overflow-wrap:anywhere;}
-  .bookmaker-brand-initials {flex-shrink:0;display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--green);font-size:.64rem;font-weight:800;}
-  .odds-house-title {display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;}
-  .odds-house-title small {color:var(--muted);font-size:.7rem;}
-  .odds-choices .odds-best-choice small {color:var(--green);font-weight:750;}
-  .odds-choices .coverage-notice {font-size:.7rem;}
-  .odds-directory {display:block;margin:12px 0;color:var(--green);text-decoration:underline;font-size:.82rem;}
-  .betting-guide .licensed-operators {margin:15px 0 20px;}
   .licensed-operators h3 {font-size:.95rem;margin-bottom:9px;}
-  .bookmaker-directory a {display:flex;flex-direction:column;align-items:start;gap:5px;}
-  .bookmaker-directory a .bookmaker-brand > strong {font-weight:750;}
   .public-operator-mark {font-size:.9rem;}
 }
 
@@ -3529,57 +3471,7 @@
 
 /* Identifying logos, not advertising inventory: no fake partner badges.
    The mini-strip is displayed only after an explicit 18+ and province choice. */
-@layer components {
-  .bookmaker-brand-mark {
-    flex:0 0 38px;width:38px;height:38px;
-    display:inline-grid;place-items:center;border-radius:10px;
-    border:1px solid var(--line);background:var(--surface);overflow:hidden;
-  }
-  .bookmaker-brand-mark img {width:34px;height:34px;object-fit:contain;border-radius:7px;}
-  .bookmaker-brand-mark .bookmaker-brand-initials {width:100%;height:100%;border:0;border-radius:0;}
-  .bookmaker-brand-compact {gap:5px;}
-  .bookmaker-brand-compact .bookmaker-brand-mark {
-    flex-basis:24px;width:24px;height:24px;border-radius:6px;
-  }
-  .bookmaker-brand-compact .bookmaker-brand-mark img {width:22px;height:22px;border-radius:4px;}
-  .bookmaker-brand-compact > strong {font-size:.7rem;font-weight:750;}
-  .bookmaker-directory-grid {
-    display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-    gap:10px;margin-top:10px;
-  }
-  .bookmaker-directory-card {
-    display:flex;flex-direction:column;gap:9px;min-width:0;
-    padding:14px;border:1px solid var(--line);border-radius:12px;
-    background:var(--surface);box-shadow:0 3px 12px #0b375006;
-  }
-  .bookmaker-directory-card .bookmaker-brand > strong {font-size:1rem;}
-  .bookmaker-directory-card p {margin:0;color:var(--muted);font-size:.77rem;line-height:1.5;flex:1;}
-  .bookmaker-directory-card > a {color:var(--green);font-size:.76rem;text-decoration:underline;
-    text-underline-offset:3px;font-weight:700;align-self:start;}
-  .bookmaker-directory-head {display:flex;align-items:center;min-height:38px;}
-  .betting-adult-confirmation {display:flex;align-items:flex-start;gap:11px;
-    font-size:.84rem;line-height:1.5;border:1px solid var(--line);padding:11px 13px;
-    border-radius:10px;background:var(--soft);}
-  .betting-adult-confirmation input[type=checkbox] {flex:0 0 17px;width:17px;height:17px;
-    margin-top:3px;accent-color:var(--green);}
-  .live-bookmakers {display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;
-    padding:3px 13px 10px;margin-top:-1px;color:var(--muted);font-size:.7rem;
-    border-bottom:1px solid var(--line);}
-  .live-bookmakers-intro {font-size:.68rem;font-weight:800;color:var(--green);white-space:nowrap;}
-  .live-bookmakers-brands {display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap;}
-  .live-bookmakers-brand {display:inline-flex;align-items:center;}
-  .live-bookmakers a {color:var(--green);font-weight:700;text-decoration:underline;
-    text-underline-offset:2px;white-space:nowrap;}
-  .live-bookmakers small {font-size:.64rem;color:var(--muted);}
-}
 @layer responsive {
-  @media(max-width:650px) {
-    .bookmaker-directory-grid {grid-template-columns:1fr;}
-    .live-bookmakers {padding:5px 11px 10px;gap:6px 9px;}
-    .live-bookmakers small {width:100%;}
-    .live-bookmakers-brand .bookmaker-brand {gap:4px;}
-    .live-bookmakers-brand .bookmaker-brand > strong {font-size:.66rem;}
-  }
 }
 
 
@@ -3642,10 +3534,8 @@
     .f1-mobile-race-time b {font-size:.8rem;overflow-wrap:break-word;text-align:right;}
     /* Other sports, archives and score tables keep all columns via contained
        horizontal swipe, never force the page itself to zoom out. */
-    main,.sport-landing,.sport-intro,.table-scroll,.sports-games,
-    .sports-clubs,.home-historics,.world-scorers-page {min-width:0;max-width:100%;}
-    .sport-landing .table-scroll,.history-section .table-scroll,
-    .home-historics .table-scroll,.rugby-league-card .table-scroll {
+    main,.sport-landing,.sport-intro,.table-scroll,.sports-games,.sports-clubs,.home-historics,.world-scorers-page {min-width:0;max-width:100%;}
+    .sport-landing .table-scroll,.history-section .table-scroll,.home-historics .table-scroll,.rugby-league-card .table-scroll {
       overflow-x:auto;overscroll-behavior-inline:contain;
       -webkit-overflow-scrolling:touch;}
     .sport-landing .table-scroll > table {min-width:560px;}
@@ -3712,8 +3602,7 @@
     .knockout-scroll {overscroll-behavior-inline:contain;
       -webkit-overflow-scrolling:touch;}
     .watch-links a {overflow-wrap:break-word;}
-    .odds-choices,.odds-house {min-width:0;}
-    .live-incidents,.live-bookmakers {min-width:0;}
+    .live-incidents {min-width:0;}
   }
 }
 
@@ -3830,7 +3719,7 @@
 }
 
 
-/* Compact verified recent form and optional 1X2 market reference in live games. */
+/* Compact verified recent form in live games. */
 @layer components {
   .live-form-panel {padding:10px 13px 12px;border-top:1px solid var(--line);
     background:var(--surface);display:grid;gap:9px;min-width:0;}
@@ -3853,24 +3742,6 @@
   .live-form-L {background:#b53f48;}
   .live-form-empty {font-size:.66rem;color:var(--muted);}
   .live-form-panel>small {font-size:.65rem;color:var(--muted);}
-  .live-odds-preview {padding:9px 13px 11px;border-top:1px solid var(--line);
-    display:grid;gap:5px;background:var(--surface);}
-  .live-odds-preview-title {display:flex;align-items:center;justify-content:space-between;gap:8px;}
-  .live-odds-preview-title strong {font-size:.73rem;text-transform:uppercase;color:var(--ink);}
-  .live-odds-preview-title a {font-size:.67rem;color:var(--green);text-decoration:underline;}
-  .live-odds-preview-bars {height:24px;display:flex;width:100%;overflow:hidden;
-    border-radius:5px;background:var(--line);}
-  .live-odds-preview-bars>span {display:grid;place-items:center;font-size:.7rem;
-    font-weight:800;color:#fff;min-width:0;font-variant-numeric:tabular-nums;}
-  .live-odds-preview-bars>span:nth-child(1) {background:#5e984f;}
-  .live-odds-preview-bars>span:nth-child(2) {background:#af8d29;}
-  .live-odds-preview-bars>span:nth-child(3) {background:#167c37;}
-  .live-odds-preview-legend {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:6px;color:var(--ink);font-size:.68rem;}
-  .live-odds-preview-legend span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-  .live-odds-preview-legend span:nth-child(2) {text-align:center;}
-  .live-odds-preview-legend span:last-child {text-align:right;}
-  .live-odds-preview>small {font-size:.64rem;color:var(--muted);line-height:1.35;}
 }
 @layer responsive {
  @media(max-width:780px) {
@@ -3878,13 +3749,10 @@
   .live-form-grid {grid-template-columns:1fr;gap:9px;}
   .live-form-team {justify-content:space-between;}
   .live-form-club strong {font-size:.74rem;}
-  .live-odds-preview {padding:9px 10px;}
-  .live-odds-preview-title strong {font-size:.7rem;}
  }
  @media(max-width:360px) {
   .live-form-cell {width:18px;height:19px;font-size:.6rem;}
   .live-form-club strong {max-width:135px;}
-  .live-odds-preview-legend {font-size:.61rem;}
  }
 }
 
@@ -4199,14 +4067,10 @@
   .f1-gallery-picture{height:116px;}
   .f1-driver-gallery{padding:11px;}
   /* Scrolling is confined to the tables; the entire site does not get stretched. */
-  .app-shell,.main-column,.right-column,.content-columns,.home-content-columns,
-  .sport-landing,.sport-intro,.sport-landing>*,.home-right-column,
-  .home-historics,.history-section,.table-scroll,.f1-driver-gallery {
+  .app-shell,.main-column,.right-column,.content-columns,.home-content-columns,.sport-landing,.sport-intro,.sport-landing>*,.home-right-column,.home-historics,.history-section,.table-scroll,.f1-driver-gallery {
    min-width:0;max-width:100%;
   }
-  .table-scroll,.sport-standings-block .table-scroll,
-  .home-historics .panel.table-scroll,.rugby-league-card .table-scroll,
-  .promedios-table,.f1-champions-table{
+  .table-scroll,.sport-standings-block .table-scroll,.home-historics .panel.table-scroll,.rugby-league-card .table-scroll,.promedios-table,.f1-champions-table{
    width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;
    -webkit-overflow-scrolling:touch;scrollbar-width:thin;
   }

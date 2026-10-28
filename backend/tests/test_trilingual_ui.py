@@ -25,7 +25,6 @@ def test_header_nav_labels_have_explicit_english_and_portuguese_translations():
     sports = (ROOT / "frontend/src/i18n-sports.ts").read_text(encoding="utf-8")
     expected = {
         "📺 Dónde ver": ("📺 Where to watch", "📺 Onde assistir"),
-        "18+ Dónde apostar": ("18+ Where to bet", "18+ Onde apostar"),
         "✦ HISTÓRICO": ("✦ HISTORY", "✦ HISTÓRICO"),
     }
     for source, (english, portuguese) in expected.items():
