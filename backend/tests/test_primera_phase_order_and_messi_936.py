@@ -19,11 +19,11 @@ def test_primera_has_two_ordered_phase_sections_and_annual_after():
 
 def test_messi_historical_stays_at_least_936_even_if_api_lags():
     page=src("frontend/src/world-scorers.tsx")
-    assert 'name: "Lionel Messi"' in page
-    messi=page.split('name: "Lionel Messi"',1)[1].split("},",1)[0]
-    assert 'goals: 936' in messi
-    assert 'asOf: "17/10/2026"' in messi
-    assert 'Math.max(updated.goals,result.data.career_best_known)' in page
+    shared=src("frontend/src/career-goals.ts")
+    assert 'name:"Lionel Messi",goals:936,asOf:"17/10/2026"' in shared
+    assert 'ACTIVE_CAREER_BASELINES["Lionel Messi"]' in page
+    assert 'useCareerGoals()' in page
+    assert 'careerTotal<=current.goals' in shared
     assert 'liveRows.map((p,i)' in page
     assert 'liveRows.slice(0,2)' in page
     assert 'MESSI_CAREER_VERIFIED_MINIMUM_2026 = 936' in src("backend/app/messi_tracker.py")

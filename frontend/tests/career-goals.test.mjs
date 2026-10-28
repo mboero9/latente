@@ -1,0 +1,75 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {ACTIVE_CAREER_BASELINES,verifiedCareerGoals,withImportedMessiGoals} from "../src/career-goals.ts";
+import {LEGENDS,legendsWithCareerGoals,goalContributions,goalContributionsPerGame,goalsPerGame} from "../src/football-legends-data.ts";
+
+const ledger=JSON.parse(readFileSync(new URL("../src/historical-verified-events.json",import.meta.url))).events;
+const goal982=ledger.find(e=>e.player==="Cristiano Ronaldo" && e.verified_total===982);
+const nextGoal={...goal982,event_id:"verified-next-match",date:"2026-10-29",verified_total:983};
+
+test("the existing official Ronaldo goal reaches every legends view from the shared ledger",()=>{
+  const goals=verifiedCareerGoals(ledger,"2026-10-27");
+  assert.equal(goals["Cristiano Ronaldo"].goals,982);
+  assert.equal(goals["Cristiano Ronaldo"].asOf,"23/10/2026");
+  assert.equal(goals["Cristiano Ronaldo"].source,goal982.official_source);
+  const legends=legendsWithCareerGoals(goals);
+  const ronaldo=legends.find(p=>p.id==="cristiano");
+  assert.equal(ronaldo.goals,982);
+  assert.equal(ronaldo.goalsSource,goal982.official_source);
+  assert.deepEqual(legends.filter(p=>!p.active),LEGENDS.filter(p=>!p.active));
+  // Cards and every table row receive the same resolved player collection.
+  const ui=readFileSync(new URL("../src/football-legends.tsx",import.meta.url),"utf8");
+  assert.ok(!ui.includes("LEGENDS.map"));
+  assert.equal((ui.match(/<TableMetric /g)||[]).length,
+    (ui.match(/<TableMetric players=\{players\}/g)||[]).length);
+  assert.ok(readFileSync(new URL("../src/world-scorers.tsx",import.meta.url),"utf8").includes("useCareerGoals()"));
+});
+
+test("a future verified goal updates both views without adding season totals or duplicates",()=>{
+  const goals=verifiedCareerGoals([nextGoal,...ledger,nextGoal,goal982],"2026-10-30");
+  assert.equal(goals["Cristiano Ronaldo"].goals,983);
+  assert.equal(legendsWithCareerGoals(goals).find(p=>p.id==="cristiano").goals,983);
+  assert.equal(ACTIVE_CAREER_BASELINES["Cristiano Ronaldo"].goals,981);
+  assert.equal(LEGENDS.find(p=>p.id==="cristiano").goals,981);
+});
+
+test("invalid, old, future and unconfirmed ledger entries cannot inflate a career total",()=>{
+  const invalid=[
+    {...nextGoal,verified_total:1000}, {...nextGoal,goals:-1},
+    {...nextGoal,goals:1.5}, {...nextGoal,date:"2026-02-31"},
+    {...nextGoal,date:"2026-10-12"}, {...nextGoal,date:"2026-12-01"},
+    {...nextGoal,official_source:"javascript:alert(1)"},
+    {...nextGoal,official_source:"https://password@example.com/"},
+    {...nextGoal,player:"toString"},
+  ];
+  for (const event of invalid) {
+    assert.equal(verifiedCareerGoals([...ledger,event],"2026-10-30")["Cristiano Ronaldo"].goals,982);
+  }
+  // Removing an officially reassigned goal restores the dated baseline.
+  assert.equal(verifiedCareerGoals([],"2026-10-30")["Cristiano Ronaldo"].goals,981);
+});
+
+test("lagging Messi snapshots do not roll back verified goals and repeated totals are not summed",()=>{
+  const goals=verifiedCareerGoals(ledger,"2026-10-27");
+  for (const bad of [null,undefined,NaN,Infinity,25,934,"938",937.5])
+    assert.equal(withImportedMessiGoals(goals,bad)["Lionel Messi"].goals,936);
+  const updated=withImportedMessiGoals(goals,938);
+  assert.equal(updated["Lionel Messi"].goals,938);
+  assert.equal(withImportedMessiGoals(updated,938)["Lionel Messi"].goals,938);
+  assert.equal(legendsWithCareerGoals(updated).find(p=>p.id==="messi").goals,938);
+  assert.equal(goals["Lionel Messi"].goals,936);
+});
+
+test("fresh goals are never combined with stale appearance and assist counts",()=>{
+  const ronaldo=legendsWithCareerGoals(verifiedCareerGoals(ledger,"2026-10-27"))
+    .find(p=>p.id==="cristiano");
+  assert.equal(ronaldo.matches,1340); // historical snapshot remains labelled
+  assert.equal(ronaldo.assists,261);
+  assert.equal(goalsPerGame(ronaldo),null);
+  assert.equal(goalContributions(ronaldo),null);
+  assert.equal(goalContributionsPerGame(ronaldo),null);
+  const baseline=LEGENDS.find(p=>p.id==="cristiano");
+  assert.equal(goalContributions(baseline),1242);
+  assert.ok(goalsPerGame(baseline)>0);
+});

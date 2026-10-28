@@ -3,12 +3,14 @@
  * eras. Null means UNKNOWN/NOT COMPARABLE, never zero.
  * Cristiano Ronaldo (Portugal), not Ronaldo Nazário (Brazil).
  */
+import type {CareerGoals} from "./career-goals";
 export type LegendId="messi"|"maradona"|"cristiano"|"pele";
 export type Legend={
   id:LegendId;name:string;shortName:string;country:string;
   portraitFile:string;portraitUrl?:string;portraitPage:string;portraitCredit:string;
   era:string;clubs:string;active:boolean;
   goals:number;goalsSource:string;matches:number|null;
+  goalsAsOf?:string; goalsAfterCutoff?:boolean; goalsChangedSinceSnapshot?:boolean;
   assists:number|null;assistsSource:string|null;
   worlds:number;worldYears:string;worldGoals:number|null;
   /** World Cups are the men's senior FIFA World Cup finals, through 2026. */
@@ -222,10 +224,27 @@ export function continentalYears(legend:Legend):string {
 }
 
 export function goalContributions(legend:Legend):number|null {
+ if (legend.goalsChangedSinceSnapshot) return null;
  return legend.assists===null?null:legend.goals+legend.assists;
+}
+
+/** Career goals share the ranking ledger; other metrics retain their own cutoff. */
+export function legendsWithCareerGoals(goals:Record<string,CareerGoals>):Legend[] {
+ return LEGENDS.map(player=>{
+   const current=goals[player.name];
+   return current?{...player,goals:current.goals,goalsSource:current.source,
+     goalsAsOf:current.asOf,goalsAfterCutoff:current.afterCutoff,
+     goalsChangedSinceSnapshot:current.goals!==player.goals}:player;
+ });
 }
 export function goalContributionsPerGame(legend:Legend):number|null {
  const total=goalContributions(legend);
  return total!==null && legend.matches!==null && legend.matches>0
    ? Math.round(total / legend.matches *100)/100 : null;
+}
+
+/** Do not divide fresh goals by an older appearance count. */
+export function goalsPerGame(legend:Legend):number|null {
+ return !legend.goalsChangedSinceSnapshot && legend.matches!==null && legend.matches>0
+   ? legend.goals/legend.matches : null;
 }
