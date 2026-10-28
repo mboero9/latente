@@ -73,3 +73,18 @@ test("fresh goals are never combined with stale appearance and assist counts",()
   assert.equal(goalContributions(baseline),1242);
   assert.ok(goalsPerGame(baseline)>0);
 });
+
+
+test("both views refuse unverified API career totals and rely on the dated official ledger",()=>{
+  const hook=readFileSync(new URL("../src/use-career-goals.ts",import.meta.url),"utf8");
+  assert.ok(hook.includes("verifiedCareerGoals(historicalEvents.events)"));
+  assert.ok(!hook.includes("withImportedMessiGoals("));
+  assert.ok(!hook.includes("career_best_known"));
+  assert.ok(!hook.includes("useApi("));
+  const verified=verifiedCareerGoals(ledger,"2026-10-28");
+  assert.equal(verified["Cristiano Ronaldo"].goals,982);
+  assert.equal(verified["Lionel Messi"].goals,936);
+  const legends=legendsWithCareerGoals(verified);
+  assert.equal(legends.find(p=>p.id==="cristiano").goals,982);
+  assert.equal(legends.find(p=>p.id==="messi").goals,936);
+});
