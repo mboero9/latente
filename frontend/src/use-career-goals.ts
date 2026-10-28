@@ -4,7 +4,7 @@ import {verifiedCareerGoals} from "./career-goals";
 /**
  * The historical ranking and legends comparison must use only dated,
  * individually verified senior competitive match events from the same ledger.
- * An API season snapshot or unproven career_best_known number cannot override it.
+ * An API season snapshot or unproven career total cannot override it.
  */
 export function useCareerGoals() {
   return verifiedCareerGoals(historicalEvents.events);
