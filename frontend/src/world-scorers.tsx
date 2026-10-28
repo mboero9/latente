@@ -11,11 +11,12 @@ import { InternationalHistoricGoals, ImportedLeagueScorers } from "./historical-
 import { useApi } from "./api";
 import { HistoricFlag } from "./historic-flags";
 import { HistoricClubCrest, HistoricPlayerPortrait } from "./historic-media";
-import historicalEvents from "./historical-verified-events.json";
+import {ACTIVE_CAREER_BASELINES} from "./career-goals";
+import {useCareerGoals} from "./use-career-goals";
 type HistoricScorer = {name:string;country:string;flag:string;goals:number;club:string;teamId?:number;playerId?:number;asOf:string;source?:string};
 const rows: HistoricScorer[] = [
-  { name: "Cristiano Ronaldo", country: "Portugal", flag: "🇵🇹", goals: 981, club: "Al Nassr (2026)", teamId: 2939, playerId: 874, asOf: "12/10/2026", source: "https://messivsronaldo17.com/" },
-  { name: "Lionel Messi", country: "Argentina", flag: "🇦🇷", goals: 936, club: "Inter Miami CF (actual, 2026)", teamId: 9568, playerId: 154, asOf: "17/10/2026", source: "https://as.com/us/futbol/lionel-messi-firma-un-doblete-y-guia-la-victoria-del-inter-miami-ante-atlanta-united-f202610-n/" },
+  { ...ACTIVE_CAREER_BASELINES["Cristiano Ronaldo"], country: "Portugal", flag: "🇵🇹", club: "Al Nassr (2026)", teamId: 2939, playerId: 874 },
+  { ...ACTIVE_CAREER_BASELINES["Lionel Messi"], country: "Argentina", flag: "🇦🇷", club: "Inter Miami CF (actual, 2026)", teamId: 9568, playerId: 154 },
   { name: "Pelé", country: "Brasil", flag: "🇧🇷", goals: 762, club: "Santos (histórico)", teamId: 128, asOf: "31/03/2023" },
   { name: "Romário", country: "Brasil", flag: "🇧🇷", goals: 755, club: "Vasco da Gama (histórico)", asOf: "31/03/2023" },
   { name: "Ferenc Puskás", country: "Hungría / España", flag: "🇭🇺", goals: 724, club: "Real Madrid (histórico)", teamId: 541, asOf: "31/03/2023" },
@@ -26,26 +27,9 @@ const rows: HistoricScorer[] = [
   { name: "Abe Lenstra", country: "Países Bajos", flag: "🇳🇱", goals: 624, club: "SC Heerenveen (histórico)", asOf: "31/03/2023" },
   { name: "Eusébio", country: "Portugal", flag: "🇵🇹", goals: 619, club: "Benfica (histórico)", teamId: 211, asOf: "31/03/2023" },
 ];
-type MessiReport={career_best_known:number|null};
 function useVerifiedWorldRows(){
-  const {result}=useApi<MessiReport>("/api/players/messi/goals?season=2026",60000);
-  const seen=new Set<string>();
-  return rows.map(r=>{
-    const events=historicalEvents.events.filter(event=>{
-      if(event.player!==r.name||seen.has(event.event_id))return false;
-      seen.add(event.event_id);
-      // Do not count events dated before the documented career baseline.
-      const [day,month,year]=r.asOf.split("/");
-      return event.date > `${year}-${month}-${day}`
-        && Number.isInteger(event.goals) && event.goals>0;
-    });
-    const verified=events.reduce((sum,event)=>sum+event.goals,0);
-    const last=events.at(-1);
-    const dated=last?.date.split("-").reverse().join("/")||r.asOf;
-    const updated={...r,goals:r.goals+verified,asOf:dated,source:last?.official_source||r.source};
-    return r.name==="Lionel Messi"&&result?.data?.career_best_known!=null
-      ? {...updated,goals:Math.max(updated.goals,result.data.career_best_known)} : updated;
-  });
+  const goals=useCareerGoals();
+  return rows.map(row=>goals[row.name]?{...row,...goals[row.name]}:row);
 }
 function ReferenceBadge({ name, playerId, country }: {
   name:string; playerId?:number; country:string;
