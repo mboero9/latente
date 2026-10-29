@@ -1672,7 +1672,7 @@ function App() {
         ? "Live scores, standings, top scorers and statistics for football, MLS, NBA, rugby, volleyball and more."
         : language === "pt"
           ? "Resultados ao vivo, classificações, artilheiros e estatísticas de futebol, MLS, NBA, rúgbi, vôlei e muito mais."
-          : "Resultados en vivo, posiciones, goleadores y estadísticas de fútbol, MLS, NBA, rugby, vóley y más. Cuotas deportivas según cobertura disponible."
+          : "Resultados en vivo, posiciones, goleadores y estadísticas de fútbol, MLS, NBA, rugby, vóley y más. Cobertura deportiva según disponibilidad."
       : language === "en"
         ? `Follow ${localizedTopic.toLowerCase()} for ${subject} on Latente. Updated data according to league coverage.`
         : language === "pt"
