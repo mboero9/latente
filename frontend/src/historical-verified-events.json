@@ -14,6 +14,19 @@
       "official_source": "https://www.spl.com.sa/en/videos/youtube/ronaldo-gets-goal-982-as-al-nassr-triumph-powered-by-toyota",
       "verified_total": 982,
       "verified_at": "2026-10-23"
+    },
+    {
+      "event_id": "spl-2026-10-29-al-nassr-al-kholood-cristiano-hattrick",
+      "player": "Cristiano Ronaldo",
+      "date": "2026-10-29",
+      "competition": "Saudi Pro League",
+      "opponent": "Al Kholood",
+      "club": "Al Nassr",
+      "goals": 3,
+      "minute": "66, 72, 81",
+      "official_source": "https://www.spl.com.sa/en/news/cristiano-s-an-alien-knockout-review-as-ronaldo-hits-hat-trick-to-home-in-on-1-000-goals",
+      "verified_total": 985,
+      "verified_at": "2026-10-30"
     }
   ]
 }
