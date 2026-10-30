@@ -1,0 +1,46 @@
+name: Latente → Instagram (resultados)
+on:
+  schedule:
+    # 02:20 UTC = 23:20 en Argentina (día anterior).
+    - cron: "20 2 * * *"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publicar (solo si la variable INSTAGRAM_AUTOPUBLISH=true)"
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: latente-instagram-publicaciones
+  cancel-in-progress: false
+
+jobs:
+  instagram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      INSTAGRAM_AUTOPUBLISH: ${{ vars.INSTAGRAM_AUTOPUBLISH }}
+      INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+      INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+      INSTAGRAM_IMAGE_URL: ${{ vars.INSTAGRAM_IMAGE_URL }}
+      LATENTE_API_BASE: https://latente.cfd
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Probar reglas sin acceder a Instagram
+        run: python -m unittest discover -s scripts/tests -p 'test_*.py' -v
+      - name: Simulación manual sin publicar
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish }}
+        run: python scripts/instagram_publisher.py
+      - name: Publicar un resultado, solo si quedó habilitado
+        if: ${{ vars.INSTAGRAM_AUTOPUBLISH == 'true' && (github.event_name == 'schedule' || inputs.publish) }}
+        run: python scripts/instagram_publisher.py --publish
+      - name: Publicaciones desactivadas
+        if: ${{ vars.INSTAGRAM_AUTOPUBLISH != 'true' && (github.event_name == 'schedule' || inputs.publish) }}
+        run: echo "Instagram no está habilitado. No se envió nada a Meta."
