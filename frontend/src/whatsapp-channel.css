@@ -49,3 +49,94 @@
     .header .whatsapp-channel:hover { transform: none; }
   }
 }
+
+/* Instagram button is adjacent to WhatsApp and uses CSS relief, not a remote image.
+   3D highlights are decorative; the SVG shape remains crisp and recognisable. */
+@layer components {
+  .header .instagram-channel {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    overflow: hidden;
+    border: 1px solid #f5a9e7;
+    border-radius: 13px;
+    color: #fff;
+    background: linear-gradient(145deg, #ffd76e 0%, #f65b3d 22%, #db2777 47%, #963bd4 73%, #5067ee 100%);
+    box-shadow:
+      inset 0 2px 2px #ffffffb8,
+      inset 0 -3px 4px #39105270,
+      0 4px 0 #5d247a,
+      0 8px 14px #2b0b4e42;
+    transform: perspective(240px) rotateX(5deg) rotateZ(-4deg);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .header .instagram-channel::before {
+    content: "";
+    position: absolute;
+    inset: 2px 2px 45% 2px;
+    border-radius: 11px 11px 40% 40%;
+    background: linear-gradient(180deg, #ffffff70, #ffffff00);
+    pointer-events: none;
+  }
+  .header .instagram-channel svg {
+    display: block;
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    filter: drop-shadow(0 2px 1px #65174f99);
+  }
+  .header .instagram-channel:hover {
+    transform: perspective(240px) rotateX(0deg) rotateZ(0deg) translateY(-2px);
+    box-shadow: inset 0 2px 3px #ffffffd4, inset 0 -3px 4px #39105270,
+      0 6px 0 #5d247a, 0 10px 18px #2b0b4e55;
+  }
+  .header .instagram-channel:active {
+    transform: perspective(240px) translateY(2px);
+    box-shadow: inset 0 2px 3px #fff7, 0 1px 0 #5d247a, 0 3px 7px #2b0b4e44;
+  }
+  .header .instagram-channel:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 4px;
+  }
+}
+@layer responsive {
+  @media (max-width: 420px) {
+    .header .header-actions .instagram-channel {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      min-height: 36px;
+      flex-basis: 36px;
+      border-radius: 11px;
+    }
+    .header .instagram-channel svg { width: 21px; height: 21px; }
+  }
+  @media (max-width: 360px) {
+    .header .header-inner { padding-inline: 7px; column-gap: 3px; }
+    .header .brand > img { width: 28px; height: 28px; }
+    .header .brand .brand-wordmark { font-size: 1.03rem; }
+    .header .header-actions { gap: 3px; }
+    .header .header-actions .instagram-channel,
+    .header .header-actions .whatsapp-channel {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      min-height: 34px;
+      flex-basis: 34px;
+    }
+    .header .header-actions .language-toggle { min-width: 52px; max-width: 52px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .header .instagram-channel { transition: none; }
+    .header .instagram-channel:hover { transform: none; }
+  }
+}
