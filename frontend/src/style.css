@@ -5496,3 +5496,15 @@ footer .footer-developer { order: 5; }
     }
   }
 }
+
+/* Full supplied 3D Latente logo across the site; preserve favicon. */
+@layer components {
+  .header .brand>img.latente-full-logo{display:block;width:clamp(145px,14vw,210px);height:auto;max-height:69px;object-fit:contain;border:0;background:transparent;}
+  .sidebar-bottom img.latente-source-full-logo{width:120px;height:auto;max-height:42px;object-fit:contain;flex-shrink:0;}
+  footer .footer-brand img.latente-footer-logo{display:block;width:150px;height:auto;max-height:55px;object-fit:contain;}
+}
+@layer responsive {
+  @media(max-width:650px){.header .brand>img.latente-full-logo{width:clamp(118px,32vw,150px);height:auto;max-height:51px;}}
+  @media(max-width:420px){.header .brand>img.latente-full-logo{width:clamp(108px,30vw,132px);height:auto;max-height:45px;}}
+  @media(max-width:360px){.header .brand>img.latente-full-logo{width:105px;height:auto;max-height:38px;}}
+}
