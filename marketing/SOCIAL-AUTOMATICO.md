@@ -131,3 +131,41 @@ python frontend/scripts/social_cards.py --manifest frontend/social/queue.json --
 Las pruebas de esquema, derechos, vigencia, duplicados y render se ejecutan
 en el job instagram de CI. Este código no publica por sí mismo; la tarea usa
 la conexión autorizada y verifica el resultado real.
+
+
+## Actualización visual del 30/10/2026
+
+El titular pidió imágenes de noticias más elaboradas, noticia integrada en la
+imagen y descripciones completas, además de GPT-6.1 Sol con razonamiento máximo.
+
+Esta regla sustituye el estilo de placa tipográfica sencilla para NOTICIAS:
+usar imagen protagonista, fotomontaje con derechos o ilustración editorial
+original, composición profesional, profundidad, contraste y jerarquía clara.
+Incorporar titular, hecho principal, datos clave, fuente y fecha dentro de la
+imagen. Conservar el logo oficial como referencia y comprobar su aspecto.
+Las ilustraciones de IA deben rotularse y no presentarse como fotos del hecho.
+
+Generar con imagegen cuando no haya fotografía autorizada apta. Inspeccionar
+texto, cifras, fuente y legibilidad. Conservar el original y preparar un JPEG
+1080x1350 de entrega, sin recortar información. Publicar el archivo final como
+frontend/public/instagram/editorial/<id-con-hash>.jpg y registrar su evidencia,
+caption y hash en marketing/social-assets.json. Las piezas finales editoriales
+se sirven directamente por HTTPS; no reemplazarlas por el render tipográfico
+auxiliar de social_cards.py.
+
+La descripción debe completar la noticia con aproximadamente 100-180 palabras
+(dentro de 2200 caracteres), contexto comprobado, fuente y URL, una pregunta
+pertinente, CTA a latente.cfd y hashtags. No inventar contexto ni repetir solo
+el titular. Aplican los mismos controles de derechos, duplicados y despliegue.
+
+Ejemplo de este acabado:
+https://latente.cfd/instagram/editorial/leclerc-mexico-fp1-20261030-6d07c9c68697.jpg
+
+Modelo de texto solicitado: gpt-6.1-sol; esfuerzo solicitado: max. Es una
+preferencia registrada, no prueba de que el ejecutor de tareas esté configurado
+así. La herramienta de actualización disponible no expone esos parámetros.
+No afirmar que la selección se aplicó sin comprobar el selector real.
+La generación de imágenes utiliza su herramienta especializada.
+
+La imagen adjunta de referencia no estuvo disponible en el mensaje recibido;
+no se afirma que se haya visto o reproducido una referencia ausente.
