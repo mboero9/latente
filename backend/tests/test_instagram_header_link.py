@@ -43,3 +43,23 @@ def test_glossy_icon_respects_mobile_and_accessibility_preferences():
     assert "@media (max-width: 360px)" in css
     assert "@media (prefers-reduced-motion: reduce)" in css
     assert ".header .header-actions .whatsapp-channel" in css
+
+
+def test_whatsapp_has_3d_circle_and_works_with_instagram():
+    jsx = source("whatsapp-channel.tsx")
+    css = source("whatsapp-channel.css")
+    assert 'href="https://whatsapp.com/channel/0029Vb927Xm2ER6eBGynbD2b"' in jsx
+    assert 'aria-label={labels[language]}' in jsx
+    assert "class=\"whatsapp-channel\"" in jsx
+    assert ".header .whatsapp-channel {" in css
+    assert "border-radius: 50%;" in css
+    assert "background: linear-gradient(145deg, #80ffc0" in css
+    assert "0 4px 0 #11783d" in css
+    assert ".header .whatsapp-channel::before" in css
+    assert ".header .whatsapp-channel:focus-visible" in css
+    assert ".header .whatsapp-channel span { display: none; }" in css
+    assert "@media (max-width: 420px)" in css
+    assert ".header .header-actions .whatsapp-channel" in css
+    assert "@media (max-width: 360px)" in css
+    assert "@media (prefers-reduced-motion: reduce)" in css
+    assert ".header .instagram-channel" in css
