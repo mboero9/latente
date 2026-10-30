@@ -18,3 +18,25 @@ export function WhatsAppChannel({language}: {language: Language}) {
     <span>WhatsApp</span>
   </a>;
 }
+
+const instagramLabels: Record<Language, string> = {
+  es: "Seguinos en Instagram: @latente.cfd (abre en otra pestaña)",
+  en: "Follow Latente on Instagram: @latente.cfd (opens in a new tab)",
+  pt: "Siga o Latente no Instagram: @latente.cfd (abre em outra aba)",
+};
+
+/** Official Instagram profile; drawn as an accessible, self-contained 3D-styled link. */
+export function InstagramChannel({language}: {language: Language}) {
+  return <a class="instagram-channel" data-no-translate
+    href="https://www.instagram.com/latente.cfd/"
+    target="_blank" rel="noopener noreferrer"
+    aria-label={instagramLabels[language]} title={instagramLabels[language]}>
+    <svg viewBox="0 0 24 24" width="25" height="25"
+      aria-hidden="true" focusable="false" fill="none" stroke="currentColor"
+      stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+      <circle cx="12" cy="12" r="4.3"/>
+      <circle cx="17.9" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+    </svg>
+  </a>;
+}
