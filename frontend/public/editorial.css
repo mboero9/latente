@@ -27,3 +27,6 @@ main caption{text-align:left;font-weight:700;padding:.6rem 0}
 main th,main td{border-bottom:1px solid #d7e9f6;text-align:left;padding:.6rem .45rem;overflow-wrap:anywhere}
 main thead th{background:#eef8ff}
 @media(max-width:600px){main table{display:block;overflow-x:auto;white-space:nowrap}}
+
+/* Full official 3D wordmark; the small favicon is unchanged. */
+.site-header .brand img.latente-full-logo{width:clamp(120px,19vw,170px);height:auto;max-height:56px;object-fit:contain}
