@@ -13,9 +13,10 @@
       "id": "f1-mexico-fp1-leclerc-20261030",
       "event_key": "f1:2026:mexico:fp1:leclerc-fastest",
       "kind": "news",
-      "status": "prepared",
+      "status": "sending",
       "slot": "manual-test-2026-10-30",
-      "image_sha256": "6d07c9c686979fa6e184af58735c6243ce089bfe6ff43d9dc43e22a578d5b548"
+      "image_sha256": "6d07c9c686979fa6e184af58735c6243ce089bfe6ff43d9dc43e22a578d5b548",
+      "attempted_at": "2026-10-30T22:28:24.124Z"
     }
   ]
 }
