@@ -91,3 +91,21 @@ CTA: Más información / Visitar perfil.
 3. Confirmar presupuesto total para Meta, moneda y período antes de crear anuncios que puedan gastar dinero.
 4. Para videos de partidos reales obtener derecho de uso o publicar enlaces del creador oficial, sin copiar las grabaciones.
 5. Antes de publicar resultados/promociones deportivas, validar hechos y fuentes y revisar las políticas de Meta y derechos de las competiciones.
+
+
+## Estado real al 30/10/2026
+
+Instagram @latente.cfd autorizado en el conector. Se publicaron las seis placas originales:
+
+- Presentación: https://www.instagram.com/p/DfGoGJ2Alni/
+- Fútbol argentino/internacional: https://www.instagram.com/p/DfGoLx5AsYX/
+- F1, NBA, tenis y rugby: https://www.instagram.com/p/DfGoOEkgpoE/
+- Messi (editorial sin cifras no verificadas): https://www.instagram.com/p/DfGoRHrCEsm/
+- Neymar (editorial): https://www.instagram.com/p/DfGoTvNiPRN/
+- Selección argentina: https://www.instagram.com/p/DfGoV1viPyJ/
+
+Las imágenes están publicadas en /instagram/*.jpg del sitio web, generadas a partir del icono oficial del repositorio. No se usaron imágenes ni videos de transmisiones con copyright.
+
+Meta Ads: cuenta conectada 'Alejandro Mas' (ID 187446427359143), moneda ARS. **Campaña PAUSADA** ID 120249344928990393 con presupuesto de por vida de 14.000 ARS. Conjunto de anuncios **PAUSADO** ID 120249344940470393, Argentina +18, ubicaciones Instagram, período planificado 31/10–07/11/2026 (revisar fechas antes de activar).
+
+No existen aún anuncios creados ni entrega de pauta: Meta exige el ID de Página de Facebook para construir la pieza. Se debe verificar primero que 'Alejandro Mas' sea la cuenta publicitaria autorizada para Latente y que @latente.cfd esté vinculada a la Página correcta. No activar campaña ni conjunto antes de crear, revisar y validar anuncios.
