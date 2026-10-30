@@ -21,5 +21,110 @@
       "permalink": "https://www.instagram.com/p/DfIp9MbESIZ/",
       "published_at": "2026-10-30T22:28:31+0000"
     }
+  ],
+  "reviews": [
+    {
+      "id": "messi-reel-rights-20261030",
+      "event_key": "reel-search:messi:2026-10-30",
+      "slot": "2026-10-30:20:30",
+      "kind": "reel",
+      "status": "skipped_rights",
+      "checked_at": "2026-10-30T23:38:52.062Z",
+      "account": {
+        "connector": "instagram",
+        "connector_account_id": "17841416083596666",
+        "profile_account_id": "28771886675772808",
+        "username": "latente.cfd",
+        "verified": true
+      },
+      "history_check": {
+        "date_from": "2026-08-01",
+        "date_to": "2026-10-30",
+        "data_fetched_at": "2026-10-30T23:34:52Z",
+        "returned_media_count": 24,
+        "returned_reel_count": 0,
+        "ledger_unresolved_send_count": 0,
+        "duplicate_reel_found": false
+      },
+      "decision": "No hay un archivo de video con permiso verificable para Instagram, edición, uso de marca y audio. No se intentó publicar. Los candidatos siguen pendientes y no se aprobó material.",
+      "existing_candidates": [
+        {
+          "id": "messi-barca-youth-goals",
+          "source_owner": "FC Barcelona",
+          "source_url": "https://www.fcbarcelona.com/en/videos/1693039",
+          "category": "juveniles",
+          "rights_status": "pending_permission",
+          "allowed_to_publish": false,
+          "evidence_url": "https://www.fcbarcelona.com/en/aviso-legal",
+          "finding": "El acceso público no otorga permiso de reproducción, adaptación o distribución en la cuenta de Latente; se requiere autorización expresa.",
+          "novelty_status": "not_assessed"
+        },
+        {
+          "id": "messi-young-magic",
+          "source_owner": "FC Barcelona",
+          "source_url": "https://www.fcbarcelona.com/en/videos/818133/young-messis-magic",
+          "category": "la-masia",
+          "rights_status": "pending_permission",
+          "allowed_to_publish": false,
+          "evidence_urls": [
+            "https://www.fcbarcelona.com/en/aviso-legal",
+            "https://www.fcbarcelona.com/en/condiciones-de-uso-barca-tv"
+          ],
+          "finding": "Archivo oficial accesible para consulta; no se encontró autorización para republicar o editar video y audio en Instagram.",
+          "novelty_status": "not_assessed"
+        },
+        {
+          "id": "messi-inter-miami-official-archive",
+          "source_owner": "MLS",
+          "source_url": "https://es.mlssoccer.com/clubes/inter-miami-cf/videos/",
+          "category": "inter-miami",
+          "rights_status": "pending_permission",
+          "allowed_to_publish": false,
+          "evidence_url": "https://bracket.mlssoccer.com/legal/terms-of-service",
+          "finding": "Las condiciones limitan el uso personal y exigen permiso escrito para republicar, modificar o compilar el contenido; no se verificó ese permiso para Latente.",
+          "novelty_status": "not_assessed"
+        }
+      ],
+      "new_candidates": [
+        {
+          "id": "messi-argentina-training-reuters-20260617",
+          "title": "Messi trains with Argentina after Algeria hat-trick",
+          "source_owner": "Thomson Reuters",
+          "source_url": "https://www.reutersconnect.com/item/messi-trains-with-argentina-after-algeria-hat-trick/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1ZBMDA1NDE3MDYyMDI2UlAx",
+          "source_asset_id": "VA005417062026RP1",
+          "category": "entrenamiento",
+          "footage_date": "2026-06-17",
+          "discovered_at": "2026-10-30T23:38:52.062Z",
+          "rights_status": "pending_permission",
+          "allowed_to_publish": false,
+          "finding": "La ficha ofrece video licenciable y restringe el acceso a clientes de Reuters. No se verificó una licencia existente de Latente para Instagram, edición, marca o audio. No se compró ni solicitó una licencia.",
+          "novelty_status": "not_assessed",
+          "public_media_url": null
+        }
+      ],
+      "additional_sources_reviewed": [
+        {
+          "source_owner": "FIFA",
+          "source_url": "https://www.archives.fifa.com/user_guide",
+          "finding": "Archivo comercial sujeto a acceso y licenciamiento; no se encontró un permiso reutilizable existente para Latente."
+        },
+        {
+          "source_url": "https://commons.wikimedia.org/wiki/File:Flip_Book_-_Messi_Example.webm",
+          "disposition": "excluded_not_actual_footage",
+          "finding": "Animación de flipbook; no corresponde a las jugadas reales solicitadas. No se aprobó como sustituto."
+        }
+      ],
+      "approved_candidate_count": 0,
+      "publication_attempted": false,
+      "notification": {
+        "status": "suppressed",
+        "reason": "same_pending_rights_blocker_previously_reported"
+      },
+      "model_preference": {
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "max",
+        "executor_selection_verified": false
+      }
+    }
   ]
 }
