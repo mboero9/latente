@@ -44,10 +44,22 @@ test("invalid, old, future and unconfirmed ledger entries cannot inflate a caree
     {...nextGoal,player:"toString"},
   ];
   for (const event of invalid) {
-    assert.equal(verifiedCareerGoals([...ledger,event],"2026-10-30")["Cristiano Ronaldo"].goals,982);
+    assert.equal(verifiedCareerGoals([...ledger,event],"2026-10-30")["Cristiano Ronaldo"].goals,985);
   }
   // Removing an officially reassigned goal restores the dated baseline.
   assert.equal(verifiedCareerGoals([],"2026-10-30")["Cristiano Ronaldo"].goals,981);
+});
+
+test("29 October SPL hat-trick yields 985 in historical ranking and legends, without VAR disallowed goals",()=>{
+  const goals=verifiedCareerGoals(ledger,"2026-10-30");
+  const hattrick=ledger.find(e=>e.event_id==="spl-2026-10-29-al-nassr-al-kholood-cristiano-hattrick");
+  assert.equal(hattrick.goals,3);
+  assert.equal(hattrick.verified_total,985);
+  assert.equal(goals["Cristiano Ronaldo"].goals,985);
+  assert.equal(goals["Cristiano Ronaldo"].asOf,"29/10/2026");
+  assert.equal(goals["Cristiano Ronaldo"].source,hattrick.official_source);
+  assert.equal(legendsWithCareerGoals(goals).find(p=>p.id==="cristiano").goals,985);
+  assert.equal(goals["Lionel Messi"].goals,936);
 });
 
 test("lagging Messi snapshots do not roll back verified goals and repeated totals are not summed",()=>{
