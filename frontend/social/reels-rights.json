@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "approved": [],
+  "candidates": [
+    {
+      "id": "messi-barca-youth-goals",
+      "title": "Leo Messi goals for Barca youth teams",
+      "source_url": "https://www.fcbarcelona.com/en/videos/1693039",
+      "source_owner": "FC Barcelona",
+      "discovered_at": "2026-10-30",
+      "category": "juveniles",
+      "rights_status": "pending_permission",
+      "allowed_to_publish": false,
+      "novelty_status": "not_assessed"
+    },
+    {
+      "id": "messi-young-magic",
+      "title": "Young Messi's magic",
+      "source_url": "https://www.fcbarcelona.com/en/videos/818133/young-messis-magic",
+      "source_owner": "FC Barcelona",
+      "discovered_at": "2026-10-30",
+      "category": "la-masia",
+      "rights_status": "pending_permission",
+      "allowed_to_publish": false,
+      "novelty_status": "not_assessed"
+    },
+    {
+      "id": "messi-inter-miami-official-archive",
+      "title": "Inter Miami official match video archive",
+      "source_url": "https://es.mlssoccer.com/clubes/inter-miami-cf/videos/",
+      "source_owner": "MLS",
+      "discovered_at": "2026-10-30",
+      "category": "inter-miami",
+      "rights_status": "pending_permission",
+      "allowed_to_publish": false,
+      "novelty_status": "not_assessed"
+    }
+  ]
+}
