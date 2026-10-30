@@ -33,13 +33,13 @@ jobs:
           from pathlib import Path
           from PIL import Image
           photos = list(Path('frontend/public/instagram/actualidad').glob('*.jpg'))
-          assert len(photos) == 5, photos
+          assert len(photos) == 9, photos
           for photo in photos:
               assert photo.stat().st_size < 8_000_000
               with Image.open(photo) as img:
                   assert img.format == 'JPEG'
                   assert img.size == (1080, 1350)
-          print('5 tarjetas verificadas')
+          print('9 tarjetas verificadas')
           PY
       - name: Incorporar imágenes al repositorio
         run: |
