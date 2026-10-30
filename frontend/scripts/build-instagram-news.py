@@ -58,6 +58,42 @@ CARDS = [
         (31, 99, 177),
     ),
 ]
+# Noticias nuevas contrastadas al 30/10/2026. Resumen editorial, no imágenes de Reuters.
+CARDS.extend([
+    (
+        "06-f1-antonelli-mexico.jpg",
+        "KIMI ANTONELLI",
+        "CERCA DEL TÍTULO",
+        "FÓRMULA 1 | REUTERS 29 OCT 2026",
+        "México puede definir el campeonato.",
+        (27, 135, 206),
+    ),
+    (
+        "07-mlb-brewers-campeones.jpg",
+        "MILWAUKEE",
+        "CAMPEÓN DE MLB",
+        "SERIE MUNDIAL | REUTERS",
+        "Brewers 4–1 Rays · Primer título.",
+        (29, 140, 184),
+    ),
+    (
+        "08-nba-cup-denver-phoenix.jpg",
+        "DENVER vs PHOENIX",
+        "COMIENZA NBA CUP",
+        "NBA | REUTERS 30 OCT 2026",
+        "Jokic visita a los Suns este viernes.",
+        (67, 102, 170),
+    ),
+    (
+        "09-partidos-tablas-latente.jpg",
+        "PARTIDOS Y TABLAS",
+        "TODO EN LATENTE",
+        "AGENDA DEPORTIVA | 30 OCT 2026",
+        "Fútbol, F1, NBA y más. Datos en la web.",
+        (21, 142, 211),
+    ),
+])
+
 for card in CARDS:
     brand.make_image(*card)
 print(f"Creación terminada: {len(CARDS)} imágenes editoriales verificadas.")
