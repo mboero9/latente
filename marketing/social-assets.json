@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "f1-mexico-fp1-leclerc-20261030",
+      "event_key": "f1:2026:mexico:fp1:leclerc-fastest",
+      "date": "2026-10-30",
+      "kind": "news",
+      "status": "prepared",
+      "title": "Leclerc lideró la FP1 de México",
+      "source_urls": [
+        "https://www.formula1.com/en/latest/article/fp1-leclerc-leads-antonelli-in-mexico-city-as-new-faces-make-formula-1-debuts.5IkozqYxX25QgmGJqc0NlA",
+        "https://www.fia.com/news/f1-leclerc-tops-fp1-mexico-city-f1-rookies-get-chance-shine"
+      ],
+      "verification": {
+        "status": "confirmed",
+        "verified_at": "2026-10-30T22:19:00Z",
+        "primary_sources": [
+          "Formula1.com",
+          "FIA"
+        ]
+      },
+      "visual_origin": "ai_editorial_illustration",
+      "visual_disclosure": "Ilustración editorial generada con IA",
+      "image_path": "frontend/public/instagram/editorial/leclerc-mexico-fp1-20261030-6d07c9c68697.jpg",
+      "image_url": "https://latente.cfd/instagram/editorial/leclerc-mexico-fp1-20261030-6d07c9c68697.jpg",
+      "image_sha256": "6d07c9c686979fa6e184af58735c6243ce089bfe6ff43d9dc43e22a578d5b548",
+      "width": 1080,
+      "height": 1350,
+      "size_bytes": 489653,
+      "caption": "🏎️ LECLERC MARCÓ EL RITMO EN MÉXICO\n\nCharles Leclerc fue el más rápido en la primera práctica del GP de México, disputada este viernes 30 de octubre en el Autódromo Hermanos Rodríguez.\n\nEl piloto de Ferrari registró 1:18.128 y terminó 0.659 segundos por delante de Kimi Antonelli. Frederik Vesti, que ocupó el Mercedes de George Russell durante esta sesión, completó el top 3 a 0.733.\n\nLa FP1 tuvo una fuerte presencia de jóvenes: diez de los once equipos cambiaron al menos uno de sus pilotos habituales. Estos tiempos corresponden al primer entrenamiento; todavía queda por disputar la clasificación y la carrera.\n\n¿Puede Ferrari sostener este ritmo durante el fin de semana? 👇\n\n📊 Seguí la agenda y los resultados en latente.cfd, enlace en la bio.\n\nFuentes: Formula1.com y FIA, 30/10/2026.\nhttps://www.formula1.com/en/latest/article/fp1-leclerc-leads-antonelli-in-mexico-city-as-new-faces-make-formula-1-debuts.5IkozqYxX25QgmGJqc0NlA\nhttps://www.fia.com/news/f1-leclerc-tops-fp1-mexico-city-f1-rookies-get-chance-shine\n\nImagen: ilustración editorial generada con IA.\n\n#F1 #Leclerc #MexicoGP #Latente #LatenteContenidoF1MXFP120261030",
+      "image_prompt": "Use case: ads-marketing / editorial sports news.\nCreate ONE polished Spanish sports-news Instagram image for Latente, vertical 4:5 aspect ratio, target 1080x1350. Visually rich premium sports-magazine cover / television sports editorial design, not a plain text card. A compelling ORIGINAL editorial illustration of Charles Leclerc in a scarlet racing suit with no sponsors, a dynamic red single-seater racing car, and an evocative Mexico City circuit atmosphere with stadium stands, cinematic lighting, subtle speed trails, depth, tasteful editorial collage, deep midnight navy with scarlet and cyan accents. This is an illustration, NOT a documentary photograph of the practice session. No invented trophy or race win. Ferrari driver in first practice, not winner of a race.\nInput image is a supporting brand insert: the exact owner-approved Latente horizontal robot-and-wordmark logo. Reproduce this logo faithfully as a small clean brand mark, without changing its typography, robot, colors or spelling, without redesigning it. Leave comfortable margins around it.\nMain story should be readable on a phone: strong typographic hierarchy, generous padding, crisp text, no tiny paragraph text. Hero illustration fills roughly top half / two-thirds, headline and facts are cleanly integrated into dark gradient layers in the bottom half. Stylish small information pills, a large lap-time feature, an elegant compact podium-order data strip, source/date in a readable footer. Avoid visual clutter.\nAll news facts are verified from Formula1.com and FIA on 30 October 2026. Include EXACT Spanish text:\nSmall header: \"FÓRMULA 1 · GP DE MÉXICO\"\nMain headline: \"LECLERC LIDERÓ LA FP1\"\nDeck: \"Ferrari abrió el viernes al frente en México.\"\nLarge time: \"1:18.128\"\nData strip, in this exact order:\n\"1º LECLERC\"\n\"2º ANTONELLI +0.659s\"\n\"3º VESTI +0.733s\"\nFooter credit: \"30 OCT 2026 · Fuentes: Formula 1 / FIA\"\nDisclosure, clearly legible: \"Ilustración editorial\"\nWebsite: \"latente.cfd\"\nDo not add other names, dates, race results, championship claims, watermarks or sponsor logos. Final output one finished ready-to-post JPEG-compatible sports editorial visual, premium detailed artwork, correct accent marks and accurate numbers. Keep every element fully within the 4:5 frame.",
+      "text_model_requested": "gpt-6.1-sol",
+      "reasoning_effort_requested": "max",
+      "executor_model_setting_verified": false
+    }
+  ]
+}

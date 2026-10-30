@@ -8,6 +8,14 @@
       "published_at": "2026-10-30T21:31:25Z",
       "media_id": "17975150790172037",
       "permalink": "https://www.instagram.com/p/DfIja5xEbl4/"
+    },
+    {
+      "id": "f1-mexico-fp1-leclerc-20261030",
+      "event_key": "f1:2026:mexico:fp1:leclerc-fastest",
+      "kind": "news",
+      "status": "prepared",
+      "slot": "manual-test-2026-10-30",
+      "image_sha256": "6d07c9c686979fa6e184af58735c6243ce089bfe6ff43d9dc43e22a578d5b548"
     }
   ]
 }
