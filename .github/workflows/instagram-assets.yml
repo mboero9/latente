@@ -1,0 +1,55 @@
+name: Generar imágenes de Instagram
+on:
+  push:
+    branches: [main]
+    paths:
+      - "frontend/scripts/build-instagram-assets.py"
+      - ".github/workflows/instagram-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-assets
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Dependencia de imágenes
+        run: python -m pip install "Pillow==12.0.0"
+      - name: Renderizar JPEG originales
+        run: python frontend/scripts/build-instagram-assets.py
+      - name: Validar imágenes publicables
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          paths = sorted(Path('frontend/public/instagram').glob('*.jpg'))
+          assert len(paths) == 6, paths
+          for path in paths:
+              with Image.open(path) as im:
+                  assert im.format == 'JPEG' and im.size == (1080, 1350), path
+              assert path.stat().st_size < 8_000_000, path
+          print('OK: 6 JPEG 1080x1350 de menos de 8 MB')
+          PY
+      - name: Incorporar imágenes al repositorio
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add frontend/public/instagram/*.jpg
+          if git diff --cached --quiet; then
+            echo 'Las imágenes ya estaban actualizadas'
+            exit 0
+          fi
+          git commit -m 'assets: incorporar tarjetas originales para Instagram'
+          git push
