@@ -1722,8 +1722,7 @@ function App() {
       <header class="header">
         <div class="header-inner">
           <a href="#/" class="brand" aria-label="Latente, inicio">
-            <img src="/latente-mark.png?v=3" width="43" height="43" alt="" />
-            <span class="brand-wordmark"><span class="brand-late">late</span><span class="brand-nte">nte</span><span class="brand-dot">.</span></span>
+            <img class="latente-full-logo" src="/latente-logo-3d.png" width="210" height="70" alt="Latente" />
           </a>
           <NavRail activePath={route}>
             {[
@@ -1838,7 +1837,7 @@ function App() {
           <a class="panel-link" href="/guias-de-futbol.html">Guías para entender cada torneo ↗</a>
           <a class="panel-link" href="/partidos-hoy/">{language === "en" ? "Today's fixtures ↗" : language === "pt" ? "Jogos de hoje ↗" : "Partidos de hoy ↗"}</a>
           <div class="sidebar-bottom">
-            <img class="source-logo" src="/latente-mark.png?v=3" width="40" height="40" alt="" />
+            <img class="source-logo latente-source-full-logo" src="/latente-logo-3d.png" width="120" height="40" alt="Latente" />
             <div>
               <strong>© {new Date().getFullYear()} Latente</strong>
               <p>Todos los derechos reservados.</p>
@@ -1984,8 +1983,8 @@ function App() {
           )}
           {view !== "bet" && view !== "match" && <AdPlacement placement="bottom" />}
           <footer>
-            <a href="#/" class="footer-brand">
-              latente.
+            <a href="#/" class="footer-brand" aria-label="Latente, inicio">
+              <img class="latente-footer-logo" src="/latente-logo-3d.png" width="150" height="50" alt="Latente" loading="lazy"/>
             </a>
             <span>
               © {new Date().getFullYear()} Latente. Todos los derechos reservados.
