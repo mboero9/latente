@@ -18,7 +18,7 @@ jobs:
       - name: Exportar tendencias deportivas de Argentina sin modificar Ads
         run: python marketing/trends_sports_review.py --output reports/google-trends-sports.json
       - name: Guardar propuestas para revisión editorial
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tendencias-deportivas-argentina
           path: |
