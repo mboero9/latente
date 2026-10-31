@@ -99,7 +99,7 @@
         1493224
       ],
       "kind": "results",
-      "status": "sending",
+      "status": "published",
       "account": "latente.cfd",
       "attempted_at": "2026-10-31T02:23:31.754Z",
       "slot": "manual-results-2026-10-30",
@@ -109,7 +109,25 @@
       "deployment_commit": "82dbd83f8ee7b06f46a21e7f4c388b1455aa3791",
       "history_checked_at": "2026-10-31T02:20:43Z",
       "publication_plugin": "Windsor.ai",
-      "caption": "🇦🇷 RESULTADOS DEL FÚTBOL ARGENTINO · 30/10/2026\n\n🏁 Liga Profesional · Torneo Clausura · Fecha 15\n\nEstudiantes de Río Cuarto 1–2 Gimnasia La Plata\nHuracán 0–2 Tigre\nRacing Club 2–1 Aldosivi\n\nTres resultados finales confirmados en Latente al corte de las 23:18, hora argentina. Gimnasia y Tigre ganaron como visitantes; Racing se impuso en Avellaneda.\n\nEsta placa incluye únicamente partidos que la fuente ya marca como finalizados. Consultá el estado actualizado del resto de la jornada, más resultados y estadísticas en https://latente.cfd/partidos-hoy/\n\n¿Cuál de estos resultados te sorprendió más? 👇\n\nFuente: Latente / API-Football. Diseño original de Latente.\n\n#FutbolArgentino #LigaProfesional #Resultados #Latente\n#LatentePartido1493218 #LatentePartido1493219 #LatentePartido1493224"
+      "caption": "🇦🇷 RESULTADOS DEL FÚTBOL ARGENTINO · 30/10/2026\n\n🏁 Liga Profesional · Torneo Clausura · Fecha 15\n\nEstudiantes de Río Cuarto 1–2 Gimnasia La Plata\nHuracán 0–2 Tigre\nRacing Club 2–1 Aldosivi\n\nTres resultados finales confirmados en Latente al corte de las 23:18, hora argentina. Gimnasia y Tigre ganaron como visitantes; Racing se impuso en Avellaneda.\n\nEsta placa incluye únicamente partidos que la fuente ya marca como finalizados. Consultá el estado actualizado del resto de la jornada, más resultados y estadísticas en https://latente.cfd/partidos-hoy/\n\n¿Cuál de estos resultados te sorprendió más? 👇\n\nFuente: Latente / API-Football. Diseño original de Latente.\n\n#FutbolArgentino #LigaProfesional #Resultados #Latente\n#LatentePartido1493218 #LatentePartido1493219 #LatentePartido1493224",
+      "media_id": "17921985822449098",
+      "permalink": "https://www.instagram.com/p/DfJE37qgj8A/",
+      "published_at": "2026-10-31T02:23:54+0000",
+      "verified_at": "2026-10-31T02:24:17Z",
+      "ci": {
+        "pr": 119,
+        "head_sha": "2a2a965971310b5ba3a4705a52d80b91aa77e96e",
+        "checks_passed": [
+          "backend-dependencies",
+          "backend",
+          "frontend",
+          "docker",
+          "frontend-dependencies",
+          "instagram",
+          "site-crawler-smoke",
+          "railway"
+        ]
+      }
     }
   ],
   "reviews": [
