@@ -249,7 +249,7 @@
       ],
       "dedup_scope": "preview_only",
       "slot": "2026-10-31:09:30:promotion",
-      "status": "published_pending_permalink",
+      "status": "published",
       "reserved_at": "2026-10-31T12:40:35.144Z",
       "account": "latente.cfd",
       "marker": "#LatenteContenidoNFL20261101",
@@ -321,7 +321,11 @@
       "publication_plugin": "Windsor.ai",
       "attempted_at": "2026-10-31T12:40:41.077Z",
       "media_id": "18204473845327822",
-      "send_confirmed_at": "2026-10-31T12:41:33.936Z"
+      "send_confirmed_at": "2026-10-31T12:41:33.936Z",
+      "permalink": "https://www.instagram.com/p/DfKLi7CAgal/",
+      "published_at": "2026-10-31T12:41:20+0000",
+      "verified_at": "2026-10-31T12:41:41.781Z",
+      "confirmation_data_fetched_at": "2026-10-31T12:41:35"
     }
   ],
   "reviews": [
