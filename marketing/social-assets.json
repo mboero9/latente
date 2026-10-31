@@ -511,6 +511,88 @@
         "owner": "Latente",
         "marks": "Team and league logos for editorial identification; no endorsement."
       }
+    },
+    {
+      "id": "argentina-resultados-fixture1493225",
+      "event_key": "fixture:1493225",
+      "kind": "results",
+      "content_type": "final_result",
+      "date": "2026-10-30",
+      "status": "prepared",
+      "fixture_ids": [
+        1493225
+      ],
+      "title": "Sarmiento 1–2 Rosario Central",
+      "image_path": "frontend/public/instagram/editorial/argentina-sarmiento-rosario-20261030-75d46366c0e9.jpg",
+      "image_url": "https://latente.cfd/instagram/editorial/argentina-sarmiento-rosario-20261030-75d46366c0e9.jpg",
+      "image_sha256": "75d46366c0e91d3f5a54b90697797acc9ff72f7f3ec979209100214f119be90d",
+      "width": 1080,
+      "height": 1350,
+      "size_bytes": 132387,
+      "caption": "🇦🇷 FINAL DEL CLAUSURA · 30/10/2026\n\nSarmiento de Junín 1–2 Rosario Central.\n\nRosario Central ganó como visitante en el partido de la fecha 15 que Latente ya confirma como finalizado en tiempo reglamentario. El marcador corresponde al encuentro disputado el viernes 30 de octubre, no a un partido en vivo.\n\nConsultá el resto de los resultados y la agenda actualizada en https://latente.cfd/partidos-hoy/\n\nFuente: Latente / API-Football. Diseño original de Latente.\n\n#FutbolArgentino #LigaProfesional #RosarioCentral #Latente\n#LatentePartido1493225 #LatenteContenidoRES1493225",
+      "visual_origin": "deterministic_original_graphic",
+      "visual_rights": {
+        "type": "original_graphic_with_identifying_crests",
+        "owner": "Latente",
+        "crests_source": "Sistema de recursos vigente: media.api-sports.io/football/teams/<id>.png y leagues/128.png",
+        "use": "Identificación editorial de equipos y liga; escudos copiados sin recreación."
+      },
+      "brand_source": "frontend/public/latente-logo-3d.png",
+      "evidence_file": "marketing/social-runs/2026-10-31-0830.json",
+      "source_urls": [
+        "https://latente.cfd/partidos-hoy/",
+        "https://latente.cfd/api/fixtures?date=2026-10-30&tz=America%2FArgentina%2FBuenos_Aires&limit=300&offset=0"
+      ],
+      "verification": {
+        "status": "confirmed",
+        "verified_at": "2026-10-31T11:35:00.381Z",
+        "snapshot_file": "marketing/results/fixture-1493225.json"
+      },
+      "text_model_requested": "gpt-6.1-sol",
+      "reasoning_effort_requested": "max",
+      "executor_model_setting_verified": false
+    },
+    {
+      "id": "promo-clausura-agenda-20261031",
+      "event_key": "agenda:football:2026-10-31:1493216-1493217-1493226",
+      "kind": "promotion",
+      "content_type": "preview",
+      "date": "2026-10-31",
+      "status": "prepared",
+      "fixture_ids": [
+        1493216,
+        1493217,
+        1493226
+      ],
+      "title": "El sábado del Clausura se juega acá",
+      "image_path": "frontend/public/instagram/editorial/agenda-clausura-20261031-d8c2966f0b22.jpg",
+      "image_url": "https://latente.cfd/instagram/editorial/agenda-clausura-20261031-d8c2966f0b22.jpg",
+      "image_sha256": "d8c2966f0b22c3dab08050e015e25eed549264fd14feacbbdd3e597a050d554b",
+      "width": 1080,
+      "height": 1350,
+      "size_bytes": 224198,
+      "caption": "⚽ EL SÁBADO DEL CLAUSURA SE JUEGA ACÁ\n\nTres partidos de la Liga Profesional forman la agenda de este sábado 31 de octubre, por la fecha 15 del Torneo Clausura 2026:\n\n17:00 · Deportivo Riestra vs. Talleres de Córdoba\n19:15 · Vélez Sarsfield vs. San Lorenzo\n21:30 · Estudiantes de La Plata vs. Instituto de Córdoba\n\nLa programación arranca por la tarde y continúa hasta la noche. Todos los horarios son de Argentina y corresponden al inicio previsto de cada encuentro; pueden cambiar si la organización modifica el calendario.\n\nGuardá la placa para tener los tres cruces a mano y seguí el estado de los partidos, los resultados y la cobertura de Latente en https://latente.cfd/partidos-hoy/\n\n¿Cuál de los tres vas a seguir? 👇\n\nFuente: agenda de Latente / API-Football, consulta del 31/10/2026. Escudos identificativos del sistema de recursos utilizado por Latente.\n\n#FutbolArgentino #LigaProfesional #Clausura2026 #Latente #LatenteContenidoARGAGENDA20261031",
+      "visual_origin": "deterministic_original_graphic",
+      "visual_rights": {
+        "type": "original_graphic_with_identifying_crests",
+        "owner": "Latente",
+        "crests_source": "Sistema de recursos vigente: media.api-sports.io/football/teams/<id>.png y leagues/128.png",
+        "use": "Identificación editorial de equipos y liga; escudos copiados sin recreación."
+      },
+      "brand_source": "frontend/public/latente-logo-3d.png",
+      "evidence_file": "marketing/social-runs/2026-10-31-0830.json",
+      "source_urls": [
+        "https://latente.cfd/partidos-hoy/",
+        "https://latente.cfd/api/fixtures?date=2026-10-31&tz=America%2FArgentina%2FBuenos_Aires&limit=300&offset=0"
+      ],
+      "verification": {
+        "status": "confirmed",
+        "verified_at": "2026-10-31T11:35:00.381Z",
+        "snapshot_file": "marketing/social-runs/2026-10-31-0830.json"
+      },
+      "text_model_requested": "gpt-6.1-sol",
+      "reasoning_effort_requested": "max",
+      "executor_model_setting_verified": false
     }
   ]
 }

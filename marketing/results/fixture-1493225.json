@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "mode": "api",
+    "provider": "API-Football",
+    "fetched_at": "2026-10-31T11:27:48.277033+00:00",
+    "updated_at": "2026-10-31T10:39:41.351785+00:00",
+    "total": 424,
+    "offset": 0,
+    "limit": 300
+  },
+  "data": [
+    {
+      "id": 1493225,
+      "league_id": 128,
+      "season": 2026,
+      "round": "Clausura - 15",
+      "kickoff": "2026-10-31T00:15:00+00:00",
+      "home_id": 474,
+      "away_id": 437,
+      "status": "FT",
+      "elapsed": 90,
+      "extra": null,
+      "home_goals": 1,
+      "away_goals": 2,
+      "venue": "Estadio Eva Peron",
+      "referee": "Andres Merlos",
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      },
+      "updated_at": "2026-10-31T10:39:40.734719+00:00",
+      "aggregate": null,
+      "home": {
+        "id": 474,
+        "name": "Sarmiento Junin",
+        "code": "SAR",
+        "country": "Argentina",
+        "founded": 1911,
+        "venue": "Estadio Eva Perón de Junín",
+        "city": "Junín, Provincia de Buenos Aires",
+        "capacity": 22000
+      },
+      "away": {
+        "id": 437,
+        "name": "Rosario Central",
+        "code": "ROS",
+        "country": "Argentina",
+        "founded": 1889,
+        "venue": "Estadio Gigante de Arroyito",
+        "city": "Rosario, Provincia de Santa Fe",
+        "capacity": 41654
+      },
+      "league": {
+        "id": 128,
+        "name": "Liga Profesional Argentina",
+        "country": "Argentina",
+        "kind": "League",
+        "season": 2026,
+        "seasons": [
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "coverage": {
+          "fixtures": {
+            "events": true,
+            "lineups": true,
+            "statistics_fixtures": true,
+            "statistics_players": true
+          },
+          "standings": true,
+          "players": true,
+          "top_scorers": true,
+          "top_assists": true,
+          "top_cards": true,
+          "injuries": false,
+          "predictions": true,
+          "odds": true
+        },
+        "updated_at": "2026-10-31T02:48:15.345715+00:00"
+      },
+      "stale": false,
+      "resolution": {
+        "status": "FT",
+        "completed": true,
+        "regulation_score": {
+          "home": 1,
+          "away": 2
+        },
+        "final_game_score": {
+          "home": 1,
+          "away": 2
+        },
+        "extra_time_score": null,
+        "shootout_score": null,
+        "winner_id": 437,
+        "decision_method": "regulation",
+        "advancement_confirmed": false,
+        "points_awarded": {
+          "home": 0,
+          "away": 3
+        },
+        "model": "official",
+        "points_are_official": false,
+        "standings_effect": "reference_only",
+        "note": "Resultado y definición separados. Solo posiciones del proveedor son oficiales."
+      }
+    }
+  ]
+}
