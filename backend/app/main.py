@@ -1323,6 +1323,14 @@ def f1_driver_media_archive(season: int | None = Query(None, ge=1950, le=2100)):
             "meta":meta([],source="openf1_verified_media")}
 
 
+@app.get("/api/f1/mexico-qualifying")
+def f1_mexico_qualifying_endpoint():
+    """Metered, provider-verified Mexico Q1/Q2/Q3 order for the home board."""
+    from .f1_mexico_qualifying import mexico_qualifying
+    return {"data": mexico_qualifying(),
+            "meta": meta([], source="f1_mexico_api_sports_qualifying")}
+
+
 @app.get("/api/f1/live-timing")
 def f1_live_timing_endpoint():
     """Cached provider-confirmed F1 session order and optional detailed timing."""
