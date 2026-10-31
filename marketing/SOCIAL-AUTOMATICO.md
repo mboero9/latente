@@ -8,7 +8,7 @@ licencias pagas, publicidad paga ni mensajes a titulares de derechos.
 ## Operación
 
 Se utiliza la conexión existente de Windsor.ai y una única tarea de ChatGPT con
-revisión de resultados cada hora al minuto 30, hora America/Buenos_Aires.
+revisión de resultados y agendas multideportivas cada hora al minuto 30, hora America/Buenos_Aires.
 En las siguientes franjas se agrega el contenido editorial:
 
 - 12:30 y 18:30: una noticia deportiva por ejecución.
@@ -215,3 +215,15 @@ Selección editorial: deportes activos de Latente, rotación aleatoria ponderada
 priorizando Argentina, ligas principales de Europa, copas europeas, copas de
 América, NBA, NFL, NHL, tenis, MotoGP y cricket; después otros deportes activos.
 Los resultados argentinos quedan fuera de ese azar.
+
+## Agendas multideportivas — 31/10/2026
+
+En cada control horario, consultar el catálogo activo y las APIs públicas que
+alimentan cada deporte en Latente. Contrastar con el calendario oficial cuando
+haya diferencias en los horarios. Seleccionar de forma aleatoria ponderada entre
+novedades verificadas: liga argentina, ligas principales europeas, copas europeas,
+copas de América, NBA, NFL, NHL, tenis, MotoGP, cricket y demás deportes activos.
+Sumar como máximo una previa o promoción orgánica por revisión, cuando aporte
+algo nuevo al feed. Distinguir agendas de resultados al deduplicar, y registrar
+fecha, deporte y partidos en el historial. Mantener los finales argentinos y las
+franjas editoriales. Usar escudos reales y logos de las ligas en las agendas.
