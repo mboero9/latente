@@ -45,3 +45,5 @@ test("mobile home has a prominent Qualy shortcut before the fixture filters",()=
  assert.match(css,/\.f1-qualy-mobile-shortcut/);
  assert.match(css,/#f1-mexico-qualifying\s*\{scroll-margin-top:/);
 });
+
+test("Qualy jump only appears during the Mexico weekend",()=>{const page=read("main.tsx");assert.match(page,/2026-11-02T03:00:00Z/);});
