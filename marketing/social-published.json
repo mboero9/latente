@@ -387,7 +387,7 @@
       "kind": "promotion",
       "content_type": "preview",
       "slot": "2026-10-31:12:30:promotion",
-      "status": "published_pending_permalink",
+      "status": "published",
       "reserved_at": "2026-10-31T16:34:47.896Z",
       "account": "latente.cfd",
       "dedup_scope": "preview_only",
@@ -452,7 +452,11 @@
       ],
       "attempted_at": "2026-10-31T16:42:07.785Z",
       "media_id": "18122940595939535",
-      "send_confirmed_at": "2026-10-31T16:43:01.142Z"
+      "send_confirmed_at": "2026-10-31T16:43:01.142Z",
+      "permalink": "https://www.instagram.com/p/DfKnKmggn1E/",
+      "published_at": "2026-10-31T16:42:39+0000",
+      "verified_at": "2026-10-31T16:43:17.296Z",
+      "confirmation_data_fetched_at": "2026-10-31T16:43:03"
     }
   ],
   "reviews": [
@@ -1221,7 +1225,13 @@
         "model": "gpt-6.1-sol",
         "reasoning_effort": "max",
         "executor_selection_verified": false
-      }
+      },
+      "status": "completed",
+      "completed_at": "2026-10-31T16:43:17.296Z",
+      "published_media_ids": [
+        "18118405585794064",
+        "18122940595939535"
+      ]
     }
   ]
 }
