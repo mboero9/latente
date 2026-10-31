@@ -249,7 +249,7 @@
       ],
       "dedup_scope": "preview_only",
       "slot": "2026-10-31:09:30:promotion",
-      "status": "sending",
+      "status": "published_pending_permalink",
       "reserved_at": "2026-10-31T12:40:35.144Z",
       "account": "latente.cfd",
       "marker": "#LatenteContenidoNFL20261101",
@@ -319,7 +319,9 @@
       },
       "asset_reused": true,
       "publication_plugin": "Windsor.ai",
-      "attempted_at": "2026-10-31T12:40:41.077Z"
+      "attempted_at": "2026-10-31T12:40:41.077Z",
+      "media_id": "18204473845327822",
+      "send_confirmed_at": "2026-10-31T12:41:33.936Z"
     }
   ],
   "reviews": [
