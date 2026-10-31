@@ -1,0 +1,104 @@
+/* Mexico 2026 qualifying scoreboard: dimensional finish, no rasterized text. */
+.f1-mexico-qualifying{position:relative;isolation:isolate;overflow:hidden;min-width:0;
+  margin:0 0 18px!important;padding:14px!important;color:#f2f6fb!important;
+  border:1px solid rgba(223,62,59,.5)!important;border-radius:18px!important;
+  background:radial-gradient(ellipse at 85% -5%,rgba(227,16,38,.25),transparent 51%),
+    linear-gradient(155deg,#14212f 0%,#070d18 64%,#131c2a 100%)!important;
+  box-shadow:0 6px 0 #05080d,0 15px 27px rgba(0,0,0,.24),
+    inset 0 1px 0 rgba(255,255,255,.16)!important;}
+.f1-mexico-qualifying::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,#008453 0 31%,#fff 31% 64%,#df1d25 64% 100%);}
+.f1-mexico-hero{display:flex;gap:10px;align-items:center;margin:4px 0 11px;}
+.f1-mexico-logo{display:grid;place-items:center;flex:none;width:64px;height:50px;
+  padding:9px;background:linear-gradient(145deg,#fff,#ced7e4);border-radius:10px;
+  border:1px solid rgba(255,255,255,.7);box-shadow:3px 5px 0 #080e17,
+  inset 0 2px 0 #fff;transform:perspective(260px) rotateY(-7deg);}
+.f1-mexico-logo .sport-nav-logo{width:48px;height:32px;object-fit:contain;}
+.f1-mexico-logo .sport-nav-pictogram{font-size:1.5rem;color:#e10600;font-weight:950;}
+.f1-mexico-titles{min-width:0;flex:1;}
+.f1-mexico-kicker{color:#ff5e62;font-weight:900;font-size:.57rem;letter-spacing:.12em;}
+.f1-mexico-titles h2{color:#fff!important;font-size:1.25rem!important;
+  line-height:1.1;margin:4px 0 3px!important;letter-spacing:-.03em;}
+.f1-mexico-titles p{color:#c3d5e6;margin:0;font-size:.73rem;font-weight:650;}
+.f1-mexico-flag{font-size:1.5rem;filter:drop-shadow(0 3px 2px #000);}
+.f1-mexico-state{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:12px;}
+.f1-mexico-pill{display:inline-flex;gap:6px;align-items:center;border:1px solid #56708a;
+  border-radius:100px;background:#18293b;color:#c3d8e9;font-size:.59rem;
+  font-weight:850;letter-spacing:.055em;padding:5px 9px;}
+.f1-mexico-pill--live{color:#fff;border-color:#ff5568;background:#8f1b2d;}
+.f1-mexico-pill--final{color:#c4f8d8;border-color:#4eb586;background:#184c39;}
+.f1-mexico-led{width:6px;height:6px;border-radius:50%;background:currentColor;}
+.f1-mexico-stage{margin-left:auto;font-size:.64rem;color:#fff;font-weight:850;
+  padding:5px 8px;border:1px solid #33485d;background:#1b2c40;border-radius:7px;}
+.f1-mexico-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;margin:0 0 15px;padding:4px 1px 7px;perspective:600px;}
+.f1-mexico-podium-place{min-width:0;display:flex;flex-direction:column;align-items:center;
+  gap:3px;position:relative;padding:9px 4px 8px;border:1px solid #576678;
+  background:linear-gradient(155deg,#36475b,#172539 65%,#0b1420);
+  border-radius:11px;transform:rotateX(5deg) translateZ(2px);
+  box-shadow:0 5px 0 #070c15,0 8px 13px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.22);}
+.f1-mexico-podium-place:nth-child(1){border-color:#e9bd62;
+  background:linear-gradient(155deg,#61502e,#28313d 70%,#17202a);}
+.f1-mexico-podium-place:nth-child(2){border-color:#a5b7ca;}
+.f1-mexico-podium-place:nth-child(3){border-color:#ae7956;}
+.f1-mexico-podium-rank{font-size:.78rem;font-weight:950;color:#fff;
+  text-shadow:0 2px 3px #000;}
+.f1-mexico-podium-place .f1-team-logo{display:flex;justify-content:center;
+  height:25px;max-width:90%;align-items:center;}
+.f1-mexico-podium-place .f1-team-logo img{max-height:23px;max-width:66px;object-fit:contain;}
+.f1-mexico-podium-place strong{font-size:.68rem;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;max-width:100%;color:#fff;}
+.f1-mexico-podium-place small{color:#e2ecf6;font-size:.58rem;font-variant-numeric:tabular-nums;}
+.f1-mexico-list{min-width:0;}
+.f1-mexico-list-header,.f1-mexico-row{display:grid;
+  grid-template-columns:24px minmax(0,1fr) minmax(59px,auto);
+  gap:7px;align-items:center;}
+.f1-mexico-list-header{padding:5px 5px 7px;border-bottom:1px solid #5b6877;
+  font-size:.55rem;letter-spacing:.035em;font-weight:750;color:#a3bbcf;}
+.f1-mexico-list-header>span:last-child{text-align:right;}
+.f1-mexico-row{margin:5px 0;padding:9px 5px;border:1px solid #304052;
+  border-radius:9px;background:linear-gradient(115deg,#202e40,#141e2c);
+  box-shadow:0 3px 0 #060e19,inset 0 1px rgba(255,255,255,.05);
+  font-variant-numeric:tabular-nums;}
+.f1-mexico-row--podium{background:linear-gradient(115deg,#313e50,#1d2b3a);
+  border-left:3px solid #e2ad54;}
+.f1-mexico-position{font-size:1rem;color:#fff;font-weight:950;text-align:center;}
+.f1-mexico-driver{min-width:0;display:flex;flex-direction:column;gap:3px;}
+.f1-mexico-driver-title{display:flex;align-items:baseline;gap:4px;}
+.f1-mexico-driver-title strong{font-size:.72rem;line-height:1.2;color:#fff;
+  overflow-wrap:anywhere;}
+.f1-mexico-driver-title small{color:#8aa3b9;font-size:.54rem;}
+.f1-mexico-team{display:flex;align-items:center;gap:4px;min-width:0;
+  color:#a4bed2;font-size:.6rem;}
+.f1-mexico-team .f1-team-logo{display:flex;align-items:center;justify-content:center;
+  width:19px;min-width:19px;height:16px;}
+.f1-mexico-team .f1-team-logo img{max-width:19px;max-height:15px;object-fit:contain;}
+.f1-mexico-team>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.f1-mexico-times{display:flex;gap:6px;flex-wrap:wrap;font-size:.55rem;color:#a7c0d4;}
+.f1-mexico-times span{display:inline-flex;gap:3px;}
+.f1-mexico-times b{color:#eaf2fc;font-weight:750;}
+.f1-mexico-best{font-size:.68rem;font-weight:850;color:#fff;text-align:right;white-space:nowrap;}
+.f1-mexico-awaiting{display:flex;align-items:center;gap:8px;padding:13px 6px 16px;
+  color:#c0d1df;font-size:.7rem;line-height:1.5;}
+.f1-mexico-awaiting span{font-size:1.25rem;}.f1-mexico-awaiting p{margin:0;}
+.f1-mexico-more{width:100%;display:block;margin:13px 0 5px;padding:9px;
+  background:#ef262b;border:1px solid #fa747a;border-radius:8px;color:#fff;
+  font-weight:850;font-size:.7rem;cursor:pointer;box-shadow:0 3px 0 #8b1318;}
+.f1-mexico-more:hover{background:#c92027;}
+.f1-mexico-disclaimer{margin:11px 0 6px!important;color:#a9c3d8!important;
+  font-size:.62rem!important;line-height:1.5;}
+.f1-mexico-foot{display:flex;justify-content:space-between;align-items:center;
+  gap:6px;flex-wrap:wrap;border-top:1px solid #30455a;padding-top:9px;
+  color:#9ebbd3;font-size:.6rem;}
+.f1-mexico-foot a{color:#a1dcff!important;font-size:.65rem;font-weight:750;}
+.f1-mexico-source{display:block;font-size:.55rem;color:#819db6;margin-top:6px;}
+@media(max-width:440px){
+  .f1-mexico-qualifying{padding:11px!important;}
+  .f1-mexico-hero{gap:7px;}
+  .f1-mexico-logo{width:51px;height:44px;padding:6px;}
+  .f1-mexico-logo .sport-nav-logo{width:38px;height:26px;}
+  .f1-mexico-titles h2{font-size:1.04rem!important;}
+  .f1-mexico-flag{font-size:1.1rem;}
+  .f1-mexico-row{gap:5px;}
+  .f1-mexico-times{gap:4px;}
+}
