@@ -52,7 +52,7 @@
       "slot": "2026-10-30:21:30",
       "date": "2026-10-30",
       "kind": "meme",
-      "status": "sending",
+      "status": "skipped_before_send",
       "reserved_at": "2026-10-31T00:33:27.108Z",
       "account": "latente.cfd",
       "original_joke": true,
@@ -83,7 +83,12 @@
         ],
         "pr": 118
       },
-      "publication_plugin": "Windsor.ai"
+      "publication_plugin": "Windsor.ai",
+      "send_attempted": false,
+      "resolved_at": "2026-10-31T11:32:02.640Z",
+      "resolution_note": "Se guardó sending antes de la acción, pero la traza observada no contiene ninguna invocación de envío. El historial propio actualizado no encuentra el marcador ni el texto. No se recupera esta pieza fuera de su franja.",
+      "resolution_history_fetched_at": "2026-10-31T11:28:04.000Z",
+      "no_automatic_retry": true
     },
     {
       "id": "argentina-resultados-20261030-2318",
@@ -128,6 +133,23 @@
           "railway"
         ]
       }
+    },
+    {
+      "id": "argentina-resultados-fixture1493225",
+      "event_key": "fixture:1493225",
+      "event_keys": [
+        "fixture:1493225"
+      ],
+      "fixture_ids": [
+        1493225
+      ],
+      "kind": "results",
+      "status": "reserved",
+      "slot": "2026-10-31:08:30:results",
+      "date": "2026-10-30",
+      "reserved_at": "2026-10-31T11:32:02.640Z",
+      "account": "latente.cfd",
+      "history_checked_at": "2026-10-31T11:28:04.000Z"
     }
   ],
   "reviews": [
