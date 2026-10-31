@@ -20,6 +20,25 @@
       "media_id": "17867328252677282",
       "permalink": "https://www.instagram.com/p/DfIp9MbESIZ/",
       "published_at": "2026-10-30T22:28:31+0000"
+    },
+    {
+      "id": "nba-cup-agenda-logos-20261030",
+      "event_key": "nba:cup:agenda:2026-10-30",
+      "kind": "carousel",
+      "status": "publishing",
+      "slot": "manual-2026-10-30",
+      "account": "latente.cfd",
+      "attempted_at": "2026-10-31T00:24:27.406Z",
+      "image_sha256s": [
+        "3a8ac67ed6290b6e9d349762ed06ad77bbb59ac29c14b99e0a3071b425278ba8",
+        "e69d3d3cee61accb5110eaae8a8a939161573ca4d95842dad3fa49ea03c1c777"
+      ],
+      "image_urls": [
+        "https://latente.cfd/instagram/editorial/nba-cup-20261030-logos-s1-3a8ac67ed629.jpg",
+        "https://latente.cfd/instagram/editorial/nba-cup-20261030-logos-s2-e69d3d3cee61.jpg"
+      ],
+      "deployment_id": "29c8406b-ae72-4db0-9a7d-069dce874a8d",
+      "marker": "#LatenteContenidoNBACUP20261030"
     }
   ],
   "reviews": [
