@@ -777,7 +777,9 @@ function FixturesView({
             </div>
           )}
           {league && <LeagueRecent id={league.id} season={league.season} />}
-          {!league && <button type="button" class="f1-qualy-mobile-shortcut"
+          {!league && Date.now() >= Date.parse("2026-10-31T20:30:00Z") &&
+            Date.now() <= Date.parse("2026-11-02T03:00:00Z") &&
+            <button type="button" class="f1-qualy-mobile-shortcut"
             aria-label="Ir a F1 clasificación Qualy, resultados de México"
             onClick={() => document.getElementById("f1-mexico-qualifying")
               ?.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
