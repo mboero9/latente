@@ -52,7 +52,7 @@
       "slot": "2026-10-30:21:30",
       "date": "2026-10-30",
       "kind": "meme",
-      "status": "reserved",
+      "status": "sending",
       "reserved_at": "2026-10-31T00:33:27.108Z",
       "account": "latente.cfd",
       "original_joke": true,
@@ -62,7 +62,28 @@
       },
       "marker": "#LatenteContenidoMEMENBACONTROL20261030",
       "history_checked_at": "2026-10-31T00:32:34Z",
-      "history_media_count": 25
+      "history_media_count": 25,
+      "attempted_at": "2026-10-31T00:41:46.678Z",
+      "image_sha256": "c7c205aad651e46bff9af15b868854cca3b4f89fa55bd5e72f8e6f9b70de73cc",
+      "image_url": "https://latente.cfd/instagram/editorial/meme-nba-control-20261030-c7c205aad651.jpg",
+      "deployment_id": "0651bfac-9e3b-46d2-9998-5d3bdce69e56",
+      "deployment_commit": "3da3de12fd7ecdadf02daa327af5ea7447661bdb",
+      "public_image_verified_at": "2026-10-31T00:41:08.835653+00:00",
+      "ci": {
+        "head_sha": "c05c43242198073fc2246008a0ad231f0d19d4c1",
+        "checks_passed": [
+          "frontend-dependencies",
+          "railway",
+          "backend",
+          "backend-dependencies",
+          "frontend",
+          "instagram",
+          "docker",
+          "site-crawler-smoke"
+        ],
+        "pr": 118
+      },
+      "publication_plugin": "Windsor.ai"
     }
   ],
   "reviews": [
