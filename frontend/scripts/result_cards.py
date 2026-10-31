@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 from PIL import Image, ImageDraw, ImageFont
 
-ZONE = ZoneInfo('America/Buenos_Aires')
+ZONE = ZoneInfo('America/Argentina/Buenos_Aires')
 ALIASES = {'Estudiantes de Rio Cuarto': 'Estudiantes de Río Cuarto',
            'Gimnasia L.P.': 'Gimnasia La Plata', 'Huracan': 'Huracán',
            'Sarmiento Junin': 'Sarmiento de Junín'}
