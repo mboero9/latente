@@ -25,7 +25,7 @@
       "id": "nba-cup-agenda-logos-20261030",
       "event_key": "nba:cup:agenda:2026-10-30",
       "kind": "carousel",
-      "status": "publishing",
+      "status": "published",
       "slot": "manual-2026-10-30",
       "account": "latente.cfd",
       "attempted_at": "2026-10-31T00:24:27.406Z",
@@ -38,7 +38,13 @@
         "https://latente.cfd/instagram/editorial/nba-cup-20261030-logos-s2-e69d3d3cee61.jpg"
       ],
       "deployment_id": "29c8406b-ae72-4db0-9a7d-069dce874a8d",
-      "marker": "#LatenteContenidoNBACUP20261030"
+      "marker": "#LatenteContenidoNBACUP20261030",
+      "media_id": "18022522709947357",
+      "permalink": "https://www.instagram.com/p/DfI3RlFCAfz/",
+      "published_at": "2026-10-31T00:24:56+0000",
+      "verified_at": "2026-10-31T00:25:18Z",
+      "publication_plugin": "Windsor.ai",
+      "ci": "All five validation jobs, dependency audit and public AdSense audit passed."
     }
   ],
   "reviews": [
