@@ -30,3 +30,18 @@ test("Mexico panel is dimensional and mobile-friendly",()=>{
  assert.match(css,/box-shadow:/);
  assert.match(css,/@media\(max-width:440px\)/);
 });
+
+test("mobile home has a prominent Qualy shortcut before the fixture filters",()=>{
+ const page=read("main.tsx"),css=read("style.css");
+ const quick=page.indexOf('class="f1-qualy-mobile-shortcut"');
+ const shortcuts=page.indexOf('class="argentina-conmebol-shortcuts"');
+ const filters=page.indexOf('class="match-controls"');
+ assert.ok(quick>0 && shortcuts>quick && filters>quick);
+ assert.match(page,/getElementById\("f1-mexico-qualifying"\)/);
+ assert.match(page,/scrollIntoView/);
+ assert.match(page,/F1 · Clasificación Qualy/);
+ assert.match(page,/prefers-reduced-motion/);
+ assert.match(css,/@media\(max-width:900px\)/);
+ assert.match(css,/\.f1-qualy-mobile-shortcut/);
+ assert.match(css,/#f1-mexico-qualifying\s*\{scroll-margin-top:/);
+});
