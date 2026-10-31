@@ -45,6 +45,24 @@
       "verified_at": "2026-10-31T00:25:18Z",
       "publication_plugin": "Windsor.ai",
       "ci": "All five validation jobs, dependency audit and public AdSense audit passed."
+    },
+    {
+      "id": "meme-nba-control-tiempo-muerto-20261030",
+      "event_key": "meme:original:nba:control-remoto-tiempo-muerto:2026-10-30",
+      "slot": "2026-10-30:21:30",
+      "date": "2026-10-30",
+      "kind": "meme",
+      "status": "reserved",
+      "reserved_at": "2026-10-31T00:33:27.108Z",
+      "account": "latente.cfd",
+      "original_joke": true,
+      "visual_rights": {
+        "type": "original_graphic",
+        "owner": "Latente"
+      },
+      "marker": "#LatenteContenidoMEMENBACONTROL20261030",
+      "history_checked_at": "2026-10-31T00:32:34Z",
+      "history_media_count": 25
     }
   ],
   "reviews": [
@@ -150,6 +168,57 @@
         "reasoning_effort": "max",
         "executor_selection_verified": false
       }
+    },
+    {
+      "id": "messi-youtube-rights-20261030",
+      "kind": "reel_research",
+      "reviewed_at": "2026-10-31T00:33:27.108Z",
+      "status": "pending_permission",
+      "publication_attempted": false,
+      "source": "YouTube",
+      "candidates": [
+        {
+          "id": "messi-youth-full-match-youtube",
+          "title": "Enjoy Lionel Messi's performance at La Masia at the age of 17 | Full Match | FC Barcelona",
+          "source_url": "https://www.youtube.com/watch?v=_Vfr_ZfRjR4",
+          "category": "juveniles",
+          "discovery": "YouTube search metadata",
+          "direct_page_access": "fetch_failed",
+          "rights_status": "pending_permission",
+          "allowed_to_publish": false,
+          "novelty_status": "not_assessed"
+        },
+        {
+          "id": "messi-barca-goals-1-100-youtube",
+          "title": "All Leo Messi Goals | Part 1: Goals 1-100 | FC Barcelona",
+          "source_url": "https://www.youtube.com/watch?v=zc3d5it4GSE",
+          "source_owner": "FC Barcelona",
+          "category": "primer-equipo",
+          "discovery": "Verified channel metadata returned by search",
+          "direct_page_access": "throttled",
+          "rights_status": "pending_permission",
+          "allowed_to_publish": false,
+          "novelty_status": "not_assessed"
+        },
+        {
+          "id": "messi-mls-month-june2025-youtube",
+          "title": "Messi Player of the Month! 7 Goals + 4 Assists",
+          "source_url": "https://www.youtube.com/watch?v=uUQaROnf7us",
+          "source_owner": "Major League Soccer",
+          "category": "inter-miami",
+          "discovery": "Verified channel metadata returned by search",
+          "direct_page_access": "throttled",
+          "rights_status": "pending_permission",
+          "allowed_to_publish": false,
+          "novelty_status": "not_assessed"
+        }
+      ],
+      "evidence_urls": [
+        "https://support.google.com/youtube/answer/2797468?hl=es",
+        "https://www.fcbarcelona.com/en/aviso-legal",
+        "https://bracket.mlssoccer.com/legal/terms-of-service"
+      ],
+      "finding": "Se encontraron archivos de juveniles y compilados oficiales. No se verificó licencia de Instagram, adaptación, uso de marca y audio; no se descargaron ni publicaron. No se afirma exclusividad."
     }
   ]
 }
