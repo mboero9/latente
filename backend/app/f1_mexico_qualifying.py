@@ -240,7 +240,7 @@ def mexico_qualifying(now=None, fetch=None, reserve=None):
                 "updated_at": now.isoformat(),
                 "reason_code": None if rows else "awaiting_rankings",
             })
-            ttl = 1800 if complete else 240
+            ttl = 900 if grid_confirmed else 300 if complete else (90 if live_stage and limit > 100 else 240)
         except ProviderUnavailable as exc:
             snapshot["reason_code"] = exc.code
             ttl = 600 if exc.code in ("quota_exhausted", "plan_required") else 180
