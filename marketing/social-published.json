@@ -192,7 +192,7 @@
         1493226
       ],
       "dedup_scope": "preview_only",
-      "status": "published_pending_permalink",
+      "status": "published",
       "slot": "2026-10-31:08:30:promotion",
       "reserved_at": "2026-10-31T11:33:27.907Z",
       "account": "latente.cfd",
@@ -220,7 +220,11 @@
         ]
       },
       "media_id": "17921553180245169",
-      "send_confirmed_at": "2026-10-31T11:40:09.141Z"
+      "send_confirmed_at": "2026-10-31T11:40:09.141Z",
+      "permalink": "https://www.instagram.com/p/DfKEiHnjHW9/",
+      "published_at": "2026-10-31T11:39:59+0000",
+      "verified_at": "2026-10-31T11:40:33.861Z",
+      "confirmation_data_fetched_at": "2026-10-31T11:40:11"
     }
   ],
   "reviews": [
