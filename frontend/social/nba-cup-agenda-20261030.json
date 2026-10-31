@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "nba-cup-agenda-logos-20261030",
+  "event_key": "nba:cup:agenda:2026-10-30",
+  "kind": "carousel",
+  "date": "2026-10-30",
+  "timezone": "America/Buenos_Aires",
+  "title": "NBA Cup: agenda con logos de liga y equipos",
+  "status": "prepared",
+  "sources": [
+    {
+      "name": "NBA.com",
+      "url": "https://www.nba.com/news/emirates-nba-cup-key-dates-schedule",
+      "primary": true
+    },
+    {
+      "name": "NBA.com games",
+      "url": "https://www.nba.com/games?date=2026-10-30",
+      "primary": true
+    }
+  ],
+  "verification": {
+    "status": "confirmed",
+    "verified_at": "2026-10-31T00:20:40Z",
+    "scope": "Ten scheduled matchups, start times converted from ET (UTC-4 on this date) to Argentina UTC-3; no live scores asserted."
+  },
+  "caption": "🏀 NBA CUP · AGENDA DEL VIERNES 30/10\n\nDiez cruces en la jornada de apertura de la fase de grupos. Deslizá para ver la agenda completa con los equipos. Todos los horarios son de Argentina (UTC−3) y corresponden al inicio programado de cada partido.\n\n20:00 · Charlotte Hornets vs Washington Wizards\n20:30 · Chicago Bulls vs Boston Celtics\n20:30 · Detroit Pistons vs Brooklyn Nets\n20:30 · New York Knicks vs Philadelphia 76ers\n20:30 · Orlando Magic vs Toronto Raptors\n21:00 · Houston Rockets vs Dallas Mavericks\n21:00 · Indiana Pacers vs Miami Heat\n21:00 · LA Clippers vs Minnesota Timberwolves\n23:00 · Los Angeles Lakers vs Golden State Warriors\n23:00 · Denver Nuggets vs Phoenix Suns\n\nLa placa muestra la programación de la jornada: algunos encuentros ya pueden haber comenzado. Consultá los resultados y el estado de cada partido en latente.cfd, enlace en la bio.\n\n¿Con qué equipo vas y qué cruce no te perdés? 👇\n\nFuente: calendario oficial de NBA.com, 30/10/2026.\nhttps://www.nba.com/news/emirates-nba-cup-key-dates-schedule\n\nDiseño editorial de Latente con asistencia de IA. Marcas utilizadas para identificar a la liga y a los equipos; sin afiliación oficial.\n\n#NBA #NBACup #Basquet #Latente #LatenteContenidoNBACUP20261030",
+  "slides": [
+    {
+      "position": 1,
+      "repository_path": "frontend/public/instagram/editorial/nba-cup-20261030-logos-s1-3a8ac67ed629.jpg",
+      "public_url": "https://latente.cfd/instagram/editorial/nba-cup-20261030-logos-s1-3a8ac67ed629.jpg",
+      "sha256": "3a8ac67ed6290b6e9d349762ed06ad77bbb59ac29c14b99e0a3071b425278ba8",
+      "bytes": 507905,
+      "size": [
+        1080,
+        1350
+      ]
+    },
+    {
+      "position": 2,
+      "repository_path": "frontend/public/instagram/editorial/nba-cup-20261030-logos-s2-e69d3d3cee61.jpg",
+      "public_url": "https://latente.cfd/instagram/editorial/nba-cup-20261030-logos-s2-e69d3d3cee61.jpg",
+      "sha256": "e69d3d3cee61accb5110eaae8a8a939161573ca4d95842dad3fa49ea03c1c777",
+      "bytes": 519674,
+      "size": [
+        1080,
+        1350
+      ]
+    }
+  ],
+  "visual": {
+    "method": "Built-in imagegen edits of original Latente slides; JPEG encoding 1080x1350",
+    "prompts": [
+      "Use case: compositing. Edit target: the attached existing Latente basketball schedule slide 1. Preserve the polished basketball/arena background, cyan/orange palette, small Latente robot + wordmark exactly, Spanish headings, 30 OCTUBRE 2026 date and all five matchups and times. Add a crisp authentic NBA red-white-blue vertical silhouette logo in the upper-right area with breathing room. Add a recognizable official team logo immediately before EACH of the TEN team names, on both sides of each matchup. Fit logos and text inside the rows without any overlap; reduce team text as needed for legibility. Exact rows: 20:00 HORNETS vs WIZARDS; 20:30 BULLS vs CELTICS; 20:30 PISTONS vs NETS; 20:30 KNICKS vs 76ERS; 20:30 MAGIC vs RAPTORS. These are Charlotte Hornets, Washington Wizards, Chicago Bulls, Boston Celtics, Detroit Pistons, Brooklyn Nets, New York Knicks, Philadelphia 76ers, Orlando Magic, Toronto Raptors. Use their authentic full-color team emblems, no invented badges, basketball emoji or generic substitutes. Text headings: 'NBA CUP · 30 OCTUBRE 2026', '10 CRUCES ESTA NOCHE', 'Agenda · Horarios de Argentina', 'PRIMEROS PARTIDOS'. Footer 'Horarios de inicio programados', 'Fuente: NBA.com · 30/10/2026', 'Ilustración editorial', 'latente.cfd', '1 / 2 · Deslizá'. Keep portrait 4:5, one complete slide only, all ten logos legible.",
+      "Use case: compositing. Edit target: attached existing Latente basketball schedule slide 2. Preserve polished basketball/arena background, cyan/orange palette, small Latente robot + wordmark exactly, 30 OCTUBRE 2026 date. Add a crisp authentic NBA red-white-blue vertical silhouette logo in the upper-right area with breathing room. Add recognizable official logos immediately before EACH of the TEN team names, on both sides of every matchup. Fit all text and logos into rows, reduce text size as necessary, especially TIMBERWOLVES. Exact five rows: 21:00 ROCKETS vs MAVERICKS; 21:00 PACERS vs HEAT; 21:00 CLIPPERS vs TIMBERWOLVES; 23:00 LAKERS vs WARRIORS; 23:00 NUGGETS vs SUNS. Teams are Houston Rockets, Dallas Mavericks, Indiana Pacers, Miami Heat, LA Clippers, Minnesota Timberwolves, Los Angeles Lakers, Golden State Warriors, Denver Nuggets, Phoenix Suns. Use authentic full-color emblems, no invented badges, emojis, or generic substitutes. Exact headings: 'NBA CUP · 30 OCTUBRE 2026', 'LA NOCHE SIGUE', 'Agenda · Horarios de Argentina', 'MÁS PARTIDOS' (replace PRÓXIMOS PARTIDOS with MÁS PARTIDOS, because this is a schedule not a live state). Footer '¿Qué partido vas a seguir?', 'Horarios de inicio programados', 'Fuente: NBA.com · 30/10/2026', 'Ilustración editorial', 'latente.cfd', '2 / 2'. Keep portrait 4:5, one complete slide only, all ten logos legible."
+    ],
+    "trademarks": "NBA and team emblems identify subjects for editorial coverage; no official affiliation or trademark ownership claimed."
+  },
+  "publication": {
+    "account": "latente.cfd",
+    "marker": "#LatenteContenidoNBACUP20261030",
+    "preflight_history_count": 24,
+    "duplicate_found": false,
+    "attempted": false
+  }
+}
