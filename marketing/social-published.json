@@ -144,7 +144,7 @@
         1493225
       ],
       "kind": "results",
-      "status": "published_pending_permalink",
+      "status": "published",
       "slot": "2026-10-31:08:30:results",
       "date": "2026-10-30",
       "reserved_at": "2026-10-31T11:32:02.640Z",
@@ -173,7 +173,12 @@
         ]
       },
       "media_id": "18077182325571622",
-      "send_confirmed_at": "2026-10-31T11:39:18.967Z"
+      "send_confirmed_at": "2026-10-31T11:39:18.967Z",
+      "permalink": "https://www.instagram.com/p/DfKEaTfDk7u/",
+      "published_at": "2026-10-31T11:38:56+0000",
+      "verified_at": "2026-10-31T11:39:52.133Z",
+      "confirmation_data_fetched_at": "2026-10-31T11:39:20",
+      "marker": "#LatenteContenidoRES1493225"
     },
     {
       "id": "promo-clausura-agenda-20261031",
@@ -187,10 +192,33 @@
         1493226
       ],
       "dedup_scope": "preview_only",
-      "status": "reserved",
+      "status": "sending",
       "slot": "2026-10-31:08:30:promotion",
       "reserved_at": "2026-10-31T11:33:27.907Z",
-      "account": "latente.cfd"
+      "account": "latente.cfd",
+      "attempted_at": "2026-10-31T11:39:52.133Z",
+      "image_url": "https://latente.cfd/instagram/editorial/agenda-clausura-20261031-d8c2966f0b22.jpg",
+      "image_sha256": "d8c2966f0b22c3dab08050e015e25eed549264fd14feacbbdd3e597a050d554b",
+      "deployment_id": "a3081a99-8407-4b87-b6fe-2460868d4dc2",
+      "deployment_commit": "bb550106f8b8172cd511728b24983ea957ed02fc",
+      "public_image_verified_at": "2026-10-31T11:38:21.205084+00:00",
+      "caption": "⚽ EL SÁBADO DEL CLAUSURA SE JUEGA ACÁ\n\nTres partidos de la Liga Profesional forman la agenda de este sábado 31 de octubre, por la fecha 15 del Torneo Clausura 2026:\n\n17:00 · Deportivo Riestra vs. Talleres de Córdoba\n19:15 · Vélez Sarsfield vs. San Lorenzo\n21:30 · Estudiantes de La Plata vs. Instituto de Córdoba\n\nLa programación arranca por la tarde y continúa hasta la noche. Todos los horarios son de Argentina y corresponden al inicio previsto de cada encuentro; pueden cambiar si la organización modifica el calendario.\n\nGuardá la placa para tener los tres cruces a mano y seguí el estado de los partidos, los resultados y la cobertura de Latente en https://latente.cfd/partidos-hoy/\n\n¿Cuál de los tres vas a seguir? 👇\n\nFuente: agenda de Latente / API-Football, consulta del 31/10/2026. Escudos identificativos del sistema de recursos utilizado por Latente.\n\n#FutbolArgentino #LigaProfesional #Clausura2026 #Latente #LatenteContenidoARGAGENDA20261031",
+      "marker": "#LatenteContenidoARGAGENDA20261031",
+      "publication_plugin": "Windsor.ai",
+      "ci": {
+        "pr": 121,
+        "head_sha": "e0e3f9598579acfd84d5da5455b5ddc70e7e9aef",
+        "checks_passed": [
+          "site-crawler-smoke",
+          "instagram",
+          "docker",
+          "frontend",
+          "railway",
+          "backend",
+          "frontend-dependencies",
+          "backend-dependencies"
+        ]
+      }
     }
   ],
   "reviews": [
