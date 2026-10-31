@@ -144,7 +144,7 @@
         1493225
       ],
       "kind": "results",
-      "status": "sending",
+      "status": "published_pending_permalink",
       "slot": "2026-10-31:08:30:results",
       "date": "2026-10-30",
       "reserved_at": "2026-10-31T11:32:02.640Z",
@@ -171,7 +171,9 @@
           "frontend-dependencies",
           "backend-dependencies"
         ]
-      }
+      },
+      "media_id": "18077182325571622",
+      "send_confirmed_at": "2026-10-31T11:39:18.967Z"
     },
     {
       "id": "promo-clausura-agenda-20261031",
