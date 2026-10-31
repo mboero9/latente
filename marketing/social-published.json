@@ -332,7 +332,7 @@
       "event_key": "nba:401909278:boston-chicago:final:2026-10-30",
       "kind": "news",
       "slot": "2026-10-31:12:30:news",
-      "status": "reserved",
+      "status": "sending",
       "reserved_at": "2026-10-31T16:34:47.896Z",
       "account": "latente.cfd",
       "caption": "🏀 PRITCHARD ENCIENDE A BOSTON\n\nBoston Celtics venció 125–111 a Chicago Bulls este viernes 30 de octubre en el TD Garden, en el debut de ambos equipos por el Grupo C del Este de la NBA Cup 2026.\n\nPayton Pritchard fue el goleador del encuentro con 30 puntos desde el banco. Jayson Tatum acompañó con 26, siete rebotes y siete asistencias. Boston construyó la ventaja desde el arranque: ganó el primer cuarto 44–25 y se fue al descanso 78–49.\n\nEl triunfo le dio a los Celtics su cuarta victoria consecutiva y un comienzo ganador en la fase de grupos de la Copa. Caleb Wilson terminó como máximo anotador de Chicago con 23 puntos.\n\n¿Hasta dónde puede llegar Boston en esta NBA Cup? 👇 Guardá la noticia y seguí los partidos y resultados en https://latente.cfd/#/sport/nba\n\nFuente primaria: Boston Celtics / NBA.com, 30/10/2026.\nhttps://www.nba.com/celtics/news/game-recap-keys-20261030-chibos\n\nImagen: ilustración editorial original generada con IA; no es una fotografía del partido.\n\n#NBA #NBACup #Celtics #Latente #LatenteContenidoPRITCHARD20261030",
@@ -346,7 +346,34 @@
       "assets_pr": 122,
       "asset_commit": "d8f8757aeba7c9279554d252e13ecdd0ffaa453d",
       "source_verification_at": "2026-10-31T16:31:39Z",
-      "publication_plugin": "Windsor.ai"
+      "publication_plugin": "Windsor.ai",
+      "deployment_id": "3d6b46e7-1b72-4800-8322-a1e9ab159265",
+      "deployment_commit": "788a52644fbc1a147793c65f83113746ee31a414",
+      "ci": {
+        "pr": 122,
+        "head_sha": "d8f8757aeba7c9279554d252e13ecdd0ffaa453d",
+        "checks_passed": [
+          "backend-dependencies",
+          "frontend-dependencies",
+          "backend",
+          "railway",
+          "docker",
+          "frontend",
+          "instagram",
+          "site-crawler-smoke"
+        ]
+      },
+      "public_images_verified": [
+        {
+          "url": "https://latente.cfd/instagram/editorial/news-nba-pritchard-20261030-48f78cbfd6f3.jpg",
+          "sha256": "48f78cbfd6f3afc605df0cfd0ed1f09fbbe14fc0939778944060cc1816e36752",
+          "bytes": 578669,
+          "width": 1080,
+          "height": 1350,
+          "verified_at": "2026-10-31T16:40:40.424822+00:00"
+        }
+      ],
+      "attempted_at": "2026-10-31T16:41:19.058Z"
     },
     {
       "id": "agenda-nba-20261031",
@@ -382,6 +409,40 @@
         "401909900",
         "401909901",
         "401909902"
+      ],
+      "deployment_id": "3d6b46e7-1b72-4800-8322-a1e9ab159265",
+      "deployment_commit": "788a52644fbc1a147793c65f83113746ee31a414",
+      "ci": {
+        "pr": 122,
+        "head_sha": "d8f8757aeba7c9279554d252e13ecdd0ffaa453d",
+        "checks_passed": [
+          "backend-dependencies",
+          "frontend-dependencies",
+          "backend",
+          "railway",
+          "docker",
+          "frontend",
+          "instagram",
+          "site-crawler-smoke"
+        ]
+      },
+      "public_images_verified": [
+        {
+          "url": "https://latente.cfd/instagram/editorial/promo-nba-20261031-1-3856f3e698ba.jpg",
+          "sha256": "3856f3e698baf632931944f428e623fc069546a850efa80222edf2431abead93",
+          "bytes": 231476,
+          "width": 1080,
+          "height": 1350,
+          "verified_at": "2026-10-31T16:40:44.824003+00:00"
+        },
+        {
+          "url": "https://latente.cfd/instagram/editorial/promo-nba-20261031-2-aebdc99d2866.jpg",
+          "sha256": "aebdc99d2866f9856a148abbed3ab3a28e5b25eed616eee8c5aee64d216caaed",
+          "bytes": 222942,
+          "width": 1080,
+          "height": 1350,
+          "verified_at": "2026-10-31T16:40:49.051699+00:00"
+        }
       ]
     }
   ],
