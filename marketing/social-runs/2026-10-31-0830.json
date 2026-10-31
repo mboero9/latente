@@ -1,0 +1,1019 @@
+{
+  "checked_at": "2026-10-31T11:34:35.076129+00:00",
+  "local_date": "2026-10-31",
+  "catalog_sources": [
+    "https://latente.cfd/",
+    "https://latente.cfd/partidos-hoy/",
+    "frontend/src/main.tsx",
+    "frontend/src/other-sports.tsx"
+  ],
+  "main_commit": "516af15867cc97b339629c54110c6516dc72e9e6",
+  "active_sports": [
+    "football",
+    "nba",
+    "nfl",
+    "nhl",
+    "mlb",
+    "wnba",
+    "basketball",
+    "f1",
+    "motogp",
+    "tennis",
+    "badminton",
+    "cricket",
+    "golf",
+    "rugby",
+    "mma",
+    "boxing"
+  ],
+  "hidden_navigation": [
+    "handball",
+    "volleyball"
+  ],
+  "football_pagination": {
+    "2026-10-31": {
+      "meta_total": 1584,
+      "rows": 1584,
+      "offsets": [
+        0,
+        300,
+        600,
+        900,
+        1200,
+        1500
+      ],
+      "source": "https://latente.cfd/api/fixtures?date=2026-10-31&tz=America%2FArgentina%2FBuenos_Aires&limit=300&offset=0",
+      "queried_at": [
+        "2026-10-31T11:28:41.852091+00:00",
+        "2026-10-31T11:28:41.906388+00:00",
+        "2026-10-31T11:28:46.682591+00:00",
+        "2026-10-31T11:27:44.815503+00:00",
+        "2026-10-31T11:28:42.101836+00:00",
+        "2026-10-31T11:28:42.126703+00:00"
+      ]
+    },
+    "2026-10-30": {
+      "meta_total": 424,
+      "rows": 424,
+      "offsets": [
+        0,
+        300
+      ],
+      "source": "https://latente.cfd/api/fixtures?date=2026-10-30&tz=America%2FArgentina%2FBuenos_Aires&limit=300&offset=0",
+      "queried_at": [
+        "2026-10-31T11:28:46.650652+00:00",
+        "2026-10-31T11:27:48.277033+00:00"
+      ]
+    }
+  },
+  "api_checks": [
+    {
+      "snapshot": "badminton.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:24.160561+00:00",
+        "updated_at": null,
+        "coverage": true
+      },
+      "available": true,
+      "stale": true,
+      "snapshot_at": "2026-10-24T05:49:00.930969+00:00",
+      "source": "BWF public fan-site feeds",
+      "counts": {
+        "calendar": 30,
+        "upcoming_matches": 0
+      },
+      "states": {}
+    },
+    {
+      "snapshot": "basketball.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:17.425427+00:00",
+        "updated_at": "2026-10-31T09:36:50.202721+00:00",
+        "coverage": true
+      },
+      "counts": {
+        "matches": 1633,
+        "dates_checked": 9
+      },
+      "states": {
+        "Game Finished": 987,
+        "Not Started": 558,
+        "After Over Time": 9,
+        "Game Postponed": 5,
+        "Game Abandoned": 1,
+        "Cancelled": 6,
+        "Quarter 4": 13,
+        "Quarter 2": 20,
+        "Halftime": 12,
+        "Quarter 3": 11,
+        "Game Awarded": 1,
+        "Quarter 1": 4,
+        "Game Cancelled": 1,
+        "Half Time": 2,
+        "Break Time": 3
+      }
+    },
+    {
+      "snapshot": "boxing-combat.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:27.116023+00:00",
+        "updated_at": null,
+        "source": "official_rankings_snapshot_espn_calendar"
+      },
+      "counts": {
+        "weights": 6,
+        "rankings": 5,
+        "upcoming": 1
+      },
+      "states": {}
+    },
+    {
+      "snapshot": "cricket-calendar.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:20.758798+00:00",
+        "updated_at": null,
+        "coverage": false
+      },
+      "available": false,
+      "source": "CricketData · sin calendario futuro verificado",
+      "message": "Cricket: no hay calendario futuro verificado en el proveedor conectado.",
+      "counts": {
+        "games": 0,
+        "teams": 0,
+        "recent": 0,
+        "live": 0
+      },
+      "states": {}
+    },
+    {
+      "snapshot": "cricket-reference.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:20.758998+00:00",
+        "updated_at": null,
+        "coverage": false
+      },
+      "available": false,
+      "updated_at": "2026-10-31T11:30:20.758740+00:00",
+      "provider": "ESPN (tablas) / CricketData (partidos, si hay clave)",
+      "message": "No hay tabla verificada disponible para esta competición. Los partidos requieren CRICKETDATA_API_KEY.",
+      "counts": {
+        "rows": 0,
+        "matches": 0
+      },
+      "states": {}
+    },
+    {
+      "snapshot": "f1-live.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:19.023126+00:00",
+        "updated_at": null,
+        "source": "f1_timing_and_metered_starting_grid"
+      },
+      "configured": true,
+      "provider": "API-Sports Formula 1",
+      "reason_code": "no_live_session",
+      "counts": {
+        "drivers": 0
+      },
+      "states": {}
+    },
+    {
+      "snapshot": "f1-reference.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:20.560670+00:00",
+        "updated_at": null,
+        "coverage": true
+      },
+      "available": true,
+      "updated_at": "2026-10-31T11:30:20.214886+00:00",
+      "provider": "Jolpica / Ergast",
+      "counts": {
+        "drivers": 23,
+        "constructors": 11
+      },
+      "states": {}
+    },
+    {
+      "snapshot": "mlb-calendar.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:15.224729+00:00",
+        "updated_at": null,
+        "coverage": false
+      },
+      "available": false,
+      "updated_at": "2026-10-31T11:30:15.224672+00:00",
+      "provider": "ESPN",
+      "message": "ESPN no informa próximos encuentros para las fechas consultadas.",
+      "partial": true,
+      "counts": {
+        "games": 0,
+        "recent": 0
+      },
+      "states": {}
+    },
+    {
+      "snapshot": "mlb-scoreboard.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:15.356080+00:00",
+        "updated_at": null,
+        "coverage": false
+      },
+      "available": false,
+      "updated_at": "2026-10-31T11:30:15.356038+00:00",
+      "provider": "ESPN",
+      "message": "ESPN no entregó encuentros verificables en los días consultados.",
+      "partial": false,
+      "counts": {
+        "games": 0
+      },
+      "states": {}
+    },
+    {
+      "snapshot": "mma-combat.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:24.065161+00:00",
+        "updated_at": null,
+        "source": "official_rankings_snapshot_espn_calendar"
+      },
+      "counts": {
+        "weights": 6,
+        "rankings": 5,
+        "upcoming": 5
+      },
+      "states": {}
+    },
+    {
+      "snapshot": "motogp.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:20.214806+00:00",
+        "updated_at": null,
+        "coverage": true
+      },
+      "available": true,
+      "stale": false,
+      "updated_at": "2026-10-31T11:30:19.999737+00:00",
+      "provider": "MotoGP official results API",
+      "partial": false,
+      "counts": {
+        "drivers": 32,
+        "calendar": 22,
+        "upcoming": 4
+      },
+      "states": {}
+    },
+    {
+      "snapshot": "nba-calendar.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:11.423384+00:00",
+        "updated_at": null,
+        "coverage": true
+      },
+      "available": true,
+      "updated_at": "2026-10-31T11:30:11.422860+00:00",
+      "provider": "ESPN",
+      "message": null,
+      "partial": true,
+      "counts": {
+        "games": 29,
+        "recent": 0
+      },
+      "states": {
+        "pre": 29
+      }
+    },
+    {
+      "snapshot": "nba-scoreboard.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:11.837009+00:00",
+        "updated_at": null,
+        "coverage": true
+      },
+      "available": true,
+      "updated_at": "2026-10-31T11:30:11.836552+00:00",
+      "provider": "ESPN",
+      "message": null,
+      "partial": false,
+      "counts": {
+        "games": 21
+      },
+      "states": {
+        "post": 10,
+        "pre": 11
+      }
+    },
+    {
+      "snapshot": "nfl-calendar.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:12.874177+00:00",
+        "updated_at": null,
+        "coverage": true
+      },
+      "available": true,
+      "updated_at": "2026-10-31T11:30:12.874090+00:00",
+      "provider": "ESPN",
+      "message": null,
+      "partial": true,
+      "counts": {
+        "games": 12,
+        "recent": 0
+      },
+      "states": {
+        "pre": 12
+      }
+    },
+    {
+      "snapshot": "nfl-scoreboard.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:11.639873+00:00",
+        "updated_at": null,
+        "coverage": true
+      },
+      "available": true,
+      "updated_at": "2026-10-31T11:30:11.638941+00:00",
+      "provider": "ESPN",
+      "message": null,
+      "partial": false,
+      "counts": {
+        "games": 14
+      },
+      "states": {
+        "post": 1,
+        "pre": 13
+      }
+    },
+    {
+      "snapshot": "nhl-calendar.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:16.138062+00:00",
+        "updated_at": null,
+        "coverage": true
+      },
+      "available": true,
+      "updated_at": "2026-10-31T11:30:16.136531+00:00",
+      "provider": "ESPN",
+      "message": null,
+      "partial": true,
+      "counts": {
+        "games": 30,
+        "recent": 0
+      },
+      "states": {
+        "pre": 30
+      }
+    },
+    {
+      "snapshot": "nhl-scoreboard.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:15.540341+00:00",
+        "updated_at": null,
+        "coverage": true
+      },
+      "available": true,
+      "updated_at": "2026-10-31T11:30:15.539603+00:00",
+      "provider": "ESPN",
+      "message": null,
+      "partial": false,
+      "counts": {
+        "games": 18
+      },
+      "states": {
+        "post": 3,
+        "pre": 15
+      }
+    },
+    {
+      "snapshot": "rugby-catalog.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:24.127687+00:00",
+        "updated_at": null
+      }
+    },
+    {
+      "snapshot": "rugby-premiership.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:31:31.502597+00:00",
+        "updated_at": null,
+        "coverage": true
+      },
+      "available": true,
+      "configured": true,
+      "updated_at": "2026-10-30T21:41:01.759927+00:00",
+      "provider": "ESPN + TheSportsDB",
+      "message": null,
+      "counts": {
+        "seasons": 19,
+        "games": 16,
+        "official": 10,
+        "verified_clubs": 10,
+        "published_schedule": 0,
+        "statistics": 2
+      },
+      "states": {
+        "FT": 15,
+        "post": 1
+      }
+    },
+    {
+      "snapshot": "rugby-super-rugby-americas.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:31:36.654617+00:00",
+        "updated_at": null,
+        "coverage": false
+      },
+      "available": false,
+      "configured": true,
+      "updated_at": null,
+      "provider": "API-Rugby / ESPN / rugbyAPI.com",
+      "message": "Sin partidos o clasificaciones verificadas en las fuentes disponibles para esta temporada. Consultá el calendario de la organización.",
+      "counts": {
+        "seasons": 1,
+        "games": 0,
+        "official": 0,
+        "verified_clubs": 8,
+        "published_schedule": 0,
+        "statistics": 0
+      },
+      "states": {}
+    },
+    {
+      "snapshot": "rugby-top-14.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:31:31.524128+00:00",
+        "updated_at": null,
+        "coverage": true
+      },
+      "available": true,
+      "configured": true,
+      "updated_at": "2026-10-31T06:42:32.683646+00:00",
+      "provider": "ESPN + TheSportsDB",
+      "message": null,
+      "counts": {
+        "seasons": 17,
+        "games": 20,
+        "official": 0,
+        "verified_clubs": 14,
+        "published_schedule": 0,
+        "statistics": 2
+      },
+      "states": {
+        "FT": 15,
+        "pre": 5
+      }
+    },
+    {
+      "snapshot": "rugby-urba.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:31:31.526219+00:00",
+        "updated_at": null,
+        "coverage": true
+      },
+      "available": true,
+      "configured": true,
+      "updated_at": "2026-10-31T06:52:45.931665+00:00",
+      "provider": "ESPN",
+      "message": null,
+      "counts": {
+        "seasons": 6,
+        "games": 1,
+        "official": 0,
+        "verified_clubs": 14,
+        "published_schedule": 0,
+        "statistics": 2
+      },
+      "states": {
+        "post": 1
+      }
+    },
+    {
+      "snapshot": "rugby-urc.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:31:36.717320+00:00",
+        "updated_at": null,
+        "coverage": true
+      },
+      "available": true,
+      "configured": true,
+      "updated_at": "2026-10-30T22:11:59.994774+00:00",
+      "provider": "ESPN + TheSportsDB",
+      "message": null,
+      "counts": {
+        "seasons": 18,
+        "games": 17,
+        "official": 16,
+        "verified_clubs": 0,
+        "published_schedule": 0,
+        "statistics": 4
+      },
+      "states": {
+        "FT": 15,
+        "post": 2
+      }
+    },
+    {
+      "snapshot": "wnba-calendar.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:18.033567+00:00",
+        "updated_at": null,
+        "coverage": true
+      },
+      "available": true,
+      "updated_at": "2026-10-31T11:30:18.033524+00:00",
+      "provider": "ESPN",
+      "message": null,
+      "partial": true,
+      "counts": {
+        "games": 1,
+        "recent": 0
+      },
+      "states": {
+        "pre": 1
+      }
+    },
+    {
+      "snapshot": "wnba-scoreboard.json",
+      "meta": {
+        "mode": "api",
+        "provider": "API-Football",
+        "fetched_at": "2026-10-31T11:30:17.558997+00:00",
+        "updated_at": null,
+        "coverage": true
+      },
+      "available": true,
+      "updated_at": "2026-10-31T11:30:17.558923+00:00",
+      "provider": "ESPN",
+      "message": null,
+      "partial": false,
+      "counts": {
+        "games": 1
+      },
+      "states": {
+        "pre": 1
+      }
+    }
+  ],
+  "static_calendar_checks": {
+    "tennis": {
+      "source": "frontend/src/individual-sports-data.ts",
+      "checked_at_in_source": "2026-10-19",
+      "official_calendar": "https://www.atptour.com/en/tournaments/",
+      "official_check": "403 Forbidden",
+      "eligible_for_promotion": false
+    },
+    "golf": {
+      "source": "frontend/src/individual-sports-data.ts",
+      "checked_at_in_source": "2026-10-19",
+      "official_calendar": "https://www.pgatour.com/schedule",
+      "official_check": "403 Forbidden",
+      "eligible_for_promotion": false
+    }
+  },
+  "coverage_gaps": [
+    "Cricket: no future calendar returned",
+    "Badminton: stale snapshot dated 2026-10-24",
+    "Tennis and golf: frontend editorial snapshots, no live API call in deployed page; official calendar lookup blocked",
+    "MMA and boxing generic overview routes returned 404; combat overview succeeded",
+    "Rugby: several provider club logos are national flags; not used for promotion",
+    "MLB: no matches returned; not treated as a service failure"
+  ],
+  "argentina_finals": {
+    "verified_ids": [
+      1493218,
+      1493219,
+      1493224,
+      1493225
+    ],
+    "already_published_ids": [
+      1493218,
+      1493219,
+      1493224
+    ],
+    "new_ids": [
+      1493225
+    ]
+  },
+  "promotion_selection": {
+    "seed_text": "latente:promocion:2026-10-31T08:30-03:00",
+    "draw": 5.71891622885035,
+    "pool": [
+      {
+        "category": "argentina",
+        "weight": 10.2,
+        "count": 3
+      },
+      {
+        "category": "europa",
+        "weight": 10,
+        "count": 5
+      },
+      {
+        "category": "nba",
+        "weight": 5.1,
+        "count": 7
+      },
+      {
+        "category": "nfl",
+        "weight": 5,
+        "count": 12
+      },
+      {
+        "category": "nhl",
+        "weight": 4,
+        "count": 10
+      }
+    ],
+    "selected": {
+      "category": "argentina",
+      "weight": 10.2,
+      "count": 3,
+      "source": "fixtures",
+      "rows": [
+        {
+          "id": 1493216,
+          "league_id": 128,
+          "season": 2026,
+          "round": "Clausura - 15",
+          "kickoff": "2026-10-31T20:00:00+00:00",
+          "home_id": 476,
+          "away_id": 456,
+          "status": "NS",
+          "elapsed": null,
+          "extra": null,
+          "home_goals": null,
+          "away_goals": null,
+          "venue": "Estadio Guillermo Laza",
+          "referee": "Dario Herrera",
+          "score": {
+            "halftime": {
+              "home": null,
+              "away": null
+            },
+            "fulltime": {
+              "home": null,
+              "away": null
+            },
+            "extratime": {
+              "home": null,
+              "away": null
+            },
+            "penalty": {
+              "home": null,
+              "away": null
+            }
+          },
+          "updated_at": "2026-10-31T11:17:41.017514+00:00",
+          "aggregate": null,
+          "home": {
+            "id": 476,
+            "name": "Deportivo Riestra",
+            "code": "RIE",
+            "country": "Argentina",
+            "founded": 1931,
+            "venue": "Estadio Guillermo Laza",
+            "city": "Capital Federal, Ciudad de Buenos Aires",
+            "capacity": 3000
+          },
+          "away": {
+            "id": 456,
+            "name": "Talleres Cordoba",
+            "code": "TAL",
+            "country": "Argentina",
+            "founded": 1913,
+            "venue": "Estadio Mario Alberto Kempes",
+            "city": "Ciudad de Córdoba, Provincia de Córdoba",
+            "capacity": 57503
+          },
+          "league": {
+            "id": 128,
+            "name": "Liga Profesional Argentina",
+            "country": "Argentina",
+            "kind": "League",
+            "season": 2026,
+            "seasons": [
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025,
+              2026
+            ],
+            "coverage": {
+              "fixtures": {
+                "events": true,
+                "lineups": true,
+                "statistics_fixtures": true,
+                "statistics_players": true
+              },
+              "standings": true,
+              "players": true,
+              "top_scorers": true,
+              "top_assists": true,
+              "top_cards": true,
+              "injuries": false,
+              "predictions": true,
+              "odds": true
+            },
+            "updated_at": "2026-10-31T02:48:15.345715+00:00"
+          },
+          "stale": false,
+          "resolution": {
+            "status": "NS",
+            "completed": false,
+            "regulation_score": null,
+            "final_game_score": null,
+            "extra_time_score": null,
+            "shootout_score": null,
+            "winner_id": null,
+            "decision_method": "pending",
+            "advancement_confirmed": false,
+            "points_awarded": null,
+            "model": "official",
+            "points_are_official": false,
+            "standings_effect": "unconfirmed",
+            "note": "Resultado y definición separados. Solo posiciones del proveedor son oficiales."
+          }
+        },
+        {
+          "id": 1493226,
+          "league_id": 128,
+          "season": 2026,
+          "round": "Clausura - 15",
+          "kickoff": "2026-10-31T22:15:00+00:00",
+          "home_id": 438,
+          "away_id": 460,
+          "status": "NS",
+          "elapsed": null,
+          "extra": null,
+          "home_goals": null,
+          "away_goals": null,
+          "venue": "Jose Amalfitani",
+          "referee": "Facundo Tello",
+          "score": {
+            "halftime": {
+              "home": null,
+              "away": null
+            },
+            "fulltime": {
+              "home": null,
+              "away": null
+            },
+            "extratime": {
+              "home": null,
+              "away": null
+            },
+            "penalty": {
+              "home": null,
+              "away": null
+            }
+          },
+          "updated_at": "2026-10-31T11:17:43.661497+00:00",
+          "aggregate": null,
+          "home": {
+            "id": 438,
+            "name": "Velez Sarsfield",
+            "code": "VEL",
+            "country": "Argentina",
+            "founded": 1910,
+            "venue": "Estadio José Amalfitani",
+            "city": "Capital Federal, Ciudad de Buenos Aires",
+            "capacity": 49747
+          },
+          "away": {
+            "id": 460,
+            "name": "San Lorenzo",
+            "code": "LOR",
+            "country": "Argentina",
+            "founded": 1908,
+            "venue": "Estadio Pedro Bidegaín",
+            "city": "Capital Federal, Ciudad de Buenos Aires",
+            "capacity": 43494
+          },
+          "league": {
+            "id": 128,
+            "name": "Liga Profesional Argentina",
+            "country": "Argentina",
+            "kind": "League",
+            "season": 2026,
+            "seasons": [
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025,
+              2026
+            ],
+            "coverage": {
+              "fixtures": {
+                "events": true,
+                "lineups": true,
+                "statistics_fixtures": true,
+                "statistics_players": true
+              },
+              "standings": true,
+              "players": true,
+              "top_scorers": true,
+              "top_assists": true,
+              "top_cards": true,
+              "injuries": false,
+              "predictions": true,
+              "odds": true
+            },
+            "updated_at": "2026-10-31T02:48:15.345715+00:00"
+          },
+          "stale": false,
+          "resolution": {
+            "status": "NS",
+            "completed": false,
+            "regulation_score": null,
+            "final_game_score": null,
+            "extra_time_score": null,
+            "shootout_score": null,
+            "winner_id": null,
+            "decision_method": "pending",
+            "advancement_confirmed": false,
+            "points_awarded": null,
+            "model": "official",
+            "points_are_official": false,
+            "standings_effect": "unconfirmed",
+            "note": "Resultado y definición separados. Solo posiciones del proveedor son oficiales."
+          }
+        },
+        {
+          "id": 1493217,
+          "league_id": 128,
+          "season": 2026,
+          "round": "Clausura - 15",
+          "kickoff": "2026-11-01T00:30:00+00:00",
+          "home_id": 450,
+          "away_id": 478,
+          "status": "NS",
+          "elapsed": null,
+          "extra": null,
+          "home_goals": null,
+          "away_goals": null,
+          "venue": "Estadio Jorge Luis Hirschi",
+          "referee": "Hernan Mastrangelo",
+          "score": {
+            "halftime": {
+              "home": null,
+              "away": null
+            },
+            "fulltime": {
+              "home": null,
+              "away": null
+            },
+            "extratime": {
+              "home": null,
+              "away": null
+            },
+            "penalty": {
+              "home": null,
+              "away": null
+            }
+          },
+          "updated_at": "2026-10-31T11:17:44.458414+00:00",
+          "aggregate": null,
+          "home": {
+            "id": 450,
+            "name": "Estudiantes L.P.",
+            "code": "EST",
+            "country": "Argentina",
+            "founded": 1905,
+            "venue": "Estadio Único Diego Armando Maradona",
+            "city": "La Plata, Provincia de Buenos Aires",
+            "capacity": 53000
+          },
+          "away": {
+            "id": 478,
+            "name": "Instituto Cordoba",
+            "code": "INS",
+            "country": "Argentina",
+            "founded": 1918,
+            "venue": "Estadio Juan Domingo Perón",
+            "city": "Ciudad de Córdoba, Provincia de Córdoba",
+            "capacity": 26535
+          },
+          "league": {
+            "id": 128,
+            "name": "Liga Profesional Argentina",
+            "country": "Argentina",
+            "kind": "League",
+            "season": 2026,
+            "seasons": [
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025,
+              2026
+            ],
+            "coverage": {
+              "fixtures": {
+                "events": true,
+                "lineups": true,
+                "statistics_fixtures": true,
+                "statistics_players": true
+              },
+              "standings": true,
+              "players": true,
+              "top_scorers": true,
+              "top_assists": true,
+              "top_cards": true,
+              "injuries": false,
+              "predictions": true,
+              "odds": true
+            },
+            "updated_at": "2026-10-31T02:48:15.345715+00:00"
+          },
+          "stale": false,
+          "resolution": {
+            "status": "NS",
+            "completed": false,
+            "regulation_score": null,
+            "final_game_score": null,
+            "extra_time_score": null,
+            "shootout_score": null,
+            "winner_id": null,
+            "decision_method": "pending",
+            "advancement_confirmed": false,
+            "points_awarded": null,
+            "model": "official",
+            "points_are_official": false,
+            "standings_effect": "unconfirmed",
+            "note": "Resultado y definición separados. Solo posiciones del proveedor son oficiales."
+          }
+        }
+      ]
+    }
+  },
+  "model_preference": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "max",
+    "executor_verified": false
+  }
+}
