@@ -200,7 +200,7 @@ def mexico_qualifying(now=None, fetch=None, reserve=None):
                 if (race_id is None or race.get("season") != 2026
                         or race_at is None or race_at.date().isoformat() not in
                         {"2026-10-31", "2026-11-01"}
-                        or not any(word in event_name.lower() for word in ("mexico", "méxico"))):
+                        or not any(word in event_name.lower() for word in ("mexic", "méxic"))):
                     continue
                 qualifying[STAGES[race["type"]]] = race
             if not qualifying:
@@ -224,7 +224,7 @@ def mexico_qualifying(now=None, fetch=None, reserve=None):
                 weekend = published.get("weekend") or {}
                 grid = published.get("completed") or {}
                 candidates = grid.get("rows") or []
-                if (grid.get("grid") and "mexico" in str(weekend.get("event") or "").lower()
+                if (grid.get("grid") and any(word in str(weekend.get("event") or "").lower() for word in ("mexic", "méxic"))
                         and len(candidates) == 22
                         and {r.get("rank") for r in candidates} == set(range(1, 23))):
                     grid_rows = candidates
