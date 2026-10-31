@@ -332,7 +332,7 @@
       "event_key": "nba:401909278:boston-chicago:final:2026-10-30",
       "kind": "news",
       "slot": "2026-10-31:12:30:news",
-      "status": "published_pending_permalink",
+      "status": "published",
       "reserved_at": "2026-10-31T16:34:47.896Z",
       "account": "latente.cfd",
       "caption": "🏀 PRITCHARD ENCIENDE A BOSTON\n\nBoston Celtics venció 125–111 a Chicago Bulls este viernes 30 de octubre en el TD Garden, en el debut de ambos equipos por el Grupo C del Este de la NBA Cup 2026.\n\nPayton Pritchard fue el goleador del encuentro con 30 puntos desde el banco. Jayson Tatum acompañó con 26, siete rebotes y siete asistencias. Boston construyó la ventaja desde el arranque: ganó el primer cuarto 44–25 y se fue al descanso 78–49.\n\nEl triunfo le dio a los Celtics su cuarta victoria consecutiva y un comienzo ganador en la fase de grupos de la Copa. Caleb Wilson terminó como máximo anotador de Chicago con 23 puntos.\n\n¿Hasta dónde puede llegar Boston en esta NBA Cup? 👇 Guardá la noticia y seguí los partidos y resultados en https://latente.cfd/#/sport/nba\n\nFuente primaria: Boston Celtics / NBA.com, 30/10/2026.\nhttps://www.nba.com/celtics/news/game-recap-keys-20261030-chibos\n\nImagen: ilustración editorial original generada con IA; no es una fotografía del partido.\n\n#NBA #NBACup #Celtics #Latente #LatenteContenidoPRITCHARD20261030",
@@ -375,7 +375,11 @@
       ],
       "attempted_at": "2026-10-31T16:41:19.058Z",
       "media_id": "18118405585794064",
-      "send_confirmed_at": "2026-10-31T16:41:53.277Z"
+      "send_confirmed_at": "2026-10-31T16:41:53.277Z",
+      "permalink": "https://www.instagram.com/p/DfKnCQPgt9R/",
+      "published_at": "2026-10-31T16:41:38+0000",
+      "verified_at": "2026-10-31T16:42:07.784Z",
+      "confirmation_data_fetched_at": "2026-10-31T16:41:55"
     },
     {
       "id": "agenda-nba-20261031",
@@ -383,7 +387,7 @@
       "kind": "promotion",
       "content_type": "preview",
       "slot": "2026-10-31:12:30:promotion",
-      "status": "reserved",
+      "status": "sending",
       "reserved_at": "2026-10-31T16:34:47.896Z",
       "account": "latente.cfd",
       "dedup_scope": "preview_only",
@@ -445,7 +449,8 @@
           "height": 1350,
           "verified_at": "2026-10-31T16:40:49.051699+00:00"
         }
-      ]
+      ],
+      "attempted_at": "2026-10-31T16:42:07.785Z"
     }
   ],
   "reviews": [
