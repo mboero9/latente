@@ -7,11 +7,13 @@ licencias pagas, publicidad paga ni mensajes a titulares de derechos.
 
 ## Operación
 
-Se utiliza la conexión existente de Windsor.ai y una tarea de ChatGPT con cuatro
-ejecuciones diarias, hora America/Buenos_Aires:
+Se utiliza la conexión existente de Windsor.ai y una única tarea de ChatGPT con
+revisión de resultados cada hora al minuto 30, hora America/Buenos_Aires.
+En las siguientes franjas se agrega el contenido editorial:
 
 - 12:30 y 18:30: una noticia deportiva por ejecución.
-- 20:30: búsqueda y, solo si hay derechos comprobados, un reel de Messi.
+- 20:30: búsqueda y, solo si hay derechos comprobados, un reel de Messi,
+  Maradona, Cristiano Ronaldo, Ronaldo Nazário, Ronaldinho u otras figuras.
 - 21:30: un meme original o con permiso verificado.
 
 Los horarios son disparadores de trabajo: la verificación, CI y el despliegue
@@ -169,3 +171,47 @@ La generación de imágenes utiliza su herramienta especializada.
 
 La imagen adjunta de referencia no estuvo disponible en el mensaje recibido;
 no se afirma que se haya visto o reproducido una referencia ausente.
+
+## Resultados automáticos de Argentina — actualización 30/10/2026
+
+Tarea activa: 6ae5144608288191a98f57606e069181, «Latente: resultados y publicaciones».
+Revisar resultados en TODAS las ejecuciones, independientemente del sorteo de
+noticias o del permiso de un reel. El titular autorizó búsqueda, generación,
+despliegue y publicación automática en @latente.cfd, sin confirmaciones repetidas.
+
+Consultar /api/fixtures?date=AAAA-MM-DD&tz=America%2FArgentina%2FBuenos_Aires&limit=300&offset=0
+en https://latente.cfd. Paginar según meta.total o filtrar por league_id vigente
+(Liga Profesional=128); no truncar a los primeros 300. Revisar día local actual
+y anterior para finales nocturnos. Solo datos meta.mode=api, no stale, estado
+FT/AET/PEN confirmado, marcador entero y timestamps válidos; kickoff dentro de
+30 horas, datos actualizados en las últimas 2 horas. Separar tandas de penales.
+Un partido a los 90 minutos o en 2H NO es final.
+
+Agrupar todos los finales nuevos argentinos en un resumen/carrusel por revisión;
+si se supera la capacidad, guardar pendientes. Registrar fixture_ids y las claves
+fixture:<id> individuales, para no volver a publicar un partido ya incluido en
+un resumen. Comparar Instagram, marcadores #LatentePartido<ID> y el registro.
+Resolver sending/uncertain antes de repetir. Verificar consulta reciente de
+Instagram; las filas históricas pueden conservar un data_fetched_at anterior.
+
+Render preciso de resultados: frontend/scripts/result_cards.py (Pillow), con
+marca exacta, fecha, torneo, equipos y marcador. Una a cuatro filas por JPEG;
+paginar más partidos y revisar visualmente. No generar cifras con IA. Esta es
+una excepción específica para las tablas; las noticias conservan su acabado
+editorial elaborado. Publicar recursos mediante PR, CI y despliegue verificado.
+Ejemplo:
+
+```sh
+python frontend/scripts/result_cards.py --snapshot /tmp/fixtures.json --date AAAA-MM-DD --logo frontend/public/latente-logo-3d.png --output /tmp/resultados.jpg
+```
+
+El workflow legado instagram-publicaciones.yml queda exclusivamente manual;
+el único programador de publicaciones es la tarea anterior con Windsor.ai.
+No habilitar otro proceso paralelo. Si hay resultados nuevos sin publicar,
+informar el bloqueo concreto y conservarlos para la próxima ejecución, sin
+silenciarlo como no_update. Confirmar cada éxito con permalink real.
+
+Selección editorial: deportes activos de Latente, rotación aleatoria ponderada
+priorizando Argentina, ligas principales de Europa, copas europeas, copas de
+América, NBA, NFL, NHL, tenis, MotoGP y cricket; después otros deportes activos.
+Los resultados argentinos quedan fuera de ese azar.

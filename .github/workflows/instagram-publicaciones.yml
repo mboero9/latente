@@ -1,8 +1,7 @@
 name: Latente → Instagram (resultados)
 on:
-  schedule:
-    # 02:20 UTC = 23:20 en Argentina (día anterior).
-    - cron: "20 2 * * *"
+  # Automatic results are handled by the single ChatGPT/Windsor task.
+  # Keep this legacy publisher manual to avoid independent scheduled sends.
   workflow_dispatch:
     inputs:
       publish:
@@ -33,6 +32,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      - name: Instalar dependencias de las placas
+        run: python -m pip install "Pillow==12.0.0"
       - name: Probar reglas sin acceder a Instagram
         run: python -m unittest discover -s scripts/tests -p 'test_*.py' -v
       - name: Simulación manual sin publicar
