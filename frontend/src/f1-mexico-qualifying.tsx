@@ -23,7 +23,7 @@ const labels = {
     source:"Fuente",updated:"Actualizado",viewAll:"Ver los 22 puestos",less:"Mostrar menos",
     provisional:"Orden de clasificación provisional. La grilla de carrera puede cambiar por sanciones.",
     complete:"Orden de clasificación final; la grilla de carrera sigue sujeta a sanciones.",
-    q:"Sesión",official:"Resultados oficiales",time:"Mejor vuelta"},
+    q:"Sesión",official:"Resultados oficiales",time:"Mejor vuelta",grid:"PARRILLA PUBLICADA",gridNotice:"Parrilla publicada por el proveedor; las sanciones pueden modificarla."},
   en: {heading:"Mexico 2026",qualifying:"Qualifying & starting order",waiting:"Awaiting provider-verified timing.",
     live:"PROVISIONAL TIMES",finished:"COMPLETE QUALIFYING",pending:"QUALIFYING IN PROGRESS",
     missing:"The provider has not published every position and time yet.",
@@ -31,7 +31,7 @@ const labels = {
     source:"Source",updated:"Updated",viewAll:"Show all 22",less:"Show fewer",
     provisional:"Provisional qualifying order. Race grid may change due to penalties.",
     complete:"Final qualifying order; race grid remains subject to penalties.",
-    q:"Session",official:"Official results",time:"Best lap"},
+    q:"Session",official:"Official results",time:"Best lap",grid:"GRID PUBLISHED",gridNotice:"Provider-published grid; penalties may still change it."},
   pt: {heading:"México 2026",qualifying:"Classificação de largada",waiting:"Aguardando tempos verificados.",
     live:"TEMPOS PROVISÓRIOS",finished:"CLASSIFICAÇÃO COMPLETA",pending:"CLASSIFICAÇÃO EM ANDAMENTO",
     missing:"O fornecedor ainda não publicou todas as posições e tempos.",
@@ -39,7 +39,7 @@ const labels = {
     source:"Fonte",updated:"Atualizado",viewAll:"Ver os 22",less:"Mostrar menos",
     provisional:"Ordem provisória. O grid pode mudar por penalidades.",
     complete:"Ordem final da classificação; o grid pode mudar por penalidades.",
-    q:"Sessão",official:"Resultados oficiais",time:"Melhor volta"},
+    q:"Sessão",official:"Resultados oficiais",time:"Melhor volta",grid:"GRID PUBLICADO",gridNotice:"Grid publicado pelo fornecedor; penalidades podem alterá-lo."},
 };
 const locale = () => uiLocale().startsWith("pt")?"pt":uiLocale().startsWith("en")?"en":"es";
 const stamp = (raw:string|null) => {
@@ -59,9 +59,10 @@ export function F1MexicoQualifying() {
   if (now < Date.parse("2026-10-31T20:30:00Z") ||
       now > Date.parse("2026-11-02T03:00:00Z")) return null;
   const rows = (data?.rows||[]).filter(r=>r.rank>=1&&r.rank<=22);
-  const shown = expanded?rows:rows.slice(0,10);
-  const top = rows.slice(0,3);
-  const state = data?.final?t.finished:data?.available?t.live:t.pending;
+  const ordered = data?.grid_confirmed?[...rows].sort((a,b)=>(a.grid_rank??99)-(b.grid_rank??99)):rows;
+  const shown = expanded?ordered:ordered.slice(0,10);
+  const top = ordered.slice(0,3);
+  const state = data?.grid_confirmed?t.grid:data?.final?t.finished:data?.available?t.live:t.pending;
   const missing = ["plan_required","missing_key","quota_exhausted","authentication_failed"].includes(data?.reason_code||"");
   const info = data?.stale ? t.missing : data?.available?t.missing:missing?t.noFeed:t.waiting;
   return <section class="f1-mexico-qualifying panel" aria-label="F1 México 2026 clasificación" id="f1-mexico-qualifying">
@@ -83,7 +84,7 @@ export function F1MexicoQualifying() {
     </div>
     {top.length>=3&&<div class="f1-mexico-podium" aria-label="Tres mejores de la clasificación">
       {top.map((r,i)=><div class="f1-mexico-podium-place" key={r.driver}>
-        <span class="f1-mexico-podium-rank">P{i+1}</span>
+        <span class="f1-mexico-podium-rank">P{data?.grid_confirmed?(r.grid_rank??r.rank):i+1}</span>
         <F1TeamLogo name={r.team}/>
         <strong data-no-translate>{r.driver.split(" ").slice(-1)[0]}</strong>
         <small>{r.best||"—"}</small>
@@ -96,7 +97,7 @@ export function F1MexicoQualifying() {
         <span role="columnheader">{t.time}</span>
       </div>
       {shown.map(r=><div class={"f1-mexico-row"+(r.rank<=3?" f1-mexico-row--podium":"")} role="row" key={r.rank+"-"+r.driver}>
-        <span role="cell" class="f1-mexico-position">{r.rank}</span>
+        <span role="cell" class="f1-mexico-position">{data?.grid_confirmed?(r.grid_rank??r.rank):r.rank}</span>
         <div role="cell" class="f1-mexico-driver">
           <div class="f1-mexico-driver-title"><strong data-no-translate>{r.driver}</strong><small>#{r.number??"—"}</small></div>
           <div class="f1-mexico-team"><F1TeamLogo name={r.team}/><span data-no-translate>{r.team||"F1"}</span></div>
@@ -107,7 +108,7 @@ export function F1MexicoQualifying() {
     </div>:<div class="f1-mexico-awaiting" role="status"><span>🏁</span><p>{error||info}{loading?" · …":""}</p></div>}
     {rows.length>10&&<button type="button" class="f1-mexico-more" aria-expanded={expanded}
       onClick={()=>setExpanded(!expanded)}>{expanded?t.less:`${t.viewAll} (${rows.length}/22)`}</button>}
-    <p class="f1-mexico-disclaimer">{data?.final?t.complete:t.provisional}
+    <p class="f1-mexico-disclaimer">{data?.grid_confirmed?t.gridNotice:data?.final?t.complete:t.provisional}
       {rows.length>0&&rows.length<22&&" "+t.missing}</p>
     <div class="f1-mexico-foot">
       <span>{t.updated}: {stamp(data?.updated_at||null)||"—"} ARG</span>
