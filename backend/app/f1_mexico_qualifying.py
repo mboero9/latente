@@ -214,15 +214,30 @@ def mexico_qualifying(now=None, fetch=None, reserve=None):
                 if not isinstance(raw, list):
                     continue
                 stages[stage] = _normalize(raw, race["id"])
-            rows = assemble(stages)
             q3_finished = bool(qualifying.get("q3") and _finished(qualifying["q3"].get("status")))
+            # After Q3, prefer the separately published race grid once all 22
+            # grid positions are actually available from the existing provider.
+            grid_rows = []
+            if q3_finished and fetch is None:
+                from .f1_race_grid import current_race_grid
+                published = current_race_grid(now=now)
+                weekend = published.get("weekend") or {}
+                grid = published.get("completed") or {}
+                candidates = grid.get("rows") or []
+                if (grid.get("grid") and "mexico" in str(weekend.get("event") or "").lower()
+                        and len(candidates) == 22
+                        and {r.get("rank") for r in candidates} == set(range(1, 23))):
+                    grid_rows = candidates
+            rows = assemble(stages, grid=grid_rows)
             complete = q3_finished and len(rows) == 22 and all(stages.get(s) for s in ("q1", "q2", "q3"))
+            grid_confirmed = bool(grid_rows and sum(r["grid_rank"] is not None for r in rows) == 22)
             live_stage = next((stage for stage in ("q3", "q2", "q1")
                                if qualifying.get(stage, {}).get("status") == "Live"), None)
             stage = live_stage or ("q3" if stages.get("q3") else "q2" if stages.get("q2") else "q1")
             snapshot.update({
                 "available": bool(rows), "rows": rows, "stage": stage,
-                "final": complete, "updated_at": now.isoformat(),
+                "final": complete, "grid_confirmed": grid_confirmed,
+                "updated_at": now.isoformat(),
                 "reason_code": None if rows else "awaiting_rankings",
             })
             ttl = 1800 if complete else 240
