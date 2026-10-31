@@ -1,0 +1,487 @@
+{
+  "data": [
+    {
+      "id": 1493218,
+      "league_id": 128,
+      "season": 2026,
+      "round": "Clausura - 15",
+      "kickoff": "2026-10-30T22:00:00+00:00",
+      "home_id": 2424,
+      "away_id": 434,
+      "status": "FT",
+      "elapsed": 90,
+      "extra": null,
+      "home_goals": 1,
+      "away_goals": 2,
+      "venue": "Antonio Candini",
+      "referee": "Juan Pablo Loustau",
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 2
+        },
+        "fulltime": {
+          "home": 1,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      },
+      "updated_at": "2026-10-31T02:11:59.839339+00:00",
+      "aggregate": null,
+      "home": {
+        "id": 2424,
+        "name": "Estudiantes de Rio Cuarto",
+        "code": null,
+        "country": "Argentina",
+        "founded": 1912,
+        "venue": "Estadio Ciudad de Río Cuarto",
+        "city": "Ciudad de Río Cuarto, Provincia de Córdoba",
+        "capacity": 9000
+      },
+      "away": {
+        "id": 434,
+        "name": "Gimnasia L.P.",
+        "code": "GIM",
+        "country": "Argentina",
+        "founded": 1887,
+        "venue": "Estadio Juan Carmelo Zerillo",
+        "city": "La Plata, Provincia de Buenos Aires",
+        "capacity": 24544
+      },
+      "league": {
+        "id": 128,
+        "name": "Liga Profesional Argentina",
+        "country": "Argentina",
+        "kind": "League",
+        "season": 2026,
+        "seasons": [
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "coverage": {
+          "fixtures": {
+            "events": true,
+            "lineups": true,
+            "statistics_fixtures": true,
+            "statistics_players": true
+          },
+          "standings": true,
+          "players": true,
+          "top_scorers": true,
+          "top_assists": true,
+          "top_cards": true,
+          "injuries": false,
+          "predictions": true,
+          "odds": true
+        },
+        "updated_at": "2026-10-30T02:47:26.541431+00:00"
+      },
+      "stale": false,
+      "resolution": {
+        "status": "FT",
+        "completed": true,
+        "regulation_score": {
+          "home": 1,
+          "away": 2
+        },
+        "final_game_score": {
+          "home": 1,
+          "away": 2
+        },
+        "extra_time_score": null,
+        "shootout_score": null,
+        "winner_id": 434,
+        "decision_method": "regulation",
+        "advancement_confirmed": false,
+        "points_awarded": {
+          "home": 0,
+          "away": 3
+        },
+        "model": "official",
+        "points_are_official": false,
+        "standings_effect": "reference_only",
+        "note": "Resultado y definición separados. Solo posiciones del proveedor son oficiales."
+      }
+    },
+    {
+      "id": 1493219,
+      "league_id": 128,
+      "season": 2026,
+      "round": "Clausura - 15",
+      "kickoff": "2026-10-30T22:00:00+00:00",
+      "home_id": 445,
+      "away_id": 452,
+      "status": "FT",
+      "elapsed": 90,
+      "extra": null,
+      "home_goals": 0,
+      "away_goals": 2,
+      "venue": "Estadio Tomas Adolfo Duco",
+      "referee": "Leandro Rey Hilfer",
+      "score": {
+        "halftime": {
+          "home": 0,
+          "away": 0
+        },
+        "fulltime": {
+          "home": 0,
+          "away": 2
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      },
+      "updated_at": "2026-10-31T02:11:59.857966+00:00",
+      "aggregate": null,
+      "home": {
+        "id": 445,
+        "name": "Huracan",
+        "code": "HUR",
+        "country": "Argentina",
+        "founded": 1908,
+        "venue": "Estadio Tomás Adolfo Ducó",
+        "city": "Capital Federal, Ciudad de Buenos Aires",
+        "capacity": 48314
+      },
+      "away": {
+        "id": 452,
+        "name": "Tigre",
+        "code": "TIG",
+        "country": "Argentina",
+        "founded": 1902,
+        "venue": "Estadio José Dellagiovanna",
+        "city": "San Fernando, Provincia de Buenos Aires",
+        "capacity": 26282
+      },
+      "league": {
+        "id": 128,
+        "name": "Liga Profesional Argentina",
+        "country": "Argentina",
+        "kind": "League",
+        "season": 2026,
+        "seasons": [
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "coverage": {
+          "fixtures": {
+            "events": true,
+            "lineups": true,
+            "statistics_fixtures": true,
+            "statistics_players": true
+          },
+          "standings": true,
+          "players": true,
+          "top_scorers": true,
+          "top_assists": true,
+          "top_cards": true,
+          "injuries": false,
+          "predictions": true,
+          "odds": true
+        },
+        "updated_at": "2026-10-30T02:47:26.541431+00:00"
+      },
+      "stale": false,
+      "resolution": {
+        "status": "FT",
+        "completed": true,
+        "regulation_score": {
+          "home": 0,
+          "away": 2
+        },
+        "final_game_score": {
+          "home": 0,
+          "away": 2
+        },
+        "extra_time_score": null,
+        "shootout_score": null,
+        "winner_id": 452,
+        "decision_method": "regulation",
+        "advancement_confirmed": false,
+        "points_awarded": {
+          "home": 0,
+          "away": 3
+        },
+        "model": "official",
+        "points_are_official": false,
+        "standings_effect": "reference_only",
+        "note": "Resultado y definición separados. Solo posiciones del proveedor son oficiales."
+      }
+    },
+    {
+      "id": 1493224,
+      "league_id": 128,
+      "season": 2026,
+      "round": "Clausura - 15",
+      "kickoff": "2026-10-31T00:15:00+00:00",
+      "home_id": 436,
+      "away_id": 463,
+      "status": "FT",
+      "elapsed": 90,
+      "extra": null,
+      "home_goals": 2,
+      "away_goals": 1,
+      "venue": "Estadio Juan Domingo Perón",
+      "referee": "Nazareno Arasa",
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": 2,
+          "away": 1
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      },
+      "updated_at": "2026-10-31T02:12:00.267694+00:00",
+      "aggregate": null,
+      "home": {
+        "id": 436,
+        "name": "Racing Club",
+        "code": "RAC",
+        "country": "Argentina",
+        "founded": 1903,
+        "venue": "Estadio Presidente Juan Domingo Perón",
+        "city": "Avellaneda, Provincia de Buenos Aires",
+        "capacity": 51500
+      },
+      "away": {
+        "id": 463,
+        "name": "Aldosivi",
+        "code": "ALD",
+        "country": "Argentina",
+        "founded": 1913,
+        "venue": "Estadio José María Minella",
+        "city": "Mar del Plata, Provincia de Buenos Aires",
+        "capacity": 35354
+      },
+      "league": {
+        "id": 128,
+        "name": "Liga Profesional Argentina",
+        "country": "Argentina",
+        "kind": "League",
+        "season": 2026,
+        "seasons": [
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "coverage": {
+          "fixtures": {
+            "events": true,
+            "lineups": true,
+            "statistics_fixtures": true,
+            "statistics_players": true
+          },
+          "standings": true,
+          "players": true,
+          "top_scorers": true,
+          "top_assists": true,
+          "top_cards": true,
+          "injuries": false,
+          "predictions": true,
+          "odds": true
+        },
+        "updated_at": "2026-10-30T02:47:26.541431+00:00"
+      },
+      "stale": false,
+      "resolution": {
+        "status": "FT",
+        "completed": true,
+        "regulation_score": {
+          "home": 2,
+          "away": 1
+        },
+        "final_game_score": {
+          "home": 2,
+          "away": 1
+        },
+        "extra_time_score": null,
+        "shootout_score": null,
+        "winner_id": 436,
+        "decision_method": "regulation",
+        "advancement_confirmed": false,
+        "points_awarded": {
+          "home": 3,
+          "away": 0
+        },
+        "model": "official",
+        "points_are_official": false,
+        "standings_effect": "reference_only",
+        "note": "Resultado y definición separados. Solo posiciones del proveedor son oficiales."
+      }
+    },
+    {
+      "id": 1493225,
+      "league_id": 128,
+      "season": 2026,
+      "round": "Clausura - 15",
+      "kickoff": "2026-10-31T00:15:00+00:00",
+      "home_id": 474,
+      "away_id": 437,
+      "status": "2H",
+      "elapsed": 90,
+      "extra": 7,
+      "home_goals": 1,
+      "away_goals": 2,
+      "venue": "Estadio Eva Peron",
+      "referee": "Andres Merlos",
+      "score": {
+        "halftime": {
+          "home": 1,
+          "away": 1
+        },
+        "fulltime": {
+          "home": null,
+          "away": null
+        },
+        "extratime": {
+          "home": null,
+          "away": null
+        },
+        "penalty": {
+          "home": null,
+          "away": null
+        }
+      },
+      "updated_at": "2026-10-31T02:12:00.287666+00:00",
+      "aggregate": null,
+      "home": {
+        "id": 474,
+        "name": "Sarmiento Junin",
+        "code": "SAR",
+        "country": "Argentina",
+        "founded": 1911,
+        "venue": "Estadio Eva Perón de Junín",
+        "city": "Junín, Provincia de Buenos Aires",
+        "capacity": 22000
+      },
+      "away": {
+        "id": 437,
+        "name": "Rosario Central",
+        "code": "ROS",
+        "country": "Argentina",
+        "founded": 1889,
+        "venue": "Estadio Gigante de Arroyito",
+        "city": "Rosario, Provincia de Santa Fe",
+        "capacity": 41654
+      },
+      "league": {
+        "id": 128,
+        "name": "Liga Profesional Argentina",
+        "country": "Argentina",
+        "kind": "League",
+        "season": 2026,
+        "seasons": [
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "coverage": {
+          "fixtures": {
+            "events": true,
+            "lineups": true,
+            "statistics_fixtures": true,
+            "statistics_players": true
+          },
+          "standings": true,
+          "players": true,
+          "top_scorers": true,
+          "top_assists": true,
+          "top_cards": true,
+          "injuries": false,
+          "predictions": true,
+          "odds": true
+        },
+        "updated_at": "2026-10-30T02:47:26.541431+00:00"
+      },
+      "stale": false,
+      "resolution": {
+        "status": "2H",
+        "completed": false,
+        "regulation_score": null,
+        "final_game_score": {
+          "home": 1,
+          "away": 2
+        },
+        "extra_time_score": null,
+        "shootout_score": null,
+        "winner_id": null,
+        "decision_method": "pending",
+        "advancement_confirmed": false,
+        "points_awarded": null,
+        "model": "official",
+        "points_are_official": false,
+        "standings_effect": "unconfirmed",
+        "note": "Resultado y definición separados. Solo posiciones del proveedor son oficiales."
+      }
+    }
+  ],
+  "meta": {
+    "mode": "api",
+    "provider": "API-Football",
+    "fetched_at": "2026-10-31T02:18:07.790376+00:00",
+    "updated_at": "2026-10-31T02:12:00.287666+00:00",
+    "total": 4,
+    "offset": 0,
+    "limit": 300
+  }
+}

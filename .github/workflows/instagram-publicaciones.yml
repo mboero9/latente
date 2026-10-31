@@ -1,8 +1,7 @@
 name: Latente → Instagram (resultados)
 on:
-  schedule:
-    # 02:20 UTC = 23:20 en Argentina (día anterior).
-    - cron: "20 2 * * *"
+  # Automatic results are handled by the single ChatGPT/Windsor task.
+  # Keep this legacy publisher manual to avoid independent scheduled sends.
   workflow_dispatch:
     inputs:
       publish:
