@@ -128,6 +128,389 @@
       "source_url": "https://latente.cfd/api/fixtures?date=2026-10-30&tz=America%2FArgentina%2FBuenos_Aires&league_id=128&limit=300",
       "verified_at": "2026-10-31T02:18:07.790376+00:00",
       "evidence_file": "marketing/results/argentina-20261030-2318.json"
+    },
+    {
+      "id": "agenda-futbol-20261101",
+      "event_key": "agenda:futbol:2026-11-01",
+      "kind": "agenda",
+      "sport": "futbol",
+      "target_date": "2026-11-01",
+      "fixture_ids": [
+        1493214,
+        1493213,
+        1493222,
+        1493221,
+        1570440,
+        1557453,
+        1550182,
+        1570433
+      ],
+      "caption": "⚽ ¿Con qué partido arrancás el domingo? En la Argentina, Boca y River juegan en La Bombonera a las 15. En Europa, Real Madrid visita a Racing de Santander y Arsenal va a Anfield. Deslizá para armar tu agenda del 1 de noviembre.\n\n🇦🇷 Torneo Clausura\n15:00 · Boca Juniors vs. River Plate\n18:30 · Belgrano vs. Barracas Central\n18:30 · Newell’s vs. Unión\n20:45 · Lanús vs. Gimnasia (Mza.)\n\n🌍 Destacados de Europa\n12:15 · Racing de Santander vs. Real Madrid\n13:30 · Liverpool vs. Arsenal\n16:45 · Juventus vs. Napoli\n17:00 · Athletic Club vs. Real Sociedad\n\nTodos los horarios son de Argentina. Guardá la agenda y seguí los partidos en https://latente.cfd/partidos-hoy/\n\nFuente: agenda de Latente / API-Football.\n#Superclasico #FutbolArgentino #FutbolEuropeo #Latente #LatenteAgendaFutbol20261101",
+      "slides": [
+        {
+          "image_url": "https://latente.cfd/instagram/editorial/agenda-20261101-futbol-arg-603bdf496950.jpg",
+          "sha256": "603bdf496950f5aa9145a76582a00b8185c07cbde6399fc93c0f990299ed59b1",
+          "rows": [
+            {
+              "id": 1493214,
+              "home": "Boca Juniors",
+              "away": "River Plate",
+              "home_logo": "4d0675344600e227",
+              "away_logo": "12593fdde6704fda",
+              "league": "Liga Profesional",
+              "league_logo": "775d9e3f9b0499f0",
+              "time": "15:00",
+              "kickoff": "2026-11-01T18:00:00+00:00"
+            },
+            {
+              "id": 1493213,
+              "home": "Belgrano",
+              "away": "Barracas Central",
+              "home_logo": "851cb3586a08a6d9",
+              "away_logo": "baf797f3c569c1f3",
+              "league": "Liga Profesional",
+              "league_logo": "775d9e3f9b0499f0",
+              "time": "18:30",
+              "kickoff": "2026-11-01T21:30:00+00:00"
+            },
+            {
+              "id": 1493222,
+              "home": "Newell’s",
+              "away": "Unión",
+              "home_logo": "8e4e9009bab9bb50",
+              "away_logo": "4edf88b69c78760d",
+              "league": "Liga Profesional",
+              "league_logo": "775d9e3f9b0499f0",
+              "time": "18:30",
+              "kickoff": "2026-11-01T21:30:00+00:00"
+            },
+            {
+              "id": 1493221,
+              "home": "Lanús",
+              "away": "Gimnasia (Mza.)",
+              "home_logo": "94977d6371ef6bf5",
+              "away_logo": "388d9e252c15b022",
+              "league": "Liga Profesional",
+              "league_logo": "775d9e3f9b0499f0",
+              "time": "20:45",
+              "kickoff": "2026-11-01T23:45:00+00:00"
+            }
+          ]
+        },
+        {
+          "image_url": "https://latente.cfd/instagram/editorial/agenda-20261101-futbol-eur-768f5af88793.jpg",
+          "sha256": "768f5af8879372c35551c138af055ab38605ca8de694656b506ad1f3c8f1f350",
+          "rows": [
+            {
+              "id": 1570440,
+              "home": "Racing de Santander",
+              "away": "Real Madrid",
+              "home_logo": "059e432e11268409",
+              "away_logo": "eeecf853c2788a54",
+              "league": "LaLiga",
+              "league_logo": "cd7b39124ef3e182",
+              "time": "12:15",
+              "kickoff": "2026-11-01T15:15:00+00:00"
+            },
+            {
+              "id": 1557453,
+              "home": "Liverpool",
+              "away": "Arsenal",
+              "home_logo": "b4abedcceb0871c3",
+              "away_logo": "2fdc513826653a1b",
+              "league": "Premier League",
+              "league_logo": "f182b59570edbc63",
+              "time": "13:30",
+              "kickoff": "2026-11-01T16:30:00+00:00"
+            },
+            {
+              "id": 1550182,
+              "home": "Juventus",
+              "away": "Napoli",
+              "home_logo": "87041044cc6b6123",
+              "away_logo": "9f05750a0f253ea1",
+              "league": "Serie A",
+              "league_logo": "cf5afbfe9389232b",
+              "time": "16:45",
+              "kickoff": "2026-11-01T19:45:00+00:00"
+            },
+            {
+              "id": 1570433,
+              "home": "Athletic Club",
+              "away": "Real Sociedad",
+              "home_logo": "b14f1aa8408596cd",
+              "away_logo": "bd80e7ce9a7d351e",
+              "league": "LaLiga",
+              "league_logo": "cd7b39124ef3e182",
+              "time": "17:00",
+              "kickoff": "2026-11-01T20:00:00+00:00"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "https://latente.cfd/partidos-hoy/",
+        "https://latente.cfd/api/fixtures?date=2026-11-01&tz=America%2FArgentina%2FBuenos_Aires&limit=300"
+      ],
+      "visual_rights": {
+        "type": "original_layout",
+        "owner": "Latente",
+        "marks": "Team and league logos for editorial identification; no endorsement."
+      }
+    },
+    {
+      "id": "agenda-rugby-20261101",
+      "event_key": "agenda:rugby:2026-11-01",
+      "kind": "agenda",
+      "sport": "rugby",
+      "target_date": "2026-11-01",
+      "fixture_ids": [],
+      "caption": "🏉 El domingo de Top 14 arranca en Montpellier y termina en Pau. Dos partidos de la fecha 8 para seguir el 1 de noviembre, con horarios de Argentina.\n\n11:00 · Montpellier Hérault Rugby vs. Castres Olympique. El partido del Septeo Stadium pasó del sábado al domingo según la reprogramación de la liga francesa.\n\n17:05 · Section Paloise vs. Stade Toulousain. Pau recibe a Toulouse en el Stade du Hameau.\n\n¿Te quedás con el cruce de Montpellier o con el de Pau? Guardá los horarios y seguí el rugby en https://latente.cfd/\n\nFuente: calendario oficial de la Ligue Nationale de Rugby, top14.lnr.fr.\n#Top14 #Rugby #RugbyFrances #Latente #LatenteAgendaRugby20261101",
+      "slides": [
+        {
+          "image_url": "https://latente.cfd/instagram/editorial/agenda-20261101-rugby-top14-57c7ac149d52.jpg",
+          "sha256": "57c7ac149d52c5e5d16ee39b0ef22fbaf23e54566c1904282165af6cabcc002f",
+          "rows": [
+            {
+              "home": "Montpellier Hérault Rugby",
+              "away": "Castres Olympique",
+              "home_logo": "4fd2e1a93e272ddf",
+              "away_logo": "a08b0f096d576e3b",
+              "league": "Top 14",
+              "league_logo": "0bd333e82d156d50",
+              "time": "11:00",
+              "venue": "Septeo Stadium"
+            },
+            {
+              "home": "Section Paloise",
+              "away": "Stade Toulousain",
+              "home_logo": "10d46fb6e834ab45",
+              "away_logo": "94c5752370a7b4ee",
+              "league": "Top 14",
+              "league_logo": "0bd333e82d156d50",
+              "time": "17:05",
+              "venue": "Stade du Hameau"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "https://top14.lnr.fr/calendrier-et-resultats?day=32556&season=32454",
+        "https://top14.lnr.fr/actualite/du-changement-dans-la-programmation-de-la-8eme-et-de-la-9eme-journee",
+        "https://latente.cfd/api/rugby/dashboard"
+      ],
+      "visual_rights": {
+        "type": "original_layout",
+        "owner": "Latente",
+        "marks": "Team and league logos for editorial identification; no endorsement."
+      }
+    },
+    {
+      "id": "agenda-nfl-20261101",
+      "event_key": "agenda:nfl:2026-11-01",
+      "kind": "agenda",
+      "sport": "nfl",
+      "target_date": "2026-11-01",
+      "fixture_ids": [
+        "401873026",
+        "401873031",
+        "401873024",
+        "401873030",
+        "401873029",
+        "401873027",
+        "401873025",
+        "401873028",
+        "401873032",
+        "401873033",
+        "401873034",
+        "401873035"
+      ],
+      "caption": "🏈 Doce partidos, cuatro horarios y un cierre divisional. El domingo 1 de noviembre abre con Ravens en Buffalo y termina con Eagles en Washington. Deslizá para ver toda la jornada dominical de la Semana 8.\n\n15:00 · Baltimore Ravens visita a Buffalo Bills\n15:00 · Tennessee Titans visita a Cincinnati Bengals\n15:00 · Arizona Cardinals visita a Dallas Cowboys\n15:00 · Minnesota Vikings visita a Detroit Lions\n15:00 · Las Vegas Raiders visita a New York Jets\n15:00 · Cleveland Browns visita a Pittsburgh Steelers\n15:00 · Atlanta Falcons visita a Tampa Bay Buccaneers\n15:00 · Indianapolis Colts visita a Jacksonville Jaguars\n18:05 · Los Angeles Chargers visita a Los Angeles Rams\n18:25 · Kansas City Chiefs visita a Denver Broncos\n18:25 · New England Patriots visita a Miami Dolphins\n22:20 · Philadelphia Eagles visita a Washington Commanders\n\nHorarios de Argentina. ¿Qué pantalla vas a poner a las 15? Guardá la grilla y seguí la NFL en https://latente.cfd/\n\nFuentes: calendario oficial NFL.com y agenda de Latente.\n#NFL #NFLArgentina #Semana8 #Latente #LatenteAgendaNFL20261101",
+      "slides": [
+        {
+          "image_url": "https://latente.cfd/instagram/editorial/agenda-20261101-nfl-1-7dfdda39aeca.jpg",
+          "sha256": "7dfdda39aeca4c04bf8d0505a52db574ab1c4c9354ce58996c9face648547f80",
+          "rows": [
+            {
+              "id": "401873026",
+              "home": "Bills",
+              "away": "Ravens",
+              "home_full": "Buffalo Bills",
+              "away_full": "Baltimore Ravens",
+              "home_logo": "2243071efafc44e9",
+              "away_logo": "5c9b1bac7210d837",
+              "time": "15:00",
+              "league": "NFL",
+              "league_logo": "4ef2cbd69b6f622a",
+              "kickoff": "2026-11-01T18:00Z"
+            },
+            {
+              "id": "401873031",
+              "home": "Bengals",
+              "away": "Titans",
+              "home_full": "Cincinnati Bengals",
+              "away_full": "Tennessee Titans",
+              "home_logo": "2b6380891364bedb",
+              "away_logo": "beb3aa11962ed03c",
+              "time": "15:00",
+              "league": "NFL",
+              "league_logo": "4ef2cbd69b6f622a",
+              "kickoff": "2026-11-01T18:00Z"
+            },
+            {
+              "id": "401873024",
+              "home": "Cowboys",
+              "away": "Cardinals",
+              "home_full": "Dallas Cowboys",
+              "away_full": "Arizona Cardinals",
+              "home_logo": "12c68a0c5c743b5a",
+              "away_logo": "9bcde87db0941451",
+              "time": "15:00",
+              "league": "NFL",
+              "league_logo": "4ef2cbd69b6f622a",
+              "kickoff": "2026-11-01T18:00Z"
+            },
+            {
+              "id": "401873030",
+              "home": "Lions",
+              "away": "Vikings",
+              "home_full": "Detroit Lions",
+              "away_full": "Minnesota Vikings",
+              "home_logo": "b26c7d4ecbe7ea9d",
+              "away_logo": "08c0a922db815977",
+              "time": "15:00",
+              "league": "NFL",
+              "league_logo": "4ef2cbd69b6f622a",
+              "kickoff": "2026-11-01T18:00Z"
+            }
+          ]
+        },
+        {
+          "image_url": "https://latente.cfd/instagram/editorial/agenda-20261101-nfl-2-e248febebd88.jpg",
+          "sha256": "e248febebd88008c97a638651db815e3bc3df8218a124af7a0034726b4156f58",
+          "rows": [
+            {
+              "id": "401873029",
+              "home": "Jets",
+              "away": "Raiders",
+              "home_full": "New York Jets",
+              "away_full": "Las Vegas Raiders",
+              "home_logo": "fe98350dbbbe8a01",
+              "away_logo": "cdf9682222a949db",
+              "time": "15:00",
+              "league": "NFL",
+              "league_logo": "4ef2cbd69b6f622a",
+              "kickoff": "2026-11-01T18:00Z"
+            },
+            {
+              "id": "401873027",
+              "home": "Steelers",
+              "away": "Browns",
+              "home_full": "Pittsburgh Steelers",
+              "away_full": "Cleveland Browns",
+              "home_logo": "ea7f9a1642548544",
+              "away_logo": "d43ad33c22bd41ab",
+              "time": "15:00",
+              "league": "NFL",
+              "league_logo": "4ef2cbd69b6f622a",
+              "kickoff": "2026-11-01T18:00Z"
+            },
+            {
+              "id": "401873025",
+              "home": "Buccaneers",
+              "away": "Falcons",
+              "home_full": "Tampa Bay Buccaneers",
+              "away_full": "Atlanta Falcons",
+              "home_logo": "89ebbe2139daca28",
+              "away_logo": "74eac0d270fe52f0",
+              "time": "15:00",
+              "league": "NFL",
+              "league_logo": "4ef2cbd69b6f622a",
+              "kickoff": "2026-11-01T18:00Z"
+            },
+            {
+              "id": "401873028",
+              "home": "Jaguars",
+              "away": "Colts",
+              "home_full": "Jacksonville Jaguars",
+              "away_full": "Indianapolis Colts",
+              "home_logo": "b4dfddb743d79334",
+              "away_logo": "7d09ac0cd29f64f3",
+              "time": "15:00",
+              "league": "NFL",
+              "league_logo": "4ef2cbd69b6f622a",
+              "kickoff": "2026-11-01T18:00Z"
+            }
+          ]
+        },
+        {
+          "image_url": "https://latente.cfd/instagram/editorial/agenda-20261101-nfl-3-fe3baad0a386.jpg",
+          "sha256": "fe3baad0a386f6d79c3c14d0380bcbe2e304a2e542efc03a78235dfc4a188b68",
+          "rows": [
+            {
+              "id": "401873032",
+              "home": "Rams",
+              "away": "Chargers",
+              "home_full": "Los Angeles Rams",
+              "away_full": "Los Angeles Chargers",
+              "home_logo": "2f8c1ae8731aaa35",
+              "away_logo": "5a94aa5573e92c7b",
+              "time": "18:05",
+              "league": "NFL",
+              "league_logo": "4ef2cbd69b6f622a",
+              "kickoff": "2026-11-01T21:05Z"
+            },
+            {
+              "id": "401873033",
+              "home": "Broncos",
+              "away": "Chiefs",
+              "home_full": "Denver Broncos",
+              "away_full": "Kansas City Chiefs",
+              "home_logo": "ebad6be2acf9570e",
+              "away_logo": "50c2e2bb250b1326",
+              "time": "18:25",
+              "league": "NFL",
+              "league_logo": "4ef2cbd69b6f622a",
+              "kickoff": "2026-11-01T21:25Z"
+            },
+            {
+              "id": "401873034",
+              "home": "Dolphins",
+              "away": "Patriots",
+              "home_full": "Miami Dolphins",
+              "away_full": "New England Patriots",
+              "home_logo": "de673c1eef1a1fbe",
+              "away_logo": "a4f9c714c4b355c0",
+              "time": "18:25",
+              "league": "NFL",
+              "league_logo": "4ef2cbd69b6f622a",
+              "kickoff": "2026-11-01T21:25Z"
+            },
+            {
+              "id": "401873035",
+              "home": "Commanders",
+              "away": "Eagles",
+              "home_full": "Washington Commanders",
+              "away_full": "Philadelphia Eagles",
+              "home_logo": "20b07b8cd07738a3",
+              "away_logo": "e2236d6fccab59cd",
+              "time": "22:20",
+              "league": "NFL",
+              "league_logo": "4ef2cbd69b6f622a",
+              "kickoff": "2026-11-02T01:20Z"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "https://www.nfl.com/schedules/2026/by-week/week-8",
+        "https://latente.cfd/api/us/nfl/upcoming"
+      ],
+      "visual_rights": {
+        "type": "original_layout",
+        "owner": "Latente",
+        "marks": "Team and league logos for editorial identification; no endorsement."
+      }
     }
   ]
 }
