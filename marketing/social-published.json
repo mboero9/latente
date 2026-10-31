@@ -225,6 +225,100 @@
       "published_at": "2026-10-31T11:39:59+0000",
       "verified_at": "2026-10-31T11:40:33.861Z",
       "confirmation_data_fetched_at": "2026-10-31T11:40:11"
+    },
+    {
+      "id": "agenda-nfl-20261101",
+      "event_key": "agenda:nfl:2026-11-01",
+      "kind": "promotion",
+      "content_type": "preview",
+      "sport": "nfl",
+      "date": "2026-11-01",
+      "preview_fixture_ids": [
+        "401873026",
+        "401873031",
+        "401873024",
+        "401873030",
+        "401873029",
+        "401873027",
+        "401873025",
+        "401873028",
+        "401873032",
+        "401873033",
+        "401873034",
+        "401873035"
+      ],
+      "dedup_scope": "preview_only",
+      "slot": "2026-10-31:09:30:promotion",
+      "status": "reserved",
+      "reserved_at": "2026-10-31T12:40:35.144Z",
+      "account": "latente.cfd",
+      "marker": "#LatenteContenidoNFL20261101",
+      "caption": "🏈 Doce partidos, cuatro horarios y un cierre divisional. El domingo 1 de noviembre abre con Ravens en Buffalo y termina con Eagles en Washington. Deslizá para ver toda la jornada dominical de la Semana 8.\n\n15:00 · Baltimore Ravens visita a Buffalo Bills\n15:00 · Tennessee Titans visita a Cincinnati Bengals\n15:00 · Arizona Cardinals visita a Dallas Cowboys\n15:00 · Minnesota Vikings visita a Detroit Lions\n15:00 · Las Vegas Raiders visita a New York Jets\n15:00 · Cleveland Browns visita a Pittsburgh Steelers\n15:00 · Atlanta Falcons visita a Tampa Bay Buccaneers\n15:00 · Indianapolis Colts visita a Jacksonville Jaguars\n18:05 · Los Angeles Chargers visita a Los Angeles Rams\n18:25 · Kansas City Chiefs visita a Denver Broncos\n18:25 · New England Patriots visita a Miami Dolphins\n22:20 · Philadelphia Eagles visita a Washington Commanders\n\nHorarios de Argentina. ¿Qué pantalla vas a poner a las 15? Guardá la grilla y seguí la NFL en https://latente.cfd/#/sport/nfl\n\nFuentes: agenda de Latente / ESPN, verificada el 31/10/2026: https://latente.cfd/api/us/nfl/upcoming\nCalendario NFL: https://www.nfl.com/schedules/2026/by-week/week-8\n#NFL #NFLArgentina #Semana8 #Latente #LatenteContenidoNFL20261101",
+      "image_urls": [
+        "https://latente.cfd/instagram/editorial/agenda-20261101-nfl-1-7dfdda39aeca.jpg",
+        "https://latente.cfd/instagram/editorial/agenda-20261101-nfl-2-e248febebd88.jpg",
+        "https://latente.cfd/instagram/editorial/agenda-20261101-nfl-3-fe3baad0a386.jpg"
+      ],
+      "image_sha256s": [
+        "7dfdda39aeca4c04bf8d0505a52db574ab1c4c9354ce58996c9face648547f80",
+        "e248febebd88008c97a638651db815e3bc3df8218a124af7a0034726b4156f58",
+        "fe3baad0a386f6d79c3c14d0380bcbe2e304a2e542efc03a78235dfc4a188b68"
+      ],
+      "visual_rights": {
+        "type": "original_layout",
+        "owner": "Latente",
+        "marks": "Team and league logos for editorial identification; no endorsement."
+      },
+      "sources": [
+        "https://www.nfl.com/schedules/2026/by-week/week-8",
+        "https://latente.cfd/api/us/nfl/upcoming"
+      ],
+      "public_images_verified": [
+        {
+          "url": "https://latente.cfd/instagram/editorial/agenda-20261101-nfl-1-7dfdda39aeca.jpg",
+          "sha256": "7dfdda39aeca4c04bf8d0505a52db574ab1c4c9354ce58996c9face648547f80",
+          "size_bytes": 198486,
+          "width": 1080,
+          "height": 1350,
+          "checked_at": "2026-10-31T12:38:30.031745+00:00"
+        },
+        {
+          "url": "https://latente.cfd/instagram/editorial/agenda-20261101-nfl-2-e248febebd88.jpg",
+          "sha256": "e248febebd88008c97a638651db815e3bc3df8218a124af7a0034726b4156f58",
+          "size_bytes": 199360,
+          "width": 1080,
+          "height": 1350,
+          "checked_at": "2026-10-31T12:38:34.437578+00:00"
+        },
+        {
+          "url": "https://latente.cfd/instagram/editorial/agenda-20261101-nfl-3-fe3baad0a386.jpg",
+          "sha256": "fe3baad0a386f6d79c3c14d0380bcbe2e304a2e542efc03a78235dfc4a188b68",
+          "size_bytes": 197851,
+          "width": 1080,
+          "height": 1350,
+          "checked_at": "2026-10-31T12:38:37.972330+00:00"
+        }
+      ],
+      "visual_inspection": "All 3 slides inspected: authentic corresponding team and NFL marks, exact Latente logo, legible names/date/Argentina times; all 12 rows match current pre-game API records.",
+      "deployment_id": "a3081a99-8407-4b87-b6fe-2460868d4dc2",
+      "deployment_commit": "bb550106f8b8172cd511728b24983ea957ed02fc",
+      "ci": {
+        "pr": 120,
+        "head_sha": "54db5bddc23957dda2c70bb60a47da0424f13df1",
+        "merge_commit": "516af15867cc97b339629c54110c6516dc72e9e6",
+        "checks_passed": [
+          "railway",
+          "backend",
+          "docker",
+          "frontend",
+          "site-crawler-smoke",
+          "frontend-dependencies",
+          "instagram",
+          "backend-dependencies"
+        ]
+      },
+      "asset_reused": true,
+      "publication_plugin": "Windsor.ai"
     }
   ],
   "reviews": [
@@ -381,6 +475,599 @@
         "https://bracket.mlssoccer.com/legal/terms-of-service"
       ],
       "finding": "Se encontraron archivos de juveniles y compilados oficiales. No se verificó licencia de Instagram, adaptación, uso de marca y audio; no se descargaron ni publicaron. No se afirma exclusividad."
+    },
+    {
+      "id": "multisport-20261031-0930",
+      "kind": "hourly_multisport_review",
+      "slot": "2026-10-31:09:30",
+      "reviewed_at": "2026-10-31T12:40:35.144Z",
+      "active_sports": [
+        "football",
+        "nba",
+        "nfl",
+        "nhl",
+        "mlb",
+        "wnba",
+        "basketball",
+        "f1",
+        "motogp",
+        "tennis",
+        "badminton",
+        "cricket",
+        "golf",
+        "rugby",
+        "mma",
+        "boxing"
+      ],
+      "catalog_source": {
+        "url": "https://latente.cfd/",
+        "agenda": "https://latente.cfd/partidos-hoy/",
+        "main_commit": "aa4251d65479a03bab080516d0b06824f141d0d9",
+        "source_unchanged_since": "516af15867cc97b339629c54110c6516dc72e9e6",
+        "excluded_inactive": [
+          "handball",
+          "volleyball"
+        ]
+      },
+      "api_checks": [
+        {
+          "name": "home",
+          "status": "ok",
+          "bytes": 4965
+        },
+        {
+          "name": "agenda",
+          "status": "ok",
+          "bytes": 8829
+        },
+        {
+          "name": "leagues",
+          "url": "https://latente.cfd/api/leagues",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:26.821526+00:00",
+            "updated_at": "2026-10-31T02:48:21.720484+00:00"
+          },
+          "count": 1249
+        },
+        {
+          "name": "today0",
+          "url": "https://latente.cfd/api/fixtures?date=2026-10-31&tz=America%2FArgentina%2FBuenos_Aires&limit=300&offset=0",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:26.904096+00:00",
+            "updated_at": "2026-10-31T12:33:39.493452+00:00",
+            "total": 1582,
+            "offset": 0,
+            "limit": 300
+          },
+          "count": 300
+        },
+        {
+          "name": "yesterday0",
+          "url": "https://latente.cfd/api/fixtures?date=2026-10-30&tz=America%2FArgentina%2FBuenos_Aires&limit=300&offset=0",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:29.153227+00:00",
+            "updated_at": "2026-10-31T12:30:12.619131+00:00",
+            "total": 424,
+            "offset": 0,
+            "limit": 300
+          },
+          "count": 300
+        },
+        {
+          "name": "nba-scoreboard",
+          "url": "https://latente.cfd/api/scoreboard/nba",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:30.177317+00:00",
+            "updated_at": null,
+            "coverage": true
+          },
+          "available": true,
+          "updated_at": "2026-10-31T12:35:30.176932+00:00",
+          "message": null,
+          "counts": {
+            "games": 21
+          }
+        },
+        {
+          "name": "nba-calendar",
+          "url": "https://latente.cfd/api/us/nba/upcoming",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:29.861848+00:00",
+            "updated_at": null,
+            "coverage": true
+          },
+          "available": true,
+          "updated_at": "2026-10-31T12:35:29.861457+00:00",
+          "message": null,
+          "counts": {
+            "games": 29,
+            "recent": 0
+          }
+        },
+        {
+          "name": "nfl-scoreboard",
+          "url": "https://latente.cfd/api/scoreboard/nfl",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:29.334119+00:00",
+            "updated_at": null,
+            "coverage": true
+          },
+          "available": true,
+          "updated_at": "2026-10-31T12:35:29.333091+00:00",
+          "message": null,
+          "counts": {
+            "games": 14
+          }
+        },
+        {
+          "name": "nfl-calendar",
+          "url": "https://latente.cfd/api/us/nfl/upcoming",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:33.633132+00:00",
+            "updated_at": null,
+            "coverage": true
+          },
+          "available": true,
+          "updated_at": "2026-10-31T12:35:33.633058+00:00",
+          "message": null,
+          "counts": {
+            "games": 12,
+            "recent": 0
+          }
+        },
+        {
+          "name": "nhl-scoreboard",
+          "url": "https://latente.cfd/api/scoreboard/nhl",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:33.061724+00:00",
+            "updated_at": null,
+            "coverage": true
+          },
+          "available": true,
+          "updated_at": "2026-10-31T12:35:33.061336+00:00",
+          "message": null,
+          "counts": {
+            "games": 18
+          }
+        },
+        {
+          "name": "nhl-calendar",
+          "url": "https://latente.cfd/api/us/nhl/upcoming",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:32.792345+00:00",
+            "updated_at": null,
+            "coverage": true
+          },
+          "available": true,
+          "updated_at": "2026-10-31T12:35:32.791526+00:00",
+          "message": null,
+          "counts": {
+            "games": 30,
+            "recent": 0
+          }
+        },
+        {
+          "name": "mlb-scoreboard",
+          "url": "https://latente.cfd/api/scoreboard/mlb",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:33.809063+00:00",
+            "updated_at": null,
+            "coverage": false
+          },
+          "available": false,
+          "updated_at": "2026-10-31T12:35:33.809032+00:00",
+          "message": "ESPN no entregó encuentros verificables en los días consultados.",
+          "counts": {
+            "games": 0
+          }
+        },
+        {
+          "name": "mlb-calendar",
+          "url": "https://latente.cfd/api/us/mlb/upcoming",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:35.622912+00:00",
+            "updated_at": null,
+            "coverage": false
+          },
+          "available": false,
+          "updated_at": "2026-10-31T12:35:35.622863+00:00",
+          "message": "ESPN no informa próximos encuentros para las fechas consultadas.",
+          "counts": {
+            "games": 0,
+            "recent": 0
+          }
+        },
+        {
+          "name": "wnba-scoreboard",
+          "url": "https://latente.cfd/api/scoreboard/wnba",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:36.489527+00:00",
+            "updated_at": null,
+            "coverage": true
+          },
+          "available": true,
+          "updated_at": "2026-10-31T12:35:36.489467+00:00",
+          "message": null,
+          "counts": {
+            "games": 1
+          }
+        },
+        {
+          "name": "wnba-calendar",
+          "url": "https://latente.cfd/api/us/wnba/upcoming",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:36.254498+00:00",
+            "updated_at": null,
+            "coverage": true
+          },
+          "available": true,
+          "updated_at": "2026-10-31T12:35:36.254445+00:00",
+          "message": null,
+          "counts": {
+            "games": 1,
+            "recent": 0
+          }
+        },
+        {
+          "name": "basketball",
+          "url": "https://latente.cfd/api/sports/basketball/overview",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:35.156622+00:00",
+            "updated_at": "2026-10-31T09:36:50.202721+00:00",
+            "coverage": true
+          },
+          "counts": {
+            "matches": 1633,
+            "dates_checked": 9
+          }
+        },
+        {
+          "name": "f1-live",
+          "url": "https://latente.cfd/api/f1/live-timing",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:39.394115+00:00",
+            "updated_at": null,
+            "source": "f1_timing_and_metered_starting_grid"
+          },
+          "reason_code": "no_live_session",
+          "counts": {
+            "drivers": 0
+          }
+        },
+        {
+          "name": "f1-reference",
+          "url": "https://latente.cfd/api/reference/f1?season=2026",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:38.682773+00:00",
+            "updated_at": null,
+            "coverage": true
+          },
+          "available": true,
+          "updated_at": "2026-10-31T12:35:38.682056+00:00",
+          "counts": {
+            "drivers": 23,
+            "constructors": 11
+          }
+        },
+        {
+          "name": "motogp",
+          "url": "https://latente.cfd/api/reference/motogp?season=2026",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:38.344224+00:00",
+            "updated_at": null,
+            "coverage": true
+          },
+          "available": true,
+          "stale": false,
+          "updated_at": "2026-10-31T12:35:38.081882+00:00",
+          "counts": {
+            "drivers": 32,
+            "calendar": 22,
+            "upcoming": 4
+          }
+        },
+        {
+          "name": "cricket-calendar",
+          "url": "https://latente.cfd/api/extended/cricket/upcoming",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:37.969810+00:00",
+            "updated_at": null,
+            "coverage": false
+          },
+          "available": false,
+          "message": "Cricket: no hay calendario futuro verificado en el proveedor conectado.",
+          "counts": {
+            "games": 0,
+            "teams": 0,
+            "recent": 0,
+            "live": 0
+          }
+        },
+        {
+          "name": "cricket-reference",
+          "url": "https://latente.cfd/api/reference/cricket?competition=ipl",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:40.589630+00:00",
+            "updated_at": null,
+            "coverage": false
+          },
+          "available": false,
+          "updated_at": "2026-10-31T12:35:37.969749+00:00",
+          "message": "No hay tabla verificada disponible para esta competición. Los partidos requieren CRICKETDATA_API_KEY.",
+          "counts": {
+            "rows": 0,
+            "matches": 0
+          }
+        },
+        {
+          "name": "badminton",
+          "url": "https://latente.cfd/api/reference/badminton",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:40.751566+00:00",
+            "updated_at": null,
+            "coverage": true
+          },
+          "available": true,
+          "stale": true,
+          "snapshot_at": "2026-10-24T05:49:00.930969+00:00",
+          "counts": {
+            "calendar": 30,
+            "upcoming_matches": 0
+          }
+        },
+        {
+          "name": "rugby-catalog",
+          "url": "https://latente.cfd/api/rugby/catalog",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:40.702124+00:00",
+            "updated_at": null
+          },
+          "count": 50
+        },
+        {
+          "name": "rugby-urba",
+          "url": "https://latente.cfd/api/rugby/urba",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:41.057589+00:00",
+            "updated_at": null,
+            "coverage": true
+          },
+          "available": true,
+          "updated_at": "2026-10-31T06:52:45.931665+00:00",
+          "message": null,
+          "counts": {
+            "seasons": 6,
+            "games": 1,
+            "official": 0,
+            "verified_clubs": 14,
+            "published_schedule": 0,
+            "statistics": 2
+          }
+        },
+        {
+          "name": "rugby-top14",
+          "url": "https://latente.cfd/api/rugby/top-14",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:43.485195+00:00",
+            "updated_at": null,
+            "coverage": true
+          },
+          "available": true,
+          "updated_at": "2026-10-31T06:42:32.683646+00:00",
+          "message": null,
+          "counts": {
+            "seasons": 17,
+            "games": 20,
+            "official": 0,
+            "verified_clubs": 14,
+            "published_schedule": 0,
+            "statistics": 2
+          }
+        },
+        {
+          "name": "rugby-premiership",
+          "url": "https://latente.cfd/api/rugby/premiership",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:43.562094+00:00",
+            "updated_at": null,
+            "coverage": true
+          },
+          "available": true,
+          "updated_at": "2026-10-30T21:41:01.759927+00:00",
+          "message": null,
+          "counts": {
+            "seasons": 19,
+            "games": 16,
+            "official": 10,
+            "verified_clubs": 10,
+            "published_schedule": 0,
+            "statistics": 2
+          }
+        },
+        {
+          "name": "rugby-urc",
+          "url": "https://latente.cfd/api/rugby/urc",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:43.506201+00:00",
+            "updated_at": null,
+            "coverage": true
+          },
+          "available": true,
+          "updated_at": "2026-10-30T22:11:59.994774+00:00",
+          "message": null,
+          "counts": {
+            "seasons": 18,
+            "games": 17,
+            "official": 16,
+            "verified_clubs": 0,
+            "published_schedule": 0,
+            "statistics": 4
+          }
+        },
+        {
+          "name": "mma",
+          "url": "https://latente.cfd/api/combat/overview?discipline=mma&weight=heavyweight",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:43.124081+00:00",
+            "updated_at": null,
+            "source": "official_rankings_snapshot_espn_calendar"
+          },
+          "counts": {
+            "weights": 6,
+            "rankings": 5,
+            "upcoming": 5
+          }
+        },
+        {
+          "name": "boxing",
+          "url": "https://latente.cfd/api/combat/overview?discipline=boxing&weight=heavyweight",
+          "meta": {
+            "mode": "api",
+            "provider": "API-Football",
+            "fetched_at": "2026-10-31T12:35:46.180804+00:00",
+            "updated_at": null,
+            "source": "official_rankings_snapshot_espn_calendar"
+          },
+          "counts": {
+            "weights": 6,
+            "rankings": 5,
+            "upcoming": 1
+          }
+        }
+      ],
+      "football_pagination": {
+        "today_total": 1582,
+        "today_rows": 1582,
+        "today_unique": 1581,
+        "duplicate_fixture_id": 1528752,
+        "yesterday_total": 424,
+        "yesterday_unique": 424,
+        "anomaly_resolution": "All 11 current-season Argentine leagues queried independently for both dates, 22 complete filtered responses; 33 Argentine fixtures. Five major European leagues also checked independently.",
+        "argentine_leagues": [
+          128,
+          129,
+          130,
+          131,
+          132,
+          906,
+          810,
+          1178,
+          134,
+          1067,
+          517
+        ],
+        "argentine_final_ids": [
+          1493218,
+          1493219,
+          1493224,
+          1493225
+        ],
+        "new_unpublished_final_ids": []
+      },
+      "history_check": {
+        "account": "17841416083596666",
+        "username": "latente.cfd",
+        "relationship": "owned",
+        "latest_data_fetched_at": "2026-10-31T12:36:14",
+        "union_recent_rows": 28,
+        "duplicate_promotion_found": false
+      },
+      "selection": {
+        "seed": "latente:promocion:2026-10-31T09:30-03:00",
+        "draw": 18.940610864973586,
+        "excluded_already_promoted": [
+          "agenda:football:2026-10-31:1493216-1493217-1493226"
+        ],
+        "pool": [
+          {
+            "category": "europa",
+            "weight": 10,
+            "count": 4
+          },
+          {
+            "category": "nba",
+            "weight": 5.1,
+            "count": 7
+          },
+          {
+            "category": "nfl",
+            "weight": 5,
+            "count": 12
+          },
+          {
+            "category": "nhl",
+            "weight": 4,
+            "count": 10
+          }
+        ]
+      },
+      "selected_category": "nfl",
+      "known_exclusions": {
+        "tennis_golf": "Static editorial snapshots dated 2026-10-19; no live API in deployed frontend.",
+        "badminton": "Snapshot dated 2026-10-24; not eligible for current promotion.",
+        "basketball": "Underlying updated_at older than two hours.",
+        "cricket": "No verified future calendar.",
+        "rugby": "Cached schedules and some mismatched identifying marks excluded.",
+        "f1": "No live session.",
+        "mlb": "No verified games returned."
+      },
+      "model_preference": {
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "max",
+        "executor_selection_verified": false
+      }
     }
   ]
 }
