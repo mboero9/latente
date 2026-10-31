@@ -326,6 +326,26 @@
       "published_at": "2026-10-31T12:41:20+0000",
       "verified_at": "2026-10-31T12:41:41.781Z",
       "confirmation_data_fetched_at": "2026-10-31T12:41:35"
+    },
+    {
+      "id": "news-nba-pritchard-boston-chicago-20261030",
+      "event_key": "nba:401909278:boston-chicago:final:2026-10-30",
+      "kind": "news",
+      "slot": "2026-10-31:12:30:news",
+      "status": "reserved",
+      "reserved_at": "2026-10-31T16:34:47.896Z",
+      "account": "latente.cfd"
+    },
+    {
+      "id": "agenda-nba-20261031",
+      "event_key": "agenda:nba:2026-10-31",
+      "kind": "promotion",
+      "content_type": "preview",
+      "slot": "2026-10-31:12:30:promotion",
+      "status": "reserved",
+      "reserved_at": "2026-10-31T16:34:47.896Z",
+      "account": "latente.cfd",
+      "dedup_scope": "preview_only"
     }
   ],
   "reviews": [
