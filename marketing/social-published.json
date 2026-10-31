@@ -84,6 +84,32 @@
         "pr": 118
       },
       "publication_plugin": "Windsor.ai"
+    },
+    {
+      "id": "argentina-resultados-20261030-2318",
+      "event_key": "argentina:results:2026-10-30:1493218-1493219-1493224",
+      "event_keys": [
+        "fixture:1493218",
+        "fixture:1493219",
+        "fixture:1493224"
+      ],
+      "fixture_ids": [
+        1493218,
+        1493219,
+        1493224
+      ],
+      "kind": "results",
+      "status": "sending",
+      "account": "latente.cfd",
+      "attempted_at": "2026-10-31T02:23:31.754Z",
+      "slot": "manual-results-2026-10-30",
+      "image_url": "https://latente.cfd/instagram/editorial/argentina-resultados-20261030-8594ee2d582c.jpg",
+      "image_sha256": "8594ee2d582cd454be1ecec892691ae9664a5c538f8851f72930b652de7cb146",
+      "deployment_id": "ec9b6bdf-f900-4d80-920a-df2d99cef52e",
+      "deployment_commit": "82dbd83f8ee7b06f46a21e7f4c388b1455aa3791",
+      "history_checked_at": "2026-10-31T02:20:43Z",
+      "publication_plugin": "Windsor.ai",
+      "caption": "🇦🇷 RESULTADOS DEL FÚTBOL ARGENTINO · 30/10/2026\n\n🏁 Liga Profesional · Torneo Clausura · Fecha 15\n\nEstudiantes de Río Cuarto 1–2 Gimnasia La Plata\nHuracán 0–2 Tigre\nRacing Club 2–1 Aldosivi\n\nTres resultados finales confirmados en Latente al corte de las 23:18, hora argentina. Gimnasia y Tigre ganaron como visitantes; Racing se impuso en Avellaneda.\n\nEsta placa incluye únicamente partidos que la fuente ya marca como finalizados. Consultá el estado actualizado del resto de la jornada, más resultados y estadísticas en https://latente.cfd/partidos-hoy/\n\n¿Cuál de estos resultados te sorprendió más? 👇\n\nFuente: Latente / API-Football. Diseño original de Latente.\n\n#FutbolArgentino #LigaProfesional #Resultados #Latente\n#LatentePartido1493218 #LatentePartido1493219 #LatentePartido1493224"
     }
   ],
   "reviews": [
