@@ -36,6 +36,7 @@ import { lowerLeagueCode, LowerLeaguePromedios } from "./lower-league-promedios"
 import { ArgentinaAnnual } from "./argentina-annual";
 import { F1Champions } from "./f1-champions";
 import { F1LiveTiming } from "./f1-live-timing";
+import { F1MexicoQualifying } from "./f1-mexico-qualifying";
 import { CombatSportsPanel } from "./combat-sports";
 import { MessiGoalTracker } from "./messi-goal-tracker";
 import { ArgentinaAlltime } from "./reference-sports";
@@ -904,6 +905,7 @@ function FixturesView({
           </a>}
           {!league && <F1LiveTiming compact/>}
           {!league && <F1Champions compact/>}
+          {!league && <F1MexicoQualifying/>}
           {!league && <CombatSportsPanel compact/>}
           {!league && (
             <div class="home-historics" aria-label="Tablas históricas del fútbol">
