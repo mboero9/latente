@@ -150,6 +150,23 @@
       "reserved_at": "2026-10-31T11:32:02.640Z",
       "account": "latente.cfd",
       "history_checked_at": "2026-10-31T11:28:04.000Z"
+    },
+    {
+      "id": "promo-clausura-agenda-20261031",
+      "event_key": "agenda:football:2026-10-31:1493216-1493217-1493226",
+      "kind": "promotion",
+      "content_type": "preview",
+      "date": "2026-10-31",
+      "preview_fixture_ids": [
+        1493216,
+        1493217,
+        1493226
+      ],
+      "dedup_scope": "preview_only",
+      "status": "reserved",
+      "slot": "2026-10-31:08:30:promotion",
+      "reserved_at": "2026-10-31T11:33:27.907Z",
+      "account": "latente.cfd"
     }
   ],
   "reviews": [
