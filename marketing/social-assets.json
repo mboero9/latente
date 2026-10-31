@@ -593,6 +593,236 @@
       "text_model_requested": "gpt-6.1-sol",
       "reasoning_effort_requested": "max",
       "executor_model_setting_verified": false
+    },
+    {
+      "id": "news-nba-pritchard-boston-chicago-20261030",
+      "event_key": "nba:401909278:boston-chicago:final:2026-10-30",
+      "kind": "news",
+      "date": "2026-10-30",
+      "headline": "Pritchard enciende a Boston: 30 puntos y triunfo en la NBA Cup",
+      "summary": "Boston venció 125–111 a Chicago en su debut en la NBA Cup. Pritchard aportó 30 puntos desde el banco y Tatum sumó 26.",
+      "caption": "🏀 PRITCHARD ENCIENDE A BOSTON\n\nBoston Celtics venció 125–111 a Chicago Bulls este viernes 30 de octubre en el TD Garden, en el debut de ambos equipos por el Grupo C del Este de la NBA Cup 2026.\n\nPayton Pritchard fue el goleador del encuentro con 30 puntos desde el banco. Jayson Tatum acompañó con 26, siete rebotes y siete asistencias. Boston construyó la ventaja desde el arranque: ganó el primer cuarto 44–25 y se fue al descanso 78–49.\n\nEl triunfo le dio a los Celtics su cuarta victoria consecutiva y un comienzo ganador en la fase de grupos de la Copa. Caleb Wilson terminó como máximo anotador de Chicago con 23 puntos.\n\n¿Hasta dónde puede llegar Boston en esta NBA Cup? 👇 Guardá la noticia y seguí los partidos y resultados en https://latente.cfd/#/sport/nba\n\nFuente primaria: Boston Celtics / NBA.com, 30/10/2026.\nhttps://www.nba.com/celtics/news/game-recap-keys-20261030-chibos\n\nImagen: ilustración editorial original generada con IA; no es una fotografía del partido.\n\n#NBA #NBACup #Celtics #Latente #LatenteContenidoPRITCHARD20261030",
+      "image_path": "frontend/public/instagram/editorial/news-nba-pritchard-20261030-48f78cbfd6f3.jpg",
+      "image_url": "https://latente.cfd/instagram/editorial/news-nba-pritchard-20261030-48f78cbfd6f3.jpg",
+      "image_sha256": "48f78cbfd6f3afc605df0cfd0ed1f09fbbe14fc0939778944060cc1816e36752",
+      "size_bytes": 578669,
+      "width": 1080,
+      "height": 1350,
+      "original_image": {
+        "path": "generated_images/exec-fcb24cc9-73c1-4d2a-8135-806fd7cef358.png",
+        "generator": "imagegen",
+        "retained": true
+      },
+      "visual_rights": {
+        "type": "original_ai_editorial_illustration",
+        "owner": "Latente",
+        "disclosure": "Ilustración editorial"
+      },
+      "sources": [
+        {
+          "url": "https://www.nba.com/celtics/news/game-recap-keys-20261030-chibos",
+          "primary": true,
+          "retrieval": "HTTPS 200, full embedded article JSON parsed"
+        },
+        {
+          "url": "https://www.reuters.com/sports/basketball/celtics-win-4th-straight-roll-past-bulls-nba-cup-opener--flm-2026-10-31/",
+          "primary": false
+        },
+        {
+          "url": "https://latente.cfd/api/scoreboard/nba",
+          "primary": false
+        }
+      ],
+      "verification": {
+        "status": "confirmed",
+        "verified_at": "2026-10-31T16:36:49.346Z",
+        "event_date": "2026-10-30",
+        "article_published_at": "2026-10-31T03:40:00Z",
+        "facts": {
+          "home": "Boston Celtics",
+          "away": "Chicago Bulls",
+          "score": [
+            125,
+            111
+          ],
+          "pritchard_points": 30,
+          "tatum_points": 26
+        },
+        "visual_inspected": true
+      }
+    },
+    {
+      "id": "agenda-nba-20261031",
+      "event_key": "agenda:nba:2026-10-31",
+      "kind": "agenda",
+      "sport": "nba",
+      "target_date": "2026-10-31",
+      "preview_fixture_ids": [
+        "401909896",
+        "401909897",
+        "401909898",
+        "401909899",
+        "401909900",
+        "401909901",
+        "401909902"
+      ],
+      "caption": "🏀 SÁBADO DE NBA · 31/10/2026\n\nSiete partidos para seguir esta tarde y noche. Deslizá para ver los cruces con los escudos de ambos equipos.\n\n16:00 · Utah Jazz vs. Portland Trail Blazers\n19:00 · Charlotte Hornets vs. Philadelphia 76ers\n20:00 · New Orleans Pelicans vs. Atlanta Hawks\n21:00 · Memphis Grizzlies vs. Sacramento Kings\n21:00 · Milwaukee Bucks vs. Cleveland Cavaliers\n21:00 · San Antonio Spurs vs. Minnesota Timberwolves\n21:30 · Houston Rockets vs. Oklahoma City Thunder\n\nTodos los horarios son de Argentina y corresponden al inicio programado. El local aparece primero. La jornada de hoy es de temporada regular: esta agenda es distinta de los partidos de NBA Cup que se jugaron ayer.\n\n¿Cuál no te perdés? Guardá el carrusel y seguí la agenda y los resultados en https://latente.cfd/#/sport/nba\n\nFuente: Latente / ESPN, consulta del 31/10/2026.\nhttps://latente.cfd/api/us/nba/upcoming\n\nDiseño original de Latente. Logos utilizados para identificar a la liga y los equipos; sin afiliación oficial.\n\n#NBA #Basquet #AgendaNBA #Latente #LatenteContenidoNBAAGENDA20261031",
+      "slides": [
+        {
+          "image_path": "frontend/public/instagram/editorial/promo-nba-20261031-1-3856f3e698ba.jpg",
+          "image_url": "https://latente.cfd/instagram/editorial/promo-nba-20261031-1-3856f3e698ba.jpg",
+          "image_sha256": "3856f3e698baf632931944f428e623fc069546a850efa80222edf2431abead93",
+          "size_bytes": 231476,
+          "width": 1080,
+          "height": 1350,
+          "rows": [
+            {
+              "id": "401909896",
+              "league": "NBA",
+              "date": "2026-10-31T19:00Z",
+              "home": "Utah Jazz",
+              "away": "Portland Trail Blazers",
+              "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+              "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+              "home_score": 0,
+              "away_score": 0,
+              "status": "Scheduled",
+              "status_detail": "Sat, October 31st at 3:00 PM EDT",
+              "period": 0,
+              "clock": "0.0",
+              "completed": false,
+              "state": "pre"
+            },
+            {
+              "id": "401909897",
+              "league": "NBA",
+              "date": "2026-10-31T22:00Z",
+              "home": "Charlotte Hornets",
+              "away": "Philadelphia 76ers",
+              "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+              "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+              "home_score": 0,
+              "away_score": 0,
+              "status": "Scheduled",
+              "status_detail": "Sat, October 31st at 6:00 PM EDT",
+              "period": 0,
+              "clock": "0.0",
+              "completed": false,
+              "state": "pre"
+            },
+            {
+              "id": "401909898",
+              "league": "NBA",
+              "date": "2026-10-31T23:00Z",
+              "home": "New Orleans Pelicans",
+              "away": "Atlanta Hawks",
+              "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
+              "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+              "home_score": 0,
+              "away_score": 0,
+              "status": "Scheduled",
+              "status_detail": "Sat, October 31st at 7:00 PM EDT",
+              "period": 0,
+              "clock": "0.0",
+              "completed": false,
+              "state": "pre"
+            },
+            {
+              "id": "401909899",
+              "league": "NBA",
+              "date": "2026-11-01T00:00Z",
+              "home": "Memphis Grizzlies",
+              "away": "Sacramento Kings",
+              "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+              "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+              "home_score": 0,
+              "away_score": 0,
+              "status": "Scheduled",
+              "status_detail": "Sat, October 31st at 8:00 PM EDT",
+              "period": 0,
+              "clock": "0.0",
+              "completed": false,
+              "state": "pre"
+            }
+          ]
+        },
+        {
+          "image_path": "frontend/public/instagram/editorial/promo-nba-20261031-2-aebdc99d2866.jpg",
+          "image_url": "https://latente.cfd/instagram/editorial/promo-nba-20261031-2-aebdc99d2866.jpg",
+          "image_sha256": "aebdc99d2866f9856a148abbed3ab3a28e5b25eed616eee8c5aee64d216caaed",
+          "size_bytes": 222942,
+          "width": 1080,
+          "height": 1350,
+          "rows": [
+            {
+              "id": "401909900",
+              "league": "NBA",
+              "date": "2026-11-01T00:00Z",
+              "home": "Milwaukee Bucks",
+              "away": "Cleveland Cavaliers",
+              "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+              "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+              "home_score": 0,
+              "away_score": 0,
+              "status": "Scheduled",
+              "status_detail": "Sat, October 31st at 8:00 PM EDT",
+              "period": 0,
+              "clock": "0.0",
+              "completed": false,
+              "state": "pre"
+            },
+            {
+              "id": "401909901",
+              "league": "NBA",
+              "date": "2026-11-01T00:00Z",
+              "home": "San Antonio Spurs",
+              "away": "Minnesota Timberwolves",
+              "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+              "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
+              "home_score": 0,
+              "away_score": 0,
+              "status": "Scheduled",
+              "status_detail": "Sat, October 31st at 8:00 PM EDT",
+              "period": 0,
+              "clock": "0.0",
+              "completed": false,
+              "state": "pre"
+            },
+            {
+              "id": "401909902",
+              "league": "NBA",
+              "date": "2026-11-01T00:30Z",
+              "home": "Houston Rockets",
+              "away": "Oklahoma City Thunder",
+              "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+              "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+              "home_score": 0,
+              "away_score": 0,
+              "status": "Scheduled",
+              "status_detail": "Sat, October 31st at 8:30 PM EDT",
+              "period": 0,
+              "clock": "0.0",
+              "completed": false,
+              "state": "pre"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "https://latente.cfd/api/us/nba/upcoming"
+      ],
+      "visual_rights": {
+        "type": "original_layout",
+        "owner": "Latente",
+        "marks": "Team and league identifying marks from the ESPN assets used by Latente; no endorsement."
+      },
+      "verification": {
+        "status": "confirmed",
+        "verified_at": "2026-10-31T16:36:49.346Z",
+        "local_date": "2026-10-31",
+        "rows_verified": 7,
+        "visual_inspected": true
+      }
     }
   ]
 }
