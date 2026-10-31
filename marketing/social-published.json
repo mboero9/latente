@@ -387,7 +387,7 @@
       "kind": "promotion",
       "content_type": "preview",
       "slot": "2026-10-31:12:30:promotion",
-      "status": "sending",
+      "status": "published_pending_permalink",
       "reserved_at": "2026-10-31T16:34:47.896Z",
       "account": "latente.cfd",
       "dedup_scope": "preview_only",
@@ -450,7 +450,9 @@
           "verified_at": "2026-10-31T16:40:49.051699+00:00"
         }
       ],
-      "attempted_at": "2026-10-31T16:42:07.785Z"
+      "attempted_at": "2026-10-31T16:42:07.785Z",
+      "media_id": "18122940595939535",
+      "send_confirmed_at": "2026-10-31T16:43:01.142Z"
     }
   ],
   "reviews": [
