@@ -144,12 +144,34 @@
         1493225
       ],
       "kind": "results",
-      "status": "reserved",
+      "status": "sending",
       "slot": "2026-10-31:08:30:results",
       "date": "2026-10-30",
       "reserved_at": "2026-10-31T11:32:02.640Z",
       "account": "latente.cfd",
-      "history_checked_at": "2026-10-31T11:28:04.000Z"
+      "history_checked_at": "2026-10-31T11:28:04.000Z",
+      "attempted_at": "2026-10-31T11:38:49.087Z",
+      "image_url": "https://latente.cfd/instagram/editorial/argentina-sarmiento-rosario-20261030-75d46366c0e9.jpg",
+      "image_sha256": "75d46366c0e91d3f5a54b90697797acc9ff72f7f3ec979209100214f119be90d",
+      "deployment_id": "a3081a99-8407-4b87-b6fe-2460868d4dc2",
+      "deployment_commit": "bb550106f8b8172cd511728b24983ea957ed02fc",
+      "public_image_verified_at": "2026-10-31T11:38:18.219296+00:00",
+      "caption": "🇦🇷 FINAL DEL CLAUSURA · 30/10/2026\n\nSarmiento de Junín 1–2 Rosario Central.\n\nRosario Central ganó como visitante en el partido de la fecha 15 que Latente ya confirma como finalizado en tiempo reglamentario. El marcador corresponde al encuentro disputado el viernes 30 de octubre, no a un partido en vivo.\n\nConsultá el resto de los resultados y la agenda actualizada en https://latente.cfd/partidos-hoy/\n\nFuente: Latente / API-Football. Diseño original de Latente.\n\n#FutbolArgentino #LigaProfesional #RosarioCentral #Latente\n#LatentePartido1493225 #LatenteContenidoRES1493225",
+      "publication_plugin": "Windsor.ai",
+      "ci": {
+        "pr": 121,
+        "head_sha": "e0e3f9598579acfd84d5da5455b5ddc70e7e9aef",
+        "checks_passed": [
+          "site-crawler-smoke",
+          "instagram",
+          "docker",
+          "frontend",
+          "railway",
+          "backend",
+          "frontend-dependencies",
+          "backend-dependencies"
+        ]
+      }
     },
     {
       "id": "promo-clausura-agenda-20261031",
