@@ -33,6 +33,81 @@
       "text_model_requested": "gpt-6.1-sol",
       "reasoning_effort_requested": "max",
       "executor_model_setting_verified": false
+    },
+    {
+      "id": "meme-nba-control-tiempo-muerto-20261030",
+      "event_key": "meme:original:nba:control-remoto-tiempo-muerto:2026-10-30",
+      "date": "2026-10-30",
+      "kind": "meme",
+      "original_joke": true,
+      "status": "prepared",
+      "title": "El control remoto ya pidió tiempo muerto",
+      "summary": "Humor original sobre el hincha que intenta seguir varios partidos de básquet a la vez.",
+      "source_urls": [
+        "https://www.nba.com/games?date=2026-10-30"
+      ],
+      "verification": {
+        "status": "confirmed",
+        "verified_at": "2026-10-31T00:36:58.031Z",
+        "primary_sources": [
+          "NBA.com"
+        ],
+        "scope": "Contexto: diez cruces de NBA Cup el 30/10/2026. El remate y la escena son humor original sobre una situación general."
+      },
+      "visual_rights": {
+        "type": "original_graphic",
+        "owner": "Latente"
+      },
+      "visual_origin": "ai_editorial_illustration",
+      "visual_disclosure": "Ilustración editorial generada con IA",
+      "image_path": "frontend/public/instagram/editorial/meme-nba-control-20261030-c7c205aad651.jpg",
+      "image_url": "https://latente.cfd/instagram/editorial/meme-nba-control-20261030-c7c205aad651.jpg",
+      "image_sha256": "c7c205aad651e46bff9af15b868854cca3b4f89fa55bd5e72f8e6f9b70de73cc",
+      "width": 1080,
+      "height": 1350,
+      "size_bytes": 413536,
+      "original_image_path": "marketing/social-originals/meme-nba-control-20261030-bb1cbc799b2b.png",
+      "original_image_sha256": "bb1cbc799b2bc55f1189c6ef8e6c599205c18895373ef86f90a2056dfbc2e728",
+      "original_size_bytes": 1932544,
+      "brand_source": "frontend/public/latente-logo-3d.png",
+      "brand_source_blob_sha": "352b230cec5134637e0fb0c750d930d49b2aeb42",
+      "caption": "🏀 El único que pidió descanso fue el control. 😂\n\nNoche de NBA Cup y diez cruces en la programación del viernes 30 de octubre. Vos arrancás con la idea de seguir un partido tranquilo, pero entre mirar cómo viene otro y volver al que estabas viendo, el zapping termina jugando sus propios minutos.\n\nEn Latente nos tomamos muy en serio el deporte… y bastante menos en serio nuestra capacidad de elegir una sola pantalla. El tiempo muerto queda para el control; el debate lo abrimos acá.\n\n¿Seguís un partido entero o vas saltando entre varios? Contanos cuál elegiste y compartilo con ese amigo que siempre tiene “uno más” para mirar.\n\nMás agenda y cobertura en latente.cfd, enlace en la bio.\n\nContexto deportivo: programación oficial de NBA.com, 30/10/2026.\nhttps://www.nba.com/games?date=2026-10-30\n\nHumor original de Latente. Ilustración generada con IA.\n\n#NBA #NBACup #HumorDeportivo #Latente #LatenteContenidoMEMENBACONTROL20261030",
+      "meme_research": {
+        "searched_at": "2026-10-31T00:31:00Z",
+        "sources": [
+          {
+            "name": "ClutchPoints / NBA Memes",
+            "url": "https://clutchpoints.com/nba/memes",
+            "author": "ClutchPoints",
+            "usage": "Consulta temática; no se reutilizaron imágenes, texto, remates ni diseños.",
+            "permission_status": "no_verified_instagram_adaptation_permission",
+            "evidence_url": "https://clutchpoints.com/terms-of-service",
+            "freshness_note": "La búsqueda y la página abierta mostraron fechas diferentes; no se tomó una publicación concreta como hecho actual."
+          },
+          {
+            "name": "Memedroid",
+            "url": "https://es.memedroid.com/memes/top/day",
+            "usage": "Descubrimiento en búsqueda; no se reutilizó material.",
+            "permission_status": "not_verified"
+          }
+        ],
+        "decision": "Usar humor y gráfico originales de Latente. Ningún material de memes de terceros fue descargado ni republicado.",
+        "third_party_meme_assets_used": false
+      },
+      "duplicate_check": {
+        "checked_at": "2026-10-31T00:35:31Z",
+        "history_data_fetched_at": "2026-10-31T00:32:34Z",
+        "media_count": 25,
+        "caption_match_found": false,
+        "image_match_found": false,
+        "image_method": "Revisión visual de las 25 imágenes propias recientes en una hoja de contacto.",
+        "ledger_slot_reserved": true
+      },
+      "image_prompt": "Use case: ads-marketing / original sports humor illustration.\nCreate ONE finished original meme for Latente Instagram, vertical 4:5, 1080x1350-compatible. Premium witty sports editorial design in deep midnight navy, electric cyan and warm basketball orange, clean type hierarchy and large readable Spanish text, excellent phone legibility.\nReference image is a SUPPORTING BRAND INSERT, the exact official owner-provided Latente robot-and-wordmark PNG. Incorporate that exact existing logo discreetly, preserve its robot, lettering, colors, shape and final dot. Do not redesign or invent it.\nOriginal conceptual cartoon: an anthropomorphic ordinary television remote control, exhausted on a basketball sideline bench, tiny arms and legs, a white towel over its shoulder and a little water bottle beside it, making the familiar timeout gesture. Behind it several softly blurred generic screens show abstract basketball court shapes, with no identifiable athletes, no real match, no score, no channel/league/team logo, no broadcaster material, no borrowed meme image or copyrighted cartoon character. Charming professional 3D editorial illustration with depth, dramatic court lighting, and a textured orange basketball as secondary prop. Funny, warm, harmless sports-fan humor. The remote is a made-up object, not a real brand or product. Do not make this look like a documentary photograph.\nExact original Spanish text, keep all accents and spelling:\nSmall top label: \"NOCHE DE NBA\"\nUpper setup, large: \"YO QUERÍA SEGUIR UN SOLO PARTIDO.\"\nLower punchline, even larger and emphatic: \"EL CONTROL REMOTO YA PIDIÓ TIEMPO MUERTO.\"\nReadable footer: \"Humor original de Latente · 30/10/2026\"\nDisclosure footer: \"Ilustración editorial\"\nWebsite: \"latente.cfd\"\nKeep every letter inside generous safe margins; no other text, no match results, no invented factual news. Make the visual protagonist the exhausted remote and make both setup and punchline instantly understandable. One polished ready-to-publish image.",
+      "generation_edit": "Corrección con imagegen para quitar marcas de terceros de las zapatillas; se preservaron texto, composición y marca Latente.",
+      "text_model_requested": "gpt-6.1-sol",
+      "reasoning_effort_requested": "max",
+      "executor_model_setting_verified": false
     }
   ]
 }
