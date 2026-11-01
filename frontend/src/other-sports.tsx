@@ -1,4 +1,6 @@
 import { useState } from "preact/hooks";
+import { sports } from "./sport-catalog";
+export { sports } from "./sport-catalog";
 import { useApi } from "./api";
 import { SportsStandings } from "./sports-standings";
 import {CompetitionRulesPanel} from "./competition-rules";
@@ -18,25 +20,7 @@ import { leagueHonours } from "./league-honours";
 import { SportCountryExplorer, countryForGame, matchesCompetition,
   normalizedSportCountry, competitionKey, type SportCompetition } from "./sport-country-explorer";
 import type { League, Team } from "./types";
-export const sports = [
-  { slug: "nhl", name: "NHL · Hockey", emoji: "🏒" },
-  { slug: "mlb", name: "MLB · Béisbol", emoji: "⚾" },
-  { slug: "nba", name: "NBA", emoji: "🏀" },
-  { slug: "wnba", name: "WNBA", emoji: "🏀" },
-  { slug: "basketball", name: "Básquet", emoji: "🏀" },
-  { slug: "handball", name: "Handball", emoji: "🤾" },
-  { slug: "volleyball", name: "Vóley", emoji: "🏐" },
-  { slug: "f1", name: "Fórmula 1", emoji: "🏎️" },
-  { slug: "motogp", name: "MotoGP", emoji: "🏍️" },
-  { slug: "tennis", name: "Tenis", emoji: "🎾" },
-  { slug: "badminton", name: "Bádminton", emoji: "🏸" },
-  { slug: "cricket", name: "Cricket", emoji: "🏏" },
-  { slug: "golf", name: "Golf", emoji: "⛳" },
-  { slug: "nfl", name: "NFL", emoji: "🏈" },
-  { slug: "rugby", name: "Rugby", emoji: "🏉" },
-  { slug: "mma", name: "MMA · UFC", emoji: "🥋" },
-  { slug: "boxing", name: "Boxeo", emoji: "🥊" },
-] as const;
+
 /** Consultas oficiales: no se conoce la señal del partido individual. */
 type SportStatus = { name: string; configured: boolean; note: string };
 type Archive = { season: number; matches_loaded: number; official_leader: {team: Team;group: string}|null;leading_scorer:{name:string;goals:number;team:Team}|null;complete:boolean };
