@@ -24,7 +24,7 @@ def test_all_branded_leagues_include_confirmed_assets():
     # World basketball retains the orange ball, not a national LAB mark.
     assert 'if (slug==="basketball")' not in nav
     assert 'src="/lab-mark.svg"' not in nav
-    assert '"Básquet"' in read("frontend/src/other-sports.tsx")
+    assert '"Básquet"' in read("frontend/src/sport-catalog.ts")
     # Rugby keeps an original ball rather than an association logo.
     assert 'if(slug==="rugby")return <img' in nav
     assert 'src="/sports/rugby-ball-latente.svg"' in nav
