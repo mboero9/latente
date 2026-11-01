@@ -1758,10 +1758,10 @@ function App() {
           <NavRail activePath={route}>
             {[
               ["/", "Partidos"],
-              ["/tv", "📺 Dónde ver"],
               ["/leagues", "Ligas"],
               [`/table/${first}`, "Posiciones"],
               [`/scorers/${first}`, "Goleadores"],
+              ["/tv", "📺 Dónde ver"],
               ["/world-scorers", "✦ HISTÓRICO"],
               ...[...sports].sort((a,b) => SPORT_NAV_ORDER.indexOf(a.slug) -
                 SPORT_NAV_ORDER.indexOf(b.slug))
