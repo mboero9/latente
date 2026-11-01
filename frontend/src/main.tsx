@@ -43,7 +43,7 @@ import { F1RaceMobileSpotlight } from "./f1-race-home";
 import { MessiGoalTracker } from "./messi-goal-tracker";
 
 
-import { sports, SportPage, HistoryPage } from "./other-sports";
+import { sports } from "./sport-catalog";
 import { NavRail } from "./nav-rail";
 import { sidebarLeagueSections } from "./sidebar-featured-leagues";
 import { SportNavLogo } from "./sport-nav-logo";
@@ -63,6 +63,8 @@ import { LivePriorityWidget } from "./live-priority-widget";
 
 // Route-only or below-the-fold features load on demand, keeping the initial
 // match list and the live F1 timing card in the main JavaScript bundle.
+const SportPage = lazy(() => import("./other-sports").then(m => ({ default: m.SportPage })));
+const HistoryPage = lazy(() => import("./other-sports").then(m => ({ default: m.HistoryPage })));
 const CupBracket = lazy(() => import("./cup-bracket").then(m => ({ default: m.CupBracket })));
 const WatchView = lazy(() => import("./watch-options").then(m => ({ default: m.WatchView })));
 const PromediosPage = lazy(() => import("./argentina-promedios").then(m => ({ default: m.PromediosPage })));
@@ -1982,7 +1984,7 @@ function App() {
                 ) : view === "analytics" ? (
                   <Suspense fallback={<Loading />}><FootballAnalytics league={league} /></Suspense>
                 ) : view === "history" ? (
-                  <HistoryPage league={league} />
+                  <Suspense fallback={<Loading />}><HistoryPage league={league} /></Suspense>
                 ) : view === "promedios" && league.id === 128 ? (
                   <Suspense fallback={<Loading />}><PromediosPage league={league} /></Suspense>
                 ) : view === "promedios" && lowerLeagueCode(league) ? (
@@ -2005,7 +2007,7 @@ function App() {
               </Empty>
             )
           ) : view === "sport" ? (
-            <SportPage slug={rawId} />
+            <Suspense fallback={<Loading />}><SportPage slug={rawId} /></Suspense>
           ) : view === "bet" ? (
             <Empty title="Sección retirada">
               <a href={link("/")}>Ver partidos</a>
