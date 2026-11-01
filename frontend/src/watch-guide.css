@@ -83,3 +83,135 @@
     .watch-home-cta { font-size:.84rem; }
   }
 }
+
+
+/* TV HUB 3D — legible logos, clear source hierarchy, phone-first actions. */
+@layer components {
+  .watch-guide-hero {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 100% 0%,rgba(80,214,197,.24),transparent 52%),
+      linear-gradient(128deg,#101d31 0%,#142c43 62%,#183952 100%);
+    border:1px solid rgba(122,218,234,.26);
+    box-shadow:0 15px 35px rgba(4,22,38,.14),inset 0 1px 0 rgba(255,255,255,.13);
+    color:#f8fdff; padding:clamp(1.2rem,3.8vw,2.3rem);
+  }
+  .watch-guide-hero::after {
+    content:""; position:absolute; width:240px; height:240px; border-radius:50%;
+    border:1px solid rgba(255,255,255,.13); right:-85px; top:-95px;
+    box-shadow:0 0 0 30px rgba(255,255,255,.035),0 0 0 65px rgba(255,255,255,.025);
+    pointer-events:none;
+  }
+  .watch-guide-hero .watch-section-overline,
+  .watch-guide-hero .updated {color:#b4d0dd}
+  .watch-guide-hero > :not(.watch-hero-brand){position:relative; z-index:1}
+  .watch-guide-hero h2 {font-size:clamp(1.75rem,3.5vw,2.5rem);letter-spacing:-.035em}
+  .watch-guide-hero p {color:#e1eef5;max-width:68ch}
+  .watch-hero-brand {display:flex;align-items:center;gap:.8rem;position:relative;z-index:1}
+  .watch-hero-brand-icon {
+    display:grid;place-items:center;width:35px;height:35px;border-radius:11px;
+    color:#fff;background:linear-gradient(145deg,#ff7f68,#df294d);
+    box-shadow:0 7px 0 rgba(118,18,40,.5),0 12px 18px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .watch-hero-kicker {display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.04em;color:#83f3d0}
+  .watch-platform-grid {display:grid!important;gap:.85rem!important}
+  .watch-platform-card, .watch-3d-mention-card {
+    display:grid;align-content:start;gap:.65rem;min-width:0;
+    padding:clamp(.85rem,1.6vw,1.15rem);
+    border:1px solid var(--line);border-radius:17px;
+    background:linear-gradient(145deg,var(--surface) 0%,var(--soft) 100%);
+    box-shadow:0 7px 18px rgba(12,31,50,.055),inset 0 1px 0 rgba(255,255,255,.12);
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  }
+  .watch-platform-card:hover, .watch-3d-mention-card:hover {
+    transform:translateY(-2px);
+    box-shadow:0 15px 27px rgba(12,31,50,.13);
+  }
+  .watch-platform-card:hover{border-color:var(--green)}
+  .watch-platform-main{display:flex;align-items:center;gap:1rem;min-width:0}
+  .watch-platform-copy{display:grid;align-content:center;gap:.3rem;min-width:0}
+  .watch-platform-copy h4{margin:0;font-size:clamp(.99rem,1.4vw,1.12rem);line-height:1.25;overflow-wrap:anywhere}
+  .watch-platform-caption{font-size:.62rem;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+  .watch-platform-card>p,.watch-3d-mention-card>p {
+    font-size:.82rem;line-height:1.5;color:var(--muted);margin:.15rem 0;overflow-wrap:anywhere
+  }
+  .watch-3d-app-icon{
+    position:relative;flex:0 0 74px;display:grid;place-items:center;
+    width:74px;height:74px;border-radius:21px;
+    transform:perspective(220px) rotateX(8deg) rotateY(-9deg) translateZ(0);
+    transform-style:preserve-3d;
+    box-shadow:8px 11px 0 rgba(10,24,37,.12),12px 18px 24px rgba(10,24,37,.19),inset 0 2px 2px rgba(255,255,255,.7);
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .watch-3d-app-icon::after{
+    content:"";position:absolute;inset:3px;border-radius:19px;
+    background:linear-gradient(145deg,rgba(255,255,255,.4),transparent 47%);
+    pointer-events:none;
+  }
+  .watch-platform-card:hover .watch-3d-app-icon,
+  .watch-3d-mention-card:hover .watch-3d-app-icon{
+    transform:perspective(230px) rotateX(2deg) rotateY(0) translateY(-2px)
+  }
+  .watch-official-app-icon{
+    background:linear-gradient(145deg,#fff,#e4f1f5);border:1px solid #c8dbe3
+  }
+  .watch-official-app-icon img{
+    width:49px;height:49px;object-fit:contain;border-radius:12px
+  }
+  .watch-unverified-app-icon{
+    background:linear-gradient(145deg,#2b2d37,#0d0f17);
+    border:1px solid rgba(255,255,255,.15);
+    box-shadow:8px 11px 0 rgba(10,24,37,.13),12px 18px 24px rgba(10,24,37,.23)
+  }
+  .watch-unverified-app-icon img{width:74px;height:74px;object-fit:cover;border-radius:21px}
+  .watch-platform-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto}
+  .watch-platform-actions a{
+    display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+    min-height:42px;padding:.55rem .8rem;border-radius:10px;
+    font-size:.76rem;font-weight:800;text-decoration:none;line-height:1.2;
+    transition:filter .16s ease,transform .16s ease;
+  }
+  .watch-platform-actions a:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .watch-button-primary{color:#fff!important;background:#136a56}
+  .watch-button-store{
+    color:var(--text)!important;border:1px solid var(--line);
+    background:var(--surface)
+  }
+  .watch-play-icon{
+    display:grid;place-items:center;width:19px;height:19px;border-radius:4px;
+    color:#fff;background:linear-gradient(135deg,#2bc789,#3b86e8,#ffce59);
+    font-size:12px
+  }
+  .watch-mention-note{font-size:.73rem;line-height:1.45;color:var(--muted)}
+  .watch-tag-neutral{border-color:var(--line);background:var(--soft)}
+  .watch-guide-sections{gap:1.25rem;align-items:stretch}
+  .watch-independent-section{border-top-color:#d08d53}
+  .watch-official-section{border-top-color:#178d77}
+  .watch-source-section{align-content:start;gap:1rem;padding:clamp(1rem,2.3vw,1.35rem);box-shadow:0 8px 26px rgba(4,25,42,.075)}
+  .watch-guide .watch-selectors{
+    margin:.3rem 0;padding:1rem;border-radius:14px;border:1px solid var(--line);background:var(--soft)
+  }
+  .watch-guide .watch-selectors label{font-size:.82rem}
+  .watch-guide .watch-selectors select{border-radius:11px;min-height:48px;margin-top:.4rem;font-weight:700}
+  .watch-source-explain,.watch-section-heading + p{line-height:1.6}
+  .watch-view .watch-platform-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+  .watch-view .watch-selectors select{min-height:45px;padding:.6rem .8rem;border-radius:10px;background:var(--surface);color:var(--text);border:1px solid var(--line)}
+  .watch-view .watch-independent-section{margin-top:1.4rem}
+  .watch-match-heading {border-radius:18px;padding:1.25rem;background:var(--soft);border:1px solid var(--line)}
+  .watch-match-subtitle{font-size:.85rem;color:var(--muted)}
+}
+@layer responsive {
+  @media(max-width:780px) {
+    .watch-guide-sections{grid-template-columns:minmax(0,1fr)}
+    .watch-platform-main{gap:.85rem}
+    .watch-guide-hero{padding:1.2rem}
+  }
+  @media(max-width:400px) {
+    .watch-platform-actions a{flex:1 1 100%;min-height:44px}
+    .watch-3d-app-icon{width:62px;height:62px;flex-basis:62px;border-radius:17px}
+    .watch-3d-app-icon img,.watch-unverified-app-icon img{width:62px;height:62px;border-radius:17px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .watch-platform-card,.watch-3d-mention-card,.watch-3d-app-icon,.watch-platform-actions a{transition:none}
+  }
+}
