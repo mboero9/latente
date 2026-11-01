@@ -5549,3 +5549,28 @@ footer .footer-developer { order: 5; }
   .f1-qualy-shortcut-text small{font-size:.66rem;}
  }
 }
+
+
+/* Mobile-only promotion of the original En foco card.
+   Desktop markup, column layout and visual position are unchanged. */
+@layer components {
+  .home-content-columns .mobile-home-focus { display: none; }
+}
+@layer responsive {
+  @media (max-width: 800px) {
+    .home-content-columns .mobile-home-focus {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      margin: 0 0 18px;
+    }
+    .home-content-columns .mobile-home-focus .focus-card {
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+    }
+    .home-content-columns .home-right-column > .focus-card {
+      display: none;
+    }
+  }
+}
