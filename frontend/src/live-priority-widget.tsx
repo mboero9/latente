@@ -49,7 +49,9 @@ export function LivePriorityWidget(){
     </div>
     <div class="live-priority-foot">
       <small>{statusText(league.slug,game)}</small>
-      <a href={`#/sport/${league.slug}`}>Ver partidos <span aria-hidden="true">↗</span></a>
+      <a href={"#/tv/" + league.slug + "/" + encodeURIComponent(game.home) + "/" + encodeURIComponent(game.away)}
+         aria-label={`Dónde ver ${game.home} contra ${game.away}`}>
+         📺 Dónde ver <span aria-hidden="true">↗</span></a>
     </div>
   </aside>;
 }
