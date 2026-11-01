@@ -281,7 +281,7 @@ function MatchRow({
               ? hour(m.kickoff, tz)
               : labels[m.status] || m.status}
         </span>
-        {live && <a class="watch-live-link" href={link(`/watch/${m.id}`)} title="Opciones oficiales para ver este partido" aria-label={`Dónde ver ${m.home.name} contra ${m.away.name}`}>📺 Ver</a>}
+        {live && <a class="watch-live-link" href={link(`/tv/${m.id}`)} title="Guía por país para ver este partido" aria-label={`Dónde ver ${m.home.name} contra ${m.away.name}`}>📺 Ver</a>}
       </div>
       <a class="team home" href={link(`/team/${m.home.id}`)}>
         <span data-no-translate>{m.home.name}</span>
@@ -776,7 +776,11 @@ function FixturesView({
               <LivePriorityWidget />
             </div>
           )}
-          {league && <LeagueRecent id={league.id} season={league.season} />}
+          {!league && <a class="watch-home-cta" href={link("/tv")}>
+             <span>📺 Dónde ver los partidos de hoy · Canales y plataformas por país</span>
+             <span aria-hidden="true">Ver opciones ↗</span>
+           </a>}
+           {league && <LeagueRecent id={league.id} season={league.season} />}
           {!league && Date.now() >= Date.parse("2026-10-31T20:30:00Z") &&
             Date.now() <= Date.parse("2026-11-02T03:00:00Z") &&
             <button type="button" class="f1-qualy-mobile-shortcut"
@@ -1531,7 +1535,7 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
               )}
               {shootout && <p class="detail-penalties">Tanda de penales: {shootout.home}–{shootout.away}</p>}
               <MatchDecisionNote match={m}/>
-              <a class="watch-detail-link" href={link(`/watch/${m.id}`)}>📺 Dónde ver · Plataformas oficiales</a>
+              <a class="watch-detail-link" href={link(`/tv/${m.id}`)}>📺 Dónde ver · Guía por país</a>
               <Updated meta={result.meta} />
             </article>
             <MatchMediaTabs key={m.id} match={m}/>
@@ -1634,6 +1638,17 @@ function LeaguesView({ leagues }: { leagues: League[] }) {
       )}
     </>
   );
+}
+
+/** Contexto de partido multideporte, sin atribuir derechos de transmisión. */
+function tvEventLabel(route:string):string|undefined {
+  const parts=route.split("/");
+  if(parts[1]!=="tv" || parts.length<5) return undefined;
+  try {
+    const home=decodeURIComponent(parts[3]);
+    const away=decodeURIComponent(parts[4]);
+    return home && away ? `${home} vs. ${away}` : undefined;
+  } catch { return undefined; }
 }
 
 function App() {
@@ -1743,10 +1758,10 @@ function App() {
           <NavRail activePath={route}>
             {[
               ["/", "Partidos"],
+              ["/tv", "📺 Dónde ver"],
               ["/leagues", "Ligas"],
               [`/table/${first}`, "Posiciones"],
               [`/scorers/${first}`, "Goleadores"],
-              ["/tv", "📺 Dónde ver"],
               ["/world-scorers", "✦ HISTÓRICO"],
               ...[...sports].sort((a,b) => SPORT_NAV_ORDER.indexOf(a.slug) -
                 SPORT_NAV_ORDER.indexOf(b.slug))
@@ -1763,7 +1778,7 @@ function App() {
                 ? route === path
                 : ((view === "" && path === "/") || path.split("/")[1] === view);
               return <a key={path} class={(active ? "active " : "") +
-                  (path==="/world-scorers"?"nav-history-feature":"")}
+                  (path==="/world-scorers"?"nav-history-feature":"") + (path==="/tv"?" nav-watch-feature":"")}
                 aria-current={active ? "page" : undefined} href={link(path)}
                 title={path==="/world-scorers" ? "Abrir histórico del fútbol" : undefined}>
                   {navSport && <SportNavLogo slug={navSport.slug} fallback={navSport.emoji}/>}
@@ -1977,7 +1992,8 @@ function App() {
               <a href={link("/")}>Ver partidos</a>
             </Empty>
           ) : view === "tv" ? (
-            <WatchGuide />
+            Number.isInteger(id) && id>0 ? <WatchView id={id} /> :
+              <WatchGuide initialSport={rawId || undefined} fixtureTitle={tvEventLabel(route)} />
           ) : view === "legends" ? (
             <FootballLegendsCompare />
           ) : view === "world-scorers" ? (
