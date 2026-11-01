@@ -121,3 +121,14 @@
     .multi-home-grid { grid-template-columns: 1fr; }
   }
 }
+
+@layer components {
+  .multi-home-game-actions { display:flex; justify-content:space-between; gap:.6rem; align-items:center; flex-wrap:wrap; margin-top:auto; }
+  .multi-home-watch-link {
+    display:inline-flex; justify-content:center; align-items:center;
+    min-height:40px; padding:.5rem .75rem; background:var(--green-soft);
+    color:var(--text); border:1px solid var(--green); border-radius:10px;
+    text-decoration:none; font-weight:800; font-size:.78rem;
+  }
+  .multi-home-watch-link:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
+}

@@ -129,9 +129,12 @@ function GameCard({ game }: { game: HomeGame }) {
         {scoreAvailable ? String(game.homeScore) + " : " + String(game.awayScore) : "— : —"}
       </strong>
     </div>
-    <a class="multi-home-game-link" href={"#/sport/" + game.sport.slug}>
-      Ver {game.sport.title} ↗
-    </a>
+    <div class="multi-home-game-actions">
+      <a class="multi-home-watch-link"
+        href={"#/tv/" + game.sport.slug + "/" + encodeURIComponent(game.home) + "/" + encodeURIComponent(game.away)}
+        aria-label={`Dónde ver ${game.home} contra ${game.away}`}>📺 Dónde ver</a>
+      <a class="multi-home-game-link" href={"#/sport/" + game.sport.slug}>Ver {game.sport.title} ↗</a>
+    </div>
   </article>;
 }
 
@@ -219,7 +222,7 @@ export function MultisportHome() {
           <strong>{f1session.kind==="practice"?"Práctica libre "+f1session.number:
             f1session.kind==="qualifying"?"Clasificación":"Carrera"}</strong>
           <p class="multi-home-event-sub" data-no-translate>{f1?.data?.weekend?.event}</p>
-          <a class="multi-home-game-link" href="#/sport/f1">Ver Fórmula 1 ↗</a>
+          <a class="multi-home-game-link" href={"#/tv/f1/" + encodeURIComponent(f1?.data?.weekend?.event || "Gran Premio") + "/" + encodeURIComponent(f1session.kind)}>📺 Dónde ver Fórmula 1 ↗</a>
         </article>}
         {races.map(event=><article class="multi-home-game" key={event.id}>
           <div class="multi-home-game-top"><span>🏍️ MotoGP · {raceInProgress.includes(event)?"EN CURSO":"Próximo GP"}</span>
@@ -228,7 +231,7 @@ export function MultisportHome() {
           <strong data-no-translate>{event.name}</strong>
           <p class="multi-home-event-sub" data-no-translate>{event.circuit}</p>
           <small class="multi-home-event-sub">Fecha del GP confirmada · hora de largada pendiente</small>
-          <a class="multi-home-game-link" href="#/sport/motogp">Ver MotoGP ↗</a>
+          <a class="multi-home-game-link" href={"#/tv/motogp/" + encodeURIComponent(event.name) + "/" + encodeURIComponent("MotoGP")}>📺 Dónde ver MotoGP ↗</a>
         </article>)}
       </div>
     </section>}
