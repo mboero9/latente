@@ -167,6 +167,9 @@ export function SportPage({ slug }: { slug: string }) {
           <strong class="sport-team sport-team-away"><TeamMark name={game.away} logo={game.away_logo} sport={slug} teamId={game.away_id}/><span data-no-translate>{game.away}</span></strong>
         </div>
         <small>{game.status || "Estado no informado"}</small>
+        <a class="multi-home-watch-link"
+           href={"#/tv/" + slug + "/" + encodeURIComponent(game.home) + "/" + encodeURIComponent(game.away)}
+           aria-label={`Dónde ver ${game.home} contra ${game.away}`}>📺 Dónde ver · por país</a>
 
       </article>)}</div> : <article class="panel sport-intro"><h2>No hay encuentros para esta fecha</h2>
         <p>Probá Resultados o Próximos. El proveedor puede no cubrir esta competencia o temporada en el plan gratuito.</p>
