@@ -4,6 +4,7 @@ import { InstagramChannel, WhatsAppChannel } from "./whatsapp-channel";
 import { OrganicDiscovery, ShareActions } from "./share-actions";
 import { render, type ComponentChildren } from "preact";
 import { useEffect, useState } from "preact/hooks";
+import { lazy, Suspense } from "preact/compat";
 import { routeOrigin, restoreRouteScroll, trackHashNavigation } from "./scroll-preservation";
 import { DISPLAY_REFRESH_MS, useApi } from "./api";
 import type {
@@ -25,23 +26,23 @@ import { PenaltyIncidentLine, type PenaltySnapshot } from "./penalty-incidents";
 import { LiveIncidentStrip, type LiveIncidentSnapshot } from "./live-incidents";
 import { verifiedShootout } from "./penalty-score";
 import {CompetitionRulesPanel,MatchDecisionNote} from "./competition-rules";
-import { CupBracket } from "./cup-bracket";
+
 import {InternationalCupOverview, INTERNATIONAL_CUP_IDS} from "./international-cups";
 import { WatchGuide } from "./watch-guide";
 import { LeagueRecent } from "./league-recent";
-import { WatchView } from "./watch-options";
-import { PromediosPage } from "./argentina-promedios";
+
+
 import { argentinePositionZone, ZoneTag, ZoneLegend } from "./argentina-table-zones";
 import { lowerLeagueCode, LowerLeaguePromedios } from "./lower-league-promedios";
 import { ArgentinaAnnual } from "./argentina-annual";
-import { F1Champions } from "./f1-champions";
+
 import { F1LiveTiming } from "./f1-live-timing";
 import { F1RaceMobileSpotlight } from "./f1-race-home";
-import { F1MexicoQualifying } from "./f1-mexico-qualifying";
-import { CombatSportsPanel } from "./combat-sports";
+
+
 import { MessiGoalTracker } from "./messi-goal-tracker";
-import { ArgentinaAlltime } from "./reference-sports";
-import { FootballAnalytics } from "./football-analytics";
+
+
 import { sports, SportPage, HistoryPage } from "./other-sports";
 import { NavRail } from "./nav-rail";
 import { sidebarLeagueSections } from "./sidebar-featured-leagues";
@@ -59,6 +60,17 @@ import { ClubHonours, NationalHonours } from "./historical-honours";
 import { FootballLegendsCompare } from "./football-legends";
 import { MultisportHome } from "./multisport-home";
 import { LivePriorityWidget } from "./live-priority-widget";
+
+// Route-only or below-the-fold features load on demand, keeping the initial
+// match list and the live F1 timing card in the main JavaScript bundle.
+const CupBracket = lazy(() => import("./cup-bracket").then(m => ({ default: m.CupBracket })));
+const WatchView = lazy(() => import("./watch-options").then(m => ({ default: m.WatchView })));
+const PromediosPage = lazy(() => import("./argentina-promedios").then(m => ({ default: m.PromediosPage })));
+const ArgentinaAlltime = lazy(() => import("./reference-sports").then(m => ({ default: m.ArgentinaAlltime })));
+const FootballAnalytics = lazy(() => import("./football-analytics").then(m => ({ default: m.FootballAnalytics })));
+const F1Champions = lazy(() => import("./f1-champions").then(m => ({ default: m.F1Champions })));
+const F1MexicoQualifying = lazy(() => import("./f1-mexico-qualifying").then(m => ({ default: m.F1MexicoQualifying })));
+const CombatSportsPanel = lazy(() => import("./combat-sports").then(m => ({ default: m.CombatSportsPanel })));
 
 // The major senior cups and Argentine Primera lead the home and shortcuts.
 const CURRENT_CLAUSURA_2026 = new Date().getFullYear() === 2026 &&
@@ -632,7 +644,7 @@ function MatchListing({
 function MiniTable({ league }: { league: League | undefined }) {
   const { result } = useApi<Standing[]>(
     league ? `/api/leagues/${league.id}/standings` : null,
-    DISPLAY_REFRESH_MS,
+    60000,
   );
   if (!league || !result?.data.length) return null;
   const group = result.data[0].group;
@@ -689,16 +701,16 @@ function FixturesView({
   useEffect(() => {
     setPage(0);
   }, [day, league?.id, live]);
-  const pageSize = live ? 300 : 150;
+  const pageSize = 35; // Server-side pagination: bound payload and rendered match cards.
   const { result, loading, error, retry } = useApi<Match[]>(
     `/api/fixtures?date=${day}&tz=${encodeURIComponent(tz)}&offset=${page * pageSize}&limit=${pageSize}${league ? `&league_id=${league.id}` : ""}${live ? "&live=true" : ""}`,
-    DISPLAY_REFRESH_MS,
+    live ? DISPLAY_REFRESH_MS : 10000,
   );
   // En foco usa los candidatos globales priorizados desde PostgreSQL,
   // no los primeros 300 por kickoff. Independiente de fecha, liga y página.
   const { result: focusCandidates } = useApi<{
     live: Match[]; upcoming: Match[];
-  }>("/api/fixtures/focus", DISPLAY_REFRESH_MS);
+  }>("/api/fixtures/focus", live ? DISPLAY_REFRESH_MS : 10000);
   const {result: liveForms} = useApi<LiveTeamForm[]>("/api/fixtures/live/form", 60000);
   const {result: livePenalties} = useApi<PenaltySnapshot[]>("/api/fixtures/live/incidents", 30000);
   // Reuse the stored incident snapshots for current and final matches.
@@ -929,9 +941,9 @@ function FixturesView({
             <span class="f1-home-mobile-arrow" aria-hidden="true">↗</span>
           </a>}
           {!league && <F1LiveTiming compact/>}
-          {!league && <F1Champions compact/>}
-          {!league && <F1MexicoQualifying/>}
-          {!league && <CombatSportsPanel compact/>}
+          {!league && <Suspense fallback={null}><F1Champions compact/></Suspense>}
+          {!league && <Suspense fallback={null}><F1MexicoQualifying/></Suspense>}
+          {!league && <Suspense fallback={null}><CombatSportsPanel compact/></Suspense>}
           {!league && (
             <div class="home-historics" aria-label="Tablas históricas del fútbol">
               <div class="view-heading home-historics-heading">
@@ -1596,8 +1608,8 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
 
 function LeaguesView({ leagues }: { leagues: League[] }) {
   const [query, setQuery] = useState("");
-  const [visible, setVisible] = useState(60);
-  useEffect(() => setVisible(60), [query]);
+  const [visible, setVisible] = useState(35);
+  useEffect(() => setVisible(35), [query]);
   const list = leagues.filter((l) =>
     `${l.name} ${cn(l.country)}`.toLowerCase().includes(query.toLowerCase()),
   ).sort((a,b)=>leaguePriority(a.id,a.country)-leaguePriority(b.id,b.country)||
@@ -1634,7 +1646,7 @@ function LeaguesView({ leagues }: { leagues: League[] }) {
         ))}
       </div>
       {list.length > visible && (
-        <button class="panel-link" onClick={() => setVisible((n) => n + 60)}>
+        <button class="panel-link" onClick={() => setVisible((n) => n + 35)}>
           Mostrar más ligas ({visible} de {list.length})
         </button>
       )}
@@ -1673,8 +1685,8 @@ function App() {
   useEffect(() => observeLanguage(language), [language]);
   useEffect(() => trackHashNavigation(setRoute), []);
   useEffect(() => restoreRouteScroll(route), [route]);
-  const leaguesApi = useApi<League[]>("/api/leagues", DISPLAY_REFRESH_MS),
-    statusApi = useApi<Status>("/api/status", DISPLAY_REFRESH_MS);
+  const leaguesApi = useApi<League[]>("/api/leagues", 300000),
+    statusApi = useApi<Status>("/api/status", 60000);
   const leagues = leaguesApi.result?.data || [],
     status = statusApi.result?.data;
   const mode = status?.mode || leaguesApi.result?.meta.mode;
@@ -1954,7 +1966,7 @@ function App() {
                 {view === "league" && INTERNATIONAL_CUP_IDS.has(league.id) ? (
                   <InternationalCupOverview league={league} />
                 ) : view === "league" && league.kind?.toLowerCase() !== "league" ? (
-                  <CupBracket league={league} />
+                  <Suspense fallback={<Loading />}><CupBracket league={league} /></Suspense>
                 ) : view === "league" || view === "fixtures" ? (
                   <FixturesView
                     league={league}
@@ -1964,21 +1976,21 @@ function App() {
                     setDay={setDay}
                   />
                 ) : view === "bracket" ? (
-                  <CupBracket league={league} />
+                  <Suspense fallback={<Loading />}><CupBracket league={league} /></Suspense>
                 ) : view === "table" ? (
                   <TableView league={league} />
                 ) : view === "analytics" ? (
-                  <FootballAnalytics league={league} />
+                  <Suspense fallback={<Loading />}><FootballAnalytics league={league} /></Suspense>
                 ) : view === "history" ? (
                   <HistoryPage league={league} />
                 ) : view === "promedios" && league.id === 128 ? (
-                  <PromediosPage league={league} />
+                  <Suspense fallback={<Loading />}><PromediosPage league={league} /></Suspense>
                 ) : view === "promedios" && lowerLeagueCode(league) ? (
                   <LowerLeaguePromedios league={league} />
                 ) : view === "annual" && league.id === 128 ? (
                   <ArgentinaAnnual />
                 ) : view === "alltime" && league.id === 128 ? (
-                  <ArgentinaAlltime />
+                  <Suspense fallback={<Loading />}><ArgentinaAlltime /></Suspense>
                 ) : view === "scorers" ? (
                   <ScorersView league={league} />
                 ) : view === "assists" ? (
@@ -1999,7 +2011,7 @@ function App() {
               <a href={link("/")}>Ver partidos</a>
             </Empty>
           ) : view === "tv" ? (
-            Number.isInteger(id) && id>0 ? <WatchView id={id} /> :
+            Number.isInteger(id) && id>0 ? <Suspense fallback={<Loading />}><WatchView id={id} /></Suspense> :
               <WatchGuide initialSport={rawId || undefined} fixtureTitle={tvEventLabel(route)} />
           ) : view === "legends" ? (
             <FootballLegendsCompare />
@@ -2012,7 +2024,7 @@ function App() {
           ) : view === "match" ? (
             <MatchView id={id} tz={tz} />
           ) : view === "watch" ? (
-            <WatchView id={id} />
+            <Suspense fallback={<Loading />}><WatchView id={id} /></Suspense>
           ) : view === "" ? (
             <FixturesView leagues={leagues} tz={tz} day={day} setDay={setDay} />
           ) : (
