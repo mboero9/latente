@@ -167,7 +167,7 @@ def current_race_grid(now=None, fetch=None, reserve=None):
                             "grid": True, "provider": PROVIDER,
                             "official_url": f"https://www.formula1.com/en/racing/{now.year}",
                         }
-                ttl = 1800 if remaining <= 30 * 3600 else 7200
+                ttl = 180 if remaining <= 0 else (1800 if remaining <= 30 * 3600 else 7200)
             else:
                 ttl = 7200
         except (ProviderUnavailable, httpx.HTTPError, ValueError, TypeError,
