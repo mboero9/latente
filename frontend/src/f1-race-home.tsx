@@ -64,7 +64,11 @@ export function F1RaceMobileSpotlight(){
   const insideWindow=Number.isFinite(starts)&&Number.isFinite(ends)&&
     clock>=starts&&clock<ends;
   // Verify an actual race, never promote a practice/qualifying classification.
-  const isRace=/^(race|grand prix|gran premio|carrera|corrida)$/i.test((feed?.session||"").trim());
+  const sessionLabel=(feed?.session||"").trim();
+  const explicitlyNotRace=/practice|quali|clasific|classific|sprint|entrenamiento/i.test(sessionLabel);
+  const isRace=!explicitlyNotRace && (
+    /race|grand prix|gran premio|carrera|corrida/i.test(sessionLabel) ||
+    (session?.kind==="race" && insideWindow));
   const confirmed=Boolean(feed?.active && isRace && feed?.drivers?.length);
   const finished=Boolean(feed?.race_finished || (
     feed?.completed?.available && feed.completed.kind==="race"));
