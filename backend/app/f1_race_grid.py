@@ -106,7 +106,7 @@ def current_race_grid(now=None, fetch=None, reserve=None):
             from .sports_scheduler import reserve_quota
             reserve = reserve_quota
 
-        result = {"weekend": None, "completed": None}
+        result = {"weekend": None, "completed": None, "race_finished": False}
         ttl = 3600
         try:
             status = request("status")
@@ -124,6 +124,16 @@ def current_race_grid(now=None, fetch=None, reserve=None):
             races = request("races", {"season": now.year, "type": "Race"})
             if not isinstance(races, list):
                 raise ProviderUnavailable("invalid_response")
+            # An actual provider-finished race replaces the mobile home takeover
+            # immediately, even before the scheduled two-hour window has ended.
+            result["race_finished"] = any(
+                isinstance(item, dict) and item.get("type") == "Race"
+                and item.get("season") == now.year
+                and item.get("status") in {"Finished", "Completed", "Ended"}
+                and (started := _race_time(item)) is not None
+                and 0 <= (now - started).total_seconds() <= 4 * 3600
+                for item in races
+            )
             race = nearest_race(races, now)
             if race:
                 starts = _race_time(race)
