@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "timezone": "America/Argentina/Buenos_Aires",
+  "editorial_brand": "Latente",
+  "cta_image": "Seguilos en latente.cfd",
+  "cta_url": "https://latente.cfd",
+  "dispatcher": {
+    "type": "chatgpt_hourly_task",
+    "task_id": "6ae5144608288191a98f57606e069181",
+    "minute": 30,
+    "model_preference": "chat_max_not_work",
+    "model_enforcement_available": false,
+    "publisher": "windsor_ai_instagram",
+    "account_id": "17841416083596666",
+    "single_publisher": true
+  },
+  "limits": {
+    "agenda_posts_per_day": 5,
+    "agenda_posts_per_cycle": 1,
+    "news_per_day": 2,
+    "reels_per_day": 1,
+    "memes_per_day": 1,
+    "do_not_publish_without_events": true
+  },
+  "visual": {
+    "width": 1080,
+    "height": 1350,
+    "format": "JPEG",
+    "target_style": "premium 3D sports broadcast editorial; cyan/orange lighting; depth, relief, correct official marks and deterministic text overlays",
+    "logo_path": "frontend/public/latente-logo-3d.png",
+    "required_cta": true,
+    "ai_illustration_disclosure": true,
+    "max_rows_per_slide": 4
+  },
+  "dispatch": [
+    {
+      "id": "futbol-argentina",
+      "local_time": "07:30",
+      "sports": [
+        "football"
+      ],
+      "competitions": [
+        "Liga Profesional",
+        "Copa Argentina",
+        "otros torneos argentinos activos"
+      ],
+      "editorial_priority": 1
+    },
+    {
+      "id": "futbol-europa-copas",
+      "local_time": "08:30",
+      "sports": [
+        "football"
+      ],
+      "competitions": [
+        "Premier League",
+        "LaLiga",
+        "Serie A",
+        "Bundesliga",
+        "Ligue 1",
+        "Champions League",
+        "Europa League",
+        "Conference League",
+        "Libertadores",
+        "Sudamericana"
+      ],
+      "editorial_priority": 2
+    },
+    {
+      "id": "nba-wnba",
+      "local_time": "09:30",
+      "sports": [
+        "basketball"
+      ],
+      "competitions": [
+        "NBA",
+        "WNBA"
+      ],
+      "editorial_priority": 3
+    },
+    {
+      "id": "nfl",
+      "local_time": "10:30",
+      "sports": [
+        "american_football"
+      ],
+      "competitions": [
+        "NFL"
+      ],
+      "editorial_priority": 4
+    },
+    {
+      "id": "rugby",
+      "local_time": "11:30",
+      "sports": [
+        "rugby"
+      ],
+      "competitions": [
+        "Top 14",
+        "Premiership Rugby",
+        "Pumas",
+        "URBA",
+        "Six Nations",
+        "Super Rugby",
+        "URC"
+      ],
+      "editorial_priority": 5
+    },
+    {
+      "id": "f1-motogp",
+      "local_time": "12:30",
+      "sports": [
+        "formula_1",
+        "motogp"
+      ],
+      "competitions": [
+        "Formula 1",
+        "MotoGP"
+      ],
+      "editorial_priority": 6
+    },
+    {
+      "id": "resto-multideporte",
+      "local_time": "13:30",
+      "sports": [
+        "hockey",
+        "baseball",
+        "tennis",
+        "boxing",
+        "mma",
+        "cricket"
+      ],
+      "competitions": [
+        "NHL",
+        "MLB",
+        "ATP",
+        "WTA",
+        "Boxeo",
+        "MMA",
+        "Cricket"
+      ],
+      "editorial_priority": 7,
+      "rotation": "least_recently_covered_active_sport_last_7d"
+    }
+  ],
+  "other_windows": {
+    "from": "14:30",
+    "to": "06:30",
+    "rule": "hourly coverage-gap review and verified live/final results; 12:30,18:30 news; 20:30 licensed reel; 21:30 original meme"
+  },
+  "antiduplicate": {
+    "journal": "marketing/social-published.json",
+    "assets": "marketing/social-assets.json",
+    "read_instagram_history": true,
+    "never_retry_uncertain": true
+  },
+  "notes": "Machine-readable contract for the single hourly ChatGPT task. Not a separate GitHub/Meta publisher; no added paid API and no new automation slots."
+}
