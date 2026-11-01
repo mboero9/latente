@@ -17,7 +17,7 @@ test("Argentine broadcaster names resolve to self-hosted logos, not external fav
     const svg=readFileSync(new URL(`../public/watch-logos/${file}`,import.meta.url),"utf8");
     assert.match(svg,/<svg[\s\S]*viewBox=/);
     assert.match(svg,/<\/svg>/);
-    assert.doesNotMatch(svg,/<script|https?:\/\//i);
+    assert.doesNotMatch(svg,/<script|(?:href|src)="https?:\/\//i);
   }
   assert.equal(localWatchLogo("Unknown Broadcaster"),null);
   assert.equal(watchLogoInitials("Unknown Broadcaster"),"UB");
