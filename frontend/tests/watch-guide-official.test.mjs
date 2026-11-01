@@ -22,7 +22,9 @@ test("Named informal providers are informational, not outbound streaming or APK 
   for(const provider of ["Magis TV","Xuper TV","Bix Plus","Luna Soccer"]){
     assert.ok(unverified.includes(provider),provider);
   }
-  assert.doesNotMatch(unverified,/href=\{item\./);
+  assert.match(unverified,/playStoreSearch\(item.playSearch\)/);
+  assert.match(unverified,/LUNA_SOCCER_PLAY\.url/);
+  assert.doesNotMatch(unverified,/href=\{item\.(?:url|website|streamUrl)/);
   assert.doesNotMatch(unverified,/\.apk|descargar apk|instalar apk/i);
   assert.match(unverified,/No se incluyen enlaces a APK/);
   assert.match(unverified,/REPORTED_BY_COUNTRY\[country\]/);
