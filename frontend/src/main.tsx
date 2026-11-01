@@ -760,6 +760,11 @@ function FixturesView({
     <>
       <div class={"content-columns" + (!league ? " home-content-columns" : "")}>
         <section class="main-column">
+          {/* En teléfonos, el destacado real se ve antes de cualquier lista.
+              Desktop sigue usando la tarjeta original de la columna derecha. */}
+          {!league && spotlight && <div class="mobile-home-focus">
+            <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />
+          </div>}
           {league ? (
             <LeagueHeader league={league} view="league" />
           ) : (
