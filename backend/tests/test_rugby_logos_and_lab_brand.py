@@ -15,7 +15,7 @@ def test_urba_crest_names_and_source_are_available_in_frontend():
 
 
 def test_world_basketball_label_and_orange_ball():
-    source = (ROOT / "frontend/src/other-sports.tsx").read_text(encoding="utf-8")
+    source = (ROOT / "frontend/src/sport-catalog.ts").read_text(encoding="utf-8")
     nav = (ROOT / "frontend/src/sport-nav-logo.tsx").read_text(encoding="utf-8")
     assert 'name: "Básquet"' in source
     assert 'src="/lab-mark.svg"' not in source
