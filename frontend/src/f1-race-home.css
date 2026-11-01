@@ -6,6 +6,8 @@
   @media (max-width:800px){
     .home-content-columns .f1-mobile-race-host {display:block;min-width:0;margin:0 0 15px;}
     .home-content-columns .watch-home-cta-desktop {display:none!important;}
+    /* Qualifying remains in the archive; it should not compete with today's live race. */
+    .home-content-columns .main-column:has(.f1-race-home) > .f1-qualy-mobile-shortcut {display:none!important;}
   }
 }
 .f1-race-home {position:relative;isolation:isolate;overflow:hidden;min-width:0;
