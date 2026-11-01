@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def test_header_reorders_without_changing_other_sports_catalog():
     main=(ROOT/"frontend/src/main.tsx").read_text(encoding="utf-8")
-    sports=(ROOT/"frontend/src/other-sports.tsx").read_text(encoding="utf-8")
+    sports=(ROOT/"frontend/src/sport-catalog.ts").read_text(encoding="utf-8")
     opening=main.split('<NavRail activePath={route}>',1)[1].split('</NavRail>',1)[0]
     prefix=[
         '["/", "Partidos"]', '["/leagues", "Ligas"]',

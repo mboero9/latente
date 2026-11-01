@@ -1,0 +1,20 @@
+// Lightweight navigation catalog; keep sport screens out of the initial bundle.
+export const sports = [
+  { slug: "nhl", name: "NHL · Hockey", emoji: "🏒" },
+  { slug: "mlb", name: "MLB · Béisbol", emoji: "⚾" },
+  { slug: "nba", name: "NBA", emoji: "🏀" },
+  { slug: "wnba", name: "WNBA", emoji: "🏀" },
+  { slug: "basketball", name: "Básquet", emoji: "🏀" },
+  { slug: "handball", name: "Handball", emoji: "🤾" },
+  { slug: "volleyball", name: "Vóley", emoji: "🏐" },
+  { slug: "f1", name: "Fórmula 1", emoji: "🏎️" },
+  { slug: "motogp", name: "MotoGP", emoji: "🏍️" },
+  { slug: "tennis", name: "Tenis", emoji: "🎾" },
+  { slug: "badminton", name: "Bádminton", emoji: "🏸" },
+  { slug: "cricket", name: "Cricket", emoji: "🏏" },
+  { slug: "golf", name: "Golf", emoji: "⛳" },
+  { slug: "nfl", name: "NFL", emoji: "🏈" },
+  { slug: "rugby", name: "Rugby", emoji: "🏉" },
+  { slug: "mma", name: "MMA · UFC", emoji: "🥋" },
+  { slug: "boxing", name: "Boxeo", emoji: "🥊" },
+] as const;

@@ -59,7 +59,7 @@ def test_live_view_prioritizes_clubs_without_duplicate_goal_panels():
     assert "En vivo · competiciones principales" in view
     assert "focusPriority(b) - focusPriority(a)" in view
     assert "featuredIds = new Set(featuredLive.map(m=>m.id))" in view
-    assert "live ? 300 : 150" in view
+    assert "const pageSize = 35" in view
     # Show compact, provider-verified incidents for live and finished games.
     # This replaces the former no-incidents-on-home editorial preference.
     assert 'LiveIncidentStrip match={m} snapshot={incidents} compact' in view

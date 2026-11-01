@@ -70,7 +70,8 @@ test('Golf follows Tennis and MLB sits beside NFL with every sport route availab
  assert.match(order,/"nfl", "mlb"/);
  assert.ok(!main.includes('.filter(sport => sport.slug !== "mlb")'));
  const other=readSource('frontend/src/other-sports.tsx');
+ const catalog=readSource('frontend/src/sport-catalog.ts');
  for(const slug of ['f1','motogp','tennis','cricket','golf','badminton','nba','nfl','nhl','mlb','wnba','basketball'])
-  assert.equal((other.match(new RegExp(`slug: "${slug}"`,'g'))||[]).length,1);
+  assert.equal((catalog.match(new RegExp(`slug: "${slug}"`,'g'))||[]).length,1);
  assert.match(other,/IndividualSportPage key=\{slug\} slug=\{slug\}/);
 });
