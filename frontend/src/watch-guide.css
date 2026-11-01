@@ -215,3 +215,12 @@
     .watch-platform-card,.watch-3d-mention-card,.watch-3d-app-icon,.watch-platform-actions a{transition:none}
   }
 }
+
+
+@layer components {
+  .watch-logo-link{width:100%;height:100%;display:grid;place-items:center;border-radius:inherit}
+  .watch-3d-app-icon:is(a):hover,.watch-logo-link:hover{cursor:pointer}
+  .watch-logo-link:focus-visible,.watch-3d-app-icon:is(a):focus-visible{
+    outline:3px solid var(--green);outline-offset:4px
+  }
+}
