@@ -5,7 +5,7 @@ const read = path => readFileSync(new URL("../src/"+path,import.meta.url),"utf8"
 
 test("Mexico qualifying is directly beneath F1 historic winners on the home rail",()=>{
  const main=read("main.tsx");
- assert.ok(main.includes('import { F1MexicoQualifying } from "./f1-mexico-qualifying"'));
+ assert.match(main, /const F1MexicoQualifying = lazy\\(\\(\\) => import\\("\\.\\/f1-mexico-qualifying"\\)/);
  const winners=main.indexOf("<F1Champions compact/>");
  const board=main.indexOf("<F1MexicoQualifying/>");
  const next=main.indexOf("<CombatSportsPanel compact/>");
