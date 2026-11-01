@@ -1,21 +1,29 @@
 import { playStoreForOperator } from "./watch-play-store";
+import { localWatchLogo, watchLogoInitials } from "./watch-logos";
 
 export type WatchOperator = {
-  name:string; url:string; coverage:string; logoDomain?:string;
+  name:string; url:string; coverage:string; logoDomain?:string; logoSrc?:string;
 };
 
 export function WatchPlatformCard({source}:{source:WatchOperator}) {
   const store=playStoreForOperator(source.name,source.url);
-  const domain=source.logoDomain || new URL(source.url).hostname;
+  const logoSrc=source.logoSrc || localWatchLogo(source.name);
+  const fallback=watchLogoInitials(source.name);
+  const brandMark=<>
+    <span class="watch-logo-fallback" aria-hidden="true">{fallback}</span>
+    {logoSrc && <img class="watch-local-brand-image" src={logoSrc}
+      alt="" width="70" height="70" loading="lazy" decoding="async"
+      onError={e=>{e.currentTarget.style.display="none";}} />}
+  </>;
   return <article class="watch-platform-card">
     <div class="watch-platform-main">
-      <div class="watch-3d-app-icon watch-official-app-icon" aria-hidden="true">
-        {store ? <a class="watch-logo-link" href={store.url} target="_blank"
-            rel="noopener noreferrer" aria-label={`Abrir ${store.label} en Google Play`}>
-          <img src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`}
-            alt="" width="48" height="48" loading="lazy" decoding="async" />
-        </a> : <img src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`}
-            alt="" width="48" height="48" loading="lazy" decoding="async" />}
+      <div class="watch-3d-app-icon watch-official-app-icon">
+        {store
+          ? <a class="watch-logo-link" href={store.url} target="_blank"
+              rel="noopener noreferrer" aria-label={`Abrir ${store.label} en Google Play`}>
+              {brandMark}
+            </a>
+          : <div class="watch-logo-static" aria-label={source.name}>{brandMark}</div>}
       </div>
       <div class="watch-platform-copy">
         <h4>{source.name}</h4>

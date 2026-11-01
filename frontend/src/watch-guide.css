@@ -224,3 +224,42 @@
     outline:3px solid var(--green);outline-offset:4px
   }
 }
+
+
+/* Keep broadcast marks reliable on Android: no remote favicon request. */
+@layer components {
+  .watch-official-app-icon {
+    position: relative; isolation: isolate;
+    overflow: visible; flex-shrink: 0;
+  }
+  .watch-logo-link, .watch-logo-static {
+    position: relative; display: grid; place-items: center;
+    width: 100%; height: 100%; min-width: 0; min-height: 0;
+    border-radius: inherit;
+  }
+  .watch-logo-fallback {
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:inherit;
+    color:#16455c; background:linear-gradient(150deg,#f8fcff,#cce4ec);
+    font:900 1.25rem/1 Arial,Helvetica,sans-serif;
+    letter-spacing:-.025em; text-align:center;
+  }
+  .watch-official-app-icon .watch-local-brand-image {
+    position:absolute; inset:2px;
+    display:block; margin:auto;
+    width:calc(100% - 4px); height:calc(100% - 4px);
+    max-width:none; max-height:none;
+    object-fit:contain; border-radius:17px;
+    background:#fff;
+    font-size:0; color:transparent;
+    z-index:1;
+  }
+  .watch-platform-copy {flex:1 1 0; min-width:0;}
+  .watch-platform-main {align-items:center; gap:1.1rem;}
+  .watch-platform-copy h4 {overflow-wrap:break-word; hyphens:auto;}
+  @media(max-width:400px){
+    .watch-official-app-icon .watch-local-brand-image {border-radius:14px;}
+    .watch-platform-main {gap:.85rem;}
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="TyC Sports Play">
+<defs><linearGradient id="blue" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#192eb1"/><stop offset="1" stop-color="#061064"/></linearGradient></defs>
+<rect width="256" height="256" rx="38" fill="#fff"/>
+<rect x="22" y="52" width="212" height="109" rx="10" fill="url(#blue)"/>
+<text x="128" y="103" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="53" font-weight="900" fill="#fff" letter-spacing="-3">TyC</text>
+<text x="128" y="139" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="900" fill="#fff" letter-spacing="-1">SPORTS</text>
+<text x="115" y="213" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="43" font-weight="900" fill="#161e35" letter-spacing="-2">play</text>
+<path d="M175 178l24 17-24 17z" fill="#182b97"/>
+</svg>
