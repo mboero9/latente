@@ -56,10 +56,26 @@ app.add_middleware(
 )
 
 
+# Only deterministic, read-only sports responses are shared at the Railway edge.
+# Browsers always revalidate, and personal / error / health responses stay uncached.
+# The upstream s-maxage allows the existing nginx proxy_cache to actually store
+# these responses; a blanket "no-store" previously prevented cache hits.
+PUBLIC_API_CACHE_SECONDS = {
+    "/api/leagues": 300,
+    "/api/status": 30,
+    "/api/fixtures": 5,
+    "/api/fixtures/focus": 5,
+}
+
+
 @app.middleware("http")
 async def cache_policy(request, call_next):
     response = await call_next(request)
-    response.headers["Cache-Control"] = "no-store"
+    ttl = (PUBLIC_API_CACHE_SECONDS.get(request.url.path)
+           if request.method == "GET" and response.status_code == 200 else None)
+    response.headers["Cache-Control"] = (
+        f"public, max-age=0, s-maxage={ttl}" if ttl else "no-store"
+    )
     response.headers["X-Content-Type-Options"] = "nosniff"
     return response
 
