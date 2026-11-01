@@ -22,8 +22,8 @@ test("race board checks verified race timing and automatically restores the TV l
   assert.match(component, /useApi<RaceFeed>\("\/api\/f1\/live-timing",20000\)/);
   assert.match(component, /const visible=confirmed \|\| \(insideWindow&&!finished\)/);
   assert.match(component, /feed\?\.race_finished/);
-  assert.match(component, /const finished=Boolean\\(feed\\?\\.race_finished\\);/);
-  assert.doesNotMatch(component, /finished=Boolean\\(feed\\?\\.race_finished \\|\\|/);
+  assert.ok(component.includes("const finished=Boolean(feed?.race_finished);"));
+  assert.ok(!component.includes("finished=Boolean(feed?.race_finished ||"));
   assert.match(component, /const confirmed=Boolean\(feed\?\.active && isRace/);
   assert.match(component, /session\?\.kind==="race"/);
   assert.match(component, /<a class="watch-home-cta f1-home-regular-link" href="#\/tv">/);
