@@ -457,6 +457,22 @@
       "published_at": "2026-10-31T16:42:39+0000",
       "verified_at": "2026-10-31T16:43:17.296Z",
       "confirmation_data_fetched_at": "2026-10-31T16:43:03"
+    },
+    {
+      "id": "f1-mexico-official-starting-grid-20261101",
+      "event_key": "f1:2026:mexico:official-starting-grid:2026-11-01",
+      "date": "2026-11-01",
+      "kind": "news",
+      "status": "published",
+      "account": "latente.cfd",
+      "marker": "#LatenteF1MXGrid20261101",
+      "image_url": "https://latente.cfd/instagram/editorial/f1-mexico-grilla-oficial-20261101.jpg",
+      "media_id": "18244963645315908",
+      "publication_plugin": "Windsor.ai",
+      "source_urls": [
+        "https://www.formula1.com/en/results/2026/races/1298/mexico/starting-grid"
+      ],
+      "notes": "Publicación confirmada por Instagram; recurso público generado por workflow F1 México grilla. Es un arte editorial alternativo al render de imagen de ChatGPT."
     }
   ],
   "reviews": [
