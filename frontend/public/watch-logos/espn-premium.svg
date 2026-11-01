@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="ESPN Premium">
+<rect width="256" height="256" rx="38" fill="#fff"/>
+<path d="M29 67h198" stroke="#ea1e24" stroke-width="7" stroke-linecap="square"/>
+<text x="128" y="132" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="1000" font-size="69" font-style="italic" letter-spacing="-8" fill="#e9212b">ESPN</text>
+<rect x="30" y="145" width="196" height="65" rx="3" fill="#10131a"/>
+<text x="128" y="190" text-anchor="middle" font-family="Arial Narrow,Arial,Helvetica,sans-serif" font-weight="900" font-stretch="condensed" font-size="34" letter-spacing="0" fill="#fff">PREMIUM</text>
+</svg>
