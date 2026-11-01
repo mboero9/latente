@@ -70,8 +70,9 @@ export function F1RaceMobileSpotlight(){
     /race|grand prix|gran premio|carrera|corrida/i.test(sessionLabel) ||
     (session?.kind==="race" && insideWindow));
   const confirmed=Boolean(feed?.active && isRace && feed?.drivers?.length);
-  const finished=Boolean(feed?.race_finished || (
-    feed?.completed?.available && feed.completed.kind==="race"));
+  // A historical completed GP (e.g. Austin) must never end today's Mexico GP.
+  // Only the *current* event's provider-finished signal can dismiss the board.
+  const finished=Boolean(feed?.race_finished);
   const visible=confirmed || (insideWindow&&!finished);
   const t=textByLocale[locale()];
   if (!visible) return <a class="watch-home-cta f1-home-regular-link" href="#/tv">
