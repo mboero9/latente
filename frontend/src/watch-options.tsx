@@ -9,6 +9,7 @@ import { footballBroadcastCategory } from "./official-broadcasters";
 import { WATCH_COUNTRIES, officialViewingForMatch } from "./watch-guide";
 import type { Match } from "./types";
 import { UnverifiedWatchInfo } from "./watch-unverified";
+import { WatchPlatformCard } from "./watch-platform-card";
 
 type Country = (typeof WATCH_COUNTRIES)[number]["code"];
 
@@ -31,7 +32,7 @@ export function WatchView({ id }: { id:number }) {
   const countryName=WATCH_COUNTRIES.find(c=>c.code===country)?.name || country;
   return <section class="watch-view">
     <a class="back-link" href={`#/match/${id}`}>← Volver al partido</a>
-    <div class="view-heading"><div>
+    <div class="view-heading watch-match-heading"><div>
       <span class="eyebrow">LATENTE.CFD · GUÍA DE TRANSMISIÓN POR PAÍS</span>
       <h1>📺 Dónde ver el partido</h1>
       {match && <p><span data-no-translate>{match.home.name}</span> vs. <span data-no-translate>{match.away.name}</span> · <span data-no-translate>{match.league.name}</span></p>}
@@ -40,6 +41,7 @@ export function WatchView({ id }: { id:number }) {
       : error ? <article class="panel watch-panel">{error} <button onClick={retry}>Reintentar</button></article>
       : <article class="panel watch-panel">
         <h2>✅ Plataformas oficiales para consultar</h2>
+        <p class="watch-match-subtitle">Canales por país, logos renovados y enlaces a sus aplicaciones verificadas en Google Play.</p>
         <div class="watch-selectors">
           <label>País desde el que querés mirar
             <select value={country} aria-label="País para consultar transmisiones"
@@ -53,13 +55,8 @@ export function WatchView({ id }: { id:number }) {
           Los derechos dependen del encuentro, la fecha, el plan y el país.</p>
         {sources.local.length ? <>
           <h3>Opciones para {countryName}</h3>
-          <div class="watch-services">
-            {sources.local.map(source=><a class="watch-service" key={source.name+source.url}
-              href={source.url} target="_blank" rel="noopener noreferrer"
-              aria-label={`Consultar ${source.name} en otra pestaña`}>
-              <strong>{source.name} ↗</strong>
-              <small>{source.coverage}</small>
-            </a>)}
+          <div class="watch-services watch-platform-grid">
+            {sources.local.map(source=><WatchPlatformCard source={source} key={source.name+source.url}/>)}
           </div>
         </> : <>
           <p class="coverage-notice">Todavía no hay un operador confirmado para esta competición
@@ -67,12 +64,8 @@ export function WatchView({ id }: { id:number }) {
             sin información territorial suficiente.</p>
           {sources.directory.length>0 && <>
             <h3>Consultá la guía oficial del torneo</h3>
-            <div class="watch-services">
-              {sources.directory.map(source=><a class="watch-service" key={source.name+source.url}
-                href={source.url} target="_blank" rel="noopener noreferrer">
-                <strong>{source.name} ↗</strong>
-                <small>{source.coverage}</small>
-              </a>)}
+            <div class="watch-services watch-platform-grid">
+              {sources.directory.map(source=><WatchPlatformCard source={source} key={source.name+source.url}/>)}
             </div>
           </>}
         </>}

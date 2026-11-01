@@ -40,8 +40,11 @@ test("Old, future, finished and unconfirmed games cannot claim the live card",()
     assert.equal(result.league.slug,"nhl");
   }
 });
-test("Official-only broadcaster directory has channel logos and no nonofficial tabs",()=>{
-  assert.match(guide,/watch-official-logo/);
+test("The broadcaster directory keeps official sources in distinct branded cards",()=>{
+  const card=readFileSync(new URL("../src/watch-platform-card.tsx",import.meta.url),"utf8");
+  assert.match(guide,/WatchPlatformCard/);
+  assert.match(card,/watch-official-app-icon/);
+  assert.match(card,/watch-logo-link/);
   assert.match(guide,/CHAMPIONS_PARTNERS_2026/);
-  assert.doesNotMatch(guide,/No oficiales|Opciones no oficiales|INDEPENDENT_WATCH_SOURCES/);
+  assert.doesNotMatch(guide,/INDEPENDENT_WATCH_SOURCES/);
 });
