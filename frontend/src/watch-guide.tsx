@@ -1,6 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { useApi } from "./api";
 import { priorityOfficialChannels } from "./official-broadcasters";
+import { UnverifiedWatchInfo } from "./watch-unverified";
 import "./watch-guide.css";
 
 /** Guía editorial de derechos. No garantiza que un partido específico esté disponible.
@@ -48,6 +49,11 @@ const categories: {code:Category; name:string}[] = [
   {code:"rugby-cups",name:"Rugby Championship / Mundial / Seis Naciones"},
   {code:"rugby-clubs",name:"Top 14 / URC / Super Rugby / Premiership"},
   {code:"f1-support",name:"Fórmula 2 / Fórmula 3 / categorías motor"},
+  {code:"motogp",name:"MotoGP"},
+  {code:"golf",name:"Golf"},
+  {code:"mma",name:"MMA / UFC"},
+  {code:"boxing",name:"Boxeo"},
+  {code:"badminton",name:"Bádminton"},
 
 ];
 const ch=(name:string,url:string,coverage:string,logoDomain?:string):Channel=>({name,url,coverage,logoDomain});
@@ -205,6 +211,12 @@ guide.AR!.nba!.unshift(ch("ESPN / Disney+ Premium","https://www.disneyplus.com/e
 // Official global schedules and rights directories, never a claim that a
 // specific event is broadcast by an unverified platform in a given country.
 const directories: Partial<Record<Category,Channel[]>> = {
+  motogp:[ch("MotoGP · VideoPass","https://www.motogp.com/en/videopass","Streaming oficial de MotoGP; disponibilidad por país y sesión")],
+  golf:[ch("PGA TOUR · Watch","https://www.pgatour.com/watch","Cobertura oficial del PGA TOUR; consultar tu región")],
+  mma:[ch("UFC · Where to Watch","https://www.ufc.com/watch","Guía oficial para comprobar derechos de cada evento y país")],
+  boxing:[ch("DAZN · Boxeo","https://www.dazn.com/","Solo veladas con derechos en el país consultado")],
+  badminton:[ch("BWF TV","https://www.youtube.com/@bwftv","Canal oficial BWF; algunos encuentros tienen restricciones territoriales")],
+  "f1-support":[ch("Formula 1 · Dónde ver","https://www.formula1.com/en/toolbar/broadcast-information.html","Guía oficial de emisión de competiciones motor")],
   mls:[ch("MLS Season Pass / Apple TV","https://tv.apple.com/","Revisar los derechos de MLS en tu territorio")],
   mundial:[ch("FIFA+ · partidos y derechos","https://www.plus.fifa.com/","Agenda y disponibilidad de eventos FIFA por territorio")],
   "copa-america":[ch("CONMEBOL · Copa América","https://copaamerica.com/","Programación y titulares de derechos por edición")],
@@ -226,6 +238,8 @@ const directories: Partial<Record<Category,Channel[]>> = {
   "rugby-clubs":[ch("RugbyPass TV","https://rugbypass.tv/","Consultar Top 14, URC y Super Rugby según territorio"),ch("World Rugby","https://www.world.rugby/","Fuentes oficiales de competiciones")],
 };
 directories.argentina=[ch("Liga Profesional · programación oficial","https://www.ligaprofesional.ar/","Consultar fixture y canales anunciados por los organizadores; no acredita transmisión internacional")];
+// LPF Play transmite determinados torneos de ascenso y fútbol femenino, no el Pack Fútbol.
+guide.AR!.argentina!.push(ch("LPF Play · ascenso y fútbol femenino","https://www.lpfplay.com/","Partidos de ascenso, femenino y otras categorías seleccionadas; no reemplaza Pack Fútbol."));
 directories.champions=[ch("UEFA · dónde ver","https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-uefa-champions-league/","Revisar derechos por país")];
 directories.libertadores=[ch("CONMEBOL","https://www.conmebol.com/","Consultar derechos oficiales del evento")];
 directories.laliga=[ch("LaLiga","https://www.laliga.com/","Revisar transmisiones en tu país")];
@@ -253,12 +267,13 @@ export function officialViewingForMatch(country:string, category:string):{
   return {local,directory};
 }
 
-export function WatchGuide({ initialSport, initialCountry = "AR" }: { initialSport?: string; initialCountry?: Country }) {
+export function WatchGuide({ initialSport, initialCountry = "AR", fixtureTitle }: { initialSport?: string; initialCountry?: Country; fixtureTitle?: string }) {
   const [country,setCountry] = useState<Country>(initialCountry);
   const [category,setCategory] = useState<Category>(
     (categories.some(c=>c.code===initialSport) ? initialSport : "argentina") as Category
   );
   const [autoCountry,setAutoCountry]=useState(true);
+  useEffect(()=>{if(initialSport && categories.some(c=>c.code===initialSport)) setCategory(initialSport);},[initialSport]);
   const {result:region}=useApi<{country:string|null}>("/api/visitor/country",0);
   useEffect(()=>{
     const code=region?.data?.country;
@@ -271,8 +286,15 @@ export function WatchGuide({ initialSport, initialCountry = "AR" }: { initialSpo
     // Named provider is unique per country / sport; verified local entries win.
     items.findIndex(other=>other.name===c.name)===i);
   return <section class="watch-guide panel">
-    <h2>📺 Dónde ver los deportes</h2>
-    <p class="updated">Solo plataformas y guías de transmisión oficiales. La disponibilidad cambia según el país, el torneo y los derechos de emisión. No confirmamos la transmisión de un partido concreto.</p>
+    <div class="watch-guide-hero">
+      <span class="watch-section-overline">LATENTE · GUÍA POR PAÍS</span>
+      <h2>📺 Dónde ver deportes en vivo</h2>
+      {fixtureTitle && <p class="watch-fixture-title" data-no-translate>{fixtureTitle}</p>}
+      <p>Elegí tu país y competencia. Encontrá primero las opciones oficiales y,
+        en una sección separada y visible, información sobre servicios no verificados.</p>
+      <p class="updated">La programación cambia según la fecha, el plan y los derechos del torneo.
+        No confirmamos que una señal transmita un encuentro concreto.</p>
+    </div>
     <div class="watch-selectors">
       <label>País<select value={country} onChange={e=>{setCountry(e.currentTarget.value as Country);setAutoCountry(false);}}>
         {countries.map(c=><option value={c.code}>{c.name}</option>)}
@@ -281,8 +303,12 @@ export function WatchGuide({ initialSport, initialCountry = "AR" }: { initialSpo
         {categories.map(c=><option value={c.code}>{c.name}</option>)}
       </select></label>
     </div>
-    <section class="watch-source-section" aria-label="Fuentes oficiales">
-    <h3>Fuentes oficiales · {countries.find(item=>item.code===country)?.name}</h3>
+    <div class="watch-guide-sections">
+    <section class="watch-source-section watch-official-section" aria-label="Fuentes oficiales">
+    <div class="watch-section-heading"><div>
+      <span class="watch-section-overline">CON ENLACES A LOS OPERADORES</span>
+      <h3>✅ Fuentes oficiales · {countries.find(item=>item.code===country)?.name}</h3>
+    </div><span class="watch-info-tag">Consultar derechos por evento</span></div>
     {displayed.length ? <div class="watch-links">{displayed.map(c=><a class="watch-official-source" href={c.url} target="_blank" rel="noopener noreferrer" key={c.name+c.url}>
       <img class="watch-official-logo" src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(c.logoDomain || new URL(c.url).hostname)}&sz=64`}
         alt="" width="28" height="28" loading="lazy" decoding="async"
@@ -291,5 +317,7 @@ export function WatchGuide({ initialSport, initialCountry = "AR" }: { initialSpo
     </a>)}</div> : <p class="coverage-notice">Todavía no hay una fuente oficial verificada para esa combinación. No asignamos DAZN, TyC o Disney+ automáticamente a cada partido.</p>}
     <p class="updated">Primero aparecen las señales documentadas para el país y torneo elegidos; luego, las guías oficiales de la competición. Los derechos pueden cambiar por fecha, paquete y zona. Un directorio internacional no garantiza transmisión local.</p>
     </section>
+    <UnverifiedWatchInfo country={country} />
+    </div>
   </section>;
 }
