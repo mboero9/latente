@@ -36,6 +36,7 @@ import { lowerLeagueCode, LowerLeaguePromedios } from "./lower-league-promedios"
 import { ArgentinaAnnual } from "./argentina-annual";
 import { F1Champions } from "./f1-champions";
 import { F1LiveTiming } from "./f1-live-timing";
+import { F1RaceMobileSpotlight } from "./f1-race-home";
 import { F1MexicoQualifying } from "./f1-mexico-qualifying";
 import { CombatSportsPanel } from "./combat-sports";
 import { MessiGoalTracker } from "./messi-goal-tracker";
@@ -781,7 +782,8 @@ function FixturesView({
               <LivePriorityWidget />
             </div>
           )}
-          {!league && <a class="watch-home-cta" href={link("/tv")}>
+          {!league && <div class="f1-mobile-race-host"><F1RaceMobileSpotlight/></div>}
+          {!league && <a class="watch-home-cta watch-home-cta-desktop" href={link("/tv")}>
              <span>📺 Dónde ver los partidos de hoy · Canales y plataformas por país</span>
              <span aria-hidden="true">Ver opciones ↗</span>
            </a>}
