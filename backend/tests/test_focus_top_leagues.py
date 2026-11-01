@@ -23,7 +23,7 @@ def test_spotlight_candidates_are_database_only_and_unpaginated():
 
 def test_spotlight_uses_candidates_not_first_300_chronologically():
     frontend = (ROOT / "frontend/src/main.tsx").read_text(encoding="utf-8")
-    assert '"/api/fixtures/focus", DISPLAY_REFRESH_MS' in frontend
+    assert '"/api/fixtures/focus", live ? DISPLAY_REFRESH_MS : 10000' in frontend
     assert "focusCandidates?.data?.live || (result?.data || []).filter(m=>LIVE.has(m.status))" in frontend
     assert "focusCandidates?.data?.upcoming || []" in frontend
     assert '/api/fixtures?date=${day}&live=true&limit=300' not in frontend
