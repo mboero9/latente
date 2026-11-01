@@ -56,11 +56,14 @@ export function UnverifiedWatchInfo({country}:{country:string}){
     {mentioned.length ? <div class="watch-links watch-uncertified-list">
       {mentioned.map(item=><article class="watch-3d-mention-card" key={item.slug}>
         <div class="watch-platform-main">
-          <div class="watch-3d-app-icon watch-unverified-app-icon">
+          <a class="watch-3d-app-icon watch-unverified-app-icon"
+            href={item.kind==="scores" ? LUNA_SOCCER_PLAY.url : playStoreSearch(item.playSearch)}
+            target="_blank" rel="noopener noreferrer"
+            aria-label={item.kind==="scores" ? `Abrir ficha de resultados ${item.name} en Google Play` : `Buscar ${item.name} en Google Play; identidad no verificada`}>
             <img src={`/watch-brands/${item.slug}.svg`} width="74" height="74"
               alt={`Ilustración editorial inspirada en ${item.name}`}
               loading="lazy" decoding="async"/>
-          </div>
+          </a>
           <div class="watch-platform-copy">
             <h4>{item.name}</h4>
             <span class="watch-platform-caption">{item.kind==="scores" ? "APP DE ESTADÍSTICAS" : "IDENTIDAD NO VALIDADA"}</span>
