@@ -2,6 +2,7 @@ import { useEffect, useState } from "preact/hooks";
 import { useApi } from "./api";
 import { priorityOfficialChannels } from "./official-broadcasters";
 import { UnverifiedWatchInfo } from "./watch-unverified";
+import { WatchPlatformCard } from "./watch-platform-card";
 import "./watch-guide.css";
 
 /** Guía editorial de derechos. No garantiza que un partido específico esté disponible.
@@ -287,8 +288,10 @@ export function WatchGuide({ initialSport, initialCountry = "AR", fixtureTitle }
     items.findIndex(other=>other.name===c.name)===i);
   return <section class="watch-guide panel">
     <div class="watch-guide-hero">
-      <span class="watch-section-overline">LATENTE · GUÍA POR PAÍS</span>
+      <div class="watch-hero-brand"><span class="watch-hero-brand-icon" aria-hidden="true">▶</span>
+        <span class="watch-section-overline">LATENTE · GUÍA POR PAÍS</span></div>
       <h2>📺 Dónde ver deportes en vivo</h2>
+      <span class="watch-hero-kicker">Todas tus competencias. Tu país. Tus plataformas.</span>
       {fixtureTitle && <p class="watch-fixture-title" data-no-translate>{fixtureTitle}</p>}
       <p>Elegí tu país y competencia. Encontrá primero las opciones oficiales y,
         en una sección separada y visible, información sobre servicios no verificados.</p>
@@ -309,12 +312,9 @@ export function WatchGuide({ initialSport, initialCountry = "AR", fixtureTitle }
       <span class="watch-section-overline">CON ENLACES A LOS OPERADORES</span>
       <h3>✅ Fuentes oficiales · {countries.find(item=>item.code===country)?.name}</h3>
     </div><span class="watch-info-tag">Consultar derechos por evento</span></div>
-    {displayed.length ? <div class="watch-links">{displayed.map(c=><a class="watch-official-source" href={c.url} target="_blank" rel="noopener noreferrer" key={c.name+c.url}>
-      <img class="watch-official-logo" src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(c.logoDomain || new URL(c.url).hostname)}&sz=64`}
-        alt="" width="28" height="28" loading="lazy" decoding="async"
-        onError={e=>{e.currentTarget.style.display="none";}} />
-      <span class="watch-official-copy"><strong>{c.name} <span aria-hidden="true">↗</span></strong><small>{c.coverage}</small></span>
-    </a>)}</div> : <p class="coverage-notice">Todavía no hay una fuente oficial verificada para esa combinación. No asignamos DAZN, TyC o Disney+ automáticamente a cada partido.</p>}
+    {displayed.length ? <div class="watch-links watch-platform-grid">
+      {displayed.map(c=><WatchPlatformCard source={c} key={c.name+c.url}/>)}
+    </div> : <p class="coverage-notice">Todavía no hay una fuente oficial verificada para esa combinación. No asignamos DAZN, TyC o Disney+ automáticamente a cada partido.</p>}
     <p class="updated">Primero aparecen las señales documentadas para el país y torneo elegidos; luego, las guías oficiales de la competición. Los derechos pueden cambiar por fecha, paquete y zona. Un directorio internacional no garantiza transmisión local.</p>
     </section>
     <UnverifiedWatchInfo country={country} />
