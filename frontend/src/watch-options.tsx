@@ -8,6 +8,7 @@ import { useApi } from "./api";
 import { footballBroadcastCategory } from "./official-broadcasters";
 import { WATCH_COUNTRIES, officialViewingForMatch } from "./watch-guide";
 import type { Match } from "./types";
+import { UnverifiedWatchInfo } from "./watch-unverified";
 
 type Country = (typeof WATCH_COUNTRIES)[number]["code"];
 
@@ -31,14 +32,14 @@ export function WatchView({ id }: { id:number }) {
   return <section class="watch-view">
     <a class="back-link" href={`#/match/${id}`}>← Volver al partido</a>
     <div class="view-heading"><div>
-      <span class="eyebrow">LATENTE.CFD · TRANSMISIONES LEGALES</span>
+      <span class="eyebrow">LATENTE.CFD · GUÍA DE TRANSMISIÓN POR PAÍS</span>
       <h1>📺 Dónde ver el partido</h1>
       {match && <p><span data-no-translate>{match.home.name}</span> vs. <span data-no-translate>{match.away.name}</span> · <span data-no-translate>{match.league.name}</span></p>}
     </div></div>
     {loading ? <article class="panel watch-panel">Cargando partido…</article>
       : error ? <article class="panel watch-panel">{error} <button onClick={retry}>Reintentar</button></article>
       : <article class="panel watch-panel">
-        <h2>Plataformas oficiales para consultar</h2>
+        <h2>✅ Plataformas oficiales para consultar</h2>
         <div class="watch-selectors">
           <label>País desde el que querés mirar
             <select value={country} aria-label="País para consultar transmisiones"
@@ -79,6 +80,7 @@ export function WatchView({ id }: { id:number }) {
           esta liga. No se asigna ninguna plataforma por defecto.</p>}
         <p class="updated">Estas opciones son enlaces a programación y operadores oficiales,
           no a transmisiones directas garantizadas. Latente no aloja ni enlaza señales no autorizadas.</p>
+        <UnverifiedWatchInfo country={country} />
         <a class="back-link" href="#/tv">Ver guía general de transmisiones por país ↗</a>
       </article>}
   </section>;
