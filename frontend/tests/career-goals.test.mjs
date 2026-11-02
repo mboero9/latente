@@ -100,3 +100,23 @@ test("both views refuse unverified API career totals and rely on the dated offic
   assert.equal(legends.find(p=>p.id==="cristiano").goals,982);
   assert.equal(legends.find(p=>p.id==="messi").goals,936);
 });
+
+test("Messi 1 November MLS winner is recorded once and shared by historical and legends views",()=>{
+  const winner=ledger.find(e=>e.event_id==="mls-2026-11-01-new-england-inter-miami-messi-83");
+  assert.ok(winner);
+  assert.equal(winner.goals,1);
+  assert.equal(winner.date,"2026-11-01");
+  assert.equal(winner.verified_total,937);
+  assert.ok(winner.official_source.startsWith("https://www.intermiamicf.com/"));
+  assert.equal(verifiedCareerGoals(ledger,"2026-10-31")["Lionel Messi"].goals,936);
+  const goals=verifiedCareerGoals([...ledger,winner],"2026-11-02");
+  assert.equal(goals["Lionel Messi"].goals,937);
+  assert.equal(goals["Lionel Messi"].asOf,"01/11/2026");
+  assert.equal(goals["Lionel Messi"].source,winner.official_source);
+  assert.equal(goals["Cristiano Ronaldo"].goals,985);
+  const legends=legendsWithCareerGoals(goals);
+  assert.equal(legends.find(p=>p.id==="messi").goals,937);
+  assert.equal(legends.find(p=>p.id==="cristiano").goals,985);
+  assert.equal(goalsPerGame(legends.find(p=>p.id==="messi")),null);
+  assert.equal(goalContributions(legends.find(p=>p.id==="messi")),null);
+});
