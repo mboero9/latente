@@ -82,11 +82,12 @@ jobs:
             git reset --hard origin/main
             python scripts/social_hourly.py
             git add -A frontend/public/social/hora/data.json marketing/social-hourly-state.json
-          git add -A frontend/public/social/hora/img/ || true
+            git add -A frontend/public/social/hora/img/ || true
             if git diff --cached --quiet; then exit 0; fi
             git commit -m "content: reconciliar placas verificadas [skip ci]"
             sleep $((attempt * 5))
           done
           echo "::error::No fue posible actualizar main sin sobrescribir cambios ajenos."
           exit 1
-      - name: Verificar despliegue HTTPS visible en latente.cfd\n        run: python scripts/verify_social_hourly_live.py\n
+      - name: Verificar despliegue HTTPS visible en latente.cfd
+        run: python scripts/verify_social_hourly_live.py
