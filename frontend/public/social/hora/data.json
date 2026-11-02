@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "date_arg": "",
+  "timezone": "America/Argentina/Buenos_Aires",
+  "source_checked_at": null,
+  "order": [
+    "futbol",
+    "nba",
+    "rugby",
+    "tenis",
+    "nfl",
+    "nhl"
+  ],
+  "items": [],
+  "source_errors": []
+}

@@ -1,0 +1,431 @@
+#!/usr/bin/env python3
+"""Latente: hourly WEB-only sports editorial cards. No Instagram publishing.
+
+All facts are from the Latente API snapshots and dated, attributed RSS items.
+A missing/invalid source creates no card; unchanged fingerprints create no
+duplicate JPEG or deployment. GitHub Actions pushes only changed website assets.
+"""
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+import logging
+import re
+import time
+from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from urllib.parse import urlencode, urlparse
+from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
+import xml.etree.ElementTree as ET
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = ROOT / "frontend" / "public"
+DEST = PUBLIC / "social" / "hora"
+IMAGES = DEST / "img"
+DATA = DEST / "data.json"
+STATE = ROOT / "marketing" / "social-hourly-state.json"
+LOGO = PUBLIC / "latente-logo-3d.png"
+TZ = ZoneInfo("America/Argentina/Buenos_Aires")
+BASE = "https://latente.cfd"
+ORDER = ("futbol", "nba", "rugby", "tenis", "nfl", "nhl")
+SPORT_LABEL = {"futbol": "FÚTBOL", "nba": "NBA", "rugby": "RUGBY",
+               "tenis": "TENIS", "nfl": "NFL", "nhl": "NHL"}
+SOURCE_FEEDS = {
+    "futbol": ("https://feeds.bbci.co.uk/sport/football/rss.xml",
+               "https://www.espn.com/espn/rss/soccer/news"),
+    "nba": ("https://www.espn.com/espn/rss/nba/news",),
+    "rugby": ("https://www.espn.com/espn/rss/rugby/news",),
+    "tenis": ("https://feeds.bbci.co.uk/sport/tennis/rss.xml",
+              "https://www.espn.com/espn/rss/tennis/news"),
+    "nfl": ("https://www.espn.com/espn/rss/nfl/news",),
+    "nhl": ("https://www.espn.com/espn/rss/nhl/news",),
+}
+TRUSTED_NEWS_HOSTS = {"www.bbc.co.uk", "www.bbc.com", "www.espn.com",
+                      "www.espn.co.uk", "www.espn.in", "feeds.bbci.co.uk"}
+FOOTBALL_RANK = {2: 0, 13: 1, 3: 2, 128: 3, 11: 4, 130: 5,
+                 39: 6, 140: 7, 135: 8, 78: 9, 61: 10, 71: 11}
+RUGBY_PRIORITY = ("urba", "championship", "top-14", "premiership",
+                  "six-nations", "urc", "test-matches")
+MAX_NEWS_PER_SPORT = 2
+MAX_MATCHES_PER_SPORT = 8
+MAX_BYTES = 8_000_000
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+log = logging.getLogger("latente.social_hourly")
+
+
+def fetch(url: str, *, max_bytes: int = 2_000_000) -> bytes:
+    if urlparse(url).scheme != "https":
+        raise ValueError("Solo HTTPS")
+    request = Request(url, headers={"Accept": "application/json, application/rss+xml, application/xml",
+                                    "User-Agent": "LatenteEditorialBot/1.0 (https://latente.cfd)"})
+    for attempt in range(3):
+        try:
+            with urlopen(request, timeout=16) as response:
+                if response.status != 200:
+                    raise ValueError("Respuesta no exitosa")
+                result = response.read(max_bytes + 1)
+            if len(result) > max_bytes:
+                raise ValueError("Fuente demasiado grande")
+            return result
+        except (OSError, ValueError):
+            if attempt == 2:
+                raise
+            time.sleep(attempt + 1)
+    raise RuntimeError("Fuente inalcanzable")
+
+
+def api(path: str) -> dict:
+    item = json.loads(fetch(BASE + path))
+    if not isinstance(item, dict) or not isinstance(item.get("data"), (dict, list)):
+        raise ValueError("Formato API inválido")
+    return item
+
+
+def parse_datetime(raw: object) -> datetime | None:
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    try:
+        t = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        return t if t.tzinfo is not None else None
+    except ValueError:
+        return None
+
+
+def local_day(raw: str) -> str:
+    moment = parse_datetime(raw)
+    return moment.astimezone(TZ).date().isoformat() if moment else ""
+
+
+def time_arg(raw: str) -> str:
+    moment = parse_datetime(raw)
+    return moment.astimezone(TZ).strftime("%H:%M") if moment else ""
+
+
+def clean(value: object, limit=190) -> str:
+    if not isinstance(value, str):
+        return ""
+    return re.sub(r"\s+", " ", html.unescape(value)).strip()[:limit]
+
+
+def keyify(value: str) -> str:
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()[:22]
+
+
+def accept_game(sport: str, match: dict, day: str, league: str, source: str) -> dict | None:
+    if not isinstance(match, dict):
+        return None
+    event_id = str(match.get("id") or "").strip()
+    kickoff = match.get("date") or match.get("kickoff") or ""
+    if not event_id or local_day(str(kickoff)) != day:
+        return None
+    home = match.get("home")
+    away = match.get("away")
+    if isinstance(home, dict):
+        home = home.get("name")
+    if isinstance(away, dict):
+        away = away.get("name")
+    home, away = clean(home, 60), clean(away, 60)
+    if not home or not away or home == away:
+        return None
+    game_league = clean(match.get("league") if isinstance(match.get("league"), str) else league, 70)
+    if not game_league:
+        return None
+    status = clean(match.get("status"), 45)
+    completed = bool(match.get("completed")) or status.upper() in {"FT", "AET", "PEN"}
+    hs, as_ = match.get("home_score", match.get("home_goals")), match.get("away_score", match.get("away_goals"))
+    # Show scores only after confirmed completion; don't mistake a partial score for final.
+    score = (str(hs) + " – " + str(as_)) if completed and type(hs) is int and type(as_) is int else ""
+    title = home + " vs. " + away
+    return {"kind": "partidos", "sport": sport, "id": "game:" + sport + ":" + event_id,
+            "title": title, "detail": "Final: " + score if score else "Inicio: " + time_arg(str(kickoff)) + " (ARG)",
+            "competition": game_league, "source": source, "source_url": BASE + ("/partidos-hoy/" if sport == "futbol" else "/#/sport/" + sport),
+            "date": day, "time_arg": time_arg(str(kickoff)), "home": home, "away": away,
+            "status": "FINAL" if score else "PROGRAMADO / EN JUEGO",
+            "score": score, "verified": True}
+
+
+def football_today(day: str) -> list:
+    rows = []
+    offset = 0
+    while offset < 1800:
+        payload = api("/api/fixtures?" + urlencode({
+            "date": day, "tz": "America/Argentina/Buenos_Aires", "limit": 300, "offset": offset}))
+        meta = payload.get("meta") or {}
+        if meta.get("mode") != "api" or meta.get("stale"):
+            raise ValueError("Fútbol: snapshot no verificado o modo demo")
+        data = payload["data"]
+        if not isinstance(data, list):
+            raise ValueError("Fútbol: lista inválida")
+        for m in data:
+            if not isinstance(m, dict) or m.get("league_id") not in FOOTBALL_RANK:
+                continue
+            lg = m.get("league") or {}
+            league = lg.get("name") if isinstance(lg, dict) else ""
+            m = dict(m)
+            m["date"] = m.get("kickoff")
+            rows.append((FOOTBALL_RANK[m["league_id"]], accept_game(
+                "futbol", m, day, league, "Latente / API-Football")))
+        offset += len(data)
+        if not data or offset >= int(meta.get("total") or 0):
+            break
+    rows.sort(key=lambda item: item[0])
+    return [x for _, x in rows if x][:MAX_MATCHES_PER_SPORT]
+
+
+def espn_today(sport: str, day: str) -> list:
+    endpoint = "tennis" if sport == "tenis" else sport
+    payload = api("/api/scoreboard/" + endpoint + "?" + urlencode({"day": day}))
+    info = payload["data"]
+    if not isinstance(info, dict) or not info.get("available") or info.get("stale"):
+        return []
+    if info.get("provider") != "ESPN":
+        return []
+    games = [accept_game(sport, m, day, clean(m.get("league")) or SPORT_LABEL[sport], "ESPN / Latente")
+             for m in info.get("games", []) if isinstance(m, dict)]
+    return sorted((x for x in games if x), key=lambda g: g["time_arg"])[:MAX_MATCHES_PER_SPORT]
+
+
+def rugby_today(day: str) -> list:
+    result, used = [], set()
+    # The existing local Rugby API carries real competition and status data.
+    for comp in RUGBY_PRIORITY:
+        try:
+            info = api("/api/rugby/" + comp)["data"]
+            if not isinstance(info, dict) or not info.get("available"):
+                continue
+            name = clean(info.get("league_name")) or comp
+            for m in info.get("games", []):
+                game = accept_game("rugby", m, day, name, clean(info.get("provider")) or "Latente Rugby")
+                if game and game["id"] not in used:
+                    used.add(game["id"])
+                    result.append(game)
+        except (OSError, ValueError, KeyError) as exc:
+            log.warning("Rugby %s: %s", comp, type(exc).__name__)
+    return sorted(result, key=lambda g: g["time_arg"])[:MAX_MATCHES_PER_SPORT]
+
+
+def rss_items(sport: str, now: datetime) -> list:
+    candidates = []
+    valid_feeds = 0
+    for feed in SOURCE_FEEDS[sport]:
+        try:
+            root = ET.fromstring(fetch(feed))
+            valid_feeds += 1
+            for item in root.findall(".//item"):
+                title = clean(item.findtext("title"), 175)
+                url = clean(item.findtext("link"), 600)
+                raw = item.findtext("pubDate")
+                if not title or not url or not raw:
+                    continue
+                host = (urlparse(url).hostname or "").lower()
+                if urlparse(url).scheme != "https" or host not in TRUSTED_NEWS_HOSTS:
+                    continue
+                published = parsedate_to_datetime(raw)
+                if published.tzinfo is None:
+                    continue
+                age = now - published.astimezone(timezone.utc)
+                if not timedelta(0) <= age <= timedelta(hours=24):
+                    continue
+                candidates.append({
+                    "kind": "noticias", "sport": sport, "id": "news:" + keyify(url),
+                    "title": title, "detail": "Titular original del medio. Leer la noticia en su fuente.",
+                    "competition": SPORT_LABEL[sport], "source": "BBC Sport" if "bbc" in host else "ESPN",
+                    "source_url": url, "published_at": published.isoformat(),
+                    "date": published.astimezone(TZ).date().isoformat(), "verified": True})
+            if candidates:
+                break
+        except (OSError, ValueError, ET.ParseError, TypeError) as exc:
+            log.warning("RSS %s (%s): %s", sport, feed, type(exc).__name__)
+    if valid_feeds == 0:
+        raise ValueError("Sin RSS disponibles para " + sport)
+    # Prioritize newest and avoid a link occurring twice en la misma consulta.
+    ranked = sorted(candidates, key=lambda x: x["published_at"], reverse=True)
+    return list({x["id"]: x for x in ranked}.values())[:MAX_NEWS_PER_SPORT]
+
+
+def fingerprint(item: dict) -> str:
+    # No timestamp generated by the bot: updates only when substantive facts change.
+    base = {k: item.get(k) for k in
+            ("id", "title", "detail", "competition", "time_arg", "score", "status", "source_url")}
+    return hashlib.sha256(json.dumps(base, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def fnt(size: int, bold=False):
+    return ImageFont.truetype(FONT_BOLD if bold else FONT, size=size)
+
+
+def fit_lines(draw, text: str, font, width: int, limit: int) -> list[str]:
+    result = []
+    line = ""
+    for word in text.split():
+        candidate = (line + " " + word).strip()
+        if draw.textbbox((0, 0), candidate, font=font)[2] > width and line:
+            result.append(line)
+            line = word
+        else:
+            line = candidate
+    if line:
+        result.append(line)
+    if len(result) > limit:
+        result = result[:limit]
+        while result[-1] and draw.textbbox((0, 0), result[-1] + "…", font=font)[2] > width:
+            result[-1] = result[-1][:-1]
+        result[-1] += "…"
+    return result
+
+
+def render(item: dict, output: Path) -> None:
+    if not LOGO.is_file():
+        raise RuntimeError("No existe logo Latente original")
+    image = Image.new("RGB", (1080, 1350), "#081727")
+    draw = ImageDraw.Draw(image)
+    accent = "#0ce5ed" if item["kind"] == "noticias" else "#ffa029"
+    draw.polygon([(500, 0), (1080, 0), (1080, 570), (870, 445)], fill="#0c2942")
+    draw.polygon([(0, 1010), (280, 1120), (1080, 790), (1080, 1350), (0, 1350)],
+                 fill="#10243a")
+    for i in range(14):
+        draw.line([(0, 540 + i * 3), (1080, 350 + i * 6)], fill="#123d53", width=2)
+    draw.rounded_rectangle((45, 42, 1035, 230), 27, fill="#122a3c", outline=accent, width=4)
+    with Image.open(LOGO) as logo:
+        logo = logo.convert("RGBA")
+        logo.thumbnail((790, 162), Image.Resampling.LANCZOS)
+        x = (1080 - logo.width) // 2
+        image.paste(logo, (x, 56 + (166 - logo.height) // 2), logo)
+    draw.rounded_rectangle((54, 274, 1026, 345), 18, fill=accent)
+    header = ("# NOTICIAS | " if item["kind"] == "noticias" else "# PARTIDOS DEL DÍA | ") + SPORT_LABEL[item["sport"]]
+    draw.text((84, 286), header, font=fnt(31, True), fill="#041521")
+    draw.text((72, 390), item["date"] + "  |  HORA ARGENTINA", font=fnt(33), fill="#b2d3e1")
+    draw.rounded_rectangle((54, 480, 1026, 990), 36, fill="#123044", outline=accent, width=5)
+    titlefont = fnt(67 if item["kind"] == "noticias" else 59, True)
+    for i, line in enumerate(fit_lines(draw, item["title"], titlefont, 860, 5)):
+        draw.text((94, 550 + i * 87), line, font=titlefont, fill="white")
+    if item["kind"] == "partidos":
+        draw.text((94, 885), clean(item["competition"], 48), font=fnt(29), fill=accent)
+        draw.text((94, 940), clean(item["detail"], 48), font=fnt(27, True), fill="#d4ecf4")
+    else:
+        draw.text((94, 940), "FUENTE: " + item["source"], font=fnt(29, True), fill=accent)
+    draw.text((60, 1052), "# " + SPORT_LABEL[item["sport"]] + " | " + item["kind"].upper(),
+              font=fnt(34, True), fill="#d5f6ff")
+    draw.rounded_rectangle((50, 1130, 1030, 1260), 24, fill="#fa9c24")
+    draw.text((90, 1170), "SEGUÍ TODO EN LATENTE.CFD", font=fnt(41, True), fill="#101c2b")
+    draw.text((58, 1301), "Datos atribuidos y verificados | Latente", font=fnt(23), fill="#bad5dd")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    image.save(output, "JPEG", quality=83, optimize=True, subsampling=1)
+    with Image.open(output) as check:
+        if check.format != "JPEG" or check.size != (1080, 1350):
+            raise RuntimeError("JPEG inválido")
+    if output.stat().st_size >= MAX_BYTES:
+        raise RuntimeError("JPEG demasiado grande")
+
+
+def load_json(path: Path, default: dict) -> dict:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+        return value if isinstance(value, dict) else default
+    except (FileNotFoundError, ValueError):
+        return default
+
+
+def main() -> None:
+    now = datetime.now(timezone.utc)
+    day = now.astimezone(TZ).date().isoformat()
+    previous = load_json(STATE, {"schema_version": 1, "fingerprints": {}, "cards": {}})
+    seen = previous.get("fingerprints") or {}
+    cards = previous.get("cards") or {}
+    all_items = {"noticias": {s: [] for s in ORDER}, "partidos": {s: [] for s in ORDER}}
+    errors = []
+    successful = 0
+    for sport in ORDER:
+        try:
+            articles = rss_items(sport, now)
+            successful += 1  # A readable feed with no recent items is allowed.
+            all_items["noticias"][sport] = articles
+        except Exception as exc:
+            errors.append("news:" + sport + ":" + type(exc).__name__)
+    for sport in ORDER:
+        try:
+            matches = (football_today(day) if sport == "futbol" else rugby_today(day)
+                       if sport == "rugby" else espn_today(sport, day))
+            all_items["partidos"][sport] = matches
+            successful += 1
+        except Exception as exc:
+            errors.append("matches:" + sport + ":" + type(exc).__name__)
+            log.warning("Partidos %s: %s", sport, str(exc)[:160])
+    if successful < 6:
+        raise RuntimeError("Fuentes insuficientes: sin publicación. " + ", ".join(errors))
+    changed = 0
+    selected = []
+    IMAGES.mkdir(parents=True, exist_ok=True)
+    for kind in ("noticias", "partidos"):
+        for sport in ORDER:
+            for item in all_items[kind][sport]:
+                digest = fingerprint(item)
+                token = keyify(item["id"])
+                filename = token + "-" + digest[:12] + ".jpg"
+                path = IMAGES / filename
+                # Rebuild missing cards; never reuse stale or unverifiable assets.
+                if not path.exists():
+                    render(item, path)
+                    changed += 1
+                if seen.get(item["id"]) != digest:
+                    log.info("Actualización %s: %s", sport, item["title"])
+                seen[item["id"]] = digest
+                cards[item["id"]] = {**item, "image": "/social/hora/img/" + filename,
+                                     "fingerprint": digest, "caption": (
+                                         "# " + SPORT_LABEL[sport] + " | " + item["title"]
+                                         + " | " + item["competition"] + " | " + item["detail"]
+                                         + " | Fuente: " + item["source"]
+                                         + " | " + item["source_url"]
+                                         + " | https://latente.cfd")}
+                selected.append(cards[item["id"]])
+    # A transient provider outage cannot delete previously confirmed cards of the same day.
+    for kind in ("noticias", "partidos"):
+        for sport in ORDER:
+            if all_items[kind][sport]:
+                continue
+            for prior in cards.values():
+                if (prior.get("kind") == kind and prior.get("sport") == sport
+                        and prior.get("date") == day and
+                        (PUBLIC / str(prior.get("image", "")).lstrip("/")).exists()
+                        and prior not in selected):
+                    selected.append(prior)
+    # Strict ordering regardless of chronological order of provider responses.
+    selected.sort(key=lambda c: (0 if c["kind"] == "noticias" else 1,
+                                 ORDER.index(c["sport"]), c.get("time_arg") or "",
+                                 c.get("title") or ""))
+    payload = {"schema_version": 1, "date_arg": day, "timezone": str(TZ),
+               "source_checked_at": now.isoformat(), "order": list(ORDER),
+               "items": selected, "source_errors": errors}
+    DEST.mkdir(parents=True, exist_ok=True)
+    old = load_json(DATA, {})
+    # Avoid committing a new generated_at on a run without new content.
+    material = lambda p: [(c["id"], c["fingerprint"]) for c in p.get("items", [])]
+    if material(old) != material(payload):
+        DATA.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        log.info("Galería modificada: %s tarjetas (%s JPEG nuevos)", len(selected), changed)
+    else:
+        log.info("Sin contenido nuevo: cero despliegues")
+    # Keep the compact fingerprint history (never repeat known stories), but
+    # discard old card details and unreferenced JPEGs to bound repo growth.
+    keep_images = {Path(c['image']).name for c in selected}
+    for jpg in IMAGES.glob('*.jpg'):
+        if jpg.name not in keep_images:
+            jpg.unlink()
+    cards = {k: v for k, v in cards.items() if v.get('id') in {c['id'] for c in selected}}
+    previous.update(schema_version=1, fingerprints=seen, cards=cards)
+    # Never rewrite state if identical (prevents needless Git commits).
+    text = json.dumps(previous, ensure_ascii=False, indent=2) + "\n"
+    if not STATE.exists() or STATE.read_text(encoding="utf-8") != text:
+        STATE.parent.mkdir(exist_ok=True)
+        STATE.write_text(text, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
