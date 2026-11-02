@@ -3,7 +3,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy import select, func, or_, text, case
+from sqlalchemy import select, func, and_, or_, text, case
 from .config import settings
 from .db import session_scope
 from .models import (
@@ -457,7 +457,14 @@ def fixture_focus_candidates():
         upcoming_rows = list(s.scalars(
             base.where(
                 Fixture.status.in_(("NS", "TBD")),
-                Fixture.kickoff >= now - timedelta(minutes=5),
+                # El estado NS puede seguir varios minutos atrasado tras
+                # el saque inicial. Mantenemos el encuentro prioritario de
+                # Inter Miami hasta tres horas despues, sin inventar un LIVE.
+                or_(
+                    Fixture.kickoff >= now - timedelta(minutes=5),
+                    and_(miami_match,
+                         Fixture.kickoff >= now - timedelta(hours=3)),
+                ),
                 Fixture.kickoff <= now + timedelta(hours=36),
             )
             .order_by(priority, Fixture.kickoff, Fixture.id)
