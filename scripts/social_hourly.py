@@ -38,15 +38,20 @@ SPORT_LABEL = {"futbol": "FÚTBOL", "nba": "NBA", "rugby": "RUGBY",
 SOURCE_FEEDS = {
     "futbol": ("https://feeds.bbci.co.uk/sport/football/rss.xml",
                "https://www.espn.com/espn/rss/soccer/news"),
-    "nba": ("https://www.espn.com/espn/rss/nba/news",),
-    "rugby": ("https://www.espn.com/espn/rss/rugby/news",),
+    "nba": ("https://feeds.bbci.co.uk/sport/basketball/rss.xml",
+            "https://www.espn.com/espn/rss/nba/news"),
+    "rugby": ("https://feeds.bbci.co.uk/sport/rugby-union/rss.xml",
+              "https://www.espn.com/espn/rss/rugby/news"),
     "tenis": ("https://feeds.bbci.co.uk/sport/tennis/rss.xml",
               "https://www.espn.com/espn/rss/tennis/news"),
-    "nfl": ("https://www.espn.com/espn/rss/nfl/news",),
-    "nhl": ("https://www.espn.com/espn/rss/nhl/news",),
+    "nfl": ("https://feeds.bbci.co.uk/sport/american-football/rss.xml",
+            "https://www.espn.com/espn/rss/nfl/news"),
+    "nhl": ("https://thehockeynews.com/rss/THNHOME/full/",
+            "https://www.espn.com/espn/rss/nhl/news"),
 }
 TRUSTED_NEWS_HOSTS = {"www.bbc.co.uk", "www.bbc.com", "www.espn.com",
-                      "www.espn.co.uk", "www.espn.in", "feeds.bbci.co.uk"}
+                      "www.espn.co.uk", "www.espn.in", "feeds.bbci.co.uk",
+                      "thehockeynews.com", "www.thehockeynews.com"}
 FOOTBALL_RANK = {2: 0, 13: 1, 3: 2, 128: 3, 11: 4, 130: 5,
                  39: 6, 140: 7, 135: 8, 78: 9, 61: 10, 71: 11}
 RUGBY_PRIORITY = ("urba", "championship", "top-14", "premiership",
@@ -236,7 +241,8 @@ def rss_items(sport: str, now: datetime) -> list:
                 candidates.append({
                     "kind": "noticias", "sport": sport, "id": "news:" + keyify(url),
                     "title": title, "detail": "Titular original del medio. Leer la noticia en su fuente.",
-                    "competition": SPORT_LABEL[sport], "source": "BBC Sport" if "bbc" in host else "ESPN",
+                    "competition": SPORT_LABEL[sport], "source": "BBC Sport" if "bbc" in host else
+                    "The Hockey News" if "hockeynews" in host else "ESPN",
                     "source_url": url, "published_at": published.isoformat(),
                     "date": published.astimezone(TZ).date().isoformat(), "verified": True})
             if candidates:
@@ -367,6 +373,8 @@ def main() -> None:
         for sport in ORDER:
             for item in all_items[kind][sport]:
                 digest = fingerprint(item)
+                if seen.get(item["id"]) == digest and item["id"] not in cards:
+                    continue  # no reincorporar una noticia vieja sin cambio
                 token = keyify(item["id"])
                 filename = token + "-" + digest[:12] + ".jpg"
                 path = IMAGES / filename
