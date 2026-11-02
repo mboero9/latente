@@ -476,6 +476,26 @@
       "permalink": "https://www.instagram.com/p/DfNiCv9jME6/",
       "published_at": "2026-11-01T19:55:39+0000",
       "verified_at": "2026-11-01T19:55:39+0000"
+    },
+    {
+      "id": "latente-news-boca-doncic-agenda-20261102",
+      "event_key": "news:2026-11-02:boca-river-doncic-agenda",
+      "kind": "news_and_agenda",
+      "sport": "multisport",
+      "target_date": "2026-11-02",
+      "status": "published",
+      "account": "latente.cfd",
+      "image_sha256": "adcf27c2be62751f535fb4a26840d26903140db11bae7a3c1fc66c37c5ac46b5",
+      "image_size_bytes": 419345,
+      "image_width": 1080,
+      "image_height": 1350,
+      "publication_plugin": "Windsor.ai",
+      "asset_host": "Runway temporary image hosting (not deployed to Latente site)",
+      "media_id": "18189055531414346",
+      "permalink": "https://www.instagram.com/p/DfPt-xGApP_/",
+      "published_at": "2026-11-02T16:18:29+0000",
+      "marker": "#LatenteContenidoNEWS20261102BOCADONCIC",
+      "note": "Imagen generada y alojada temporalmente para publicación directa por autorización expresa del titular; no hubo CI ni despliegue de Railway para este asset."
     }
   ],
   "reviews": [
