@@ -15,7 +15,7 @@
     "prebuild": "node scripts/cache-sports-logos.mjs"
   },
   "dependencies": {
-    "preact": "11.0.0"
+    "preact": "11.1.0"
   },
   "devDependencies": {
     "@preact/preset-vite": "2.10.6",
