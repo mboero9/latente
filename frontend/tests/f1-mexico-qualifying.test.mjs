@@ -46,4 +46,9 @@ test("mobile home has a prominent Qualy shortcut before the fixture filters",()=
  assert.match(css,/#f1-mexico-qualifying\s*\{scroll-margin-top:/);
 });
 
-test("Qualy jump only appears during the Mexico weekend",()=>{const page=read("main.tsx");assert.match(page,/2026-11-02T03:00:00Z/);});
+test("Qualy promotion ends at the actual race start, not hours after the race",()=>{
+ const page=read("main.tsx"), widget=read("f1-mexico-qualifying.tsx");
+ assert.match(page,/2026-11-01T20:00:00Z/);
+ assert.match(widget,/2026-11-01T20:00:00Z/);
+ assert.doesNotMatch(page,/2026-11-02T03:00:00Z/);
+});

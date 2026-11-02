@@ -1,5 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
 import { useApi } from "./api";
+import { activityPhase, freshActivitySnapshot } from "./activity-lifecycle";
 import { F1TeamLogo } from "./f1-media";
 import { SportNavLogo } from "./sport-nav-logo";
 import { uiLocale } from "./ui-locale";
@@ -59,21 +60,20 @@ export function F1RaceMobileSpotlight(){
   },[]);
   const feed=result?.data;
   const session=feed?.weekend?.session;
-  const starts=session?.kind==="race"?Date.parse(session.start_at):NaN;
-  const ends=session?.kind==="race"?Date.parse(session.end_at):NaN;
-  const insideWindow=Number.isFinite(starts)&&Number.isFinite(ends)&&
-    clock>=starts&&clock<ends;
-  // Verify an actual race, never promote a practice/qualifying classification.
+  // Race promotion follows the current scheduled session, never a stale
+  // provider LIVE flag from a previous GP. The clock updates without deploys.
+  const finished=Boolean(feed?.race_finished);
+  const insideWindow=session?.kind==="race" &&
+    activityPhase(session,clock,finished)==="active";
+  // Only verified, fresh race positions can carry the EN VIVO pill.
   const sessionLabel=(feed?.session||"").trim();
   const explicitlyNotRace=/practice|quali|clasific|classific|sprint|entrenamiento/i.test(sessionLabel);
   const isRace=!explicitlyNotRace && (
     /race|grand prix|gran premio|carrera|corrida/i.test(sessionLabel) ||
-    (session?.kind==="race" && insideWindow));
-  const confirmed=Boolean(feed?.active && isRace && feed?.drivers?.length);
-  // A historical completed GP (e.g. Austin) must never end today's Mexico GP.
-  // Only the *current* event's provider-finished signal can dismiss the board.
-  const finished=Boolean(feed?.race_finished);
-  const visible=confirmed || (insideWindow&&!finished);
+    session?.kind==="race");
+  const confirmed=Boolean(insideWindow && feed?.active && isRace &&
+    freshActivitySnapshot(feed?.updated_at,clock) && feed?.drivers?.length);
+  const visible=Boolean(insideWindow);
   const t=textByLocale[locale()];
   if (!visible) return <a class="watch-home-cta f1-home-regular-link" href="#/tv">
     <span>{t.link}</span><span aria-hidden="true">{t.options}</span>

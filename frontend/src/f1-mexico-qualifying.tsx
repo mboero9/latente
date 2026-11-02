@@ -1,4 +1,4 @@
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import { useApi } from "./api";
 import { F1TeamLogo } from "./f1-media";
 import { SportNavLogo } from "./sport-nav-logo";
@@ -51,13 +51,18 @@ const stamp = (raw:string|null) => {
 };
 export function F1MexicoQualifying() {
   const [expanded,setExpanded] = useState(false);
+  const [clock,setClock] = useState(()=>Date.now());
+  useEffect(()=>{
+    const timer=window.setInterval(()=>setClock(Date.now()),15000);
+    return ()=>window.clearInterval(timer);
+  },[]);
   const {result,loading,error} = useApi<MexicoQualifying>("/api/f1/mexico-qualifying",45000);
   const data = result?.data;
   const t = labels[locale()];
   // This block covers the actual 2026 Mexico weekend, not a later unrelated GP.
-  const now = Date.now();
+  const now = clock;
   if (now < Date.parse("2026-10-31T20:30:00Z") ||
-      now > Date.parse("2026-11-02T03:00:00Z")) return null;
+      now >= Date.parse("2026-11-01T20:00:00Z")) return null;
   const rows = (data?.rows||[]).filter(r=>r.rank>=1&&r.rank<=22);
   const ordered = data?.grid_confirmed?[...rows].sort((a,b)=>(a.grid_rank??99)-(b.grid_rank??99)):rows;
   const shown = expanded?ordered:ordered.slice(0,10);
