@@ -565,12 +565,21 @@ function selectSpotlight(liveMatches: Match[], upcoming: Match[] = []): Match | 
     !isDevelopmentLeague(m.league.name) &&
     ["NS", "TBD"].includes(m.status) &&
     Number.isFinite(new Date(m.kickoff).getTime()) &&
-    new Date(m.kickoff).getTime() >= now - 5 * 60000 &&
+    new Date(m.kickoff).getTime() >= now - (isInterMiamiMatch(m) ? 3 * 3600000 : 5 * 60000) &&
     new Date(m.kickoff).getTime() <= now + 36 * 3600000 &&
     focusPriority(m) >= 900
   );
-  // En vivo SIEMPRE tiene prioridad sobre un futuro, incluso si no
-  // pertenece a una liga TOP. Entre vivos, gana el más relevante.
+  // El partido de Messi tiene prioridad editorial alrededor del kickoff.
+  // Si el proveedor sigue enviando NS, no debe desaparecer cinco minutos
+  // después de arrancar ni ceder el lugar a otro partido en vivo. Nunca
+  // promocionamos como "en vivo" ese dato NS: la tarjeta lo aclara.
+  const miamiLive = active.find(isInterMiamiMatch);
+  if (miamiLive) return miamiLive;
+  const nearMiami = next.filter(m => isInterMiamiMatch(m) &&
+    new Date(m.kickoff).getTime() <= now + 3 * 3600000);
+  if (nearMiami.length) return nearMiami.sort((a,b)=>
+    a.kickoff.localeCompare(b.kickoff) || a.id - b.id)[0];
+  // Para los demás cruces, mantener prioridad de vivo sobre programado.
   const selection = active.length ? active : next;
   return [...selection].sort((a,b) =>
     focusPriority(b) - focusPriority(a) ||
@@ -580,11 +589,13 @@ function selectSpotlight(liveMatches: Match[], upcoming: Match[] = []): Match | 
 
 function Focus({ match: m, tz, incidents }: { match: Match; tz: string; incidents?: LiveIncidentSnapshot }) {
   const shootout = verifiedShootout(m);
+  const pendingUpdate = ["NS", "TBD"].includes(m.status) &&
+    Date.now() >= new Date(m.kickoff).getTime() + 5 * 60000;
   return (
     <article class="focus-card">
       <div class="focus-label">
         <span>EN FOCO</span>
-        <span class="live-pill">{LIVE.has(m.status) ? "En juego" : "Próximamente"}</span>
+        <span class="live-pill">{LIVE.has(m.status) ? "En juego" : pendingUpdate ? "Datos pendientes" : "Próximamente"}</span>
       </div>
       <p data-no-translate>{m.league.name}</p>
       <div class="focus-score">
@@ -605,7 +616,7 @@ function Focus({ match: m, tz, incidents }: { match: Match; tz: string; incident
       {shootout && <p class="focus-penalties">Tanda de penales · {shootout.home}–{shootout.away}</p>}
       {LIVE.has(m.status) && <LiveIncidentStrip match={m} snapshot={incidents} compact />}
       <div class="focus-footer">
-        <span>{LIVE.has(m.status) ? (labels[m.status] || `${m.elapsed ?? "—"} minutos`) : `Comienza ${shortDate(m.kickoff, tz)} · ${hour(m.kickoff, tz)}`}</span>
+        <span>{LIVE.has(m.status) ? (labels[m.status] || `${m.elapsed ?? "—"} minutos`) : pendingUpdate ? `Inicio previsto ${hour(m.kickoff, tz)} · aguardando actualización` : `Comienza ${shortDate(m.kickoff, tz)} · ${hour(m.kickoff, tz)}`}</span>
         <a href={link(`/match/${m.id}`)}>Ver partido</a>
       </div>
     </article>
