@@ -12,6 +12,7 @@ import html
 import json
 import logging
 import re
+import time
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -64,13 +65,20 @@ def fetch(url: str, *, max_bytes: int = 2_000_000) -> bytes:
         raise ValueError("Solo HTTPS")
     request = Request(url, headers={"Accept": "application/json, application/rss+xml, application/xml",
                                     "User-Agent": "LatenteEditorialBot/1.0 (https://latente.cfd)"})
-    with urlopen(request, timeout=16) as response:
-        if response.status != 200:
-            raise ValueError("Respuesta no exitosa")
-        result = response.read(max_bytes + 1)
-    if len(result) > max_bytes:
-        raise ValueError("Fuente demasiado grande")
-    return result
+    for attempt in range(3):
+        try:
+            with urlopen(request, timeout=16) as response:
+                if response.status != 200:
+                    raise ValueError("Respuesta no exitosa")
+                result = response.read(max_bytes + 1)
+            if len(result) > max_bytes:
+                raise ValueError("Fuente demasiado grande")
+            return result
+        except (OSError, ValueError):
+            if attempt == 2:
+                raise
+            time.sleep(attempt + 1)
+    raise RuntimeError("Fuente inalcanzable")
 
 
 def api(path: str) -> dict:
@@ -137,7 +145,7 @@ def accept_game(sport: str, match: dict, day: str, league: str, source: str) -> 
     title = home + " vs. " + away
     return {"kind": "partidos", "sport": sport, "id": "game:" + sport + ":" + event_id,
             "title": title, "detail": "Final: " + score if score else "Inicio: " + time_arg(str(kickoff)) + " (ARG)",
-            "competition": game_league, "source": source, "source_url": BASE + "/#/",
+            "competition": game_league, "source": source, "source_url": BASE + ("/partidos-hoy/" if sport == "futbol" else "/#/sport/" + sport),
             "date": day, "time_arg": time_arg(str(kickoff)), "home": home, "away": away,
             "status": "FINAL" if score else "PROGRAMADO / EN JUEGO",
             "score": score, "verified": True}
@@ -205,9 +213,11 @@ def rugby_today(day: str) -> list:
 
 def rss_items(sport: str, now: datetime) -> list:
     candidates = []
+    valid_feeds = 0
     for feed in SOURCE_FEEDS[sport]:
         try:
             root = ET.fromstring(fetch(feed))
+            valid_feeds += 1
             for item in root.findall(".//item"):
                 title = clean(item.findtext("title"), 175)
                 url = clean(item.findtext("link"), 600)
@@ -233,7 +243,9 @@ def rss_items(sport: str, now: datetime) -> list:
                 break
         except (OSError, ValueError, ET.ParseError, TypeError) as exc:
             log.warning("RSS %s (%s): %s", sport, feed, type(exc).__name__)
-    # Prioritize newest and avoid a link occurring twice in the same fetch.
+    if valid_feeds == 0:
+        raise ValueError("Sin RSS disponibles para " + sport)
+    # Prioritize newest and avoid a link occurring twice en la misma consulta.
     ranked = sorted(candidates, key=lambda x: x["published_at"], reverse=True)
     return list({x["id"]: x for x in ranked}.values())[:MAX_NEWS_PER_SPORT]
 
@@ -350,6 +362,7 @@ def main() -> None:
         raise RuntimeError("Fuentes insuficientes: sin publicación. " + ", ".join(errors))
     changed = 0
     selected = []
+    IMAGES.mkdir(parents=True, exist_ok=True)
     for kind in ("noticias", "partidos"):
         for sport in ORDER:
             for item in all_items[kind][sport]:
@@ -399,7 +412,13 @@ def main() -> None:
         log.info("Galería modificada: %s tarjetas (%s JPEG nuevos)", len(selected), changed)
     else:
         log.info("Sin contenido nuevo: cero despliegues")
-    # Retain dedupe for 30 days without deleting all past keys on empty days.
+    # Keep the compact fingerprint history (never repeat known stories), but
+    # discard old card details and unreferenced JPEGs to bound repo growth.
+    keep_images = {Path(c['image']).name for c in selected}
+    for jpg in IMAGES.glob('*.jpg'):
+        if jpg.name not in keep_images:
+            jpg.unlink()
+    cards = {k: v for k, v in cards.items() if v.get('id') in {c['id'] for c in selected}}
     previous.update(schema_version=1, fingerprints=seen, cards=cards)
     # Never rewrite state if identical (prevents needless Git commits).
     text = json.dumps(previous, ensure_ascii=False, indent=2) + "\n"
