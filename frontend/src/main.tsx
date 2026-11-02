@@ -814,7 +814,7 @@ function FixturesView({
            </a>}
            {league && <LeagueRecent id={league.id} season={league.season} />}
           {!league && Date.now() >= Date.parse("2026-10-31T20:30:00Z") &&
-            Date.now() <= Date.parse("2026-11-02T03:00:00Z") &&
+            Date.now() < Date.parse("2026-11-01T20:00:00Z") &&
             <button type="button" class="f1-qualy-mobile-shortcut"
             aria-label="Ir a F1 clasificación Qualy, resultados de México"
             onClick={() => document.getElementById("f1-mexico-qualifying")
@@ -955,7 +955,8 @@ function FixturesView({
           </a>}
           {!league && <F1LiveTiming compact/>}
           {!league && <Suspense fallback={null}><F1Champions compact/></Suspense>}
-          {!league && <Suspense fallback={null}><F1MexicoQualifying/></Suspense>}
+          {!league && Date.now() < Date.parse("2026-11-01T20:00:00Z") &&
+            <Suspense fallback={null}><F1MexicoQualifying/></Suspense>}
           {!league && <Suspense fallback={null}><CombatSportsPanel compact/></Suspense>}
           {!league && (
             <div class="home-historics" aria-label="Tablas históricas del fútbol">
