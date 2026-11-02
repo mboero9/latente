@@ -1900,6 +1900,7 @@ function App() {
           </a>
           <a class="panel-link" href="/guias-de-futbol.html">Guías para entender cada torneo ↗</a>
           <a class="panel-link" href="/partidos-hoy/">{language === "en" ? "Today's fixtures ↗" : language === "pt" ? "Jogos de hoje ↗" : "Partidos de hoy ↗"}</a>
+          <a class="panel-link" href="/social/hora/">📰 Noticias y placas deportivas del día ↗</a>
           <div class="sidebar-bottom">
             <img class="source-logo latente-source-full-logo" src="/latente-logo-3d.png" width="120" height="40" alt="Latente" />
             <div>
