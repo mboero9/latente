@@ -20,12 +20,14 @@ test("mobile homepage swaps the ordinary watch link for an F1 race board, not de
 test("race board checks verified race timing and automatically restores the TV link",()=>{
   const component=source("f1-race-home.tsx");
   assert.match(component, /useApi<RaceFeed>\("\/api\/f1\/live-timing",20000\)/);
-  assert.match(component, /const visible=confirmed \|\| \(insideWindow&&!finished\)/);
+  assert.match(component, /const visible=Boolean\(insideWindow\)/);
   assert.match(component, /feed\?\.race_finished/);
   assert.ok(component.includes("const finished=Boolean(feed?.race_finished);"));
   assert.ok(!component.includes("finished=Boolean(feed?.race_finished ||"));
-  assert.match(component, /const confirmed=Boolean\(feed\?\.active && isRace/);
+  assert.match(component, /const confirmed=Boolean\(insideWindow && feed\?\.active && isRace/);
   assert.match(component, /session\?\.kind==="race"/);
+  assert.match(component, /activityPhase\(session,clock,finished\)==="active"/);
+  assert.match(component, /freshActivitySnapshot\(feed\?\.updated_at,clock\)/);
   assert.match(component, /<a class="watch-home-cta f1-home-regular-link" href="#\/tv">/);
   assert.match(component, /\.sort\(\(a,b\)=>a.rank-b.rank\)/);
   assert.match(component, /<F1TeamLogo name=\{row.team\|\|""\}\/>/);
