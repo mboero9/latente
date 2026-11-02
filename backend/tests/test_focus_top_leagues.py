@@ -90,3 +90,57 @@ def test_inter_miami_is_in_spotlight_even_after_160_other_live_games(monkeypatch
     assert live[0]["id"] == 99001
     assert live[0]["away"]["name"] == "Inter Miami CF"
     assert live[0]["status"] == "2H"
+
+
+def test_inter_miami_remains_focus_candidate_after_kickoff_when_api_still_says_ns(monkeypatch):
+    """An NS flag must not remove today's Messi fixture during source lag."""
+    from dataclasses import replace
+    from datetime import timedelta
+    from fastapi.testclient import TestClient
+    from app import main
+    from app.db import session_scope
+    from app.ingest import save_fixtures, upsert
+    from app.models import League, utcnow
+    from test_application import fixture
+
+    monkeypatch.setattr(main, "settings", replace(
+        main.settings, mode="api", league_scope="all"))
+    now = utcnow()
+    with session_scope() as db:
+        for league_id, name in ((253, "Major League Soccer"),
+                                (2, "UEFA Champions League")):
+            upsert(db, League, {
+                "source": "api", "id": league_id, "name": name,
+                "country": "USA" if league_id == 253 else "World",
+                "kind": "League", "season": 2026,
+                "seasons": [2026], "coverage": {}, "updated_at": now,
+            })
+        miami = fixture(99112, "NS", now - timedelta(minutes=50),
+                        {"home": None, "away": None})
+        miami["league"]["id"] = 253
+        miami["teams"]["home"] = {"id": 50001, "name": "New England Revolution"}
+        miami["teams"]["away"] = {"id": 50002, "name": "Inter Miami CF"}
+        other = fixture(99113, "1H", now - timedelta(minutes=35),
+                        {"home": 1, "away": 0})
+        other["league"]["id"] = 2
+        other["teams"]["home"] = {"id": 60001, "name": "Club Local"}
+        other["teams"]["away"] = {"id": 60002, "name": "Club Visitante"}
+        save_fixtures(db, [miami, other], [2, 253])
+
+    with TestClient(main.app) as client:
+        response = client.get("/api/fixtures/focus")
+    assert response.status_code == 200
+    data = response.json()["data"]
+    assert data["live"][0]["id"] == 99113
+    assert data["upcoming"][0]["id"] == 99112
+    assert data["upcoming"][0]["status"] == "NS"
+
+
+def test_inter_miami_fallback_is_not_open_ended_after_kickoff():
+    source = (ROOT / "backend/app/main.py").read_text(encoding="utf-8")
+    block = source.split('@app.get("/api/fixtures/focus")', 1)[1].split(
+        '@app.get("/api/history/scorer-leagues")', 1)[0]
+    assert "and_(miami_match," in block
+    assert "Fixture.kickoff >= now - timedelta(hours=3)" in block
+    assert "Fixture.kickoff <= now + timedelta(hours=36)" in block
+    assert 'Fixture.status.in_(("NS", "TBD"))' in block
