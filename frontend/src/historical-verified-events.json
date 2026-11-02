@@ -27,6 +27,19 @@
       "official_source": "https://www.spl.com.sa/en/news/cristiano-s-an-alien-knockout-review-as-ronaldo-hits-hat-trick-to-home-in-on-1-000-goals",
       "verified_total": 985,
       "verified_at": "2026-10-30"
+    },
+    {
+      "event_id": "mls-2026-11-01-new-england-inter-miami-messi-83",
+      "player": "Lionel Messi",
+      "date": "2026-11-01",
+      "competition": "Major League Soccer",
+      "opponent": "New England Revolution",
+      "club": "Inter Miami CF",
+      "goals": 1,
+      "minute": "83",
+      "official_source": "https://www.intermiamicf.com/news/match-recap-inter-miami-cf-secures-1-2-comeback-victory-on-the-road-over-new-england-revolution",
+      "verified_total": 937,
+      "verified_at": "2026-11-02"
     }
   ]
 }
