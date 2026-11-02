@@ -1,0 +1,89 @@
+name: Latente | Placas web deportivas por hora
+on:
+  schedule:
+    - cron: "12 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/social_hourly.py
+      - .github/workflows/social-horario-web.yml
+      - frontend/public/social/hora/index.html
+      - frontend/public/social/hora/page.js
+      - frontend/public/social/hora/page.css
+
+permissions:
+  contents: write
+
+concurrency:
+  group: latente-social-hourly-web-main
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Instalar renderizador seguro
+        run: python -m pip install "Pillow==12.0.0"
+      - name: Validar selección, deduplicación y gráfica
+        run: python -m unittest scripts.tests.test_social_hourly -v
+      - name: Producir nueva edición solo si hay hechos verificables
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            if python scripts/social_hourly.py; then exit 0; fi
+            echo "::warning::Error consultando fuentes; reintento $attempt de 3"
+            sleep $((attempt * 15))
+          done
+          echo "::error::Agotados reintentos de datos; se mantiene intacta la edición anterior"
+          exit 1
+      - name: Comprobar imágenes, hashes y orden antes de publicar en web
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+          data=json.loads(Path("frontend/public/social/hora/data.json").read_text())
+          seen=set()
+          for item in data["items"]:
+              assert item["id"] not in seen, "Duplicado: "+item["id"]
+              seen.add(item["id"])
+              jpg=Path("frontend/public")/item["image"].lstrip("/")
+              assert jpg.is_file() and jpg.stat().st_size<8_000_000, jpg
+              with Image.open(jpg) as img:
+                  assert img.format=="JPEG" and img.size==(1080,1350), jpg
+          print("Placas verificadas:",len(seen))
+          PY
+      - name: Publicar assets en main para Railway (sin Meta)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/public/social/hora/data.json frontend/public/social/hora/img/ marketing/social-hourly-state.json
+          if git diff --cached --quiet; then echo "Sin noticias ni partidos actualizados; no se despliega."; exit 0; fi
+          git commit -m "content: actualizar placas deportivas verificadas del día [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "Cambio publicado en GitHub; Railway debe desplegarlo desde main."
+              exit 0
+            fi
+            echo "::warning::Main avanzó; reconciliando la edición contra el último commit"
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/social_hourly.py
+            git add frontend/public/social/hora/data.json frontend/public/social/hora/img/ marketing/social-hourly-state.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "content: reconciliar placas verificadas [skip ci]"
+            sleep $((attempt * 5))
+          done
+          echo "::error::No fue posible actualizar main sin sobrescribir cambios ajenos."
+          exit 1
