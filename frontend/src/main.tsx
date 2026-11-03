@@ -2058,7 +2058,6 @@ function App() {
             <span class="footer-links"><a href="/partidos-hoy/">{language === "en" ? "Today's fixtures" : language === "pt" ? "Jogos de hoje" : "Partidos de hoy"}</a><a href="/guias-de-futbol.html">Guías de fútbol</a><a href={language === "en" ? "/en/sobre-latente.html" : language === "pt" ? "/pt/sobre-latente.html" : "/sobre-latente.html"}>Sobre Latente</a><a href={language === "en" ? "/en/metodologia.html" : language === "pt" ? "/pt/metodologia.html" : "/metodologia.html"}>Fuentes</a><a href={language === "en" ? "/en/publicidad.html" : language === "pt" ? "/pt/publicidad.html" : "/publicidad.html"}>Publicidad</a><a href={language === "en" ? "/en/privacidad.html" : language === "pt" ? "/pt/privacidad.html" : "/privacidad.html"}>{language === "en" ? "Privacy" : language === "pt" ? "Privacidade" : "Privacidad"}</a></span>
             <span class="footer-tagline">Hecho para seguir el juego.</span>
             <div class="footer-cause">
-              <span>{language === "en" ? "Community spotlight" : language === "pt" ? "Espaço solidário" : "Espacio solidario"}</span>
               <a href="http://heardnothurt.org/" target="_blank" rel="noopener noreferrer"
                 aria-label="Heard Not Hurt · Contra el bullying y la discriminación">
                 <img src="/heardnothurt-logo.png" width="112" height="27" alt="Heard Not Hurt"
