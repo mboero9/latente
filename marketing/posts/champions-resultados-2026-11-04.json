@@ -1,0 +1,136 @@
+{
+  "id": "champions-resultados-2026-11-04",
+  "account": "latente.cfd",
+  "account_id": "17841416083596666",
+  "date_local": "2026-11-04",
+  "timezone": "America/Argentina/Buenos_Aires",
+  "state": "prepared",
+  "image_url": "https://latente.cfd/instagram/editorial/champions-resultados-2026-11-04.jpg",
+  "format": "JPEG",
+  "width": 1080,
+  "height": 1350,
+  "style": "minimalista, mate, azul grafito, sin resplandores",
+  "brand_logo_url": "https://latente.cfd/latente-logo-3d.png",
+  "qr_target": "https://latente.cfd",
+  "qr_verified_at_widths": [
+    1080,
+    720,
+    540
+  ],
+  "sources": [
+    {
+      "name": "UEFA",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/"
+    },
+    {
+      "name": "UEFA por equipo",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02a8-2176fa83582b-d99f0b27f405-1000--champions-league-league-phase-fixtures-and-results-by-team/"
+    },
+    {
+      "name": "Latente API",
+      "url": "https://latente.cfd/api/fixtures?date=2026-11-04&limit=300"
+    }
+  ],
+  "caption": "🏆 Champions League | Resultados del miércoles 4 de noviembre de 2026\nFase de liga · Fecha 4\n\nAEK Atenas 2–3 Real Madrid\nFenerbahçe 3–2 Liverpool\nDortmund 2–1 Real Betis\nPorto 4–1 Napoli\nPSV 1–2 Club Brugge\nRB Leipzig 2–3 Manchester City\nLens 1–9 Como\nSlavia Praga 1–2 Arsenal\nViking 4–1 Sabah\n\nComo goleó 9–1 en Lens. Real Madrid, Manchester City y Arsenal ganaron de visitantes; Fenerbahçe venció a Liverpool en Estambul.\n\nTodos los encuentros de la placa están finalizados.\nFuente: UEFA.com, contrastado con los resultados de Latente.\n\nMás resultados, tablas y estadísticas en https://latente.cfd. Escaneá el QR de la imagen para entrar al sitio.\n\n¿Cuál fue el resultado que más te sorprendió?\n\n#Latente #ChampionsLeague #UCL #Resultados #FútbolEuropeo #LatenteChampions20261104",
+  "matches": [
+    {
+      "fixture_id": 1635606,
+      "home_id": 575,
+      "away_id": 541,
+      "home": "AEK Atenas",
+      "away": "Real Madrid",
+      "home_score": 2,
+      "away_score": 3,
+      "status": "FT",
+      "updated_at": "2026-11-04T20:35:21.522511+00:00"
+    },
+    {
+      "fixture_id": 1635658,
+      "home_id": 611,
+      "away_id": 40,
+      "home": "Fenerbahçe",
+      "away": "Liverpool",
+      "home_score": 3,
+      "away_score": 2,
+      "status": "FT",
+      "updated_at": "2026-11-04T20:35:21.534772+00:00"
+    },
+    {
+      "fixture_id": 1635651,
+      "home_id": 165,
+      "away_id": 543,
+      "home": "Dortmund",
+      "away": "Real Betis",
+      "home_score": 2,
+      "away_score": 1,
+      "status": "FT",
+      "updated_at": "2026-11-04T22:04:08.792744+00:00"
+    },
+    {
+      "fixture_id": 1635656,
+      "home_id": 212,
+      "away_id": 492,
+      "home": "Porto",
+      "away": "Napoli",
+      "home_score": 4,
+      "away_score": 1,
+      "status": "FT",
+      "updated_at": "2026-11-04T22:04:08.808008+00:00"
+    },
+    {
+      "fixture_id": 1635707,
+      "home_id": 197,
+      "away_id": 569,
+      "home": "PSV",
+      "away": "Club Brugge",
+      "home_score": 1,
+      "away_score": 2,
+      "status": "FT",
+      "updated_at": "2026-11-04T22:04:08.835944+00:00"
+    },
+    {
+      "fixture_id": 1635710,
+      "home_id": 173,
+      "away_id": 50,
+      "home": "RB Leipzig",
+      "away": "Manchester City",
+      "home_score": 2,
+      "away_score": 3,
+      "status": "FT",
+      "updated_at": "2026-11-04T22:04:08.849168+00:00"
+    },
+    {
+      "fixture_id": 1635681,
+      "home_id": 116,
+      "away_id": 895,
+      "home": "Lens",
+      "away": "Como",
+      "home_score": 1,
+      "away_score": 9,
+      "status": "FT",
+      "updated_at": "2026-11-04T22:04:08.821379+00:00"
+    },
+    {
+      "fixture_id": 1635726,
+      "home_id": 560,
+      "away_id": 42,
+      "home": "Slavia Praga",
+      "away": "Arsenal",
+      "home_score": 1,
+      "away_score": 2,
+      "status": "FT",
+      "updated_at": "2026-11-04T22:04:08.862682+00:00"
+    },
+    {
+      "fixture_id": 1635745,
+      "home_id": 759,
+      "away_id": 13976,
+      "home": "Viking",
+      "away": "Sabah",
+      "home_score": 4,
+      "away_score": 1,
+      "status": "FT",
+      "updated_at": "2026-11-04T22:04:08.876505+00:00"
+    }
+  ]
+}
