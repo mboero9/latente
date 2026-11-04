@@ -72,7 +72,7 @@ const ARCHIVES:Record<Country,Archive>={
     {name:"Gunnar Nordahl",goals:225},{name:"Giuseppe Meazza",goals:216},
     {name:"José Altafini",goals:216}],
   titlesSource:"https://www.inter.it/en/club/palmares/serie-a",
-  goalsSource:"https://sportnews.snai.it/calcio/serie-a-i-migliori-marcatori-di-tutti-i-tempi-la-classifica-all-time-dei-primi-100",
+  goalsSource:"https://img.legaseriea.it/vimages/658467ee/Insights%20Giornata%2017%20Serie%20A%20TIM%202023-24%20%281%29.pdf",
   note:"Los títulos abarcan el campeonato italiano de primera desde 1898; la tabla de goleadores utiliza la era Serie A de grupo único. No son el mismo período.",
   lastChamp:"Temporada 2025/26 · Inter",
   recent:[{edition:"2025/26",winner:"Inter"},{edition:"2024/25",winner:"Napoli"},{edition:"2023/24",winner:"Inter"}],
