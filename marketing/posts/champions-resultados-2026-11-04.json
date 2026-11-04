@@ -4,7 +4,7 @@
   "account_id": "17841416083596666",
   "date_local": "2026-11-04",
   "timezone": "America/Argentina/Buenos_Aires",
-  "state": "prepared",
+  "state": "published",
   "image_url": "https://latente.cfd/instagram/editorial/champions-resultados-2026-11-04.jpg",
   "format": "JPEG",
   "width": 1080,
@@ -132,5 +132,27 @@
       "status": "FT",
       "updated_at": "2026-11-04T22:04:08.876505+00:00"
     }
-  ]
+  ],
+  "publication": {
+    "media_id": "18026318861941181",
+    "permalink": "https://www.instagram.com/p/DfVhvYaDfCu/",
+    "confirmed_at": "2026-11-04T22:27:45.162Z",
+    "publisher": "Windsor.ai",
+    "account": "latente.cfd"
+  },
+  "deployment": {
+    "provider": "Railway",
+    "project_id": "357c8d6b-9d28-43c6-a2e4-c812065ff1ea",
+    "service": "nginx",
+    "deployment_id": "2539005f-5ade-483f-ab6b-1a375822022e",
+    "status": "SUCCESS",
+    "commit": "bd79a2ab1e4caf8773719967e3ef9deeea12cbe5"
+  },
+  "verification": {
+    "public_http_status": 200,
+    "content_type": "image/jpeg",
+    "image_sha256": "ce84365d6f398948f8b9bb1c5a6f47e7853f80155d3d9e42841c25a1f107e9e9",
+    "public_qr_decoded": "https://latente.cfd",
+    "instagram_readback_matches": true
+  }
 }
