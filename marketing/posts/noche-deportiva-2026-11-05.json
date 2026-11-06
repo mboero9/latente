@@ -1,0 +1,258 @@
+{
+  "id": "noche-deportiva-2026-11-05",
+  "date_local": "2026-11-05",
+  "timezone": "America/Argentina/Buenos_Aires",
+  "snapshot_at": "2026-11-06T00:59:36.005133+00:00",
+  "state": "prepared",
+  "account": "latente.cfd",
+  "qr_target": "https://latente.cfd",
+  "format": "JPEG",
+  "dimensions": [
+    1080,
+    1350
+  ],
+  "qr_verified_widths": [
+    1080,
+    720,
+    540
+  ],
+  "slides": [
+    {
+      "file": "noche-deportiva-2026-11-05-01.jpg",
+      "url": "https://latente.cfd/instagram/editorial/noche-deportiva-2026-11-05-01.jpg",
+      "sha256": "c07a63fea0ae21dd729c544f21d8b1ccd5b4e159725ccdf475aaa65f293f20d1"
+    },
+    {
+      "file": "noche-deportiva-2026-11-05-02.jpg",
+      "url": "https://latente.cfd/instagram/editorial/noche-deportiva-2026-11-05-02.jpg",
+      "sha256": "745596ea4159d9d2ef9aa14430e3d531e8b9fa4d23663f6aa629eaf53c8965b5"
+    },
+    {
+      "file": "noche-deportiva-2026-11-05-03.jpg",
+      "url": "https://latente.cfd/instagram/editorial/noche-deportiva-2026-11-05-03.jpg",
+      "sha256": "99fab024b74a2fb385ca4bed265c2d0dc1691c8c1503dde0def862872b3c4f2d"
+    }
+  ],
+  "sources": {
+    "nba": "https://latente.cfd/api/scoreboard/nba?day=2026-11-05",
+    "nfl": "https://latente.cfd/api/scoreboard/nfl?day=2026-11-05",
+    "nhl": "https://latente.cfd/api/scoreboard/nhl?day=2026-11-05",
+    "argentina": "https://latente.cfd/api/fixtures?date=2026-11-05&tz=America%2FArgentina%2FBuenos_Aires&limit=300&league_id=128",
+    "sudamerica": "https://latente.cfd/api/fixtures?date=2026-11-05&tz=America%2FArgentina%2FBuenos_Aires&limit=300&live=true",
+    "nba_official": "https://www.nba.com/games?date=2026-11-05"
+  },
+  "caption": "🏀 La noche deportiva en Latente | Jueves 5 de noviembre de 2026\nHorarios de Argentina. Marcadores al corte de las 21:59.\n\nNBA · Esta noche\nPhoenix Suns vs. Orlando Magic · 23:00\nGolden State Warriors vs. Miami Heat · 00:00 del viernes 6\n\nNBA · Resultados de la madrugada del jueves\nSacramento Kings 103–116 LA Lakers (final)\nLA Clippers 116–117 Miami Heat (final en prórroga)\n\n⚽ Fútbol argentino · Clausura\nAldosivi 0–2 River Plate (final)\nGimnasia LP 2–1 Belgrano (final)\n\nSudamérica\nCruzeiro 0–0 Bahia (en juego)\nInd. del Valle 0–0 Delfín (en juego)\n\n🏈 NFL · Thursday Night Football\nBaltimore Ravens vs. Jacksonville Jaguars · 22:15\n\n🏒 NHL · Partidos destacados\nPittsburgh Penguins 1–3 Boston Bruins (en juego)\nNew York Rangers 1–0 Philadelphia Flyers (en juego)\nMontréal Canadiens 2–2 Utah Mammoth (en juego)\n\nLos marcadores en juego corresponden al momento del corte. Seguí los partidos, resultados y tablas en https://latente.cfd o escaneá el QR.\nFuentes: cartelera de Latente, NBA y ESPN.\n\n#Latente #NBA #LigaProfesional #NFL #NHL #LatenteNoche20261105",
+  "games": [
+    {
+      "id": "401909936",
+      "sport": "nba",
+      "kickoff": "2026-11-06T02:00Z",
+      "state": "pre",
+      "status_detail": "Thu, November 5th at 9:00 PM EST",
+      "home": "Phoenix Suns",
+      "away": "Orlando Magic",
+      "score": null,
+      "crests": [
+        "nba-phx.png",
+        "nba-orl.png"
+      ],
+      "overtime": false
+    },
+    {
+      "id": "401909937",
+      "sport": "nba",
+      "kickoff": "2026-11-06T03:00Z",
+      "state": "pre",
+      "status_detail": "Thu, November 5th at 10:00 PM EST",
+      "home": "Golden State Warriors",
+      "away": "Miami Heat",
+      "score": null,
+      "crests": [
+        "nba-gs.png",
+        "nba-mia.png"
+      ],
+      "overtime": false
+    },
+    {
+      "id": "401909934",
+      "sport": "nba",
+      "kickoff": "2026-11-05T03:00Z",
+      "state": "post",
+      "status_detail": "Final",
+      "home": "Sacramento Kings",
+      "away": "Los Angeles Lakers",
+      "score": [
+        103,
+        116
+      ],
+      "crests": [
+        "nba-sac.png",
+        "nba-lal.png"
+      ],
+      "overtime": false
+    },
+    {
+      "id": "401909935",
+      "sport": "nba",
+      "kickoff": "2026-11-05T03:30Z",
+      "state": "post",
+      "status_detail": "Final/OT",
+      "home": "LA Clippers",
+      "away": "Miami Heat",
+      "score": [
+        116,
+        117
+      ],
+      "crests": [
+        "nba-lac.png",
+        "nba-mia.png"
+      ],
+      "overtime": true
+    },
+    {
+      "id": "1493227",
+      "sport": "futbol",
+      "competition": "Liga Profesional · Clausura",
+      "kickoff": "2026-11-05T18:00:00+00:00",
+      "state": "post",
+      "status_detail": "FT",
+      "home": "Aldosivi",
+      "away": "River Plate",
+      "score": [
+        0,
+        2
+      ],
+      "crests": [
+        "futbol-463.png",
+        "futbol-435.png"
+      ],
+      "overtime": false
+    },
+    {
+      "id": "1493233",
+      "sport": "futbol",
+      "competition": "Liga Profesional · Clausura",
+      "kickoff": "2026-11-05T22:15:00+00:00",
+      "state": "post",
+      "status_detail": "FT",
+      "home": "Gimnasia L.P.",
+      "away": "Belgrano Cordoba",
+      "score": [
+        2,
+        1
+      ],
+      "crests": [
+        "futbol-434.png",
+        "futbol-440.png"
+      ],
+      "overtime": false
+    },
+    {
+      "id": "1492444",
+      "sport": "futbol",
+      "competition": "Brasileirão · Série A",
+      "kickoff": "2026-11-06T00:30:00+00:00",
+      "state": "in",
+      "status_detail": "1H",
+      "home": "Cruzeiro",
+      "away": "Bahia",
+      "score": [
+        0,
+        0
+      ],
+      "crests": [
+        "futbol-135.png",
+        "futbol-118.png"
+      ],
+      "overtime": false
+    },
+    {
+      "id": "1641899",
+      "sport": "futbol",
+      "competition": "Copa Ecuador · Semifinal",
+      "kickoff": "2026-11-06T00:00:00+00:00",
+      "state": "in",
+      "status_detail": "HT",
+      "home": "Independiente del Valle",
+      "away": "Delfin SC",
+      "score": [
+        0,
+        0
+      ],
+      "crests": [
+        "futbol-1153.png",
+        "futbol-1149.png"
+      ],
+      "overtime": false
+    },
+    {
+      "id": "401873037",
+      "sport": "nfl",
+      "kickoff": "2026-11-06T01:15Z",
+      "state": "pre",
+      "status_detail": "Thu, November 5th at 8:15 PM EST",
+      "home": "Baltimore Ravens",
+      "away": "Jacksonville Jaguars",
+      "score": null,
+      "crests": [
+        "nfl-bal.png",
+        "nfl-jax.png"
+      ],
+      "overtime": false
+    },
+    {
+      "id": "401892654",
+      "sport": "nhl",
+      "kickoff": "2026-11-06T00:00Z",
+      "state": "in",
+      "status_detail": "End of 1st Period",
+      "home": "Pittsburgh Penguins",
+      "away": "Boston Bruins",
+      "score": [
+        1,
+        3
+      ],
+      "crests": [
+        "nhl-pit.png",
+        "nhl-bos.png"
+      ],
+      "overtime": false
+    },
+    {
+      "id": "401892653",
+      "sport": "nhl",
+      "kickoff": "2026-11-06T00:00Z",
+      "state": "in",
+      "status_detail": "End of 1st Period",
+      "home": "New York Rangers",
+      "away": "Philadelphia Flyers",
+      "score": [
+        1,
+        0
+      ],
+      "crests": [
+        "nhl-nyr.png",
+        "nhl-phi.png"
+      ],
+      "overtime": false
+    },
+    {
+      "id": "401892648",
+      "sport": "nhl",
+      "kickoff": "2026-11-06T00:00Z",
+      "state": "in",
+      "status_detail": "End of 1st Period",
+      "home": "Montreal Canadiens",
+      "away": "Utah Mammoth",
+      "score": [
+        2,
+        2
+      ],
+      "crests": [
+        "nhl-mtl.png",
+        "nhl-uta.png"
+      ],
+      "overtime": false
+    }
+  ]
+}
