@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { activityPhase, freshActivitySnapshot } from "../src/activity-lifecycle.ts";
-import { showNationsHomeSpotlight } from "../src/nations-featured-match.ts";
+import { isNationsLiveMatch } from "../src/nations-featured-match.ts";
 
 const session={
   kind:"race",
@@ -42,9 +42,11 @@ test("old live snapshots are not presented as current timing",()=>{
   assert.equal(freshActivitySnapshot("2026-11-01T21:05:00Z",now),false);
 });
 
-test("the Nations Championship home card leaves time to see the final score", () => {
-  assert.equal(showNationsHomeSpotlight(at("2026-11-06T19:39:59Z")), false);
-  assert.equal(showNationsHomeSpotlight(at("2026-11-06T19:40:00Z")), true);
-  assert.equal(showNationsHomeSpotlight(at("2026-11-06T23:00:00Z")), true);
-  assert.equal(showNationsHomeSpotlight(at("2026-11-07T20:10:00Z")), false);
+test("Nations Championship Home shows only active matches and hides finals", () => {
+  const fixture = status => ({ status, kickoff: "2026-11-06T20:10:00Z" });
+  assert.equal(isNationsLiveMatch(fixture("scheduled"), at("2026-11-06T20:11:00Z")), false);
+  assert.equal(isNationsLiveMatch(fixture("live"), at("2026-11-06T20:11:00Z")), true);
+  assert.equal(isNationsLiveMatch(fixture("half-time"), at("2026-11-06T20:50:00Z")), true);
+  assert.equal(isNationsLiveMatch(fixture("final"), at("2026-11-06T22:00:00Z")), false);
+  assert.equal(isNationsLiveMatch(fixture("live"), at("2026-11-07T00:10:00Z")), false);
 });
