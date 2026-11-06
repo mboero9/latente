@@ -73,7 +73,7 @@ export function RugbyHub({ tz }: { tz: string }) {
       <h1>🏉 Rugby · Torneos y selecciones</h1>
       <p>Los Pumas, clubes argentinos y grandes competiciones del mundo. Partidos, resultados y posiciones confirmadas.</p>
     </div></div>
-    <NationsScoreboard compact tz={tz} />
+    <NationsScoreboard layout="compact" tz={tz} />
     <CompetitionRulesPanel sport="rugby" format="league"/>
     <a class="us-feature-more rugby-matches-jump" href="#rugby-match-list">Ver en vivo, anteriores y próximos ↓</a>
     <div class="grid rugby-filters">

@@ -60,10 +60,12 @@ import { ClubHonours, NationalHonours } from "./historical-honours";
 import { FootballLegendsCompare } from "./football-legends";
 import { MultisportHome } from "./multisport-home";
 import { LivePriorityWidget } from "./live-priority-widget";
+import { showNationsHomeSpotlight } from "./nations-featured-match";
 
 // Route-only or below-the-fold features load on demand, keeping the initial
 // match list and the live F1 timing card in the main JavaScript bundle.
 const SportPage = lazy(() => import("./other-sports").then(m => ({ default: m.SportPage })));
+const NationsScoreboard = lazy(() => import("./nations-championship").then(m => ({ default: m.NationsScoreboard })));
 const HistoryPage = lazy(() => import("./other-sports").then(m => ({ default: m.HistoryPage })));
 const CupBracket = lazy(() => import("./cup-bracket").then(m => ({ default: m.CupBracket })));
 const WatchView = lazy(() => import("./watch-options").then(m => ({ default: m.WatchView })));
@@ -1930,6 +1932,8 @@ function App() {
             </label>
           </div>
           {view !== "bet" && view !== "match" && <AdPlacement placement="top" />}
+          {!view && mode !== "demo" && showNationsHomeSpotlight(Date.now()) &&
+            <Suspense fallback={null}><NationsScoreboard tz={tz} layout="home" /></Suspense>}
           {!view && <OrganicDiscovery language={language} />}
           {view && view !== "bet" && view !== "match" &&
             <ShareActions title={`${league?.name || (view === "sport" ? rawId.toUpperCase() : language === "en" ? "Sports results and statistics" : language === "pt" ? "Resultados e estatísticas esportivas" : "Resultados y estadísticas deportivas")} · Latente`}

@@ -223,6 +223,62 @@
 
 .nations-scoreboard-footer .nations-cta:hover { background: #17474a; }
 .nations-scoreboard-footer img { width: 88px; height: auto; }
+
+.nations-scoreboard-home {
+  max-width: 350px;
+  margin: 4px 0 14px;
+  padding: 10px 12px;
+  border-radius: 16px;
+}
+
+.nations-scoreboard-home .nations-scoreboard-header,
+.nations-scoreboard-home .nations-identity { gap: 6px; }
+.nations-scoreboard-home .nations-identity small { font-size: .54rem; }
+.nations-scoreboard-home .nations-identity strong { font-size: .84rem; }
+.nations-scoreboard-home .nations-tourney-mark { width: 30px; height: 30px; border-radius: 8px; }
+.nations-scoreboard-home .nations-tourney-mark img { width: 21px; height: 22px; }
+.nations-scoreboard-home .nations-status { padding: 4px 7px; font-size: .59rem; }
+.nations-scoreboard-home .nations-scoreline { margin: 8px auto 5px; }
+.nations-scoreboard-home .nations-team { gap: 4px; font-size: .75rem; }
+.nations-scoreboard-home .nations-crest { width: 42px; height: 42px; padding: 6px; }
+.nations-scoreboard-home .nations-score { font-size: 1.65rem; }
+.nations-scoreboard-home .nations-venue { margin: 6px 0 8px; font-size: .65rem; }
+
+.nations-home-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0 0 8px;
+  color: #e3f4fc;
+  font-size: .65rem;
+}
+
+.nations-home-metrics > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 5px;
+  padding: 4px 2px;
+  border: 1px solid #bad7e429;
+  border-radius: 6px;
+  background: #0a19248c;
+}
+
+.nations-home-metrics .nations-incident-mark { margin-inline-end: 3px; }
+.nations-home-metrics dd { margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.nations-scoreboard-home .nations-scoreboard-footer {
+  flex-direction: row;
+  margin: 0;
+  min-height: 0;
+  padding: 6px 0 0;
+  gap: 6px;
+}
+
+.nations-scoreboard-home .nations-cta { padding: 5px 8px; font-size: .68rem; }
+.nations-scoreboard-home .nations-scoreboard-footer img { width: 58px; }
+
 .nations-page { min-width: 0; }
 .nations-back { display: inline-block; margin-bottom: 10px; font-size: .84rem; }
 .nations-section { margin: 24px 0; min-width: 0; }

@@ -1,6 +1,7 @@
 import { useState } from "preact/hooks";
 import { useApi } from "./api";
 import { uiLocale } from "./ui-locale";
+import { NATIONS_FEATURED_KICKOFF } from "./nations-featured-match";
 import "./nations-championship.css";
 
 export const NATIONS_SLUG = "nations-championship";
@@ -11,7 +12,6 @@ const ART = "/images/rugby-nations";
 const WORLD_RUGBY = "https://www.world.rugby/beta/en/match";
 const TOURNAMENT = "https://nationschampionshiprugby.com/";
 const FEATURED_ID = "1e74b48e-25fe-4ebe-beea-abb6cea010a0";
-const KICKOFF = "2026-11-06T20:10:00Z";
 const TEAM_NAMES: Record<string, string> = {
   ARG: "Argentina", IRE: "Irlanda", ITA: "Italia", RSA: "Sudáfrica", SCO: "Escocia",
   NZL: "Nueva Zelanda", WAL: "Gales", JPN: "Japón", FRA: "Francia",
@@ -39,6 +39,7 @@ type Match = {
   status: MatchStatus; home_score: number | null; away_score: number | null;
 };
 type IncidentKind = keyof typeof INCIDENT_NAMES;
+type ScoreboardLayout = "full" | "compact" | "home";
 type Incident = { kind: IncidentKind; side: 0 | 1; seconds: number; player: string | null };
 type Featured = {
   available: boolean; stale?: boolean; match?: Match; minute?: number | null;
@@ -54,7 +55,7 @@ type Standings = {
 };
 
 const FALLBACK_MATCH: Match = {
-  id: FEATURED_ID, kickoff: KICKOFF, venue: "Aviva Stadium",
+  id: FEATURED_ID, kickoff: NATIONS_FEATURED_KICKOFF, venue: "Aviva Stadium",
   home: { code: "IRE", name: "Ireland" }, away: { code: "ARG", name: "Argentina" },
   status: "scheduled", home_score: null, away_score: null,
 };
@@ -97,24 +98,33 @@ function Crest({ team }: { team: Team }) {
   </div>;
 }
 
-function MatchMetrics({ match, incidents, compact }: { match: Match; incidents: Incident[]; compact: boolean }) {
-  const metrics = compact ? METRICS.filter(row => ["try", "yellow", "red"].includes(row.kind)) : METRICS;
+function MatchMetrics({ match, incidents, layout }: { match: Match; incidents: Incident[]; layout: ScoreboardLayout }) {
+  const metrics = layout === "full" ? METRICS : METRICS.filter(row => ["try", "yellow", "red"].includes(row.kind));
+  const rows = metrics.map(({ kind, label }) => {
+    const counted = incidents.filter(row => row.kind === kind || (kind === "try" && row.kind === "penalty-try"));
+    return { kind, label, home: counted.filter(row => row.side === 0).length, away: counted.filter(row => row.side === 1).length };
+  });
+  if (layout === "home") return <dl class="nations-home-metrics" aria-label="Incidencias por equipo">
+    {rows.map(({ kind, label, home, away }) => <div key={kind}>
+      <dt><span class={`nations-incident-mark nations-incident-${kind}`} aria-hidden="true" />{label}</dt>
+      <dd aria-label={`${teamName(match.home)} ${home}, ${teamName(match.away)} ${away}`}>{home}–{away}</dd>
+    </div>)}
+  </dl>;
   return <table class="nations-metrics" aria-label="Estadísticas del partido">
     <thead><tr><th scope="col">{match.home.code}</th><th scope="col">Estadísticas</th><th scope="col">{match.away.code}</th></tr></thead>
-    <tbody>{metrics.map(({ kind, label }) => {
-      const counted = incidents.filter(row => row.kind === kind || (kind === "try" && row.kind === "penalty-try"));
-      return <tr key={kind}>
-        <td>{counted.filter(row => row.side === 0).length}</td>
-        <th scope="row"><span class={`nations-incident-mark nations-incident-${kind}`} aria-hidden="true" />{label}</th>
-        <td>{counted.filter(row => row.side === 1).length}</td>
-      </tr>;
-    })}</tbody>
+    <tbody>{rows.map(({ kind, label, home, away }) => <tr key={kind}>
+      <td>{home}</td>
+      <th scope="row"><span class={`nations-incident-mark nations-incident-${kind}`} aria-hidden="true" />{label}</th>
+      <td>{away}</td>
+    </tr>)}</tbody>
   </table>;
 }
 
-export function NationsScoreboard({ tz, compact = false }: { tz: string; compact?: boolean }) {
+export function NationsScoreboard({ tz, layout = "full" }: { tz: string; layout?: ScoreboardLayout }) {
+  const home = layout === "home";
+  const compact = layout !== "full";
   const now = Date.now();
-  const start = Date.parse(KICKOFF);
+  const start = Date.parse(NATIONS_FEATURED_KICKOFF);
   const inMatchWindow = now >= start - 30 * 60_000 && now < start + 4 * 60 * 60_000;
   const { result, error } = useApi<Featured>(`${API}/featured`, inMatchWindow ? 25_000 : 300_000);
   const featured = result?.data;
@@ -130,8 +140,9 @@ export function NationsScoreboard({ tz, compact = false }: { tz: string; compact
     ? match.status === "half-time" ? "En vivo · Entretiempo" : status + clock
     : status;
 
+  if (home && !featured?.match) return null;
   return <>
-    <article class="nations-scoreboard" aria-label="Irlanda vs Argentina · Nations Championship">
+    <article class={`nations-scoreboard${home ? " nations-scoreboard-home" : ""}`} aria-label="Irlanda vs Argentina · Nations Championship">
       <header class="nations-scoreboard-header">
         <div class="nations-identity">
           <span class="nations-tourney-mark"><img src={`${ART}/nations.svg`} width="30" height="32" alt="" /></span>
@@ -148,10 +159,10 @@ export function NationsScoreboard({ tz, compact = false }: { tz: string; compact
         <time dateTime={match.kickoff}>{kickoffLabel(match.kickoff, tz)}</time>
         {match.venue && <> · {match.venue}</>}
       </p>
-      {incidents.length > 0 && <MatchMetrics match={match} incidents={incidents} compact={compact} />}
+      {incidents.length > 0 && <MatchMetrics match={match} incidents={incidents} layout={layout} />}
       <footer class="nations-scoreboard-footer">
         {compact
-          ? <a class="nations-cta" href={NATIONS_HASH}>Ver tabla y calendario <span aria-hidden="true">→</span></a>
+          ? <a class="nations-cta" href={NATIONS_HASH}>{home ? "Ver ficha del partido" : "Ver tabla y calendario"} <span aria-hidden="true">→</span></a>
           : <a href={`${WORLD_RUGBY}/${match.id}`} target="_blank" rel="noopener noreferrer">Centro de partido de World Rugby ↗</a>}
         <img src="/latente-logo-3d.png" alt="Latente" width="88" height="29" />
       </footer>
