@@ -6,6 +6,7 @@ import { SportMatchHighlights } from "./sport-match-highlights";
 import { RugbyLeagueTables } from "./rugby-league-tables";
 import { RugbyDashboardPanel } from "./rugby-dashboard";
 import {CompetitionRulesPanel} from "./competition-rules";
+import { NationsScoreboard, NATIONS_HASH, NATIONS_SLUG } from "./nations-championship";
 
 type Match = {
   id: string; date: string; home: string; away: string;
@@ -33,7 +34,7 @@ type RugbyData = {
   updated_at?: string; message?: string | null;
 };
 
-export function RugbyHub() {
+export function RugbyHub({ tz }: { tz: string }) {
   const [competition, setCompetition] = useState("urba");
   const [year, setYear] = useState<number | null>(null);
   const [tab, setTab] = useState<"all" | "past" | "today" | "future">("future");
@@ -72,11 +73,16 @@ export function RugbyHub() {
       <h1>🏉 Rugby · Torneos y selecciones</h1>
       <p>Los Pumas, clubes argentinos y grandes competiciones del mundo. Partidos, resultados y posiciones confirmadas.</p>
     </div></div>
+    <NationsScoreboard compact tz={tz} />
     <CompetitionRulesPanel sport="rugby" format="league"/>
     <a class="us-feature-more rugby-matches-jump" href="#rugby-match-list">Ver en vivo, anteriores y próximos ↓</a>
     <div class="grid rugby-filters">
       <label class="season-label">Competición
         <select value={competition} onChange={e => {
+          if (e.currentTarget.value === NATIONS_SLUG) {
+            location.hash = NATIONS_HASH;
+            return;
+          }
           setCompetition(e.currentTarget.value);
           setYear(null);
         }}>
@@ -85,6 +91,7 @@ export function RugbyHub() {
             {slug:"interior-a",name:"UAR · Torneo del Interior A"},
             {slug:"interior-b",name:"UAR · Torneo del Interior B"},
             {slug:"championship",name:"Rugby Championship · Los Pumas"},
+            {slug:NATIONS_SLUG,name:"Nations Championship"},
             {slug:"six-nations",name:"Seis Naciones"},
             {slug:"super-rugby",name:"Super Rugby"},
             {slug:"premiership",name:"Premiership Rugby"},

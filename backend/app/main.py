@@ -1,6 +1,7 @@
 from datetime import date, datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from contextlib import asynccontextmanager
+from typing import Literal
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import select, func, and_, or_, text, case
@@ -65,6 +66,9 @@ PUBLIC_API_CACHE_SECONDS = {
     "/api/status": 30,
     "/api/fixtures": 5,
     "/api/fixtures/focus": 5,
+    "/api/rugby/nations-championship/featured": 10,
+    "/api/rugby/nations-championship/fixtures": 60,
+    "/api/rugby/nations-championship/standings": 60,
 }
 
 
@@ -840,6 +844,14 @@ def rugby_dashboard_summary():
     data = rugby_dashboard()
     return {"data": data, "meta": meta([], coverage=data["available"],
                                        source="rugby_postgresql_aggregated")}
+
+
+@app.get("/api/rugby/nations-championship/{section}")
+def rugby_nations_championship(section: Literal["featured", "fixtures", "standings"]):
+    from .nations_championship import nations_championship
+
+    data = nations_championship(section) if settings.mode == "api" else {"available": False}
+    return {"data": data, "meta": {**meta([], coverage=data["available"]), "provider": "World Rugby"}}
 
 
 @app.get("/api/sports/{sport}/overview")

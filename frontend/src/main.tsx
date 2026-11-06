@@ -1704,7 +1704,7 @@ function App() {
   const leagues = leaguesApi.result?.data || [],
     status = statusApi.result?.data;
   const mode = status?.mode || leaguesApi.result?.meta.mode;
-  const [, view = "", rawId = ""] = route.split("/"),
+  const [, view = "", rawId = "", sportSection = ""] = route.split("/"),
     id = Number(rawId),
     league = leagues.find((l) => l.id === id),
     first = leagues.find(l=>l.id===128)?.id || leagues[0]?.id || 128;
@@ -1722,7 +1722,9 @@ function App() {
       legends: "Messi vs Maradona vs Cristiano Ronaldo vs Pelé | Estadísticas históricas",
       leagues: "Ligas y copas", tv: "Dónde ver deportes en vivo",
     };
-    const subject = league?.name || (view === "sport" ? rawId.toUpperCase() : "Latente");
+    const subject = league?.name || (view === "sport"
+      ? rawId === "rugby" && sportSection === "nations-championship" ? "Nations Championship" : rawId.toUpperCase()
+      : "Latente");
     const topic = topics[view] || "Deportes";
     const localizedTopic = translateText(topic, language);
     const title = view === ""
@@ -1753,7 +1755,7 @@ function App() {
     if (ogDesc) ogDesc.content = description.slice(0, 155);
     const twitterTitle = document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]');
     if (twitterTitle) twitterTitle.content = title;
-  }, [route, league?.name, view, rawId, language]);
+  }, [route, league?.name, view, rawId, sportSection, language]);
   const toggleTheme = () => {
     const next = theme === "light" ? "dark" : "light";
     setTheme(next);
@@ -2020,7 +2022,7 @@ function App() {
               </Empty>
             )
           ) : view === "sport" ? (
-            <Suspense fallback={<Loading />}><SportPage slug={rawId} /></Suspense>
+            <Suspense fallback={<Loading />}><SportPage slug={rawId} section={sportSection} tz={tz} /></Suspense>
           ) : view === "bet" ? (
             <Empty title="Sección retirada">
               <a href={link("/")}>Ver partidos</a>
