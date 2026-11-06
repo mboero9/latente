@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { activityPhase, freshActivitySnapshot } from "../src/activity-lifecycle.ts";
+import { showNationsHomeSpotlight } from "../src/nations-featured-match.ts";
 
 const session={
   kind:"race",
@@ -39,4 +40,11 @@ test("old live snapshots are not presented as current timing",()=>{
   assert.equal(freshActivitySnapshot("2026-11-01T20:40:00Z",now),false);
   assert.equal(freshActivitySnapshot(null,now),false);
   assert.equal(freshActivitySnapshot("2026-11-01T21:05:00Z",now),false);
+});
+
+test("the Nations Championship home card leaves time to see the final score", () => {
+  assert.equal(showNationsHomeSpotlight(at("2026-11-06T19:39:59Z")), false);
+  assert.equal(showNationsHomeSpotlight(at("2026-11-06T19:40:00Z")), true);
+  assert.equal(showNationsHomeSpotlight(at("2026-11-06T23:00:00Z")), true);
+  assert.equal(showNationsHomeSpotlight(at("2026-11-07T20:10:00Z")), false);
 });
