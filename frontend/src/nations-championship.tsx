@@ -68,7 +68,7 @@ function teamName(team: Team) {
 function kickoffLabel(kickoff: string, tz: string) {
   return new Intl.DateTimeFormat(uiLocale(), {
     timeZone: tz, weekday: "short", day: "numeric", month: "short",
-    hour: "2-digit", minute: "2-digit", timeZoneName: "short",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZoneName: "short",
   }).format(new Date(kickoff));
 }
 
