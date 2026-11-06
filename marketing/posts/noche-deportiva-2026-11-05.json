@@ -3,7 +3,7 @@
   "date_local": "2026-11-05",
   "timezone": "America/Argentina/Buenos_Aires",
   "snapshot_at": "2026-11-06T00:59:36.005133+00:00",
-  "state": "prepared",
+  "state": "published",
   "account": "latente.cfd",
   "qr_target": "https://latente.cfd",
   "format": "JPEG",
@@ -254,5 +254,49 @@
       ],
       "overtime": false
     }
-  ]
+  ],
+  "publication": {
+    "account": "latente.cfd",
+    "media_id": "18103000286547679",
+    "permalink": "https://www.instagram.com/p/DfYYYHLiMVa/",
+    "confirmed_at": "2026-11-06T01:03:43.783Z",
+    "slides": 3
+  },
+  "deployment": {
+    "provider": "Railway",
+    "service": "nginx",
+    "id": "8787ff6a-2aa8-4c39-a3b0-2da987e9da7f",
+    "status": "SUCCESS",
+    "commit": "5f8f674d91ed154d270a97cb404fe89d3d460818"
+  },
+  "verification": {
+    "instagram_caption_matches": true,
+    "public_images": [
+      {
+        "url": "https://latente.cfd/instagram/editorial/noche-deportiva-2026-11-05-01.jpg",
+        "status": 200,
+        "bytes": 168495,
+        "sha256": "c07a63fea0ae21dd729c544f21d8b1ccd5b4e159725ccdf475aaa65f293f20d1",
+        "qr": "https://latente.cfd"
+      },
+      {
+        "url": "https://latente.cfd/instagram/editorial/noche-deportiva-2026-11-05-02.jpg",
+        "status": 200,
+        "bytes": 164251,
+        "sha256": "745596ea4159d9d2ef9aa14430e3d531e8b9fa4d23663f6aa629eaf53c8965b5",
+        "qr": "https://latente.cfd"
+      },
+      {
+        "url": "https://latente.cfd/instagram/editorial/noche-deportiva-2026-11-05-03.jpg",
+        "status": 200,
+        "bytes": 173400,
+        "sha256": "99fab024b74a2fb385ca4bed265c2d0dc1691c8c1503dde0def862872b3c4f2d",
+        "qr": "https://latente.cfd"
+      }
+    ],
+    "github_actions": {
+      "conclusion": "success",
+      "url": "https://github.com/mboero9/latente/actions/runs/42140889787"
+    }
+  }
 }
