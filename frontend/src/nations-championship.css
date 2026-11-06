@@ -1,0 +1,327 @@
+.nations-scoreboard {
+  position: relative;
+  isolation: isolate;
+  max-width: 730px;
+  margin: 14px 0 24px;
+  padding: clamp(14px, 3vw, 26px);
+  overflow: hidden;
+  border: 1px solid #365964;
+  border-radius: 22px;
+  color: #f4fbff;
+  background:
+    radial-gradient(ellipse at 0 52%, #135749 0%, transparent 53%),
+    radial-gradient(ellipse at 100% 65%, #1a4569 0%, transparent 59%),
+    linear-gradient(150deg, #102c31, #08141f 70%);
+  box-shadow: inset 0 1px #ffffff32, inset 0 -5px #0004, 0 9px 22px #0003;
+}
+
+.nations-scoreboard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(114deg, transparent 0 43px, #ddf3ff0c 44px 45px);
+  pointer-events: none;
+}
+
+.nations-scoreboard-header, .nations-scoreboard-footer, .nations-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nations-scoreboard-header, .nations-scoreboard-footer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.nations-identity small, .nations-identity strong {
+  display: block;
+}
+
+.nations-identity small {
+  margin-bottom: 3px;
+  color: #a9d8d1;
+  font-size: .64rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.nations-identity strong {
+  color: #fff;
+  font-size: clamp(.97rem, 2.6vw, 1.27rem);
+  line-height: 1.13;
+}
+
+.nations-tourney-mark, .nations-crest {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid #fff9;
+  background: linear-gradient(145deg, #fff, #d6e4ed);
+  box-shadow: inset 0 1px #fff, inset 0 -4px #44678024, 0 6px 14px #0006;
+}
+
+.nations-tourney-mark {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: #000;
+  border-color: #8cd5ca60;
+  box-shadow: inset 0 1px #ffffff28, 0 5px 12px #0006;
+}
+
+.nations-tourney-mark img, .nations-crest img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.nations-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid #d5f3ff39;
+  border-radius: 999px;
+  background: #091721ad;
+  color: #dbedf8;
+  font-size: .69rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .045em;
+}
+
+.nations-status-live {
+  border-color: #ff8c9d9c;
+  background: #4b1727;
+  color: #ffb7c2;
+}
+
+.nations-status-live::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff6a80;
+  box-shadow: 0 0 9px #ff6a8099;
+}
+
+.nations-scoreline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(5px, 2.4vw, 20px);
+  margin: clamp(16px, 4vw, 30px) auto 8px;
+  max-width: 500px;
+  text-align: center;
+}
+
+.nations-team {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  font-size: clamp(.83rem, 2.4vw, 1.16rem);
+}
+
+.nations-crest {
+  width: clamp(55px, 15vw, 89px);
+  height: clamp(55px, 15vw, 89px);
+  padding: clamp(6px, 1.7vw, 13px);
+  border-radius: 21%;
+}
+
+.nations-crest-ire {
+  background: linear-gradient(145deg, #26785a, #0a3a31);
+  border-color: #a9efd0a0;
+  box-shadow: inset 0 1px #ffffff58, inset 0 -4px #0003, 0 6px 14px #0006;
+}
+.nations-crest-arg { background: linear-gradient(145deg, #fff, #d0e8fb); }
+
+.nations-score {
+  padding: 4px clamp(5px, 2vw, 14px);
+  border-radius: 12px;
+  color: #fff;
+  background: #08141dc9;
+  box-shadow: inset 0 1px 5px #0007, 0 1px #ffffff28;
+  font-size: clamp(1.55rem, 7vw, 3.15rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.055em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.nations-venue {
+  margin: 10px 0 15px;
+  text-align: center;
+  font-size: .76rem;
+  color: #c4dce8;
+}
+
+.nations-metrics {
+  width: min(100%, 360px);
+  margin: 0 auto 14px;
+  border-collapse: collapse;
+  color: #ecf7ff;
+  font-size: .74rem;
+  text-align: center;
+}
+
+.nations-metrics th, .nations-metrics td {
+  padding: 4px 5px;
+  border-bottom: 1px solid #bad7e429;
+  text-align: center;
+}
+
+.nations-metrics thead { color: #aed8dd; }
+.nations-metrics td { width: 21%; font-weight: 800; }
+
+.nations-incident-mark {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  background: #48bc9a;
+  vertical-align: 1px;
+}
+
+.nations-incident-yellow, .nations-incident-red {
+  width: 7px;
+  height: 10px;
+  border-radius: 1px;
+  background: #ffd46a;
+}
+
+.nations-incident-red { background: #ff697c; }
+.nations-incident-penalty, .nations-incident-conversion, .nations-incident-drop { background: #78bfe8; }
+
+.nations-scoreboard-footer {
+  min-height: 36px;
+  padding-top: 10px;
+  border-top: 1px solid #bad7e429;
+}
+
+.nations-scoreboard-footer a {
+  color: #abf0e4;
+  font-size: .78rem;
+  font-weight: 780;
+  text-underline-offset: 3px;
+}
+
+.nations-scoreboard-footer .nations-cta {
+  padding: 7px 10px;
+  border: 1px solid #a9fae757;
+  border-radius: 9px;
+  background: #0b2a2d;
+  text-decoration: none;
+}
+
+.nations-scoreboard-footer .nations-cta:hover { background: #17474a; }
+.nations-scoreboard-footer img { width: 88px; height: auto; }
+.nations-page { min-width: 0; }
+.nations-back { display: inline-block; margin-bottom: 10px; font-size: .84rem; }
+.nations-section { margin: 24px 0; min-width: 0; }
+.nations-section h2 { margin: 0 0 12px; font-size: clamp(1.06rem, 3vw, 1.34rem); }
+.nations-note { color: var(--muted); font-size: .81rem; }
+.nations-incidents summary { cursor: pointer; font-weight: 800; }
+.nations-incidents[open] summary { margin-bottom: 12px; }
+
+.nations-timeline, .nations-fixture-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nations-timeline { max-width: 730px; }
+
+.nations-timeline li {
+  display: grid;
+  grid-template-columns: 2.5ch 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: .79rem;
+}
+
+.nations-minute, .nations-incident-team {
+  color: var(--muted);
+  font-size: .73rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.nations-tables, .nations-fixture-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 325px), 1fr));
+  gap: 10px;
+}
+
+.nations-table-wrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.nations-table { width: 100%; border-collapse: collapse; font-size: .72rem; }
+.nations-table caption { padding: 10px; font-weight: 850; text-align: left; }
+.nations-table th, .nations-table td {
+  padding: 6px 4px;
+  border-top: 1px solid var(--line);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.nations-table th:nth-child(2) { text-align: left; }
+.nations-table th:last-child, .nations-table td:last-child { padding-right: 9px; }
+.nations-argentina { background: color-mix(in srgb, #36a4d1 13%, var(--surface)); }
+
+.nations-filters { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+.nations-filters button {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: .78rem;
+}
+.nations-filters button[aria-pressed="true"] {
+  border-color: #207563;
+  background: #154d47;
+  color: #fff;
+  font-weight: 700;
+}
+
+.nations-fixture-list li {
+  display: grid;
+  gap: 7px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.nations-fixture-teams {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  font-size: .79rem;
+}
+.nations-fixture-teams strong { overflow-wrap: anywhere; }
+.nations-fixture-teams strong:last-child { text-align: right; }
+.nations-fixture-teams span { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nations-fixture-list small, .nations-fixture-list a { font-size: .72rem; }
+.nations-fixture-list small { color: var(--muted); }
+.nations-fixture-list a { justify-self: start; }
+
+@media (max-width: 370px) {
+  .nations-scoreboard { padding-inline: 10px; }
+  .nations-table { font-size: .65rem; }
+  .nations-table th, .nations-table td { padding-inline: 3px; }
+}

@@ -12,6 +12,7 @@ import { ReferenceSportPage } from "./reference-sports";
 import { IndividualSportPage } from "./individual-sports";
 import { SportNavLogo } from "./sport-nav-logo";
 import { RugbyHub } from "./rugby-hub";
+import { NationsChampionshipPage, NATIONS_SLUG } from "./nations-championship";
 import { TeamMark } from "./team-mark";
 import { MotoGPPage } from "./motogp-page";
 import { CombatSportsPanel } from "./combat-sports";
@@ -33,7 +34,7 @@ type LeagueHistoryStats = {
 };
 type OtherGame = {id:number|null;league_id?:number|string|null;country?:string|null;home_id?:number|null;away_id?:number|null;league:string;date:string|{start?:string};home:string;away:string;home_logo?:string|null;away_logo?:string|null;league_logo?:string|null;home_score:number|null;away_score:number|null;status:string};
 type OtherGamesResponse = {configured:boolean;games:OtherGame[];message:string|null};
-export function SportPage({ slug }: { slug: string }) {
+export function SportPage({ slug, section, tz }: { slug: string; section: string; tz: string }) {
   const sport = sports.find(x => x.slug === slug);
   const [tab, setTab] = useState<"past" | "today" | "future">("today");
   const multiCountry = ["basketball", "volleyball", "handball"].includes(slug);
@@ -51,7 +52,7 @@ export function SportPage({ slug }: { slug: string }) {
   const {result, loading, error, retry} = useApi<{
     matches: OtherGame[]; dates_checked: string[]; snapshot_count: number;
     period: {from:string;to:string};
-  }>(sport && !["motogp", "badminton", "f1", "nba", "cricket", "mlb", "nhl", "nfl", "wnba", "tennis", "golf"].includes(slug) ? `/api/sports/${sport.slug}/overview` : null, 120000);
+  }>(sport && !["rugby", "motogp", "badminton", "f1", "nba", "cricket", "mlb", "nhl", "nfl", "wnba", "tennis", "golf"].includes(slug) ? `/api/sports/${sport.slug}/overview` : null, 120000);
   const all = result?.data.matches || [];
   // Only imported fixtures, scoped to the explicitly chosen country/league.
   // A federation link alone never becomes a fake schedule or league table.
@@ -117,7 +118,8 @@ export function SportPage({ slug }: { slug: string }) {
   if (slug === "motogp") return <MotoGPPage />;
   if (slug === "badminton") return <BadmintonPage />;
   if (slug === "tennis" || slug === "golf") return <IndividualSportPage key={slug} slug={slug}/>;
-  if (slug === "rugby") return <RugbyHub />;
+  if (slug === "rugby") return section === NATIONS_SLUG
+    ? <NationsChampionshipPage tz={tz} /> : <RugbyHub tz={tz} />;
   if (slug === "mma" || slug === "boxing") return <section class="combat-sport-page">
     <h1>{slug==="mma"?"MMA · UFC":"Boxeo · WBC"}</h1>
     <CombatSportsPanel initial={slug}/>
