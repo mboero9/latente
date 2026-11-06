@@ -13,9 +13,9 @@ declare global {
 }
 
 const copy = {
-  es: {label: "Compartir", link: "Copiar enlace", copied: "Enlace copiado", error: "No pudimos compartir. Copiá la dirección del navegador.", agenda: "Agenda de hoy", detail: "Horarios de Argentina y una agenda lista para compartir", open: "Abrir agenda", native: "Más opciones"},
-  en: {label: "Share", link: "Copy link", copied: "Link copied", error: "Sharing failed. Copy the address from your browser.", agenda: "Today's fixtures", detail: "Argentina times and a schedule ready to share", open: "Open schedule", native: "More options"},
-  pt: {label: "Compartilhar", link: "Copiar link", copied: "Link copiado", error: "Não foi possível compartilhar. Copie o endereço do navegador.", agenda: "Jogos de hoje", detail: "Horários da Argentina e uma agenda pronta para compartilhar", open: "Abrir agenda", native: "Mais opções"},
+  es: {label: "Compartir", link: "Copiar enlace", copied: "Enlace copiado", error: "No pudimos compartir. Copiá la dirección del navegador.", agenda: "Agenda de hoy", analysis: "Cómo interpretar una tabla de posiciones", detail: "Horarios de Argentina y una agenda lista para compartir", open: "Abrir agenda", native: "Más opciones"},
+  en: {label: "Share", link: "Copy link", copied: "Link copied", error: "Sharing failed. Copy the address from your browser.", agenda: "Today's fixtures", analysis: "How to read a standings table (Spanish)", detail: "Argentina times and a schedule ready to share", open: "Open schedule", native: "More options"},
+  pt: {label: "Compartilhar", link: "Copiar link", copied: "Link copiado", error: "Não foi possível compartilhar. Copie o endereço do navegador.", agenda: "Jogos de hoje", analysis: "Como ler uma classificação (em espanhol)", detail: "Horários da Argentina e uma agenda pronta para compartilhar", open: "Abrir agenda", native: "Mais opções"},
 };
 
 function currentLanguage(): Language {
@@ -56,7 +56,11 @@ export function OrganicDiscovery({language}: {language: Language}) {
   const t = copy[language];
   const path = `/partidos-hoy/${language === "es" ? "" : `?lang=${language}`}`;
   return <section class="organic-discovery" aria-label={t.agenda} data-no-translate>
-    <div><a class="organic-agenda-title" href={path}>{t.agenda} ↗</a><p>{t.detail}</p></div>
+    <div>
+      <a class="organic-agenda-title" href={path}>{t.agenda} ↗</a>
+      <p>{t.detail}</p>
+      <p><a href="/analisis/leer-tabla-posiciones.html" hreflang="es">{t.analysis} ↗</a></p>
+    </div>
     <ShareActions title={t.agenda + " · Latente"} path={path} kind="agenda" language={language} showWhatsApp={false}/>
   </section>;
 }
