@@ -1,7 +1,7 @@
 import { useState } from "preact/hooks";
 import { useApi } from "./api";
 import { uiLocale } from "./ui-locale";
-import { NATIONS_FEATURED_KICKOFF } from "./nations-featured-match";
+import { NATIONS_FEATURED_KICKOFF, isNationsLiveMatch } from "./nations-featured-match";
 import "./nations-championship.css";
 
 export const NATIONS_SLUG = "nations-championship";
@@ -140,7 +140,7 @@ export function NationsScoreboard({ tz, layout = "full" }: { tz: string; layout?
     ? match.status === "half-time" ? "En vivo · Entretiempo" : status + clock
     : status;
 
-  if (home && !featured?.match) return null;
+  if (home && !live) return null;
   return <>
     <article class={`nations-scoreboard${home ? " nations-scoreboard-home" : ""}`} aria-label="Irlanda vs Argentina · Nations Championship">
       <header class="nations-scoreboard-header">
@@ -179,6 +179,80 @@ export function NationsScoreboard({ tz, layout = "full" }: { tz: string; layout?
       </ol> : <p class="nations-note">Todavía no hay incidencias confirmadas por la fuente.</p>}
     </details>}
   </>;
+}
+
+
+/** Automatically adds active Nations fixtures to Home and removes each
+ * when the provider reports final, the feed becomes stale, or the live
+ * window expires. No fixed Ireland/Argentina date gate is used. */
+export function NationsLiveHome({ tz }: { tz: string }) {
+  const { result, error } = useApi<Fixtures>(`${API}/fixtures`, 30_000);
+  const data = result?.data;
+  const now = Date.now();
+  const active = !error && data?.available && !data.stale
+    ? (data.matches || [])
+        .filter(match => isNationsLiveMatch(match, now))
+        .sort((a, b) => {
+          const aArgentina = Number(a.home.code === "ARG" || a.away.code === "ARG");
+          const bArgentina = Number(b.home.code === "ARG" || b.away.code === "ARG");
+          return bArgentina - aArgentina || a.kickoff.localeCompare(b.kickoff);
+        })
+        .slice(0, 3)
+    : [];
+  // Fetch extra tries and disciplinary cards only for the supported
+  // featured match, and only while the fixture feed says it is live.
+  const needsFeatured = active.some(match => match.id === FEATURED_ID);
+  const { result: liveDetail } = useApi<Featured>(
+    needsFeatured ? `${API}/featured` : null, 25_000,
+  );
+  const featured = liveDetail?.data;
+  const visible = active.filter(match =>
+    match.id !== FEATURED_ID || !featured?.match ||
+    isNationsLiveMatch(featured.match, now)
+  );
+  if (!visible.length) return null;
+
+  return <section class="nations-home-live-list" aria-label="Partidos de Nations Championship en vivo">
+    {visible.map(match => {
+      const detail = match.id === FEATURED_ID &&
+        featured?.match?.id === match.id && !featured.stale &&
+        isNationsLiveMatch(featured.match, now) ? featured : null;
+      const current = detail?.match || match;
+      const incidents = detail?.incidents || [];
+      const badge = current.status === "half-time"
+        ? "En vivo · Entretiempo"
+        : `En vivo${detail?.minute != null ? ` · ${detail.minute}′` : ""}`;
+      return <article key={match.id} class="nations-scoreboard nations-scoreboard-home"
+        aria-label={`${teamName(current.home)} vs ${teamName(current.away)} · Nations Championship en vivo`}>
+        <header class="nations-scoreboard-header">
+          <div class="nations-identity">
+            <span class="nations-tourney-mark"><img src={`${ART}/nations.svg`} width="30" height="32" alt="" /></span>
+            <div><small>Rugby internacional · 2026</small><strong>Nations Championship</strong></div>
+          </div>
+          <span class="nations-status nations-status-live" role="status">{badge}</span>
+        </header>
+        <div class="nations-scoreline">
+          <Crest team={current.home} />
+          <strong class="nations-score" aria-live="polite" aria-atomic="true">
+            {score(current) ?? "vs."}
+          </strong>
+          <Crest team={current.away} />
+        </div>
+        <p class="nations-venue">
+          <time dateTime={current.kickoff}>{kickoffLabel(current.kickoff, tz)}</time>
+          {current.venue && <> · {current.venue}</>}
+        </p>
+        {incidents.length > 0 &&
+          <MatchMetrics match={current} incidents={incidents} layout="home" />}
+        <footer class="nations-scoreboard-footer">
+          <a class="nations-cta" href={NATIONS_HASH}>
+            Ver tabla y calendario <span aria-hidden="true">→</span>
+          </a>
+          <img src="/latente-logo-3d.png" alt="Latente" width="88" height="29" />
+        </footer>
+      </article>;
+    })}
+  </section>;
 }
 
 function TournamentStandings() {

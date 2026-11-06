@@ -146,7 +146,7 @@ def _standings():
 def nations_championship(section):
     ttl, load = {
         "featured": (20, _featured),
-        "fixtures": (180, _fixtures),
+        "fixtures": (25, _fixtures),
         "standings": (180, _standings),
     }[section]
     return _cached(("nations_championship", section), ttl, load)
