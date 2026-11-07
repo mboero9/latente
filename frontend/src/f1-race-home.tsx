@@ -148,7 +148,7 @@ export function F1RaceMobileSpotlight(){
     <p class="f1-race-home-disclaimer">{t.follows}</p>
     <footer class="f1-race-home-foot">
       <a href="#/sport/f1">{t.sport} ↗</a>
-      <a href={"#/tv/f1/"+encodeURIComponent(title)+"+mode}>{t.watch} ↗</a>
+      <a href={"#/tv/f1/"+encodeURIComponent(title)+"/"+mode}>{t.watch} ↗</a>
       <a href={source} target="_blank" rel="noopener noreferrer">F1 ↗</a>
     </footer>
     {confirmed&&<small class="f1-race-home-source">{t.source}: {feed?.provider||"F1"}</small>}
