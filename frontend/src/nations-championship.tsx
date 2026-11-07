@@ -19,6 +19,13 @@ const TEAM_NAMES: Record<string, string> = {
 };
 // Los Pumas from UAR's identity page. Ireland from the official match centre.
 const CRESTS: Record<string, string> = { ARG: "argentina.svg", IRE: "ireland.svg" };
+// National flags are used when an official federation crest has not yet been supplied.
+// This avoids blank white placeholders without misrepresenting unofficial artwork as a crest.
+const TEAM_FLAGS: Record<string, string> = {
+  ARG: "🇦🇷", IRE: "🇮🇪", ITA: "🇮🇹", RSA: "🇿🇦", SCO: "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+  NZL: "🇳🇿", WAL: "🏴󠁧󠁢󠁷󠁬󠁳󠁿", JPN: "🇯🇵", FRA: "🇫🇷",
+  FIJ: "🇫🇯", ENG: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", AUS: "🇦🇺",
+};
 const INCIDENT_NAMES = {
   try: "Try", "penalty-try": "Try penal", conversion: "Conversión", penalty: "Penal convertido",
   drop: "Drop goal", yellow: "Tarjeta amarilla", red: "Tarjeta roja",
@@ -92,7 +99,8 @@ function Crest({ team }: { team: Team }) {
   const src = team.code && CRESTS[team.code];
   return <div class="nations-team">
     <span class={`nations-crest nations-crest-${team.code?.toLowerCase() || "neutral"}`}>
-      {src && <img src={`${ART}/${src}`} alt="" width="74" height="74" />}
+      {src ? <img src={`${ART}/${src}`} alt="" width="74" height="74" /> :
+        <span class="nations-crest-flag" role="img" aria-label={`Bandera de ${teamName(team)}`}>{team.code && TEAM_FLAGS[team.code] || "🏉"}</span>}
     </span>
     <strong>{teamName(team)}</strong>
   </div>;
