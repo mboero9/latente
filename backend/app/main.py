@@ -443,8 +443,22 @@ def fixture_focus_candidates():
         .correlate(Fixture)
         .exists()
     )
+    # Cuando Boca o River están por jugar o el proveedor mantiene NS tras
+    # el inicio, no excluirlos del lote previo al ranking del frontend.
+    argentine_marquee = (
+        select(Team.id)
+        .where(
+            Team.source == Fixture.source,
+            Team.id.in_((Fixture.home_id, Fixture.away_id)),
+            func.lower(Team.name).in_(("boca juniors", "boca", "river plate", "river")),
+        )
+        .correlate(Fixture)
+        .exists()
+    )
+    argentine_marquee = and_(Fixture.league_id == 128, argentine_marquee)
     priority = case(
         (miami_match, -1),
+        (argentine_marquee, -1),
         *((Fixture.league_id == league_id, i)
           for i, league_id in enumerate(FOCUS_LEAGUE_ORDER)),
         else_=len(FOCUS_LEAGUE_ORDER),
@@ -466,7 +480,7 @@ def fixture_focus_candidates():
                 # Inter Miami hasta tres horas despues, sin inventar un LIVE.
                 or_(
                     Fixture.kickoff >= now - timedelta(minutes=5),
-                    and_(miami_match,
+                    and_(or_(miami_match, argentine_marquee),
                          Fixture.kickoff >= now - timedelta(hours=3)),
                 ),
                 Fixture.kickoff <= now + timedelta(hours=36),
