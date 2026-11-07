@@ -12,6 +12,7 @@ import { F1DriverGallery } from "./f1-driver-gallery";
 import { USPlayerGallery, USChampionHistory, USUpcomingGames } from "./us-sport-features";
 import { ExtendedChampions, ExtendedSchedule } from "./extended-sports";
 import { SportNavLogo } from "./sport-nav-logo";
+import { NBAHistory, NBATeams } from "./nba-hub";
 
 type F1 = { available:boolean; message?:string; season:number; round?:string;
   drivers:{rank:number;name:string;nationality?:string|null;team:string;family_name?:string|null;photo?:string|null;team_colour?:string|null;team_nationalities?:(string|null)[];points:number;wins:number}[];
@@ -67,11 +68,15 @@ export function ReferenceSportPage({slug}:{slug:string}) {
         ? <SportNavLogo slug="f1" fallback="F1"/>
         : isNba?"🏀":isCricket?"🏏":slug==="nhl"?"🏒":slug==="mlb"?"⚾":slug==="wnba"?"🏀":"🏈"} {heading}</h1>
       <p>{isF1?"Resultados por Gran Premio y tablas de pilotos y equipos":
-        isNba?"Posiciones, conferencias y temporadas anteriores":
+        isNba?"Resultados, posiciones, históricos, equipos y planteles":
         isUS?"Clasificaciones de temporada, récords y archivo histórico":
         "Cricket internacional, IPL, ICC y resultados verificados"}</p>
     </div></div>
     <CompetitionRulesPanel sport={slug} format="league"/>
+    {isNba&&<nav class="nba-section-nav" aria-label="Secciones NBA">
+      <button type="button" onClick={()=>document.getElementById("nba-history")?.scrollIntoView({behavior:"smooth"})}>Estadísticas históricas</button>
+      <button type="button" onClick={()=>document.getElementById("nba-teams")?.scrollIntoView({behavior:"smooth"})}>Equipos y planteles</button>
+    </nav>}
     {isCricket ? <label class="season-label">Competición
       <select value={competition} onChange={e=>setCompetition(e.currentTarget.value)}>
         <option value="ipl">Indian Premier League (IPL)</option>
@@ -101,12 +106,8 @@ export function ReferenceSportPage({slug}:{slug:string}) {
       Las marcas pertenecen a sus titulares.</p>}
     {isF1 && <F1Champions/>}
     {(isNba||isUS) && data?.available && <NBAContent data={data as NBA} sport={slug} sort={nbaSort} setSort={setNbaSort}/>}
-    {isNba && <div class="panel sport-intro"><h2>Archivo NBA</h2>
-      <p>Seleccioná una temporada anterior para comparar posiciones, victorias y porcentaje de triunfos.
-        Las tablas corresponden a la temporada regular; no son una suma histórica de todas las décadas.</p>
-      <Source href="https://www.nba.com/standings">Posiciones oficiales NBA</Source>
-      <Source href="https://www.nba.com/history">Archivo oficial NBA</Source>
-    </div>}
+    {isNba&&<NBAHistory/>}
+    {isNba&&<NBATeams/>}
     {(isNba||slug==="nfl")&&<USPlayerGallery sport={isNba?"nba":"nfl"}/>}
     {(isNba||slug==="nfl")&&<USChampionHistory sport={isNba?"nba":"nfl"}/>}
     {["mlb","nhl","wnba"].includes(slug)&&<>

@@ -1535,6 +1535,47 @@ def extended_sport_upcoming(sport: str):
     return {"data":data,"meta":meta([],coverage=bool(data["games"]))}
 
 
+@app.get("/api/nba/history")
+def nba_historical_records():
+    from .nba import history
+    data = history()
+    return {"data": data, "meta": meta([], coverage=True)}
+
+
+@app.get("/api/nba/scorers")
+def nba_career_scorers():
+    from .nba import scorers
+    data = scorers()
+    return {"data": data, "meta": meta([], coverage=data["available"])}
+
+
+@app.get("/api/nba/teams")
+def nba_team_catalogue():
+    from .nba import teams
+    data = teams()
+    return {"data": data, "meta": meta([], coverage=data["available"])}
+
+
+@app.get("/api/nba/teams/{team_id}")
+def nba_team_details(team_id: str):
+    from .nba import team_profile
+    try:
+        data = team_profile(team_id)
+    except ValueError:
+        raise HTTPException(404, "Equipo NBA no disponible")
+    return {"data": data, "meta": meta([], coverage=data["available"])}
+
+
+@app.get("/api/nba/teams/{team_id}/lineup")
+def nba_confirmed_lineup(team_id: str):
+    from .nba import team_lineup
+    try:
+        data = team_lineup(team_id)
+    except ValueError:
+        raise HTTPException(404, "Equipo NBA no disponible")
+    return {"data": data, "meta": meta([], coverage=data["available"])}
+
+
 @app.get("/api/us/{sport}/champions")
 def us_historic_champions(sport: str):
     """Officially sourced NBA/NFL championship winners since 2000."""

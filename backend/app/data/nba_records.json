@@ -1,0 +1,544 @@
+{
+  "titles": {
+    "through": 2026,
+    "source": "https://www.nba.com/news/most-championships-nba-history",
+    "verified_at": "2026-11-07",
+    "rows": [
+      {
+        "id": "1",
+        "name": "Atlanta Hawks",
+        "years": [
+          1958
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png"
+      },
+      {
+        "id": "2",
+        "name": "Boston Celtics",
+        "years": [
+          1957,
+          1959,
+          1960,
+          1961,
+          1962,
+          1963,
+          1964,
+          1965,
+          1966,
+          1968,
+          1969,
+          1974,
+          1976,
+          1981,
+          1984,
+          1986,
+          2008,
+          2024
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png"
+      },
+      {
+        "id": "17",
+        "name": "Brooklyn Nets",
+        "years": [],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png"
+      },
+      {
+        "id": "30",
+        "name": "Charlotte Hornets",
+        "years": [],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png"
+      },
+      {
+        "id": "4",
+        "name": "Chicago Bulls",
+        "years": [
+          1991,
+          1992,
+          1993,
+          1996,
+          1997,
+          1998
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png"
+      },
+      {
+        "id": "5",
+        "name": "Cleveland Cavaliers",
+        "years": [
+          2016
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png"
+      },
+      {
+        "id": "6",
+        "name": "Dallas Mavericks",
+        "years": [
+          2011
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png"
+      },
+      {
+        "id": "7",
+        "name": "Denver Nuggets",
+        "years": [
+          2023
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+      },
+      {
+        "id": "8",
+        "name": "Detroit Pistons",
+        "years": [
+          1989,
+          1990,
+          2004
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/det.png"
+      },
+      {
+        "id": "9",
+        "name": "Golden State Warriors",
+        "years": [
+          1947,
+          1956,
+          1975,
+          2015,
+          2017,
+          2018,
+          2022
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png"
+      },
+      {
+        "id": "10",
+        "name": "Houston Rockets",
+        "years": [
+          1994,
+          1995
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
+      },
+      {
+        "id": "11",
+        "name": "Indiana Pacers",
+        "years": [],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png"
+      },
+      {
+        "id": "12",
+        "name": "LA Clippers",
+        "years": [],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
+      },
+      {
+        "id": "13",
+        "name": "Los Angeles Lakers",
+        "years": [
+          1949,
+          1950,
+          1952,
+          1953,
+          1954,
+          1972,
+          1980,
+          1982,
+          1985,
+          1987,
+          1988,
+          2000,
+          2001,
+          2002,
+          2009,
+          2010,
+          2020
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png"
+      },
+      {
+        "id": "29",
+        "name": "Memphis Grizzlies",
+        "years": [],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png"
+      },
+      {
+        "id": "14",
+        "name": "Miami Heat",
+        "years": [
+          2006,
+          2012,
+          2013
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png"
+      },
+      {
+        "id": "15",
+        "name": "Milwaukee Bucks",
+        "years": [
+          1971,
+          2021
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png"
+      },
+      {
+        "id": "16",
+        "name": "Minnesota Timberwolves",
+        "years": [],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png"
+      },
+      {
+        "id": "3",
+        "name": "New Orleans Pelicans",
+        "years": [],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
+      },
+      {
+        "id": "18",
+        "name": "New York Knicks",
+        "years": [
+          1970,
+          1973,
+          2026
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png"
+      },
+      {
+        "id": "25",
+        "name": "Oklahoma City Thunder",
+        "years": [
+          1979,
+          2025
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png"
+      },
+      {
+        "id": "19",
+        "name": "Orlando Magic",
+        "years": [],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png"
+      },
+      {
+        "id": "20",
+        "name": "Philadelphia 76ers",
+        "years": [
+          1955,
+          1967,
+          1983
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png"
+      },
+      {
+        "id": "21",
+        "name": "Phoenix Suns",
+        "years": [],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png"
+      },
+      {
+        "id": "22",
+        "name": "Portland Trail Blazers",
+        "years": [
+          1977
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png"
+      },
+      {
+        "id": "23",
+        "name": "Sacramento Kings",
+        "years": [
+          1951
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png"
+      },
+      {
+        "id": "24",
+        "name": "San Antonio Spurs",
+        "years": [
+          1999,
+          2003,
+          2005,
+          2007,
+          2014
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png"
+      },
+      {
+        "id": "28",
+        "name": "Toronto Raptors",
+        "years": [
+          2019
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png"
+      },
+      {
+        "id": "26",
+        "name": "Utah Jazz",
+        "years": [],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png"
+      },
+      {
+        "id": "27",
+        "name": "Washington Wizards",
+        "years": [
+          1978
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png"
+      }
+    ],
+    "note": "Títulos BAA/NBA por franquicia, incluidas sus ciudades y denominaciones anteriores. ABA y NBA Cup quedan fuera. Baltimore Bullets, franquicia disuelta distinta de Washington, ganó el título de 1948 y se informa aparte."
+  },
+  "rings": {
+    "through": 2026,
+    "source": "https://www.nba.com/news/top-10-players-with-multiple-championships",
+    "verified_at": "2026-11-07",
+    "rows": [
+      {
+        "name": "Bill Russell",
+        "rings": 11,
+        "teams": "Boston Celtics"
+      },
+      {
+        "name": "Sam Jones",
+        "rings": 10,
+        "teams": "Boston Celtics"
+      },
+      {
+        "name": "John Havlicek",
+        "rings": 8,
+        "teams": "Boston Celtics"
+      },
+      {
+        "name": "Tom Heinsohn",
+        "rings": 8,
+        "teams": "Boston Celtics"
+      },
+      {
+        "name": "K.C. Jones",
+        "rings": 8,
+        "teams": "Boston Celtics"
+      },
+      {
+        "name": "Tom Sanders",
+        "rings": 8,
+        "teams": "Boston Celtics"
+      },
+      {
+        "name": "Robert Horry",
+        "rings": 7,
+        "teams": "Houston Rockets · Los Angeles Lakers · San Antonio Spurs"
+      },
+      {
+        "name": "Jim Loscutoff",
+        "rings": 7,
+        "teams": "Boston Celtics"
+      },
+      {
+        "name": "Frank Ramsey",
+        "rings": 7,
+        "teams": "Boston Celtics"
+      },
+      {
+        "name": "Michael Jordan",
+        "rings": 6,
+        "teams": "Chicago Bulls"
+      },
+      {
+        "name": "Scottie Pippen",
+        "rings": 6,
+        "teams": "Chicago Bulls"
+      },
+      {
+        "name": "Kareem Abdul-Jabbar",
+        "rings": 6,
+        "teams": "Milwaukee Bucks · Los Angeles Lakers"
+      },
+      {
+        "name": "Bob Cousy",
+        "rings": 6,
+        "teams": "Boston Celtics"
+      }
+    ],
+    "note": "Campeonatos NBA ganados como jugador. Incluye todos los empates del décimo puesto; no suma títulos como entrenador ni anillos honorarios."
+  },
+  "points": {
+    "rows": [
+      {
+        "id": "2544",
+        "name": "LeBron James",
+        "points": 43558,
+        "rank": 1,
+        "active": true
+      },
+      {
+        "id": "76003",
+        "name": "Kareem Abdul-Jabbar",
+        "points": 38387,
+        "rank": 2,
+        "active": false
+      },
+      {
+        "id": "252",
+        "name": "Karl Malone",
+        "points": 36928,
+        "rank": 3,
+        "active": false
+      },
+      {
+        "id": "977",
+        "name": "Kobe Bryant",
+        "points": 33643,
+        "rank": 4,
+        "active": false
+      },
+      {
+        "id": "201142",
+        "name": "Kevin Durant",
+        "points": 32784,
+        "rank": 5,
+        "active": true
+      },
+      {
+        "id": "893",
+        "name": "Michael Jordan",
+        "points": 32292,
+        "rank": 6,
+        "active": false
+      },
+      {
+        "id": "1717",
+        "name": "Dirk Nowitzki",
+        "points": 31560,
+        "rank": 7,
+        "active": false
+      },
+      {
+        "id": "76375",
+        "name": "Wilt Chamberlain",
+        "points": 31419,
+        "rank": 8,
+        "active": false
+      },
+      {
+        "id": "201935",
+        "name": "James Harden",
+        "points": 29489,
+        "rank": 9,
+        "active": true
+      },
+      {
+        "id": "406",
+        "name": "Shaquille O'Neal",
+        "points": 28596,
+        "rank": 10,
+        "active": false
+      },
+      {
+        "id": "2546",
+        "name": "Carmelo Anthony",
+        "points": 28289,
+        "rank": 11,
+        "active": false
+      },
+      {
+        "id": "77449",
+        "name": "Moses Malone",
+        "points": 27409,
+        "rank": 12,
+        "active": false
+      },
+      {
+        "id": "76979",
+        "name": "Elvin Hayes",
+        "points": 27313,
+        "rank": 13,
+        "active": false
+      },
+      {
+        "id": "201566",
+        "name": "Russell Westbrook",
+        "points": 27176,
+        "rank": 14,
+        "active": false
+      },
+      {
+        "id": "165",
+        "name": "Hakeem Olajuwon",
+        "points": 26946,
+        "rank": 15,
+        "active": false
+      },
+      {
+        "id": "201942",
+        "name": "DeMar DeRozan",
+        "points": 26775,
+        "rank": 16,
+        "active": true
+      },
+      {
+        "id": "201939",
+        "name": "Stephen Curry",
+        "points": 26737,
+        "rank": 17,
+        "active": true
+      },
+      {
+        "id": "600015",
+        "name": "Oscar Robertson",
+        "points": 26710,
+        "rank": 18,
+        "active": false
+      },
+      {
+        "id": "1122",
+        "name": "Dominique Wilkins",
+        "points": 26668,
+        "rank": 19,
+        "active": false
+      },
+      {
+        "id": "1495",
+        "name": "Tim Duncan",
+        "points": 26496,
+        "rank": 20,
+        "active": false
+      },
+      {
+        "id": "1718",
+        "name": "Paul Pierce",
+        "points": 26397,
+        "rank": 21,
+        "active": false
+      },
+      {
+        "id": "76970",
+        "name": "John Havlicek",
+        "points": 26395,
+        "rank": 22,
+        "active": false
+      },
+      {
+        "id": "708",
+        "name": "Kevin Garnett",
+        "points": 26071,
+        "rank": 23,
+        "active": false
+      },
+      {
+        "id": "1713",
+        "name": "Vince Carter",
+        "points": 25728,
+        "rank": 24,
+        "active": false
+      },
+      {
+        "id": "76673",
+        "name": "Alex English",
+        "points": 25613,
+        "rank": 25,
+        "active": false
+      }
+    ],
+    "updated_at": "2026-11-07T22:58:06.191822+00:00",
+    "source": "https://www.nba.com/stats/alltime-leaders?PerMode=Totals&SeasonType=Regular+Season&StatCategory=PTS",
+    "provider": "NBA Stats"
+  }
+}

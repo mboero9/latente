@@ -165,7 +165,8 @@ def nba(season=None):
         raise ValueError("Invalid NBA season")
 
     def produce():
-        raw = _get(ESPN_NBA, {"season": season, "type": 2})
+        # Latente's selector uses the starting year; ESPN uses the final year.
+        raw = _get(ESPN_NBA, {"season": season + 1, "type": 2})
         groups = raw.get("children") or []
         rows = []
         for group in groups:
@@ -185,7 +186,7 @@ def nba(season=None):
             "rows": entries, "count": len(entries),
             "note": "Temporada regular; la temporada NBA se identifica por el año de inicio.",
         }
-    return _cached(("nba", season), 10800, produce)
+    return _cached(("nba_start_year_v2", season), 10800, produce)
 
 
 def cricket(competition="ipl"):
