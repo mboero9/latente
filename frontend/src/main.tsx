@@ -492,29 +492,39 @@ const TOP_LEAGUES: Record<number, number> = {
   4: 1100, 9: 980, 45: 1020, 253: 1020,
   129: 790, 130: 1560, 262: 910,
 };
-const STAR_CLUBS = [
-  "real madrid", "barcelona", "bayern", "manchester united",
-  "manchester city", "liverpool", "arsenal", "chelsea", "tottenham",
-  "paris saint", "psg", "inter", "milan", "juventus", "napoli",
-  "boca", "river", "racing club", "independiente", "san lorenzo",
-  "rosario central", "newells", "estudiantes", "velez", "flamengo",
-  "palmeiras", "corinthians", "sao paulo", "santos", "gremio",
-  "atletico madrid", "borussia dortmund", "benfica", "porto",
-  "man city", "man. city", "manchester city fc", "man united",
-  "fc barcelona", "fc bayern", "bayern munich",
-  "atletico de madrid", "paris saint germain", "paris sg",
-  "real madrid cf", "newcastle", "aston villa", "everton",
-  "leeds", "brentford", "west ham", "brighton",
-  "ajax", "al nassr", "al hilal",
-  "inter miami", "bayer leverkusen", "galatasaray", "fenerbahce",
-  "america", "chivas", "tigres uanl", "cruz azul", "colo colo",
-  "universidad de chile", "celtic", "sporting", "botafogo",
-  "atletico mineiro", "cruzeiro", "talleres", "huracan",
-  "lanus", "belgrano", "newell", "fluminense",
+// Clubes de mayor convocatoria por país. Se comparan nombres completos o alias
+// explícitos: "Estudiantes Río Cuarto" no equivale a "Estudiantes (LP)".
+const ELITE_CLUBS = [
+  ["river plate", "river"], ["boca juniors", "boca"],
+  ["real madrid", "real madrid cf"], ["barcelona", "fc barcelona"],
+  ["manchester city", "man city", "manchester city fc"],
+  ["manchester united", "man united"], ["liverpool"], ["chelsea"],
+  ["arsenal"], ["bayern munich", "bayern", "fc bayern"],
+  ["juventus"], ["inter", "inter milan", "internazionale"],
+  ["ac milan", "milan"], ["paris saint germain", "paris sg", "psg"],
+  ["atletico madrid", "atletico de madrid"],
+];
+const MAJOR_CLUBS = [
+  ["racing club", "racing"], ["independiente"], ["san lorenzo"],
+  ["rosario central"], ["newells old boys", "newells"],
+  ["estudiantes de la plata", "estudiantes lp", "estudiantes"],
+  ["velez sarsfield", "velez"], ["talleres de cordoba", "talleres"],
+  ["tottenham", "tottenham hotspur"], ["newcastle", "newcastle united"],
+  ["aston villa"], ["napoli"], ["roma", "as roma"], ["lazio"],
+  ["borussia dortmund"], ["bayer leverkusen"], ["benfica"], ["porto", "fc porto"],
+  ["ajax"], ["feyenoord"], ["psv"], ["sporting", "sporting cp"],
+  ["flamengo"], ["palmeiras"], ["corinthians"], ["sao paulo"],
+  ["santos"], ["gremio"], ["botafogo"], ["fluminense"],
+  ["america", "club america"], ["chivas", "guadalajara"],
+  ["tigres uanl"], ["cruz azul"], ["colo colo"], ["universidad de chile"],
+  ["galatasaray"], ["fenerbahce"], ["al hilal"], ["al nassr"],
+  ["inter miami", "inter miami cf"],
 ];
 const normalizeForFocus = (v: string) =>
-  v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  v.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
     .replace(/[^a-z0-9]+/g, " ").trim();
+const matchesClub = (name: string, aliases: string[][]) =>
+  aliases.some(group => group.includes(name));
 function focusPriority(m: Match): number {
   const league = normalizeForFocus(m.league.name);
   let score = TOP_LEAGUES[m.league_id] ?? (
@@ -531,15 +541,17 @@ function focusPriority(m: Match): number {
     /world cup|copa america|euro championship/.test(league) ? 1270 :
     70
   );
-  // Dos clubes conocidos vuelven el duelo más destacado, sin vencer una
-  // competición grande por un torneo marginal.
-  for (const team of [m.home, m.away]) {
-    const name = normalizeForFocus(team.name);
-    if (STAR_CLUBS.some(club => name === club || name.startsWith(club + " "))) score += 135;
-    // Miami solo recibe prioridad excepcional cuando el proveedor confirma juego en vivo.
-    if ((name==="inter miami" || name.startsWith("inter miami ")) && LIVE.has(m.status) && !m.stale) score += 6000;
-  }
-  // Fases decisivas y partido avanzado como desempate secundario.
+  // Dar peso real a los clubes grandes sin convertir un encuentro menor
+  // en el destacado por encima de un clásico o una competición importante.
+  const names = [m.home, m.away].map(team => normalizeForFocus(team.name));
+  const elite = names.filter(name => matchesClub(name, ELITE_CLUBS)).length;
+  const major = names.filter(name => matchesClub(name, MAJOR_CLUBS)).length;
+  score += elite * 900 + major * 260;
+  if (elite === 2) score += 500; // Clásico entre dos grandes.
+  if (elite === 1 && major === 1) score += 180;
+  // Miami solo recibe prioridad excepcional cuando realmente está en juego.
+  if (names.some(name => name === "inter miami" || name === "inter miami cf") &&
+      LIVE.has(m.status) && !m.stale) score += 6000;
   const round = normalizeForFocus(m.round || "");
   if (/final|semi.final|quarter.final|octavos|round of 16/.test(round)) score += 180;
   if (m.status === "2H" || m.status === "ET" || m.status === "P") score += 8;
