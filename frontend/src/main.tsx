@@ -563,6 +563,11 @@ const isInterMiamiMatch=(m:Match)=>
     const name=normalizeForFocus(team.name);
     return name==="inter miami" || name.startsWith("inter miami ");
   });
+// Clubes de primera línea argentinos: un NS retrasado por el proveedor puede
+// seguir en portada, pero jamás lo etiquetamos como LIVE sin confirmación.
+const isArgentineMarquee=(m:Match)=>
+  m.league_id===128 && [m.home,m.away].some(team=>
+    matchesClub(normalizeForFocus(team.name), ELITE_CLUBS));
 // Primero buscar el partido en vivo más relevante. Si no existe, mostrar
 // el próximo encuentro importante de las próximas 36 horas, nunca uno
 // terminado ni uno de una fecha seleccionada en el pasado.
@@ -580,7 +585,8 @@ function selectSpotlight(liveMatches: Match[], upcoming: Match[] = []): Match | 
     !isDevelopmentLeague(m.league.name) &&
     ["NS", "TBD"].includes(m.status) &&
     Number.isFinite(new Date(m.kickoff).getTime()) &&
-    new Date(m.kickoff).getTime() >= now - 5 * 60000 &&
+    (new Date(m.kickoff).getTime() >= now - 5 * 60000 ||
+      (isArgentineMarquee(m) && new Date(m.kickoff).getTime() >= now - 3 * 3600000)) &&
     new Date(m.kickoff).getTime() <= now + 36 * 3600000 &&
     focusPriority(m) >= 900
   );
@@ -588,6 +594,15 @@ function selectSpotlight(liveMatches: Match[], upcoming: Match[] = []): Match | 
   // Antes y después compite con los partidos argentinos y europeos por relevancia.
   const miamiLive = active.find(isInterMiamiMatch);
   if (miamiLive) return miamiLive;
+  // Un Boca/River aún NS durante la ventana de su partido no debe perderse
+  // ante un vivo menor; la tarjeta deja claro que faltan datos del proveedor.
+  const marqueeNearNow = next.filter(m => isArgentineMarquee(m) &&
+    new Date(m.kickoff).getTime() <= now + 30 * 60000 &&
+    new Date(m.kickoff).getTime() >= now - 3 * 3600000)
+    .sort((a,b)=>focusPriority(b)-focusPriority(a))[0];
+  const strongestLive = [...active].sort((a,b)=>focusPriority(b)-focusPriority(a))[0];
+  if (marqueeNearNow && (!strongestLive ||
+    focusPriority(marqueeNearNow)>focusPriority(strongestLive))) return marqueeNearNow;
   // Para los demás cruces, mantener prioridad de vivo sobre programado.
   const selection = active.length ? active : next;
   return [...selection].sort((a,b) =>
