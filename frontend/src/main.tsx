@@ -572,7 +572,7 @@ function selectSpotlight(liveMatches: Match[], upcoming: Match[] = []): Match | 
   // una duración superior a 8h no corresponde a un partido de fútbol actual.
   const active = liveMatches.filter(m =>
     !isDevelopmentLeague(m.league.name) &&
-    LIVE.has(m.status) &&
+    LIVE.has(m.status) && !m.stale &&
     Number.isFinite(new Date(m.kickoff).getTime()) &&
     now - new Date(m.kickoff).getTime() <= 8 * 3600000
   );
@@ -737,8 +737,19 @@ function FixturesView({
   const {result: livePenalties} = useApi<PenaltySnapshot[]>("/api/fixtures/live/incidents", 30000);
   // Reuse the stored incident snapshots for current and final matches.
   // One bounded DB batch, not an API-Football request for each visitor/match.
+  // Combinar candidatos globales con el listado de la jornada: el endpoint
+  // /focus puede quedar rezagado respecto del feed principal durante el inicio.
+  // Nunca forzar "en vivo" a partir del reloj; requiere estado LIVE confirmado.
+  const currentLive = (result?.data || []).filter(m => LIVE.has(m.status));
+  const focusLive = [...(focusCandidates?.data?.live || []), ...currentLive];
+  const focusLiveById = new Map<number, Match>();
+  for (const match of focusLive) {
+    const prior = focusLiveById.get(match.id);
+    if (!prior || (LIVE.has(match.status) && !match.stale &&
+        (!LIVE.has(prior.status) || prior.stale))) focusLiveById.set(match.id, match);
+  }
   const focusIncidentMatch = selectSpotlight(
-    focusCandidates?.data?.live || (result?.data || []).filter(m=>LIVE.has(m.status)),
+    [...focusLiveById.values()],
     focusCandidates?.data?.upcoming || []);
   const incidentMatchIds = [...new Set([
     ...(result?.data || []).map(m=>m.id),
