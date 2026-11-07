@@ -1,0 +1,3 @@
+.team-mark.nba-team-link{position:relative;cursor:pointer;text-decoration:none;border-radius:6px}
+.team-mark.nba-team-link:hover{background:var(--green-soft);box-shadow:0 0 0 3px var(--green-soft)}
+.team-mark.nba-team-link:focus-visible{outline:2px solid var(--green);outline-offset:4px}

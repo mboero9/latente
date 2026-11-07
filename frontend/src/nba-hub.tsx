@@ -3,6 +3,7 @@ import { useApi } from "./api";
 import { IdentityImage } from "./identity-image";
 import { TeamMark } from "./team-mark";
 import { uiLocale } from "./ui-locale";
+import { nbaTeamBySection } from "./nba-team-links";
 import "./nba-hub.css";
 
 type Team = {id:string;name:string;logo?:string;abbreviation?:string};
@@ -114,6 +115,20 @@ export function NBATeams() {
         </select><small>{teams.length} equipos · ESPN {result?.data.season||""}</small>
       </label>}
     {selected&&<NBATeamProfile key={selected} id={selected}/>}
+  </section>;
+}
+
+export function NBATeamPage({section}:{section:string}) {
+  const team=nbaTeamBySection(section);
+  return <section class="sport-landing nba-section nba-team-page">
+    <a class="official-standings-link" href="#/sport/nba">← Volver a NBA</a>
+    {team?<>
+      <div class="view-heading"><div><span class="eyebrow">NBA · FICHA DEL EQUIPO</span>
+        <h1 data-no-translate>{team.name}</h1>
+        <p>Información del equipo, plantel completo y último quinteto confirmado.</p>
+      </div></div>
+      <NBATeamProfile key={team.id} id={team.id}/>
+    </>:<p class="coverage-notice">Equipo NBA no disponible.</p>}
   </section>;
 }
 

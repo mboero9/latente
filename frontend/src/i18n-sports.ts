@@ -2,6 +2,10 @@
  * The two catalogues share Spanish keys and intentionally leave proper names alone.
  */
 const phrases: Record<string, [string, string]> = {
+  "← Volver a NBA": ["← Back to NBA","← Voltar à NBA"],
+  "NBA · FICHA DEL EQUIPO": ["NBA · TEAM PROFILE","NBA · PERFIL DA EQUIPE"],
+  "Información del equipo, plantel completo y último quinteto confirmado.": ["Team information, full roster and latest confirmed starting five.","Informações da equipe, elenco completo e último quinteto confirmado."],
+  "Equipo NBA no disponible.": ["NBA team unavailable.","Equipe da NBA indisponível."],
   "Resultados, posiciones, históricos, equipos y planteles": ["Scores, standings, history, teams and rosters","Resultados, classificação, história, equipes e elencos"],
   "Estadísticas históricas": ["All-time statistics","Estatísticas históricas"],
   "Estadísticas históricas NBA": ["NBA all-time statistics","Estatísticas históricas da NBA"],

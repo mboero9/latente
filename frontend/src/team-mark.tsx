@@ -1,4 +1,6 @@
 import { useState } from "preact/hooks";
+import { nbaTeamByName, nbaTeamHref } from "./nba-team-links";
+import "./team-mark.css";
 
 const providers: Record<string,string> = {
   football: "football",
@@ -82,6 +84,7 @@ export function TeamMark({name,logo,sport,teamId}:{
   teamId?:number|string|null;
 }) {
   const [bad,setBad]=useState(false);
+  const nbaTeam=sport==="nba"?nbaTeamByName(name):undefined;
   // Prefer the verified URBA club crest to opaque provider URLs/IDs.
   let url: string|undefined = sport==="rugby" ? rugbyVerifiedLogo(name) : undefined;
   if (!url && logo) {
@@ -90,13 +93,17 @@ export function TeamMark({name,logo,sport,teamId}:{
       if (parsed.protocol === "https:" && allowed.has(parsed.hostname)) url=logo;
     } catch { /* malformed provider image */ }
   }
+  if (!url && nbaTeam) url=nbaTeam.logo;
   // API-Sports documents stable numeric team IDs and hosted team image URLs.
   // These may still return 404; never show a broken-image symbol.
   if (!url && sport && providers[sport] && teamId != null && /^\d+$/.test(String(teamId)))
     url=`https://media.api-sports.io/${providers[sport]}/teams/${teamId}.png`;
   const initials=name.trim().split(/\s+/).slice(0,2).map(w=>w[0]?.toUpperCase()||"").join("") || "?";
+  const visual=url&&!bad?<img src={url} alt="" loading="lazy" referrerPolicy="no-referrer"
+      onError={()=>setBad(true)}/>:<span class="team-mark-placeholder" aria-hidden="true">{initials}</span>;
+  if(nbaTeam)return <a class="team-mark nba-team-link" href={nbaTeamHref(nbaTeam.id)}
+    aria-label={`Ver ficha completa de ${name}`} title={`Ver ficha completa de ${name}`}>{visual}</a>;
   return <span class="team-mark" title={url&&!bad?name:`Identificador de ${name}; escudo no disponible`}>
-    {url&&!bad?<img src={url} alt="" loading="lazy" referrerPolicy="no-referrer"
-      onError={()=>setBad(true)}/>:<span class="team-mark-placeholder" aria-hidden="true">{initials}</span>}
+    {visual}
   </span>;
 }
