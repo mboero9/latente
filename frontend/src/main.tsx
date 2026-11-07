@@ -536,7 +536,8 @@ function focusPriority(m: Match): number {
   for (const team of [m.home, m.away]) {
     const name = normalizeForFocus(team.name);
     if (STAR_CLUBS.some(club => name === club || name.startsWith(club + " "))) score += 135;
-    if (name==="inter miami" || name.startsWith("inter miami ")) score += 6000;
+    // Miami solo recibe prioridad excepcional cuando el proveedor confirma juego en vivo.
+    if ((name==="inter miami" || name.startsWith("inter miami ")) && LIVE.has(m.status) && !m.stale) score += 6000;
   }
   // Fases decisivas y partido avanzado como desempate secundario.
   const round = normalizeForFocus(m.round || "");
@@ -567,20 +568,14 @@ function selectSpotlight(liveMatches: Match[], upcoming: Match[] = []): Match | 
     !isDevelopmentLeague(m.league.name) &&
     ["NS", "TBD"].includes(m.status) &&
     Number.isFinite(new Date(m.kickoff).getTime()) &&
-    new Date(m.kickoff).getTime() >= now - (isInterMiamiMatch(m) ? 3 * 3600000 : 5 * 60000) &&
+    new Date(m.kickoff).getTime() >= now - 5 * 60000 &&
     new Date(m.kickoff).getTime() <= now + 36 * 3600000 &&
     focusPriority(m) >= 900
   );
-  // El partido de Messi tiene prioridad editorial alrededor del kickoff.
-  // Si el proveedor sigue enviando NS, no debe desaparecer cinco minutos
-  // después de arrancar ni ceder el lugar a otro partido en vivo. Nunca
-  // promocionamos como "en vivo" ese dato NS: la tarjeta lo aclara.
+  // Inter Miami tiene prioridad especial exclusivamente mientras esté en vivo.
+  // Antes y después compite con los partidos argentinos y europeos por relevancia.
   const miamiLive = active.find(isInterMiamiMatch);
   if (miamiLive) return miamiLive;
-  const nearMiami = next.filter(m => isInterMiamiMatch(m) &&
-    new Date(m.kickoff).getTime() <= now + 3 * 3600000);
-  if (nearMiami.length) return nearMiami.sort((a,b)=>
-    a.kickoff.localeCompare(b.kickoff) || a.id - b.id)[0];
   // Para los demás cruces, mantener prioridad de vivo sobre programado.
   const selection = active.length ? active : next;
   return [...selection].sort((a,b) =>
