@@ -24,7 +24,7 @@ def test_spotlight_candidates_are_database_only_and_unpaginated():
 def test_spotlight_uses_candidates_not_first_300_chronologically():
     frontend = (ROOT / "frontend/src/main.tsx").read_text(encoding="utf-8")
     assert '"/api/fixtures/focus", live ? DISPLAY_REFRESH_MS : 10000' in frontend
-    assert "focusCandidates?.data?.live || (result?.data || []).filter(m=>LIVE.has(m.status))" in frontend
+    assert "const focusLive = [...(focusCandidates?.data?.live || []), ...currentLive];" in frontend
     assert "focusCandidates?.data?.upcoming || []" in frontend
     assert '/api/fixtures?date=${day}&live=true&limit=300' not in frontend
     assert "const selection = active.length ? active : next;" in frontend
@@ -37,8 +37,8 @@ def test_premier_league_clubs_receive_high_editorial_priority():
     assert "2: 1660" in frontend
     assert '"manchester city"' in frontend
     assert '"man city"' in frontend
-    assert '"man. city"' in frontend
-    assert 'score += 135' in frontend
+    assert '"manchester city fc"' in frontend
+    assert "score += elite * 900 + major * 260" in frontend
     assert "if (m.stale) score -= 120" in frontend
 
 
@@ -140,7 +140,16 @@ def test_inter_miami_fallback_is_not_open_ended_after_kickoff():
     source = (ROOT / "backend/app/main.py").read_text(encoding="utf-8")
     block = source.split('@app.get("/api/fixtures/focus")', 1)[1].split(
         '@app.get("/api/history/scorer-leagues")', 1)[0]
-    assert "and_(miami_match," in block
+    assert "and_(or_(miami_match, argentine_marquee)," in block
     assert "Fixture.kickoff >= now - timedelta(hours=3)" in block
     assert "Fixture.kickoff <= now + timedelta(hours=36)" in block
     assert 'Fixture.status.in_(("NS", "TBD"))' in block
+
+def test_argentine_marquee_candidates_survive_delayed_ns():
+    source = (ROOT / "backend/app/main.py").read_text(encoding="utf-8")
+    block = source.split('@app.get("/api/fixtures/focus")', 1)[1].split(
+        '@app.get("/api/history/scorer-leagues")', 1)[0]
+    assert "Fixture.league_id == 128" in block
+    assert '("boca juniors", "boca", "river plate", "river")' in block
+    assert "and_(or_(miami_match, argentine_marquee)," in block
+    assert "Fixture.kickoff >= now - timedelta(hours=3)" in block
