@@ -1,6 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { useApi } from "./api";
 import { activityPhase, freshActivitySnapshot } from "./activity-lifecycle";
+import { saoPauloMobileSession } from "./f1-mobile-weekend";
 import { F1TeamLogo } from "./f1-media";
 import { SportNavLogo } from "./sport-nav-logo";
 import { uiLocale } from "./ui-locale";
@@ -25,19 +26,19 @@ const textByLocale = {
     unavailable:"La fuente aún no entrega la clasificación en vivo. No mostramos posiciones inventadas.",
     updated:"Actualizado",source:"Fuente",rank:"P",driver:"Piloto",gap:"Dif.",pits:"Boxes",fast:"Vuelta",
     more:"Ver los 22 pilotos",less:"Mostrar menos",watch:"Dónde ver el GP",sport:"Ver Fórmula 1",
-    leader:"Líder",race:"Carrera",follows:"Las posiciones cambian automáticamente según el proveedor.",
+    leader:"Líder",race:"Carrera",qualifying:"Clasificación · Qualy",qualyLive:"QUALY EN VIVO",qualyWaiting:"Qualy programada · esperando tiempos verificados",follows:"Las posiciones cambian automáticamente según el proveedor.",
     link:"📺 Dónde ver los partidos de hoy · Canales y plataformas por país",options:"Ver opciones ↗"},
   en:{live:"LIVE",hold:"RACE INTERRUPTED",waiting:"Race window · awaiting verified positions",
     unavailable:"The provider has not published live standings yet. No positions are fabricated.",
     updated:"Updated",source:"Source",rank:"P",driver:"Driver",gap:"Gap",pits:"Pits",fast:"Lap",
     more:"View all 22 drivers",less:"Show fewer",watch:"Where to watch",sport:"Formula 1",
-    leader:"Leader",race:"Race",follows:"Positions automatically follow the provider.",
+    leader:"Leader",race:"Race",qualifying:"Qualifying",qualyLive:"LIVE QUALIFYING",qualyWaiting:"Qualifying scheduled · awaiting verified timing",follows:"Positions automatically follow the provider.",
     link:"📺 Where to watch today's matches · Channels and apps by country",options:"View options ↗"},
   pt:{live:"AO VIVO",hold:"CORRIDA INTERROMPIDA",waiting:"Corrida programada · aguardando posições verificadas",
     unavailable:"A fonte ainda não disponibilizou a classificação ao vivo. Não inventamos posições.",
     updated:"Atualizado",source:"Fonte",rank:"P",driver:"Piloto",gap:"Dif.",pits:"Boxes",fast:"Volta",
     more:"Ver os 22 pilotos",less:"Mostrar menos",watch:"Onde assistir",sport:"Fórmula 1",
-    leader:"Líder",race:"Corrida",follows:"As posições são atualizadas conforme a fonte.",
+    leader:"Líder",race:"Corrida",qualifying:"Classificação",qualyLive:"CLASSIFICAÇÃO AO VIVO",qualyWaiting:"Classificação programada · aguardando tempos verificados",follows:"As posições são atualizadas conforme a fonte.",
     link:"📺 Onde assistir aos jogos de hoje · Canais e apps por país",options:"Ver opções ↗"},
 } as const;
 const locale=()=>uiLocale().startsWith("pt")?"pt":uiLocale().startsWith("en")?"en":"es";
@@ -62,45 +63,48 @@ export function F1RaceMobileSpotlight(){
   const session=feed?.weekend?.session;
   // Race promotion follows the current scheduled session, never a stale
   // provider LIVE flag from a previous GP. The clock updates without deploys.
+  const saoPauloContext=/s[aã]o paulo|brazil|brasil/i.test(feed?.weekend?.event||"");
   const finished=Boolean(feed?.race_finished);
+  const featured=saoPauloMobileSession(clock,finished && saoPauloContext);
   const insideWindow=session?.kind==="race" &&
     activityPhase(session,clock,finished)==="active";
-  // Only verified, fresh race positions can carry the EN VIVO pill.
+  const qualifying=featured?.kind==="qualifying";
   const sessionLabel=(feed?.session||"").trim();
   const explicitlyNotRace=/practice|quali|clasific|classific|sprint|entrenamiento/i.test(sessionLabel);
-  const isRace=!explicitlyNotRace && (
-    /race|grand prix|gran premio|carrera|corrida/i.test(sessionLabel) ||
+  const isRace=!explicitlyNotRace && (/race|grand prix|gran premio|carrera|corrida/i.test(sessionLabel) ||
     session?.kind==="race");
-  const confirmed=Boolean(insideWindow && feed?.active && isRace &&
+  const isQualy=/quali|clasific|classific/i.test(sessionLabel);
+  const providerMatches=featured ? saoPauloContext && (qualifying ? isQualy : isRace) : isRace;
+  const confirmed=Boolean((featured||insideWindow) && feed?.active && providerMatches &&
     freshActivitySnapshot(feed?.updated_at,clock) && feed?.drivers?.length);
-  const visible=Boolean(insideWindow);
+  const visible=Boolean(featured||insideWindow);
   const t=textByLocale[locale()];
-  if (!visible) return <a class="watch-home-cta f1-home-regular-link" href="#/tv">
-    <span>{t.link}</span><span aria-hidden="true">{t.options}</span>
-  </a>;
+  if (!visible) return null;
   const valid=(feed?.drivers||[]).filter(row=>
     Number.isInteger(row.rank)&&row.rank>=1&&row.rank<=30&&
     typeof row.driver==="string"&&Boolean(row.driver.trim()))
     .sort((a,b)=>a.rank-b.rank);
   const rows=confirmed?(expanded?valid:valid.slice(0,8)):[];
   const podium=confirmed?valid.slice(0,3):[];
-  const source=feed?.weekend?.official_schedule_source||"https://www.formula1.com/en/racing/2026";
+  const source=featured?.source||feed?.weekend?.official_schedule_source||"https://www.formula1.com/en/racing/2026";
   const updated=stamp(feed?.updated_at);
-  const title=feed?.weekend?.event||"Fórmula 1 · Gran Premio";
+  const title=featured?.event||feed?.weekend?.event||"Fórmula 1 · Gran Premio";
+  const startAt=featured?.start_at||session?.start_at;
+  const mode=qualifying?"qualifying":"race";
   return <section class="f1-race-home panel" aria-label="Fórmula 1 carrera y posiciones" aria-live="off">
     <header class="f1-race-home-hero">
       <span class="f1-race-home-brand"><SportNavLogo slug="f1" fallback="F1"/></span>
       <div class="f1-race-home-title">
         <span class="f1-race-home-kicker">LATENTE · FORMULA 1</span>
         <h2 data-no-translate>{title}</h2>
-        <p>{t.race} · {stamp(session?.start_at)} ARG</p>
+        <p>{qualifying?t.qualifying:t.race} · {stamp(startAt)} ARG</p>
       </div>
-      <span class="f1-race-home-flag" aria-hidden="true">🏁</span>
+      <span class="f1-race-home-flag" aria-hidden="true">{qualifying?"⏱":"🏁"}</span>
     </header>
     <div class="f1-race-home-status">
       <span class={"f1-race-home-pill"+(confirmed?" f1-race-home-pill--live":"")}>
         <span class="f1-race-home-led"/>
-        {confirmed?(feed?.state==="INTERRUPTED"?t.hold:t.live):t.waiting}
+        {confirmed?(feed?.state==="INTERRUPTED"?t.hold:qualifying?t.qualyLive:t.live):qualifying?t.qualyWaiting:t.waiting}
       </span>
       {confirmed&&updated&&<small>{t.updated}: {updated} ARG</small>}
     </div>
@@ -108,14 +112,14 @@ export function F1RaceMobileSpotlight(){
       {podium.map(row=><div class="f1-race-home-podium-place" key={row.driver}>
         <b>P{row.rank}</b><F1TeamLogo name={row.team||""}/>
         <strong data-no-translate>{row.driver.split(" ").slice(-1)[0]}</strong>
-        <small>{row.rank===1?t.leader:time(row.gap)}</small>
+        <small>{row.rank===1?(qualifying?"Pole":t.leader):time(qualifying?row.lap_time||row.fastest_lap:row.gap)}</small>
       </div>)}
     </div>}
-    {confirmed?<div class="f1-race-home-table" role="table" aria-label="Posiciones actuales de carrera">
+    {confirmed?<div class="f1-race-home-table" role="table" aria-label={qualifying?"Posiciones actuales de clasificación":"Posiciones actuales de carrera"}>
       <div class="f1-race-home-table-head" role="row">
         <span role="columnheader">{t.rank}</span>
         <span role="columnheader">{t.driver}</span>
-        <span role="columnheader">{t.gap}</span>
+        <span role="columnheader">{qualifying?t.fast:t.gap}</span>
       </div>
       {rows.map(row=><div class={"f1-race-home-row"+(row.rank<=3?" f1-race-home-row--front":"")}
         role="row" key={row.driver}>
@@ -132,8 +136,8 @@ export function F1RaceMobileSpotlight(){
           </span>
         </div>
         <div role="cell" class="f1-race-home-gap">
-          <b>{row.rank===1?t.leader:time(row.gap)}</b>
-          {row.interval&&<small>{time(row.interval)}</small>}
+          <b>{qualifying?time(row.lap_time||row.fastest_lap):row.rank===1?t.leader:time(row.gap)}</b>
+          {!qualifying&&row.interval&&<small>{time(row.interval)}</small>}
         </div>
       </div>)}
     </div>:<p class="f1-race-home-awaiting" role="status">{t.unavailable}</p>}
@@ -144,7 +148,7 @@ export function F1RaceMobileSpotlight(){
     <p class="f1-race-home-disclaimer">{t.follows}</p>
     <footer class="f1-race-home-foot">
       <a href="#/sport/f1">{t.sport} ↗</a>
-      <a href={"#/tv/f1/"+encodeURIComponent(title)+"/race"}>{t.watch} ↗</a>
+      <a href={"#/tv/f1/"+encodeURIComponent(title)+"+mode}>{t.watch} ↗</a>
       <a href={source} target="_blank" rel="noopener noreferrer">F1 ↗</a>
     </footer>
     {confirmed&&<small class="f1-race-home-source">{t.source}: {feed?.provider||"F1"}</small>}

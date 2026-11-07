@@ -788,6 +788,7 @@ function FixturesView({
     <>
       <div class={"content-columns" + (!league ? " home-content-columns" : "")}>
         <section class="main-column">
+          {!league && <div class="f1-mobile-race-host"><F1RaceMobileSpotlight/></div>}
           {/* En teléfonos, el destacado real se ve antes de cualquier lista.
               Desktop sigue usando la tarjeta original de la columna derecha. */}
           {!league && spotlight && <div class="mobile-home-focus">
@@ -809,7 +810,10 @@ function FixturesView({
               <LivePriorityWidget />
             </div>
           )}
-          {!league && <div class="f1-mobile-race-host"><F1RaceMobileSpotlight/></div>}
+          {!league && <a class="watch-home-cta watch-home-cta-mobile" href={link("/tv")}>
+            <span>📺 Dónde ver los partidos de hoy · Canales y plataformas por país</span>
+            <span aria-hidden="true">Ver opciones ↗</span>
+          </a>}
           {!league && <a class="watch-home-cta watch-home-cta-desktop" href={link("/tv")}>
              <span>📺 Dónde ver los partidos de hoy · Canales y plataformas por país</span>
              <span aria-hidden="true">Ver opciones ↗</span>

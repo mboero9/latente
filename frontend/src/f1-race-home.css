@@ -1,10 +1,14 @@
 /* Mobile live race takeover: the desktop layout remains untouched. */
 @layer components {
   .home-content-columns .f1-mobile-race-host {display:none;}
+  .home-content-columns .watch-home-cta-mobile {display:none;}
 }
 @layer responsive {
   @media (max-width:800px){
     .home-content-columns .f1-mobile-race-host {display:block;min-width:0;margin:0 0 15px;}
+    .home-content-columns .f1-mobile-race-host:empty {display:none;}
+    .home-content-columns .watch-home-cta-mobile {display:flex;}
+    .home-content-columns .main-column:has(.f1-race-home) > .watch-home-cta-mobile {display:none!important;}
     .home-content-columns .watch-home-cta-desktop {display:none!important;}
     /* Qualifying remains in the archive; it should not compete with today's live race. */
     .home-content-columns .main-column:has(.f1-race-home) > .f1-qualy-mobile-shortcut {display:none!important;}
