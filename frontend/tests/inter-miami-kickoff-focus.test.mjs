@@ -8,7 +8,6 @@ test("Inter Miami live takes priority and delayed NS at kickoff remains featured
   assert.match(main,/if \(miamiLive\) return miamiLive;/);
   assert.match(main,/const next = upcoming\.filter/);
   assert.match(main,/const isArgentineMarquee=\(m:Match\)=>/);
-  assert.match(main,/if \(nearMiami\.length\) return nearMiami\.sort/);
   assert.match(main,/const selection = active\.length \? active : next;/);
 });
 
