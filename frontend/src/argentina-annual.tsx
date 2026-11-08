@@ -1,5 +1,6 @@
 import { useApi } from "./api";
 import { ZoneLegend, ZoneTag, lowPosition, annualCupZone } from "./argentina-table-zones";
+import { BocaChampionAnnualSummary } from "./boca-champion";
 
 type AnnualRow = {
   team_id: number;
@@ -10,6 +11,7 @@ type AnnualRow = {
 export function ArgentinaAnnual() {
   const { result, loading, error, retry } = useApi<AnnualRow[]>("/api/leagues/128/annual?season=2026", 60000);
   return <section>
+    <BocaChampionAnnualSummary />
     <div class="view-heading"><div><span class="eyebrow">FÚTBOL ARGENTINO</span>
       <h1>Tabla anual 2026</h1></div></div>
     <p class="coverage-notice"><strong>Clasificación parcial no oficial.</strong> Incluye únicamente los partidos de Primera División finalizados e importados en Latente. No contempla sanciones, deducciones ni todos los reglamentos del descenso. Partidos utilizados: {result?.meta.matches_used ?? "—"}.</p>
