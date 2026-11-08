@@ -1,0 +1,65 @@
+/* Boca campeón 2026 · editorial spotlight. Scope styles to avoid other sports cards. */
+.boca-champion-home { margin: 16px 0 20px; }
+.boca-champion-card {
+  display: grid;
+  grid-template-columns: minmax(195px, .62fr) minmax(0, 1fr);
+  gap: 0;
+  min-height: 250px;
+  overflow: hidden;
+  border: 1px solid #be9a3d;
+  border-radius: 16px;
+  background: radial-gradient(circle at 92% 0%, #18477c 0%, #09234a 49%, #06142c 100%);
+  color: #fff9e7;
+  box-shadow: 0 12px 26px #081e3630;
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.boca-champion-card:hover { transform: translateY(-2px); box-shadow: 0 16px 32px #081e3640; }
+.boca-champion-card:focus-visible { outline: 3px solid #e8c45e; outline-offset: 3px; }
+.boca-champion-art { background: #06152c; display: flex; align-items: center; justify-content: center; min-width: 0; }
+.boca-champion-art img { width: 100%; height: 100%; max-height: 330px; object-fit: contain; display: block; }
+.boca-champion-copy { padding: clamp(16px, 2.5vw, 28px); display: flex; flex-direction: column; justify-content: center; gap: 12px; min-width: 0; }
+.boca-champion-kicker { font-size: .67rem; font-weight: 800; letter-spacing: .09em; color: #efce6a; }
+.boca-champion-heading { display: flex; align-items: center; gap: 12px; }
+.boca-champion-heading > img { flex: 0 0 52px; width: 52px; height: 52px; object-fit: contain; filter: drop-shadow(0 4px 5px #0005); }
+.boca-champion-heading > div { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.boca-champion-heading strong { font-size: clamp(1.3rem, 2.5vw, 2rem); letter-spacing: -.035em; line-height: 1.08; }
+.boca-champion-heading span { font-size: .77rem; color: #eddfb7; }
+.boca-champion-copy p { margin: 0; line-height: 1.55; color: #e3eaf6; font-size: .85rem; }
+.boca-champion-stats { display: flex; flex-wrap: wrap; gap: 10px; }
+.boca-champion-stats > span { border: 1px solid #efce6a52; border-radius: 9px; padding: 7px 11px; display: flex; flex-direction: column; min-width: 78px; background: #ffffff0b; }
+.boca-champion-stats strong { color: #ffda64; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.boca-champion-stats small { color: #d7e1f0; font-size: .64rem; }
+.boca-champion-action { color: #ffdf82; align-self: flex-start; font-size: .82rem; font-weight: 800; text-decoration: underline; text-decoration-color: #ffdf8270; text-underline-offset: 4px; }
+.boca-champion-details { margin-bottom: 24px; padding: clamp(16px, 2.5vw, 26px); }
+.boca-champion-details-heading { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-bottom: 16px; }
+.boca-champion-details-heading h1 { margin: 6px 0 12px; font-size: clamp(1.4rem, 3vw, 2rem); }
+.boca-champion-details-heading p { margin: 0; max-width: 760px; line-height: 1.55; }
+.boca-champion-details-heading img { width: 82px; height: 82px; flex: 0 0 auto; object-fit: contain; }
+.boca-champion-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 24px; }
+.boca-champion-facts > div { padding: 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); display: flex; flex-direction: column; gap: 6px; }
+.boca-champion-facts span { font-size: .68rem; color: var(--muted); font-weight: 750; text-transform: uppercase; }
+.boca-champion-facts strong { font-size: .85rem; }
+.boca-champion-facts small { color: var(--muted); font-size: .71rem; }
+.boca-champion-details h2 { margin: 18px 0 6px; font-size: 1.13rem; }
+.boca-champion-table-intro, .boca-champion-recap { line-height: 1.55; font-size: .83rem; }
+.boca-champion-podium { width: 100%; }
+.boca-champion-podium th, .boca-champion-podium td { white-space: nowrap; }
+.boca-champion-winner { background: #eec95020; }
+.boca-champion-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.boca-champion-links a { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; padding: 9px 12px; text-decoration: none; font-weight: 750; font-size: .8rem; color: var(--green); }
+.boca-champion-links a:hover { text-decoration: underline; }
+.boca-champion-attribution { color: var(--muted); font-size: .7rem; line-height: 1.55; margin-bottom: 0; }
+@media (max-width: 700px) {
+  .boca-champion-card { grid-template-columns: minmax(0, 1fr); }
+  .boca-champion-art img { max-height: 250px; }
+  .boca-champion-copy { gap: 12px; padding: 16px; }
+  .boca-champion-heading strong { font-size: 1.4rem; }
+  .boca-champion-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .boca-champion-details-heading img { width: 60px; height: 60px; }
+}
+@media (max-width: 380px) {
+  .boca-champion-facts { grid-template-columns: minmax(0, 1fr); }
+  .boca-champion-stats > span { flex: 1 1 25%; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .boca-champion-card { transition: none; } }
