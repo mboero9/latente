@@ -35,6 +35,7 @@ import { LeagueRecent } from "./league-recent";
 import { argentinePositionZone, ZoneTag, ZoneLegend } from "./argentina-table-zones";
 import { lowerLeagueCode, LowerLeaguePromedios } from "./lower-league-promedios";
 import { ArgentinaAnnual } from "./argentina-annual";
+import { BocaChampionHome } from "./boca-champion";
 
 import { F1LiveTiming } from "./f1-live-timing";
 import { F1RaceMobileSpotlight } from "./f1-race-home";
@@ -1971,6 +1972,7 @@ function App() {
           {view !== "bet" && view !== "match" && <AdPlacement placement="top" />}
           {!view && mode !== "demo" &&
             <Suspense fallback={null}><NationsLiveHome tz={tz} /></Suspense>}
+          {!view && mode !== "demo" && <BocaChampionHome />}
           {!view && <OrganicDiscovery language={language} />}
           {view && view !== "bet" && view !== "match" &&
             <ShareActions title={`${league?.name || (view === "sport" ? rawId.toUpperCase() : language === "en" ? "Sports results and statistics" : language === "pt" ? "Resultados e estatísticas esportivas" : "Resultados y estadísticas deportivas")} · Latente`}
