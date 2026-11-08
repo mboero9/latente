@@ -35,7 +35,6 @@ import { LeagueRecent } from "./league-recent";
 import { argentinePositionZone, ZoneTag, ZoneLegend } from "./argentina-table-zones";
 import { lowerLeagueCode, LowerLeaguePromedios } from "./lower-league-promedios";
 import { ArgentinaAnnual } from "./argentina-annual";
-import { BocaChampionHome } from "./boca-champion";
 
 import { F1LiveTiming } from "./f1-live-timing";
 import { F1RaceMobileSpotlight } from "./f1-race-home";
@@ -822,12 +821,11 @@ function FixturesView({
     <>
       <div class={"content-columns" + (!league ? " home-content-columns" : "")}>
         <section class="main-column">
-          {!league && <div class="f1-mobile-race-host"><F1RaceMobileSpotlight/></div>}
-          {/* En teléfonos, el destacado real se ve antes de cualquier lista.
-              Desktop sigue usando la tarjeta original de la columna derecha. */}
+          {/* En foco encabeza los destacados de la portada en teléfonos. */}
           {!league && spotlight && <div class="mobile-home-focus">
             <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />
           </div>}
+          {!league && <div class="f1-mobile-race-host"><F1RaceMobileSpotlight/></div>}
           {league ? (
             <LeagueHeader league={league} view="league" />
           ) : (
@@ -1972,7 +1970,6 @@ function App() {
           {view !== "bet" && view !== "match" && <AdPlacement placement="top" />}
           {!view && mode !== "demo" &&
             <Suspense fallback={null}><NationsLiveHome tz={tz} /></Suspense>}
-          {!view && mode !== "demo" && <BocaChampionHome />}
           {!view && <OrganicDiscovery language={language} />}
           {view && view !== "bet" && view !== "match" &&
             <ShareActions title={`${league?.name || (view === "sport" ? rawId.toUpperCase() : language === "en" ? "Sports results and statistics" : language === "pt" ? "Resultados e estatísticas esportivas" : "Resultados y estadísticas deportivas")} · Latente`}
