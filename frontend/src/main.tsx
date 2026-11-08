@@ -1,4 +1,5 @@
 import "./style.css";
+import { MlsMessiFeature } from "./mls-messi-feature";
 import { uiLocale } from "./ui-locale";
 import { InstagramChannel, WhatsAppChannel } from "./whatsapp-channel";
 import { OrganicDiscovery, ShareActions } from "./share-actions";
@@ -1974,6 +1975,7 @@ function App() {
           {view && view !== "bet" && view !== "match" &&
             <ShareActions title={`${league?.name || (view === "sport" ? rawId.toUpperCase() : language === "en" ? "Sports results and statistics" : language === "pt" ? "Resultados e estatísticas esportivas" : "Resultados y estadísticas deportivas")} · Latente`}
               path={`/#${route}`} kind="seccion" language={language} />}
+          {view === "league" && id === 253 && <MlsMessiFeature />}
           {mode === "demo" && (
             <div class="notice demo-notice">
               <strong>Modo demostración</strong>
