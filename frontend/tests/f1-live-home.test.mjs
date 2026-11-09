@@ -19,13 +19,12 @@ test("F1 live panel renders only real active classifications",()=>{
  assert.match(page,/driver\.lap_time/);
  assert.doesNotMatch(page,/Math\.random|mockData|placeholder.*drivers/i);
 });
-test("F1 widget follows existing home card and precedes archive",()=>{
+test("Home keeps F1 live results but leaves championships and history on dedicated pages",()=>{
  const main=source("main.tsx");
- const feature=main.indexOf('class="f1-home-feature panel"');
- const widget=main.indexOf("<F1LiveTiming compact/>");
- const archive=main.indexOf("<F1Champions compact/>");
- assert.ok(feature>=0 && widget>feature && archive>widget);
  assert.match(main,/!league && <F1LiveTiming compact\/>/);
+ assert.doesNotMatch(main,/<F1Champions compact\/>/);
+ assert.doesNotMatch(main,/class="f1-home-feature panel"/);
+ assert.doesNotMatch(main,/class="home-historics"/);
 });
 test("F1 timing is tiny and responsive in the home rail",()=>{
  const css=source("f1-live-timing.css");
