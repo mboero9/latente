@@ -11,7 +11,7 @@ def src(p):return (ROOT/p).read_text(encoding="utf-8")
 
 def test_all_six_title_archives_separate_competitions():
     first={
-        "mlb":(2025,"Los Angeles Dodgers","World Series"),
+        "mlb":(2026,"Milwaukee Brewers","World Series"),
         "nhl":(2026,"Carolina Hurricanes","Stanley Cup"),
         "wnba":(2025,"Las Vegas Aces","WNBA"),
         "cricket":(2026,"India","T20"),

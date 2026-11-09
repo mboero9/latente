@@ -13,6 +13,7 @@ import { USPlayerGallery, USChampionHistory, USUpcomingGames } from "./us-sport-
 import { ExtendedChampions, ExtendedSchedule } from "./extended-sports";
 import { SportNavLogo } from "./sport-nav-logo";
 import { NBAHistory, NBATeams } from "./nba-hub";
+import { USPlayoffBracket } from "./us-playoff-bracket";
 
 type F1 = { available:boolean; message?:string; season:number; round?:string;
   drivers:{rank:number;name:string;nationality?:string|null;team:string;family_name?:string|null;photo?:string|null;team_colour?:string|null;team_nationalities?:(string|null)[];points:number;wins:number}[];
@@ -93,6 +94,8 @@ export function ReferenceSportPage({slug}:{slug:string}) {
       <Notice>La API no responde: {error} <button onClick={retry}>Reintentar</button></Notice> :
       !data?.available ? <Notice>{data?.message || "No hay posiciones verificadas disponibles para esta selección."}</Notice> : null}
     {(isNba||isUS) && <ScoreboardPanel sport={slug} />}
+    {["mlb","nhl"].includes(slug) && <USPlayoffBracket sport={slug as "mlb"|"nhl"}
+      logos={(data as NBA | undefined)?.rows || []} />}
     {isF1 && <F1LiveTiming compact={false}/>}
     {isF1 && data?.available && <F1Content data={data as F1} tab={f1Tab} setTab={setF1Tab}/>}
     {isF1 && <F1DriverGallery/>}
