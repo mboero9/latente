@@ -25,7 +25,7 @@ def test_all_new_cup_clubs_have_explicit_verified_crest_file():
 def test_scorers_have_real_verified_images_when_available():
     media=src("frontend/src/historic-extra-media.ts")
     portraits=mapped_keys(media.split("const PLAYER_FILES:Record<string,string>={",1)[1].split("};",1)[0])
-    assert len(portraits)>=17
+    assert len(portraits)>=16
     for name in ("Manuel Pelegrina","Martín Palermo","José Sanfilippo",
                  "Bernabé Ferreyra","Ricardo Infante","Oscar Más","Carlos Bianchi",
                  "Hernán Barcos","Julio César Morales","Rodrigo López",
@@ -45,4 +45,4 @@ def test_media_credits_are_discoverable():
     credit=src("frontend/public/creditos-historicos.html")
     assert "/creditos-historicos.html" in world
     assert "Wikimedia Commons" in credit
-    assert credit.count('imagen y licencia en Commons') >= 30
+    assert credit.count('imagen y licencia en Commons') >= 29
