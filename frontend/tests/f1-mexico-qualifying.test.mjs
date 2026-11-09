@@ -5,10 +5,10 @@ const read = path => readFileSync(new URL("../src/"+path,import.meta.url),"utf8"
 
 test("Mexico qualifying and historic rankings do not appear on the results-only Home",()=>{
  const main=read("main.tsx");
- assert.doesNotMatch(main,/<F1Champions compact\\/>/);
- assert.doesNotMatch(main,/<F1MexicoQualifying\\/>/);
- assert.doesNotMatch(main,/<CombatSportsPanel compact\\/>/);
- assert.match(main,/<F1LiveTiming compact\\/>/);
+ assert.ok(!main.includes("<F1Champions compact/>"));
+ assert.ok(!main.includes("<F1MexicoQualifying/>"));
+ assert.ok(!main.includes("<CombatSportsPanel compact/>"));
+ assert.ok(main.includes("<F1LiveTiming compact/>"));
 });
 test("Mexico widget has licensed Q1-Q3 timing and honest provisional labels",()=>{
  const page=read("f1-mexico-qualifying.tsx");
@@ -32,10 +32,10 @@ test("Mexico panel is dimensional and mobile-friendly",()=>{
 
 test("expired Qualy home shortcut does not distract from matchday fixtures",()=>{
  const main=read("main.tsx");
- assert.doesNotMatch(main,/class="f1-qualy-mobile-shortcut"/);
- assert.doesNotMatch(main,/getElementById\\("f1-mexico-qualifying"\\)/);
- assert.match(main,/class="match-controls"/);
- assert.match(main,/class="argentina-conmebol-shortcuts"/);
+ assert.ok(!main.includes('class="f1-qualy-mobile-shortcut"'));
+ assert.ok(!main.includes('getElementById("f1-mexico-qualifying")'));
+ assert.ok(main.includes('class="match-controls"'));
+ assert.ok(main.includes('class="argentina-conmebol-shortcuts"'));
 });
 
 test("the archived Mexico widget retains the official race-start boundary",()=>{
