@@ -13,6 +13,22 @@ const viewHref=(view:FootballView,id:number)=>"#/"+(view==="standings"?"table":"
 const selectedName=(league:League,featured:FootballFeaturedLeague|undefined)=>
   featured?.label||league.name;
 
+/** Stable league crest URL from the same API-Sports asset host used by
+ * Latente's existing LeagueLogo. Plain initials are shown on image failure,
+ * never a misleading country flag or a broken-image placeholder.
+ */
+function LeagueBadge({id,label}:{id:number;label:string}){
+  const [failed,setFailed]=useState(false);
+  const acronym=label.split(/\s+/).filter(x=>x.length>2)
+    .slice(0,2).map(x=>x[0].toUpperCase()).join("") || "⚽";
+  return <span class="football-league-logo" aria-hidden="true">
+    {failed ? <span class="football-league-logo-fallback">{acronym}</span>
+      : <img src={`https://media.api-sports.io/football/leagues/${id}.png`}
+          alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer"
+          onError={()=>setFailed(true)}/>}
+  </span>;
+}
+
 function RankTeam({standing}:{standing:Standing}){
   const team=standing.team;
   return <span class="football-dashboard-identity">
@@ -95,7 +111,7 @@ export function FootballLeagueDashboard({leagues,compact=false,initialView="stan
             class={"football-league-3d"+(featured?.id===item.id?" active":"")}
             aria-pressed={featured?.id===item.id}
             onClick={()=>setLeague(item.id)}>
-            <span class="football-league-flag" aria-hidden="true">{item.flag}</span>
+            <LeagueBadge id={item.id} label={item.label}/>
             <span>{item.label}</span>
           </button>)}
         </div>

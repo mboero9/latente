@@ -25,8 +25,13 @@ test("Argentina Clausura is preferred only when its phase is explicitly identifi
   assert.equal(selectedFootballGroup(["Zona A","Zona B"],"Zona B",true),"Zona B");
   assert.equal(selectedFootballGroup(["Apertura A","Clausura A"],"",false),"Apertura A");
 });
-test("Home and Posiciones/Goleadores navigation use the football league dashboard",()=>{
-  assert.ok(main.includes("<FootballLeagueDashboard leagues={leagues} compact/>"));
+test("Home remains fixtures/results only; separate positions and scorers routes use the dashboard",()=>{
+  assert.ok(!main.includes("<FootballLeagueDashboard leagues={leagues} compact/>"));
+  assert.ok(!main.includes('class="home-historics"'));
+  assert.ok(!main.includes("<F1Champions compact/>"));
+  assert.ok(!main.includes("<CombatSportsPanel compact/>"));
+  assert.ok(main.includes("<MultisportHome />"));
+  assert.ok(main.includes("<F1LiveTiming compact/>"));
   assert.ok(main.includes('["/football/standings", "Posiciones fútbol"]'));
   assert.ok(main.includes('["/football/scorers", "Goleadores fútbol"]'));
   assert.ok(main.includes('view === "football" && (rawId==="standings"||rawId==="scorers")'));
@@ -43,4 +48,9 @@ test("League tabs are interactive, pressed state is exposed, and mobiles scroll"
   assert.ok(styles.includes(".football-league-3d.active"));
   assert.ok(styles.includes("overflow-x:auto"));
   assert.ok(styles.includes("prefers-reduced-motion"));
+  assert.ok(panel.includes("media.api-sports.io/football/leagues/"));
+  assert.ok(panel.includes("onError={()=>setFailed(true)}"));
+  assert.ok(panel.includes("<LeagueBadge id={item.id} label={item.label}/>"));
+  assert.ok(!panel.includes("item.flag"));
+  assert.ok(!styles.includes(".football-league-flag"));
 });

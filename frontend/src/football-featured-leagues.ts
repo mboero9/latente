@@ -7,30 +7,30 @@ import type { League } from "./types";
  */
 export const FOOTBALL_FEATURED_GROUPS = [
   {name:"Argentina",entries:[
-    {id:128,label:"Liga Profesional",flag:"🇦🇷"},
+    {id:128,label:"Liga Profesional"},
   ]},
   {name:"Europa",entries:[
-    {id:39,label:"Premier League",flag:"🏴"},
-    {id:140,label:"LaLiga",flag:"🇪🇸"},
-    {id:135,label:"Serie A",flag:"🇮🇹"},
-    {id:78,label:"Bundesliga",flag:"🇩🇪"},
-    {id:61,label:"Ligue 1",flag:"🇫🇷"},
-    {id:94,label:"Primeira Liga",flag:"🇵🇹"},
-    {id:88,label:"Eredivisie",flag:"🇳🇱"},
+    {id:39,label:"Premier League"},
+    {id:140,label:"LaLiga"},
+    {id:135,label:"Serie A"},
+    {id:78,label:"Bundesliga"},
+    {id:61,label:"Ligue 1"},
+    {id:94,label:"Primeira Liga"},
+    {id:88,label:"Eredivisie"},
   ]},
   {name:"América",entries:[
-    {id:71,label:"Brasileirão",flag:"🇧🇷"},
-    {id:253,label:"MLS",flag:"🇺🇸"},
-    {id:262,label:"Liga MX",flag:"🇲🇽"},
-    {id:239,label:"Primera A",flag:"🇨🇴"},
-    {id:265,label:"Primera Chile",flag:"🇨🇱"},
-    {id:268,label:"Primera Uruguay",flag:"🇺🇾"},
-    {id:242,label:"LigaPro Ecuador",flag:"🇪🇨"},
+    {id:71,label:"Brasileirão"},
+    {id:253,label:"MLS"},
+    {id:262,label:"Liga MX"},
+    {id:239,label:"Primera A"},
+    {id:265,label:"Primera Chile"},
+    {id:268,label:"Primera Uruguay"},
+    {id:242,label:"LigaPro Ecuador"},
   ]},
 ] as const;
 
 export type FootballFeaturedLeague = {
-  id:number;label:string;flag:string;region:string;
+  id:number;label:string;region:string;
 };
 export type FootballFeaturedGroup={
   name:string; entries:FootballFeaturedLeague[];

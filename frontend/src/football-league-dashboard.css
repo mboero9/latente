@@ -46,7 +46,19 @@
   color:var(--text);font-size:.82rem;font-weight:720;
   transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
 }
-.football-league-3d .football-league-flag{font-size:1rem;line-height:1}
+.football-league-3d .football-league-logo{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:27px;height:27px;flex-shrink:0;padding:2px;
+  border:1px solid var(--line);border-radius:7px;
+  background:#fff;box-shadow:0 1px 3px #00000017;
+}
+.football-league-3d .football-league-logo img{
+  display:block;width:100%;height:100%;object-fit:contain;
+}
+.football-league-logo-fallback{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-weight:850;font-size:.63rem;letter-spacing:-.03em;color:#424953;
+}
 .football-league-3d:hover{
   transform:translateY(-2px);box-shadow:0 6px 0 var(--line),0 8px 12px #00000014;
 }

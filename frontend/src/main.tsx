@@ -55,9 +55,8 @@ const SPORT_NAV_ORDER: string[] = [
   "wnba", "basketball", "tennis", "motogp", "golf", "badminton", "cricket",
 ];
 import { AdPlacement } from "./ads";
-import { WorldScorersPage, WorldScorersSection } from "./world-scorers";
+import { WorldScorersPage } from "./world-scorers";
 import { editorialLeagueRank, isTopFlightLeague, isFeaturedLeague, isDevelopmentLeague } from "./league-editorial";
-import { ClubHonours, NationalHonours } from "./historical-honours";
 import { FootballLegendsCompare } from "./football-legends";
 import { MultisportHome } from "./multisport-home";
 import { LivePriorityWidget } from "./live-priority-widget";
@@ -73,11 +72,8 @@ const WatchView = lazy(() => import("./watch-options").then(m => ({ default: m.W
 const PromediosPage = lazy(() => import("./argentina-promedios").then(m => ({ default: m.PromediosPage })));
 const ArgentinaAlltime = lazy(() => import("./reference-sports").then(m => ({ default: m.ArgentinaAlltime })));
 const FootballAnalytics = lazy(() => import("./football-analytics").then(m => ({ default: m.FootballAnalytics })));
-const F1Champions = lazy(() => import("./f1-champions").then(m => ({ default: m.F1Champions })));
-const F1MexicoQualifying = lazy(() => import("./f1-mexico-qualifying").then(m => ({ default: m.F1MexicoQualifying })));
 const FootballLeagueDashboard = lazy(() => import("./football-league-dashboard")
   .then(m => ({ default: m.FootballLeagueDashboard })));
-const CombatSportsPanel = lazy(() => import("./combat-sports").then(m => ({ default: m.CombatSportsPanel })));
 
 // The major senior cups and Argentine Primera lead the home and shortcuts.
 const CURRENT_CLAUSURA_2026 = new Date().getFullYear() === 2026 &&
@@ -854,20 +850,6 @@ function FixturesView({
              <span aria-hidden="true">Ver opciones ↗</span>
            </a>}
            {league && <LeagueRecent id={league.id} season={league.season} />}
-          {!league && Date.now() >= Date.parse("2026-10-31T20:30:00Z") &&
-            Date.now() < Date.parse("2026-11-01T20:00:00Z") &&
-            <button type="button" class="f1-qualy-mobile-shortcut"
-            aria-label="Ir a F1 clasificación Qualy, resultados de México"
-            onClick={() => document.getElementById("f1-mexico-qualifying")
-              ?.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-                ? "instant" : "smooth", block:"start"})}>
-            <span class="f1-qualy-shortcut-logo"><SportNavLogo slug="f1" fallback="F1"/></span>
-            <span class="f1-qualy-shortcut-text">
-              <strong>F1 · Clasificación Qualy</strong>
-              <small>GP de México · 22 pilotos · Q1, Q2 y Q3</small>
-            </span>
-            <span class="f1-qualy-shortcut-arrow" aria-hidden="true">↓</span>
-          </button>}
           {!league && <nav class="argentina-conmebol-shortcuts"
             aria-label="Competiciones principales">
             {LATENTE_PRIMARY_LEAGUES.filter(item=>leagues.some(l=>l.id===item.id))
@@ -876,9 +858,6 @@ function FixturesView({
               </a>)}
             <a href={link("/bracket/128")}>🏆 Cuadro del Clausura · Playoffs</a>
           </nav>}
-          {!league && <Suspense fallback={null}>
-            <FootballLeagueDashboard leagues={leagues} compact/>
-          </Suspense>}
           {!league && !loading && matches.length === 0 && <MultisportHome />}
           <div class="match-controls" aria-label="Filtrar partidos">
             <div class="segmented">
@@ -982,43 +961,7 @@ function FixturesView({
           {league?.id !== 253 && spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}
           {league && <MiniTable league={league} />}
           {!league && <AdPlacement placement="side" />}
-          {!league && <a class="f1-home-feature panel" href={link("/sport/f1")}
-            aria-label="Abrir Fórmula 1, campeonato 2026 y campeones históricos">
-            <span class="f1-home-icon" aria-hidden="true"><SportNavLogo slug="f1" fallback="F1"/></span>
-            <span class="f1-home-copy">
-              <span class="eyebrow">LATENTE · AUTOMOVILISMO</span>
-              <strong>Fórmula 1 · Pilotos y constructores</strong>
-              <small>Clasificaciones 2026, fotos, calendario y campeones históricos</small>
-            </span>
-            <span class="f1-home-arrow" aria-hidden="true">↗</span>
-          </a>}
-          {!league && <a class="f1-home-mobile-link" href={link("/sport/f1")}>
-            <SportNavLogo slug="f1" fallback="F1"/>
-            <span class="f1-home-mobile-copy">F1 · Posiciones, fotos y campeones históricos</span>
-            <span class="f1-home-mobile-arrow" aria-hidden="true">↗</span>
-          </a>}
           {!league && <F1LiveTiming compact/>}
-          {!league && <Suspense fallback={null}><F1Champions compact/></Suspense>}
-          {!league && Date.now() < Date.parse("2026-11-01T20:00:00Z") &&
-            <Suspense fallback={null}><F1MexicoQualifying/></Suspense>}
-          {!league && <Suspense fallback={null}><CombatSportsPanel compact/></Suspense>}
-          {!league && (
-            <div class="home-historics" aria-label="Tablas históricas del fútbol">
-              <div class="view-heading home-historics-heading">
-                <div><span class="eyebrow">EL ARCHIVO DE LATENTE</span><h2>Históricos del fútbol</h2></div>
-              </div>
-              <nav class="home-historics-jumps" aria-label="Ir a una tabla histórica">
-                <a class="legends-nav-shortcut" href="#/legends">⚽ Messi · Maradona · Cristiano · Pelé ↗</a>
-                <button type="button" onClick={() => document.getElementById("goleadores-historicos")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Goleadores</button>
-                <button type="button" onClick={() => document.getElementById("copas-clubes")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Copas internacionales</button>
-                <button type="button" onClick={() => document.getElementById("copas-selecciones")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Selecciones</button>
-              </nav>
-              <FootballLegendsCompare compact/>
-              <WorldScorersSection/>
-              <ClubHonours/>
-              <NationalHonours/>
-            </div>
-          )}
           <div class="quiet-note">
             <Icon name="refresh" />
             <div>
