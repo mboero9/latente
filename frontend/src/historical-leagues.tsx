@@ -30,7 +30,7 @@ const ARCHIVES:Record<Country,Archive>={
     {name:"Carlos Bianchi",goals:206}],
   titlesSource:"https://www.afa.com.ar/5847/pages/campeones-de-primera-division",
   goalsSource:"https://cihf.com.ar/maximos-goleadores-del-futbol-argentino-erico-o-labruna/",
-  note:"Primera División profesional (desde 1931), sin amateurismo ni copas. CIHF revisó los goles de Labruna (295) y Erico (293); los demás son recopilaciones históricas sujetas a variaciones entre fuentes. No existe un recuento histórico homogéneo de asistencias AFA; no se calculan G+A retroactivos.",
+  note:"Goles de la era profesional según revisión CIHF, con alcance de Primera División profesional (desde 1931), sin amateurismo ni copas. CIHF revisó los goles de Labruna (295) y Erico (293); los demás son recopilaciones históricas sujetas a variaciones entre fuentes. No existe un recuento histórico homogéneo de asistencias AFA; no se calculan G+A retroactivos.",
   lastChamp:"Apertura 2026 · Belgrano (Córdoba)",
   recent:[{edition:"Apertura 2026",winner:"Belgrano (Córdoba)"},{edition:"Clausura 2025",winner:"Estudiantes de La Plata"},{edition:"Apertura 2025",winner:"Platense"}],
  },
