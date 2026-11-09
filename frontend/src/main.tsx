@@ -850,20 +850,6 @@ function FixturesView({
              <span aria-hidden="true">Ver opciones ↗</span>
            </a>}
            {league && <LeagueRecent id={league.id} season={league.season} />}
-          {!league && Date.now() >= Date.parse("2026-10-31T20:30:00Z") &&
-            Date.now() < Date.parse("2026-11-01T20:00:00Z") &&
-            <button type="button" class="f1-qualy-mobile-shortcut"
-            aria-label="Ir a F1 clasificación Qualy, resultados de México"
-            onClick={() => document.getElementById("f1-mexico-qualifying")
-              ?.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-                ? "instant" : "smooth", block:"start"})}>
-            <span class="f1-qualy-shortcut-logo"><SportNavLogo slug="f1" fallback="F1"/></span>
-            <span class="f1-qualy-shortcut-text">
-              <strong>F1 · Clasificación Qualy</strong>
-              <small>GP de México · 22 pilotos · Q1, Q2 y Q3</small>
-            </span>
-            <span class="f1-qualy-shortcut-arrow" aria-hidden="true">↓</span>
-          </button>}
           {!league && <nav class="argentina-conmebol-shortcuts"
             aria-label="Competiciones principales">
             {LATENTE_PRIMARY_LEAGUES.filter(item=>leagues.some(l=>l.id===item.id))
