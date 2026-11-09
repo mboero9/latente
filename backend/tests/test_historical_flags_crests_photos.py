@@ -57,8 +57,8 @@ def test_players_clubs_and_nations_all_use_real_media_components():
     assert "HistoricFlag country={club.country}" in honours
     assert 'football: "football"' in teammark
     assert "playerId" in portraits and "<IdentityImage" in portraits
-    assert "sources={[PLAYERS_IMAGES[name],playerId?" in portraits
-    assert "sources={[CLUBS_IMAGES[name],id?" in portraits
+    assert "sources={[PLAYERS_IMAGES[name],HISTORIC_EXTRA_PORTRAITS[name],playerId?" in portraits
+    assert "sources={[CLUBS_IMAGES[name],HISTORIC_CUP_CRESTS[name],id?" in portraits
     assert 'fallback={<span aria-hidden="true">{initials}</span>}' in portraits
 
 
