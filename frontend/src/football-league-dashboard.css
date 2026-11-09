@@ -1,0 +1,119 @@
+.football-league-dashboard{
+  min-width:0;max-width:100%;display:grid;gap:15px;
+  margin:18px 0 24px;padding:clamp(14px,2.3vw,22px);
+  border:1px solid var(--line);border-radius:18px;background:var(--surface);
+  box-shadow:var(--shadow);
+}
+.football-league-dashboard.is-full{margin:0 auto 32px;max-width:1170px;}
+.football-dashboard-heading{display:flex;align-items:flex-start;
+  justify-content:space-between;gap:14px;min-width:0;}
+.football-dashboard-heading h2{font-size:clamp(1.2rem,2.8vw,1.55rem);
+  letter-spacing:-.025em;line-height:1.2;margin:5px 0 8px;}
+.football-dashboard-heading p{font-size:.87rem;line-height:1.45;color:var(--muted)}
+.football-dashboard-ball{font-size:1.9rem;background:var(--soft);
+  border:1px solid var(--line);padding:9px;border-radius:15px;
+  box-shadow:0 4px 0 var(--line);flex-shrink:0;}
+.football-dashboard-modes{display:flex;flex-wrap:wrap;gap:9px;}
+.football-dashboard-modes>a,.football-dashboard-modes>button{
+  display:inline-flex;align-items:center;justify-content:center;min-height:40px;
+  border:1px solid var(--line);border-radius:11px;padding:9px 14px;
+  font-weight:750;font-size:.86rem;background:var(--bg);color:var(--text);
+  box-shadow:0 3px 0 var(--line);
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+}
+.football-dashboard-modes>.active{
+  background:var(--green-soft);border-color:var(--green);color:var(--text);
+  box-shadow:0 3px 0 var(--green);
+}
+.football-dashboard-modes>a:hover,.football-dashboard-modes>button:hover{
+  transform:translateY(-2px);box-shadow:0 5px 0 var(--line)}
+.football-dashboard-regions{display:grid;gap:12px;min-width:0;}
+.football-dashboard-region{display:grid;gap:6px;min-width:0;}
+.football-dashboard-region>h3{
+  font-size:.72rem;color:var(--muted);font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase;
+}
+.football-dashboard-leagues{
+  display:flex;flex-wrap:wrap;gap:9px;min-width:0;
+  padding:2px 2px 6px;
+}
+.football-league-3d{
+  position:relative;display:inline-flex;align-items:center;gap:7px;
+  padding:8px 11px;min-height:40px;
+  border:1px solid var(--line);border-radius:12px;
+  background:linear-gradient(158deg,var(--surface),var(--soft));
+  box-shadow:0 4px 0 var(--line),0 6px 10px #0000000b;
+  color:var(--text);font-size:.82rem;font-weight:720;
+  transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
+}
+.football-league-3d .football-league-flag{font-size:1rem;line-height:1}
+.football-league-3d:hover{
+  transform:translateY(-2px);box-shadow:0 6px 0 var(--line),0 8px 12px #00000014;
+}
+.football-league-3d:active{transform:translateY(2px);
+  box-shadow:0 2px 0 var(--line);}
+.football-league-3d.active{
+  background:linear-gradient(150deg,var(--green-soft),var(--surface));
+  border-color:var(--green);
+  box-shadow:0 4px 0 var(--green),0 6px 10px #0000000b;
+}
+.football-dashboard-results{display:grid;gap:11px;min-width:0;}
+.football-dashboard-result-head{display:flex;gap:12px;align-items:flex-start;
+  justify-content:space-between;}
+.football-dashboard-result-head h3{font-size:1.02rem;margin:0 0 4px;}
+.football-dashboard-result-head small{color:var(--muted);font-size:.79rem}
+.football-dashboard-season{display:grid;gap:3px;color:var(--muted);font-size:.74rem}
+.football-dashboard-season select{padding:5px 9px;min-height:34px;}
+.football-dashboard-groups{display:flex;flex-wrap:wrap;gap:7px;}
+.football-dashboard-groups button{min-height:34px;padding:6px 10px;border-radius:9px;
+  font-size:.77rem;box-shadow:0 2px 0 var(--line);}
+.football-dashboard-groups button.selected{border-color:var(--green);
+  background:var(--green-soft);font-weight:750;}
+.football-dashboard-scroll{min-width:0;max-width:100%;overflow-x:auto;
+  overscroll-behavior-inline:contain;border:1px solid var(--line);
+  border-radius:12px;scrollbar-width:thin;}
+.football-dashboard-scroll table{border-collapse:collapse;width:100%;
+  font-variant-numeric:tabular-nums;font-size:.81rem;}
+.football-dashboard-scroll th,.football-dashboard-scroll td{
+  border-bottom:1px solid var(--line);padding:10px 8px;white-space:nowrap;
+  text-align:center;
+}
+.football-dashboard-scroll tbody tr:last-child th,
+.football-dashboard-scroll tbody tr:last-child td{border-bottom:0;}
+.football-dashboard-scroll thead{background:var(--soft);color:var(--muted);}
+.football-dashboard-scroll th:nth-child(2){text-align:left;min-width:155px;}
+.football-dashboard-identity{display:inline-flex;align-items:center;
+  gap:8px;min-width:0;text-align:left;}
+.football-dashboard-identity>.team-mark{width:25px;height:25px;flex-shrink:0;}
+.football-dashboard-identity>a:hover,.football-dashboard-player>a:hover{
+  color:var(--green);text-decoration:underline;}
+.football-dashboard-player{display:flex;flex-direction:column;gap:3px;}
+.football-dashboard-player>a{font-size:.72rem;font-weight:400;color:var(--muted);}
+.football-dashboard-total{font-weight:800;color:var(--green);}
+.football-dashboard-footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px;}
+.football-dashboard-footer>a{color:var(--green);font-size:.81rem;font-weight:700;}
+.football-dashboard-footer>.football-dashboard-more{display:inline-flex;align-items:center;
+  gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;
+  background:var(--soft);}
+.football-dashboard-footer>a:hover{text-decoration:underline;}
+.football-dashboard-updated{color:var(--muted);font-size:.69rem;}
+@media(max-width:760px){
+  .football-league-dashboard{padding:12px;gap:13px;}
+  .football-dashboard-heading p{font-size:.79rem;}
+  .football-dashboard-ball{font-size:1.4rem;padding:7px;}
+  .football-dashboard-leagues{flex-wrap:nowrap;overflow-x:auto;overflow-y:visible;
+    padding:3px 2px 8px;scrollbar-width:thin;overscroll-behavior-inline:contain;}
+  .football-league-3d{white-space:nowrap;flex-shrink:0;font-size:.76rem;min-height:37px;}
+  .football-dashboard-modes>a,.football-dashboard-modes>button{flex:1;min-width:0;
+    font-size:.78rem;padding:8px;}
+  .football-dashboard-scroll th,.football-dashboard-scroll td{padding:9px 5px;
+    font-size:.75rem;}
+  .football-dashboard-scroll th:nth-child(2){min-width:130px;}
+  .football-dashboard-result-head h3{font-size:.92rem;}
+  .football-dashboard-result-head{flex-wrap:wrap;}
+}
+@media(prefers-reduced-motion:reduce){
+  .football-league-3d,.football-dashboard-modes>a,.football-dashboard-modes>button{
+    transition:none;
+  }
+}
