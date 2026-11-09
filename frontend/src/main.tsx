@@ -2021,7 +2021,9 @@ function App() {
               No pudimos verificar el estado de actualización.
             </div>
           )}
-          {leaguesApi.loading && (isLeagueView || view === "" || view === "leagues" || view === "football") ? (
+          {leaguesApi.loading && (isLeagueView || view === "" || view === "leagues") ? (
+            <Loading />
+          ) : leaguesApi.loading && view === "football" ? (
             <Loading />
           ) : isLeagueView ? (
             league ? (
