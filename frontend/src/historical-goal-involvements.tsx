@@ -64,7 +64,6 @@ export function HistoricalGoalInvolvements(){
    <a href={SOURCES.premierCombined} target="_blank" rel="noopener noreferrer">compilación G+A por jugador ↗</a>.
   </>}</p>
   <p class="coverage-notice"><strong>Primera División argentina desde 1931:</strong> hay registros históricos de goles,
-   pero no una serie de asistencias homogénea para todo el profesionalismo. Por eso no
-   se publica una tabla G+A de AFA con asistencias estimadas o inventadas.</p>
+   pero no una serie de asistencias homogénea para todo el profesionalismo. Por eso no se publica una tabla G+A de AFA con asistencias estimadas o inventadas.</p>
  </section>;
 }
