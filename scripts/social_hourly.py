@@ -23,6 +23,11 @@ import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageDraw, ImageFont
 
+try:
+    from scripts import sponsor_band
+except ImportError:  # run directly as `python scripts/social_hourly.py`
+    import sponsor_band
+
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "frontend" / "public"
 DEST = PUBLIC / "social" / "hora"
@@ -287,7 +292,7 @@ def fit_lines(draw, text: str, font, width: int, limit: int) -> list[str]:
     return result
 
 
-def render(item: dict, output: Path) -> None:
+def render(item: dict, output: Path, sponsor: dict | None = None) -> None:
     if not LOGO.is_file():
         raise RuntimeError("No existe logo Latente original")
     image = Image.new("RGB", (1080, 1350), "#081727")
@@ -319,9 +324,16 @@ def render(item: dict, output: Path) -> None:
         draw.text((94, 940), "FUENTE: " + item["source"], font=fnt(29, True), fill=accent)
     draw.text((60, 1052), "# " + SPORT_LABEL[item["sport"]] + " | " + item["kind"].upper(),
               font=fnt(34, True), fill="#d5f6ff")
-    draw.rounded_rectangle((50, 1130, 1030, 1260), 24, fill="#fa9c24")
-    draw.text((90, 1170), "SEGUÍ TODO EN LATENTE.CFD", font=fnt(41, True), fill="#101c2b")
-    draw.text((58, 1301), "Datos atribuidos y verificados | Latente", font=fnt(23), fill="#bad5dd")
+    if sponsor:
+        # Paid placement: a shorter call to action leaves room for the sponsor band.
+        draw.rounded_rectangle((50, 1105, 1030, 1195), 24, fill="#fa9c24")
+        draw.text((90, 1129), "SEGUÍ TODO EN LATENTE.CFD", font=fnt(38, True), fill="#101c2b")
+        sponsor_band.draw_band(image, sponsor, (50, 1210, 1030, 1308), accent)
+        draw.text((58, 1318), "Datos atribuidos y verificados | Latente", font=fnt(20), fill="#bad5dd")
+    else:
+        draw.rounded_rectangle((50, 1130, 1030, 1260), 24, fill="#fa9c24")
+        draw.text((90, 1170), "SEGUÍ TODO EN LATENTE.CFD", font=fnt(41, True), fill="#101c2b")
+        draw.text((58, 1301), "Datos atribuidos y verificados | Latente", font=fnt(23), fill="#bad5dd")
     output.parent.mkdir(parents=True, exist_ok=True)
     image.save(output, "JPEG", quality=83, optimize=True, subsampling=1)
     with Image.open(output) as check:
@@ -342,6 +354,7 @@ def load_json(path: Path, default: dict) -> dict:
 def main() -> None:
     now = datetime.now(timezone.utc)
     day = now.astimezone(TZ).date().isoformat()
+    sponsor = sponsor_band.load(now.astimezone(TZ).date())
     previous = load_json(STATE, {"schema_version": 1, "fingerprints": {}, "cards": {}})
     seen = previous.get("fingerprints") or {}
     cards = previous.get("cards") or {}
@@ -376,18 +389,22 @@ def main() -> None:
                 if seen.get(item["id"]) == digest and item["id"] not in cards:
                     continue  # no reincorporar una noticia vieja sin cambio
                 token = keyify(item["id"])
-                filename = token + "-" + digest[:12] + ".jpg"
+                card_sponsor = sponsor if sponsor_band.applies(sponsor, sport) else None
+                # A sponsor starting or ending produces a new image, never a stale band.
+                filename = (token + "-" + digest[:12]
+                            + ("-p" + card_sponsor["key"] if card_sponsor else "") + ".jpg")
                 path = IMAGES / filename
                 # Rebuild missing cards; never reuse stale or unverifiable assets.
                 if not path.exists():
-                    render(item, path)
+                    render(item, path, card_sponsor)
                     changed += 1
                 if seen.get(item["id"]) != digest:
                     log.info("Actualización %s: %s", sport, item["title"])
                 seen[item["id"]] = digest
                 cards[item["id"]] = {**item, "image": "/social/hora/img/" + filename,
                                      "fingerprint": digest, "caption": (
-                                         "# " + SPORT_LABEL[sport] + " | " + item["title"]
+                                         (sponsor_band.caption_prefix(card_sponsor) if card_sponsor else "")
+                                         + "# " + SPORT_LABEL[sport] + " | " + item["title"]
                                          + " | " + item["competition"] + " | " + item["detail"]
                                          + " | Fuente: " + item["source"]
                                          + " | " + item["source_url"]
@@ -414,7 +431,7 @@ def main() -> None:
     DEST.mkdir(parents=True, exist_ok=True)
     old = load_json(DATA, {})
     # Avoid committing a new generated_at on a run without new content.
-    material = lambda p: [(c["id"], c["fingerprint"]) for c in p.get("items", [])]
+    material = lambda p: [(c["id"], c["fingerprint"], c.get("image")) for c in p.get("items", [])]
     if material(old) != material(payload):
         DATA.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         log.info("Galería modificada: %s tarjetas (%s JPEG nuevos)", len(selected), changed)
