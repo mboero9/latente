@@ -20,12 +20,17 @@ const ARCHIVES:Record<Country,Archive>={
   cutoff:"18/10/2026",
   clubs:[{name:"River Plate",count:37},{name:"Boca Juniors",count:29},
     {name:"Independiente",count:14},{name:"San Lorenzo",count:12},
-    {name:"Vélez Sarsfield",count:11}],
+    {name:"Vélez Sarsfield",count:11},{name:"Racing Club",count:9},
+    {name:"Estudiantes de La Plata",count:6},{name:"Newell's Old Boys",count:6}],
   scorers:[{name:"Ángel Labruna",goals:295},{name:"Arsenio Erico",goals:293},
-    {name:"Herminio Masantonio",goals:256}],
+    {name:"Herminio Masantonio",goals:256},
+    {name:"Manuel Pelegrina",goals:231},{name:"Martín Palermo",goals:227},
+    {name:"José Sanfilippo",goals:226},{name:"Bernabé Ferreyra",goals:220},
+    {name:"Ricardo Infante",goals:217},{name:"Oscar Más",goals:215},
+    {name:"Carlos Bianchi",goals:206}],
   titlesSource:"https://www.afa.com.ar/5847/pages/campeones-de-primera-division",
-  goalsSource:"https://www.clarin.com/deportes/fin-discusion-supo-goleador-historico-liga-futbol-argentino-arsenio-erico_0_TwnaPIiOM9.html",
-  note:"Goles de la era profesional según revisión CIHF publicada en 2025: Labruna 295, Erico 293. Otras fuentes siguen citando 295 para Erico y 294 para Labruna; no mezclar criterios.",
+  goalsSource:"https://cihf.com.ar/maximos-goleadores-del-futbol-argentino-erico-o-labruna/",
+  note:"Goles de la era profesional según revisión CIHF, con alcance de Primera División profesional (desde 1931), sin amateurismo ni copas. CIHF revisó los goles de Labruna (295) y Erico (293); los demás son recopilaciones históricas sujetas a variaciones entre fuentes. No existe un recuento histórico homogéneo de asistencias AFA; no se calculan G+A retroactivos.",
   lastChamp:"Apertura 2026 · Belgrano (Córdoba)",
   recent:[{edition:"Apertura 2026",winner:"Belgrano (Córdoba)"},{edition:"Clausura 2025",winner:"Estudiantes de La Plata"},{edition:"Apertura 2025",winner:"Platense"}],
  },
@@ -167,6 +172,7 @@ export function HistoricalLeagueArchive(){
            <span class="historic-national-number">{p.goals}<small>goles</small></span>
          </div>)}</div>
        <a href={info.goalsSource} target="_blank" rel="noopener noreferrer">Fuente de goleadores ↗</a>
+       {country==="argentina"&&<a href="https://www.dobleamarilla.com.ar/liga-/cuantos-goles-separan-a-martin-palermo-de-angel-labruna--goleadores-letales_a682d0c5bdce5202d3c083405" target="_blank" rel="noopener noreferrer">Otros goleadores · comparación de fuentes ↗</a>}
      </div>
    </div>
    <p class="coverage-notice">{info.note} Son fotografías históricas fechadas, no cifras en vivo. Cada torneo usa su propia definición estadística.</p>
