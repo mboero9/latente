@@ -2,11 +2,11 @@
 
 No mezclar año de final (NHL, MLB, WNBA) con el año de una temporada
 transanual, ni presentar un mundial de selecciones como liga de clubes.
-Última revisión editorial: 18 de octubre de 2026.
+Última revisión editorial: 9 de noviembre de 2026.
 """
 DATA={
 "mlb":{"title":"World Series · MLB","source":"https://www.mlb.com/postseason/history/world-series",
-"rows":[(2025,"Los Angeles Dodgers"),(2024,"Los Angeles Dodgers"),
+"rows":[(2026,"Milwaukee Brewers"),(2025,"Los Angeles Dodgers"),(2024,"Los Angeles Dodgers"),
 (2023,"Texas Rangers"),(2022,"Houston Astros"),(2021,"Atlanta Braves"),
 (2020,"Los Angeles Dodgers"),(2019,"Washington Nationals"),
 (2018,"Boston Red Sox"),(2017,"Houston Astros"),(2016,"Chicago Cubs"),
