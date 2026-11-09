@@ -75,6 +75,8 @@ const ArgentinaAlltime = lazy(() => import("./reference-sports").then(m => ({ de
 const FootballAnalytics = lazy(() => import("./football-analytics").then(m => ({ default: m.FootballAnalytics })));
 const F1Champions = lazy(() => import("./f1-champions").then(m => ({ default: m.F1Champions })));
 const F1MexicoQualifying = lazy(() => import("./f1-mexico-qualifying").then(m => ({ default: m.F1MexicoQualifying })));
+const FootballLeagueDashboard = lazy(() => import("./football-league-dashboard")
+  .then(m => ({ default: m.FootballLeagueDashboard })));
 const CombatSportsPanel = lazy(() => import("./combat-sports").then(m => ({ default: m.CombatSportsPanel })));
 
 // The major senior cups and Argentine Primera lead the home and shortcuts.
@@ -874,6 +876,9 @@ function FixturesView({
               </a>)}
             <a href={link("/bracket/128")}>🏆 Cuadro del Clausura · Playoffs</a>
           </nav>}
+          {!league && <Suspense fallback={null}>
+            <FootballLeagueDashboard leagues={leagues} compact/>
+          </Suspense>}
           {!league && !loading && matches.length === 0 && <MultisportHome />}
           <div class="match-controls" aria-label="Filtrar partidos">
             <div class="segmented">
@@ -1745,8 +1750,7 @@ function App() {
   const mode = status?.mode || leaguesApi.result?.meta.mode;
   const [, view = "", rawId = "", sportSection = ""] = route.split("/"),
     id = Number(rawId),
-    league = leagues.find((l) => l.id === id),
-    first = leagues.find(l=>l.id===128)?.id || leagues[0]?.id || 128;
+    league = leagues.find((l) => l.id === id);
   const isLeagueView = ["league", "table", "scorers", "assists", "teams", "fixtures", "bracket", "history", "promedios", "annual", "alltime", "analytics"].includes(view);
   useEffect(() => {
     // Per-section metadata improves sharing and browser navigation.
@@ -1833,8 +1837,8 @@ function App() {
             {[
               ["/", "Partidos"],
               ["/leagues", "Ligas"],
-              [`/table/${first}`, "Posiciones"],
-              [`/scorers/${first}`, "Goleadores"],
+              ["/football/standings", "Posiciones fútbol"],
+              ["/football/scorers", "Goleadores fútbol"],
               ["/tv", "📺 Dónde ver"],
               ["/world-scorers", "✦ HISTÓRICO"],
               ...[...sports].sort((a,b) => SPORT_NAV_ORDER.indexOf(a.slug) -
@@ -1848,7 +1852,7 @@ function App() {
               const navSport = path.startsWith("/sport/")
                 ? sports.find(sport => path === `/sport/${sport.slug}`)
                 : undefined;
-              const active = path.startsWith("/sport/") || path.startsWith("/league/")
+              const active = path.startsWith("/sport/") || path.startsWith("/league/") || path.startsWith("/football/")
                 ? route === path
                 : ((view === "" && path === "/") || path.split("/")[1] === view);
               return <a key={path} class={(active ? "active " : "") +
@@ -2019,6 +2023,8 @@ function App() {
           )}
           {leaguesApi.loading && (isLeagueView || view === "" || view === "leagues") ? (
             <Loading />
+          ) : leaguesApi.loading && view === "football" ? (
+            <Loading />
           ) : isLeagueView ? (
             league ? (
               <div key={`${view}-${id}`}>
@@ -2063,6 +2069,11 @@ function App() {
                 La primera sincronización puede tardar varios minutos.
               </Empty>
             )
+          ) : view === "football" && (rawId==="standings"||rawId==="scorers") ? (
+            <Suspense fallback={<Loading />}>
+              <FootballLeagueDashboard key={rawId} leagues={leagues}
+                initialView={rawId==="scorers"?"scorers":"standings"}/>
+            </Suspense>
           ) : view === "sport" ? (
             <Suspense fallback={<Loading />}><SportPage slug={rawId} section={sportSection} tz={tz} /></Suspense>
           ) : view === "bet" ? (
