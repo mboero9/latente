@@ -26,7 +26,6 @@ const PLAYER_FILES:Record<string,string>={
   "Rodrigo López": "Hernán Rodrigo López.jpg",
   "Miler Bolaños": "Miller Bolaños 20150315.jpg",
   "Rafael Moura": "Rafael Moura 2021.jpg",
-  "Bernardo Cuesta": "BernardoCuesta.jpg",
   "Adrián Martínez": "Racing Club vs. Huachipato - CONMEBOL Sudamericana 2024 - 54203001596.jpg",
   "Luciano": "Luciano-Sao-Paulo-Juventude-jun-2022.jpg",
   "José Sand": "José Sand.jpg",
