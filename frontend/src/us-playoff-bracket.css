@@ -1,0 +1,48 @@
+.us-playoff-bracket{display:grid;gap:16px;margin:24px 0 32px}
+.us-playoff-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.us-playoff-heading h2{font-size:clamp(1.2rem,2.6vw,1.55rem);margin:4px 0 6px}
+.us-playoff-heading p{color:var(--muted);font-size:.9rem;line-height:1.5}
+.us-playoff-champion{display:flex;align-items:center;justify-content:space-between;gap:14px;
+ border:1px solid var(--line);border-left:4px solid var(--green);border-radius:14px;
+ background:var(--surface);padding:15px 18px;box-shadow:var(--shadow)}
+.us-playoff-champion-identity{display:flex;align-items:center;gap:14px;min-width:0}
+.us-playoff-champion-identity>.team-mark{width:56px;height:56px;flex-shrink:0}
+.us-playoff-champion-identity h3{font-size:clamp(1.06rem,2.3vw,1.4rem);margin:2px 0 4px}
+.us-playoff-champion-identity small{color:var(--green);text-transform:uppercase;font-weight:700;letter-spacing:.04em}
+.us-playoff-champion-identity span{font-size:.84rem;color:var(--muted)}
+.us-playoff-final-score{font-size:clamp(1.5rem,3vw,2rem);font-variant-numeric:tabular-nums;white-space:nowrap}
+.us-playoff-conference{border:1px solid var(--line);background:var(--surface);border-radius:14px;
+ padding:16px;min-width:0}
+.us-playoff-conference>h3{font-size:1.1rem;margin:0 0 13px}
+.us-playoff-scroll{overflow-x:auto;scrollbar-width:thin;overscroll-behavior-inline:contain;padding-bottom:6px}
+.us-playoff-rounds{display:grid;grid-template-columns:repeat(3,minmax(205px,1fr));min-width:690px;gap:14px}
+.us-playoff-round{min-width:0;display:flex;flex-direction:column;gap:12px}
+.us-playoff-round-head{display:flex;align-items:center;justify-content:space-between;gap:6px;
+ color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px;min-height:34px}
+.us-playoff-round-head h4{font-size:.82rem;font-weight:700;margin:0}
+.us-playoff-round-head>span{font-size:1.1rem;color:var(--green)}
+.us-playoff-ties{display:flex;flex:1;flex-direction:column;justify-content:space-around;gap:13px}
+.us-playoff-tie{border:1px solid var(--line);border-radius:10px;padding:7px 8px;
+ background:var(--bg);min-width:0}
+.us-playoff-team{display:grid;grid-template-columns:26px minmax(0,1fr) 24px;align-items:center;
+ gap:5px;min-height:32px;font-size:.79rem;color:var(--muted)}
+.us-playoff-team+.us-playoff-team{border-top:1px solid var(--line)}
+.us-playoff-team>.team-mark{width:24px;height:24px}
+.us-playoff-team strong,.us-playoff-team span[data-no-translate]{overflow-wrap:anywhere}
+.us-playoff-team.is-winner{color:var(--text)}
+.us-playoff-team b,.us-playoff-team>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.us-playoff-team.is-winner b{color:var(--green)}
+.us-playoff-cup{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 16px;
+ display:grid;gap:10px;justify-content:center}
+.us-playoff-cup h3{text-align:center;font-size:1rem}
+.us-playoff-cup .us-playoff-tie{width:min(100%,350px);min-width:min(300px,calc(100vw - 86px))}
+.us-playoff-bracket>.updated{line-height:1.55}
+.us-playoff-bracket>.updated a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){
+ .us-playoff-bracket{gap:12px;margin:20px 0 24px}
+ .us-playoff-conference{padding:12px}
+ .us-playoff-champion{padding:12px}
+ .us-playoff-champion-identity{gap:9px}
+ .us-playoff-champion-identity>.team-mark{width:42px;height:42px}
+ .us-playoff-champion-identity span{font-size:.76rem}
+}
