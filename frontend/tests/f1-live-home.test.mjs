@@ -19,11 +19,11 @@ test("F1 live panel renders only real active classifications",()=>{
  assert.match(page,/driver\.lap_time/);
  assert.doesNotMatch(page,/Math\.random|mockData|placeholder.*drivers/i);
 });
-test("Home right rail keeps F1 card, live timing, champions, Colapinto, combat and football history",()=>{
+test("Home right rail keeps F1 card, live timing, Colapinto, champions, combat and football history",()=>{
  const main=source("main.tsx");
  const rail=main.split('aria-label="Resumen de la jornada e históricos"',2)[1].split("</aside>",1)[0];
- const order=['class="f1-home-feature panel"',"<F1LiveTiming compact/>","<F1Champions compact/>",
-   "<ColapintoPanel/>","<CombatSportsPanel compact/>",'class="home-historics"',"<FootballLegendsCompare compact/>",
+ const order=['class="f1-home-feature panel"',"<F1LiveTiming compact/>","<ColapintoPanel/>",
+   "<F1Champions compact/>","<CombatSportsPanel compact/>",'class="home-historics"',"<FootballLegendsCompare compact/>",
    "<WorldScorersSection/>","<ClubHonours/>","<NationalHonours/>"];
  const positions=order.map(marker=>rail.indexOf(marker));
  assert.ok(positions.every(p=>p>=0),JSON.stringify(positions));
