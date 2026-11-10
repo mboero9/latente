@@ -25,13 +25,3 @@ export function playStoreForOperator(name:string,url:string):StoreApp|null {
   if (/^espn\b/.test(n)) return ESPN;
   return null;
 }
-
-export const LUNA_SOCCER_PLAY={
-  label:"Luna Soccer · resultados y estadísticas",
-  url:"https://play.google.com/store/apps/details?id=com.lunasoccer.score",
-} as const;
-
-/** Búsqueda, NO una ficha de app identificada o avalada. */
-export function playStoreSearch(name:string):string {
-  return "https://play.google.com/store/search?q="+encodeURIComponent(name)+"&c=apps";
-}

@@ -34,7 +34,35 @@ def test_verified_publisher_and_disabled_ad_placements():
     assert seller == f"google.com, pub-{publisher}, DIRECT, f08c47fec0942fa0\n"
     assert 'if (verifiedLoader) return Promise.resolve();' in ads
 
-    for name in ("deploy/railway/nginx.conf.template", "deploy/nginx/nginx.conf", "frontend/public/_headers"):
-        csp = (ROOT / name).read_text()
-        assert "script-src" in csp
-        assert "https://pagead2.googlesyndication.com; style-src" in csp
+    # Cloudflare workers.dev is a preview host that is not monetized: it keeps
+    # its static allowlist CSP. The production nginx layers must use the strict
+    # nonce CSP that AdSense supports (support.google.com/adsense/answer/16283098).
+    csp = (ROOT / "frontend/public/_headers").read_text()
+    assert "https://pagead2.googlesyndication.com; style-src" in csp
+
+
+def test_production_csp_is_adsense_compatible_strict_nonce_policy():
+    for name in ("deploy/railway/nginx.conf.template", "deploy/nginx/nginx.conf"):
+        config = (ROOT / name).read_text()
+        policy = next(line for line in config.splitlines() if "script-src" in line)
+        script_src = policy.split("script-src", 1)[1].split(";", 1)[0]
+        # Google's recommended strict CSP for AdSense.
+        for token in ("'nonce-$request_id'", "'strict-dynamic'", "'unsafe-inline'",
+                      "'unsafe-eval'", "https:", "http:"):
+            assert token in script_src, (name, token)
+        assert "object-src 'none'" in policy
+        # Ads render in iframes and load images/beacons from rotating Google hosts.
+        for directive in ("img-src", "frame-src", "connect-src", "style-src"):
+            value = policy.split(directive, 1)[1].split(";", 1)[0]
+            assert "https:" in value, (name, directive)
+        assert "style-src 'self' 'unsafe-inline'" in policy
+        # The nonce is injected into every script tag of each HTML response.
+        assert "sub_filter_once off;" in config
+        assert "sub_filter '<script' '<script nonce=\"$request_id\"';" in config
+        # A per-response nonce must never be reused through 304 revalidation.
+        assert config.count("etag off;") >= 2
+        assert config.count("if_modified_since off;") >= 2
+        # envsubst on Railway must leave $request_id untouched.
+        if name.endswith(".template"):
+            start = (ROOT / "deploy/railway/start-nginx.sh").read_text()
+            assert "envsubst '${PORT} ${API_HOST} ${API_PORT} ${NGINX_RESOLVER}'" in start
