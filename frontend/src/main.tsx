@@ -529,18 +529,23 @@ const matchesClub = (name: string, aliases: string[][]) =>
   aliases.some(group => group.includes(name));
 function focusPriority(m: Match): number {
   const league = normalizeForFocus(m.league.name);
+  // Los nombres genéricos se repiten en otros países ("Premier League" de
+  // Jamaica, "CAF Champions League", "Bundesliga" de Austria): el respaldo por
+  // nombre exige también el país o el organizador correcto.
+  const country = normalizeForFocus(m.league.country || "");
   let score = TOP_LEAGUES[m.league_id] ?? (
-    /champions league/.test(league) ? 1420 :
+    /^uefa champions league/.test(league) ? 1420 :
     /libertadores/.test(league) ? 1650 :
     /liga profesional argentina|primera division.*argentina/.test(league) ? 1620 :
-    /copa argentina/.test(league) ? 1560 :
-    /premier league/.test(league) ? 1380 :
-    /la liga|laliga/.test(league) ? 1370 :
-    /serie a|bundesliga/.test(league) ? 1200 :
-    /ligue 1/.test(league) ? 1170 :
+    /copa argentina/.test(league) && country === "argentina" ? 1560 :
+    /premier league/.test(league) && country === "england" ? 1380 :
+    /la liga|laliga/.test(league) && country === "spain" ? 1370 :
+    (/serie a/.test(league) && country === "italy") ||
+      (/bundesliga/.test(league) && country === "germany") ? 1200 :
+    /ligue 1/.test(league) && country === "france" ? 1170 :
     /sudamericana/.test(league) ? 1580 :
-    /europa league/.test(league) ? 1220 :
-    /world cup|copa america|euro championship/.test(league) ? 1270 :
+    /^uefa europa league/.test(league) ? 1220 :
+    /world cup|copa america|euro championship/.test(league) && country === "world" ? 1270 :
     70
   );
   // Dar peso real a los clubes grandes sin convertir un encuentro menor

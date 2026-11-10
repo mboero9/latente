@@ -38,3 +38,13 @@ test("Boca/River current fixtures are eligible during provider NS lag without fa
   assert.match(main,/focusPriority\(marqueeNearNow\)>focusPriority\(strongestLive\)/);
   assert.match(main,/pendingUpdate \? "Datos pendientes" : "Próximamente"/);
 });
+
+test("En foco name fallback requires the right country for generic league names",()=>{
+  const block=main.split("function focusPriority(m: Match): number {",2)[1].split("// Dar peso real",1)[0];
+  assert.match(block,/const country = normalizeForFocus\(m\.league\.country \|\| ""\);/);
+  assert.match(block,/\/premier league\/\.test\(league\) && country === "england"/);
+  assert.match(block,/\/\^uefa champions league\/\.test\(league\)/);
+  assert.match(block,/\/bundesliga\/\.test\(league\) && country === "germany"/);
+  assert.match(block,/\/ligue 1\/\.test\(league\) && country === "france"/);
+  assert.doesNotMatch(block,/\/premier league\/\.test\(league\) \? 1380/);
+});
