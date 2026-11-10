@@ -17,10 +17,11 @@ test("Home renders a mobile-only En foco before the matchday heading",()=>{
 
 test("Desktop keeps the existing En foco sidebar, unchanged",()=>{
   assert.match(main,/<aside class=\{"right-column" \+ \(!league \? " home-right-column" : ""\)\}/);
-  assert.match(main,/\{spotlight && <Focus match=\{spotlight\} tz=\{tz\} incidents=\{incidentsByFixture\.get\(spotlight\.id\)\} \/>\}/);
+  assert.match(main,/\{league\?\.id !== 253 && spotlight && <Focus match=\{spotlight\} tz=\{tz\} incidents=\{incidentsByFixture\.get\(spotlight\.id\)\} \/>\}/);
   assert.match(css,/\.home-content-columns \.mobile-home-focus \{ display: none; \}/);
   const mobile=css.split("/* Mobile-only promotion of the original En foco card.",2)[1];
   assert.match(mobile,/@media \(max-width: 800px\)/);
   assert.match(mobile,/\.home-content-columns \.home-right-column > \.focus-card\s*\{\s*display: none;/);
   assert.doesNotMatch(mobile,/@media \(min-width:/);
 });
+

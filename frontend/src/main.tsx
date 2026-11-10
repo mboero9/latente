@@ -74,6 +74,7 @@ const PromediosPage = lazy(() => import("./argentina-promedios").then(m => ({ de
 const ArgentinaAlltime = lazy(() => import("./reference-sports").then(m => ({ default: m.ArgentinaAlltime })));
 const FootballAnalytics = lazy(() => import("./football-analytics").then(m => ({ default: m.FootballAnalytics })));
 const F1Champions = lazy(() => import("./f1-champions").then(m => ({ default: m.F1Champions })));
+const ColapintoPanel = lazy(() => import("./f1-colapinto").then(m => ({ default: m.ColapintoPanel })));
 const FootballLeagueDashboard = lazy(() => import("./football-league-dashboard")
   .then(m => ({ default: m.FootballLeagueDashboard })));
 const CombatSportsPanel = lazy(() => import("./combat-sports").then(m => ({ default: m.CombatSportsPanel })));
@@ -989,6 +990,7 @@ function FixturesView({
           </a>}
           {!league && <F1LiveTiming compact/>}
           {!league && <Suspense fallback={null}><F1Champions compact/></Suspense>}
+          {!league && <Suspense fallback={null}><ColapintoPanel/></Suspense>}
           {!league && <Suspense fallback={null}><CombatSportsPanel compact/></Suspense>}
           {!league && (
             <div class="home-historics" aria-label="Tablas históricas del fútbol">
