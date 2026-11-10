@@ -1,4 +1,5 @@
 import "./style.css";
+import "./focus-card.css";
 import { MobileHomeShortcuts } from "./mobile-home-shortcuts";
 import { MlsMessiFeature } from "./mls-messi-feature";
 import { uiLocale } from "./ui-locale";
@@ -136,6 +137,7 @@ const countryFlags: Record<string, string> = {
   Sudamérica: "SA",
 };
 const countryNames: Record<string, string> = {
+  "El-Salvador": "El Salvador",
   England: "Inglaterra",
   Spain: "España",
   Italy: "Italia",
@@ -625,21 +627,29 @@ function selectSpotlight(liveMatches: Match[], upcoming: Match[] = []): Match | 
 
 function Focus({ match: m, tz, incidents }: { match: Match; tz: string; incidents?: LiveIncidentSnapshot }) {
   const shootout = verifiedShootout(m);
+  const active = LIVE.has(m.status);
   const pendingUpdate = ["NS", "TBD"].includes(m.status) &&
     Date.now() >= new Date(m.kickoff).getTime() + 5 * 60000;
   return (
-    <article class="focus-card">
+    <article class="focus-card" data-live={active ? "true" : "false"} aria-label={`En foco: ${m.home.name} contra ${m.away.name}`}>
       <div class="focus-label">
         <span>EN FOCO</span>
         <span class="live-pill">{LIVE.has(m.status) ? "En juego" : pendingUpdate ? "Datos pendientes" : "Próximamente"}</span>
       </div>
-      <p data-no-translate>{m.league.name}</p>
+      <a class="focus-competition" href={link(`/league/${m.league.id}`)}>
+        <LeagueLogo league={m.league} />
+        <span class="focus-competition-copy">
+          <strong data-no-translate>{argentinaLeagueName(m.league)}</strong>
+          <span>{cn(m.league.country) || "Competencia internacional"}</span>
+        </span>
+        <svg class="focus-competition-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+      </a>
       <div class="focus-score">
         <div>
           <Badge team={m.home} large />
           <strong data-no-translate>{m.home.name}</strong>
         </div>
-        <a href={link(`/match/${m.id}`)}>
+        <a href={link(`/match/${m.id}`)} aria-label={`Ver partido: ${m.home.name} ${number(m.home_goals)} a ${number(m.away_goals)} ${m.away.name}`}>
           {number(m.home_goals)}
           <span>:</span>
           {number(m.away_goals)}
@@ -650,10 +660,10 @@ function Focus({ match: m, tz, incidents }: { match: Match; tz: string; incident
         </div>
       </div>
       {shootout && <p class="focus-penalties">Tanda de penales · {shootout.home}–{shootout.away}</p>}
-      {LIVE.has(m.status) && <LiveIncidentStrip match={m} snapshot={incidents} compact />}
+      {active && <LiveIncidentStrip match={m} snapshot={incidents} compact />}
       <div class="focus-footer">
-        <span>{LIVE.has(m.status) ? (labels[m.status] || `${m.elapsed ?? "—"} minutos`) : pendingUpdate ? `Inicio previsto ${hour(m.kickoff, tz)} · aguardando actualización` : `Comienza ${shortDate(m.kickoff, tz)} · ${hour(m.kickoff, tz)}`}</span>
-        <a href={link(`/match/${m.id}`)}>Ver partido</a>
+        <span>{active ? (labels[m.status] || `${m.elapsed ?? "—"} minutos`) : pendingUpdate ? `Inicio previsto ${hour(m.kickoff, tz)} · aguardando actualización` : `Comienza ${shortDate(m.kickoff, tz)} · ${hour(m.kickoff, tz)}`}</span>
+        <a href={link(`/match/${m.id}`)}>Ver partido <span aria-hidden="true">→</span></a>
       </div>
     </article>
   );
