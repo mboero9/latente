@@ -1,0 +1,538 @@
+{
+  "data": {
+    "version": 1,
+    "season": 2026,
+    "updated_at": "2026-11-10T13:25:37.083Z",
+    "through": "2026-11-08",
+    "standings": {
+      "gasly": {
+        "position": 10,
+        "points": 42,
+        "team": "Alpine"
+      },
+      "colapinto": {
+        "position": 12,
+        "points": 27,
+        "team": "Alpine"
+      }
+    },
+    "season_sources": {
+      "colapinto": "https://www.formula1.com/en/results/2026/drivers/FRACOL01/franco-colapinto",
+      "gasly": "https://www.formula1.com/en/results/2026/drivers/PIEGAS01/pierre-gasly"
+    },
+    "standings_source": "https://www.formula1.com/en/results/2026/drivers",
+    "races": [
+      {
+        "id": "1279",
+        "name": "Australia",
+        "code": "AUS",
+        "date": "2026-03-08",
+        "source": "https://www.formula1.com/en/results/2026/races/1279/australia/race-result",
+        "colapinto": {
+          "position": 14,
+          "status": "FIN",
+          "points": 0,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        },
+        "gasly": {
+          "position": 10,
+          "status": "FIN",
+          "points": 1,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        }
+      },
+      {
+        "id": "1280",
+        "name": "China",
+        "code": "CHI",
+        "date": "2026-03-15",
+        "source": "https://www.formula1.com/en/results/2026/races/1280/china/race-result",
+        "colapinto": {
+          "position": 10,
+          "status": "FIN",
+          "points": 1,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        },
+        "gasly": {
+          "position": 6,
+          "status": "FIN",
+          "points": 8,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        }
+      },
+      {
+        "id": "1281",
+        "name": "Japón",
+        "code": "JAP",
+        "date": "2026-03-29",
+        "source": "https://www.formula1.com/en/results/2026/races/1281/japan/race-result",
+        "colapinto": {
+          "position": 16,
+          "status": "FIN",
+          "points": 0,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        },
+        "gasly": {
+          "position": 7,
+          "status": "FIN",
+          "points": 6,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        }
+      },
+      {
+        "id": "1284",
+        "name": "Miami",
+        "code": "MIA",
+        "date": "2026-05-03",
+        "source": "https://www.formula1.com/en/results/2026/races/1284/miami/race-result",
+        "colapinto": {
+          "position": 7,
+          "status": "FIN",
+          "points": 6,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        },
+        "gasly": {
+          "position": null,
+          "status": "DNF",
+          "points": 1,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        }
+      },
+      {
+        "id": "1285",
+        "name": "Canadá",
+        "code": "CAN",
+        "date": "2026-05-24",
+        "source": "https://www.formula1.com/en/results/2026/races/1285/canada/race-result",
+        "colapinto": {
+          "position": 6,
+          "status": "FIN",
+          "points": 8,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        },
+        "gasly": {
+          "position": 8,
+          "status": "FIN",
+          "points": 4,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        }
+      },
+      {
+        "id": "1286",
+        "name": "Mónaco",
+        "code": "MON",
+        "date": "2026-06-07",
+        "source": "https://www.formula1.com/en/results/2026/races/1286/monaco/race-result",
+        "colapinto": {
+          "position": 14,
+          "status": "FIN",
+          "points": 0,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        },
+        "gasly": {
+          "position": 7,
+          "status": "FIN",
+          "points": 6,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        }
+      },
+      {
+        "id": "1287",
+        "name": "Barcelona",
+        "code": "BAR",
+        "date": "2026-06-14",
+        "source": "https://www.formula1.com/en/results/2026/races/1287/barcelona-catalunya/race-result",
+        "colapinto": {
+          "position": 10,
+          "status": "FIN",
+          "points": 1,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        },
+        "gasly": {
+          "position": 7,
+          "status": "FIN",
+          "points": 6,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        }
+      },
+      {
+        "id": "1288",
+        "name": "Austria",
+        "code": "AUS",
+        "date": "2026-06-28",
+        "source": "https://www.formula1.com/en/results/2026/races/1288/austria/race-result",
+        "colapinto": {
+          "position": 15,
+          "status": "FIN",
+          "points": 0,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        },
+        "gasly": {
+          "position": 13,
+          "status": "FIN",
+          "points": 0,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        }
+      },
+      {
+        "id": "1289",
+        "name": "Gran Bretaña",
+        "code": "GBR",
+        "date": "2026-07-05",
+        "source": "https://www.formula1.com/en/results/2026/races/1289/great-britain/race-result",
+        "colapinto": {
+          "position": 9,
+          "status": "FIN",
+          "points": 2,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        },
+        "gasly": {
+          "position": 10,
+          "status": "FIN",
+          "points": 1,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        }
+      },
+      {
+        "id": "1290",
+        "name": "Bélgica",
+        "code": "BEL",
+        "date": "2026-07-19",
+        "source": "https://www.formula1.com/en/results/2026/races/1290/belgium/race-result",
+        "colapinto": {
+          "position": 10,
+          "status": "FIN",
+          "points": 1,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        },
+        "gasly": {
+          "position": 11,
+          "status": "FIN",
+          "points": 0,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        }
+      },
+      {
+        "id": "1291",
+        "name": "Hungría",
+        "code": "HUN",
+        "date": "2026-07-26",
+        "source": "https://www.formula1.com/en/results/2026/races/1291/hungary/race-result",
+        "colapinto": {
+          "position": 15,
+          "status": "FIN",
+          "points": 0,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        },
+        "gasly": {
+          "position": 12,
+          "status": "FIN",
+          "points": 0,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        }
+      },
+      {
+        "id": "1292",
+        "name": "Países Bajos",
+        "code": "NET",
+        "date": "2026-08-23",
+        "source": "https://www.formula1.com/en/results/2026/races/1292/netherlands/race-result",
+        "colapinto": {
+          "position": 14,
+          "status": "FIN",
+          "points": 0,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        },
+        "gasly": {
+          "position": 10,
+          "status": "FIN",
+          "points": 2,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        }
+      },
+      {
+        "id": "1293",
+        "name": "Italia",
+        "code": "ITA",
+        "date": "2026-09-06",
+        "source": "https://www.formula1.com/en/results/2026/races/1293/italy/race-result",
+        "colapinto": {
+          "position": 9,
+          "status": "FIN",
+          "points": 2,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        },
+        "gasly": {
+          "position": 7,
+          "status": "FIN",
+          "points": 6,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        }
+      },
+      {
+        "id": "1294",
+        "name": "España",
+        "code": "ESP",
+        "date": "2026-09-13",
+        "source": "https://www.formula1.com/en/results/2026/races/1294/spain/race-result",
+        "colapinto": {
+          "position": 7,
+          "status": "FIN",
+          "points": 6,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        },
+        "gasly": {
+          "position": 12,
+          "status": "FIN",
+          "points": 0,
+          "team": "Alpine",
+          "laps": null,
+          "time": null,
+          "fastest_lap": null
+        }
+      },
+      {
+        "id": "1295",
+        "name": "Azerbaiyán",
+        "code": "AZE",
+        "date": "2026-09-26",
+        "source": "https://www.formula1.com/en/results/2026/races/1295/azerbaijan/race-result",
+        "colapinto": {
+          "position": null,
+          "status": "DNF",
+          "points": 0,
+          "team": "Alpine",
+          "laps": 36,
+          "time": "DNF",
+          "fastest_lap": "1:48.484"
+        },
+        "gasly": {
+          "position": null,
+          "status": "DNF",
+          "points": 0,
+          "team": "Alpine",
+          "laps": 35,
+          "time": "DNF",
+          "fastest_lap": "1:47.822"
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1295/azerbaijan/fastest-laps"
+      },
+      {
+        "id": "1308",
+        "name": "Bahréin",
+        "code": "BHR",
+        "date": "2026-10-04",
+        "source": "https://www.formula1.com/en/results/2026/races/1308/bahrain/race-result",
+        "colapinto": {
+          "position": 13,
+          "status": "FIN",
+          "points": 0,
+          "team": "Alpine",
+          "laps": 55,
+          "time": "+18.997s",
+          "fastest_lap": "1:40.988"
+        },
+        "gasly": {
+          "position": 16,
+          "status": "FIN",
+          "points": 0,
+          "team": "Alpine",
+          "laps": 55,
+          "time": "+23.315s",
+          "fastest_lap": "1:41.514"
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1308/bahrain/fastest-laps"
+      },
+      {
+        "id": "1296",
+        "name": "Singapur",
+        "code": "SIN",
+        "date": "2026-10-11",
+        "source": "https://www.formula1.com/en/results/2026/races/1296/singapore/race-result",
+        "colapinto": {
+          "position": null,
+          "status": "DNF",
+          "points": 0,
+          "team": "Alpine",
+          "laps": 29,
+          "time": "DNF",
+          "fastest_lap": "1:39.265"
+        },
+        "gasly": {
+          "position": 11,
+          "status": "FIN",
+          "points": 0,
+          "team": "Alpine",
+          "laps": 61,
+          "time": "+1 lap",
+          "fastest_lap": "1:37.390"
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1296/singapore/fastest-laps"
+      },
+      {
+        "id": "1297",
+        "name": "Estados Unidos",
+        "code": "USA",
+        "date": "2026-10-25",
+        "source": "https://www.formula1.com/en/results/2026/races/1297/united-states/race-result",
+        "colapinto": {
+          "position": null,
+          "status": "DNF",
+          "points": 0,
+          "team": "Alpine",
+          "laps": 35,
+          "time": "DNF",
+          "fastest_lap": "1:41.087"
+        },
+        "gasly": {
+          "position": 10,
+          "status": "FIN",
+          "points": 1,
+          "team": "Alpine",
+          "laps": 56,
+          "time": "+87.516s",
+          "fastest_lap": "1:40.193"
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1297/united-states/fastest-laps"
+      },
+      {
+        "id": "1298",
+        "name": "México",
+        "code": "MEX",
+        "date": "2026-11-01",
+        "source": "https://www.formula1.com/en/results/2026/races/1298/mexico/race-result",
+        "colapinto": {
+          "position": 15,
+          "status": "FIN",
+          "points": 0,
+          "team": "Alpine",
+          "laps": 71,
+          "time": "+30.204s",
+          "fastest_lap": "1:20.750"
+        },
+        "gasly": {
+          "position": 17,
+          "status": "FIN",
+          "points": 0,
+          "team": "Alpine",
+          "laps": 71,
+          "time": "+51.483s",
+          "fastest_lap": "1:20.754"
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1298/mexico/fastest-laps"
+      },
+      {
+        "id": "1299",
+        "name": "Brasil",
+        "code": "BRA",
+        "date": "2026-11-08",
+        "source": "https://www.formula1.com/en/results/2026/races/1299/brazil/race-result",
+        "colapinto": {
+          "position": 13,
+          "status": "FIN",
+          "points": 0,
+          "team": "Alpine",
+          "laps": 70,
+          "time": "+1 lap",
+          "fastest_lap": "1:13.710"
+        },
+        "gasly": {
+          "position": 14,
+          "status": "FIN",
+          "points": 0,
+          "team": "Alpine",
+          "laps": 70,
+          "time": "+1 lap",
+          "fastest_lap": "1:14.462"
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1299/brazil/fastest-laps"
+      }
+    ]
+  },
+  "meta": {
+    "mode": "archive",
+    "source": "Formula 1 · resultados oficiales",
+    "fetched_at": "2026-11-10T13:25:37.083Z"
+  }
+}

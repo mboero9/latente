@@ -10,7 +10,7 @@ test("mobile homepage swaps the ordinary watch link for an F1 race board, not de
   const focus=main.indexOf('class="mobile-home-focus"');
   const race=main.indexOf('<F1RaceMobileSpotlight/>');
   const ordinary=main.indexOf('class="watch-home-cta watch-home-cta-desktop"');
-  assert.ok(race>=0 && focus>race && ordinary>focus);
+  assert.ok(focus>=0 && race>focus && ordinary>race);
   assert.match(main, /!league && <div class="f1-mobile-race-host">/);
   assert.match(css, /max-width:800px/);
   assert.match(css, /\.watch-home-cta-desktop \{display:none!important;/);
@@ -34,3 +34,4 @@ test("race board checks verified race timing and automatically restores the TV l
   assert.match(component, /<F1TeamLogo name=\{row.team\|\|""\}\/>/);
   assert.doesNotMatch(component, /mockData|Math\.random\(\).*rank|faker/i);
 });
+

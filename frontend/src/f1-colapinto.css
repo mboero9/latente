@@ -1,0 +1,63 @@
+.colapinto-panel{padding:0!important;min-width:0;overflow:hidden;border:1px solid #b6dcf1;border-radius:15px!important;box-shadow:0 8px 22px #09456512;color:var(--text,#102c46);background:var(--surface,#fff)}
+.colapinto-hero{padding:17px 18px 19px;background:linear-gradient(125deg,#052740,#084e70);border-top:3px solid #00a6e8;color:#fff;position:relative}
+.colapinto-hero:after{content:"";position:absolute;right:0;bottom:0;width:42%;height:3px;background:#f29bc4}
+.colapinto-hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.colapinto-kicker{font-size:.61rem;font-weight:850;letter-spacing:.13em;line-height:1.5;color:#9edff5}
+.colapinto-team{display:flex;align-items:center;justify-content:center;flex:none;width:92px;height:45px;background:#05283f;border:1px solid #58bde34a;border-radius:8px;padding:5px 8px;box-shadow:0 3px 0 #020f2240}
+.colapinto-team .f1-team-logo{width:69px;height:34px;flex:0 0 69px;background:none;border:0;box-shadow:none}
+.colapinto-team .f1-team-logo img{max-width:none!important;max-height:none!important;width:69px!important;height:34px!important;object-fit:contain}
+.colapinto-identity{display:flex;align-items:center;gap:16px}
+.colapinto-identity .f1-driver-photo{flex:none;width:92px;height:112px;border-radius:9px;border:1px solid #54bfec5c;background:linear-gradient(140deg,#09608a,#093450);box-shadow:0 5px 12px #0002;overflow:hidden}
+.colapinto-identity .f1-driver-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.colapinto-number{font-size:.67rem;font-weight:850;color:#82dafc;letter-spacing:.1em}
+.colapinto-panel .colapinto-identity h2{font-size:1.75rem!important;line-height:1.05;margin:6px 0 8px;color:#fff!important;letter-spacing:-.04em}
+.colapinto-origin{font-size:.71rem;color:#d8edf6;line-height:1.5}
+.colapinto-body{padding:15px;min-width:0}
+.colapinto-bio{display:grid;grid-template-columns:1fr 1fr;gap:11px 16px;margin:0 0 18px}
+.colapinto-bio dt,.colapinto-driver-result dt{font-size:.64rem;color:var(--muted,#526b81);line-height:1.45}
+.colapinto-bio dd{margin:2px 0 0;font-size:.77rem;font-weight:750}
+.colapinto-section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.colapinto-section-heading h3{margin:0;font-size:.91rem}
+.colapinto-section-heading>span{font-size:.64rem;color:var(--muted,#526b81)}
+.colapinto-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.colapinto-stats>div{background:var(--bg,#edf7fc);border:1px solid var(--line,#d4e6f2);border-radius:8px;padding:10px 3px;text-align:center}
+.colapinto-stats strong{display:block;font-size:1.25rem;line-height:1.2;color:#0879ab;font-variant-numeric:tabular-nums}
+.colapinto-stats span{display:block;font-size:.57rem;line-height:1.35;margin-top:4px}
+.colapinto-compare-heading{margin-top:21px;padding-top:16px;border-top:1px solid var(--line,#d4e6f2)}
+.colapinto-legend{display:flex;gap:20px;font-size:.7rem;font-weight:750;margin-bottom:10px}
+.colapinto-legend>span{display:flex;align-items:center;gap:6px}
+.colapinto-legend i{width:9px;height:9px;display:inline-block}
+.colapinto-key-col{background:#007fae;border-radius:50%}.colapinto-key-gas{background:#c44287}
+.colapinto-duel{font-size:.66rem;display:flex;flex-direction:column;gap:5px;color:var(--muted,#526b81);padding:10px;background:var(--bg,#edf7fc);border-radius:7px}
+.colapinto-duel b{color:var(--text,#102c46);font-variant-numeric:tabular-nums;margin-right:5px}
+.colapinto-chart-heading{font-size:.76rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;margin:17px 0 10px}
+.colapinto-chart-heading span{font-size:.62rem;font-weight:500;color:var(--muted,#526b81)}
+.colapinto-chart{display:block;width:100%;height:auto;overflow:visible}
+.colapinto-chart text{font:10px system-ui,sans-serif;fill:var(--muted,#526b81)}
+.colapinto-grid{stroke:var(--line,#d9e9f2);stroke-width:1;stroke-dasharray:3 4}
+.colapinto-series line{stroke-width:2;fill:none}.colapinto-series-colapinto{stroke:#007fae;fill:#007fae}.colapinto-series-gasly{stroke:#c44287;fill:#c44287}
+.colapinto-series .colapinto-missing{font-size:8px;stroke:none;fill:currentColor}.colapinto-series-colapinto{color:#007fae}.colapinto-series-gasly{color:#c44287}
+.colapinto-laps-chart text{font-size:9px}.colapinto-zero{stroke:var(--muted,#91a8bb);stroke-width:1}
+.colapinto-lap-col{fill:#007fae}.colapinto-lap-gas{fill:#c44287}
+.colapinto-panel .colapinto-note{font-size:.63rem;line-height:1.6;color:var(--muted,#526b81);margin:9px 0 0}
+.colapinto-race-picker{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.74rem;font-weight:750;margin:18px 0 10px}
+.colapinto-race-picker select{min-width:0;max-width:72%;padding:8px 10px;border:1px solid var(--line,#c9ddea);border-radius:7px;background:var(--surface,#fff);color:inherit;font:inherit;font-size:.69rem}
+.colapinto-race-detail{border:1px solid var(--line,#d4e6f2);border-radius:9px;padding:12px;min-width:0}
+.colapinto-detail-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.8rem;margin-bottom:12px}
+.colapinto-detail-heading>span{font-size:.65rem;color:var(--muted,#526b81)}
+.colapinto-driver-results{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.colapinto-driver-result{border-top:3px solid #007fae;padding-top:8px;min-width:0}.colapinto-result-gasly{border-color:#c44287}
+.colapinto-driver-result h4{margin:0 0 6px;font-size:.69rem}.colapinto-finish{font-size:1.12rem;line-height:1.3}
+.colapinto-driver-result dl{display:grid;gap:8px;margin:10px 0 0}.colapinto-driver-result dd{margin:2px 0 0;font-size:.77rem;font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.colapinto-source-links{display:flex;gap:8px 14px;flex-wrap:wrap;font-size:.63rem;margin-top:10px}.colapinto-source-links a{color:var(--green,#0878a7)}
+.colapinto-season{border-block:1px solid var(--line,#d4e6f2);margin-top:16px;padding:12px 0}
+.colapinto-season summary{cursor:pointer;font-size:.73rem;font-weight:750;line-height:1.5}
+.colapinto-table-wrap{overflow-x:auto;max-width:100%;margin-top:10px}.colapinto-season table{font-size:.65rem;width:100%;border-collapse:collapse;min-width:290px}
+.colapinto-season caption{font-size:.62rem;text-align:left;color:var(--muted,#526b81);padding:6px 0 9px}
+.colapinto-season th,.colapinto-season td{padding:7px 4px;border-bottom:1px solid var(--line,#d4e6f2);text-align:left}.colapinto-season a{color:inherit}
+.colapinto-panel .colapinto-updated{font-size:.64rem;line-height:1.6;color:var(--muted,#526b81);margin:13px 0 0}
+.colapinto-footer-link{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;margin-top:15px;font-size:.74rem;font-weight:750;text-decoration:none;background:var(--bg,#edf7fc);border-radius:8px;color:var(--green,#0878a7)}
+.colapinto-loading{padding:15px 0;font-size:.76rem}.colapinto-loading button{margin-left:10px}
+.colapinto-panel :is(a,select,summary,button):focus-visible{outline:3px solid #009edb;outline-offset:3px}
+:root[data-theme="dark"] .colapinto-stats strong{color:#78d8ff}
+@media(max-width:420px){.colapinto-hero{padding:13px}.colapinto-body{padding:12px}.colapinto-identity{gap:12px}.colapinto-identity .f1-driver-photo{width:80px;height:100px}.colapinto-panel .colapinto-identity h2{font-size:1.6rem!important}.colapinto-kicker{font-size:.55rem}.colapinto-team{width:73px}.colapinto-stats span{font-size:.55rem}.colapinto-driver-results{gap:8px}.colapinto-race-detail{padding:10px}}

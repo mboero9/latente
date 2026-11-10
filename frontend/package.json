@@ -12,7 +12,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "prebuild": "node scripts/cache-sports-logos.mjs"
+    "prebuild": "node scripts/cache-sports-logos.mjs && node scripts/refresh-colapinto.mjs"
   },
   "dependencies": {
     "preact": "11.0.0"
