@@ -1,7 +1,9 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {playStoreForOperator,playStoreSearch,LUNA_SOCCER_PLAY} from "../src/watch-play-store.ts";
+import {existsSync} from "node:fs";
+import * as store from "../src/watch-play-store.ts";
+const {playStoreForOperator}=store;
 
 const source=filename=>readFileSync(new URL("../src/"+filename,import.meta.url),"utf8");
 
@@ -22,14 +24,13 @@ test("only verified official operators get direct Play Store links",()=>{
   assert.equal(playStoreForOperator("Servicio desconocido","https://example.com/"),null);
 });
 
-test("third party store searches are clearly distinct from a direct app listing",()=>{
-  assert.match(LUNA_SOCCER_PLAY.url,/id=com\.lunasoccer\.score/);
-  assert.match(playStoreSearch("Bix Plus"),/store\/search\?q=Bix%20Plus&c=apps/);
-  assert.doesNotMatch(playStoreSearch("Magis TV"),/apps\/details\?id=/);
-  const info=source("watch-unverified.tsx");
-  assert.match(info,/watch-brands/);
-  assert.match(info,/IDENTIDAD NO VALIDADA/);
-  assert.match(info,/playStoreSearch\(item.playSearch\)/);
+test("no store search links or logos for unofficial streaming apps (AdSense copyright policy)",()=>{
+  assert.equal(store.playStoreSearch,undefined);
+  assert.equal(store.LUNA_SOCCER_PLAY,undefined);
+  assert.equal(existsSync(new URL("../src/watch-unverified.tsx",import.meta.url)),false);
+  for(const logo of ["magis-tv","xuper-tv","bix-plus"]){
+    assert.equal(existsSync(new URL(`../public/watch-brands/${logo}.svg`,import.meta.url)),false,logo);
+  }
 });
 
 test("both country and match watch screens use 3D official operator cards",()=>{

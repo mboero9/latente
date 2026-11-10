@@ -1,33 +1,30 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
 const file=name=>readFileSync(new URL("../src/"+name,import.meta.url),"utf8");
 const guide=file("watch-guide.tsx");
 const perMatch=file("watch-options.tsx");
-const unverified=file("watch-unverified.tsx");
 const home=file("main.tsx");
 const multisport=file("multisport-home.tsx");
 const priority=file("live-priority-widget.tsx");
 
 test("Country directory has visible, clearly separated official and informational sections",()=>{
   assert.match(guide,/aria-label="Fuentes oficiales"/);
-  assert.match(unverified,/aria-label="Servicios informales y sin derechos verificados"/);
-  assert.match(guide,/<UnverifiedWatchInfo country=\{country\} \/>/);
-  assert.match(perMatch,/<UnverifiedWatchInfo country=\{country\} \/>/);
+  assert.doesNotMatch(guide,/UnverifiedWatchInfo/);
+  assert.doesNotMatch(perMatch,/UnverifiedWatchInfo/);
   assert.match(guide,/Elegí tu país y competencia/);
 });
 
-test("Named informal providers are informational, not outbound streaming or APK links",()=>{
-  for(const provider of ["Magis TV","Xuper TV","Bix Plus","Luna Soccer"]){
-    assert.ok(unverified.includes(provider),provider);
+test("Unofficial IPTV apps are never named, linked or shown with logos",()=>{
+  // Google Publisher Policies: no content that helps users reach infringing streams.
+  const src=new URL("../src/",import.meta.url);
+  for(const name of readdirSync(src)){
+    if(!/\.(tsx?|css)$/.test(name)) continue;
+    const text=file(name);
+    assert.doesNotMatch(text,/Magis TV|Xuper TV|Zuper TV|Bix Plus|watch-brands/i,name);
   }
-  assert.match(unverified,/playStoreSearch\(item.playSearch\)/);
-  assert.match(unverified,/LUNA_SOCCER_PLAY\.url/);
-  assert.doesNotMatch(unverified,/href=\{item\.(?:url|website|streamUrl)/);
-  assert.doesNotMatch(unverified,/\.apk|descargar apk|instalar apk/i);
-  assert.match(unverified,/No se incluyen enlaces a APK/);
-  assert.match(unverified,/REPORTED_BY_COUNTRY\[country\]/);
+  assert.match(perMatch,/Latente no aloja ni enlaza señales no autorizadas/);
 });
 
 test("Home and other sports route Dónde ver through the TV guide with event context",()=>{

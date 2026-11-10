@@ -33,7 +33,9 @@ def test_unknown_html_does_not_return_the_homepage():
     """Phishing/scanner paths must not be disguised as valid HTML documents."""
     for name in ("deploy/nginx/nginx.conf", "deploy/railway/nginx.conf.template"):
         conf=(ROOT/name).read_text(encoding="utf-8")
-        assert "location ~* \\.html$ { try_files $uri =404; }" in conf
+        html_block = conf.split("location ~* \\.html$ {", 1)[1].split("}", 1)[0]
+        assert "try_files $uri =404;" in html_block
+        assert "/index.html" not in html_block
         assert "location = /index.html" in conf
     # The actual index and editorial HTML remain accessible by try_files.
 

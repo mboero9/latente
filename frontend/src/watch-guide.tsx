@@ -1,7 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
 import { useApi } from "./api";
 import { priorityOfficialChannels } from "./official-broadcasters";
-import { UnverifiedWatchInfo } from "./watch-unverified";
 import { WatchPlatformCard } from "./watch-platform-card";
 import "./watch-guide.css";
 
@@ -317,7 +316,6 @@ export function WatchGuide({ initialSport, initialCountry = "AR", fixtureTitle }
     </div> : <p class="coverage-notice">Todavía no hay una fuente oficial verificada para esa combinación. No asignamos DAZN, TyC o Disney+ automáticamente a cada partido.</p>}
     <p class="updated">Primero aparecen las señales documentadas para el país y torneo elegidos; luego, las guías oficiales de la competición. Los derechos pueden cambiar por fecha, paquete y zona. Un directorio internacional no garantiza transmisión local.</p>
     </section>
-    <UnverifiedWatchInfo country={country} />
     </div>
   </section>;
 }

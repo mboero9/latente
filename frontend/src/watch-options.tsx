@@ -8,7 +8,6 @@ import { useApi } from "./api";
 import { footballBroadcastCategory } from "./official-broadcasters";
 import { WATCH_COUNTRIES, officialViewingForMatch } from "./watch-guide";
 import type { Match } from "./types";
-import { UnverifiedWatchInfo } from "./watch-unverified";
 import { WatchPlatformCard } from "./watch-platform-card";
 
 type Country = (typeof WATCH_COUNTRIES)[number]["code"];
@@ -73,7 +72,6 @@ export function WatchView({ id }: { id:number }) {
           esta liga. No se asigna ninguna plataforma por defecto.</p>}
         <p class="updated">Estas opciones son enlaces a programación y operadores oficiales,
           no a transmisiones directas garantizadas. Latente no aloja ni enlaza señales no autorizadas.</p>
-        <UnverifiedWatchInfo country={country} />
         <a class="back-link" href="#/tv">Ver guía general de transmisiones por país ↗</a>
       </article>}
   </section>;
