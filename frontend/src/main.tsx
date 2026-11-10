@@ -989,8 +989,8 @@ function FixturesView({
             <span class="f1-home-mobile-arrow" aria-hidden="true">↗</span>
           </a>}
           {!league && <F1LiveTiming compact/>}
-          {!league && <Suspense fallback={null}><F1Champions compact/></Suspense>}
           {!league && <Suspense fallback={null}><ColapintoPanel/></Suspense>}
+          {!league && <Suspense fallback={null}><F1Champions compact/></Suspense>}
           {!league && <Suspense fallback={null}><CombatSportsPanel compact/></Suspense>}
           {!league && (
             <div class="home-historics" aria-label="Tablas históricas del fútbol">
