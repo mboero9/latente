@@ -1,11 +1,14 @@
 export type AlpineDriver = "colapinto" | "gasly";
+export type ComparisonDriver = AlpineDriver | "verstappen" | "antonelli" | "hamilton" | "norris";
+export const COMPARISON_DRIVERS:ComparisonDriver[]=["colapinto","gasly","verstappen","antonelli","hamilton","norris"];
+export const DRIVER_NAMES:Record<ComparisonDriver,string>={colapinto:"Colapinto",gasly:"Gasly",verstappen:"Verstappen",antonelli:"Antonelli",hamilton:"Hamilton",norris:"Norris"};
 export type AlpineResult = {
   position: number | null; status: string; points: number; team: string;
   laps: number | null; time: string | null; fastest_lap: string | null;
 };
 export type AlpineRace = {
   id: string; name: string; code: string; date: string; source: string;
-  fastest_laps_source?: string; colapinto: AlpineResult; gasly: AlpineResult | null;
+  fastest_laps_source?: string; comparisons?: Partial<Record<ComparisonDriver,AlpineResult>>; colapinto: AlpineResult; gasly: AlpineResult | null;
 };
 export type ColapintoData = {
   version: number; season: number; updated_at: string; through: string;
@@ -39,4 +42,8 @@ export function ageAt(birth: string, now=new Date()): number {
   const born=new Date(birth+"T12:00:00Z");
   return now.getUTCFullYear()-born.getUTCFullYear()-
     (now.getUTCMonth()<born.getUTCMonth()||(now.getUTCMonth()===born.getUTCMonth()&&now.getUTCDate()<born.getUTCDate())?1:0);
+}
+
+export function comparisonResult(race:AlpineRace, driver:ComparisonDriver):AlpineResult|null {
+  return driver==="colapinto"||driver==="gasly"?race[driver]:race.comparisons?.[driver]||null;
 }

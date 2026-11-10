@@ -61,3 +61,21 @@
 .colapinto-panel :is(a,select,summary,button):focus-visible{outline:3px solid #009edb;outline-offset:3px}
 :root[data-theme="dark"] .colapinto-stats strong{color:#78d8ff}
 @media(max-width:420px){.colapinto-hero{padding:13px}.colapinto-body{padding:12px}.colapinto-identity{gap:12px}.colapinto-identity .f1-driver-photo{width:80px;height:100px}.colapinto-panel .colapinto-identity h2{font-size:1.6rem!important}.colapinto-kicker{font-size:.55rem}.colapinto-team{width:73px}.colapinto-stats span{font-size:.55rem}.colapinto-driver-results{gap:8px}.colapinto-race-detail{padding:10px}}
+
+.colapinto-comparison-link{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0 12px;color:var(--green,#0878a7);font-size:.75rem;font-weight:750;line-height:1.5}
+.colapinto-chart-scroll{max-width:100%;overflow-x:auto}
+.colapinto-driver-options{display:flex;flex-wrap:wrap;gap:8px;border:1px solid var(--line);border-radius:9px;padding:12px;margin:12px 0}
+.colapinto-driver-options legend{font-size:.78rem;font-weight:750;padding:0 5px}
+.colapinto-driver-options label{display:flex;align-items:center;gap:6px;min-height:44px;padding:5px 10px;font-size:.78rem;border:1px solid var(--line);border-radius:7px;cursor:pointer}
+.colapinto-driver-options input{min-height:0;width:17px;height:17px;accent-color:#007fae}
+.colapinto-complete{margin-top:14px}.colapinto-complete .colapinto-chart-scroll .colapinto-chart{max-height:300px}
+.colapinto-series-verstappen{stroke:#4e77e0;fill:#4e77e0;color:#4e77e0}.colapinto-series-antonelli{stroke:#05a68a;fill:#05a68a;color:#05a68a}
+.colapinto-series-hamilton{stroke:#f04b55;fill:#f04b55;color:#f04b55}.colapinto-series-norris{stroke:#de8b16;fill:#de8b16;color:#de8b16}
+.colapinto-full-results h3{font-size:1rem;margin:22px 0 8px}.colapinto-full-results table{width:100%;border-collapse:collapse;font-size:.75rem}
+.colapinto-full-results caption{text-align:left;padding:8px 0;color:var(--muted);font-size:.7rem}
+.colapinto-full-results :is(th,td){padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);min-width:155px}
+.colapinto-full-results :is(th,td)>:is(strong,span,small){display:block;white-space:nowrap;line-height:1.65}
+.colapinto-full-results small{font-size:.65rem;color:var(--muted)}
+@media(max-width:650px){.colapinto-body{padding:12px}.colapinto-chart-heading{margin:12px 0 6px}.colapinto-compare-heading{margin-top:16px;padding-top:12px}.colapinto-duel{padding:8px;gap:3px}.colapinto-legend{margin-bottom:7px}.colapinto-comparison-link{font-size:.72rem}}
+
+.colapinto-option{border-left:4px solid #007fae!important}.colapinto-option-gasly{border-left-color:#c44287!important}.colapinto-option-verstappen{border-left-color:#4e77e0!important}.colapinto-option-antonelli{border-left-color:#05a68a!important}.colapinto-option-hamilton{border-left-color:#f04b55!important}.colapinto-option-norris{border-left-color:#de8b16!important}

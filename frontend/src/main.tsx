@@ -1,4 +1,5 @@
 import "./style.css";
+import { MobileHomeShortcuts } from "./mobile-home-shortcuts";
 import { MlsMessiFeature } from "./mls-messi-feature";
 import { uiLocale } from "./ui-locale";
 import { InstagramChannel, WhatsAppChannel } from "./whatsapp-channel";
@@ -1821,7 +1822,7 @@ function App() {
       <header class="header">
         <div class="header-inner">
           <a href="#/" class="brand" aria-label="Latente, inicio">
-            <img class="latente-full-logo" src="/latente-logo-3d.png" width="210" height="70" alt="Latente" />
+            <span class="latente-logo"><img class="latente-full-logo" src="/latente-logo-3d.png" width="210" height="70" alt="Latente" /></span>
           </a>
           <NavRail activePath={route}>
             {[
@@ -1937,7 +1938,7 @@ function App() {
           <a class="panel-link" href="/partidos-hoy/">{language === "en" ? "Today's fixtures ↗" : language === "pt" ? "Jogos de hoje ↗" : "Partidos de hoy ↗"}</a>
           <a class="panel-link" href="/social/hora/">📰 Noticias y placas deportivas del día ↗</a>
           <div class="sidebar-bottom">
-            <img class="source-logo latente-source-full-logo" src="/latente-logo-3d.png" width="120" height="40" alt="Latente" />
+            <span class="latente-logo"><img class="source-logo latente-source-full-logo" src="/latente-logo-3d.png" width="120" height="40" alt="Latente" /></span>
             <div>
               <strong>© {new Date().getFullYear()} Latente</strong>
               <p>Todos los derechos reservados.</p>
@@ -1945,6 +1946,7 @@ function App() {
           </div>
         </aside>
         <main id="main" tabIndex={-1}>
+          {!view && <MobileHomeShortcuts/>}
           <div class="utility-bar">
             <span>LATENTE.CFD - Clubes, Fútbol y Deportes</span>
             <label class="timezone">
@@ -2095,7 +2097,7 @@ function App() {
           {view !== "bet" && view !== "match" && <AdPlacement placement="bottom" />}
           <footer>
             <a href="#/" class="footer-brand" aria-label="Latente, inicio">
-              <img class="latente-footer-logo" src="/latente-logo-3d.png" width="150" height="50" alt="Latente" loading="lazy"/>
+              <span class="latente-logo"><img class="latente-footer-logo" src="/latente-logo-3d.png" width="150" height="50" alt="Latente" loading="lazy"/></span>
             </a>
             <span>
               © {new Date().getFullYear()} Latente. Todos los derechos reservados.
@@ -2134,3 +2136,4 @@ function App() {
 }
 
 render(<App />, document.getElementById("app")!);
+

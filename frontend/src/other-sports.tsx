@@ -8,6 +8,7 @@ import {SportLeagueDetail} from "./sport-league-detail";
 import { ExtendedChampions, ExtendedSchedule } from "./extended-sports";
 import { WatchGuide } from "./watch-guide";
 import { RugbyCompetitions } from "./rugby-competitions";
+import { ColapintoPanel } from "./f1-colapinto";
 import { ReferenceSportPage } from "./reference-sports";
 import { NBATeamPage } from "./nba-hub";
 import { IndividualSportPage } from "./individual-sports";
@@ -126,6 +127,7 @@ export function SportPage({ slug, section, tz }: { slug: string; section: string
     <CombatSportsPanel initial={slug}/>
   </section>;
   if (slug==="nba" && section.startsWith("team-")) return <NBATeamPage section={section}/>;
+  if (slug === "f1" && section === "estadisticas") return <ColapintoPanel complete/>;
   if (["f1", "nba", "wnba", "mlb", "nhl", "nfl", "cricket"].includes(slug)) return <ReferenceSportPage slug={slug} />;
   return <section class="sport-landing">
     <div class="view-heading"><div><span class="eyebrow">LATENTE · DEPORTES</span>
@@ -331,4 +333,5 @@ export function HistoryPage({ league }: { league: League }) {
     </article>
   </section>;
 }
+
 

@@ -81,3 +81,19 @@ test("shipped snapshot has real source URLs, aligned dates, and no future race",
   }
   assert.equal(new Set(data.races.map(r=>r.id)).size,data.races.length);
 });
+
+test("complete comparison collects all GP timing and identifies additional pilots by surname",async()=>{
+  const extended=raceHTML.replace('</tbody>',[
+    ['1','3','Max Verstappen VER','Red Bull','71','1:20:00.000','25'],
+    ['2','12','Kimi Antonelli ANT','Mercedes','71','+2.000s','18'],
+    ['3','44','Lewis Hamilton HAM','Ferrari','71','+3.000s','15'],
+    ['4','1','Lando Norris NOR','McLaren','71','+4.000s','12'],
+  ].map(row=>`<tr>${row.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')+'</tbody>');
+  const seen=[];
+  const request=async url=>{seen.push(url);return url.endsWith('/drivers')?standingsHTML:url.endsWith('/franco-colapinto')?seasonHTML():url.endsWith('/pierre-gasly')?seasonHTML('gasly'):url.endsWith('/fastest-laps')?lapsHTML:extended;};
+  const data=await collectSnapshot({request,now});
+  assert.equal(data.races[0].comparisons.verstappen.position,1);
+  assert.equal(data.races[0].comparisons.norris.time,'+4.000s');
+  assert.equal(data.races[0].comparisons.norris.fastest_lap,null);
+  for(const race of data.races)assert.ok(seen.includes(race.source));
+});

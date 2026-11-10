@@ -6,7 +6,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const ORIGIN = "https://www.formula1.com";
-const DRIVERS = {colapinto: ["FRACOL01", "franco-colapinto", "43"], gasly: ["PIEGAS01", "pierre-gasly", "10"]};
+const DRIVERS = {colapinto: ["FRACOL01", "franco-colapinto", "43"], gasly: ["PIEGAS01", "pierre-gasly", "10"], verstappen:["MAXVER01","max-verstappen","3"], antonelli:["ANDANT01","kimi-antonelli","12"], hamilton:["LEWHAM01","lewis-hamilton","44"], norris:["LANNOR01","lando-norris","1"]};
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const NAMES = {australia:"Australia",china:"China",japan:"Japón",miami:"Miami",canada:"Canadá",monaco:"Mónaco",
   "barcelona-catalunya":"Barcelona",austria:"Austria","great-britain":"Gran Bretaña",belgium:"Bélgica",
@@ -72,7 +72,7 @@ export function parseDetails(html, kind) {
   for(const cells of tableRows(html)) {
     const row=cells.map(plain);
     for(const [key,[, ,num]]of Object.entries(DRIVERS)) {
-      if(row[1]!==num || !row[2]?.toLowerCase().includes(key))continue;
+      if(!row[2]?.toLowerCase().includes(key) || (["colapinto","gasly"].includes(key)&&row[1]!==num))continue;
       if(kind==="race"&&row.length===7) {
         const rank=position(row[0]);
         out[key]={position:rank,status:rank?"FIN":(["DNF","DNS","DSQ","DQ"].includes(row[5])?row[5]:"NC"),
@@ -103,20 +103,36 @@ export async function collectSnapshot({request=get,now=new Date(),previous=null}
   // Never silently replace a complete season with a partial response.
   if(previous?.season===season&&races.length<previous.races.length)throw Error("Partial season response");
   // Bounded concurrency: two races / four source requests at a time.
-  const recent=races.slice(-6);
+  const recent=races;
   for(let i=0;i<recent.length;i+=2)await Promise.all(recent.slice(i,i+2).map(async race=>{
     const lapURL=race.source.replace(/race-result$/,"fastest-laps");
     const results=await Promise.allSettled([request(race.source),request(lapURL)]);
     if(results[0].status!=="fulfilled")throw Error("Race classification unavailable");
     const detail=parseDetails(results[0].value,"race");
     if(!detail.colapinto||!detail.gasly)throw Error("Incomplete race classification");
-    for(const key of Object.keys(DRIVERS)) {
-      if(race[key]&&detail[key].points!==null)Object.assign(race[key],detail[key]);
+    for(const key of ["colapinto","gasly"]) {
+      if(race[key]&&detail[key]?.points!==null)Object.assign(race[key],detail[key]);
+    }
+    race.comparisons={};
+    for(const key of ["verstappen","antonelli","hamilton","norris"])if(detail[key]) {
+      race.comparisons[key]={...detail[key],team:"",fastest_lap:null};
     }
     if(results[1].status==="fulfilled") {
       const laps=parseDetails(results[1].value,"laps");
-      for(const key of Object.keys(DRIVERS))if(race[key]&&laps[key])Object.assign(race[key],laps[key]);
+      for(const key of Object.keys(DRIVERS)) {
+        const result=race[key]||race.comparisons[key];
+        if(result&&laps[key])Object.assign(result,laps[key]);
+      }
       race.fastest_laps_source=lapURL;
+    } else {
+      // A temporary timing outage must not erase already verified lap times.
+      const prior=previous?.races?.find(r=>r.id===race.id);
+      for(const key of Object.keys(DRIVERS)) {
+        const result=race[key]||race.comparisons[key];
+        const old=prior?.[key]||prior?.comparisons?.[key];
+        if(result&&old?.fastest_lap)result.fastest_lap=old.fastest_lap;
+      }
+      if(prior?.fastest_laps_source)race.fastest_laps_source=prior.fastest_laps_source;
     }
   }));
   return {version:1,season,updated_at:now.toISOString(),through:races.at(-1).date,

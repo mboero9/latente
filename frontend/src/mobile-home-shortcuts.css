@@ -1,0 +1,16 @@
+.mobile-home-shortcuts{display:none}
+@media(max-width:650px){
+.mobile-home-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.mobile-athlete-link{display:flex;align-items:center;gap:8px;min-width:0;min-height:66px;padding:9px 8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 0 #0878a712}
+.mobile-athlete-link>span:nth-child(2){flex:1;min-width:0}
+.mobile-athlete-link strong{display:block;font-size:.78rem;line-height:1.4}
+.mobile-athlete-link small{display:block;font-size:.57rem;line-height:1.5;color:var(--muted)}
+.mobile-athlete-link>span:last-child{font-size:.8rem;color:var(--green)}
+.mobile-athlete-mark{flex:none;width:42px;height:42px;display:grid;place-content:center;border-radius:10px;overflow:hidden}
+.colapinto-43{position:relative;background:linear-gradient(145deg,#074e76,#052338);color:#8be5ff;font:italic 900 1.55rem/1 system-ui;border-bottom:3px solid #f29bc4}
+.colapinto-43 span{position:absolute;right:3px;bottom:1px;font:700 .45rem/1 system-ui;color:#fff}
+.messi-10{background:#b7e2f5;color:#073650;font:bold 1.4rem system-ui}
+.messi-10 img{width:42px;height:42px;object-fit:cover;object-position:50% 15%}
+.mobile-athlete-link:focus-visible{outline:3px solid #009edb;outline-offset:3px}
+}
+@media(max-width:360px){.mobile-athlete-link{gap:6px;padding:8px 6px}.mobile-athlete-mark{width:34px;height:38px}.mobile-athlete-link small{font-size:.53rem}.mobile-athlete-link>span:last-child{display:none}}

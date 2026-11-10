@@ -96,6 +96,7 @@ export function ReferenceSportPage({slug}:{slug:string}) {
     {(isNba||isUS) && <ScoreboardPanel sport={slug} />}
     {["mlb","nhl"].includes(slug) && <USPlayoffBracket sport={slug as "mlb"|"nhl"}
       logos={(data as NBA | undefined)?.rows || []} />}
+    {isF1 && <a class="colapinto-footer-link" href="#/sport/f1/estadisticas">Ver comparación completa en F1 ↗</a>}
     {isF1 && <F1LiveTiming compact={false}/>}
     {isF1 && data?.available && <F1Content data={data as F1} tab={f1Tab} setTab={setF1Tab}/>}
     {isF1 && <F1DriverGallery/>}
@@ -347,4 +348,5 @@ export function ArgentinaAlltime() {
     </>}
   </section>;
 }
+
 

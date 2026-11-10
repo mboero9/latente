@@ -2,9 +2,29 @@
   "data": {
     "version": 1,
     "season": 2026,
-    "updated_at": "2026-11-10T13:25:37.083Z",
+    "updated_at": "2026-11-10T20:33:09.410Z",
     "through": "2026-11-08",
     "standings": {
+      "antonelli": {
+        "position": 1,
+        "points": 390,
+        "team": "Mercedes"
+      },
+      "verstappen": {
+        "position": 2,
+        "points": 279,
+        "team": "Red Bull Racing"
+      },
+      "hamilton": {
+        "position": 4,
+        "points": 261,
+        "team": "Ferrari"
+      },
+      "norris": {
+        "position": 6,
+        "points": 246,
+        "team": "McLaren"
+      },
       "gasly": {
         "position": 10,
         "points": 42,
@@ -18,7 +38,11 @@
     },
     "season_sources": {
       "colapinto": "https://www.formula1.com/en/results/2026/drivers/FRACOL01/franco-colapinto",
-      "gasly": "https://www.formula1.com/en/results/2026/drivers/PIEGAS01/pierre-gasly"
+      "gasly": "https://www.formula1.com/en/results/2026/drivers/PIEGAS01/pierre-gasly",
+      "verstappen": "https://www.formula1.com/en/results/2026/drivers/MAXVER01/max-verstappen",
+      "antonelli": "https://www.formula1.com/en/results/2026/drivers/ANDANT01/kimi-antonelli",
+      "hamilton": "https://www.formula1.com/en/results/2026/drivers/LEWHAM01/lewis-hamilton",
+      "norris": "https://www.formula1.com/en/results/2026/drivers/LANNOR01/lando-norris"
     },
     "standings_source": "https://www.formula1.com/en/results/2026/drivers",
     "races": [
@@ -33,19 +57,58 @@
           "status": "FIN",
           "points": 0,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
+          "laps": 56,
+          "time": "+2 laps",
+          "fastest_lap": "1:22.926"
         },
         "gasly": {
           "position": 10,
           "status": "FIN",
           "points": 1,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
-        }
+          "laps": 57,
+          "time": "+1 lap",
+          "fastest_lap": "1:24.486"
+        },
+        "comparisons": {
+          "verstappen": {
+            "position": 6,
+            "status": "FIN",
+            "laps": 58,
+            "time": "+54.617s",
+            "points": 8,
+            "team": "",
+            "fastest_lap": "1:22.091"
+          },
+          "antonelli": {
+            "position": 2,
+            "status": "FIN",
+            "laps": 58,
+            "time": "+2.974s",
+            "points": 18,
+            "team": "",
+            "fastest_lap": "1:22.417"
+          },
+          "hamilton": {
+            "position": 4,
+            "status": "FIN",
+            "laps": 58,
+            "time": "+16.144s",
+            "points": 12,
+            "team": "",
+            "fastest_lap": "1:22.423"
+          },
+          "norris": {
+            "position": 5,
+            "status": "FIN",
+            "laps": 58,
+            "time": "+51.741s",
+            "points": 10,
+            "team": "",
+            "fastest_lap": "1:22.358"
+          }
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1279/australia/fastest-laps"
       },
       {
         "id": "1280",
@@ -58,19 +121,58 @@
           "status": "FIN",
           "points": 1,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
+          "laps": 55,
+          "time": "+1 lap",
+          "fastest_lap": "1:36.783"
         },
         "gasly": {
           "position": 6,
           "status": "FIN",
           "points": 8,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
-        }
+          "laps": 56,
+          "time": "+59.647s",
+          "fastest_lap": "1:36.505"
+        },
+        "comparisons": {
+          "verstappen": {
+            "position": null,
+            "status": "DNF",
+            "laps": 45,
+            "time": "DNF",
+            "points": 0,
+            "team": "",
+            "fastest_lap": "1:37.046"
+          },
+          "antonelli": {
+            "position": 1,
+            "status": "FIN",
+            "laps": 56,
+            "time": "1:33:15.607",
+            "points": 25,
+            "team": "",
+            "fastest_lap": "1:35.275"
+          },
+          "hamilton": {
+            "position": 3,
+            "status": "FIN",
+            "laps": 56,
+            "time": "+25.267s",
+            "points": 15,
+            "team": "",
+            "fastest_lap": "1:36.092"
+          },
+          "norris": {
+            "position": null,
+            "status": "DNS",
+            "laps": 0,
+            "time": "DNS",
+            "points": 0,
+            "team": "",
+            "fastest_lap": null
+          }
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1280/china/fastest-laps"
       },
       {
         "id": "1281",
@@ -83,19 +185,58 @@
           "status": "FIN",
           "points": 0,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
+          "laps": 53,
+          "time": "+65.773s",
+          "fastest_lap": "1:34.512"
         },
         "gasly": {
           "position": 7,
           "status": "FIN",
           "points": 6,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
-        }
+          "laps": 53,
+          "time": "+32.340s",
+          "fastest_lap": "1:33.691"
+        },
+        "comparisons": {
+          "verstappen": {
+            "position": 8,
+            "status": "FIN",
+            "laps": 53,
+            "time": "+32.677s",
+            "points": 4,
+            "team": "",
+            "fastest_lap": "1:33.552"
+          },
+          "antonelli": {
+            "position": 1,
+            "status": "FIN",
+            "laps": 53,
+            "time": "1:28:03.403",
+            "points": 25,
+            "team": "",
+            "fastest_lap": "1:32.432"
+          },
+          "hamilton": {
+            "position": 6,
+            "status": "FIN",
+            "laps": 53,
+            "time": "+25.037s",
+            "points": 8,
+            "team": "",
+            "fastest_lap": "1:32.777"
+          },
+          "norris": {
+            "position": 5,
+            "status": "FIN",
+            "laps": 53,
+            "time": "+23.479s",
+            "points": 10,
+            "team": "",
+            "fastest_lap": "1:33.208"
+          }
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1281/japan/fastest-laps"
       },
       {
         "id": "1284",
@@ -108,19 +249,58 @@
           "status": "FIN",
           "points": 6,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
+          "laps": 57,
+          "time": "+61.871s",
+          "fastest_lap": "1:33.035"
         },
         "gasly": {
           "position": null,
           "status": "DNF",
-          "points": 1,
+          "points": 0,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
-        }
+          "laps": 4,
+          "time": "DNF",
+          "fastest_lap": "1:34.856"
+        },
+        "comparisons": {
+          "verstappen": {
+            "position": 5,
+            "status": "FIN",
+            "laps": 57,
+            "time": "+48.949s",
+            "points": 10,
+            "team": "",
+            "fastest_lap": "1:33.110"
+          },
+          "antonelli": {
+            "position": 1,
+            "status": "FIN",
+            "laps": 57,
+            "time": "1:33:19.273",
+            "points": 25,
+            "team": "",
+            "fastest_lap": "1:31.968"
+          },
+          "hamilton": {
+            "position": 6,
+            "status": "FIN",
+            "laps": 57,
+            "time": "+53.753s",
+            "points": 8,
+            "team": "",
+            "fastest_lap": "1:32.676"
+          },
+          "norris": {
+            "position": 2,
+            "status": "FIN",
+            "laps": 57,
+            "time": "+3.264s",
+            "points": 18,
+            "team": "",
+            "fastest_lap": "1:31.869"
+          }
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1284/miami/fastest-laps"
       },
       {
         "id": "1285",
@@ -133,19 +313,58 @@
           "status": "FIN",
           "points": 8,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
+          "laps": 67,
+          "time": "+1 lap",
+          "fastest_lap": "1:15.462"
         },
         "gasly": {
           "position": 8,
           "status": "FIN",
           "points": 4,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
-        }
+          "laps": 67,
+          "time": "+1 lap",
+          "fastest_lap": "1:15.390"
+        },
+        "comparisons": {
+          "verstappen": {
+            "position": 3,
+            "status": "FIN",
+            "laps": 68,
+            "time": "+11.276s",
+            "points": 15,
+            "team": "",
+            "fastest_lap": "1:14.398"
+          },
+          "antonelli": {
+            "position": 1,
+            "status": "FIN",
+            "laps": 68,
+            "time": "1:28:15.758",
+            "points": 25,
+            "team": "",
+            "fastest_lap": "1:14.210"
+          },
+          "hamilton": {
+            "position": 2,
+            "status": "FIN",
+            "laps": 68,
+            "time": "+10.768s",
+            "points": 18,
+            "team": "",
+            "fastest_lap": "1:14.573"
+          },
+          "norris": {
+            "position": null,
+            "status": "DNF",
+            "laps": 38,
+            "time": "DNF",
+            "points": 0,
+            "team": "",
+            "fastest_lap": "1:15.845"
+          }
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1285/canada/fastest-laps"
       },
       {
         "id": "1286",
@@ -158,19 +377,58 @@
           "status": "FIN",
           "points": 0,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
+          "laps": 78,
+          "time": "+48.964s",
+          "fastest_lap": "1:16.316"
         },
         "gasly": {
           "position": 7,
           "status": "FIN",
           "points": 6,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
-        }
+          "laps": 78,
+          "time": "+30.369s",
+          "fastest_lap": "1:15.497"
+        },
+        "comparisons": {
+          "verstappen": {
+            "position": null,
+            "status": "DNF",
+            "laps": 0,
+            "time": "DNF",
+            "points": 0,
+            "team": "",
+            "fastest_lap": null
+          },
+          "antonelli": {
+            "position": 1,
+            "status": "FIN",
+            "laps": 78,
+            "time": "2:23:31.243",
+            "points": 25,
+            "team": "",
+            "fastest_lap": "1:13.481"
+          },
+          "hamilton": {
+            "position": 2,
+            "status": "FIN",
+            "laps": 78,
+            "time": "+6.271s",
+            "points": 18,
+            "team": "",
+            "fastest_lap": "1:14.643"
+          },
+          "norris": {
+            "position": null,
+            "status": "DNF",
+            "laps": 43,
+            "time": "DNF",
+            "points": 0,
+            "team": "",
+            "fastest_lap": "1:17.670"
+          }
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1286/monaco/fastest-laps"
       },
       {
         "id": "1287",
@@ -183,19 +441,58 @@
           "status": "FIN",
           "points": 1,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
+          "laps": 65,
+          "time": "+1 lap",
+          "fastest_lap": "1:22.449"
         },
         "gasly": {
           "position": 7,
           "status": "FIN",
           "points": 6,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
-        }
+          "laps": 65,
+          "time": "+1 lap",
+          "fastest_lap": "1:21.960"
+        },
+        "comparisons": {
+          "verstappen": {
+            "position": 4,
+            "status": "FIN",
+            "laps": 66,
+            "time": "+40.497s",
+            "points": 12,
+            "team": "",
+            "fastest_lap": "1:20.230"
+          },
+          "antonelli": {
+            "position": 16,
+            "status": "FIN",
+            "laps": 61,
+            "time": "DNF",
+            "points": 0,
+            "team": "",
+            "fastest_lap": "1:20.704"
+          },
+          "hamilton": {
+            "position": 1,
+            "status": "FIN",
+            "laps": 66,
+            "time": "1:32:28.105",
+            "points": 25,
+            "team": "",
+            "fastest_lap": "1:20.122"
+          },
+          "norris": {
+            "position": 3,
+            "status": "FIN",
+            "laps": 66,
+            "time": "+23.719s",
+            "points": 15,
+            "team": "",
+            "fastest_lap": "1:20.232"
+          }
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1287/barcelona-catalunya/fastest-laps"
       },
       {
         "id": "1288",
@@ -208,19 +505,58 @@
           "status": "FIN",
           "points": 0,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
+          "laps": 70,
+          "time": "+1 lap",
+          "fastest_lap": "1:11.795"
         },
         "gasly": {
           "position": 13,
           "status": "FIN",
           "points": 0,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
-        }
+          "laps": 70,
+          "time": "+1 lap",
+          "fastest_lap": "1:11.466"
+        },
+        "comparisons": {
+          "verstappen": {
+            "position": 2,
+            "status": "FIN",
+            "laps": 71,
+            "time": "+1.611s",
+            "points": 18,
+            "team": "",
+            "fastest_lap": "1:10.483"
+          },
+          "antonelli": {
+            "position": 3,
+            "status": "FIN",
+            "laps": 71,
+            "time": "+1.986s",
+            "points": 15,
+            "team": "",
+            "fastest_lap": "1:10.374"
+          },
+          "hamilton": {
+            "position": 5,
+            "status": "FIN",
+            "laps": 71,
+            "time": "+26.393s",
+            "points": 10,
+            "team": "",
+            "fastest_lap": "1:10.946"
+          },
+          "norris": {
+            "position": 7,
+            "status": "FIN",
+            "laps": 71,
+            "time": "+31.505s",
+            "points": 6,
+            "team": "",
+            "fastest_lap": "1:10.652"
+          }
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1288/austria/fastest-laps"
       },
       {
         "id": "1289",
@@ -233,19 +569,58 @@
           "status": "FIN",
           "points": 2,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
+          "laps": 52,
+          "time": "+3.229s",
+          "fastest_lap": "1:34.281"
         },
         "gasly": {
           "position": 10,
           "status": "FIN",
           "points": 1,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
-        }
+          "laps": 52,
+          "time": "+3.445s",
+          "fastest_lap": "1:34.179"
+        },
+        "comparisons": {
+          "verstappen": {
+            "position": 20,
+            "status": "FIN",
+            "laps": 46,
+            "time": "DNF",
+            "points": 0,
+            "team": "",
+            "fastest_lap": "1:32.101"
+          },
+          "antonelli": {
+            "position": 15,
+            "status": "FIN",
+            "laps": 52,
+            "time": "+8.005s",
+            "points": 0,
+            "team": "",
+            "fastest_lap": "1:31.777"
+          },
+          "hamilton": {
+            "position": 3,
+            "status": "FIN",
+            "laps": 52,
+            "time": "+0.772s",
+            "points": 15,
+            "team": "",
+            "fastest_lap": "1:32.309"
+          },
+          "norris": {
+            "position": 4,
+            "status": "FIN",
+            "laps": 52,
+            "time": "+1.149s",
+            "points": 12,
+            "team": "",
+            "fastest_lap": "1:32.625"
+          }
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1289/great-britain/fastest-laps"
       },
       {
         "id": "1290",
@@ -258,19 +633,58 @@
           "status": "FIN",
           "points": 1,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
+          "laps": 44,
+          "time": "+76.037s",
+          "fastest_lap": "1:51.162"
         },
         "gasly": {
           "position": 11,
           "status": "FIN",
           "points": 0,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
-        }
+          "laps": 44,
+          "time": "+76.991s",
+          "fastest_lap": "1:51.101"
+        },
+        "comparisons": {
+          "verstappen": {
+            "position": 3,
+            "status": "FIN",
+            "laps": 44,
+            "time": "+11.586s",
+            "points": 15,
+            "team": "",
+            "fastest_lap": "1:49.618"
+          },
+          "antonelli": {
+            "position": 1,
+            "status": "FIN",
+            "laps": 44,
+            "time": "1:24:42.479",
+            "points": 25,
+            "team": "",
+            "fastest_lap": "1:49.098"
+          },
+          "hamilton": {
+            "position": 4,
+            "status": "FIN",
+            "laps": 44,
+            "time": "+17.245s",
+            "points": 12,
+            "team": "",
+            "fastest_lap": "1:49.454"
+          },
+          "norris": {
+            "position": 7,
+            "status": "FIN",
+            "laps": 44,
+            "time": "+24.014s",
+            "points": 6,
+            "team": "",
+            "fastest_lap": "1:48.890"
+          }
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1290/belgium/fastest-laps"
       },
       {
         "id": "1291",
@@ -283,19 +697,58 @@
           "status": "FIN",
           "points": 0,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
+          "laps": 68,
+          "time": "+2 laps",
+          "fastest_lap": "1:24.624"
         },
         "gasly": {
           "position": 12,
           "status": "FIN",
           "points": 0,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
-        }
+          "laps": 69,
+          "time": "+1 lap",
+          "fastest_lap": "1:22.871"
+        },
+        "comparisons": {
+          "verstappen": {
+            "position": 2,
+            "status": "FIN",
+            "laps": 70,
+            "time": "+15.080s",
+            "points": 18,
+            "team": "",
+            "fastest_lap": "1:23.433"
+          },
+          "antonelli": {
+            "position": 3,
+            "status": "FIN",
+            "laps": 70,
+            "time": "+18.728s",
+            "points": 15,
+            "team": "",
+            "fastest_lap": "1:22.415"
+          },
+          "hamilton": {
+            "position": 5,
+            "status": "FIN",
+            "laps": 70,
+            "time": "+24.540s",
+            "points": 10,
+            "team": "",
+            "fastest_lap": "1:22.300"
+          },
+          "norris": {
+            "position": 1,
+            "status": "FIN",
+            "laps": 70,
+            "time": "1:39:56.180",
+            "points": 25,
+            "team": "",
+            "fastest_lap": "1:22.491"
+          }
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1291/hungary/fastest-laps"
       },
       {
         "id": "1292",
@@ -308,19 +761,58 @@
           "status": "FIN",
           "points": 0,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
+          "laps": 70,
+          "time": "+2 laps",
+          "fastest_lap": "1:15.578"
         },
         "gasly": {
           "position": 10,
           "status": "FIN",
-          "points": 2,
+          "points": 1,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
-        }
+          "laps": 71,
+          "time": "+1 lap",
+          "fastest_lap": "1:16.220"
+        },
+        "comparisons": {
+          "verstappen": {
+            "position": null,
+            "status": "DNF",
+            "laps": 0,
+            "time": "DNF",
+            "points": 0,
+            "team": "",
+            "fastest_lap": null
+          },
+          "antonelli": {
+            "position": 2,
+            "status": "FIN",
+            "laps": 72,
+            "time": "+11.536s",
+            "points": 18,
+            "team": "",
+            "fastest_lap": "1:14.571"
+          },
+          "hamilton": {
+            "position": 4,
+            "status": "FIN",
+            "laps": 72,
+            "time": "+16.755s",
+            "points": 12,
+            "team": "",
+            "fastest_lap": "1:14.566"
+          },
+          "norris": {
+            "position": 1,
+            "status": "FIN",
+            "laps": 72,
+            "time": "2:04:44.859",
+            "points": 25,
+            "team": "",
+            "fastest_lap": "1:14.321"
+          }
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1292/netherlands/fastest-laps"
       },
       {
         "id": "1293",
@@ -333,19 +825,58 @@
           "status": "FIN",
           "points": 2,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
+          "laps": 53,
+          "time": "+47.353s",
+          "fastest_lap": "1:24.933"
         },
         "gasly": {
           "position": 7,
           "status": "FIN",
           "points": 6,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
-        }
+          "laps": 53,
+          "time": "+27.351s",
+          "fastest_lap": "1:24.927"
+        },
+        "comparisons": {
+          "verstappen": {
+            "position": 3,
+            "status": "FIN",
+            "laps": 53,
+            "time": "+14.718s",
+            "points": 15,
+            "team": "",
+            "fastest_lap": "1:24.242"
+          },
+          "antonelli": {
+            "position": 1,
+            "status": "FIN",
+            "laps": 53,
+            "time": "1:51:15.281",
+            "points": 25,
+            "team": "",
+            "fastest_lap": "1:23.504"
+          },
+          "hamilton": {
+            "position": 6,
+            "status": "FIN",
+            "laps": 53,
+            "time": "+24.655s",
+            "points": 8,
+            "team": "",
+            "fastest_lap": "1:25.300"
+          },
+          "norris": {
+            "position": 4,
+            "status": "FIN",
+            "laps": 53,
+            "time": "+19.056s",
+            "points": 12,
+            "team": "",
+            "fastest_lap": "1:24.864"
+          }
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1293/italy/fastest-laps"
       },
       {
         "id": "1294",
@@ -358,19 +889,58 @@
           "status": "FIN",
           "points": 6,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
+          "laps": 57,
+          "time": "+94.281s",
+          "fastest_lap": "1:37.321"
         },
         "gasly": {
           "position": 12,
           "status": "FIN",
           "points": 0,
           "team": "Alpine",
-          "laps": null,
-          "time": null,
-          "fastest_lap": null
-        }
+          "laps": 56,
+          "time": "+1 lap",
+          "fastest_lap": "1:38.141"
+        },
+        "comparisons": {
+          "verstappen": {
+            "position": 2,
+            "status": "FIN",
+            "laps": 57,
+            "time": "+4.351s",
+            "points": 18,
+            "team": "",
+            "fastest_lap": "1:36.760"
+          },
+          "antonelli": {
+            "position": 1,
+            "status": "FIN",
+            "laps": 57,
+            "time": "1:34:23.754",
+            "points": 25,
+            "team": "",
+            "fastest_lap": "1:36.030"
+          },
+          "hamilton": {
+            "position": null,
+            "status": "DNF",
+            "laps": 6,
+            "time": "DNF",
+            "points": 0,
+            "team": "",
+            "fastest_lap": "1:39.839"
+          },
+          "norris": {
+            "position": 3,
+            "status": "FIN",
+            "laps": 57,
+            "time": "+5.089s",
+            "points": 15,
+            "team": "",
+            "fastest_lap": "1:36.680"
+          }
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1294/spain/fastest-laps"
       },
       {
         "id": "1295",
@@ -395,6 +965,44 @@
           "laps": 35,
           "time": "DNF",
           "fastest_lap": "1:47.822"
+        },
+        "comparisons": {
+          "verstappen": {
+            "position": 2,
+            "status": "FIN",
+            "laps": 51,
+            "time": "+0.196s",
+            "points": 18,
+            "team": "",
+            "fastest_lap": "1:44.993"
+          },
+          "antonelli": {
+            "position": 5,
+            "status": "FIN",
+            "laps": 51,
+            "time": "+14.512s",
+            "points": 10,
+            "team": "",
+            "fastest_lap": "1:45.413"
+          },
+          "hamilton": {
+            "position": 6,
+            "status": "FIN",
+            "laps": 51,
+            "time": "+22.382s",
+            "points": 8,
+            "team": "",
+            "fastest_lap": "1:46.170"
+          },
+          "norris": {
+            "position": null,
+            "status": "DNF",
+            "laps": 35,
+            "time": "DNF",
+            "points": 0,
+            "team": "",
+            "fastest_lap": "1:47.761"
+          }
         },
         "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1295/azerbaijan/fastest-laps"
       },
@@ -422,6 +1030,44 @@
           "time": "+23.315s",
           "fastest_lap": "1:41.514"
         },
+        "comparisons": {
+          "verstappen": {
+            "position": 1,
+            "status": "FIN",
+            "laps": 55,
+            "time": "1:47:14.808",
+            "points": 25,
+            "team": "",
+            "fastest_lap": "1:38.220"
+          },
+          "antonelli": {
+            "position": 2,
+            "status": "FIN",
+            "laps": 55,
+            "time": "+2.307s",
+            "points": 18,
+            "team": "",
+            "fastest_lap": "1:38.589"
+          },
+          "hamilton": {
+            "position": 3,
+            "status": "FIN",
+            "laps": 55,
+            "time": "+4.919s",
+            "points": 15,
+            "team": "",
+            "fastest_lap": "1:38.610"
+          },
+          "norris": {
+            "position": 9,
+            "status": "FIN",
+            "laps": 55,
+            "time": "+13.993s",
+            "points": 2,
+            "team": "",
+            "fastest_lap": "1:39.970"
+          }
+        },
         "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1308/bahrain/fastest-laps"
       },
       {
@@ -447,6 +1093,44 @@
           "laps": 61,
           "time": "+1 lap",
           "fastest_lap": "1:37.390"
+        },
+        "comparisons": {
+          "verstappen": {
+            "position": 1,
+            "status": "FIN",
+            "laps": 62,
+            "time": "1:42:00.785",
+            "points": 25,
+            "team": "",
+            "fastest_lap": "1:36.201"
+          },
+          "antonelli": {
+            "position": 3,
+            "status": "FIN",
+            "laps": 62,
+            "time": "+24.573s",
+            "points": 15,
+            "team": "",
+            "fastest_lap": "1:35.589"
+          },
+          "hamilton": {
+            "position": 6,
+            "status": "FIN",
+            "laps": 62,
+            "time": "+53.188s",
+            "points": 8,
+            "team": "",
+            "fastest_lap": "1:36.922"
+          },
+          "norris": {
+            "position": 4,
+            "status": "FIN",
+            "laps": 62,
+            "time": "+40.506s",
+            "points": 12,
+            "team": "",
+            "fastest_lap": "1:36.282"
+          }
         },
         "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1296/singapore/fastest-laps"
       },
@@ -474,6 +1158,44 @@
           "time": "+87.516s",
           "fastest_lap": "1:40.193"
         },
+        "comparisons": {
+          "verstappen": {
+            "position": 3,
+            "status": "FIN",
+            "laps": 56,
+            "time": "+17.485s",
+            "points": 15,
+            "team": "",
+            "fastest_lap": "1:39.231"
+          },
+          "antonelli": {
+            "position": 1,
+            "status": "FIN",
+            "laps": 56,
+            "time": "1:35:16.650",
+            "points": 25,
+            "team": "",
+            "fastest_lap": "1:39.086"
+          },
+          "hamilton": {
+            "position": 4,
+            "status": "FIN",
+            "laps": 56,
+            "time": "+18.515s",
+            "points": 12,
+            "team": "",
+            "fastest_lap": "1:38.457"
+          },
+          "norris": {
+            "position": 5,
+            "status": "FIN",
+            "laps": 56,
+            "time": "+30.521s",
+            "points": 10,
+            "team": "",
+            "fastest_lap": "1:39.811"
+          }
+        },
         "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1297/united-states/fastest-laps"
       },
       {
@@ -499,6 +1221,44 @@
           "laps": 71,
           "time": "+51.483s",
           "fastest_lap": "1:20.754"
+        },
+        "comparisons": {
+          "verstappen": {
+            "position": 1,
+            "status": "FIN",
+            "laps": 71,
+            "time": "2:20:28.772",
+            "points": 25,
+            "team": "",
+            "fastest_lap": "1:19.328"
+          },
+          "antonelli": {
+            "position": 3,
+            "status": "FIN",
+            "laps": 71,
+            "time": "+4.006s",
+            "points": 15,
+            "team": "",
+            "fastest_lap": "1:19.427"
+          },
+          "hamilton": {
+            "position": 2,
+            "status": "FIN",
+            "laps": 71,
+            "time": "+0.799s",
+            "points": 18,
+            "team": "",
+            "fastest_lap": "1:19.268"
+          },
+          "norris": {
+            "position": 5,
+            "status": "FIN",
+            "laps": 71,
+            "time": "+11.778s",
+            "points": 10,
+            "team": "",
+            "fastest_lap": "1:19.800"
+          }
         },
         "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1298/mexico/fastest-laps"
       },
@@ -526,6 +1286,44 @@
           "time": "+1 lap",
           "fastest_lap": "1:14.462"
         },
+        "comparisons": {
+          "verstappen": {
+            "position": 2,
+            "status": "FIN",
+            "laps": 71,
+            "time": "+14.602s",
+            "points": 18,
+            "team": "",
+            "fastest_lap": "1:13.131"
+          },
+          "antonelli": {
+            "position": 5,
+            "status": "FIN",
+            "laps": 71,
+            "time": "+41.017s",
+            "points": 10,
+            "team": "",
+            "fastest_lap": "1:12.689"
+          },
+          "hamilton": {
+            "position": 9,
+            "status": "FIN",
+            "laps": 70,
+            "time": "+1 lap",
+            "points": 2,
+            "team": "",
+            "fastest_lap": "1:13.724"
+          },
+          "norris": {
+            "position": 1,
+            "status": "FIN",
+            "laps": 71,
+            "time": "1:35:23.504",
+            "points": 25,
+            "team": "",
+            "fastest_lap": "1:12.983"
+          }
+        },
         "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1299/brazil/fastest-laps"
       }
     ]
@@ -533,6 +1331,6 @@
   "meta": {
     "mode": "archive",
     "source": "Formula 1 · resultados oficiales",
-    "fetched_at": "2026-11-10T13:25:37.083Z"
+    "fetched_at": "2026-11-10T20:33:09.410Z"
   }
 }
