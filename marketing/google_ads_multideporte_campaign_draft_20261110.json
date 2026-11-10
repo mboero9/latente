@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "account": "304-553-2429",
+  "campaign_name": "LATENTE | Fútbol y multideporte AR | BORRADOR 2026-11",
+  "campaign_id": null,
+  "state": "OFFLINE_DRAFT_NOT_CREATED_IN_GOOGLE_ADS",
+  "channel": "SEARCH",
+  "bidding": "MANUAL_CPC",
+  "budget_ars_per_day_if_enabled": 1500,
+  "default_max_cpc_ars": 60,
+  "geo": "AR",
+  "geo_target_constant_id": "2032",
+  "language": "es",
+  "headline_max": 30,
+  "description_max": 90,
+  "policy_gate": "Verificado en la cuenta el 2026-11-10: todos los anuncios con destino latente.cfd (campañas 24369630170 y 24414248575, 9 anuncios) siguen DISAPPROVED por CIRCUMVENTING_SYSTEMS y COMPROMISED_SITE. Crear otra campaña o enviar más anuncios al mismo dominio mientras dure el rechazo repite la infracción de Elusión de sistemas y arriesga la suspensión de toda la cuenta. No cargar este borrador hasta que Google levante el rechazo del dominio.",
+  "negative_keywords": [
+    "apuestas",
+    "apostar",
+    "casino",
+    "cuotas",
+    "pronosticos",
+    "bet365",
+    "betano",
+    "ver gratis",
+    "en vivo gratis",
+    "streaming",
+    "roja directa",
+    "futbol libre",
+    "pelota libre",
+    "tarjeta roja",
+    "camisetas",
+    "entradas",
+    "fifa 26",
+    "fantasy",
+    "descargar",
+    "apk"
+  ],
+  "ad_groups": [
+    {
+      "group": "01 | Fútbol argentino, River y Boca",
+      "status": "NOT_SUBMITTED",
+      "landing": "https://latente.cfd/guias/futbol-argentino.html",
+      "path1": "futbol",
+      "path2": "argentino",
+      "headlines": [
+        "Fútbol argentino al día",
+        "River y Boca: fixture y tabla",
+        "Liga Profesional en Latente",
+        "Tablas, fechas y goleadores",
+        "Seguí a tu club en Latente",
+        "Resultados de fútbol argentino"
+      ],
+      "descriptions": [
+        "Seguí la Liga Profesional: partidos, posiciones, goleadores y estadísticas por equipo.",
+        "Consultá el fixture de River, Boca y los demás clubes según la cobertura disponible.",
+        "Guía del fútbol argentino con tablas y datos explicados en un mismo lugar."
+      ],
+      "keywords": [
+        {
+          "text": "futbol argentino",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "liga profesional argentina",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "tabla futbol argentino",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "fixture river plate",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "fixture boca juniors",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "resultados futbol argentino",
+          "match_type": "PHRASE"
+        }
+      ]
+    },
+    {
+      "group": "02 | Partidos y resultados de hoy",
+      "status": "NOT_SUBMITTED",
+      "landing": "https://latente.cfd/partidos-hoy/",
+      "path1": "partidos",
+      "path2": "hoy",
+      "headlines": [
+        "Partidos de hoy",
+        "Resultados de fútbol",
+        "Agenda deportiva del día",
+        "Horarios de Argentina",
+        "Marcadores y posiciones",
+        "Qué partidos hay hoy"
+      ],
+      "descriptions": [
+        "Consultá la agenda deportiva de hoy con horarios de Argentina y resultados disponibles.",
+        "Fútbol argentino, copas y ligas del mundo, con datos sujetos a las fuentes deportivas.",
+        "Partidos, marcadores y próximos encuentros ordenados por competencia."
+      ],
+      "keywords": [
+        {
+          "text": "partidos de hoy",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "resultados futbol hoy",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "resultados de futbol",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "que partidos hay hoy",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "agenda deportiva hoy",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "futbol mundial resultados",
+          "match_type": "PHRASE"
+        }
+      ]
+    },
+    {
+      "group": "03 | Tablas y estadísticas",
+      "status": "NOT_SUBMITTED",
+      "landing": "https://latente.cfd/analisis/leer-tabla-posiciones.html",
+      "path1": "tablas",
+      "path2": "estadisticas",
+      "headlines": [
+        "Tablas de posiciones",
+        "Cómo leer una tabla",
+        "Estadísticas de fútbol",
+        "Puntos, diferencia y goles",
+        "Posiciones explicadas",
+        "Tablas y datos en Latente"
+      ],
+      "descriptions": [
+        "Guía para leer tablas de posiciones: puntos, diferencia de gol y criterios de desempate.",
+        "Entendé las estadísticas antes de comparar equipos, torneos y temporadas.",
+        "Accedé a las tablas y a los datos deportivos disponibles en Latente."
+      ],
+      "keywords": [
+        {
+          "text": "tabla de posiciones",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "tablas de futbol",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "estadisticas de futbol",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "como leer tabla de posiciones",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "tabla de promedios",
+          "match_type": "PHRASE"
+        }
+      ]
+    },
+    {
+      "group": "04 | Libertadores y copas",
+      "status": "NOT_SUBMITTED",
+      "landing": "https://latente.cfd/guias/copa-libertadores.html",
+      "path1": "copas",
+      "path2": "libertadores",
+      "headlines": [
+        "Copa Libertadores en Latente",
+        "Cruces, fases y partidos",
+        "Guía de la Libertadores",
+        "Copas del continente",
+        "Seguí a tu club en la copa",
+        "Formato y calendario de copa"
+      ],
+      "descriptions": [
+        "Guía de la Copa Libertadores: fases, cruces, calendario y cómo se define cada serie.",
+        "Seguí los partidos y los resultados de las copas según la cobertura disponible.",
+        "Contexto y datos para entender el torneo de clubes de Sudamérica."
+      ],
+      "keywords": [
+        {
+          "text": "copa libertadores",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "libertadores resultados",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "libertadores fixture",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "cruces libertadores",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "copa argentina",
+          "match_type": "PHRASE"
+        }
+      ]
+    },
+    {
+      "group": "05 | Champions League",
+      "status": "NOT_SUBMITTED",
+      "landing": "https://latente.cfd/guias/champions-league.html",
+      "path1": "champions",
+      "path2": "league",
+      "headlines": [
+        "Champions League en Latente",
+        "Guía de la Champions",
+        "Fase de liga y eliminatorias",
+        "Resultados de la Champions",
+        "Partidos y tabla de Champions",
+        "Real Madrid, Barcelona y más"
+      ],
+      "descriptions": [
+        "Guía de la Champions League: formato, fase de liga, cruces y calendario de partidos.",
+        "Seguí los resultados y las posiciones de los clubes europeos en un mismo lugar.",
+        "Información y estadísticas sujetas a la cobertura de cada competición."
+      ],
+      "keywords": [
+        {
+          "text": "champions league",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "champions league resultados",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "tabla champions league",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "partidos champions league",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "fixture champions league",
+          "match_type": "PHRASE"
+        }
+      ]
+    },
+    {
+      "group": "06 | Premier League",
+      "status": "NOT_SUBMITTED",
+      "landing": "https://latente.cfd/guias/premier-league.html",
+      "path1": "premier",
+      "path2": "league",
+      "headlines": [
+        "Premier League en Latente",
+        "Guía de la Premier League",
+        "Tabla y resultados de Premier",
+        "Manchester, Arsenal y Chelsea",
+        "Fútbol inglés al día",
+        "Fechas, tabla y goleadores"
+      ],
+      "descriptions": [
+        "Guía de la Premier League: equipos, formato, tabla de posiciones y calendario.",
+        "Seguí los resultados del fútbol inglés y los próximos partidos de cada fecha.",
+        "Datos y estadísticas de la Premier según la cobertura disponible."
+      ],
+      "keywords": [
+        {
+          "text": "premier league",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "tabla premier league",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "resultados premier league",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "fixture premier league",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "manchester city resultados",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "arsenal resultados",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "chelsea resultados",
+          "match_type": "PHRASE"
+        }
+      ]
+    },
+    {
+      "group": "07 | La Liga de España",
+      "status": "NOT_SUBMITTED",
+      "landing": "https://latente.cfd/guias/liga-espanola.html",
+      "path1": "liga",
+      "path2": "espanola",
+      "headlines": [
+        "La Liga de España en Latente",
+        "Barcelona y Real Madrid",
+        "Tabla y resultados de La Liga",
+        "Guía del fútbol español",
+        "Fechas, tabla y goleadores",
+        "Fútbol español al día"
+      ],
+      "descriptions": [
+        "Guía de La Liga: equipos, formato, tabla de posiciones y calendario de partidos.",
+        "Seguí los resultados de Barcelona, Real Madrid y los demás clubes de España.",
+        "Datos y estadísticas del fútbol español según la cobertura disponible."
+      ],
+      "keywords": [
+        {
+          "text": "la liga española",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "tabla liga española",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "resultados liga española",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "real madrid resultados",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "barcelona resultados",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "fixture real madrid",
+          "match_type": "PHRASE"
+        }
+      ]
+    },
+    {
+      "group": "08 | Serie A y calcio",
+      "status": "NOT_SUBMITTED",
+      "landing": "https://latente.cfd/guias/serie-a-italiana.html",
+      "path1": "serie-a",
+      "path2": "calcio",
+      "headlines": [
+        "Serie A italiana en Latente",
+        "Calcio: tabla y resultados",
+        "Juventus, Inter y más clubes",
+        "Guía del fútbol italiano",
+        "Fechas, tabla y goleadores",
+        "Fútbol italiano al día"
+      ],
+      "descriptions": [
+        "Guía de la Serie A: equipos, formato, tabla de posiciones y calendario de partidos.",
+        "Seguí los resultados de Juventus, Inter y los demás clubes del fútbol italiano.",
+        "Datos y estadísticas del calcio según la cobertura disponible."
+      ],
+      "keywords": [
+        {
+          "text": "serie a italiana",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "futbol italiano",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "calcio resultados",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "tabla serie a",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "juventus resultados",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "inter de milan resultados",
+          "match_type": "PHRASE"
+        }
+      ]
+    },
+    {
+      "group": "09 | Messi, Inter Miami y MLS",
+      "status": "NOT_SUBMITTED",
+      "landing": "https://latente.cfd/analisis/messi-inter-miami-mls.html",
+      "path1": "messi",
+      "path2": "inter-miami",
+      "headlines": [
+        "Messi e Inter Miami en MLS",
+        "Tabla MLS y resultados",
+        "Cómo seguir a Messi",
+        "Formato y calendario de MLS",
+        "Goles y partidos de Messi",
+        "MLS explicada en Latente"
+      ],
+      "descriptions": [
+        "Cómo seguir a Messi e Inter Miami: resultados, tabla, goles y formato de la MLS.",
+        "Leé el contexto de la liga y accedé a los datos deportivos disponibles en Latente.",
+        "Partidos, posiciones y estadísticas de la MLS según la cobertura disponible."
+      ],
+      "keywords": [
+        {
+          "text": "messi inter miami",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "inter miami resultados",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "tabla mls",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "mls resultados",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "goles de messi",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "cuando juega inter miami",
+          "match_type": "PHRASE"
+        }
+      ]
+    },
+    {
+      "group": "10 | Goleadores: Messi y Ronaldo",
+      "status": "NOT_SUBMITTED",
+      "landing": "https://latente.cfd/analisis/como-comparar-goleadores.html",
+      "path1": "goleadores",
+      "path2": "historicos",
+      "headlines": [
+        "Messi y Cristiano Ronaldo",
+        "Cómo comparar goleadores",
+        "Estadísticas con contexto",
+        "Goles, partidos y torneos",
+        "Récords con fuentes claras",
+        "Goleadores en Latente"
+      ],
+      "descriptions": [
+        "Compará goles entre épocas con criterios claros sobre partidos, torneos y fuentes.",
+        "Conocé qué revisar antes de interpretar récords y cifras históricas de goleadores.",
+        "Análisis de estadísticas de Messi, Ronaldo y otros goleadores en Latente."
+      ],
+      "keywords": [
+        {
+          "text": "goles de messi y ronaldo",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "messi vs ronaldo estadisticas",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "maximos goleadores historicos",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "goles cristiano ronaldo",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "estadisticas messi",
+          "match_type": "PHRASE"
+        }
+      ]
+    },
+    {
+      "group": "11 | F1 y Colapinto",
+      "status": "NOT_SUBMITTED",
+      "landing": "https://latente.cfd/analisis/formula1-colapinto.html",
+      "path1": "formula1",
+      "path2": "colapinto",
+      "headlines": [
+        "F1: Colapinto y pilotos",
+        "Guía de clasificación F1",
+        "Parrilla, GP y posiciones",
+        "Calendario de Fórmula 1",
+        "Colapinto en la Fórmula 1",
+        "Sesiones y horarios de F1"
+      ],
+      "descriptions": [
+        "Guía de Colapinto en F1: sesiones, horarios, clasificación, pilotos y carreras.",
+        "Entendé la parrilla y consultá los datos de Fórmula 1 disponibles en Latente.",
+        "Seguí la F1 con contexto sobre pilotos, constructores y tipos de sesión."
+      ],
+      "keywords": [
+        {
+          "text": "colapinto f1",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "franco colapinto",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "a que hora corre colapinto",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "calendario formula 1",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "clasificacion f1",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "posiciones formula 1",
+          "match_type": "PHRASE"
+        }
+      ]
+    },
+    {
+      "group": "12 | Multideporte",
+      "status": "NOT_SUBMITTED",
+      "landing": "https://latente.cfd/",
+      "path1": "deportes",
+      "path2": "resultados",
+      "headlines": [
+        "Mucho más que fútbol",
+        "NBA, NFL y NHL en Latente",
+        "Rugby, tenis y más deportes",
+        "Marcadores y calendarios",
+        "Boxeo y MMA en Latente",
+        "Un sitio, muchos deportes"
+      ],
+      "descriptions": [
+        "Consultá resultados, calendarios y posiciones de NBA, NFL, NHL, rugby, tenis y más.",
+        "Seguí tus deportes favoritos con información según la cobertura disponible.",
+        "Fútbol, básquet, rugby, tenis, cricket y deportes de combate en un mismo lugar."
+      ],
+      "keywords": [
+        {
+          "text": "resultados nba",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "tabla nba",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "resultados nfl",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "resultados nhl",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "resultados rugby",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "resultados tenis",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "resultados cricket",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "cartelera boxeo",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "cartelera mma",
+          "match_type": "PHRASE"
+        }
+      ],
+      "landing_note": "Destino general (portada). Conviene publicar una página temática indexable antes de enviar este grupo."
+    },
+    {
+      "group": "13 | Históricos y Balón de Oro",
+      "status": "NOT_SUBMITTED",
+      "landing": "https://latente.cfd/",
+      "path1": "historicos",
+      "path2": "futbol",
+      "headlines": [
+        "Históricos del fútbol",
+        "Maradona, Messi y más",
+        "Ganadores del Balón de Oro",
+        "Campeones y récords",
+        "Mbappé, Ronaldo y Messi",
+        "La historia, en Latente"
+      ],
+      "descriptions": [
+        "Repasá campeones, goleadores y figuras históricas del fútbol argentino y mundial.",
+        "Datos de Maradona, Messi, Ronaldo y Mbappé con fuentes y contexto en Latente.",
+        "Consultá campeones y premios según la información disponible de cada torneo."
+      ],
+      "keywords": [
+        {
+          "text": "maradona estadisticas",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "goles de maradona",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "ganadores balon de oro",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "mbappe estadisticas",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "ligue 1 resultados",
+          "match_type": "PHRASE"
+        },
+        {
+          "text": "campeones futbol argentino",
+          "match_type": "PHRASE"
+        }
+      ],
+      "landing_note": "Destino general (portada). Conviene publicar una página temática indexable antes de enviar este grupo."
+    }
+  ],
+  "notes": [
+    "Borrador offline: nada de este archivo fue creado ni enviado a Google Ads.",
+    "Sin promesas de transmisión, apuestas, afiliación oficial ni cobertura garantizada; los nombres de clubes, ligas y jugadores se usan solo de forma informativa.",
+    "Los grupos 12 y 13 apuntan a la portada: publicar páginas temáticas indexables mejora la relevancia antes de enviarlos.",
+    "Activación solo con autorización expresa, campaña creada en pausa y conversión 'Vista de página' pasada a secundaria."
+  ]
+}

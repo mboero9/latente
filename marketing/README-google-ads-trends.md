@@ -37,3 +37,7 @@ Google Ads había comunicado rechazos de anuncios por «Elusión de sistemas» y
 5. Comprobar CPC, objetivos, presupuesto y límites diarios antes de cualquier habilitación. Solicitar una nueva autorización expresa antes de activar la campaña y anuncios.
 
 La corrección de AdSense es independiente y no se garantiza con estas mejoras.
+
+## Borrador multideporte 2026-11-10
+
+`google_ads_multideporte_campaign_draft_20261110.json` reúne una campaña Search propuesta con 13 grupos (fútbol argentino, partidos de hoy, tablas, Libertadores, Champions, Premier, La Liga, Serie A, Messi/MLS, goleadores, F1/Colapinto, multideporte e históricos), un anuncio adaptable por grupo, palabras clave de frase y negativas. **No fue creada en Google Ads.** El 10/11/2026 los nueve anuncios con destino `latente.cfd` (campañas 24369630170 y 24414248575) seguían rechazados por «Elusión de sistemas» y «Sitios web vulnerados»; enviar otra campaña al mismo dominio repetiría la infracción y pone en riesgo la cuenta completa. Cargarla solo después de que Google levante el rechazo del dominio.
