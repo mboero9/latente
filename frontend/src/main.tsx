@@ -2,6 +2,7 @@ import "./style.css";
 import { MlsMessiFeature } from "./mls-messi-feature";
 import { uiLocale } from "./ui-locale";
 import { InstagramChannel, WhatsAppChannel } from "./whatsapp-channel";
+import { SupportLatente } from "./support-latente";
 import { OrganicDiscovery, ShareActions } from "./share-actions";
 import { render, type ComponentChildren } from "preact";
 import { useEffect, useState } from "preact/hooks";
@@ -2106,9 +2107,11 @@ function App() {
               <a href={language === "en" ? "/en/sobre-latente.html" : language === "pt" ? "/pt/sobre-latente.html" : "/sobre-latente.html"}>Sobre Latente</a>
               <a href={language === "en" ? "/en/metodologia.html" : language === "pt" ? "/pt/metodologia.html" : "/metodologia.html"}>Fuentes</a>
               <a href={language === "en" ? "/en/publicidad.html" : language === "pt" ? "/pt/publicidad.html" : "/publicidad.html"}>Publicidad</a>
+              {language === "es" && <a href="/servicios.html">Servicios para ligas</a>}
               <a href={language === "en" ? "/en/privacidad.html" : language === "pt" ? "/pt/privacidad.html" : "/privacidad.html"}>{language === "en" ? "Privacy" : language === "pt" ? "Privacidade" : "Privacidad"}</a>
               <a href={language === "en" ? "/en/terminos-condiciones.html" : language === "pt" ? "/pt/terminos-condiciones.html" : "/terminos-condiciones.html"}>{language === "en" ? "Terms and conditions" : language === "pt" ? "Termos e condições" : "Términos y condiciones"}</a>
             </span>
+            <SupportLatente language={language}/>
             <span class="footer-tagline">Hecho para seguir el juego.</span>
             <div class="footer-cause">
               <a href="http://heardnothurt.org/" target="_blank" rel="noopener noreferrer"

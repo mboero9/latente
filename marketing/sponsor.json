@@ -1,0 +1,10 @@
+{
+  "_instrucciones": "Cuando cierres un acuerdo: active true, name (nombre del sponsor, hasta 40 caracteres), start y end (fechas AAAA-MM-DD, hora Argentina, ambas incluidas). Opcional: logo (ruta a un PNG/JPEG/WebP dentro de marketing/sponsors/), label (por defecto 'Presentado por') y sports (lista entre futbol, nba, rugby, tenis, nfl, nhl; vacía = todos los deportes). Las placas de esos días llevan la franja del sponsor y el texto de la publicación empieza con 'Publicidad · Presentado por ...'. Para terminar el acuerdo, poné active en false.",
+  "active": false,
+  "name": null,
+  "label": "Presentado por",
+  "logo": null,
+  "start": null,
+  "end": null,
+  "sports": []
+}

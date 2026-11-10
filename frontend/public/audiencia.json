@@ -1,0 +1,13 @@
+{
+  "_instrucciones": "Cargá solo números reales que puedas respaldar con una captura (Google Analytics 4, Instagram, WhatsApp). Dejá null lo que no tengas: la página de publicidad no lo muestra. Cada vez que actualices, poné la fecha en 'updated' (AAAA-MM-DD). Si pasan más de 90 días sin actualizar, la página oculta las cifras y pide escribir por mail. Los porcentajes van de 0 a 100.",
+  "updated": null,
+  "period_days": 30,
+  "metrics": {
+    "monthly_users": null,
+    "monthly_pageviews": null,
+    "argentina_share": null,
+    "unpaid_share": null,
+    "instagram_followers": null,
+    "whatsapp_followers": null
+  }
+}

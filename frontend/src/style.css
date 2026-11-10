@@ -3132,6 +3132,8 @@
   footer .footer-links { display: inline-flex; gap: 12px; flex-wrap: wrap; }
   footer .footer-links a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
   footer .footer-links a:hover { color: var(--green); }
+  footer .footer-cafecito { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; color: inherit; font-weight: 700; font-size: .85rem; text-decoration: none; }
+  footer .footer-cafecito:hover, footer .footer-cafecito:focus-visible { border-color: var(--green); color: var(--green); }
   footer { flex-wrap: wrap; }
   footer .footer-developer {
     display: flex;

@@ -30,3 +30,27 @@ main thead th{background:#eef8ff}
 
 /* Full official 3D wordmark; the small favicon is unchanged. */
 .site-header .brand img.latente-full-logo{width:clamp(120px,19vw,170px);height:auto;max-height:56px;object-fit:contain}
+
+/* Advertising page audience figures, filled from /audiencia.json by media-kit.js. */
+.media-kit-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0 8px;padding:0}
+.media-kit-stat{margin:0;padding:14px 16px;border:1px solid #c6e3f5;border-radius:12px;background:#f0faff}
+.media-kit-stat dt{color:#58748b;font-size:.82rem;font-weight:700;line-height:1.35}
+.media-kit-stat dd{margin:4px 0 0;font-size:1.6rem;font-weight:800;color:#0a5c8f;font-variant-numeric:tabular-nums;line-height:1.2}
+.media-kit-stat dd.media-kit-source{font-size:.75rem;font-weight:600;color:#58748b;margin-top:6px}
+.media-kit-updated{color:#58748b;font-size:.85rem}
+
+/* Affiliate picks on /recomendados.html, filled from /recomendados.json. */
+.reco-disclosure{padding:12px 14px;border:1px solid #f1d9a8;border-radius:10px;background:#fff8ea;font-size:.92rem}
+.reco-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;list-style:none;margin:20px 0 0;padding:0}
+.reco-card{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid #c6e3f5;border-radius:12px;background:#f0faff}
+.reco-card h2{margin:0;font-size:1.02rem;line-height:1.35}
+.reco-card p{margin:0;color:#3d5b72;font-size:.9rem}
+.reco-category{color:#58748b;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.reco-link{margin-top:auto;align-self:flex-start;padding:8px 12px;border-radius:9px;background:#0a5c8f;color:#fff;font-weight:700;font-size:.86rem;text-decoration:none}
+.reco-link:hover,.reco-link:focus-visible{background:#0879b8}
+
+/* Example cards on /servicios.html. */
+.service-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:16px 0}
+.service-examples figure{margin:0}
+.service-examples img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #c6e3f5}
+.service-examples figcaption{margin-top:6px;color:#58748b;font-size:.85rem;text-align:center}

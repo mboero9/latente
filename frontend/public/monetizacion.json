@@ -1,0 +1,4 @@
+{
+  "_instrucciones": "cafecito_user: tu usuario de https://cafecito.app (por ejemplo \"latente\" si tu página es cafecito.app/latente). Mientras sea null, el botón no aparece.",
+  "cafecito_user": null
+}
