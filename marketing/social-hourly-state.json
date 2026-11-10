@@ -348,7 +348,12 @@
     "news:2a97e208bdd55f7183cc1d": "81a56f7d58f9a4cdd056d5c2994f72fc9e20898e5b81372f866c7141f67b7f48",
     "news:0d0b263bef2bf2a2cb987a": "641e26d3d46e4ac97b1539d03549e07f585c2725ae9946c649be3c151d9c0e70",
     "news:d32e8503f7e3df596699e5": "a0765801079ebf77feaf8bcfd66a73963f6dfddaddd01e63714c5bebfc8ccf9f",
-    "news:dcc17b513ce06ae96a6923": "be9d957b42d755d58a69b1c5335a7324599a2cefbd25cb3488448272a9487992"
+    "news:dcc17b513ce06ae96a6923": "be9d957b42d755d58a69b1c5335a7324599a2cefbd25cb3488448272a9487992",
+    "news:01ab336b6abc73fdf92e90": "8b2b3f11b80bbcca19165f18ad1db9eb55ba62cee88f04de4281b506409dd852",
+    "news:6d7a3772ea597f772ce99d": "7f836a20097d600754bd267afa2db8ae107e29bbe4d45611a863d1fd17df2f0b",
+    "news:18be7ee3f23c4e0687e14d": "47adf6ce06ab006897b008ae6e9f7db8794f9acdcb84b12f0f79b52eec09f4b1",
+    "news:ee8ab8a96604ab72b86563": "b224e18014bebed532e03165f19031c82d326f48136cfcbb37b9785db133c076",
+    "news:60ba0ce333ea66c7a74ef5": "59dd3d72582bb144cd3bba986fccc443c77fd546386bfed4091e886e31f447d4"
   },
   "cards": {
     "news:11347bc98a6cfdc9e6d845": {
@@ -367,22 +372,6 @@
       "fingerprint": "96da6767e044f584774e4edf15c721d02d2e27a03c1b8cb6c9fe448361bab1fd",
       "caption": "# NFL | Bills join league-leading 49ers on 7-1 - NFL week nine | NFL | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/american-football/articles/cmdxwxry2pr8o?at_medium=RSS&at_campaign=rss | https://latente.cfd"
     },
-    "news:80177536beb9b884d7de68": {
-      "kind": "noticias",
-      "sport": "rugby",
-      "id": "news:80177536beb9b884d7de68",
-      "title": "Ulster's Timoney 'grateful' for Ireland chances",
-      "detail": "Titular original del medio. Leer la noticia en su fuente.",
-      "competition": "RUGBY",
-      "source": "BBC Sport",
-      "source_url": "https://www.bbc.co.uk/sport/rugby-union/articles/c6m2d2kj3pglo?at_medium=RSS&at_campaign=rss",
-      "published_at": "2026-11-09T19:41:33+00:00",
-      "date": "2026-11-09",
-      "verified": true,
-      "image": "/social/hora/img/b97690c0efea2c95d3992e-c3aa4943c406.jpg",
-      "fingerprint": "c3aa4943c406ebc7fe818cc6d055aebf2e652b21f1e00c5009e7aebb88d2bda7",
-      "caption": "# RUGBY | Ulster's Timoney 'grateful' for Ireland chances | RUGBY | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/rugby-union/articles/c6m2d2kj3pglo?at_medium=RSS&at_campaign=rss | https://latente.cfd"
-    },
     "news:0d0273a19d6c1555335fa4": {
       "kind": "noticias",
       "sport": "tenis",
@@ -398,22 +387,6 @@
       "image": "/social/hora/img/24e6e50eae09d7f1c64cc1-f1d43cc7c38e.jpg",
       "fingerprint": "f1d43cc7c38e4f10c717307f4b2b706581c55a3fbd282235294046b3d693ee16",
       "caption": "# TENIS | Sabalenka wins WTA Finals opener despite wayward serve | TENIS | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/tennis/articles/cr20w0q8lgy1o?at_medium=RSS&at_campaign=rss | https://latente.cfd"
-    },
-    "news:98dde613f3e9788230e87f": {
-      "kind": "noticias",
-      "sport": "nfl",
-      "id": "news:98dde613f3e9788230e87f",
-      "title": "Brady ends association with Birmingham City",
-      "detail": "Titular original del medio. Leer la noticia en su fuente.",
-      "competition": "NFL",
-      "source": "BBC Sport",
-      "source_url": "https://www.bbc.co.uk/sport/football/articles/cmd6d63vegd4o?at_medium=RSS&at_campaign=rss",
-      "published_at": "2026-11-09T22:18:17+00:00",
-      "date": "2026-11-09",
-      "verified": true,
-      "image": "/social/hora/img/3c764ced8e2a8b5d3d0dac-01a66d690e15.jpg",
-      "fingerprint": "01a66d690e15147a436316507610444170ffa2eb10c0c9ec93c5f7cbb774b81d",
-      "caption": "# NFL | Brady ends association with Birmingham City | NFL | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/football/articles/cmd6d63vegd4o?at_medium=RSS&at_campaign=rss | https://latente.cfd"
     },
     "game:nba:401909959": {
       "kind": "partidos",
@@ -655,38 +628,6 @@
       "fingerprint": "9ad113bdcea5f0798d458301a4ba94fe82bc62be4ebae69e645668c99bff76fd",
       "caption": "# NHL | St. Louis Blues vs. Detroit Red Wings | NHL | Inicio: 22:00 (ARG) | Fuente: ESPN / Latente | https://latente.cfd/#/sport/nhl | https://latente.cfd"
     },
-    "news:3a2f75401257f34a01a27f": {
-      "kind": "noticias",
-      "sport": "futbol",
-      "id": "news:3a2f75401257f34a01a27f",
-      "title": "McTominay reveals heart treatment at World Cup",
-      "detail": "Titular original del medio. Leer la noticia en su fuente.",
-      "competition": "FÚTBOL",
-      "source": "BBC Sport",
-      "source_url": "https://www.bbc.co.uk/sport/football/articles/cw5ynynx204zo?at_medium=RSS&at_campaign=rss",
-      "published_at": "2026-11-10T16:46:31+00:00",
-      "date": "2026-11-10",
-      "verified": true,
-      "image": "/social/hora/img/f696e23d7a2c609b870eb3-2c522a88d20e.jpg",
-      "fingerprint": "2c522a88d20e744f7ab262e33ce3db7910d28e4097b749b3bf8aebe9e80eef8b",
-      "caption": "# FÚTBOL | McTominay reveals heart treatment at World Cup | FÚTBOL | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/football/articles/cw5ynynx204zo?at_medium=RSS&at_campaign=rss | https://latente.cfd"
-    },
-    "news:2a97e208bdd55f7183cc1d": {
-      "kind": "noticias",
-      "sport": "futbol",
-      "id": "news:2a97e208bdd55f7183cc1d",
-      "title": "Oldham boss Mellon charged by FA following red card",
-      "detail": "Titular original del medio. Leer la noticia en su fuente.",
-      "competition": "FÚTBOL",
-      "source": "BBC Sport",
-      "source_url": "https://www.bbc.co.uk/sport/football/articles/c6e3x3xz33njo?at_medium=RSS&at_campaign=rss",
-      "published_at": "2026-11-10T16:41:54+00:00",
-      "date": "2026-11-10",
-      "verified": true,
-      "image": "/social/hora/img/064b3d3f8e38fb703246d8-81a56f7d58f9.jpg",
-      "fingerprint": "81a56f7d58f9a4cdd056d5c2994f72fc9e20898e5b81372f866c7141f67b7f48",
-      "caption": "# FÚTBOL | Oldham boss Mellon charged by FA following red card | FÚTBOL | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/football/articles/c6e3x3xz33njo?at_medium=RSS&at_campaign=rss | https://latente.cfd"
-    },
     "news:0d0b263bef2bf2a2cb987a": {
       "kind": "noticias",
       "sport": "rugby",
@@ -703,37 +644,85 @@
       "fingerprint": "641e26d3d46e4ac97b1539d03549e07f585c2725ae9946c649be3c151d9c0e70",
       "caption": "# RUGBY | Wainwright gives Wales injury scare for All Blacks | RUGBY | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/rugby-union/articles/crvg6gzg59d1o?at_medium=RSS&at_campaign=rss | https://latente.cfd"
     },
-    "news:d32e8503f7e3df596699e5": {
+    "news:01ab336b6abc73fdf92e90": {
       "kind": "noticias",
-      "sport": "nhl",
-      "id": "news:d32e8503f7e3df596699e5",
-      "title": "Too Much Too Soon?: How Jets Rookie Viggo Bjorck Is Handling The Pressures Of The NHL",
+      "sport": "futbol",
+      "id": "news:01ab336b6abc73fdf92e90",
+      "title": "Arsenal eye Real's Endrick - Wednesday's gossip",
       "detail": "Titular original del medio. Leer la noticia en su fuente.",
-      "competition": "NHL",
-      "source": "The Hockey News",
-      "source_url": "https://thehockeynews.com/news/latest-news/too-much-too-soon-how-jets-rookie-viggo-bjorck-is-handling-the-pressures-of-the-nhl",
-      "published_at": "2026-11-10T17:20:08+00:00",
+      "competition": "FÚTBOL",
+      "source": "BBC Sport",
+      "source_url": "https://www.bbc.co.uk/sport/football/articles/cq8jzjz9x23jo?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-11-10T23:08:35+00:00",
       "date": "2026-11-10",
       "verified": true,
-      "image": "/social/hora/img/b7328c94d6a57e135b057e-a0765801079e.jpg",
-      "fingerprint": "a0765801079ebf77feaf8bcfd66a73963f6dfddaddd01e63714c5bebfc8ccf9f",
-      "caption": "# NHL | Too Much Too Soon?: How Jets Rookie Viggo Bjorck Is Handling The Pressures Of The NHL | NHL | Titular original del medio. Leer la noticia en su fuente. | Fuente: The Hockey News | https://thehockeynews.com/news/latest-news/too-much-too-soon-how-jets-rookie-viggo-bjorck-is-handling-the-pressures-of-the-nhl | https://latente.cfd"
+      "image": "/social/hora/img/22351f10d6bdb80627aa89-8b2b3f11b80b.jpg",
+      "fingerprint": "8b2b3f11b80bbcca19165f18ad1db9eb55ba62cee88f04de4281b506409dd852",
+      "caption": "# FÚTBOL | Arsenal eye Real's Endrick - Wednesday's gossip | FÚTBOL | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/football/articles/cq8jzjz9x23jo?at_medium=RSS&at_campaign=rss | https://latente.cfd"
     },
-    "news:dcc17b513ce06ae96a6923": {
+    "news:6d7a3772ea597f772ce99d": {
+      "kind": "noticias",
+      "sport": "futbol",
+      "id": "news:6d7a3772ea597f772ce99d",
+      "title": "72+: The EFL Podcast",
+      "detail": "Titular original del medio. Leer la noticia en su fuente.",
+      "competition": "FÚTBOL",
+      "source": "BBC Sport",
+      "source_url": "https://www.bbc.co.uk/sounds/play/p0pmc96j?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-11-10T22:29:00+00:00",
+      "date": "2026-11-10",
+      "verified": true,
+      "image": "/social/hora/img/3bce11e7c469b895510c51-7f836a20097d.jpg",
+      "fingerprint": "7f836a20097d600754bd267afa2db8ae107e29bbe4d45611a863d1fd17df2f0b",
+      "caption": "# FÚTBOL | 72+: The EFL Podcast | FÚTBOL | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sounds/play/p0pmc96j?at_medium=RSS&at_campaign=rss | https://latente.cfd"
+    },
+    "news:18be7ee3f23c4e0687e14d": {
+      "kind": "noticias",
+      "sport": "rugby",
+      "id": "news:18be7ee3f23c4e0687e14d",
+      "title": "Injured Feyi-Waboso is our Robinson - Sinfield",
+      "detail": "Titular original del medio. Leer la noticia en su fuente.",
+      "competition": "RUGBY",
+      "source": "BBC Sport",
+      "source_url": "https://www.bbc.co.uk/sport/rugby-union/articles/cq9vw88v8p80o?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-11-10T22:32:41+00:00",
+      "date": "2026-11-10",
+      "verified": true,
+      "image": "/social/hora/img/7b5eeebefd7c4fe0e5887f-47adf6ce06ab.jpg",
+      "fingerprint": "47adf6ce06ab006897b008ae6e9f7db8794f9acdcb84b12f0f79b52eec09f4b1",
+      "caption": "# RUGBY | Injured Feyi-Waboso is our Robinson - Sinfield | RUGBY | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/rugby-union/articles/cq9vw88v8p80o?at_medium=RSS&at_campaign=rss | https://latente.cfd"
+    },
+    "news:ee8ab8a96604ab72b86563": {
       "kind": "noticias",
       "sport": "nhl",
-      "id": "news:dcc17b513ce06ae96a6923",
-      "title": "What The Blackhawks And Sharks Can Learn About Rebuilding From The Mammoth",
+      "id": "news:ee8ab8a96604ab72b86563",
+      "title": "Tensions Rising For Flyers As Disappointing Start Puts Michkov's Future In Question",
       "detail": "Titular original del medio. Leer la noticia en su fuente.",
       "competition": "NHL",
       "source": "The Hockey News",
-      "source_url": "https://thehockeynews.com/news/latest-news/what-the-blackhawks-and-sharks-can-learn-about-rebuilding-from-the-mammoth",
-      "published_at": "2026-11-10T16:20:42+00:00",
+      "source_url": "https://thehockeynews.com/news/latest-news/tensions-rising-for-flyers-as-disappointing-start-puts-michkovs-future-in-question",
+      "published_at": "2026-11-10T22:52:54+00:00",
       "date": "2026-11-10",
       "verified": true,
-      "image": "/social/hora/img/690c8a8ff1c10ac1c0ed96-be9d957b42d7.jpg",
-      "fingerprint": "be9d957b42d755d58a69b1c5335a7324599a2cefbd25cb3488448272a9487992",
-      "caption": "# NHL | What The Blackhawks And Sharks Can Learn About Rebuilding From The Mammoth | NHL | Titular original del medio. Leer la noticia en su fuente. | Fuente: The Hockey News | https://thehockeynews.com/news/latest-news/what-the-blackhawks-and-sharks-can-learn-about-rebuilding-from-the-mammoth | https://latente.cfd"
+      "image": "/social/hora/img/2a25c19e749c1c44f25bba-b224e18014be.jpg",
+      "fingerprint": "b224e18014bebed532e03165f19031c82d326f48136cfcbb37b9785db133c076",
+      "caption": "# NHL | Tensions Rising For Flyers As Disappointing Start Puts Michkov's Future In Question | NHL | Titular original del medio. Leer la noticia en su fuente. | Fuente: The Hockey News | https://thehockeynews.com/news/latest-news/tensions-rising-for-flyers-as-disappointing-start-puts-michkovs-future-in-question | https://latente.cfd"
+    },
+    "news:60ba0ce333ea66c7a74ef5": {
+      "kind": "noticias",
+      "sport": "nhl",
+      "id": "news:60ba0ce333ea66c7a74ef5",
+      "title": "Is Devon Levi The Goalie The Oilers Have Desperately Been Searching For? : The Hockey News Wraparound",
+      "detail": "Titular original del medio. Leer la noticia en su fuente.",
+      "competition": "NHL",
+      "source": "The Hockey News",
+      "source_url": "https://thehockeynews.com/news/podcast/is-devon-levi-the-goalie-the-oilers-have-desperately-been-searching-for-the-hockey-news-wraparound",
+      "published_at": "2026-11-10T21:03:18+00:00",
+      "date": "2026-11-10",
+      "verified": true,
+      "image": "/social/hora/img/ed6f328933c90ebaf7da5b-59dd3d72582b.jpg",
+      "fingerprint": "59dd3d72582bb144cd3bba986fccc443c77fd546386bfed4091e886e31f447d4",
+      "caption": "# NHL | Is Devon Levi The Goalie The Oilers Have Desperately Been Searching For? : The Hockey News Wraparound | NHL | Titular original del medio. Leer la noticia en su fuente. | Fuente: The Hockey News | https://thehockeynews.com/news/podcast/is-devon-levi-the-goalie-the-oilers-have-desperately-been-searching-for-the-hockey-news-wraparound | https://latente.cfd"
     }
   }
 }
