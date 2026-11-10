@@ -8,7 +8,19 @@ test("Inter Miami live takes priority and delayed NS at kickoff remains featured
   assert.match(main,/if \(miamiLive\) return miamiLive;/);
   assert.match(main,/const next = upcoming\.filter/);
   assert.match(main,/const isArgentineMarquee=\(m:Match\)=>/);
-  assert.match(main,/const selection = active\.length \? active : next;/);
+  assert.match(main,/const relevantLive = active\.filter\(m => focusPriority\(m\) >= 900\);/);
+  assert.match(main,/const selection = relevantLive\.length \? relevantLive : next\.length \? next : active;/);
+});
+
+test("En foco strips accents only, keeping letters and digits for club and league matching",()=>{
+  const line=main.split("const normalizeForFocus",2)[1].split(";",1)[0];
+  assert.ok(line.includes('replace(/[\\u0300-\\u036f]/g, "")'),line);
+  assert.ok(!line.includes("\\\\u0300"),line);
+  const normalize=v=>v.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
+    .replace(/[^a-z0-9]+/g," ").trim();
+  assert.equal(normalize("Boca Juniors"),"boca juniors");
+  assert.equal(normalize("Atlético Madrid"),"atletico madrid");
+  assert.equal(normalize("UEFA Champions League"),"uefa champions league");
 });
 
 test("Provider delay must not be mislabeled as live or invent a score",()=>{

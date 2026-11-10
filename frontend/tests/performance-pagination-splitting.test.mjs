@@ -25,12 +25,12 @@ test("live scores, F1 timing and prioritised focus remain fast", () => {
 
 test("heavy content downloads on dedicated pages without blocking live results on Home", () => {
   for (const component of ["CupBracket", "WatchView", "FootballAnalytics",
-    "PromediosPage", "ArgentinaAlltime", "FootballLeagueDashboard"]) {
+    "PromediosPage", "ArgentinaAlltime", "FootballLeagueDashboard",
+    "F1Champions", "CombatSportsPanel"]) {
     assert.match(main, new RegExp("const " + component + " = lazy\\(\\(\\) => import\\("));
   }
   assert.match(main, /Suspense fallback=/);
   assert.ok(main.includes("<F1LiveTiming compact/>"));
-  assert.ok(!main.includes("<F1Champions compact/>"));
-  assert.ok(!main.includes("<CombatSportsPanel compact/>"));
+  assert.ok(main.indexOf("<F1LiveTiming compact/>") < main.indexOf("<F1Champions compact/>"));
   assert.ok(!main.includes("<FootballLeagueDashboard leagues={leagues} compact/>"));
 });

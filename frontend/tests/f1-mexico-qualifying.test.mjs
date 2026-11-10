@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 const read = path => readFileSync(new URL("../src/"+path,import.meta.url),"utf8");
 
-test("Mexico qualifying and historic rankings do not appear on the results-only Home",()=>{
+test("expired Mexico qualifying stays off Home while the F1 rail remains",()=>{
  const main=read("main.tsx");
- assert.ok(!main.includes("<F1Champions compact/>"));
  assert.ok(!main.includes("<F1MexicoQualifying/>"));
- assert.ok(!main.includes("<CombatSportsPanel compact/>"));
+ assert.ok(main.includes("<F1Champions compact/>"));
+ assert.ok(main.includes("<CombatSportsPanel compact/>"));
  assert.ok(main.includes("<F1LiveTiming compact/>"));
 });
 test("Mexico widget has licensed Q1-Q3 timing and honest provisional labels",()=>{

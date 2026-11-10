@@ -25,11 +25,12 @@ test("Argentina Clausura is preferred only when its phase is explicitly identifi
   assert.equal(selectedFootballGroup(["Zona A","Zona B"],"Zona B",true),"Zona B");
   assert.equal(selectedFootballGroup(["Apertura A","Clausura A"],"",false),"Apertura A");
 });
-test("Home remains fixtures/results only; separate positions and scorers routes use the dashboard",()=>{
+test("Home keeps standings/scorers dashboard off the main column; separate routes use it",()=>{
   assert.ok(!main.includes("<FootballLeagueDashboard leagues={leagues} compact/>"));
-  assert.ok(!main.includes('class="home-historics"'));
-  assert.ok(!main.includes("<F1Champions compact/>"));
-  assert.ok(!main.includes("<CombatSportsPanel compact/>"));
+  // La columna derecha de la portada conserva F1, combate e históricos.
+  assert.ok(main.includes('class="home-historics"'));
+  assert.ok(main.includes("<F1Champions compact/>"));
+  assert.ok(main.includes("<CombatSportsPanel compact/>"));
   assert.ok(main.includes("<MultisportHome />"));
   assert.ok(main.includes("<F1LiveTiming compact/>"));
   assert.ok(main.includes('["/football/standings", "Posiciones fútbol"]'));
