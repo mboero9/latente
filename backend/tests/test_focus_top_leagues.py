@@ -27,7 +27,9 @@ def test_spotlight_uses_candidates_not_first_300_chronologically():
     assert "const focusLive = [...(focusCandidates?.data?.live || []), ...currentLive];" in frontend
     assert "focusCandidates?.data?.upcoming || []" in frontend
     assert '/api/fixtures?date=${day}&live=true&limit=300' not in frontend
-    assert "const selection = active.length ? active : next;" in frontend
+    # Un vivo relevante gana; un vivo menor no tapa un partido importante próximo.
+    assert "const relevantLive = active.filter(m => focusPriority(m) >= 900);" in frontend
+    assert "const selection = relevantLive.length ? relevantLive : next.length ? next : active;" in frontend
     assert "Number.isFinite(new Date(m.kickoff).getTime())" in frontend
 
 

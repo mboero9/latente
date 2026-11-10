@@ -55,8 +55,9 @@ const SPORT_NAV_ORDER: string[] = [
   "wnba", "basketball", "tennis", "motogp", "golf", "badminton", "cricket",
 ];
 import { AdPlacement } from "./ads";
-import { WorldScorersPage } from "./world-scorers";
+import { WorldScorersPage, WorldScorersSection } from "./world-scorers";
 import { editorialLeagueRank, isTopFlightLeague, isFeaturedLeague, isDevelopmentLeague } from "./league-editorial";
+import { ClubHonours, NationalHonours } from "./historical-honours";
 import { FootballLegendsCompare } from "./football-legends";
 import { MultisportHome } from "./multisport-home";
 import { LivePriorityWidget } from "./live-priority-widget";
@@ -72,8 +73,10 @@ const WatchView = lazy(() => import("./watch-options").then(m => ({ default: m.W
 const PromediosPage = lazy(() => import("./argentina-promedios").then(m => ({ default: m.PromediosPage })));
 const ArgentinaAlltime = lazy(() => import("./reference-sports").then(m => ({ default: m.ArgentinaAlltime })));
 const FootballAnalytics = lazy(() => import("./football-analytics").then(m => ({ default: m.FootballAnalytics })));
+const F1Champions = lazy(() => import("./f1-champions").then(m => ({ default: m.F1Champions })));
 const FootballLeagueDashboard = lazy(() => import("./football-league-dashboard")
   .then(m => ({ default: m.FootballLeagueDashboard })));
+const CombatSportsPanel = lazy(() => import("./combat-sports").then(m => ({ default: m.CombatSportsPanel })));
 
 // The major senior cups and Argentine Primera lead the home and shortcuts.
 const CURRENT_CLAUSURA_2026 = new Date().getFullYear() === 2026 &&
@@ -520,7 +523,7 @@ const MAJOR_CLUBS = [
   ["inter miami", "inter miami cf"],
 ];
 const normalizeForFocus = (v: string) =>
-  v.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
+  v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
     .replace(/[^a-z0-9]+/g, " ").trim();
 const matchesClub = (name: string, aliases: string[][]) =>
   aliases.some(group => group.includes(name));
@@ -602,8 +605,11 @@ function selectSpotlight(liveMatches: Match[], upcoming: Match[] = []): Match | 
   const strongestLive = [...active].sort((a,b)=>focusPriority(b)-focusPriority(a))[0];
   if (marqueeNearNow && (!strongestLive ||
     focusPriority(marqueeNearNow)>focusPriority(strongestLive))) return marqueeNearNow;
-  // Para los demás cruces, mantener prioridad de vivo sobre programado.
-  const selection = active.length ? active : next;
+  // Un vivo relevante (liga principal o club grande) tiene prioridad sobre lo
+  // programado. Un vivo menor (ascenso, ligas sin prioridad editorial) no tapa
+  // un partido importante de las próximas 36 h; si no hay ninguno, se muestra.
+  const relevantLive = active.filter(m => focusPriority(m) >= 900);
+  const selection = relevantLive.length ? relevantLive : next.length ? next : active;
   return [...selection].sort((a,b) =>
     focusPriority(b) - focusPriority(a) ||
     a.kickoff.localeCompare(b.kickoff) || a.id - b.id
@@ -961,7 +967,41 @@ function FixturesView({
           {league?.id !== 253 && spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}
           {league && <MiniTable league={league} />}
           {!league && <AdPlacement placement="side" />}
+          {!league && <a class="f1-home-feature panel" href={link("/sport/f1")}
+            aria-label="Abrir Fórmula 1, campeonato 2026 y campeones históricos">
+            <span class="f1-home-icon" aria-hidden="true"><SportNavLogo slug="f1" fallback="F1"/></span>
+            <span class="f1-home-copy">
+              <span class="eyebrow">LATENTE · AUTOMOVILISMO</span>
+              <strong>Fórmula 1 · Pilotos y constructores</strong>
+              <small>Clasificaciones 2026, fotos, calendario y campeones históricos</small>
+            </span>
+            <span class="f1-home-arrow" aria-hidden="true">↗</span>
+          </a>}
+          {!league && <a class="f1-home-mobile-link" href={link("/sport/f1")}>
+            <SportNavLogo slug="f1" fallback="F1"/>
+            <span class="f1-home-mobile-copy">F1 · Posiciones, fotos y campeones históricos</span>
+            <span class="f1-home-mobile-arrow" aria-hidden="true">↗</span>
+          </a>}
           {!league && <F1LiveTiming compact/>}
+          {!league && <Suspense fallback={null}><F1Champions compact/></Suspense>}
+          {!league && <Suspense fallback={null}><CombatSportsPanel compact/></Suspense>}
+          {!league && (
+            <div class="home-historics" aria-label="Tablas históricas del fútbol">
+              <div class="view-heading home-historics-heading">
+                <div><span class="eyebrow">EL ARCHIVO DE LATENTE</span><h2>Históricos del fútbol</h2></div>
+              </div>
+              <nav class="home-historics-jumps" aria-label="Ir a una tabla histórica">
+                <a class="legends-nav-shortcut" href="#/legends">⚽ Messi · Maradona · Cristiano · Pelé ↗</a>
+                <button type="button" onClick={() => document.getElementById("goleadores-historicos")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Goleadores</button>
+                <button type="button" onClick={() => document.getElementById("copas-clubes")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Copas internacionales</button>
+                <button type="button" onClick={() => document.getElementById("copas-selecciones")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Selecciones</button>
+              </nav>
+              <FootballLegendsCompare compact/>
+              <WorldScorersSection/>
+              <ClubHonours/>
+              <NationalHonours/>
+            </div>
+          )}
           <div class="quiet-note">
             <Icon name="refresh" />
             <div>
