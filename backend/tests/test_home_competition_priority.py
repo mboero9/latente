@@ -38,7 +38,7 @@ def seed_day(all_live=False):
             # Early live reserves must not hide later scheduled major games.
             early=id in (906,14,1200,703,701,308)
             db.add(Fixture(source="demo",id=id,league_id=id,season=2026,
-                kickoff=datetime(2026,10,20,10 if early else 20,tzinfo=timezone.utc),
+                kickoff=datetime(2026,10,20,19 if early else 20,tzinfo=timezone.utc),
                 home_id=1,away_id=2,status="LIVE" if early or all_live else "NS",
                 updated_at=datetime(2026,10,20,20,30,tzinfo=timezone.utc)))
 

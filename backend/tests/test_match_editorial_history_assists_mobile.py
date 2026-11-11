@@ -52,7 +52,9 @@ def test_other_historic_milestones_are_scoped():
 def test_featured_major_leagues_are_live_first_in_all_view():
     page=src("frontend/src/main.tsx")
     assert 'featuredLive = (() =>' in page
-    assert '[...matches,...(focusCandidates?.data?.live||[])]' in page
+    assert 'const focusFixtures = newestFootballFixtures([' in page
+    assert '...(focusCandidates?.data?.live || [])' in page
+    assert 'hasCurrentLiveScore(m) && isFeaturedLeague' in page
     assert 'isFeaturedLeague(m.league_id,m.league.name)' in page
     assert 'featuredIds = new Set(featuredLive.map(m=>m.id))' in page
     assert 'matches.filter(m => !featuredIds.has(m.id))' in page
