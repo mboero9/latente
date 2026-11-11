@@ -211,7 +211,12 @@ export function HistoryPage({ league }: { league: League }) {
   const visibleChampions=showAllTitles?championRows:championRows.slice(0,6);
   return <section class="history-section league-history">
     <div class="view-heading"><div><span class="eyebrow">ARCHIVO DEPORTIVO · FÚTBOL</span>
-      <h1>{league.name} · Históricos</h1>
+      <h1>{league.id === 253 && <SportNavLogo slug="mls" fallback="⚽" />}{league.name} · Históricos</h1>
+      {league.id === 253 && <nav class="league-history-mls-links" aria-label="Especial histórico MLS y Messi">
+        <a class="legends-league-link" href="/mls/messi-botin-de-oro-2026.html">⚽ Messi en Inter Miami · goles, asistencias y temporadas desde 2023 ↗</a>
+        <a class="legends-league-link" href="#/league/253">🏆 MLS · tabla, goleadores y clubes con sus escudos ↗</a>
+        <p class="coverage-notice">MLS Cup: campeones de playoffs. Las tablas históricas indican la cobertura disponible; no se presentan datos parciales como récords absolutos.</p>
+      </nav>}
       <a class="legends-league-link" href="#/legends">⚽ Messi, Maradona, Cristiano y Pelé · Comparativa histórica ↗</a>
       <p>Campeones oficiales de ediciones contrastadas y estadísticas de
        temporadas importadas, identificadas por separado.</p>
