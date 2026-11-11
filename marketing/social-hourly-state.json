@@ -373,7 +373,14 @@
     "news:9d53c4f492e30aeb4b2aaa": "1472d2c9f3ecc2c81d904fa4f9154bc5c7e40ba5a6d8a828f8ea985f11cb57a2",
     "news:20c9ae88868cc8d96bbf2a": "ec0ccc1a6a27b57a4e87a359441f92021843f160736aa1c9c354858e9f432752",
     "news:20a8637525ccfef399a9c4": "4870eea3d428441f72baae16bc909a47aafd5054f3a78d587c51812a06cc6b86",
-    "news:2e614224c3446675435952": "f762fbed06035cd194d908bf2a793698e7aa068950e5dcc751610592d5a69eb1"
+    "news:2e614224c3446675435952": "f762fbed06035cd194d908bf2a793698e7aa068950e5dcc751610592d5a69eb1",
+    "news:82c474289ccae8eb95a27f": "09590b7f253319b967e67a135ceb4940f1393c2d171fa6b742a5e066435ad93f",
+    "news:accf930b6ae3b83cdef7bc": "cbe07c46da96d7fac615d9343c5bd4c9d73b87754e1fff7a3d34619f81e545ac",
+    "news:d28624e9f2861625868ef2": "39e9eb564fbba4e53973a57ef02c01d2c060184f70e7f6877be3a47489abb512",
+    "news:7d89b914ee7eae81f1bbef": "2789ee554eb52855b05be27ec8b8bf4805d4311c3eb39dbc71b8e78ed314c6af",
+    "news:96ff2686ded8c495639cbc": "926d089c3f9adf0c327437c46272496e263247d09c254633e27c06f2334e9b3c",
+    "news:9c8b72b069346ed2e86407": "8ff60de862bf30ddacfff4d4e2bfb54e27527bab81cdd66fbdcec2bfe54f242a",
+    "news:db09a6cc55132257eb85ad": "923e7285a270cc9b92165e5f1ef1bda02c6f378d4be6e9ddefc58cb4ccc0ed8f"
   },
   "cards": {
     "news:9f8edc16a94d4bd7de49c6": {
@@ -391,22 +398,6 @@
       "image": "/social/hora/img/452df5a591bdc83a401b31-03be2f91f1ef.jpg",
       "fingerprint": "03be2f91f1ef63356139cdbb1c6bd22de79454309cbaef52fd455a8704a3a970",
       "caption": "# TENIS | Brilliant Noskova dismantles Gauff to reach WTA Finals last four | TENIS | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/tennis/articles/cvglwllpxddro?at_medium=RSS&at_campaign=rss | https://latente.cfd"
-    },
-    "news:de78e865e9346df16949ab": {
-      "kind": "noticias",
-      "sport": "nhl",
-      "id": "news:de78e865e9346df16949ab",
-      "title": "'Expected Win Probability 100%': Social Media Reacts To Jets' Win In Hellebuyck's Return To Winnipeg",
-      "detail": "Titular original del medio. Leer la noticia en su fuente.",
-      "competition": "NHL",
-      "source": "The Hockey News",
-      "source_url": "https://thehockeynews.com/news/latest-news/expected-win-probability-100-social-media-reacts-to-jets-win-in-hellebuycks-return-to-winnipeg",
-      "published_at": "2026-11-11T03:46:32+00:00",
-      "date": "2026-11-11",
-      "verified": true,
-      "image": "/social/hora/img/2bd6ff9ff4488157ffd9f3-708c3995a8f9.jpg",
-      "fingerprint": "708c3995a8f98b90333a1b6af026e06bf28b35de3782088fd860d594c864f52b",
-      "caption": "# NHL | 'Expected Win Probability 100%': Social Media Reacts To Jets' Win In Hellebuyck's Return To Winnipeg | NHL | Titular original del medio. Leer la noticia en su fuente. | Fuente: The Hockey News | https://thehockeynews.com/news/latest-news/expected-win-probability-100-social-media-reacts-to-jets-win-in-hellebuycks-return-to-winnipeg | https://latente.cfd"
     },
     "game:nba:401909964": {
       "kind": "partidos",
@@ -668,85 +659,117 @@
       "fingerprint": "f277d749905351080147073eca48427c53ced66be79608b8356b65b9a4da8573",
       "caption": "# NHL | Vegas Golden Knights vs. Utah Mammoth | NHL | Inicio: 23:30 (ARG) | Fuente: ESPN / Latente | https://latente.cfd/#/sport/nhl | https://latente.cfd"
     },
-    "news:866d9515c5f11a4fbd576c": {
+    "news:82c474289ccae8eb95a27f": {
       "kind": "noticias",
       "sport": "futbol",
-      "id": "news:866d9515c5f11a4fbd576c",
-      "title": "Turkey-based Bates replaces Binks in Scotland squad",
+      "id": "news:82c474289ccae8eb95a27f",
+      "title": "Football Daily",
       "detail": "Titular original del medio. Leer la noticia en su fuente.",
       "competition": "FÚTBOL",
       "source": "BBC Sport",
-      "source_url": "https://www.bbc.co.uk/sport/football/articles/c539gkdrn7yeo?at_medium=RSS&at_campaign=rss",
-      "published_at": "2026-11-11T13:37:08+00:00",
+      "source_url": "https://www.bbc.co.uk/sounds/play/p0pmhwp1?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-11-11T20:53:00+00:00",
       "date": "2026-11-11",
       "verified": true,
-      "image": "/social/hora/img/0101bab35f6b670059940e-9803c435cd9b.jpg",
-      "fingerprint": "9803c435cd9b2b8572269d960ad8f2ea84ff81f1fdc98052e23857bf77e6e3db",
-      "caption": "# FÚTBOL | Turkey-based Bates replaces Binks in Scotland squad | FÚTBOL | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/football/articles/c539gkdrn7yeo?at_medium=RSS&at_campaign=rss | https://latente.cfd"
+      "image": "/social/hora/img/f9729ad654356e478b3f2f-09590b7f2533.jpg",
+      "fingerprint": "09590b7f253319b967e67a135ceb4940f1393c2d171fa6b742a5e066435ad93f",
+      "caption": "# FÚTBOL | Football Daily | FÚTBOL | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sounds/play/p0pmhwp1?at_medium=RSS&at_campaign=rss | https://latente.cfd"
     },
-    "news:9d53c4f492e30aeb4b2aaa": {
+    "news:accf930b6ae3b83cdef7bc": {
       "kind": "noticias",
       "sport": "futbol",
-      "id": "news:9d53c4f492e30aeb4b2aaa",
-      "title": "Pochettino a decade in Man Utd's making - but Carrick deserves better",
+      "id": "news:accf930b6ae3b83cdef7bc",
+      "title": "Football Daily",
       "detail": "Titular original del medio. Leer la noticia en su fuente.",
       "competition": "FÚTBOL",
       "source": "BBC Sport",
-      "source_url": "https://www.bbc.co.uk/sport/football/articles/cwzd9pvjy426o?at_medium=RSS&at_campaign=rss",
-      "published_at": "2026-11-11T12:58:17+00:00",
+      "source_url": "https://www.bbc.co.uk/sounds/play/p0pmh9w1?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-11-11T18:15:00+00:00",
       "date": "2026-11-11",
       "verified": true,
-      "image": "/social/hora/img/ad2d3fca34c1a9c41d1370-1472d2c9f3ec.jpg",
-      "fingerprint": "1472d2c9f3ecc2c81d904fa4f9154bc5c7e40ba5a6d8a828f8ea985f11cb57a2",
-      "caption": "# FÚTBOL | Pochettino a decade in Man Utd's making - but Carrick deserves better | FÚTBOL | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/football/articles/cwzd9pvjy426o?at_medium=RSS&at_campaign=rss | https://latente.cfd"
+      "image": "/social/hora/img/8d08f1df34d390cb67a116-cbe07c46da96.jpg",
+      "fingerprint": "cbe07c46da96d7fac615d9343c5bd4c9d73b87754e1fff7a3d34619f81e545ac",
+      "caption": "# FÚTBOL | Football Daily | FÚTBOL | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sounds/play/p0pmh9w1?at_medium=RSS&at_campaign=rss | https://latente.cfd"
     },
-    "news:20c9ae88868cc8d96bbf2a": {
+    "news:d28624e9f2861625868ef2": {
       "kind": "noticias",
       "sport": "rugby",
-      "id": "news:20c9ae88868cc8d96bbf2a",
-      "title": "Dupont picked at 10 amid France fly-half crisis",
+      "id": "news:d28624e9f2861625868ef2",
+      "title": "Llewellyn aims to give Wales a hint of Sonny Bill",
       "detail": "Titular original del medio. Leer la noticia en su fuente.",
       "competition": "RUGBY",
       "source": "BBC Sport",
-      "source_url": "https://www.bbc.co.uk/sport/rugby-union/articles/cq742lw1v3pvo?at_medium=RSS&at_campaign=rss",
-      "published_at": "2026-11-11T12:17:17+00:00",
+      "source_url": "https://www.bbc.co.uk/sport/rugby-union/articles/cw1md0pgr8x0o?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-11-11T16:29:20+00:00",
       "date": "2026-11-11",
       "verified": true,
-      "image": "/social/hora/img/bf957f618c75edcb5aa6e0-ec0ccc1a6a27.jpg",
-      "fingerprint": "ec0ccc1a6a27b57a4e87a359441f92021843f160736aa1c9c354858e9f432752",
-      "caption": "# RUGBY | Dupont picked at 10 amid France fly-half crisis | RUGBY | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/rugby-union/articles/cq742lw1v3pvo?at_medium=RSS&at_campaign=rss | https://latente.cfd"
+      "image": "/social/hora/img/a9113a2a14b6c6374d53c4-39e9eb564fbb.jpg",
+      "fingerprint": "39e9eb564fbba4e53973a57ef02c01d2c060184f70e7f6877be3a47489abb512",
+      "caption": "# RUGBY | Llewellyn aims to give Wales a hint of Sonny Bill | RUGBY | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/rugby-union/articles/cw1md0pgr8x0o?at_medium=RSS&at_campaign=rss | https://latente.cfd"
     },
-    "news:20a8637525ccfef399a9c4": {
+    "news:7d89b914ee7eae81f1bbef": {
       "kind": "noticias",
       "sport": "rugby",
-      "id": "news:20a8637525ccfef399a9c4",
-      "title": "Exeter hopeful Feyi-Waboso ankle injury not serious",
+      "id": "news:7d89b914ee7eae81f1bbef",
+      "title": "Quins scrum-half Porter agrees new deal",
       "detail": "Titular original del medio. Leer la noticia en su fuente.",
       "competition": "RUGBY",
       "source": "BBC Sport",
-      "source_url": "https://www.bbc.co.uk/sport/rugby-union/articles/c6qx5jexrx89o?at_medium=RSS&at_campaign=rss",
-      "published_at": "2026-11-11T11:19:36+00:00",
+      "source_url": "https://www.bbc.co.uk/sport/rugby-union/articles/ck7v2510pe58o?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-11-11T16:04:36+00:00",
       "date": "2026-11-11",
       "verified": true,
-      "image": "/social/hora/img/702a3ae1f0f8c3c9c01c20-4870eea3d428.jpg",
-      "fingerprint": "4870eea3d428441f72baae16bc909a47aafd5054f3a78d587c51812a06cc6b86",
-      "caption": "# RUGBY | Exeter hopeful Feyi-Waboso ankle injury not serious | RUGBY | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/rugby-union/articles/c6qx5jexrx89o?at_medium=RSS&at_campaign=rss | https://latente.cfd"
+      "image": "/social/hora/img/bcc7d89db0808eea8816d2-2789ee554eb5.jpg",
+      "fingerprint": "2789ee554eb52855b05be27ec8b8bf4805d4311c3eb39dbc71b8e78ed314c6af",
+      "caption": "# RUGBY | Quins scrum-half Porter agrees new deal | RUGBY | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/rugby-union/articles/ck7v2510pe58o?at_medium=RSS&at_campaign=rss | https://latente.cfd"
     },
-    "news:2e614224c3446675435952": {
+    "news:96ff2686ded8c495639cbc": {
+      "kind": "noticias",
+      "sport": "tenis",
+      "id": "news:96ff2686ded8c495639cbc",
+      "title": "Raducanu to return at January's United Cup after injury lay-off",
+      "detail": "Titular original del medio. Leer la noticia en su fuente.",
+      "competition": "TENIS",
+      "source": "BBC Sport",
+      "source_url": "https://www.bbc.co.uk/sport/tennis/articles/cmwyvgvlv2qwo?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-11-11T18:05:25+00:00",
+      "date": "2026-11-11",
+      "verified": true,
+      "image": "/social/hora/img/dfcdba3f9321312220107f-926d089c3f9a.jpg",
+      "fingerprint": "926d089c3f9adf0c327437c46272496e263247d09c254633e27c06f2334e9b3c",
+      "caption": "# TENIS | Raducanu to return at January's United Cup after injury lay-off | TENIS | Titular original del medio. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/tennis/articles/cmwyvgvlv2qwo?at_medium=RSS&at_campaign=rss | https://latente.cfd"
+    },
+    "news:9c8b72b069346ed2e86407": {
       "kind": "noticias",
       "sport": "nhl",
-      "id": "news:2e614224c3446675435952",
-      "title": "Maybe (Just Maybe) The Maple Leafs Aren't Good Enough Again This Year — 'Our Results Suck'",
+      "id": "news:9c8b72b069346ed2e86407",
+      "title": "'He's Got Things He's Got To Decide On': Wild's Guerin Discusses State Of Hughes Negotiations",
       "detail": "Titular original del medio. Leer la noticia en su fuente.",
       "competition": "NHL",
       "source": "The Hockey News",
-      "source_url": "https://thehockeynews.com/news/latest-news/maybe-just-maybe-the-maple-leafs-arent-good-enough-again-this-year-our-results-suck",
-      "published_at": "2026-11-11T13:23:30+00:00",
+      "source_url": "https://thehockeynews.com/news/latest-news/hes-got-things-hes-got-to-decide-on-wilds-guerin-discusses-state-of-hughes-negotiations",
+      "published_at": "2026-11-11T20:38:32+00:00",
       "date": "2026-11-11",
       "verified": true,
-      "image": "/social/hora/img/ff9e34524e8e796a122124-f762fbed0603.jpg",
-      "fingerprint": "f762fbed06035cd194d908bf2a793698e7aa068950e5dcc751610592d5a69eb1",
-      "caption": "# NHL | Maybe (Just Maybe) The Maple Leafs Aren't Good Enough Again This Year — 'Our Results Suck' | NHL | Titular original del medio. Leer la noticia en su fuente. | Fuente: The Hockey News | https://thehockeynews.com/news/latest-news/maybe-just-maybe-the-maple-leafs-arent-good-enough-again-this-year-our-results-suck | https://latente.cfd"
+      "image": "/social/hora/img/6609550b6cfc45f4cf0e24-8ff60de862bf.jpg",
+      "fingerprint": "8ff60de862bf30ddacfff4d4e2bfb54e27527bab81cdd66fbdcec2bfe54f242a",
+      "caption": "# NHL | 'He's Got Things He's Got To Decide On': Wild's Guerin Discusses State Of Hughes Negotiations | NHL | Titular original del medio. Leer la noticia en su fuente. | Fuente: The Hockey News | https://thehockeynews.com/news/latest-news/hes-got-things-hes-got-to-decide-on-wilds-guerin-discusses-state-of-hughes-negotiations | https://latente.cfd"
+    },
+    "news:db09a6cc55132257eb85ad": {
+      "kind": "noticias",
+      "sport": "nhl",
+      "id": "news:db09a6cc55132257eb85ad",
+      "title": "Will Keaton Verhoeff Need Time In The NCAA Beyond This Season?: The Hockey News Future Watch Show",
+      "detail": "Titular original del medio. Leer la noticia en su fuente.",
+      "competition": "NHL",
+      "source": "The Hockey News",
+      "source_url": "https://thehockeynews.com/news/podcast/will-keaton-verhoeff-need-time-in-the-ncaa-beyond-this-season-the-hockey-news-future-watch-show",
+      "published_at": "2026-11-11T19:59:27+00:00",
+      "date": "2026-11-11",
+      "verified": true,
+      "image": "/social/hora/img/f80b04acea54322ceb19bb-923e7285a270.jpg",
+      "fingerprint": "923e7285a270cc9b92165e5f1ef1bda02c6f378d4be6e9ddefc58cb4ccc0ed8f",
+      "caption": "# NHL | Will Keaton Verhoeff Need Time In The NCAA Beyond This Season?: The Hockey News Future Watch Show | NHL | Titular original del medio. Leer la noticia en su fuente. | Fuente: The Hockey News | https://thehockeynews.com/news/podcast/will-keaton-verhoeff-need-time-in-the-ncaa-beyond-this-season-the-hockey-news-future-watch-show | https://latente.cfd"
     }
   }
 }
