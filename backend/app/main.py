@@ -22,7 +22,7 @@ from .models import (
     utcnow,
 )
 from .ingest import LIVE
-from .live_window import current_live_window
+from .live_window import current_live_window, is_current_live_fixture
 from .provider import aware, tomorrow
 from .partial_standings import partial_standings
 from .competition_rules import rule_for, describe, match_resolution, sport_resolution
@@ -166,8 +166,7 @@ def match_payload(s, rows):
             "league": leagues[r.league_id],
             "stale": settings.mode == "api"
             and r.status in LIVE
-            and (now - aware(r.updated_at)).total_seconds()
-            > max(600, settings.live_seconds * 3),
+            and not is_current_live_fixture(r, now),
             "resolution": _football_match_resolution(r, leagues[r.league_id]),
         }
         for r in rows
