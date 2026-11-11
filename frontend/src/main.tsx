@@ -1,5 +1,6 @@
 import "./style.css";
 import "./focus-card.css";
+import { liveSnapshotExpiresAt, newestFootballFixtures } from "./football-live";
 import { MobileHomeShortcuts } from "./mobile-home-shortcuts";
 import { MlsMessiFeature } from "./mls-messi-feature";
 import { uiLocale } from "./ui-locale";
@@ -579,20 +580,20 @@ const isInterMiamiMatch=(m:Match)=>
 const isArgentineMarquee=(m:Match)=>
   m.league_id===128 && [m.home,m.away].some(team=>
     matchesClub(normalizeForFocus(team.name), ELITE_CLUBS));
-// Primero buscar el partido en vivo más relevante. Si no existe, mostrar
-// el próximo encuentro importante de las próximas 36 horas, nunca uno
-// terminado ni uno de una fecha seleccionada en el pasado.
-function selectSpotlight(liveMatches: Match[], upcoming: Match[] = []): Match | undefined {
+function hasCurrentLiveScore(match: Match, now = Date.now()): boolean {
+  const kickoff = Date.parse(match.kickoff);
+  return LIVE.has(match.status) && match.status !== "INT" && !match.stale &&
+    kickoff <= now + 5 * 60_000 && liveSnapshotExpiresAt(match) > now;
+}
+
+function selectSpotlight(matches: Match[]): Match | undefined {
   const now = Date.now();
-  // Nunca mostrar como "en vivo" un fixture abandonado por el proveedor:
-  // una duración superior a 8h no corresponde a un partido de fútbol actual.
-  const active = liveMatches.filter(m =>
-    !isDevelopmentLeague(m.league.name) &&
-    LIVE.has(m.status) && !m.stale &&
-    Number.isFinite(new Date(m.kickoff).getTime()) &&
-    now - new Date(m.kickoff).getTime() <= 8 * 3600000
-  );
-  const next = upcoming.filter(m =>
+  const active = matches.filter(m =>
+    hasCurrentLiveScore(m, now) && !isDevelopmentLeague(m.league.name));
+  // Inter Miami conserva su prioridad durante un partido en vivo confirmado.
+  const miamiLive = active.find(isInterMiamiMatch);
+  if (miamiLive) return miamiLive;
+  const selection = active.length ? active : matches.filter(m =>
     !isDevelopmentLeague(m.league.name) &&
     ["NS", "TBD"].includes(m.status) &&
     Number.isFinite(new Date(m.kickoff).getTime()) &&
@@ -601,25 +602,7 @@ function selectSpotlight(liveMatches: Match[], upcoming: Match[] = []): Match | 
     new Date(m.kickoff).getTime() <= now + 36 * 3600000 &&
     focusPriority(m) >= 900
   );
-  // Inter Miami tiene prioridad especial exclusivamente mientras esté en vivo.
-  // Antes y después compite con los partidos argentinos y europeos por relevancia.
-  const miamiLive = active.find(isInterMiamiMatch);
-  if (miamiLive) return miamiLive;
-  // Un Boca/River aún NS durante la ventana de su partido no debe perderse
-  // ante un vivo menor; la tarjeta deja claro que faltan datos del proveedor.
-  const marqueeNearNow = next.filter(m => isArgentineMarquee(m) &&
-    new Date(m.kickoff).getTime() <= now + 30 * 60000 &&
-    new Date(m.kickoff).getTime() >= now - 3 * 3600000)
-    .sort((a,b)=>focusPriority(b)-focusPriority(a))[0];
-  const strongestLive = [...active].sort((a,b)=>focusPriority(b)-focusPriority(a))[0];
-  if (marqueeNearNow && (!strongestLive ||
-    focusPriority(marqueeNearNow)>focusPriority(strongestLive))) return marqueeNearNow;
-  // Un vivo relevante (liga principal o club grande) tiene prioridad sobre lo
-  // programado. Un vivo menor (ascenso, ligas sin prioridad editorial) no tapa
-  // un partido importante de las próximas 36 h; si no hay ninguno, se muestra.
-  const relevantLive = active.filter(m => focusPriority(m) >= 900);
-  const selection = relevantLive.length ? relevantLive : next.length ? next : active;
-  return [...selection].sort((a,b) =>
+  return selection.sort((a,b) =>
     focusPriority(b) - focusPriority(a) ||
     a.kickoff.localeCompare(b.kickoff) || a.id - b.id
   )[0];
@@ -769,55 +752,48 @@ function FixturesView({
   // no los primeros 300 por kickoff. Independiente de fecha, liga y página.
   const { result: focusCandidates } = useApi<{
     live: Match[]; upcoming: Match[];
-  }>("/api/fixtures/focus", live ? DISPLAY_REFRESH_MS : 10000);
+  }>("/api/fixtures/focus", DISPLAY_REFRESH_MS);
   const {result: liveForms} = useApi<LiveTeamForm[]>("/api/fixtures/live/form", 60000);
   const {result: livePenalties} = useApi<PenaltySnapshot[]>("/api/fixtures/live/incidents", 30000);
-  // Reuse the stored incident snapshots for current and final matches.
-  // One bounded DB batch, not an API-Football request for each visitor/match.
-  // Combinar candidatos globales con el listado de la jornada: el endpoint
-  // /focus puede quedar rezagado respecto del feed principal durante el inicio.
-  // Nunca forzar "en vivo" a partir del reloj; requiere estado LIVE confirmado.
-  const currentLive = (result?.data || []).filter(m => LIVE.has(m.status));
-  const focusLive = [...(focusCandidates?.data?.live || []), ...currentLive];
-  const focusLiveById = new Map<number, Match>();
-  for (const match of focusLive) {
-    const prior = focusLiveById.get(match.id);
-    if (!prior || (LIVE.has(match.status) && !match.stale &&
-        (!LIVE.has(prior.status) || prior.stale))) focusLiveById.set(match.id, match);
-  }
-  const focusIncidentMatch = selectSpotlight(
-    [...focusLiveById.values()],
-    focusCandidates?.data?.upcoming || []);
+  const matches = result?.data || [];
+  const focusFixtures = newestFootballFixtures([
+    ...(focusCandidates?.data?.upcoming || []),
+    ...(focusCandidates?.data?.live || []),
+    ...matches,
+  ]);
+  const focusIncidentMatch = selectSpotlight(focusFixtures);
+  const [, refreshSpotlight] = useState(0);
+  const expiresAt = focusIncidentMatch && LIVE.has(focusIncidentMatch.status)
+    ? liveSnapshotExpiresAt(focusIncidentMatch) : null;
+  useEffect(() => {
+    if (expiresAt === null) return;
+    const timer = window.setTimeout(
+      () => refreshSpotlight(value => value + 1), Math.max(0, expiresAt - Date.now()),
+    );
+    return () => window.clearTimeout(timer);
+  }, [expiresAt]);
+  // Read stored incidents in one bounded batch.
   const incidentMatchIds = [...new Set([
-    ...(result?.data || []).map(m=>m.id),
+    ...matches.map(m=>m.id),
     ...(focusIncidentMatch ? [focusIncidentMatch.id] : []),
-    ...(focusCandidates?.data?.live || [])
-      .filter(m=>LIVE.has(m.status) && !m.stale).slice(0,12).map(m=>m.id),
+    ...focusFixtures.filter(m => hasCurrentLiveScore(m)).slice(0,12).map(m=>m.id),
   ])].slice(0,350).sort((a,b)=>a-b);
   const {result:matchdayIncidents} = useApi<LiveIncidentSnapshot[]>(
     incidentMatchIds.length ? `/api/fixtures/incidents?ids=${incidentMatchIds.join(",")}` : null, 30000);
   const incidentsByFixture = new Map((matchdayIncidents?.data || []).map(row=>[row.fixture_id,row]));
   const penaltiesByFixture = new Map((livePenalties?.data || []).map(row=>[row.fixture_id,row]));
   const formByFixture = new Map((liveForms?.data || []).map(row => [row.fixture_id, row]));
-  const matches = result?.data || [],
-    spotlight = focusIncidentMatch,
+  const spotlight = focusIncidentMatch,
     interMiamiFocus = spotlight && isInterMiamiMatch(spotlight) ? spotlight : undefined,
     // Este orden es editorial (torneos y popularidad aproximada), no
     // una estimación de ventas ni una medición de audiencia.
     // Show important matches already in progress ABOVE all the scheduled
     // matches even when 'Todos' is selected. Include global live candidates
     // so timezone / date-window pagination cannot hide marquee games.
-    liveCandidates = new Map<number,Match>(),
     featuredLive = (() => {
-      for(const match of [...matches,...(focusCandidates?.data?.live||[])]) {
-        const started=new Date(match.kickoff).getTime();
-        if(!LIVE.has(match.status) || match.stale ||
-          !Number.isFinite(started) || Date.now()-started>8*3600000) continue;
-        liveCandidates.set(match.id,match);
-      }
       if(league || page!==0 || live) return [] as Match[];
-      return [...liveCandidates.values()]
-        .filter(m=>isFeaturedLeague(m.league_id,m.league.name))
+      return focusFixtures
+        .filter(m=>hasCurrentLiveScore(m) && isFeaturedLeague(m.league_id,m.league.name))
         .sort((a,b)=>leaguePriority(a.league_id,a.league.country,a.league.name) -
                       leaguePriority(b.league_id,b.league.country,b.league.name)
           || focusPriority(b)-focusPriority(a)

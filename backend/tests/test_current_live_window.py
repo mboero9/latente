@@ -66,3 +66,26 @@ def test_live_lists_filter_before_count_and_limit_but_preserve_the_match_archive
         old = archive["data"][0]
         assert (old["id"], old["status"], old["home_goals"], old["away_goals"]) == (1, "INT", 0, 1)
         assert client.get("/api/fixtures/1").json()["data"]["status"] == "INT"
+
+
+def test_focus_excludes_a_freshly_reimported_match_stuck_in_first_half(monkeypatch):
+    monkeypatch.setattr(main, "settings", replace(main.settings, mode="api", league_scope="all"))
+    now = utcnow()
+    stuck = fixture(1648690, "1H", now - timedelta(hours=4, minutes=8))
+    stuck["fixture"]["status"]["elapsed"] = 16
+    active = fixture(1649464, "2H", now - timedelta(minutes=70))
+    active["fixture"]["status"]["elapsed"] = 56
+
+    with session_scope() as db:
+        league(db)
+        # Both snapshots were just received, but only the second can be live.
+        save_fixtures(db, [stuck, active], [128])
+
+    with TestClient(main.app) as client:
+        live = client.get("/api/fixtures/focus").json()["data"]["live"]
+        assert [match["id"] for match in live] == [1649464]
+        assert live[0]["elapsed"] == 56
+
+        detail = client.get("/api/fixtures/1648690").json()["data"]
+        assert detail["stale"] is True
+        assert (detail["status"], detail["elapsed"]) == ("1H", 16)

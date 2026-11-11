@@ -23,13 +23,12 @@ def test_spotlight_candidates_are_database_only_and_unpaginated():
 
 def test_spotlight_uses_candidates_not_first_300_chronologically():
     frontend = (ROOT / "frontend/src/main.tsx").read_text(encoding="utf-8")
-    assert '"/api/fixtures/focus", live ? DISPLAY_REFRESH_MS : 10000' in frontend
-    assert "const focusLive = [...(focusCandidates?.data?.live || []), ...currentLive];" in frontend
+    assert '"/api/fixtures/focus", DISPLAY_REFRESH_MS' in frontend
+    assert "newestFootballFixtures([" in frontend
     assert "focusCandidates?.data?.upcoming || []" in frontend
     assert '/api/fixtures?date=${day}&live=true&limit=300' not in frontend
-    # Un vivo relevante gana; un vivo menor no tapa un partido importante próximo.
-    assert "const relevantLive = active.filter(m => focusPriority(m) >= 900);" in frontend
-    assert "const selection = relevantLive.length ? relevantLive : next.length ? next : active;" in frontend
+    # Any valid live match takes precedence over a scheduled fixture.
+    assert "const selection = active.length ? active : matches.filter(" in frontend
     assert "Number.isFinite(new Date(m.kickoff).getTime())" in frontend
 
 
