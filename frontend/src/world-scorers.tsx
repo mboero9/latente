@@ -15,6 +15,27 @@ import { HistoricFlag } from "./historic-flags";
 import { HistoricClubCrest, HistoricPlayerPortrait } from "./historic-media";
 import {ACTIVE_CAREER_BASELINES} from "./career-goals";
 import {useCareerGoals} from "./use-career-goals";
+import { lazy, Suspense } from "preact/compat";
+import { SportNavLogo } from "./sport-nav-logo";
+import "./history-sports.css";
+
+const HistoricalSportContent = lazy(() => import("./historical-sports")
+  .then(module => ({ default: module.HistoricalSportContent })));
+
+const historicalSports = [
+  { slug: "football", label: "Fútbol", icon: "⚽" },
+  { slug: "basketball", label: "Básquet mundial", icon: "🏀" },
+  { slug: "nba", label: "NBA", icon: "🏀" },
+  { slug: "f1", label: "Fórmula 1", icon: "🏎️" },
+  { slug: "nfl", label: "NFL", icon: "🏈" },
+  { slug: "nhl", label: "NHL", icon: "🏒" },
+  { slug: "tennis", label: "Tenis", icon: "🎾" },
+  { slug: "mlb", label: "MLB", icon: "⚾" },
+  { slug: "rugby", label: "Rugby mundial", icon: "🏉" },
+  { slug: "mma", label: "UFC", icon: "🥋" },
+  { slug: "motogp", label: "MotoGP", icon: "🏍️" },
+] as const;
+
 type HistoricScorer = {name:string;country:string;flag:string;goals:number;club:string;teamId?:number;playerId?:number;asOf:string;source?:string};
 const rows: HistoricScorer[] = [
   { ...ACTIVE_CAREER_BASELINES["Cristiano Ronaldo"], country: "Portugal", flag: "🇵🇹", club: "Al Nassr (2026)", teamId: 2939, playerId: 874 },
@@ -84,11 +105,33 @@ export function WorldScorersSection() {
   </section>;
 }
 
-/** Dedicated history route keeps all three tables as individual sections. */
-export function WorldScorersPage() {
+export function WorldScorersPage({ sport }: { sport?: string }) {
+  const selected = historicalSports.find(entry => entry.slug === sport) ?? historicalSports[0];
+  return <div class="history-sports historical-archive-page">
+    <header class="view-heading history-sports-heading"><div>
+      <h1>Histórico deportivo</h1>
+    </div></header>
+    <nav class="history-sports-nav" aria-label="Históricos por deporte">
+      {historicalSports.map(entry => <a key={entry.slug}
+        href={entry.slug === "football" ? "#/world-scorers" : "#/world-scorers/" + entry.slug}
+        aria-current={entry.slug === selected.slug ? "page" : undefined}>
+        <span class="history-sports-mark" aria-hidden="true">
+          <SportNavLogo slug={entry.slug} fallback={entry.icon} />
+        </span>
+        <span>{entry.label}</span>
+      </a>)}
+    </nav>
+    {selected.slug === "football" ? <FootballHistory /> :
+      <Suspense fallback={<p role="status">Cargando histórico…</p>}>
+        <HistoricalSportContent key={selected.slug} sport={selected.slug} />
+      </Suspense>}
+  </div>;
+}
+
+function FootballHistory() {
   return <div class="world-scorers-page historical-archive-page">
     <div class="view-heading"><div><span class="eyebrow">LATENTE · ARCHIVO DEL DEPORTE</span>
-      <h1>Histórico del fútbol</h1>
+      <h2>Histórico del fútbol</h2>
       <p>Los grandes goleadores, asistidores, títulos y récords del deporte.</p>
     </div></div>
     <nav class="historic-archive-nav" aria-label="Secciones históricas">

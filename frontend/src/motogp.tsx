@@ -93,6 +93,16 @@ function ChampionshipHistory({data}:{data:History}) {
     <a class="official-standings-link" href="https://www.motogp.com/en/stats" target="_blank" rel="noopener noreferrer">Archivo oficial MotoGP ↗</a>
   </section>;
 }
+export function MotoGPHistory() {
+  const { result, loading, error, retry } = useApi<Data>("/api/reference/motogp", 0);
+  const archive = result?.data.history;
+  if (loading) return <p role="status">Cargando campeones de MotoGP…</p>;
+  if (error || !archive?.rows.length) return <p class="coverage-notice">
+    No se pudo cargar el archivo de MotoGP. <button type="button" onClick={retry}>Reintentar</button>
+  </p>;
+  return <ChampionshipHistory data={archive} />;
+}
+
 export function MotoGPPage() {
   const [season,setSeason]=useState(new Date().getFullYear());
   const [tab,setTab]=useState<"drivers"|"results"|"calendar">("drivers");

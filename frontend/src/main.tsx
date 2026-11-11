@@ -1738,13 +1738,13 @@ function App() {
       scorers: "Goleadores", assists: "Máximos asistidores",
       teams: "Clubes y equipos", match: "Resultado y estadísticas del partido",
       sport: "Resultados y estadísticas deportivas",
-      "world-scorers": "Histórico: goleadores, asistencias, títulos y récords del fútbol",
+      "world-scorers": "Histórico deportivo",
       legends: "Messi vs Maradona vs Cristiano Ronaldo vs Pelé | Estadísticas históricas",
       leagues: "Ligas y copas", tv: "Dónde ver deportes en vivo",
     };
     const subject = league?.name || (view === "sport"
       ? rawId === "rugby" && sportSection === "nations-championship" ? "Nations Championship" : rawId.toUpperCase()
-      : "Latente");
+      : view === "world-scorers" ? sports.find(sport => sport.slug === rawId)?.name || "Fútbol" : "Latente");
     const topic = topics[view] || "Deportes";
     const localizedTopic = translateText(topic, language);
     const title = view === ""
@@ -1835,7 +1835,7 @@ function App() {
               return <a key={path} class={(active ? "active " : "") +
                   (path==="/world-scorers"?"nav-history-feature":"") + (path==="/tv"?" nav-watch-feature":"")}
                 aria-current={active ? "page" : undefined} href={link(path)}
-                title={path==="/world-scorers" ? "Abrir histórico del fútbol" : undefined}>
+                title={path==="/world-scorers" ? "Abrir histórico deportivo" : undefined}>
                   {navSport && <SportNavLogo slug={navSport.slug} fallback={navSport.emoji}/>}
                   {path==="/league/253" && <SportNavLogo slug="mls" fallback="⚽"/>}
                   <span>{translateText(label, language)}</span>
@@ -2064,7 +2064,7 @@ function App() {
           ) : view === "legends" ? (
             <FootballLegendsCompare />
           ) : view === "world-scorers" ? (
-            <WorldScorersPage />
+            <WorldScorersPage sport={rawId} />
           ) : view === "leagues" ? (
             <LeaguesView leagues={leagues} />
           ) : view === "team" ? (
