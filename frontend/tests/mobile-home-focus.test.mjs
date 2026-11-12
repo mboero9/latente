@@ -11,7 +11,10 @@ test("Home renders a mobile-only En foco before the matchday heading",()=>{
   const mobile=home.indexOf('class="mobile-home-focus"');
   const heading=home.indexOf('class="home-match-heading"');
   assert.ok(mobile>=0 && mobile<heading,"mobile focus must precede fixtures");
-  assert.match(home,/!league && spotlight && <div class="mobile-home-focus">/);
+  assert.match(home,/!league && <div class="mobile-home-focus">/);
+  assert.match(home,/spotlight \? <Focus/);
+  assert.match(home,/focus-placeholder panel/);
+  assert.match(css,/\.mobile-home-focus\{min-height:365px\}/);
   assert.match(home,/<Focus match=\{spotlight\} tz=\{tz\} incidents=\{incidentsByFixture\.get\(spotlight\.id\)\}/);
 });
 
@@ -24,4 +27,5 @@ test("Desktop keeps the existing En foco sidebar, unchanged",()=>{
   assert.match(mobile,/\.home-content-columns \.home-right-column > \.focus-card\s*\{\s*display: none;/);
   assert.doesNotMatch(mobile,/@media \(min-width:/);
 });
+
 

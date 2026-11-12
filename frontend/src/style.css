@@ -5380,8 +5380,9 @@
   box-shadow: 0 2px 8px #9b701d40, 0 0 13px #eac36a66;
 }
 @keyframes latente-history-gold-glow {
-  0%, 100% { box-shadow: 0 2px 6px #9b701d26, 0 0 8px #efca6d26; }
-  50% { box-shadow: 0 2px 8px #9b701d36, 0 0 13px #f5cf745c; }
+  /* Opacity can be composited; animating box-shadow repainted the header. */
+  0%, 100% { opacity: .9; }
+  50% { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .header .nav-rail .top-nav-items > a.nav-history-feature {
@@ -5578,6 +5579,13 @@ footer .footer-developer { order: 5; }
 /* The supplied PNG stays intact. This mask recolors only its final NTE. */
 @layer components {
 .latente-logo{position:relative;display:inline-block;flex-shrink:0;line-height:0;vertical-align:middle}
-.latente-logo::after{content:"";display:none;position:absolute;inset:0;background:#fff;mask:url('/latente-logo-3d.png') center/100% 100% no-repeat;clip-path:inset(0 10.9% 0 63.9%);pointer-events:none}
+.latente-logo::after{content:"";display:none;position:absolute;inset:0;background:#fff;mask:url('/images/brand/latente-logo-420.webp') center/100% 100% no-repeat;clip-path:inset(0 10.9% 0 63.9%);pointer-events:none}
 :root[data-theme="dark"] .latente-logo::after{display:block}
 }
+
+
+/* Keep space for async content; no animated skeleton work on the main thread. */
+.deferred-section{min-width:0;max-width:100%}
+.deferred-placeholder{min-height:var(--section-height);padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted)}
+.focus-placeholder{min-height:365px;padding:20px}
+@media(max-width:800px){.mobile-home-focus{min-height:365px}.mobile-home-focus .focus-card{min-height:365px}}

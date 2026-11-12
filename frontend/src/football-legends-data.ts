@@ -110,7 +110,7 @@ export const LEGENDS:Legend[]=[
   {
     id:"maradona",name:"Diego Maradona",shortName:"Maradona",country:"Argentina",
     portraitFile:"Elgrafico 3125 maradona.jpg",
-    portraitUrl:"/images/legends/maradona-argentina.png",
+    portraitUrl:"/images/legends/maradona-argentina-480.webp",
     portraitPage:"/images/legends/maradona-argentina.png",
     portraitCredit:"Fotografía aportada para Latente",
     era:"1976–1997",clubs:"Argentinos · Boca · Barcelona · Napoli · Sevilla · Newell’s",active:false,
@@ -248,3 +248,4 @@ export function goalsPerGame(legend:Legend):number|null {
  return !legend.goalsChangedSinceSnapshot && legend.matches!==null && legend.matches>0
    ? legend.goals/legend.matches : null;
 }
+

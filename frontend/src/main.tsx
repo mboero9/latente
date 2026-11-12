@@ -23,7 +23,9 @@ import type {
   Status,
   Meta,
 } from "./types";
-import { observeLanguage, translateText, type Language } from "./i18n";
+import type { Language } from "./i18n";
+import { useLanguage } from "./use-language";
+import { DeferredSection } from "./deferred-section";
 import { MatchMediaTabs } from "./match-media-tabs";
 import { MatchHighlightsLink } from "./match-highlights-link";
 import { LiveRecentForm, type LiveTeamForm } from "./live-form";
@@ -33,7 +35,7 @@ import { verifiedShootout } from "./penalty-score";
 import {CompetitionRulesPanel,MatchDecisionNote} from "./competition-rules";
 
 import {InternationalCupOverview, INTERNATIONAL_CUP_IDS} from "./international-cups";
-import { WatchGuide } from "./watch-guide";
+const WatchGuide = lazy(() => import("./watch-guide").then(m => ({ default: m.WatchGuide })));
 import { LeagueRecent } from "./league-recent";
 
 
@@ -59,11 +61,13 @@ const SPORT_NAV_ORDER: string[] = [
   "wnba", "basketball", "tennis", "motogp", "golf", "badminton", "cricket",
 ];
 import { AdPlacement } from "./ads";
-import { WorldScorersPage, WorldScorersSection } from "./world-scorers";
+const WorldScorersPage = lazy(() => import("./world-scorers").then(m => ({ default: m.WorldScorersPage })));
+const WorldScorersSection = lazy(() => import("./world-scorers").then(m => ({ default: m.WorldScorersSection })));
 import { editorialLeagueRank, isTopFlightLeague, isFeaturedLeague, isDevelopmentLeague } from "./league-editorial";
-import { ClubHonours, NationalHonours } from "./historical-honours";
-import { FootballLegendsCompare } from "./football-legends";
-import { MultisportHome } from "./multisport-home";
+const ClubHonours = lazy(() => import("./historical-honours").then(m => ({ default: m.ClubHonours })));
+const NationalHonours = lazy(() => import("./historical-honours").then(m => ({ default: m.NationalHonours })));
+const FootballLegendsCompare = lazy(() => import("./football-legends").then(m => ({ default: m.FootballLegendsCompare })));
+const MultisportHome = lazy(() => import("./multisport-home").then(m => ({ default: m.MultisportHome })));
 import { LivePriorityWidget } from "./live-priority-widget";
 
 
@@ -167,19 +171,22 @@ function shiftDay(day: string, delta: number) {
   d.setUTCDate(d.getUTCDate() + delta);
   return d.toISOString().slice(0, 10);
 }
-const hour = (date: string, tz: string) =>
-  new Intl.DateTimeFormat(uiLocale(), {
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-    timeZone: tz,
-  }).format(new Date(date));
-const shortDate = (date: string, tz: string) =>
-  new Intl.DateTimeFormat(uiLocale(), {
-    day: "numeric",
-    month: "short",
-    timeZone: tz,
-  }).format(new Date(date));
+// Reuse formatters across match cards and live refreshes instead of creating
+// dozens of Intl instances on every response.
+const dateFormatters = new Map<string, Intl.DateTimeFormat>();
+function dateFormatter(tz: string, kind: "hour" | "day") {
+  const locale = uiLocale(), key = `${locale}:${tz}:${kind}`;
+  let formatter = dateFormatters.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(locale, kind === "hour"
+      ? {hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: tz}
+      : {day: "numeric", month: "short", timeZone: tz});
+    dateFormatters.set(key, formatter);
+  }
+  return formatter;
+}
+const hour = (date: string, tz: string) => dateFormatter(tz, "hour").format(new Date(date));
+const shortDate = (date: string, tz: string) => dateFormatter(tz, "day").format(new Date(date));
 
 function Icon({ name }: { name: string }) {
   const paths: Record<string, string> = {
@@ -821,8 +828,8 @@ function FixturesView({
       <div class={"content-columns" + (!league ? " home-content-columns" : "")}>
         <section class="main-column">
           {/* En foco encabeza los destacados de la portada en teléfonos. */}
-          {!league && spotlight && <div class="mobile-home-focus">
-            <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />
+          {!league && <div class="mobile-home-focus">
+            {spotlight ? <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} /> : <div class="focus-placeholder panel" role="status"><strong>En foco</strong><p>{loading ? "Buscando los partidos destacados…" : "No hay partidos destacados en este momento."}</p></div>}
           </div>}
           {!league && <div class="f1-mobile-race-host"><F1RaceMobileSpotlight/></div>}
           {league ? (
@@ -859,7 +866,7 @@ function FixturesView({
               </a>)}
             <a href={link("/bracket/128")}>🏆 Cuadro del Clausura · Playoffs</a>
           </nav>}
-          {!league && !loading && matches.length === 0 && <MultisportHome />}
+          {!league && !loading && matches.length === 0 && <DeferredSection minHeight={420} label="Resultados multideporte"><MultisportHome /></DeferredSection>}
           <div class="match-controls" aria-label="Filtrar partidos">
             <div class="segmented">
               <button aria-pressed={live} class={live ? "active" : ""}
@@ -955,7 +962,7 @@ function FixturesView({
               </button>
             </div>
           )}
-          {!league && matches.length > 0 && <MultisportHome />}
+          {!league && matches.length > 0 && <DeferredSection minHeight={420} label="Resultados multideporte"><MultisportHome /></DeferredSection>}
           <Updated meta={result?.meta} />
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
@@ -978,10 +985,11 @@ function FixturesView({
             <span class="f1-home-mobile-arrow" aria-hidden="true">↗</span>
           </a>}
           {!league && <F1LiveTiming compact/>}
-          {!league && <Suspense fallback={null}><ColapintoPanel/></Suspense>}
-          {!league && <Suspense fallback={null}><F1Champions compact/></Suspense>}
-          {!league && <Suspense fallback={null}><CombatSportsPanel compact/></Suspense>}
+          {!league && <DeferredSection minHeight={680} label="Comparación de Colapinto"><ColapintoPanel/></DeferredSection>}
+          {!league && <DeferredSection minHeight={500} label="Campeones de Fórmula 1"><F1Champions compact/></DeferredSection>}
+          {!league && <DeferredSection minHeight={360} label="Deportes de combate"><CombatSportsPanel compact/></DeferredSection>}
           {!league && (
+            <DeferredSection minHeight={1200} label="Históricos del fútbol">
             <div class="home-historics" aria-label="Tablas históricas del fútbol">
               <div class="view-heading home-historics-heading">
                 <div><span class="eyebrow">EL ARCHIVO DE LATENTE</span><h2>Históricos del fútbol</h2></div>
@@ -997,6 +1005,7 @@ function FixturesView({
               <ClubHonours/>
               <NationalHonours/>
             </div>
+            </DeferredSection>
           )}
           <div class="quiet-note">
             <Icon name="refresh" />
@@ -1631,7 +1640,7 @@ function MatchView({ id, tz }: { id: number; tz: string }) {
                 ))}
               </article>
             )}
-            <WatchGuide initialSport={/copa argentina|liga profesional/i.test(m.league.name) ? "argentina" : /libertadores|sudamericana/i.test(m.league.name) ? "libertadores" : /champions/i.test(m.league.name) ? "champions" : /la liga|laliga/i.test(m.league.name) ? "laliga" : "argentina"} />
+            <Suspense fallback={<Loading />}><WatchGuide initialSport={/copa argentina|liga profesional/i.test(m.league.name) ? "argentina" : /libertadores|sudamericana/i.test(m.league.name) ? "libertadores" : /champions/i.test(m.league.name) ? "champions" : /la liga|laliga/i.test(m.league.name) ? "laliga" : "argentina"} /></Suspense>
             <CompetitionRulesPanel sport="football"
               format={m.resolution?.standings_effect==="none"?"knockout":"league"}
               season={m.season} leagueId={m.league_id}/>
@@ -1719,7 +1728,7 @@ function App() {
       const saved = localStorage.getItem("latente-language");
       return saved === "en" || saved === "pt" ? saved : "es";
     });
-  useEffect(() => observeLanguage(language), [language]);
+  const translateText = useLanguage(language);
   useEffect(() => trackHashNavigation(setRoute), []);
   useEffect(() => restoreRouteScroll(route), [route]);
   const leaguesApi = useApi<League[]>("/api/leagues", 300000),
@@ -1777,7 +1786,7 @@ function App() {
     if (ogDesc) ogDesc.content = description.slice(0, 155);
     const twitterTitle = document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]');
     if (twitterTitle) twitterTitle.content = title;
-  }, [route, league?.name, view, rawId, sportSection, language]);
+  }, [route, league?.name, view, rawId, sportSection, language, translateText]);
   const toggleTheme = () => {
     const next = theme === "light" ? "dark" : "light";
     setTheme(next);
@@ -1810,7 +1819,7 @@ function App() {
       <header class="header">
         <div class="header-inner">
           <a href="#/" class="brand" aria-label="Latente, inicio">
-            <span class="latente-logo"><img class="latente-full-logo" src="/latente-logo-3d.png" width="210" height="70" alt="Latente" /></span>
+            <span class="latente-logo"><img class="latente-full-logo" fetchPriority="high" decoding="async" src="/images/brand/latente-logo-420.webp" width="210" height="70" alt="Latente" /></span>
           </a>
           <NavRail activePath={route}>
             {[
@@ -1926,7 +1935,7 @@ function App() {
           <a class="panel-link" href="/partidos-hoy/">{language === "en" ? "Today's fixtures ↗" : language === "pt" ? "Jogos de hoje ↗" : "Partidos de hoy ↗"}</a>
           <a class="panel-link" href="/social/hora/">📰 Noticias y placas deportivas del día ↗</a>
           <div class="sidebar-bottom">
-            <span class="latente-logo"><img class="source-logo latente-source-full-logo" src="/latente-logo-3d.png" width="120" height="40" alt="Latente" /></span>
+            <span class="latente-logo"><img class="source-logo latente-source-full-logo" src="/images/brand/latente-logo-420.webp" width="120" height="40" alt="Latente" /></span>
             <div>
               <strong>© {new Date().getFullYear()} Latente</strong>
               <p>Todos los derechos reservados.</p>
@@ -2001,7 +2010,7 @@ function App() {
               No pudimos verificar el estado de actualización.
             </div>
           )}
-          {leaguesApi.loading && (isLeagueView || view === "" || view === "leagues") ? (
+          {leaguesApi.loading && (isLeagueView || view === "leagues") ? (
             <Loading />
           ) : leaguesApi.loading && view === "football" ? (
             <Loading />
@@ -2062,11 +2071,11 @@ function App() {
             </Empty>
           ) : view === "tv" ? (
             Number.isInteger(id) && id>0 ? <Suspense fallback={<Loading />}><WatchView id={id} /></Suspense> :
-              <WatchGuide initialSport={rawId || undefined} fixtureTitle={tvEventLabel(route)} />
+              <Suspense fallback={<Loading />}><WatchGuide initialSport={rawId || undefined} fixtureTitle={tvEventLabel(route)} /></Suspense>
           ) : view === "legends" ? (
-            <FootballLegendsCompare />
+            <Suspense fallback={<Loading />}><FootballLegendsCompare /></Suspense>
           ) : view === "world-scorers" ? (
-            <WorldScorersPage sport={rawId} />
+            <Suspense fallback={<Loading />}><WorldScorersPage sport={rawId} /></Suspense>
           ) : view === "leagues" ? (
             <LeaguesView leagues={leagues} />
           ) : view === "team" ? (
@@ -2085,7 +2094,7 @@ function App() {
           {view !== "bet" && view !== "match" && <AdPlacement placement="bottom" />}
           <footer>
             <a href="#/" class="footer-brand" aria-label="Latente, inicio">
-              <span class="latente-logo"><img class="latente-footer-logo" src="/latente-logo-3d.png" width="150" height="50" alt="Latente" loading="lazy"/></span>
+              <span class="latente-logo"><img class="latente-footer-logo" src="/images/brand/latente-logo-420.webp" width="150" height="50" alt="Latente" loading="lazy"/></span>
             </a>
             <span>
               © {new Date().getFullYear()} Latente. Todos los derechos reservados.
@@ -2124,4 +2133,5 @@ function App() {
 }
 
 render(<App />, document.getElementById("app")!);
+
 

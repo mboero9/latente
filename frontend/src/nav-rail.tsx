@@ -16,7 +16,8 @@ export function NavRail({ children, activePath }: NavRailProps) {
     const node = navRef.current;
     if (!node) return;
     const max = Math.max(0, node.scrollWidth - node.clientWidth);
-    setPosition({ left: Math.max(0, Math.min(max, node.scrollLeft)), max });
+    const left = Math.max(0, Math.min(max, node.scrollLeft));
+    setPosition(previous => previous.left === left && previous.max === max ? previous : {left, max});
   }, []);
 
   useEffect(() => {
@@ -124,3 +125,4 @@ export function NavRail({ children, activePath }: NavRailProps) {
     </div>}
   </div>;
 }
+

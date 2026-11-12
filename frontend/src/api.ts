@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { Result } from "./types";
+import { sharedRequest } from "./shared-request";
 
 const base = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 // Browser can refresh the persisted API every 5 s without consuming API-Football calls.
@@ -30,10 +31,7 @@ export function useApi<T>(path: string | null, interval = DISPLAY_REFRESH_MS) {
         // A 429 from our own nginx throttle is not a missing sports result.
         let response: Response | undefined;
         for (let attempt = 0; attempt < 4 && alive; attempt++) {
-          response = await fetch(`${base}${path}`, {
-            signal: controller.signal,
-            headers: { Accept: "application/json" },
-          });
+          response = await sharedRequest(`${base}${path}`, controller.signal);
           if (![429, 502, 503, 504].includes(response.status) || attempt === 3) break;
           const retryAfter = response.headers.get("Retry-After");
           const retryAfterSeconds = retryAfter === null ? NaN : Number(retryAfter);
@@ -94,3 +92,4 @@ export function useApi<T>(path: string | null, interval = DISPLAY_REFRESH_MS) {
     retry: () => setReload((x) => x + 1),
   };
 }
+

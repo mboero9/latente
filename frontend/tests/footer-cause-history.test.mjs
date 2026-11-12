@@ -16,11 +16,12 @@ test("Heard Not Hurt is a small, accessible external footer promotion",()=>{
 test("the Histórico menu points to the functioning archive even while league data loads",()=>{
   assert.match(main,/\["\/world-scorers", "✦ HISTÓRICO"\]/);
   assert.match(main,/href=\{link\(path\)\}/);
-  assert.match(main,/view === "world-scorers" \? \(\s*<WorldScorersPage/);
-  assert.match(main,/leaguesApi\.loading && \(isLeagueView \|\| view === "" \|\| view === "leagues"\)/);
+  assert.match(main,/view === "world-scorers" \? \(\s*<Suspense[^\n]*<WorldScorersPage/);
+  assert.match(main,/leaguesApi\.loading && \(isLeagueView \|\| view === "leagues"\)/);
   assert.match(css,/\.nav-rail \.top-nav-items > a\.nav-history-feature/);
   assert.match(css,/background: linear-gradient\(145deg, #fff3be/);
   assert.match(css,/@keyframes latente-history-gold-glow/);
   assert.match(css,/@media \(prefers-reduced-motion: reduce\) \{\s*\.header \.nav-rail \.top-nav-items > a\.nav-history-feature \{\s*animation: none/);
   assert.match(css,/\.nav-rail-slider input\[type="range"\]/);
 });
+

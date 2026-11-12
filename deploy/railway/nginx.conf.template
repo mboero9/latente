@@ -16,6 +16,7 @@ http {
   client_max_body_size 1k;
   gzip on;
   gzip_vary on;
+  gzip_comp_level 5;
   gzip_min_length 512;
   gzip_types application/json application/javascript text/css image/svg+xml;
   # Railway añade X-Real-IP con la IP del visitante (si falta, usar IP
@@ -122,6 +123,17 @@ http {
       proxy_read_timeout 30s;
       proxy_hide_header Server;
     }
+    # Versioned, resized originals can stay in browser caches across visits.
+    location ~ ^/images/(brand/latente-logo-420|legends/maradona-argentina-480)\.webp$ {
+      expires 1y;
+      try_files $uri =404;
+    }
+    # Non-fingerprinted first-party resources revalidate after one hour.
+    # Do not apply this rule to JSON feeds, HTML, or live API responses.
+    location ~* ^/(?:[^/]+\.(?:js|css|png|webp|ico)|logos/.*\.(?:png|jpe?g|svg|webp)|sports/.*\.(?:png|jpe?g|svg|webp))$ {
+      expires 1h;
+      try_files $uri =404;
+    }
     location /assets/ {
       # Bundled assets are hashed and immutable. Avoid noisy access logs.
       access_log off; expires 1y; try_files $uri =404; }
@@ -157,3 +169,4 @@ http {
     location ~ /\. { deny all; }
   }
 }
+

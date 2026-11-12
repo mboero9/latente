@@ -352,6 +352,8 @@ export function localizePage(language: Language, scope?: Element) {
  */
 export function observeLanguage(language: Language) {
   localizePage(language);
+  // Spanish is the canonical DOM; after restoring it there is nothing to observe.
+  if (language === "es") return () => {};
   const root = document.getElementById("app") || document.body;
   let working = false;
   const options: MutationObserverInit = {
@@ -388,3 +390,4 @@ export function observeLanguage(language: Language) {
   observer.observe(root, options);
   return () => observer.disconnect();
 }
+
