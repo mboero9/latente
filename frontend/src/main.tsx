@@ -2,6 +2,7 @@ import "./style.css";
 import "./focus-card.css";
 import { liveSnapshotExpiresAt, newestFootballFixtures } from "./football-live";
 import { MobileHomeShortcuts } from "./mobile-home-shortcuts";
+import { ClausuraOctavos2026 } from "./clausura-octavos-2026";
 import { MlsMessiFeature } from "./mls-messi-feature";
 import { uiLocale } from "./ui-locale";
 import { InstagramChannel, WhatsAppChannel } from "./whatsapp-channel";
@@ -848,6 +849,7 @@ function FixturesView({
              <span>📺 Dónde ver los partidos de hoy · Canales y plataformas por país</span>
              <span aria-hidden="true">Ver opciones ↗</span>
            </a>}
+           {league?.id === 128 && league.season === 2026 && <ClausuraOctavos2026 />}
            {league && <LeagueRecent id={league.id} season={league.season} />}
           {!league && <nav class="argentina-conmebol-shortcuts"
             aria-label="Competiciones principales">

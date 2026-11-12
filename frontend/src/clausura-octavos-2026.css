@@ -1,0 +1,42 @@
+.clausura-octavos-2026 {
+  margin-block: 1rem;
+  padding: clamp(.75rem, 2vw, 1rem);
+}
+
+.clausura-octavos-2026 h2 {
+  margin: 0 0 .7rem;
+  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+}
+
+.clausura-octavos-image {
+  display: block;
+}
+
+.clausura-octavos-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .6rem;
+  background-color: #061224;
+}
+
+.clausura-octavos-2026 details {
+  margin-block: .75rem;
+}
+
+.clausura-octavos-2026 summary {
+  cursor: pointer;
+  width: fit-content;
+}
+
+.clausura-octavos-2026 li {
+  margin-block: .4rem;
+}
+
+.clausura-octavos-2026 li span {
+  display: block;
+}
+
+.clausura-octavos-2026 a:not(.clausura-octavos-image) {
+  text-decoration: underline;
+}

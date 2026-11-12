@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { useApi } from "./api";
 import type { League, Match, Team } from "./types";
+import { ClausuraOctavos2026 } from "./clausura-octavos-2026";
 import { ArgentinePlayoffRoadmap } from "./argentine-playoff-roadmap";
 
 type BracketMatch = Match & { next_match_id?:number; qualified_team_id?:number };
@@ -149,6 +150,7 @@ export function CupBracket({league}:{league:League}) {
     <p class="updated">Llaves verificadas con los equipos y partidos importados.
       En series de ida y vuelta, ambos resultados se muestran en un mismo cruce;
       las líneas unen únicamente equipos identificados en la fase siguiente.</p>
+    {argentina2026 && edition==="clausura" && <ClausuraOctavos2026 onBracket />}
     {argentina2026 && <ArgentinePlayoffRoadmap league={league} season={season}
       edition={edition} stages={stages}/>} 
     {rounds.length>0 && argentina2026 && <h2 class="argentine-confirmed-heading">
