@@ -1,6 +1,6 @@
 import "./style.css";
 import "./focus-card.css";
-import { ARGENTINA_URUGUAY_FIXTURE_ID } from "./confirmed-match-transmissions";
+import { ARGENTINA_URUGUAY_FIXTURE_ID, TELEFE_ARGENTINA_URUGUAY } from "./confirmed-match-transmissions";
 import { liveSnapshotExpiresAt, newestFootballFixtures } from "./football-live";
 import { MobileHomeShortcuts } from "./mobile-home-shortcuts";
 import { CLAUSURA_PLAYOFFS } from "./clausura-2026";
@@ -645,6 +645,8 @@ function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match |
 }
 
 function Focus({ match: m, tz, incidents }: { match: Match; tz: string; incidents?: LiveIncidentSnapshot }) {
+  const telefe = m.id === ARGENTINA_URUGUAY_FIXTURE_ID ? TELEFE_ARGENTINA_URUGUAY : null;
+  const ScoreDisplay = telefe ? "a" : "div";
   const shootout = verifiedShootout(m);
   const active = LIVE.has(m.status);
   const pendingUpdate = ["NS", "TBD"].includes(m.status) &&
@@ -668,11 +670,13 @@ function Focus({ match: m, tz, incidents }: { match: Match; tz: string; incident
           <Badge team={m.home} large />
           <strong data-no-translate>{m.home.name}</strong>
         </div>
-        <div class="focus-score-display" aria-label={`Marcador: ${m.home.name} ${number(m.home_goals)} a ${number(m.away_goals)} ${m.away.name}`}>
+        <ScoreDisplay class="focus-score-display"
+          href={telefe ? link(`/match/${m.id}`) : undefined}
+          aria-label={`${telefe ? "Abrir ficha del partido. " : ""}Marcador: ${m.home.name} ${number(m.home_goals)} a ${number(m.away_goals)} ${m.away.name}`}>
           {number(m.home_goals)}
           <span>:</span>
           {number(m.away_goals)}
-        </div>
+        </ScoreDisplay>
         <div>
           <Badge team={m.away} large />
           <strong data-no-translate>{m.away.name}</strong>
@@ -682,9 +686,10 @@ function Focus({ match: m, tz, incidents }: { match: Match; tz: string; incident
       {active && <LiveIncidentStrip match={m} snapshot={incidents} compact />}
       <div class="focus-footer">
         <span>{active ? (labels[m.status] || `${m.elapsed ?? "—"} minutos`) : pendingUpdate ? `Inicio previsto ${hour(m.kickoff, tz)} · aguardando actualización` : `Comienza ${shortDate(m.kickoff, tz)} · ${hour(m.kickoff, tz)}`}</span>
-        <a href={link(`/match/${m.id}`)}>Ver partido <span aria-hidden="true">→</span></a>
-        {m.id === ARGENTINA_URUGUAY_FIXTURE_ID &&
-          <a href={link(`/tv/${m.id}`)}>Dónde verlo <span aria-hidden="true">↗</span></a>}
+        {telefe ? <a href={link(`/tv/${m.id}`)}>
+          <img class="focus-channel-logo" src={telefe.logoSrc} width="24" height="24" alt={telefe.name} />
+          Dónde verlo <span aria-hidden="true">↗</span>
+        </a> : <a href={link(`/match/${m.id}`)}>Ver partido <span aria-hidden="true">→</span></a>}
       </div>
     </article>
   );
