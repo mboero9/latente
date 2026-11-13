@@ -61,7 +61,7 @@ const SPORT_NAV_ORDER: string[] = [
   "nba", "f1", "nfl", "mlb", "nhl", "rugby", "mma", "boxing",
   "wnba", "basketball", "tennis", "motogp", "golf", "badminton", "cricket",
 ];
-import { AdPlacement, BetssonMobileHomeBanner } from "./ads";
+import { AdPlacement, BetssonResponsiveBanner } from "./ads";
 const WorldScorersPage = lazy(() => import("./world-scorers").then(m => ({ default: m.WorldScorersPage })));
 const WorldScorersSection = lazy(() => import("./world-scorers").then(m => ({ default: m.WorldScorersSection })));
 import { editorialLeagueRank, isTopFlightLeague, isFeaturedLeague, isDevelopmentLeague } from "./league-editorial";
@@ -1968,12 +1968,9 @@ function App() {
               </select>
             </label>
           </div>
-          {view !== "bet" && view !== "match" && (!view ? (
-            <>
-              <BetssonMobileHomeBanner />
-              <div class="latente-ad--top-desktop-only"><AdPlacement placement="top" /></div>
-            </>
-          ) : <AdPlacement placement="top" />)}
+          {/* One responsive campaign above the editorial content on Home,
+              sports, leagues and championship pages (not individual matches). */}
+          {view !== "bet" && view !== "match" && <BetssonResponsiveBanner />}
           {!view && mode !== "demo" &&
             <Suspense fallback={null}><NationsLiveHome tz={tz} /></Suspense>}
           {!view && <OrganicDiscovery language={language} />}

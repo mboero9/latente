@@ -5590,32 +5590,55 @@ footer .footer-developer { order: 5; }
 .focus-placeholder{min-height:365px;padding:20px}
 @media(max-width:800px){.mobile-home-focus{min-height:365px}.mobile-home-focus .focus-card{min-height:365px}}
 
-
-/* Official Betsson affiliate creative: mobile Home top slot only. */
+/* Betsson affiliate banners: no white outline; subtle raised 3D frame on both themes.
+   The Bannerflow artwork itself is never restyled. */
 @layer components {
-  .latente-ad--betsson-mobile { display: none; }
+  .latente-ad--betsson {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-width: 0;
+    margin: 15px 0 25px;
+    padding: 10px 12px 8px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(155deg, #17314d 0%, #0c2038 53%, #09192e 100%);
+    box-shadow: 0 5px 0 #061525, 0 15px 27px rgba(5, 20, 37, .31),
+                inset 0 1px 0 rgba(255,255,255,.12);
+    transform: translateZ(0);
+    overflow: hidden;
+  }
   .latente-ad__betsson-unit {
     width: 100%;
     min-width: 0;
-    min-height: 100px;
-    overflow: hidden;
+    min-height: 90px;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
   }
-  .latente-ad__betsson-unit iframe,
-  .latente-ad__betsson-unit img { max-width: 100%; }
+  .latente-ad--betsson .latente-ad__betsson-unit iframe,
+  .latente-ad--betsson .latente-ad__betsson-unit img {
+    max-width: 100%;
+  }
   .latente-ad__betsson-note {
     display: block;
-    margin-top: 6px;
+    margin-top: 7px;
     text-align: center;
-    font-size: .68rem;
-    color: var(--muted);
+    font-size: .67rem;
+    line-height: 1.35;
+    color: #c9d9e9;
   }
 }
 @layer responsive {
   @media (max-width: 800px) {
-    .latente-ad--betsson-mobile { display: block; }
-    .latente-ad--top-desktop-only { display: none; }
+    .latente-ad--betsson {
+      padding: 8px 8px 7px;
+      margin: 12px 0 22px;
+      border: 0;
+      border-radius: 13px;
+      box-shadow: 0 4px 0 #061525, 0 12px 22px rgba(5,20,37,.28),
+                  inset 0 1px 0 rgba(255,255,255,.11);
+    }
+    .latente-ad__betsson-unit { min-height: 96px; }
   }
 }

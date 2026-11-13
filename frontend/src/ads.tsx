@@ -132,43 +132,58 @@ export function AdPlacement({ placement }: { placement: AdPlacementName }) {
   );
 }
 
-
 /**
- * Betsson's official affiliate creative for the mobile Home top slot.
- * Inject the supplied Bannerflow loader only on mobile; JSX script tags do
- * not execute reliably when inserted by Preact.
+ * Official affiliate creatives supplied by the owner.
+ * Only one Bannerflow campaign is injected according to viewport width.
+ * Reused at the top of Home, sport hubs, leagues, cups and championships.
+ * Keep the lower responsible-gaming notice without repeating a top caption.
  */
-const betssonMobileBannerSrc = "https://c.bannerflow.net/a/6687b6185c0c75372b08a43f?did=657fff592225a91f2b2e2296&deeplink=on&adgroupid=6687b6185c0c75372b08a446&redirecturl=https://record.caba.betsson.bet.ar/_wWgR2CkEwCnFzZ2jGQhZiWiIpv4mgE0q/1&media=208343&campaign=1";
+const betssonCreatives = {
+  mobile: "https://c.bannerflow.net/a/6687b6185c0c75372b08a43f?did=657fff592225a91f2b2e2296&deeplink=on&adgroupid=6687b6185c0c75372b08a446&redirecturl=https://record.caba.betsson.bet.ar/_wWgR2CkEwCnFzZ2jGQhZiWiIpv4mgE0q/1&media=208343&campaign=1",
+  desktop: "https://c.bannerflow.net/a/6a35541c1a5b863d11126646?did=657fff592225a91f2b2e2296&deeplink=on&adgroupid=6687b6185c0c75372b08a446&redirecturl=https://record.caba.betsson.bet.ar/_wWgR2CkEwCk7nqAkBHEfy9Z9mTUf6nDH/1&media=210836&campaign=1",
+} as const;
 
-export function BetssonMobileHomeBanner() {
+export function BetssonResponsiveBanner() {
   const mountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const mobile = window.matchMedia("(max-width: 800px)");
+    const host = mountRef.current;
+    if (!host) return;
+    const mobileViewport = window.matchMedia("(max-width: 800px)");
+    let nearViewport = false;
+
     const syncBanner = () => {
-      const container = mountRef.current;
-      if (!container) return;
-      if (!mobile.matches) {
-        container.replaceChildren();
-        return;
-      }
-      if (container.querySelector("script")) return;
+      if (!nearViewport) return;
+      const variant = mobileViewport.matches ? "mobile" : "desktop";
+      if (host.dataset.betssonVariant === variant) return;
+      // Remove the previous creative before switching viewport formats.
+      host.replaceChildren();
+      host.dataset.betssonVariant = variant;
       const script = document.createElement("script");
-      script.src = betssonMobileBannerSrc;
+      script.src = betssonCreatives[variant];
       script.async = true;
-      container.appendChild(script);
+      host.appendChild(script);
     };
-    syncBanner();
-    mobile.addEventListener("change", syncBanner);
+
+    // Keep third-party network work offscreen until the advertising slot nears view.
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      nearViewport = true;
+      observer.disconnect();
+      syncBanner();
+    }, { rootMargin: "220px" });
+    observer.observe(host);
+    mobileViewport.addEventListener("change", syncBanner);
+
     return () => {
-      mobile.removeEventListener("change", syncBanner);
-      mountRef.current?.replaceChildren();
+      observer.disconnect();
+      mobileViewport.removeEventListener("change", syncBanner);
+      host.replaceChildren();
     };
   }, []);
 
   return (
-    <aside class="latente-ad latente-ad--betsson-mobile" aria-label="Publicidad de Betsson para mayores de 18 años">
-      <span class="latente-ad__label">Publicidad · +18</span>
+    <aside class="latente-ad latente-ad--betsson" aria-label="Publicidad de Betsson para mayores de 18 años">
       <div ref={mountRef} class="latente-ad__betsson-unit" />
       <small class="latente-ad__betsson-note">Jugá responsablemente. Solo mayores de 18 años.</small>
     </aside>
