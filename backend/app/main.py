@@ -455,7 +455,12 @@ def fixture_focus_candidates():
         .exists()
     )
     argentine_marquee = and_(Fixture.league_id == 128, argentine_marquee)
+    argentina_national_match = and_(
+        Fixture.source == "api",
+        or_(Fixture.home_id == 26, Fixture.away_id == 26),  # API-Football senior men's team
+    )
     priority = case(
+        (argentina_national_match, -2),
         (miami_match, -1),
         (argentine_marquee, -1),
         *((Fixture.league_id == league_id, i)
@@ -475,12 +480,14 @@ def fixture_focus_candidates():
             base.where(
                 Fixture.status.in_(("NS", "TBD")),
                 # El estado NS puede seguir varios minutos atrasado tras
-                # el saque inicial. Mantenemos el encuentro prioritario de
-                # Inter Miami hasta tres horas despues, sin inventar un LIVE.
+                # el saque inicial. Conservamos los partidos prioritarios
+                # hasta tres horas después para mostrar que faltan datos.
                 or_(
                     Fixture.kickoff >= now - timedelta(minutes=5),
-                    and_(or_(miami_match, argentine_marquee),
-                         Fixture.kickoff >= now - timedelta(hours=3)),
+                    and_(
+                        or_(argentina_national_match, miami_match, argentine_marquee),
+                        Fixture.kickoff >= now - timedelta(hours=3),
+                    ),
                 ),
                 Fixture.kickoff <= now + timedelta(hours=36),
             )
