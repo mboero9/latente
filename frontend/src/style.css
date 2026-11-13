@@ -5589,3 +5589,15 @@ footer .footer-developer { order: 5; }
 .deferred-placeholder{min-height:var(--section-height);padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted)}
 .focus-placeholder{min-height:365px;padding:20px}
 @media(max-width:800px){.mobile-home-focus{min-height:365px}.mobile-home-focus .focus-card{min-height:365px}}
+
+/* NBA scoreboards: depth and clear live/final states without modifying the Home. */
+.nba-score-3d{position:relative;overflow:hidden;border:1px solid rgba(72,163,255,.32);border-radius:18px;background:linear-gradient(145deg,rgba(13,44,92,.92),rgba(9,18,43,.96) 68%,rgba(23,67,125,.88));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 24px rgba(0,0,0,.22);transition:transform .18s ease,box-shadow .18s ease}
+.nba-score-3d:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 15px 30px rgba(0,0,0,.3)}
+.nba-score-3d .sport-game-teams{padding:12px 0;gap:12px}
+.nba-score-3d .sport-game-teams>span{font-weight:900;font-size:clamp(1.35rem,3vw,2.15rem);letter-spacing:.02em;color:#f4f8ff;text-shadow:0 2px 9px rgba(54,153,255,.55)}
+.nba-score-3d .sport-team img{filter:drop-shadow(0 6px 5px rgba(0,0,0,.55));max-height:65px}
+.nba-score-state{display:inline-flex;align-items:center;align-self:flex-start;padding:4px 9px;border-radius:20px;font-size:.72rem;letter-spacing:.06em;color:#c6ddff;background:rgba(56,123,218,.22)}
+.nba-score-live .nba-score-state{color:#fff;background:#b3263a;box-shadow:0 0 12px rgba(255,50,70,.32)}
+.nba-game-stats-link{display:block;margin-top:12px;padding:11px 13px;text-align:center;border-radius:11px;border:1px solid rgba(99,194,255,.5);background:linear-gradient(120deg,rgba(26,91,176,.8),rgba(14,52,119,.85));color:#fff!important;font-weight:700;text-decoration:none}
+.nba-game-stats-link:hover,.nba-game-stats-link:focus-visible{background:linear-gradient(120deg,#176cc3,#13478e);outline-offset:3px}
+@media(max-width:600px){.nba-score-3d .sport-game-teams{gap:6px}.nba-score-3d .sport-team img{max-height:46px}.nba-game-stats-link{font-size:.82rem}}
