@@ -1,5 +1,6 @@
 import "./style.css";
 import "./focus-card.css";
+import { ARGENTINA_URUGUAY_FIXTURE_ID } from "./confirmed-match-transmissions";
 import { liveSnapshotExpiresAt, newestFootballFixtures } from "./football-live";
 import { MobileHomeShortcuts } from "./mobile-home-shortcuts";
 import { CLAUSURA_PLAYOFFS } from "./clausura-2026";
@@ -670,6 +671,8 @@ function Focus({ match: m, tz, incidents }: { match: Match; tz: string; incident
       <div class="focus-footer">
         <span>{active ? (labels[m.status] || `${m.elapsed ?? "—"} minutos`) : pendingUpdate ? `Inicio previsto ${hour(m.kickoff, tz)} · aguardando actualización` : `Comienza ${shortDate(m.kickoff, tz)} · ${hour(m.kickoff, tz)}`}</span>
         <a href={link(`/match/${m.id}`)}>Ver partido <span aria-hidden="true">→</span></a>
+        {m.id === ARGENTINA_URUGUAY_FIXTURE_ID &&
+          <a href={link(`/tv/${m.id}`)}>Dónde verlo <span aria-hidden="true">↗</span></a>}
       </div>
     </article>
   );
