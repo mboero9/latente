@@ -9,6 +9,7 @@ import { footballBroadcastCategory } from "./official-broadcasters";
 import { WATCH_COUNTRIES, officialViewingForMatch } from "./watch-guide";
 import type { Match } from "./types";
 import { WatchPlatformCard } from "./watch-platform-card";
+import { ARGENTINA_URUGUAY_FIXTURE_ID, TELEFE_ARGENTINA_URUGUAY } from "./confirmed-match-transmissions";
 
 type Country = (typeof WATCH_COUNTRIES)[number]["code"];
 
@@ -28,6 +29,8 @@ export function WatchView({ id }: { id:number }) {
   const sources=category
     ? officialViewingForMatch(country,category)
     : {local:[],directory:[]};
+  const telefe = match && id === ARGENTINA_URUGUAY_FIXTURE_ID && country === "AR"
+    ? TELEFE_ARGENTINA_URUGUAY : null;
   const countryName=WATCH_COUNTRIES.find(c=>c.code===country)?.name || country;
   return <section class="watch-view">
     <a class="back-link" href={`#/match/${id}`}>← Volver al partido</a>
@@ -49,6 +52,13 @@ export function WatchView({ id }: { id:number }) {
             </select>
           </label>
         </div>
+        {telefe ? <>
+          <h3>Transmisión confirmada en {countryName}</h3>
+          <div class="watch-services watch-platform-grid">
+            <WatchPlatformCard source={telefe} />
+          </div>
+          <p><a href={telefe.evidence} target="_blank" rel="noopener noreferrer">Confirmación de Telefe Noticias ↗</a></p>
+        </> : <>
         <p>Se muestran operadores con cobertura de la competición para <strong>{countryName}</strong>.
           <strong> No verificamos que transmitan este partido específico.</strong>
           Los derechos dependen del encuentro, la fecha, el plan y el país.</p>
@@ -72,6 +82,7 @@ export function WatchView({ id }: { id:number }) {
           esta liga. No se asigna ninguna plataforma por defecto.</p>}
         <p class="updated">Estas opciones son enlaces a programación y operadores oficiales,
           no a transmisiones directas garantizadas. Latente no aloja ni enlaza señales no autorizadas.</p>
+        </>}
         <a class="back-link" href="#/tv">Ver guía general de transmisiones por país ↗</a>
       </article>}
   </section>;
