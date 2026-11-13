@@ -131,3 +131,46 @@ export function AdPlacement({ placement }: { placement: AdPlacementName }) {
     </aside>
   );
 }
+
+
+/**
+ * Betsson's official affiliate creative for the mobile Home top slot.
+ * Inject the supplied Bannerflow loader only on mobile; JSX script tags do
+ * not execute reliably when inserted by Preact.
+ */
+const betssonMobileBannerSrc = "https://c.bannerflow.net/a/6687b6185c0c75372b08a43f?did=657fff592225a91f2b2e2296&deeplink=on&adgroupid=6687b6185c0c75372b08a446&redirecturl=https://record.caba.betsson.bet.ar/_wWgR2CkEwCnFzZ2jGQhZiWiIpv4mgE0q/1&media=208343&campaign=1";
+
+export function BetssonMobileHomeBanner() {
+  const mountRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 800px)");
+    const syncBanner = () => {
+      const container = mountRef.current;
+      if (!container) return;
+      if (!mobile.matches) {
+        container.replaceChildren();
+        return;
+      }
+      if (container.querySelector("script")) return;
+      const script = document.createElement("script");
+      script.src = betssonMobileBannerSrc;
+      script.async = true;
+      container.appendChild(script);
+    };
+    syncBanner();
+    mobile.addEventListener("change", syncBanner);
+    return () => {
+      mobile.removeEventListener("change", syncBanner);
+      mountRef.current?.replaceChildren();
+    };
+  }, []);
+
+  return (
+    <aside class="latente-ad latente-ad--betsson-mobile" aria-label="Publicidad de Betsson para mayores de 18 años">
+      <span class="latente-ad__label">Publicidad · +18</span>
+      <div ref={mountRef} class="latente-ad__betsson-unit" />
+      <small class="latente-ad__betsson-note">Jugá responsablemente. Solo mayores de 18 años.</small>
+    </aside>
+  );
+}
