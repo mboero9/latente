@@ -2,7 +2,8 @@ import "./style.css";
 import "./focus-card.css";
 import { liveSnapshotExpiresAt, newestFootballFixtures } from "./football-live";
 import { MobileHomeShortcuts } from "./mobile-home-shortcuts";
-import { ClausuraOctavos2026 } from "./clausura-octavos-2026";
+import { CLAUSURA_PLAYOFFS } from "./clausura-2026";
+import { ClausuraShortcut } from "./clausura-shortcut";
 import { MlsMessiFeature } from "./mls-messi-feature";
 import { uiLocale } from "./ui-locale";
 import { InstagramChannel, WhatsAppChannel } from "./whatsapp-channel";
@@ -95,10 +96,8 @@ const argentinaLeagueName = (l:League) =>
     ? "Torneo Clausura 2026 · Liga Profesional"
     : l.name;
 const LATENTE_PRIMARY_LEAGUES = [
-  {id:2,label:"🏆 Champions League"},
   {id:13,label:"🏆 Libertadores"},
   {id:3,label:"🏆 Europa League"},
-  {id:128,label:CURRENT_CLAUSURA_2026?"🇦🇷 Torneo Clausura 2026":"🇦🇷 Primera División"},
   {id:11,label:"🏆 Sudamericana"},
   {id:130,label:"🏆 Copa Argentina"},
 ] as const;
@@ -856,15 +855,18 @@ function FixturesView({
              <span>📺 Dónde ver los partidos de hoy · Canales y plataformas por país</span>
              <span aria-hidden="true">Ver opciones ↗</span>
            </a>}
-           {league?.id === 128 && league.season === 2026 && <ClausuraOctavos2026 />}
+          {league?.id === 128 && league.season === 2026 && <a class="panel clausura-league-link" href={CLAUSURA_PLAYOFFS}>
+            Cuadro de playoffs del Torneo Clausura 2026 <span aria-hidden="true">↗</span>
+          </a>}
            {league && <LeagueRecent id={league.id} season={league.season} />}
-          {!league && <nav class="argentina-conmebol-shortcuts"
-            aria-label="Competiciones principales">
-            {LATENTE_PRIMARY_LEAGUES.filter(item=>leagues.some(l=>l.id===item.id))
-              .map(item=><a href={link(`/league/${item.id}`)} key={item.id}>
-                {item.label}
-              </a>)}
-            <a href={link("/bracket/128")}>🏆 Cuadro del Clausura · Playoffs</a>
+          {!league && <nav class="clausura-shortcuts-nav" aria-label="Competiciones principales">
+            <ClausuraShortcut />
+            <div class="argentina-conmebol-shortcuts">
+              {LATENTE_PRIMARY_LEAGUES.filter(item=>leagues.some(l=>l.id===item.id))
+                .map(item=><a href={link(`/league/${item.id}`)} key={item.id}>
+                  {item.label}
+                </a>)}
+            </div>
           </nav>}
           {!league && !loading && matches.length === 0 && <DeferredSection minHeight={420} label="Resultados multideporte"><MultisportHome /></DeferredSection>}
           <div class="match-controls" aria-label="Filtrar partidos">
@@ -1737,8 +1739,12 @@ function App() {
     status = statusApi.result?.data;
   const mode = status?.mode || leaguesApi.result?.meta.mode;
   const [, view = "", rawId = "", sportSection = ""] = route.split("/"),
-    id = Number(rawId),
-    league = leagues.find((l) => l.id === id);
+    id = Number(rawId);
+  const isClausuraBracket = view === "bracket" && id === 128 && sportSection === "clausura";
+  const league = leagues.find((l) => l.id === id) ?? (isClausuraBracket
+    ? { id: 128, name: "Liga Profesional Argentina", country: "Argentina", kind: "League",
+        season: 2026, loaded_seasons: [], coverage: {} }
+    : undefined);
   const isLeagueView = ["league", "table", "scorers", "assists", "teams", "fixtures", "bracket", "history", "promedios", "annual", "alltime", "analytics"].includes(view);
   useEffect(() => {
     // Per-section metadata improves sharing and browser navigation.
@@ -1746,6 +1752,7 @@ function App() {
     // are required before exposing them in a search engine sitemap.
     const topics: Record<string,string> = {
       league: "Resultados y fixture", table: "Tabla de posiciones",
+      bracket: "Cuadro de playoffs",
       scorers: "Goleadores", assists: "Máximos asistidores",
       teams: "Clubes y equipos", match: "Resultado y estadísticas del partido",
       sport: "Resultados y estadísticas deportivas",
@@ -1753,7 +1760,7 @@ function App() {
       legends: "Messi vs Maradona vs Cristiano Ronaldo vs Pelé | Estadísticas históricas",
       leagues: "Ligas y copas", tv: "Dónde ver deportes en vivo",
     };
-    const subject = league?.name || (view === "sport"
+    const subject = (isClausuraBracket ? "Torneo Clausura 2026" : league?.name) || (view === "sport"
       ? rawId === "rugby" && sportSection === "nations-championship" ? "Nations Championship" : rawId.toUpperCase()
       : view === "world-scorers" ? sports.find(sport => sport.slug === rawId)?.name || "Fútbol" : "Latente");
     const topic = topics[view] || "Deportes";
@@ -2010,13 +2017,13 @@ function App() {
               No pudimos verificar el estado de actualización.
             </div>
           )}
-          {leaguesApi.loading && (isLeagueView || view === "leagues") ? (
+          {leaguesApi.loading && (isLeagueView || view === "leagues") && !isClausuraBracket ? (
             <Loading />
           ) : leaguesApi.loading && view === "football" ? (
             <Loading />
           ) : isLeagueView ? (
             league ? (
-              <div key={`${view}-${id}`}>
+              <div key={`${view}-${id}${isClausuraBracket ? "-clausura" : ""}`}>
                 {view === "league" && INTERNATIONAL_CUP_IDS.has(league.id) ? (
                   <InternationalCupOverview league={league} />
                 ) : view === "league" && league.kind?.toLowerCase() !== "league" ? (
@@ -2030,7 +2037,7 @@ function App() {
                     setDay={setDay}
                   />
                 ) : view === "bracket" ? (
-                  <Suspense fallback={<Loading />}><CupBracket league={league} /></Suspense>
+                  <Suspense fallback={<Loading />}><CupBracket league={league} initialSeason={isClausuraBracket ? 2026 : undefined} /></Suspense>
                 ) : view === "table" ? (
                   <TableView league={league} />
                 ) : view === "analytics" ? (

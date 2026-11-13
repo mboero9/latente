@@ -1,0 +1,179 @@
+.afa-roadmap-clausura {
+  container-type: inline-size;
+  gap: 14px;
+}
+
+.clausura-playoffs-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(112deg, var(--surface), var(--green-soft));
+}
+
+.clausura-playoffs-heading h2 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: clamp(1.2rem, 3vw, 1.7rem);
+  letter-spacing: -.03em;
+}
+
+.clausura-playoffs-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.clausura-playoffs-heading strong {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--green);
+  font-size: .76rem;
+}
+
+.afa-roadmap-clausura .afa-roadmap-scroll {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 45%, var(--bg));
+}
+
+.afa-roadmap-clausura .afa-roadmap-grid {
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(17px, 2.5cqi, 32px);
+}
+
+.afa-roadmap-clausura .afa-roadmap-round h3 {
+  margin: 0 0 3px;
+  color: var(--green);
+}
+
+.afa-roadmap-clausura .afa-roadmap-slots {
+  height: 1050px;
+  padding-top: 10px;
+}
+
+.afa-roadmap-clausura .afa-slot {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 3px 8px #05274914;
+}
+
+.afa-roadmap-clausura .afa-slot.has-confirmed {
+  border-inline-start-color: var(--green);
+}
+
+.afa-roadmap-clausura .afa-slot-header strong {
+  color: var(--green);
+}
+
+.afa-roadmap-clausura .afa-slot-team {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 6px;
+  min-height: 22px;
+  font-size: .78rem;
+  font-weight: 650;
+}
+
+.afa-roadmap-clausura .afa-slot-team-name {
+  grid-column: 2;
+}
+
+.afa-roadmap-clausura .afa-slot-team .team-mark {
+  width: 22px;
+  height: 22px;
+  padding: 2px;
+  border-radius: 6px;
+  background: var(--soft);
+}
+
+.afa-roadmap-clausura .afa-slot-team b {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.afa-roadmap-clausura .afa-slot-footer {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-height: 17px;
+  padding-top: 5px;
+  border-top: 1px solid var(--line);
+  font-size: .7rem;
+}
+
+.afa-roadmap-clausura .afa-slot-footer time {
+  font-variant-numeric: tabular-nums;
+}
+
+.afa-roadmap-clausura .afa-slot-footer a {
+  margin-inline-start: auto;
+  font-weight: 700;
+}
+
+.clausura-round-picker {
+  display: none;
+}
+
+@container (max-width: 860px) {
+  .clausura-round-picker {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--soft);
+  }
+
+  .clausura-round-picker button {
+    min-height: 40px;
+    padding: 5px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font-size: .78rem;
+    font-weight: 700;
+  }
+
+  .clausura-round-picker button[aria-pressed="true"] {
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--green);
+    box-shadow: 0 2px 5px #05274912;
+  }
+
+  .afa-roadmap-clausura .afa-roadmap-scroll {
+    padding: 11px;
+  }
+
+  .afa-roadmap-clausura .afa-roadmap-grid {
+    display: block;
+  }
+
+  .afa-roadmap-clausura .afa-roadmap-wires,
+  .afa-roadmap-clausura .afa-roadmap-round[data-visible="false"] {
+    display: none;
+  }
+
+  .afa-roadmap-clausura .afa-roadmap-slots {
+    height: auto;
+    gap: 9px;
+  }
+
+  .afa-roadmap-clausura .afa-slot-team {
+    font-size: .86rem;
+  }
+}

@@ -1,0 +1,90 @@
+.clausura-shortcuts-nav {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.clausura-shortcuts-nav .argentina-conmebol-shortcuts {
+  min-width: 0;
+}
+
+.clausura-shortcuts-nav .argentina-conmebol-shortcuts > a:first-child {
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.clausura-shortcut {
+  position: relative;
+  flex: none;
+  padding-top: 2px;
+}
+
+.clausura-shortcut button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--green);
+  font-size: .78rem;
+  font-weight: 750;
+}
+
+.clausura-shortcut button[aria-expanded="true"] {
+  background: var(--green-soft);
+}
+
+.clausura-chevron {
+  width: .45em;
+  height: .45em;
+  margin: -.2em .15em 0 .1em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.clausura-shortcut-popup {
+  position: absolute;
+  inset: 100% auto auto 0;
+  z-index: 12;
+  width: max-content;
+  padding-top: 5px;
+}
+
+.clausura-shortcut-popup a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 6px 16px #061b3240;
+  font-size: .82rem;
+  font-weight: 750;
+}
+
+.clausura-shortcut-popup a:hover {
+  background: var(--soft);
+}
+
+.clausura-shortcut :focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.clausura-league-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  color: var(--green);
+  font-weight: 750;
+}

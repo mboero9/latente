@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { useApi } from "./api";
 import type { League, Match, Team } from "./types";
-import { ClausuraOctavos2026 } from "./clausura-octavos-2026";
+import { CLAUSURA_PLAYOFFS } from "./clausura-2026";
 import { ArgentinePlayoffRoadmap } from "./argentine-playoff-roadmap";
 
 type BracketMatch = Match & { next_match_id?:number; qualified_team_id?:number };
@@ -9,6 +9,7 @@ type Stage = { name:string; order:number; matches:BracketMatch[]; tie_count?:num
 type Bracket = { stages:Stage[]; season:number; league:string };
 type Tie = {key:string; teams:[Team,Team]; matches:BracketMatch[]};
 type StageWithTies = Stage & {ties:Tie[]};
+const EMPTY_STAGES:Stage[]=[];
 
 // Sixteen fixtures in the Round of 16 normally represent eight two-leg
 // matchups. Group by the identity of BOTH teams, regardless of home advantage.
@@ -74,14 +75,15 @@ function MatchupCard({tie,top}:{tie:Tie;top:number}) {
   </article>;
 }
 
-export function CupBracket({league}:{league:League}) {
-  const [season,setSeason]=useState(league.season);
+export function CupBracket({league,initialSeason=league.season}:{league:League;initialSeason?:number}) {
+  const [season,setSeason]=useState(initialSeason);
   const [edition,setEdition]=useState<"clausura"|"apertura">("clausura");
   const argentina2026=league.id===128 && season===2026;
+  const clausura=argentina2026 && edition==="clausura";
   const bracketEndpoint="/api/leagues/"+league.id+"/bracket?season="+season+
     (argentina2026?"&edition="+edition:"");
   const {result,loading,error,retry}=useApi<Bracket>(bracketEndpoint,120000);
-  const stages=result?.data?.stages||[];
+  const stages=result?.data?.stages ?? EMPTY_STAGES;
   const rounds=useMemo<StageWithTies[]>(
     ()=>stages.map(stage=>({...stage,ties:groupBracketTies(stage.matches)})),
     [result?.data],
@@ -132,7 +134,7 @@ export function CupBracket({league}:{league:League}) {
       <h1>{argentina2026 ? "Torneo "+(edition==="clausura"?"Clausura":"Apertura")+" 2026 · Playoffs" : league.name+" · Playoffs"}</h1></div>
       <label class="season-label">Temporada
         <select value={season} onChange={e=>setSeason(Number(e.currentTarget.value))}>
-          {[...new Set([league.season,...(league.loaded_seasons||[])])].sort((a,b)=>b-a)
+          {[...new Set([initialSeason,league.season,...(league.loaded_seasons||[])])].sort((a,b)=>b-a)
             .map(y=><option value={y}>{y}</option>)}
         </select>
       </label>
@@ -144,18 +146,18 @@ export function CupBracket({league}:{league:League}) {
         aria-pressed={edition==="apertura"} onClick={()=>setEdition("apertura")}>Apertura</button>
     </div>}
     <nav class="subnav" aria-label="Vistas de la copa">
-      <a class="active" href={`#/bracket/${league.id}`}>Llave de playoffs</a>
+      <a class="active" href={clausura ? CLAUSURA_PLAYOFFS : `#/bracket/${league.id}`}>Llave de playoffs</a>
       <a href={`#/fixtures/${league.id}`}>Todos los partidos</a>
     </nav>
-    <p class="updated">Llaves verificadas con los equipos y partidos importados.
+    {!clausura && <p class="updated">Llaves verificadas con los equipos y partidos importados.
       En series de ida y vuelta, ambos resultados se muestran en un mismo cruce;
-      las líneas unen únicamente equipos identificados en la fase siguiente.</p>
-    {argentina2026 && edition==="clausura" && <ClausuraOctavos2026 onBracket />}
+      las líneas unen únicamente equipos identificados en la fase siguiente.</p>}
     {argentina2026 && <ArgentinePlayoffRoadmap league={league} season={season}
       edition={edition} stages={stages}/>} 
-    {rounds.length>0 && argentina2026 && <h2 class="argentine-confirmed-heading">
+    {!clausura && rounds.length>0 && argentina2026 && <h2 class="argentine-confirmed-heading">
       Cruces de eliminación efectivamente publicados</h2>}
-    {loading?<p>Cargando cuadro de copa…</p>:
+    {clausura ? (error && <p class="updated">No se pudo actualizar el marcador. <button onClick={retry}>Reintentar</button></p>) :
+      loading?<p>Cargando cuadro de copa…</p>:
       error?<p>{error} <button onClick={retry}>Reintentar</button></p>:
       rounds.length ? <>
         <div class="knockout-scroll" role="region" tabIndex={0}
