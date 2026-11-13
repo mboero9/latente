@@ -593,10 +593,26 @@ function hasCurrentLiveScore(match: Match, now = Date.now()): boolean {
     kickoff <= now + 5 * 60_000 && liveSnapshotExpiresAt(match) > now;
 }
 
-function selectSpotlight(matches: Match[]): Match | undefined {
+// API-Football team ID for the senior men's Argentina national team.
+const ARGENTINA_NATIONAL_TEAM_ID = 26;
+const isArgentinaNationalMatch = (m: Match) =>
+  m.home.id === ARGENTINA_NATIONAL_TEAM_ID || m.away.id === ARGENTINA_NATIONAL_TEAM_ID;
+
+function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match | undefined {
   const now = Date.now();
   const active = matches.filter(m =>
     hasCurrentLiveScore(m, now) && !isDevelopmentLeague(m.league.name));
+  if (prioritizeArgentina) {
+    const argentinaLive = active.find(isArgentinaNationalMatch);
+    if (argentinaLive) return argentinaLive;
+    const today = formatDay(new Date(now));
+    const argentinaToday = matches.find(m => {
+      const kickoff = Date.parse(m.kickoff);
+      return isArgentinaNationalMatch(m) && ["NS", "TBD"].includes(m.status) &&
+        kickoff >= now - 3 * 3600000 && formatDay(new Date(kickoff)) === today;
+    });
+    if (argentinaToday) return argentinaToday;
+  }
   // Inter Miami conserva su prioridad durante un partido en vivo confirmado.
   const miamiLive = active.find(isInterMiamiMatch);
   if (miamiLive) return miamiLive;
@@ -629,7 +645,7 @@ function Focus({ match: m, tz, incidents }: { match: Match; tz: string; incident
       <a class="focus-competition" href={link(`/league/${m.league.id}`)}>
         <LeagueLogo league={m.league} />
         <span class="focus-competition-copy">
-          <strong data-no-translate>{argentinaLeagueName(m.league)}</strong>
+          <strong data-no-translate>{m.league.id === 10 ? "Amistoso internacional" : argentinaLeagueName(m.league)}</strong>
           <span>{cn(m.league.country) || "Competencia internacional"}</span>
         </span>
         <svg class="focus-competition-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
@@ -768,7 +784,7 @@ function FixturesView({
     ...(focusCandidates?.data?.live || []),
     ...matches,
   ]);
-  const focusIncidentMatch = selectSpotlight(focusFixtures);
+  const focusIncidentMatch = selectSpotlight(focusFixtures, !league);
   const [, refreshSpotlight] = useState(0);
   const expiresAt = focusIncidentMatch && LIVE.has(focusIncidentMatch.status)
     ? liveSnapshotExpiresAt(focusIncidentMatch) : null;
