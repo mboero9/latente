@@ -47,15 +47,19 @@ def test_other_tables_do_not_force_mobile_viewport_to_shrink():
 def test_argentine_and_conmebol_links_and_editorial_priority():
     page=read("frontend/src/main.tsx")
     assert 'const LATENTE_PRIMARY_LEAGUES =' in page
-    assert 'id:128,label:CURRENT_CLAUSURA_2026?' in page
-    assert '🇦🇷 Torneo Clausura 2026' in page
+    shortcut=read("frontend/src/clausura-shortcut.tsx")
+    assert "<ClausuraShortcut />" in page
+    assert "Torneo Clausura" in shortcut
+    assert "Cuadro de playoffs" in shortcut
+    assert 'id:2,label:"🏆 Champions League"' not in page
     assert 'CURRENT_CLAUSURA_2026' in page
     for phrase in ('id:130,label:"🏆 Copa Argentina"',
                    'id:13,label:"🏆 Libertadores"',
                    'id:11,label:"🏆 Sudamericana"'):
         assert phrase in page
     assert 'LATENTE_PRIMARY_LEAGUES.filter(item=>leagues.some' in page
-    assert 'leagues.find(l=>l.id===128)?.id || leagues[0]?.id || 128' in page
+    assert "sidebarLeagueSections(leagues,leagueSearch)" in page
+    assert "l.id===128" in page
     assert 'const leagueOrder = (id: number)' in page
     assert 'leaguePriority(id,leagueRow?.country,leagueRow?.name)' in page
     assert 'editorialLeagueRank(id,country,name)' in page

@@ -70,7 +70,11 @@ def test_current_clausura_is_first_not_fake_api_competition():
     page=(ROOT/"frontend/src/main.tsx").read_text()
     assert "CURRENT_CLAUSURA_2026" in page
     assert 'Torneo Clausura 2026 · Liga Profesional' in page
-    assert 'id:128,label:CURRENT_CLAUSURA_2026?' in page
+    shortcut=(ROOT/"frontend/src/clausura-shortcut.tsx").read_text()
+    route=(ROOT/"frontend/src/clausura-2026.ts").read_text()
+    assert page.index("<ClausuraShortcut />") < page.index("LATENTE_PRIMARY_LEAGUES.filter")
+    assert 'href={CLAUSURA_PLAYOFFS}' in shortcut
+    assert 'CLAUSURA_PLAYOFFS = "#/bracket/128/clausura"' in route
     assert 'LATENTE_PRIMARY_LEAGUES' in page
     assert 'argentinaLeagueName(rows[0].league)' in page
     assert 'argentinaLeagueName(l)' in page

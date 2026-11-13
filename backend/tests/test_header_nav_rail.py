@@ -62,7 +62,7 @@ def test_copa_argentina_libertadores_sudamericana_only_in_home_shortcuts():
     assert '...[...sports].sort(' in header
 
     # The homepage still displays real, functional shortcuts to all cups.
-    shortcuts=main.split('<nav class="argentina-conmebol-shortcuts"',1)[1].split('</nav>',1)[0]
+    shortcuts=main.split('<nav class="clausura-shortcuts-nav"',1)[1].split('</nav>',1)[0]
     assert "LATENTE_PRIMARY_LEAGUES.filter" in shortcuts
     assert '/league/${item.id}' in shortcuts
     for ident in (130,13,11):
