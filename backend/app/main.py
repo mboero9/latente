@@ -1534,6 +1534,17 @@ def extended_sport_upcoming(sport: str):
     return {"data":data,"meta":meta([],coverage=bool(data["games"]))}
 
 
+@app.get("/api/nba/games/{event_id}/boxscore")
+def nba_game_boxscore(event_id: str):
+    from .nba_boxscore import EVENT_ID, game_boxscore
+    if not EVENT_ID.fullmatch(event_id):
+        raise HTTPException(404, "Partido NBA no disponible")
+    data = game_boxscore(event_id)
+    if data is None:
+        raise HTTPException(404, "Partido NBA no disponible")
+    return {"data": data, "meta": meta([], coverage=data["available"])}
+
+
 @app.get("/api/nba/history")
 def nba_historical_records():
     from .nba import history

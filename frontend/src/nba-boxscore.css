@@ -1,0 +1,152 @@
+/* Keep the scoreboard palette readable in either site theme. */
+.nba-score-3d {
+  color: #f4f8ff;
+  background: radial-gradient(ellipse at 50% -15%, #245e9c 0%, transparent 60%),
+    linear-gradient(155deg, #153c70, #0a152c 72%, #122e54);
+  border: 1px solid #4c81b9;
+  border-bottom: 4px solid #07152a;
+  border-radius: 18px;
+  box-shadow: inset 0 1px #ffffff38, 0 9px 18px #060e2540;
+  gap: 10px;
+}
+.nba-score-3d .sport-game-meta {
+  display: flex;
+  justify-content: flex-start;
+  gap: 6px 12px;
+  align-items: center;
+  padding: 0;
+}
+.nba-score-3d .sport-game-meta small { color: #c5def9; }
+.nba-score-3d .sport-game-meta .nba-score-state { margin-inline-start: auto; }
+.nba-score-3d .sport-game-teams {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 10px;
+  padding: 9px 0;
+}
+.nba-score-3d .sport-game-teams > .sport-team {
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+.nba-score-3d .sport-team .team-mark {
+  width: clamp(32px, 9vw, 56px);
+  height: clamp(32px, 9vw, 56px);
+  flex: none;
+  margin: 0;
+}
+.nba-score-3d .sport-team img { filter: drop-shadow(0 5px 4px #03091cbb); }
+.nba-score-3d .sport-team > span:last-child {
+  color: #f4f8ff;
+  font-size: clamp(.74rem, 2.5vw, 1rem);
+  line-height: 1.2;
+}
+.nba-score-3d .sport-game-teams > span {
+  padding: 5px clamp(7px, 2vw, 14px);
+  color: #f4f8ff;
+  background: #07142eaa;
+  border: 1px solid #759ac86e;
+  border-radius: 11px;
+  box-shadow: inset 0 2px 6px #050d23b3;
+  font-size: clamp(1.18rem, 4vw, 2.15rem);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: 0 2px 8px #448feb99;
+}
+.nba-score-state {
+  display: inline-flex;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: .7rem;
+  letter-spacing: .04em;
+  color: #e6f1ff;
+  background: #254e86;
+}
+.nba-score-live .nba-score-state { color: #fff; background: #b2273b; }
+.nba-game-stats-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px;
+  text-align: center;
+  border: 1px solid #79bbff;
+  border-bottom: 3px solid #103a73;
+  border-radius: 11px;
+  background: linear-gradient(160deg, #1b6ebc, #164780);
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.nba-game-stats-link:hover, .nba-game-stats-link:focus-visible {
+  background: #125fa5;
+  color: #fff;
+  text-decoration: underline;
+}
+.nba-score-3d :focus-visible { outline: 2px solid #c5e5ff; outline-offset: 2px; }
+.nba-period-scroll {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #7395c047;
+  background: #06142bb3;
+}
+.nba-period-table, .nba-box-player-table, .nba-box-totals {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.nba-period-table { color: #e5f1ff; font-size: .74rem; }
+.nba-period-table :is(th, td) { padding: 4px 7px; text-align: center; }
+.nba-period-table th:first-child { text-align: start; min-width: 86px; }
+.nba-period-table tr + tr, .nba-period-table tbody { border-top: 1px solid #7395c04d; }
+.nba-period-table :is(th, td):last-child { color: #fff; font-weight: 800; }
+.nba-card-leaders { display: flex; flex-wrap: wrap; gap: 5px 12px; color: #e5f1ff; font-size: .76rem; }
+.nba-card-leaders b { color: #a6d9ff; white-space: nowrap; }
+
+.nba-boxscore { min-width: 0; }
+.nba-boxscore > h1 { margin-block: .65rem 1rem; }
+.nba-box-panel { margin: 16px 0; padding: clamp(10px, 3vw, 20px); min-width: 0; }
+.nba-box-panel h2 { margin: 0 0 12px; }
+.nba-box-table-scroll { max-width: 100%; overflow-x: auto; }
+.nba-box-player-table { min-width: max-content; }
+.nba-box-panel :is(th, td) { padding: 8px; text-align: center; border-bottom: 1px solid var(--line); }
+.nba-box-panel th:first-child { text-align: start; }
+.nba-box-player-table th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  width: clamp(112px, 36vw, 160px);
+  max-width: clamp(112px, 36vw, 160px);
+  box-shadow: 2px 0 var(--line);
+}
+.nba-box-player-name { display: flex; align-items: center; gap: 7px; font-size: .85rem; }
+.nba-box-player-name img, .nba-box-initials {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--soft);
+  object-fit: cover;
+}
+.nba-box-initials { display: grid; place-items: center; font-size: .65rem; }
+@media (max-width: 420px) {
+  .nba-period-table :is(th, td) { padding-inline: 4px; }
+  .nba-box-panel :is(th, td) { padding-inline: 5px; }
+}
+.nba-box-table-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+.nba-box-table-controls label { font-size: .8rem; }
+.nba-box-table-controls select {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 5px;
+  color: var(--text);
+  background: var(--surface);
+}

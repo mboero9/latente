@@ -3,13 +3,13 @@ import { useState } from "preact/hooks";
 import { useApi } from "./api";
 import { TeamMark } from "./team-mark";
 import { SportMatchHighlights } from "./sport-match-highlights";
+import { NBA_EVENT_ID, NBAPeriodScores, NBAScoringLeaders, nbaGameStatus, type NBAGameSummary } from "./nba-boxscore";
 import {CompetitionRulesPanel} from "./competition-rules";
 
-type Game={
-  id:string;league:string;date:string;home:string;away:string;
-  home_logo?:string|null;away_logo?:string|null;
-  home_score:number|null;away_score:number|null;
+type Game=NBAGameSummary & {
+  id:string;league:string;date:string;
   status:string;completed:boolean;state:string;
+  status_detail?:string|null;period?:number|null;clock?:string|null;
 };
 type Scoreboard={available:boolean;games?:Game[];provider?:string;message?:string;
   updated_at?:string;stale?:boolean;partial?:boolean};
@@ -41,12 +41,15 @@ export function classifySportMatch(game:Game,now=new Date()):Period{
 function SportGame({game,sport}:{game:Game;sport:string}){
   const isNba=sport==="nba";
   const isLive=LIVE.has((game.state||"").toLowerCase());
-  const detailsUrl=isNba&&/^[0-9]{5,20}$/.test(game.id)?`https://www.espn.com/nba/game/_/gameId/${game.id}`:null;
-  return <article class={`panel sport-game sport-game-compact${isNba?" nba-score-3d":""}${isLive?" nba-score-live":""}`} key={game.id}>
+  const hasStats=isNba&&(isLive||game.completed);
+  const detailsUrl=isNba&&NBA_EVENT_ID.test(game.id)?`#/sport/nba/game-${game.id}`:null;
+  const status=isNba?nbaGameStatus(game,isLive):game.status||"Sin confirmar";
+  return <article class={`panel sport-game sport-game-compact${isNba?" nba-score-3d":""}${isLive?" nba-score-live":""}`}
+    data-scroll-anchor={isNba?`nba-game-${game.id}`:undefined}>
     <div class="sport-game-meta">
       <small class="sport-game-league">{game.league}</small>
-      <small>{argentinaTime(game.date)} · {game.status||"Sin confirmar"}</small>
-      {isNba&&<strong class="nba-score-state">{isLive?"● EN VIVO":game.completed?"FINALIZADO":"PRÓXIMAMENTE"}</strong>}
+      <small>{argentinaTime(game.date)}{status&&<> · {status}</>}</small>
+      {isNba&&(isLive||game.completed||!status)&&<strong class="nba-score-state">{isLive?"● EN VIVO":game.completed?"FINALIZADO":"PRÓXIMAMENTE"}</strong>}
     </div>
     <div class="sport-game-teams">
       <strong class="sport-team">
@@ -57,7 +60,11 @@ function SportGame({game,sport}:{game:Game;sport:string}){
         <TeamMark name={game.away} logo={game.away_logo} sport={sport}/><span data-no-translate>{game.away}</span>
       </strong>
     </div>
-    {isNba&&detailsUrl&&<a class="nba-game-stats-link" href={detailsUrl} target="_blank" rel="noopener noreferrer" aria-label={`Ver estadísticas de ${game.home} contra ${game.away} en ESPN`}>📊 Estadísticas del partido · jugadores, puntos, rebotes, asistencias y tiros ↗</a>}
+    {hasStats&&<><NBAPeriodScores game={game}/><NBAScoringLeaders game={game}/></>}
+    {detailsUrl&&<a class="nba-game-stats-link" href={detailsUrl}
+      aria-label={`Ver estadísticas de ${game.home} contra ${game.away}`}>
+      Ver estadísticas del partido <span aria-hidden="true">→</span>
+    </a>}
     {["nba","nhl","mlb"].includes(sport)&&<SportMatchHighlights
       sport={sport as "nba"|"nhl"|"mlb"} eventId={game.id} finished={game.completed}/>}
   </article>;
@@ -79,8 +86,9 @@ function GameGroup({title,games,sport,empty,initial}:{title:string;games:Game[];
  * A failed ESPN feed does not hide the other periods or fabricate matches.
  */
 export function ScoreboardPanel({sport}:{sport:string}){
-  const {result,loading,error,retry}=useApi<Scoreboard>(`/api/scoreboard/${sport}`,sport==="nba"?60000:600000);
-  // These two endpoints have independent 10-minute caches. One failing
+  const isNba=sport==="nba";
+  const {result,loading,error,retry}=useApi<Scoreboard>(`/api/scoreboard/${sport}`,sport==="nba"?30000:600000);
+  // The scoreboard and calendar are cached independently. One failing
   // must not blank verified current, previous or upcoming matches from the
   // other, and the 28-day crawl must not block today's scoreboard response.
   const {result:calendar,loading:calendarLoading,error:calendarError,
@@ -92,8 +100,10 @@ export function ScoreboardPanel({sport}:{sport:string}){
   for(const g of result?.data?.games||[]){
     if(!g.id||!g.date)continue;
     const existing=combined.get(g.id);
-    if(!existing||g.completed||LIVE.has((g.state||"").toLowerCase())||
-      (!existing.completed&&!LIVE.has((existing.state||"").toLowerCase())))
+    const current=LIVE.has((g.state||"").toLowerCase());
+    const previouslyLive=LIVE.has((existing?.state||"").toLowerCase());
+    if(!existing||g.completed||(isNba?!existing.completed:
+      current||(!existing.completed&&!previouslyLive)))
       combined.set(g.id,g);
   }
   const games=[...combined.values()];

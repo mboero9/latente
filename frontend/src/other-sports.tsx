@@ -10,6 +10,7 @@ import { WatchGuide } from "./watch-guide";
 import { RugbyCompetitions } from "./rugby-competitions";
 import { ColapintoPanel } from "./f1-colapinto";
 import { ReferenceSportPage } from "./reference-sports";
+import { NBABoxscorePage } from "./nba-boxscore";
 import { NBATeamPage } from "./nba-hub";
 import { IndividualSportPage } from "./individual-sports";
 import { SportNavLogo } from "./sport-nav-logo";
@@ -126,6 +127,10 @@ export function SportPage({ slug, section, tz }: { slug: string; section: string
     <h1>{slug==="mma"?"MMA · UFC":"Boxeo · WBC"}</h1>
     <CombatSportsPanel initial={slug}/>
   </section>;
+  if (slug === "nba" && section.startsWith("game-")) {
+    const eventId = section.slice(5);
+    return <NBABoxscorePage key={eventId} eventId={eventId}/>;
+  }
   if (slug==="nba" && section.startsWith("team-")) return <NBATeamPage section={section}/>;
   if (slug === "f1" && section === "estadisticas") return <ColapintoPanel complete/>;
   if (["f1", "nba", "wnba", "mlb", "nhl", "nfl", "cricket"].includes(slug)) return <ReferenceSportPage slug={slug} />;

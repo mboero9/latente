@@ -41,6 +41,25 @@ def _number(value):
         return None
 
 
+def _nba_score_details(competitor):
+    periods = []
+    for index, row in enumerate(competitor.get("linescores") or [], 1):
+        period = _number(row.get("period")) or index
+        points = _number(row.get("displayValue"))
+        if points is None and isinstance(row.get("value"), (int, float)):
+            value = row["value"]
+            points = int(value) if 0 <= value <= 300 and int(value) == value else None
+        if points is not None and 1 <= period <= 20:
+            periods.append({"period": period, "points": points})
+    scoring = next((row.get("leaders") or [] for row in competitor.get("leaders") or []
+                    if row.get("name") == "points"), [])
+    leader = scoring[0] if scoring else {}
+    name = (leader.get("athlete") or {}).get("displayName")
+    points = _number(leader.get("displayValue"))
+    return {"periods": periods, "scorer": {"name": name, "points": points}
+            if name and points is not None else None}
+
+
 def normalize_games(data, league):
     matches = []
     for event in data.get("events") or []:
@@ -68,7 +87,7 @@ def normalize_games(data, league):
                 return headshot["href"]
             return info.get("logo") or next((x.get("href") for x in info.get("logos", []) if isinstance(x, dict) and x.get("href")), None)
         start = event.get("date") or contest.get("date")
-        matches.append({
+        game = {
             "id": str(event.get("id") or ""), "league": league,
             "date": start, "home": player_name(home),
             "away": player_name(away),
@@ -79,7 +98,10 @@ def normalize_games(data, league):
             "status_detail": status.get("detail") or raw_status.get("detail"),
             "period": raw_status.get("period"), "clock": raw_status.get("displayClock"),
             "completed": bool(status.get("completed")), "state": status.get("state") or "",
-        })
+        }
+        if league == "NBA":
+            game["nba"] = {"home": _nba_score_details(home), "away": _nba_score_details(away)}
+        matches.append(game)
     return sorted(matches, key=lambda item: (item["date"] or "", item["id"]))
 
 
@@ -145,7 +167,7 @@ def us_scoreboard(sport, day=None):
                 "provider":"ESPN","partial":failures>0,
                 "message":None if ordered else
                   "ESPN no entregó encuentros verificables en los días consultados."}
-    return _cached(("scoreboard_fast_v5",sport,date_key),600,produce)
+    return _cached(("scoreboard_fast_v5",sport,date_key),30 if sport == "nba" else 600,produce)
 
 
 def season_windows(year, days=28):
