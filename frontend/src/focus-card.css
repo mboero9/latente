@@ -97,6 +97,7 @@
 .focus-card .focus-score strong { min-height: 34px; font-size: .78rem; font-weight: 700; overflow-wrap: anywhere; }
 .focus-card .focus-score > .focus-score-display {
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: 5px;
