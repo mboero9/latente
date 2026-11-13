@@ -39,10 +39,14 @@ export function classifySportMatch(game:Game,now=new Date()):Period{
     argentinaDay(game.date)!==argentinaDay(now.toISOString()) ? "future" : "live";
 }
 function SportGame({game,sport}:{game:Game;sport:string}){
-  return <article class="panel sport-game sport-game-compact" key={game.id}>
+  const isNba=sport==="nba";
+  const isLive=LIVE.has((game.state||"").toLowerCase());
+  const detailsUrl=isNba&&/^[0-9]{5,20}$/.test(game.id)?`https://www.espn.com/nba/game/_/gameId/${game.id}`:null;
+  return <article class={`panel sport-game sport-game-compact${isNba?" nba-score-3d":""}${isLive?" nba-score-live":""}`} key={game.id}>
     <div class="sport-game-meta">
       <small class="sport-game-league">{game.league}</small>
       <small>{argentinaTime(game.date)} · {game.status||"Sin confirmar"}</small>
+      {isNba&&<strong class="nba-score-state">{isLive?"● EN VIVO":game.completed?"FINALIZADO":"PRÓXIMAMENTE"}</strong>}
     </div>
     <div class="sport-game-teams">
       <strong class="sport-team">
@@ -53,6 +57,7 @@ function SportGame({game,sport}:{game:Game;sport:string}){
         <TeamMark name={game.away} logo={game.away_logo} sport={sport}/><span data-no-translate>{game.away}</span>
       </strong>
     </div>
+    {isNba&&detailsUrl&&<a class="nba-game-stats-link" href={detailsUrl} target="_blank" rel="noopener noreferrer" aria-label={`Ver estadísticas de ${game.home} contra ${game.away} en ESPN`}>📊 Estadísticas del partido · jugadores, puntos, rebotes, asistencias y tiros ↗</a>}
     {["nba","nhl","mlb"].includes(sport)&&<SportMatchHighlights
       sport={sport as "nba"|"nhl"|"mlb"} eventId={game.id} finished={game.completed}/>}
   </article>;
@@ -74,13 +79,13 @@ function GameGroup({title,games,sport,empty,initial}:{title:string;games:Game[];
  * A failed ESPN feed does not hide the other periods or fabricate matches.
  */
 export function ScoreboardPanel({sport}:{sport:string}){
-  const {result,loading,error,retry}=useApi<Scoreboard>(`/api/scoreboard/${sport}`,600000);
+  const {result,loading,error,retry}=useApi<Scoreboard>(`/api/scoreboard/${sport}`,sport==="nba"?60000:600000);
   // These two endpoints have independent 10-minute caches. One failing
   // must not blank verified current, previous or upcoming matches from the
   // other, and the 28-day crawl must not block today's scoreboard response.
   const {result:calendar,loading:calendarLoading,error:calendarError,
     retry:retryCalendar}=useApi<{games?:Game[];recent?:Game[];partial?:boolean}>(
-      `/api/us/${sport}/upcoming`,600000);
+      `/api/us/${sport}/upcoming`,sport==="nba"?120000:600000);
   const combined=new Map<string,Game>();
   for(const g of [...(calendar?.data?.games||[]),...(calendar?.data?.recent||[])])
     if(g.id&&g.date) combined.set(g.id,g);
