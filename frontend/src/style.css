@@ -5590,8 +5590,7 @@ footer .footer-developer { order: 5; }
 .focus-placeholder{min-height:365px;padding:20px}
 @media(max-width:800px){.mobile-home-focus{min-height:365px}.mobile-home-focus .focus-card{min-height:365px}}
 
-/* Betsson affiliate banners: no white outline; subtle raised 3D frame on both themes.
-   The Bannerflow artwork itself is never restyled. */
+/* Let the page background show around the Betsson artwork. */
 @layer components {
   .latente-ad--betsson {
     position: relative;
@@ -5601,11 +5600,8 @@ footer .footer-developer { order: 5; }
     margin: 15px 0 25px;
     padding: 10px 12px 8px;
     border: 0;
-    border-radius: 16px;
-    background: linear-gradient(155deg, #17314d 0%, #0c2038 53%, #09192e 100%);
-    box-shadow: 0 5px 0 #061525, 0 15px 27px rgba(5, 20, 37, .31),
-                inset 0 1px 0 rgba(255,255,255,.12);
-    transform: translateZ(0);
+    border-radius: 0;
+    background: transparent;
     overflow: hidden;
   }
   .latente-ad__betsson-unit {
@@ -5626,7 +5622,7 @@ footer .footer-developer { order: 5; }
     text-align: center;
     font-size: .67rem;
     line-height: 1.35;
-    color: #c9d9e9;
+    color: var(--muted);
   }
 }
 @layer responsive {
@@ -5634,10 +5630,6 @@ footer .footer-developer { order: 5; }
     .latente-ad--betsson {
       padding: 8px 8px 7px;
       margin: 12px 0 22px;
-      border: 0;
-      border-radius: 13px;
-      box-shadow: 0 4px 0 #061525, 0 12px 22px rgba(5,20,37,.28),
-                  inset 0 1px 0 rgba(255,255,255,.11);
     }
     .latente-ad__betsson-unit { min-height: 96px; }
   }
