@@ -290,10 +290,12 @@ function MatchRow({
   match: m,
   tz,
   withDate = false,
+  showWatchLink = true,
 }: {
   match: Match;
   tz: string;
   withDate?: boolean;
+  showWatchLink?: boolean;
 }) {
   const live = LIVE.has(m.status) && !m.stale;
   const minute =
@@ -313,7 +315,7 @@ function MatchRow({
               ? hour(m.kickoff, tz)
               : labels[m.status] || m.status}
         </span>
-        {live && <a class="watch-live-link" href={link(`/tv/${m.id}`)} title="Guía por país para ver este partido" aria-label={`Dónde ver ${m.home.name} contra ${m.away.name}`}>📺 Ver</a>}
+        {live && showWatchLink && <a class="watch-live-link" href={link(`/tv/${m.id}`)} title="Guía por país para ver este partido" aria-label={`Dónde ver ${m.home.name} contra ${m.away.name}`}>📺 Ver</a>}
       </div>
       <a class="team home" href={link(`/team/${m.home.id}`)}>
         <span data-no-translate>{m.home.name}</span>
@@ -596,6 +598,8 @@ function hasCurrentLiveScore(match: Match, now = Date.now()): boolean {
 
 // API-Football team ID for the senior men's Argentina national team.
 const ARGENTINA_NATIONAL_TEAM_ID = 26;
+const BANFIELD_BOCA_FIXTURE_ID = 1642329;
+const FINAL_FOOTBALL_STATUSES = new Set(["FT", "AET", "PEN"]);
 const isArgentinaNationalMatch = (m: Match) =>
   m.home.id === ARGENTINA_NATIONAL_TEAM_ID || m.away.id === ARGENTINA_NATIONAL_TEAM_ID;
 
@@ -613,6 +617,14 @@ function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match |
         kickoff >= now - 3 * 3600000 && formatDay(new Date(kickoff)) === today;
     });
     if (argentinaToday) return argentinaToday;
+    const argentinaFinished = matches.some(m => m.id === ARGENTINA_URUGUAY_FIXTURE_ID &&
+      (m.resolution?.completed || FINAL_FOOTBALL_STATUSES.has(m.status)));
+    if (argentinaFinished) {
+      const boca = matches.find(m => m.id === BANFIELD_BOCA_FIXTURE_ID &&
+        (hasCurrentLiveScore(m, now) ||
+          (["NS", "TBD"].includes(m.status) && Date.parse(m.kickoff) >= now - 5 * 60_000)));
+      if (boca) return boca;
+    }
   }
   // Inter Miami conserva su prioridad durante un partido en vivo confirmado.
   const miamiLive = active.find(isInterMiamiMatch);
@@ -656,11 +668,11 @@ function Focus({ match: m, tz, incidents }: { match: Match; tz: string; incident
           <Badge team={m.home} large />
           <strong data-no-translate>{m.home.name}</strong>
         </div>
-        <a href={link(`/match/${m.id}`)} aria-label={`Ver partido: ${m.home.name} ${number(m.home_goals)} a ${number(m.away_goals)} ${m.away.name}`}>
+        <div class="focus-score-display" aria-label={`Marcador: ${m.home.name} ${number(m.home_goals)} a ${number(m.away_goals)} ${m.away.name}`}>
           {number(m.home_goals)}
           <span>:</span>
           {number(m.away_goals)}
-        </a>
+        </div>
         <div>
           <Badge team={m.away} large />
           <strong data-no-translate>{m.away.name}</strong>
@@ -679,19 +691,20 @@ function Focus({ match: m, tz, incidents }: { match: Match; tz: string; incident
 }
 
 function MatchListing({
-  match: m, tz, form, featured = false, penalties, incidents,
+  match: m, tz, form, featured = false, penalties, incidents, showWatchLink,
 }: {
   match: Match;
   tz: string;
   form?: LiveTeamForm;
   featured?: boolean;
+  showWatchLink?: boolean;
   penalties?: PenaltySnapshot;
   incidents?: LiveIncidentSnapshot;
 }) {
   const active = LIVE.has(m.status);
   const shootout = verifiedShootout(m);
   return <div class={`match-row-container${featured ? " featured-live-match" : ""}`}>
-    <MatchRow match={m} tz={tz} />
+    <MatchRow match={m} tz={tz} showWatchLink={showWatchLink} />
     {m.aggregate && <a class="match-aggregate-band" href={link(`/match/${m.id}`)}
       aria-label={`Resultado global: ${m.aggregate.home} a ${m.aggregate.away}`}>
       Global: {m.aggregate.home}–{m.aggregate.away}
@@ -779,6 +792,12 @@ function FixturesView({
   const { result: focusCandidates } = useApi<{
     live: Match[]; upcoming: Match[];
   }>("/api/fixtures/focus", DISPLAY_REFRESH_MS);
+  // The focus feed removes finished fixtures. Read the end state directly
+  // while the scheduled Boca match is eligible to return to the home spotlight.
+  const bocaOnDeck = !league && [focusCandidates?.data?.upcoming, focusCandidates?.data?.live]
+    .some(group => group?.some(m => m.id === BANFIELD_BOCA_FIXTURE_ID));
+  const { result: argentinaResult } = useApi<Match>(
+    bocaOnDeck ? `/api/fixtures/${ARGENTINA_URUGUAY_FIXTURE_ID}` : null, 15_000);
   const {result: liveForms} = useApi<LiveTeamForm[]>("/api/fixtures/live/form", 60000);
   const {result: livePenalties} = useApi<PenaltySnapshot[]>("/api/fixtures/live/incidents", 30000);
   const matches = result?.data || [];
@@ -786,6 +805,7 @@ function FixturesView({
     ...(focusCandidates?.data?.upcoming || []),
     ...(focusCandidates?.data?.live || []),
     ...matches,
+    ...(argentinaResult?.data ? [argentinaResult.data] : []),
   ]);
   const focusIncidentMatch = selectSpotlight(focusFixtures, !league);
   const [, refreshSpotlight] = useState(0);
@@ -912,6 +932,7 @@ function FixturesView({
             <div class="match-group panel">
               {featuredLive.map(m => <MatchListing key={m.id}
                 match={m} tz={tz} featured
+                showWatchLink={m.id !== ARGENTINA_URUGUAY_FIXTURE_ID || m.id !== spotlight?.id}
                 form={formByFixture.get(m.id)}
                 penalties={penaltiesByFixture.get(m.id)}
                 incidents={incidentsByFixture.get(m.id)} />)}
@@ -961,6 +982,7 @@ function FixturesView({
                 a.kickoff.localeCompare(b.kickoff) || a.id-b.id)
                 .map(m => <MatchListing key={m.id}
                   match={m} tz={tz}
+                  showWatchLink={!!league || m.id !== ARGENTINA_URUGUAY_FIXTURE_ID || m.id !== spotlight?.id}
                   form={formByFixture.get(m.id)}
                   penalties={penaltiesByFixture.get(m.id)}
                   incidents={incidentsByFixture.get(m.id)} />)}
