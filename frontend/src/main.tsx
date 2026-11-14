@@ -503,12 +503,12 @@ function DatePicker({
 const TOP_LEAGUES: Record<number, number> = {
   // Competición internacional y primeras divisiones de mayor relevancia
   // editorial. Es un ranking editorial, NO tráfico o ventas medidos.
-  128: 1800,39: 1760,140: 1750,135: 1740,
+  128: 2400,39: 1760,140: 1750,135: 1740,
   78: 1730,61: 1720,94: 1710,88: 1700,
-  2: 1660,13: 1650,1: 1270,11: 1580,
+  2: 1660,13: 2300,1: 1270,11: 2200,
   71: 1080,3: 1140,
   4: 1100, 9: 980, 45: 1020, 253: 1020,
-  129: 790, 130: 1560, 262: 910,
+  129: 790, 130: 2100, 262: 910,
 };
 // Clubes de mayor convocatoria por país. Se comparan nombres completos o alias
 // explícitos: "Estudiantes Río Cuarto" no equivale a "Estudiantes (LP)".
