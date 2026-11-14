@@ -1,0 +1,71 @@
+.messi-career { display: grid; gap: 16px; min-width: 0; }
+.messi-career a { color: var(--green); }
+.messi-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 225px;
+  gap: 14px;
+  padding: clamp(16px, 4vw, 38px);
+  background: radial-gradient(ellipse at 85% 28%, var(--green-soft), transparent 68%), var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.messi-hero h1 { font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1; margin: .28em 0; }
+.messi-hero p { margin: 0 0 16px; }
+.messi-portrait { width: clamp(76px, 20vw, 158px); flex: 0 0 auto; aspect-ratio: 1; }
+.messi-portrait img, .messi-portrait > span {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 50%;
+}
+.messi-portrait > span { overflow: hidden; background: var(--soft); border: 1px solid var(--line); }
+.messi-sections, .messi-pages { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.messi-career button {
+  color: var(--text); background: var(--surface); padding: 9px 13px;
+  border: 1px solid var(--line); border-radius: 10px; cursor: pointer;
+}
+.messi-sections button[aria-pressed="true"] { background: var(--green-soft); color: var(--text); border-color: var(--green); font-weight: 700; }
+.messi-career button:disabled { opacity: .55; cursor: default; }
+.messi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 10px; }
+.messi-card, .messi-block { min-width: 0; padding: clamp(12px, 2.6vw, 22px); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.messi-card { display: grid; align-content: start; gap: 4px; }
+.messi-card strong { font-size: clamp(1.65rem, 4vw, 2.45rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.messi-card span { font-weight: 650; }
+.messi-card small, .messi-card a, .messi-note { font-size: .86rem; }
+.messi-note, .messi-card small, .messi-table small { color: var(--muted); }
+.messi-note { margin: 10px 0 0; }
+.messi-block h2 { margin: 0 0 12px; }
+.messi-table { overflow: auto; max-width: 100%; }
+.messi-year-table { max-height: 420px; }
+.messi-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.messi-table td, .messi-table th { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.messi-table th:first-child, .messi-table td:first-child { padding-left: 5px; }
+.messi-table thead th { background: var(--soft); }
+.messi-year-table thead th { position: sticky; top: 0; }
+.messi-table small { display: block; white-space: normal; }
+.messi-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px; margin-top: 14px; }
+.messi-filters label { display: grid; align-content: start; gap: 4px; font-size: .85rem; font-weight: 650; min-width: 0; }
+.messi-filters select, .messi-filters input {
+  width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 8px;
+  font: inherit; color: var(--text); background: var(--bg);
+}
+.messi-filter-summary { font-weight: 700; margin-bottom: 6px; }
+.messi-details { margin-bottom: 12px; }
+.messi-details summary { width: fit-content; cursor: pointer; color: var(--green); }
+.messi-pages { justify-content: center; margin-top: 14px; }
+.messi-honours { display: grid; gap: 12px; }
+.messi-honours dl { margin: 0; }
+.messi-honours dl > div { display: grid; grid-template-columns: minmax(130px, .9fr) minmax(0, 2fr); gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); }
+.messi-honours dt { font-weight: 700; }
+.messi-honours dd { margin: 0; color: var(--muted); }
+@media (max-width: 510px) {
+  .messi-hero { min-height: 165px; }
+  .messi-honours dl > div { grid-template-columns: 1fr; gap: 2px; }
+}

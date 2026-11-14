@@ -68,6 +68,7 @@ const WorldScorersSection = lazy(() => import("./world-scorers").then(m => ({ de
 import { editorialLeagueRank, isTopFlightLeague, isFeaturedLeague, isDevelopmentLeague } from "./league-editorial";
 const ClubHonours = lazy(() => import("./historical-honours").then(m => ({ default: m.ClubHonours })));
 const NationalHonours = lazy(() => import("./historical-honours").then(m => ({ default: m.NationalHonours })));
+const MessiCareerPage = lazy(() => import("./messi-career").then(m => ({ default: m.MessiCareerPage })));
 const FootballLegendsCompare = lazy(() => import("./football-legends").then(m => ({ default: m.FootballLegendsCompare })));
 const MultisportHome = lazy(() => import("./multisport-home").then(m => ({ default: m.MultisportHome })));
 import { LivePriorityWidget } from "./live-priority-widget";
@@ -1151,6 +1152,7 @@ function FixturesView({
                 <div><span class="eyebrow">EL ARCHIVO DE LATENTE</span><h2>Históricos del fútbol</h2></div>
               </div>
               <nav class="home-historics-jumps" aria-label="Ir a una tabla histórica">
+                <a class="legends-nav-shortcut" href="#/messi">Lionel Messi · Estadísticas y récords ↗</a>
                 <a class="legends-nav-shortcut" href="#/legends">⚽ Messi · Maradona · Cristiano · Pelé ↗</a>
                 <button type="button" onClick={() => document.getElementById("goleadores-historicos")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Goleadores</button>
                 <button type="button" onClick={() => document.getElementById("copas-clubes")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Copas internacionales</button>
@@ -1911,6 +1913,7 @@ function App() {
       teams: "Clubes y equipos", match: "Resultado y estadísticas del partido",
       sport: "Resultados y estadísticas deportivas",
       "world-scorers": "Histórico deportivo",
+      messi: "Lionel Messi | Estadísticas, títulos y récords",
       legends: "Messi vs Maradona vs Cristiano Ronaldo vs Pelé | Estadísticas históricas",
       leagues: "Ligas y copas", tv: "Dónde ver deportes en vivo",
     };
@@ -1923,6 +1926,7 @@ function App() {
       ? language === "en" ? "Latente | Live Results and Sports Statistics"
         : language === "pt" ? "Latente | Resultados ao Vivo e Estatísticas Esportivas"
         : "Latente | Resultados en Vivo y Estadísticas Deportivas"
+      : view === "messi" ? `${topic} | Latente`
       : language === "es" ? `${topic} de ${subject} | Latente`
         : `${localizedTopic} · ${subject} | Latente`;
     const description = view === ""
@@ -1990,6 +1994,7 @@ function App() {
               ["/football/scorers", "Goleadores fútbol"],
               ["/tv", "📺 Dónde ver"],
               ["/world-scorers", "✦ HISTÓRICO"],
+              ["/messi", "Messi"],
               ...[...sports].sort((a,b) => SPORT_NAV_ORDER.indexOf(a.slug) -
                 SPORT_NAV_ORDER.indexOf(b.slug))
                 .filter(sport=>!["volleyball","handball"].includes(sport.slug))
@@ -2237,6 +2242,8 @@ function App() {
           ) : view === "tv" ? (
             Number.isInteger(id) && id>0 ? <Suspense fallback={<Loading />}><WatchView id={id} /></Suspense> :
               <Suspense fallback={<Loading />}><WatchGuide initialSport={rawId || undefined} fixtureTitle={tvEventLabel(route)} /></Suspense>
+          ) : view === "messi" ? (
+            <Suspense fallback={<Loading />}><MessiCareerPage /></Suspense>
           ) : view === "legends" ? (
             <Suspense fallback={<Loading />}><FootballLegendsCompare /></Suspense>
           ) : view === "world-scorers" ? (
