@@ -150,13 +150,11 @@ export function BetssonResponsiveBanner() {
     const host = mountRef.current;
     if (!host) return;
     const mobileViewport = window.matchMedia("(max-width: 800px)");
-    let nearViewport = false;
-
     const syncBanner = () => {
-      if (!nearViewport) return;
       const variant = mobileViewport.matches ? "mobile" : "desktop";
       if (host.dataset.betssonVariant === variant) return;
-      // Remove the previous creative before switching viewport formats.
+      // Top-of-page placement: request the approved creative immediately.
+      // The previous IntersectionObserver could leave the desktop slot empty.
       host.replaceChildren();
       host.dataset.betssonVariant = variant;
       const script = document.createElement("script");
@@ -165,18 +163,10 @@ export function BetssonResponsiveBanner() {
       host.appendChild(script);
     };
 
-    // Keep third-party network work offscreen until the advertising slot nears view.
-    const observer = new IntersectionObserver((entries) => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      nearViewport = true;
-      observer.disconnect();
-      syncBanner();
-    }, { rootMargin: "220px" });
-    observer.observe(host);
+    syncBanner();
     mobileViewport.addEventListener("change", syncBanner);
 
     return () => {
-      observer.disconnect();
       mobileViewport.removeEventListener("change", syncBanner);
       host.replaceChildren();
     };
@@ -185,6 +175,12 @@ export function BetssonResponsiveBanner() {
   return (
     <aside class="latente-ad latente-ad--betsson" aria-label="Publicidad de Betsson para mayores de 18 años">
       <div ref={mountRef} class="latente-ad__betsson-unit" />
+      <a class="latente-ad__betsson-fallback"
+        href="https://record.caba.betsson.bet.ar/_wWgR2CkEwCk7nqAkBHEfy9Z9mTUf6nDH/1"
+        target="_blank" rel="noopener noreferrer sponsored"
+        aria-label="Betsson · Abrir el sitio oficial del anunciante">
+        <strong>Betsson</strong><span>Ver promociones</span>
+      </a>
       <small class="latente-ad__betsson-note">Jugá responsablemente. Solo mayores de 18 años.</small>
     </aside>
   );
