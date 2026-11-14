@@ -150,7 +150,6 @@ export function BetssonResponsiveBanner() {
     const host = mountRef.current;
     if (!host) return;
     const mobileViewport = window.matchMedia("(max-width: 800px)");
-    let currentFrame: HTMLIFrameElement | null = null;
 
     const syncBanner = () => {
       const variant = mobileViewport.matches ? "mobile" : "desktop";
@@ -174,7 +173,6 @@ export function BetssonResponsiveBanner() {
         body{display:flex;align-items:flex-start;justify-content:center;min-height:0}
         body>iframe,body>img,body>div,body>ins{max-width:100%}
       </style></head><body><script async src="${url}"></` + `script></body></html>`;
-      currentFrame = iframe;
       host.appendChild(iframe);
     };
 
@@ -182,7 +180,6 @@ export function BetssonResponsiveBanner() {
     mobileViewport.addEventListener("change", syncBanner);
     return () => {
       mobileViewport.removeEventListener("change", syncBanner);
-      currentFrame = null;
       host.replaceChildren();
     };
   }, []);
