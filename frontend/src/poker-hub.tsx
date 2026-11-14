@@ -114,3 +114,6 @@ export function PokerPage(){
      <td>{p.place}</td><td>{p.earn}</td></tr>;
  })}</tbody></table></div><p class="poker-footnote">Resultados de Triton Jeju, PokerStars Open Barcelona, WPT y CAP; fecha de corte 14/11/2026. Los importes son premios brutos informados.</p></>}
  {tab==="historia"&&<><h2>Histórico mundial · todos los circuitos</h2><p>Premios acumulados en torneos presenciales de todos los circuitos, ordenados por ganancias brutas (USD). Clasificación Hendon Mob del 13/11/2026. Los títulos no forman parte de este ranking: no se infieren de los premios.</p><div class="poker-table-wrap"><table class="poker-table"><thead><tr><th>#</th><th>Jugador</th><th>Ganancias acumuladas</th><th>Triunfos verificados</th></tr></thead><tbody>{allTimeWorldwide.map((p,i)=><tr key={p.name}><td>{i+1}</td><td>{p.name}</td><td>USD {Number(p.earnings).toLocaleString("es-AR")}</td><td>—</td></tr>)}</tbody></table></div><p class="poker-footnote">Fuente: Hendon Mob · All-Time Money List (13/11/2026). «—» indica que no se dispone de un total de títulos homogéneo y verificado entre todos los circuitos; no equivale a cero. No se mezclan ganancias online ni partidas cash.</p></>}
+
+ </section>;
+}
