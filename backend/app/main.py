@@ -416,7 +416,7 @@ def fixtures(
 # El orden del feed se usa solo para recuperar candidatos; la selección final
 # considera clubes conocidos, estado y competición desde el frontend.
 FOCUS_LEAGUE_ORDER = (
-    2,13,3,128,11,130,1,4,9,848,
+    128,13,11,130,2,3,1,4,9,848,
     39,140,135,78,61,71,253,262,94,88,16,179,144,203,
     239,265,268,242,281,250,129,131,132,133,134,72,45,
 )
