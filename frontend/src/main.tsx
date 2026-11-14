@@ -600,6 +600,83 @@ function hasCurrentLiveScore(match: Match, now = Date.now()): boolean {
 const ARGENTINA_NATIONAL_TEAM_ID = 26;
 const BANFIELD_BOCA_FIXTURE_ID = 1642329;
 const FINAL_FOOTBALL_STATUSES = new Set(["FT", "AET", "PEN"]);
+const ARGENTINA_URUGUAY_ESPN_GAME = "401930876";
+const ARGENTINA_URUGUAY_KICKOFF = Date.parse("2026-11-13T23:00:00Z");
+const ESPN_SCORE_REFRESH_MS = 25_000;
+
+type EspnFriendlyScore = Pick<Match, "status" | "elapsed" | "home_goals" | "away_goals" | "updated_at">;
+type EspnFriendlyCompetition = {
+  id?: string;
+  date?: string;
+  status?: { displayClock?: string; period?: number; type?: { name?: string; state?: string; completed?: boolean } };
+  competitors?: Array<{ homeAway?: string; score?: string; team?: { abbreviation?: string } }>;
+};
+
+function espnFriendlyScore(game: EspnFriendlyCompetition | undefined): EspnFriendlyScore | null {
+  if (game?.id !== ARGENTINA_URUGUAY_ESPN_GAME || Date.parse(game.date ?? "") !== ARGENTINA_URUGUAY_KICKOFF) return null;
+  const home = game.competitors?.find(team => team.homeAway === "home" && team.team?.abbreviation === "ARG");
+  const away = game.competitors?.find(team => team.homeAway === "away" && team.team?.abbreviation === "URU");
+  if (!home?.score || !away?.score || !/^\d+$/.test(home.score) || !/^\d+$/.test(away.score)) return null;
+  const statusInfo = game.status?.type;
+  const period = game.status?.period;
+  const status = statusInfo?.state === "post" && statusInfo.completed && statusInfo.name === "STATUS_FULL_TIME" ? "FT"
+    : statusInfo?.state !== "in" ? null
+    : statusInfo.name === "STATUS_HALFTIME" ? "HT"
+    : period === 1 ? "1H" : period === 2 ? "2H" : null;
+  if (!status) return null;
+  const clock = /^(\d+)(?:\+\d+)?'$/.exec(game.status?.displayClock ?? "");
+  return {
+    status,
+    elapsed: clock ? Number(clock[1]) : null,
+    home_goals: Number(home.score),
+    away_goals: Number(away.score),
+    updated_at: new Date().toISOString(),
+  };
+}
+
+function useArgentinaUruguayBackup(enabled: boolean) {
+  const [score, setScore] = useState<EspnFriendlyScore | null>(null);
+  useEffect(() => {
+    if (!enabled) return;
+    let stopped = false;
+    let timer: number | undefined;
+    let request: AbortController | undefined;
+    const refresh = async () => {
+      let finished = false;
+      if (!document.hidden) {
+        request = new AbortController();
+        const timeout = window.setTimeout(() => request?.abort(), 5000);
+        try {
+          const response = await fetch(
+            "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.friendly/summary?event=" + ARGENTINA_URUGUAY_ESPN_GAME,
+            { signal: request.signal },
+          );
+          if (response.ok) {
+            const data: { header?: { competitions?: EspnFriendlyCompetition[] } } = await response.json();
+            const next = espnFriendlyScore(data.header?.competitions?.[0]);
+            if (next && !stopped) {
+              setScore(next);
+              finished = next.status === "FT";
+            }
+          }
+        } catch {
+          // The stored API-Football result remains available if ESPN is unreachable.
+        } finally {
+          window.clearTimeout(timeout);
+        }
+      }
+      if (!stopped && !finished) timer = window.setTimeout(refresh, ESPN_SCORE_REFRESH_MS);
+    };
+    void refresh();
+    return () => {
+      stopped = true;
+      request?.abort();
+      window.clearTimeout(timer);
+    };
+  }, [enabled]);
+  return score;
+}
+
 const isArgentinaNationalMatch = (m: Match) =>
   m.home.id === ARGENTINA_NATIONAL_TEAM_ID || m.away.id === ARGENTINA_NATIONAL_TEAM_ID;
 
@@ -644,7 +721,9 @@ function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match |
   )[0];
 }
 
-function Focus({ match: m, tz, incidents }: { match: Match; tz: string; incidents?: LiveIncidentSnapshot }) {
+function Focus({ match: m, tz, incidents, espn = false }: {
+  match: Match; tz: string; incidents?: LiveIncidentSnapshot; espn?: boolean;
+}) {
   const telefe = m.id === ARGENTINA_URUGUAY_FIXTURE_ID ? TELEFE_ARGENTINA_URUGUAY : null;
   const ScoreDisplay = telefe ? "a" : "div";
   const shootout = verifiedShootout(m);
@@ -685,7 +764,7 @@ function Focus({ match: m, tz, incidents }: { match: Match; tz: string; incident
       {shootout && <p class="focus-penalties">Tanda de penales · {shootout.home}–{shootout.away}</p>}
       {active && <LiveIncidentStrip match={m} snapshot={incidents} compact />}
       <div class="focus-footer">
-        <span>{active ? (labels[m.status] || `${m.elapsed ?? "—"} minutos`) : pendingUpdate ? `Inicio previsto ${hour(m.kickoff, tz)} · aguardando actualización` : `Comienza ${shortDate(m.kickoff, tz)} · ${hour(m.kickoff, tz)}`}</span>
+        <span>{active ? (espn && m.elapsed !== null ? `${m.elapsed}′ · ESPN` : labels[m.status] || `${m.elapsed ?? "—"} minutos`) : pendingUpdate ? `Inicio previsto ${hour(m.kickoff, tz)} · aguardando actualización` : `Comienza ${shortDate(m.kickoff, tz)} · ${hour(m.kickoff, tz)}`}</span>
         {telefe ? <a href={link(`/tv/${m.id}`)}>
           <img class="focus-channel-logo" src={telefe.logoSrc} width="24" height="24" alt={telefe.name} />
           Dónde verlo <span aria-hidden="true">↗</span>
@@ -805,13 +884,34 @@ function FixturesView({
     bocaOnDeck ? `/api/fixtures/${ARGENTINA_URUGUAY_FIXTURE_ID}` : null, 15_000);
   const {result: liveForms} = useApi<LiveTeamForm[]>("/api/fixtures/live/form", 60000);
   const {result: livePenalties} = useApi<PenaltySnapshot[]>("/api/fixtures/live/incidents", 30000);
-  const matches = result?.data || [];
-  const focusFixtures = newestFootballFixtures([
+  const storedMatches = result?.data || [];
+  const storedFocusFixtures = newestFootballFixtures([
     ...(focusCandidates?.data?.upcoming || []),
     ...(focusCandidates?.data?.live || []),
-    ...matches,
+    ...storedMatches,
     ...(argentinaResult?.data ? [argentinaResult.data] : []),
   ]);
+  const storedFriendly = storedFocusFixtures.find(m => m.id === ARGENTINA_URUGUAY_FIXTURE_ID);
+  const now = Date.now();
+  const providerDelayed = !!storedFriendly && !storedFriendly.resolution?.completed &&
+    !FINAL_FOOTBALL_STATUSES.has(storedFriendly.status) &&
+    (!LIVE.has(storedFriendly.status) || now - Date.parse(storedFriendly.updated_at) > 90_000);
+  const friendlyBackup = useArgentinaUruguayBackup(
+    !league && providerDelayed && now >= ARGENTINA_URUGUAY_KICKOFF &&
+    now < ARGENTINA_URUGUAY_KICKOFF + 3 * 3600_000,
+  );
+  const backedUpFriendly = providerDelayed && storedFriendly && friendlyBackup &&
+    (friendlyBackup.status === "FT" || now - Date.parse(friendlyBackup.updated_at) < 90_000) &&
+    (friendlyBackup.status === "FT" || (friendlyBackup.elapsed ?? 0) >= (storedFriendly.elapsed ?? 0)) &&
+    Date.parse(friendlyBackup.updated_at) > Date.parse(storedFriendly.updated_at)
+    ? { ...storedFriendly, ...friendlyBackup, stale: false }
+    : null;
+  const matches = backedUpFriendly
+    ? storedMatches.map(m => m.id === backedUpFriendly.id ? backedUpFriendly : m)
+    : storedMatches;
+  const focusFixtures = backedUpFriendly
+    ? storedFocusFixtures.map(m => m.id === backedUpFriendly.id ? backedUpFriendly : m)
+    : storedFocusFixtures;
   const focusIncidentMatch = selectSpotlight(focusFixtures, !league);
   const [, refreshSpotlight] = useState(0);
   const expiresAt = focusIncidentMatch && LIVE.has(focusIncidentMatch.status)
@@ -872,7 +972,7 @@ function FixturesView({
         <section class="main-column">
           {/* En foco encabeza los destacados de la portada en teléfonos. */}
           {!league && <div class="mobile-home-focus">
-            {spotlight ? <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} /> : <div class="focus-placeholder panel" role="status"><strong>En foco</strong><p>{loading ? "Buscando los partidos destacados…" : "No hay partidos destacados en este momento."}</p></div>}
+            {spotlight ? <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} espn={spotlight === backedUpFriendly} /> : <div class="focus-placeholder panel" role="status"><strong>En foco</strong><p>{loading ? "Buscando los partidos destacados…" : "No hay partidos destacados en este momento."}</p></div>}
           </div>}
           {!league && <div class="f1-mobile-race-host"><F1RaceMobileSpotlight/></div>}
           {league ? (
@@ -1014,7 +1114,7 @@ function FixturesView({
           <Updated meta={result?.meta} />
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
-          {league?.id !== 253 && spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}
+          {league?.id !== 253 && spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} espn={spotlight === backedUpFriendly} />}
           {league && <MiniTable league={league} />}
           {!league && <AdPlacement placement="side" />}
           {!league && <a class="f1-home-feature panel" href={link("/sport/f1")}
@@ -2188,5 +2288,6 @@ function App() {
 }
 
 render(<App />, document.getElementById("app")!);
+
 
 
