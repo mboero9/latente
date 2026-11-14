@@ -5634,3 +5634,23 @@ footer .footer-developer { order: 5; }
     .latente-ad__betsson-unit { min-height: 96px; }
   }
 }
+
+/* Desktop Home: never reserve a tall empty Betsson block when the external
+   creative is blocked or has not rendered. Keep the approved banner visible
+   automatically once Bannerflow injects its actual media/wrapper. */
+@layer components {
+  .latente-ad--betsson:not(:has(.latente-ad__betsson-unit > :is(div,iframe,img,video,canvas,object,a))) {
+    height: 1px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .latente-ad--betsson:not(:has(.latente-ad__betsson-unit > :is(div,iframe,img,video,canvas,object,a))) .latente-ad__betsson-unit {
+    min-height: 1px;
+    height: 1px;
+  }
+  .latente-ad--betsson:not(:has(.latente-ad__betsson-unit > :is(div,iframe,img,video,canvas,object,a))) .latente-ad__betsson-note {
+    display: none;
+  }
+}
