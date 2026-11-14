@@ -54,7 +54,7 @@ import { MessiGoalTracker } from "./messi-goal-tracker";
 
 import { sports } from "./sport-catalog";
 import { NavRail } from "./nav-rail";
-import { sidebarLeagueSections } from "./sidebar-featured-leagues";
+import { FEATURED_SIDEBAR_SECTIONS, sidebarLeagueSections } from "./sidebar-featured-leagues";
 import { SportNavLogo } from "./sport-nav-logo";
 // Only the HEADER order changes. Keep the sport catalog and its routes intact.
 // Editorial prominence is not claimed to be a measured global audience ranking.
@@ -512,6 +512,10 @@ const TOP_LEAGUES: Record<number, number> = {
 };
 // Clubes de mayor convocatoria por país. Se comparan nombres completos o alias
 // explícitos: "Estudiantes Río Cuarto" no equivale a "Estudiantes (LP)".
+const FOCUS_LEAGUE_RANK = new Map(
+  [128, 13, 11, 130, ...FEATURED_SIDEBAR_SECTIONS[0].priorities.map(league => league.id)]
+    .map((id, index) => [id, index]),
+);
 const ELITE_CLUBS = [
   ["river plate", "river"], ["boca juniors", "boca"],
   ["real madrid", "real madrid cf"], ["barcelona", "fc barcelona"],
@@ -600,6 +604,10 @@ function hasCurrentLiveScore(match: Match, now = Date.now()): boolean {
 // API-Football team ID for the senior men's Argentina national team.
 const ARGENTINA_NATIONAL_TEAM_ID = 26;
 const BANFIELD_BOCA_FIXTURE_ID = 1642329;
+const BANFIELD_BOCA_KICKOFF = Date.parse("2026-11-14T22:00:00Z");
+const BOCA_FOCUS_WINDOW_MS = 3 * 3600_000;
+const withinBocaFocusWindow = (now: number) =>
+  Math.abs(now - BANFIELD_BOCA_KICKOFF) < BOCA_FOCUS_WINDOW_MS;
 const FINAL_FOOTBALL_STATUSES = new Set(["FT", "AET", "PEN"]);
 const ARGENTINA_URUGUAY_ESPN_GAME = "401930876";
 const ARGENTINA_URUGUAY_KICKOFF = Date.parse("2026-11-13T23:00:00Z");
@@ -686,6 +694,12 @@ function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match |
   const active = matches.filter(m =>
     hasCurrentLiveScore(m, now) && !isDevelopmentLeague(m.league.name));
   if (prioritizeArgentina) {
+    const boca = matches.find(match => match.id === BANFIELD_BOCA_FIXTURE_ID);
+    // A delayed live snapshot may be missing from the global focus feed.
+    if (boca && withinBocaFocusWindow(now) &&
+        (LIVE.has(boca.status) || ["NS", "TBD"].includes(boca.status) ||
+          (FINAL_FOOTBALL_STATUSES.has(boca.status) &&
+            now - Date.parse(boca.updated_at) < 30 * 60_000))) return boca;
     const argentinaLive = active.find(isArgentinaNationalMatch);
     if (argentinaLive) return argentinaLive;
     const today = formatDay(new Date(now));
@@ -695,18 +709,9 @@ function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match |
         kickoff >= now - 3 * 3600000 && formatDay(new Date(kickoff)) === today;
     });
     if (argentinaToday) return argentinaToday;
-    const argentinaFinished = matches.some(m => m.id === ARGENTINA_URUGUAY_FIXTURE_ID &&
-      (m.resolution?.completed || FINAL_FOOTBALL_STATUSES.has(m.status)));
-    if (argentinaFinished) {
-      const boca = matches.find(m => m.id === BANFIELD_BOCA_FIXTURE_ID &&
-        (hasCurrentLiveScore(m, now) ||
-          (["NS", "TBD"].includes(m.status) && Date.parse(m.kickoff) >= now - 5 * 60_000)));
-      if (boca) return boca;
-    }
   }
-  // Inter Miami conserva su prioridad durante un partido en vivo confirmado.
   const miamiLive = active.find(isInterMiamiMatch);
-  if (miamiLive) return miamiLive;
+  if (miamiLive && !active.some(match => FOCUS_LEAGUE_RANK.has(match.league_id))) return miamiLive;
   const selection = active.length ? active : matches.filter(m =>
     !isDevelopmentLeague(m.league.name) &&
     ["NS", "TBD"].includes(m.status) &&
@@ -717,6 +722,8 @@ function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match |
     focusPriority(m) >= 900
   );
   return selection.sort((a,b) =>
+    (FOCUS_LEAGUE_RANK.get(a.league_id) ?? FOCUS_LEAGUE_RANK.size) -
+      (FOCUS_LEAGUE_RANK.get(b.league_id) ?? FOCUS_LEAGUE_RANK.size) ||
     focusPriority(b) - focusPriority(a) ||
     a.kickoff.localeCompare(b.kickoff) || a.id - b.id
   )[0];
@@ -728,14 +735,16 @@ function Focus({ match: m, tz, incidents, espn = false }: {
   const telefe = m.id === ARGENTINA_URUGUAY_FIXTURE_ID ? TELEFE_ARGENTINA_URUGUAY : null;
   const ScoreDisplay = telefe ? "a" : "div";
   const shootout = verifiedShootout(m);
-  const active = LIVE.has(m.status);
+  const delayedLive = LIVE.has(m.status) && m.stale;
+  const active = LIVE.has(m.status) && !delayedLive;
+  const finished = FINAL_FOOTBALL_STATUSES.has(m.status);
   const pendingUpdate = ["NS", "TBD"].includes(m.status) &&
     Date.now() >= new Date(m.kickoff).getTime() + 5 * 60000;
   return (
     <article class="focus-card" data-live={active ? "true" : "false"} aria-label={`En foco: ${m.home.name} contra ${m.away.name}`}>
       <div class="focus-label">
         <span>EN FOCO</span>
-        <span class="live-pill">{LIVE.has(m.status) ? "En juego" : pendingUpdate ? "Datos pendientes" : "Próximamente"}</span>
+        <span class="live-pill">{active ? "En juego" : finished ? "Finalizado" : delayedLive ? "Último marcador" : pendingUpdate ? "Datos pendientes" : "Próximamente"}</span>
       </div>
       <a class="focus-competition" href={link(`/league/${m.league.id}`)}>
         <LeagueLogo league={m.league} />
@@ -765,7 +774,7 @@ function Focus({ match: m, tz, incidents, espn = false }: {
       {shootout && <p class="focus-penalties">Tanda de penales · {shootout.home}–{shootout.away}</p>}
       {active && <LiveIncidentStrip match={m} snapshot={incidents} compact />}
       <div class="focus-footer">
-        <span>{active ? (espn && m.elapsed !== null ? `${m.elapsed}′ · ESPN` : labels[m.status] || `${m.elapsed ?? "—"} minutos`) : pendingUpdate ? `Inicio previsto ${hour(m.kickoff, tz)} · aguardando actualización` : `Comienza ${shortDate(m.kickoff, tz)} · ${hour(m.kickoff, tz)}`}</span>
+        <span>{active ? (espn && m.elapsed !== null ? `${m.elapsed}′ · ESPN` : labels[m.status] || `${m.elapsed ?? "—"} minutos`) : finished ? "Resultado final" : delayedLive ? `Actualizado a las ${hour(m.updated_at, tz)} · aguardando actualización` : pendingUpdate ? `Inicio previsto ${hour(m.kickoff, tz)} · aguardando actualización` : `Comienza ${shortDate(m.kickoff, tz)} · ${hour(m.kickoff, tz)}`}</span>
         {telefe ? <a href={link(`/tv/${m.id}`)}>
           <img class="focus-channel-logo" src={telefe.logoSrc} width="24" height="24" alt={telefe.name} />
           Dónde verlo <span aria-hidden="true">↗</span>
@@ -877,12 +886,10 @@ function FixturesView({
   const { result: focusCandidates } = useApi<{
     live: Match[]; upcoming: Match[];
   }>("/api/fixtures/focus", DISPLAY_REFRESH_MS);
-  // The focus feed removes finished fixtures. Read the end state directly
-  // while the scheduled Boca match is eligible to return to the home spotlight.
-  const bocaOnDeck = !league && [focusCandidates?.data?.upcoming, focusCandidates?.data?.live]
-    .some(group => group?.some(m => m.id === BANFIELD_BOCA_FIXTURE_ID));
-  const { result: argentinaResult } = useApi<Match>(
-    bocaOnDeck ? `/api/fixtures/${ARGENTINA_URUGUAY_FIXTURE_ID}` : null, 15_000);
+  const { result: bocaResult } = useApi<Match>(
+    !league && withinBocaFocusWindow(Date.now()) ? `/api/fixtures/${BANFIELD_BOCA_FIXTURE_ID}` : null,
+    DISPLAY_REFRESH_MS,
+  );
   const {result: liveForms} = useApi<LiveTeamForm[]>("/api/fixtures/live/form", 60000);
   const {result: livePenalties} = useApi<PenaltySnapshot[]>("/api/fixtures/live/incidents", 30000);
   const storedMatches = result?.data || [];
@@ -890,7 +897,7 @@ function FixturesView({
     ...(focusCandidates?.data?.upcoming || []),
     ...(focusCandidates?.data?.live || []),
     ...storedMatches,
-    ...(argentinaResult?.data ? [argentinaResult.data] : []),
+    ...(bocaResult?.data ? [bocaResult.data] : []),
   ]);
   const storedFriendly = storedFocusFixtures.find(m => m.id === ARGENTINA_URUGUAY_FIXTURE_ID);
   const now = Date.now();
