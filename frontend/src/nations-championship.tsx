@@ -58,7 +58,7 @@ type Standing = {
   difference: number; bonus: number; points: number;
 };
 type Standings = {
-  available: boolean; stale?: boolean; groups?: { hemisphere: "north" | "south"; rows: Standing[] }[];
+  available: boolean; stale?: boolean; source?: string; groups?: { hemisphere: "north" | "south"; rows: Standing[] }[];
 };
 
 function teamName(team: Team) {
@@ -229,7 +229,7 @@ function TournamentStandings() {
   const data = result?.data;
   return <section class="nations-section" aria-labelledby="nations-standings">
     <h2 id="nations-standings">Tabla por hemisferio</h2>
-    {data?.stale && <p class="nations-note">Última tabla disponible de World Rugby.</p>}
+    {data?.stale && <p class="nations-note">Última tabla disponible de {data.source || "la fuente oficial"}.</p>}
     {data?.groups?.length ? <div class="nations-tables">
       {data.groups.map(({ hemisphere, rows }) => {
         const name = hemisphere === "north" ? "Hemisferio Norte" : "Hemisferio Sur";
@@ -314,6 +314,6 @@ export function NationsChampionshipPage({ tz }: { tz: string }) {
     </div>
     <TournamentStandings />
     <TournamentFixtures tz={tz} selected={selected} onSelect={selectMatch} />
-    <p class="nations-note">Datos de World Rugby · <a href={TOURNAMENT} target="_blank" rel="noopener noreferrer">Sitio del campeonato ↗</a></p>
+    <p class="nations-note">Datos de World Rugby y Nations Championship · <a href={TOURNAMENT} target="_blank" rel="noopener noreferrer">Sitio del campeonato ↗</a></p>
   </section>;
 }

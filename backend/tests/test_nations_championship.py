@@ -4,7 +4,7 @@ from app import nations_championship as nations
 
 
 MATCH_ID = "52060a17-7403-444e-b18a-2fad9dcb64e8"
-WALES_ID = "3ab0535c-b2bf-47a3-8b83-19bb29af7f2c"
+WALES_ID = "6eb7ffc2-8084-49af-960e-c75efebbf975"
 
 
 def fixture(status, hours_ago):

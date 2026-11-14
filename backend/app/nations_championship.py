@@ -5,6 +5,7 @@ from math import isfinite
 from .public_sports import _cached, _get
 
 BASE_URL = "https://api.wr-rims-prod.pulselive.com/rugby/v3"
+OFFICIAL_FIXTURES_URL = "https://nationschampionshiprugby.com/api/match-centre/fixtures"
 EVENT_ID = "46294cf5-dee3-4234-957a-dbe1f08049f2"
 STATUS = {"U": "scheduled", "L1": "live", "HT": "half-time", "L2": "live", "C": "final"}
 INCIDENTS = {
@@ -155,6 +156,30 @@ def _fixtures():
     return {"available": True, "matches": sorted(matches, key=lambda row: row["kickoff"])}
 
 
+def _official_standings():
+    tables = _get(OFFICIAL_FIXTURES_URL)["liveTable"]
+    groups = []
+    for hemisphere in ("north", "south"):
+        rows = tables[hemisphere]
+        if len(rows) != 6 or len({row["team"] for row in rows}) != 6:
+            raise ValueError("Incomplete Nations Championship standings")
+        groups.append({
+            "hemisphere": hemisphere,
+            "rows": [{
+                "rank": row["rank"],
+                "team": {"code": row["team"], "name": row["team"]},
+                "played": row["played"],
+                "won": row["won"],
+                "drawn": row["drawn"],
+                "lost": row["lost"],
+                "difference": row["pointsDiff"],
+                "bonus": row["bonusPoints"],
+                "points": row["points"],
+            } for row in rows],
+        })
+    return {"available": True, "groups": groups, "source": "Nations Championship"}
+
+
 def _standings():
     payload = _get(f"{BASE_URL}/event/{EVENT_ID}/standings")
     groups = []
@@ -178,7 +203,7 @@ def _standings():
         })
     if not groups:
         raise ValueError("No Nations Championship standings")
-    return {"available": True, "groups": groups}
+    return {"available": True, "groups": groups, "source": "World Rugby"}
 
 
 def _featured(fixtures):
@@ -196,7 +221,17 @@ def _featured(fixtures):
 
 def nations_championship(section, match_id=None):
     if section == "standings":
-        return _cached(("nations_championship", section), 60, _standings)
+        official = _cached(("nations_championship", "official_standings"), 45, _official_standings)
+        if official.get("available") and not official.get("stale"):
+            return official
+        fallback = _cached(("nations_championship", section), 60, _standings)
+        if not fallback.get("available"):
+            return official if official.get("available") else fallback
+        if official.get("available"):
+            played = lambda table: sum(row["played"] for group in table["groups"] for row in group["rows"])
+            if played(official) >= played(fallback):
+                return official
+        return fallback
     fixtures = _cached(("nations_championship", "fixtures"), 25, _fixtures)
     if section == "fixtures":
         return fixtures
