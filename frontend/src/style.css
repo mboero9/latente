@@ -5635,8 +5635,9 @@ footer .footer-developer { order: 5; }
   }
 }
 
-/* Show the owner's ORIGINAL Bannerflow script creative on PC and mobile.
-   Never replace the approved artwork with a fabricated referral button. */
+/* Betsson uses the exact Bannerflow script supplied by the site owner.
+   Allow its generated artwork to size naturally; do not crop it inside a
+   fixed-height iframe or reserve a giant empty rectangle if blocked. */
 @layer components {
   .latente-ad--betsson {
     width: 100%;
@@ -5645,24 +5646,25 @@ footer .footer-developer { order: 5; }
     border: 0;
     border-radius: 0;
     background: transparent;
-    overflow: hidden;
+    overflow: visible;
   }
   .latente-ad--betsson .latente-ad__betsson-unit {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
     width: 100%;
+    min-width: 0;
     min-height: 0;
-    height: clamp(110px, 15vw, 190px);
-    overflow: hidden;
+    height: auto;
+    overflow: visible;
   }
-  .latente-ad--betsson .latente-ad__betsson-unit iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    background: transparent;
+  .latente-ad--betsson .latente-ad__betsson-unit img,
+  .latente-ad--betsson .latente-ad__betsson-unit iframe,
+  .latente-ad--betsson .latente-ad__betsson-unit video {
+    max-width: 100%;
   }
   .latente-ad--betsson .latente-ad__betsson-note {
-    display: block;
     margin-top: 5px;
     text-align: center;
   }
@@ -5672,10 +5674,6 @@ footer .footer-developer { order: 5; }
     .latente-ad--betsson {
       padding: 0;
       margin: 10px 0 17px;
-    }
-    .latente-ad--betsson .latente-ad__betsson-unit {
-      height: clamp(95px, 30vw, 150px);
-      min-height: 0;
     }
   }
 }
