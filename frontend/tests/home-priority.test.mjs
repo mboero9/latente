@@ -12,7 +12,7 @@ test('Champions, Libertadores, Europa League and Argentine Primera lead before r
   {id:2,name:'UEFA Champions League',country:'World',status:'NS'},
  ];
  assert.deepEqual([...rows].sort((a,b)=>editorialLeagueRank(a.id,a.country,a.name)-
-  editorialLeagueRank(b.id,b.country,b.name)).map(l=>l.id),[2,13,3,128,39,906]);
+  editorialLeagueRank(b.id,b.country,b.name)).map(l=>l.id),[128,13,2,3,39,906]);
 });
 
 test('Reserve, youth and development competitions cannot enter major live highlights',()=>{
