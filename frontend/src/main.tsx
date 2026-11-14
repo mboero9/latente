@@ -75,6 +75,7 @@ import { LivePriorityWidget } from "./live-priority-widget";
 
 // Route-only or below-the-fold features load on demand, keeping the initial
 // match list and the live F1 timing card in the main JavaScript bundle.
+const PokerPage = lazy(() => import("./poker-hub").then(m => ({ default: m.PokerPage })));
 const SportPage = lazy(() => import("./other-sports").then(m => ({ default: m.SportPage })));
 const NationsLiveHome = lazy(() => import("./nations-championship").then(m => ({ default: m.NationsLiveHome })));
 const HistoryPage = lazy(() => import("./other-sports").then(m => ({ default: m.HistoryPage })));
@@ -1981,6 +1982,7 @@ function App() {
               ["/football/standings", "Posiciones fútbol"],
               ["/football/scorers", "Goleadores fútbol"],
               ["/tv", "📺 Dónde ver"],
+              ["/poker", "♠ Póker"],
               ["/world-scorers", "✦ HISTÓRICO"],
               ...[...sports].sort((a,b) => SPORT_NAV_ORDER.indexOf(a.slug) -
                 SPORT_NAV_ORDER.indexOf(b.slug))
@@ -2218,6 +2220,8 @@ function App() {
               <FootballLeagueDashboard key={rawId} leagues={leagues}
                 initialView={rawId==="scorers"?"scorers":"standings"}/>
             </Suspense>
+          ) : view === "poker" ? (
+            <Suspense fallback={<Loading />}><PokerPage /></Suspense>
           ) : view === "sport" ? (
             <Suspense fallback={<Loading />}><SportPage slug={rawId} section={sportSection} tz={tz} /></Suspense>
           ) : view === "bet" ? (
