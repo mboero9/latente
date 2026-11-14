@@ -15,13 +15,30 @@ const players=[
 {name:"Alejandro Lococo",circuit:"Triton Jeju #2",place:"2.º",earn:"USD 1.040.000"},
 {name:"Justin Saliba",circuit:"Triton Jeju #2",place:"3.º",earn:"USD 716.000"},
 {name:"Mehdi Chaoui",circuit:"Triton Jeju #2",place:"4.º",earn:"USD 584.000"},
+{name:"Justin Chi Jen Chu",circuit:"Triton Jeju #2",place:"5.º",earn:"USD 466.000"},
 {name:"Chinwei Lim",circuit:"Triton Jeju #2",place:"6.º",earn:"USD 358.000"},
+{name:"Yu Zhang",circuit:"Triton Jeju #2",place:"7.º",earn:"USD 260.000"},
 {name:"Nick Schulman",circuit:"Triton Jeju Main Event",place:"1.º",earn:"USD 7.709.776"},
 {name:"Bernhard Binder",circuit:"Triton Jeju Main Event",place:"2.º",earn:"USD 6.160.224"},
+{name:"Yang Xu",circuit:"Triton Jeju Main Event",place:"4.º",earn:"USD 3.192.000"},
+{name:"Ryuta Nakai",circuit:"Triton Jeju Main Event",place:"5.º",earn:"USD 2.526.000"},
+{name:"Isaac Haxton",circuit:"Triton Jeju Main Event",place:"6.º",earn:"USD 1.916.000"},
+{name:"Danilo Velasevic",circuit:"Triton Jeju Main Event",place:"7.º",earn:"USD 1.400.000"},
+{name:"Wenzhi Fei",circuit:"Triton Jeju Main Event",place:"8.º",earn:"USD 1.024.000"},
 {name:"Manuel Ferrari",circuit:"EPT Barcelona",place:"1.º",earn:"EUR 1.002.488"},
 {name:"Lukas van Eeden",circuit:"EPT Barcelona",place:"2.º",earn:"EUR 927.420"},
 {name:"Jose Roman",circuit:"EPT Barcelona",place:"3.º",earn:"EUR 910.642"},
 {name:"Diego Aime",circuit:"CAP Rosario · Monster Stack",place:"57.º",earn:"USD 350"},
+{name:"Jason Wheeler",circuit:"PokerStars Open Barcelona",place:"1.º",earn:"EUR 731.000"},
+{name:"Alexander Ivarsson",circuit:"PokerStars Open Barcelona",place:"2.º",earn:"EUR 457.000"},
+{name:"Darko Svesko",circuit:"PokerStars Open Barcelona",place:"3.º",earn:"EUR 326.200"},
+{name:"Bogdan Petrascu",circuit:"PokerStars Open Barcelona",place:"4.º",earn:"EUR 251.120"},
+{name:"Selvakumaran Mahersh",circuit:"PokerStars Open Barcelona",place:"5.º",earn:"EUR 193.190"},
+{name:"Han Feng",circuit:"PokerStars Open Barcelona",place:"6.º",earn:"EUR 148.610"},
+{name:"Gregoire Jarry",circuit:"PokerStars Open Barcelona",place:"7.º",earn:"EUR 114.290"},
+{name:"Felipe Boianovsky",circuit:"PokerStars Open Barcelona",place:"8.º",earn:"EUR 87.910"},
+{name:"Iwan Molina",circuit:"PokerStars Open Barcelona",place:"9.º",earn:"EUR 67.630"},
+{name:"Axel Hilmisson",circuit:"PokerStars Open Barcelona",place:"10.º",earn:"EUR 52.010"},
 {name:"Craig Mason",circuit:"WPT Venetian",place:"1.º",earn:"USD 358.800"},
 {name:"Alex Thompson",circuit:"WPT Australia",place:"1.º",earn:"USD 326.130"}
 ];
@@ -47,7 +64,7 @@ export function PokerPage(){
  {tab==="torneos"&&<><h2>Calendario y resultados</h2><p>Próximos y finalizados verificados. No se marca ningún torneo «en vivo» sin datos actualizados de la organización.</p><div class="poker-filter">{["Todos","WPT","EPT","Triton","CAP"].map(c=><button class={c===circuit?"selected":""} onClick={()=>setCircuit(c)} key={c}>{c}</button>)}</div>
  <div class="poker-table-wrap"><table class="poker-table"><thead><tr><th>Circuito / torneo</th><th>Fecha</th><th>Sede</th><th>Entrada</th><th>Bolsa</th><th>Ganador</th><th>Premio 1.º</th><th>Estado</th></tr></thead><tbody>{visible.map(t=><tr key={t.name}><td><strong>{t.circuit}</strong> · {t.name}</td><td>{t.dates}</td><td>{t.place}</td><td>{t.buyin}</td><td>{t.pool}</td><td>{t.winner}</td><td>{t.prize}</td><td>{t.status}</td></tr>)}</tbody></table></div>
  <p class="poker-footnote">Fuentes: registros WPT, EPT, Triton y CAP. Torneos sin cifras confirmadas muestran «No confirmado». La inscripción no implica disponibilidad de cupos.</p></>}
- {tab==="jugadores"&&<><h2>Resultados de jugadores · distintos circuitos</h2><p>Posiciones y premios de eventos concretos, no un ranking mundial combinado. Monedas y circuitos se mantienen separados.</p><div class="poker-table-wrap"><table class="poker-table"><thead><tr><th>Jugador</th><th>Torneo</th><th>Posición</th><th>Premio</th></tr></thead><tbody>{players.map(p=><tr key={p.name}><td>{p.name}</td><td>{p.circuit}</td><td>{p.place}</td><td>{p.earn}</td></tr>)}</tbody></table></div><p class="poker-footnote">Diego Aime aparece únicamente en su resultado confirmado del CAP Rosario (mayo 2026); no hay evidencia verificada de que esté jugando un torneo actualmente. Fuente: Hendon Mob / GPI.</p></>}
+ {tab==="jugadores"&&<><h2>Resultados de jugadores · distintos circuitos</h2><p>Posiciones y premios de eventos concretos, no un ranking mundial combinado. Monedas y circuitos se mantienen separados.</p><div class="poker-table-wrap"><table class="poker-table"><thead><tr><th>Jugador</th><th>Torneo</th><th>Posición</th><th>Premio</th></tr></thead><tbody>{players.map(p=><tr key={p.name}><td>{p.name}</td><td>{p.circuit}</td><td>{p.place}</td><td>{p.earn}</td></tr>)}</tbody></table></div><p class="poker-footnote">Resultados de Triton Jeju, PokerStars Open Barcelona, WPT y CAP; fecha de corte 14/11/2026. Los importes son premios brutos informados.</p></>}
  {tab==="historia"&&<><h2>Histórico WPT · premios acumulados</h2><p>Tabla histórica del World Poker Tour, no de todos los circuitos. Las ganancias son premios brutos reportados, no beneficios netos.</p><div class="poker-table-wrap"><table class="poker-table"><thead><tr><th>#</th><th>Jugador</th><th>Premios WPT</th><th>Títulos</th><th>Cobros</th><th>Mesas finales</th></tr></thead><tbody>{wptHistorical.map((p,i)=><tr key={p.name}><td>{i+1}</td><td>{p.name}</td><td>{p.winnings}</td><td>{p.titles}</td><td>{p.cashes}</td><td>{p.finals}</td></tr>)}</tbody></table></div><p class="poker-footnote">Fuente: clasificación WPT 2026 publicada por CardPlayer. «—» significa dato no verificado para esa fila, no cero.</p></>}
  </section>
 }
