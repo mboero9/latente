@@ -96,7 +96,7 @@ const wptHistorical=[
 ];
 export function PokerPage(){
  const [tab,setTab]=useState<"torneos"|"jugadores"|"historia">("torneos");
- const [circuit,setCircuit]=useState<Circuit | "Todos">("Todos");
+ const [circuit,setCircuit]=useState<Circuit | "Argentina" | "Todos">("Todos");
  const visible=tournaments.filter(t=>circuit==="Todos"||t.circuit===circuit).sort((a,b)=>a.status==="En curso"?-1:b.status==="En curso"?1:a.status==="Próximo"?-1:b.status==="Próximo"?1:0);
  return <section class="poker-hub" aria-label="Póker">
  <div class="poker-hero"><span class="poker-eyebrow">LATENTE · CIRCUITOS INTERNACIONALES</span><h1>♠ PÓKER</h1><p>Torneos, resultados, jugadores y estadísticas históricas, en tablas propias de Latente.</p><small>Datos documentados al 14/11/2026. Sin apuestas ni mesas con dinero.</small></div>
