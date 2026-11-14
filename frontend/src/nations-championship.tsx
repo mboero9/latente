@@ -1,7 +1,7 @@
-import { useState } from "preact/hooks";
+import { useRef, useState } from "preact/hooks";
 import { useApi } from "./api";
 import { uiLocale } from "./ui-locale";
-import { NATIONS_FEATURED_KICKOFF, isNationsLiveMatch } from "./nations-featured-match";
+import { isNationsLiveMatch } from "./nations-featured-match";
 import "./nations-championship.css";
 
 export const NATIONS_SLUG = "nations-championship";
@@ -11,7 +11,6 @@ const API = `/api/rugby/${NATIONS_SLUG}`;
 const ART = "/images/rugby-nations";
 const WORLD_RUGBY = "https://www.world.rugby/beta/en/match";
 const TOURNAMENT = "https://nationschampionshiprugby.com/";
-const FEATURED_ID = "1e74b48e-25fe-4ebe-beea-abb6cea010a0";
 const TEAM_NAMES: Record<string, string> = {
   ARG: "Argentina", IRE: "Irlanda", ITA: "Italia", RSA: "Sudáfrica", SCO: "Escocia",
   NZL: "Nueva Zelanda", WAL: "Gales", JPN: "Japón", FRA: "Francia",
@@ -48,9 +47,10 @@ type Match = {
 type IncidentKind = keyof typeof INCIDENT_NAMES;
 type ScoreboardLayout = "full" | "compact" | "home";
 type Incident = { kind: IncidentKind; side: 0 | 1; seconds: number; player: string | null };
+type TeamStat = { key: string; label: string; unit: string; home: number | null; away: number | null };
 type Featured = {
   available: boolean; stale?: boolean; match?: Match; minute?: number | null;
-  incidents?: Incident[]; updated_at?: string;
+  incidents?: Incident[]; stats?: TeamStat[]; updated_at?: string;
 };
 type Fixtures = { available: boolean; stale?: boolean; matches?: Match[] };
 type Standing = {
@@ -59,12 +59,6 @@ type Standing = {
 };
 type Standings = {
   available: boolean; stale?: boolean; groups?: { hemisphere: "north" | "south"; rows: Standing[] }[];
-};
-
-const FALLBACK_MATCH: Match = {
-  id: FEATURED_ID, kickoff: NATIONS_FEATURED_KICKOFF, venue: "Aviva Stadium",
-  home: { code: "IRE", name: "Ireland" }, away: { code: "ARG", name: "Argentina" },
-  status: "scheduled", home_score: null, away_score: null,
 };
 
 function teamName(team: Team) {
@@ -128,29 +122,43 @@ function MatchMetrics({ match, incidents, layout }: { match: Match; incidents: I
   </table>;
 }
 
-export function NationsScoreboard({ tz, layout = "full" }: { tz: string; layout?: ScoreboardLayout }) {
+function MatchTeamStats({ match, stats }: { match: Match; stats: TeamStat[] }) {
+  return <table class="nations-metrics" aria-label="Estadísticas de juego">
+    <thead><tr><th scope="col">{match.home.code}</th><th scope="col">Estadísticas de juego</th><th scope="col">{match.away.code}</th></tr></thead>
+    <tbody>{stats.map(stat => <tr key={stat.key}>
+      <td>{stat.home == null ? "—" : `${stat.home}${stat.unit}`}</td><th scope="row">{stat.label}</th><td>{stat.away == null ? "—" : `${stat.away}${stat.unit}`}</td>
+    </tr>)}</tbody>
+  </table>;
+}
+
+export function NationsScoreboard({ tz, layout = "full", matchId, fallback }: {
+  tz: string; layout?: ScoreboardLayout; matchId?: string; fallback?: Match;
+}) {
   const home = layout === "home";
   const compact = layout !== "full";
   const now = Date.now();
-  const start = Date.parse(NATIONS_FEATURED_KICKOFF);
-  const inMatchWindow = now >= start - 30 * 60_000 && now < start + 4 * 60 * 60_000;
-  const { result, error } = useApi<Featured>(`${API}/featured`, inMatchWindow ? 25_000 : 300_000);
+  const path = matchId ? `${API}/match?match_id=${encodeURIComponent(matchId)}` : `${API}/featured`;
+  const { result, loading, error, retry } = useApi<Featured>(path, 25_000);
   const featured = result?.data;
-  const match = featured?.match || FALLBACK_MATCH;
+  const match = featured?.match || fallback;
+  if (!match) return home ? null : <p class="nations-note" role="status">
+    {loading ? "Cargando partido…" : <>El marcador todavía no está disponible. <button type="button" onClick={retry}>Reintentar</button></>}
+  </p>;
   const incidents = featured?.incidents || [];
+  const stats = featured?.stats || [];
   const stale = match.status !== "final" && (featured?.stale || Boolean(error));
-  const live = !stale && (match.status === "live" || match.status === "half-time");
+  const live = !stale && isNationsLiveMatch(match, now);
   const pending = match.status === "scheduled" && Date.parse(match.kickoff) <= now;
   const status = stale && score(match) ? "Último marcador confirmado"
     : pending || stale ? "Marcador pendiente" : statusLabel(match.status);
-  const clock = match.status === "live" && featured?.minute != null ? ` · ${featured.minute}′` : "";
+  const clock = match.status === "live" && featured?.minute != null ? ` · ${featured?.minute}′` : "";
   const badge = live
     ? match.status === "half-time" ? "En vivo · Entretiempo" : status + clock
     : status;
 
   if (home && !live) return null;
   return <>
-    <article class={`nations-scoreboard${home ? " nations-scoreboard-home" : ""}`} aria-label="Irlanda vs Argentina · Nations Championship">
+    <article class={`nations-scoreboard${home ? " nations-scoreboard-home" : ""}`} aria-label={`${teamName(match.home)} vs ${teamName(match.away)} · Nations Championship`}>
       <header class="nations-scoreboard-header">
         <div class="nations-identity">
           <span class="nations-tourney-mark"><img src={`${ART}/nations.svg`} width="30" height="32" alt="" /></span>
@@ -168,6 +176,7 @@ export function NationsScoreboard({ tz, layout = "full" }: { tz: string; layout?
         {match.venue && <> · {match.venue}</>}
       </p>
       {incidents.length > 0 && <MatchMetrics match={match} incidents={incidents} layout={layout} />}
+      {!compact && stats.length > 0 && <MatchTeamStats match={match} stats={stats} />}
       <footer class="nations-scoreboard-footer">
         {compact
           ? <a class="nations-cta" href={NATIONS_HASH}>{home ? "Ver ficha del partido" : "Ver tabla y calendario"} <span aria-hidden="true">→</span></a>
@@ -207,64 +216,16 @@ export function NationsLiveHome({ tz }: { tz: string }) {
         })
         .slice(0, 3)
     : [];
-  // Fetch extra tries and disciplinary cards only for the supported
-  // featured match, and only while the fixture feed says it is live.
-  const needsFeatured = active.some(match => match.id === FEATURED_ID);
-  const { result: liveDetail } = useApi<Featured>(
-    needsFeatured ? `${API}/featured` : null, 25_000,
-  );
-  const featured = liveDetail?.data;
-  const visible = active.filter(match =>
-    match.id !== FEATURED_ID || !featured?.match ||
-    isNationsLiveMatch(featured.match, now)
-  );
-  if (!visible.length) return null;
+  if (!active.length) return null;
 
   return <section class="nations-home-live-list" aria-label="Partidos de Nations Championship en vivo">
-    {visible.map(match => {
-      const detail = match.id === FEATURED_ID &&
-        featured?.match?.id === match.id && !featured.stale &&
-        isNationsLiveMatch(featured.match, now) ? featured : null;
-      const current = detail?.match || match;
-      const incidents = detail?.incidents || [];
-      const badge = current.status === "half-time"
-        ? "En vivo · Entretiempo"
-        : `En vivo${detail?.minute != null ? ` · ${detail.minute}′` : ""}`;
-      return <article key={match.id} class="nations-scoreboard nations-scoreboard-home"
-        aria-label={`${teamName(current.home)} vs ${teamName(current.away)} · Nations Championship en vivo`}>
-        <header class="nations-scoreboard-header">
-          <div class="nations-identity">
-            <span class="nations-tourney-mark"><img src={`${ART}/nations.svg`} width="30" height="32" alt="" /></span>
-            <div><small>Rugby internacional · 2026</small><strong>Nations Championship</strong></div>
-          </div>
-          <span class="nations-status nations-status-live" role="status">{badge}</span>
-        </header>
-        <div class="nations-scoreline">
-          <Crest team={current.home} />
-          <strong class="nations-score" aria-live="polite" aria-atomic="true">
-            {score(current) ?? "vs."}
-          </strong>
-          <Crest team={current.away} />
-        </div>
-        <p class="nations-venue">
-          <time dateTime={current.kickoff}>{kickoffLabel(current.kickoff, tz)}</time>
-          {current.venue && <> · {current.venue}</>}
-        </p>
-        {incidents.length > 0 &&
-          <MatchMetrics match={current} incidents={incidents} layout="home" />}
-        <footer class="nations-scoreboard-footer">
-          <a class="nations-cta" href={NATIONS_HASH}>
-            Ver tabla y calendario <span aria-hidden="true">→</span>
-          </a>
-          <img src="/latente-logo-3d.png" alt="Latente" width="88" height="29" />
-        </footer>
-      </article>;
-    })}
+    {active.map(match => <NationsScoreboard key={match.id} tz={tz} layout="home"
+      matchId={match.id} fallback={match} />)}
   </section>;
 }
 
 function TournamentStandings() {
-  const { result, loading, retry } = useApi<Standings>(`${API}/standings`, 180_000);
+  const { result, loading, retry } = useApi<Standings>(`${API}/standings`, 60_000);
   const data = result?.data;
   return <section class="nations-section" aria-labelledby="nations-standings">
     <h2 id="nations-standings">Tabla por hemisferio</h2>
@@ -291,9 +252,11 @@ function TournamentStandings() {
   </section>;
 }
 
-function TournamentFixtures({ tz }: { tz: string }) {
-  const { result, loading, retry } = useApi<Fixtures>(`${API}/fixtures`, 180_000);
-  const [tab, setTab] = useState<"upcoming" | "results">("upcoming");
+function TournamentFixtures({ tz, selected, onSelect }: {
+  tz: string; selected?: string; onSelect: (id: string) => void;
+}) {
+  const { result, loading, retry } = useApi<Fixtures>(`${API}/fixtures`, 30_000);
+  const [tab, setTab] = useState<"upcoming" | "results">("results");
   const [pumas, setPumas] = useState(false);
   const data = result?.data;
   const now = Date.now();
@@ -317,9 +280,12 @@ function TournamentFixtures({ tz }: { tz: string }) {
       {matches.map(match => <li key={match.id} class={match.home.code === "ARG" || match.away.code === "ARG" ? "nations-argentina" : ""}>
         <div class="nations-fixture-teams"><strong>{teamName(match.home)}</strong><span>{score(match) ?? "vs."}</span><strong>{teamName(match.away)}</strong></div>
         <small><time dateTime={match.kickoff}>{kickoffLabel(match.kickoff, tz)}</time>{match.venue && <> · {match.venue}</>}</small>
-        <a href={`${WORLD_RUGBY}/${match.id}`} target="_blank" rel="noopener noreferrer">
-          {match.status === "scheduled" && Date.parse(match.kickoff) <= now ? "Pendiente de confirmación" : statusLabel(match.status)} ↗
-        </a>
+        <div class="nations-filters">
+          <span>{match.status === "scheduled" && Date.parse(match.kickoff) <= now ? "Pendiente de confirmación" : statusLabel(match.status)}</span>
+          {score(match) !== null && <button type="button" aria-pressed={selected === match.id}
+            aria-label={`Ver estadísticas de ${teamName(match.home)} vs ${teamName(match.away)}`}
+            onClick={() => onSelect(match.id)}>Ver estadísticas</button>}
+        </div>
       </li>)}
     </ul> : loading ? <p class="nations-note" role="status">Cargando el calendario…</p> :
       !data?.available ? <p class="nations-note">Calendario temporalmente no disponible. <button type="button" onClick={retry}>Reintentar</button></p> :
@@ -328,6 +294,13 @@ function TournamentFixtures({ tz }: { tz: string }) {
 }
 
 export function NationsChampionshipPage({ tz }: { tz: string }) {
+  const [selected, setSelected] = useState<string>();
+  const scoreboard = useRef<HTMLDivElement>(null);
+  function selectMatch(id: string) {
+    setSelected(id);
+    scoreboard.current?.focus();
+    scoreboard.current?.scrollIntoView({ block: "start" });
+  }
   return <section class="sport-landing nations-page">
     <a class="nations-back" href={RUGBY_HASH}>← Volver a Rugby</a>
     <div class="view-heading"><div>
@@ -335,9 +308,12 @@ export function NationsChampionshipPage({ tz }: { tz: string }) {
       <h1>Nations Championship 2026</h1>
       <p>El torneo de doce selecciones de los hemisferios Norte y Sur.</p>
     </div></div>
-    <NationsScoreboard tz={tz} />
+    <div ref={scoreboard} tabIndex={-1}>
+      {selected && <div class="nations-filters"><button type="button" onClick={() => setSelected(undefined)}>Volver al partido destacado</button></div>}
+      <NationsScoreboard tz={tz} matchId={selected} />
+    </div>
     <TournamentStandings />
-    <TournamentFixtures tz={tz} />
+    <TournamentFixtures tz={tz} selected={selected} onSelect={selectMatch} />
     <p class="nations-note">Datos de World Rugby · <a href={TOURNAMENT} target="_blank" rel="noopener noreferrer">Sitio del campeonato ↗</a></p>
   </section>;
 }

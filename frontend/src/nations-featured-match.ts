@@ -1,5 +1,3 @@
-export const NATIONS_FEATURED_KICKOFF = "2026-11-06T20:10:00Z";
-
 /** Display home rugby cards only while the provider reports an active fixture.
  * The four-hour cap prevents a stale provider status keeping a card on Home. */
 export function isNationsLiveMatch(

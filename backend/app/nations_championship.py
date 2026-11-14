@@ -1,11 +1,11 @@
 """2026 Nations Championship coverage from the World Rugby match feed."""
 from datetime import datetime, timedelta, timezone
+from math import isfinite
 
 from .public_sports import _cached, _get
 
 BASE_URL = "https://api.wr-rims-prod.pulselive.com/rugby/v3"
 EVENT_ID = "46294cf5-dee3-4234-957a-dbe1f08049f2"
-FEATURED_ID = "1e74b48e-25fe-4ebe-beea-abb6cea010a0"
 STATUS = {"U": "scheduled", "L1": "live", "HT": "half-time", "L2": "live", "C": "final"}
 INCIDENTS = {
     "try": "try",
@@ -18,6 +18,17 @@ INCIDENTS = {
 }
 HEMISPHERES = {"Northern Hemisphere": "north", "Southern Hemisphere": "south"}
 
+TEAM_STATS = {
+    "Possession": ("Posesión", "%"),
+    "Territory": ("Territorio", "%"),
+    "Carries": ("Acarreos", ""),
+    "Metres": ("Metros ganados", " m"),
+    "Tackles": ("Tackles", ""),
+    "MissedTackles": ("Tackles errados", ""),
+    "PenaltiesConceded": ("Penales concedidos", ""),
+    "ScrumsWon": ("Scrums ganados", ""),
+    "LineoutsWon": ("Lines ganados", ""),
+}
 
 def _integer(value):
     return value if type(value) is int else None
@@ -49,16 +60,35 @@ def _match(row):
     }
 
 
-def _players():
-    payload = _get(f"{BASE_URL}/match/{FEATURED_ID}/stats")
+def _stat_value(value, unit):
+    if type(value) not in (int, float) or not isfinite(value):
+        return None
+    if unit == "%":
+        return round(value * 100) if 0 <= value <= 1 else None
+    return int(value) if value == int(value) else value
+
+
+def _match_stats(match_id):
+    payload = _get(f"{BASE_URL}/match/{match_id}/stats")
+    if payload["match"]["matchId"] != match_id:
+        raise ValueError("Unexpected Nations Championship statistics")
+    sides = payload.get("teamStats") or []
     players = {}
-    for side in payload.get("teamStats") or []:
+    for side in sides:
         for entry in side.get("playerStats") or []:
             player = entry.get("player") or {}
             name = (player.get("name") or {}).get("display")
             if player.get("id") and name:
                 players[str(player["id"])] = name
-    return {"available": bool(players), "players": players}
+
+    stats = []
+    if len(sides) == 2:
+        home, away = ((side.get("stats") or {}) for side in sides)
+        for key, (label, unit) in TEAM_STATS.items():
+            left, right = (_stat_value(side.get(key), unit) for side in (home, away))
+            if left is not None or right is not None:
+                stats.append({"key": key, "label": label, "unit": unit, "home": left, "away": right})
+    return {"available": bool(players or stats), "players": players, "stats": stats}
 
 
 def _timeline(rows, players):
@@ -80,16 +110,23 @@ def _timeline(rows, players):
     return sorted(incidents, key=lambda incident: incident["seconds"])
 
 
-def _featured():
-    payload = _get(f"{BASE_URL}/match/{FEATURED_ID}/timeline")
+def _is_tournament_match(row):
+    return any(event.get("id") == EVENT_ID for event in row.get("events") or [])
+
+
+def _detail(match_id):
+    payload = _get(f"{BASE_URL}/match/{match_id}/timeline")
     raw_match = payload["match"]
     match = _match(raw_match)
-    if match["id"] != FEATURED_ID or match["home"]["code"] != "IRE" or match["away"]["code"] != "ARG":
-        raise ValueError("Unexpected Nations Championship featured fixture")
+    if match["id"] != match_id or not _is_tournament_match(raw_match):
+        raise ValueError("Unexpected Nations Championship fixture")
     timeline = payload.get("timeline") or []
-    players = (_cached(("nations_championship", "players"), 1800, _players).get("players", {})
-               if timeline else {})
-    incidents = _timeline(timeline, players)
+    stats = {}
+    if match["status"] in {"live", "half-time", "final"}:
+        stats = _cached(("nations_championship", "stats", match_id, match["status"]),
+                        90 if match["status"] == "final" else 25,
+                        lambda: _match_stats(match_id))
+    incidents = _timeline(timeline, stats.get("players", {}))
     minute = None
     now = datetime.now(timezone.utc)
     kickoff = datetime.fromisoformat(match["kickoff"])
@@ -102,7 +139,8 @@ def _featured():
         minute = seconds // 60
     return {
         "available": True, "match": match, "minute": minute,
-        "incidents": incidents, "updated_at": now.isoformat(), "stale": stale_live,
+        "incidents": incidents, "stats": stats.get("stats", []),
+        "updated_at": now.isoformat(), "stale": stale_live,
     }
 
 
@@ -110,7 +148,7 @@ def _fixtures():
     payload = _get(f"{BASE_URL}/match", {"events": EVENT_ID, "pageSize": 50})
     matches = [
         _match(row) for row in payload["content"]
-        if any(event.get("id") == EVENT_ID for event in row.get("events") or [])
+        if _is_tournament_match(row)
     ]
     if not matches:
         raise ValueError("No Nations Championship fixtures")
@@ -143,10 +181,38 @@ def _standings():
     return {"available": True, "groups": groups}
 
 
-def nations_championship(section):
-    ttl, load = {
-        "featured": (20, _featured),
-        "fixtures": (25, _fixtures),
-        "standings": (180, _standings),
-    }[section]
-    return _cached(("nations_championship", section), ttl, load)
+def _featured(fixtures):
+    matches = fixtures.get("matches", [])
+    now = datetime.now(timezone.utc)
+    for match in reversed(matches):
+        if "ARG" in (match["home"]["code"], match["away"]["code"]) and (
+            match["status"] in {"live", "half-time"}
+            and datetime.fromisoformat(match["kickoff"]) <= now
+            < datetime.fromisoformat(match["kickoff"]) + timedelta(hours=4)
+        ):
+            return match
+    return next((match for match in reversed(matches) if match["status"] == "final"), None)
+
+
+def nations_championship(section, match_id=None):
+    if section == "standings":
+        return _cached(("nations_championship", section), 60, _standings)
+    fixtures = _cached(("nations_championship", "fixtures"), 25, _fixtures)
+    if section == "fixtures":
+        return fixtures
+
+    if section == "featured":
+        match = _featured(fixtures)
+    else:
+        match = next((row for row in fixtures.get("matches", []) if row["id"] == match_id), None)
+    if match is None:
+        return {"available": False}
+
+    # Resolve a new cache entry immediately when World Rugby marks the game final.
+    detail = _cached(("nations_championship", "detail", match["id"], match["status"]),
+                     25, lambda: _detail(match["id"]))
+    if not detail.get("available"):
+        return {"available": True, "match": match, "stale": bool(fixtures.get("stale"))}
+    if match["status"] == "final" and detail["match"]["status"] != "final":
+        return {**detail, "match": match, "minute": None, "stale": False}
+    return detail

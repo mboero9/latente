@@ -67,8 +67,9 @@ PUBLIC_API_CACHE_SECONDS = {
     "/api/fixtures": 5,
     "/api/fixtures/focus": 5,
     "/api/rugby/nations-championship/featured": 10,
-    "/api/rugby/nations-championship/fixtures": 60,
-    "/api/rugby/nations-championship/standings": 60,
+    "/api/rugby/nations-championship/fixtures": 15,
+    "/api/rugby/nations-championship/match": 10,
+    "/api/rugby/nations-championship/standings": 30,
 }
 
 
@@ -867,10 +868,13 @@ def rugby_dashboard_summary():
 
 
 @app.get("/api/rugby/nations-championship/{section}")
-def rugby_nations_championship(section: Literal["featured", "fixtures", "standings"]):
+def rugby_nations_championship(
+    section: Literal["featured", "fixtures", "standings", "match"],
+    match_id: str | None = Query(None, max_length=36),
+):
     from .nations_championship import nations_championship
 
-    data = nations_championship(section) if settings.mode == "api" else {"available": False}
+    data = nations_championship(section, match_id) if settings.mode == "api" else {"available": False}
     return {"data": data, "meta": {**meta([], coverage=data["available"]), "provider": "World Rugby"}}
 
 
