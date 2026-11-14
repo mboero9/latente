@@ -1,6 +1,26 @@
 import "./poker-hub.css";
 import { useState } from "preact/hooks";
-type Tournament={circuit:string;name:string;dates:string;place:string;buyin:string;pool:string;winner:string;prize:string;status:string;source:string};
+const circuitLogos = {
+  WPT: "wpt",
+  EPT: "ept",
+  Triton: "triton",
+  CAP: "cap",
+  "PokerStars Open": "pokerstars-open",
+} as const;
+
+type Circuit = keyof typeof circuitLogos;
+
+function CircuitLogo({ circuit }: { circuit: Circuit }) {
+  return <img class="poker-circuit-logo" src={`/sports/poker/${circuitLogos[circuit]}.webp`}
+    alt="" width="120" height="52" decoding="async" />;
+}
+
+function playerCircuit(event: string): Circuit | undefined {
+  return (Object.keys(circuitLogos) as Circuit[]).find(circuit =>
+    event === circuit || event.startsWith(circuit + " "));
+}
+
+type Tournament={circuit:Circuit;name:string;dates:string;place:string;buyin:string;pool:string;winner:string;prize:string;status:string;source:string};
 const tournaments:Tournament[]=[
 {circuit:"WPT",name:"World Championship 2026",dates:"13–20 dic 2026",place:"Las Vegas, EE. UU.",buyin:"USD 10.400",pool:"Por confirmar",winner:"—",prize:"Por confirmar",status:"Próximo",source:"https://www.cardplayer.com/poker-tournaments/wpt"},
 {circuit:"WPT",name:"Venetian Las Vegas Fall Festival",dates:"5–10 nov 2026",place:"Las Vegas, EE. UU.",buyin:"USD 5.000",pool:"USD 2.346.000",winner:"Craig Mason",prize:"USD 358.800",status:"Finalizado",source:"https://www.cardplayer.com/poker-tournaments/wpt"},
@@ -56,15 +76,23 @@ const wptHistorical=[
 ];
 export function PokerPage(){
  const [tab,setTab]=useState<"torneos"|"jugadores"|"historia">("torneos");
- const [circuit,setCircuit]=useState("Todos");
+ const [circuit,setCircuit]=useState<Circuit | "Todos">("Todos");
  const visible=tournaments.filter(t=>circuit==="Todos"||t.circuit===circuit);
  return <section class="poker-hub" aria-label="Póker">
  <div class="poker-hero"><span class="poker-eyebrow">LATENTE · CIRCUITOS INTERNACIONALES</span><h1>♠ PÓKER</h1><p>Torneos, resultados, jugadores y estadísticas históricas, en tablas propias de Latente.</p><small>Datos documentados al 14/11/2026. Sin apuestas ni mesas con dinero.</small></div>
  <nav class="poker-tabs" aria-label="Secciones de póker">{([["torneos","Torneos"],["jugadores","Jugadores"],["historia","Históricos"]] as const).map(([id,label])=><button key={id} class={tab===id?"selected":""} onClick={()=>setTab(id)} aria-pressed={tab===id}>{label}</button>)}</nav>
- {tab==="torneos"&&<><h2>Calendario y resultados</h2><p>Próximos y finalizados verificados. No se marca ningún torneo «en vivo» sin datos actualizados de la organización.</p><div class="poker-filter">{["Todos","WPT","EPT","Triton","CAP"].map(c=><button class={c===circuit?"selected":""} onClick={()=>setCircuit(c)} key={c}>{c}</button>)}</div>
- <div class="poker-table-wrap"><table class="poker-table"><thead><tr><th>Circuito / torneo</th><th>Fecha</th><th>Sede</th><th>Entrada</th><th>Bolsa</th><th>Ganador</th><th>Premio 1.º</th><th>Estado</th></tr></thead><tbody>{visible.map(t=><tr key={t.name}><td><strong>{t.circuit}</strong> · {t.name}</td><td>{t.dates}</td><td>{t.place}</td><td>{t.buyin}</td><td>{t.pool}</td><td>{t.winner}</td><td>{t.prize}</td><td>{t.status}</td></tr>)}</tbody></table></div>
+ {tab==="torneos"&&<><h2>Calendario y resultados</h2><p>Próximos y finalizados verificados. No se marca ningún torneo «en vivo» sin datos actualizados de la organización.</p><div class="poker-filter">{(["Todos","WPT","EPT","Triton","CAP"] as const).map(c=><button type="button" class={c===circuit?"selected":""} aria-pressed={c===circuit} onClick={()=>setCircuit(c)} key={c}>
+   {c!=="Todos"&&<CircuitLogo circuit={c}/>}<span>{c}</span>
+ </button>)}</div>
+ <div class="poker-table-wrap"><table class="poker-table"><thead><tr><th>Circuito / torneo</th><th>Fecha</th><th>Sede</th><th>Entrada</th><th>Bolsa</th><th>Ganador</th><th>Premio 1.º</th><th>Estado</th></tr></thead><tbody>{visible.map(t=><tr key={t.name}><td><div class="poker-circuit-cell"><CircuitLogo circuit={t.circuit}/>
+   <span><strong>{t.circuit}</strong> · {t.name}</span></div></td><td>{t.dates}</td><td>{t.place}</td><td>{t.buyin}</td><td>{t.pool}</td><td>{t.winner}</td><td>{t.prize}</td><td>{t.status}</td></tr>)}</tbody></table></div>
  <p class="poker-footnote">Fuentes: registros WPT, EPT, Triton y CAP. Torneos sin cifras confirmadas muestran «No confirmado». La inscripción no implica disponibilidad de cupos.</p></>}
- {tab==="jugadores"&&<><h2>Resultados de jugadores · distintos circuitos</h2><p>Posiciones y premios de eventos concretos, no un ranking mundial combinado. Monedas y circuitos se mantienen separados.</p><div class="poker-table-wrap"><table class="poker-table"><thead><tr><th>Jugador</th><th>Torneo</th><th>Posición</th><th>Premio</th></tr></thead><tbody>{players.map(p=><tr key={p.name}><td>{p.name}</td><td>{p.circuit}</td><td>{p.place}</td><td>{p.earn}</td></tr>)}</tbody></table></div><p class="poker-footnote">Resultados de Triton Jeju, PokerStars Open Barcelona, WPT y CAP; fecha de corte 14/11/2026. Los importes son premios brutos informados.</p></>}
- {tab==="historia"&&<><h2>Histórico WPT · premios acumulados</h2><p>Tabla histórica del World Poker Tour, no de todos los circuitos. Las ganancias son premios brutos reportados, no beneficios netos.</p><div class="poker-table-wrap"><table class="poker-table"><thead><tr><th>#</th><th>Jugador</th><th>Premios WPT</th><th>Títulos</th><th>Cobros</th><th>Mesas finales</th></tr></thead><tbody>{wptHistorical.map((p,i)=><tr key={p.name}><td>{i+1}</td><td>{p.name}</td><td>{p.winnings}</td><td>{p.titles}</td><td>{p.cashes}</td><td>{p.finals}</td></tr>)}</tbody></table></div><p class="poker-footnote">Fuente: clasificación WPT 2026 publicada por CardPlayer. «—» significa dato no verificado para esa fila, no cero.</p></>}
+ {tab==="jugadores"&&<><h2>Resultados de jugadores · distintos circuitos</h2><p>Posiciones y premios de eventos concretos, no un ranking mundial combinado. Monedas y circuitos se mantienen separados.</p><div class="poker-table-wrap"><table class="poker-table"><thead><tr><th>Jugador</th><th>Torneo</th><th>Posición</th><th>Premio</th></tr></thead><tbody>{players.map(p=>{
+   const brand=playerCircuit(p.circuit);
+   return <tr key={`${p.name}|${p.circuit}`}><td>{p.name}</td>
+     <td><div class="poker-circuit-cell">{brand&&<CircuitLogo circuit={brand}/>}<span>{p.circuit}</span></div></td>
+     <td>{p.place}</td><td>{p.earn}</td></tr>;
+ })}</tbody></table></div><p class="poker-footnote">Resultados de Triton Jeju, PokerStars Open Barcelona, WPT y CAP; fecha de corte 14/11/2026. Los importes son premios brutos informados.</p></>}
+ {tab==="historia"&&<><h2 class="poker-circuit-heading"><CircuitLogo circuit="WPT"/>Histórico WPT · premios acumulados</h2><p>Tabla histórica del World Poker Tour, no de todos los circuitos. Las ganancias son premios brutos reportados, no beneficios netos.</p><div class="poker-table-wrap"><table class="poker-table"><thead><tr><th>#</th><th>Jugador</th><th>Premios WPT</th><th>Títulos</th><th>Cobros</th><th>Mesas finales</th></tr></thead><tbody>{wptHistorical.map((p,i)=><tr key={p.name}><td>{i+1}</td><td>{p.name}</td><td>{p.winnings}</td><td>{p.titles}</td><td>{p.cashes}</td><td>{p.finals}</td></tr>)}</tbody></table></div><p class="poker-footnote">Fuente: clasificación WPT 2026 publicada por CardPlayer. «—» significa dato no verificado para esa fila, no cero.</p></>}
  </section>
 }
