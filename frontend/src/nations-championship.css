@@ -384,3 +384,42 @@
   .nations-table { font-size: .65rem; }
   .nations-table th, .nations-table td { padding-inline: 3px; }
 }
+
+/* Home live rugby is part of the page grid, not a 350px card stranded
+   against the left edge of a wide desktop canvas. Multiple live matches
+   become equal-width cards; mobile retains the compact presentation. */
+.nations-home-live-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 18px;
+}
+.nations-home-live-list .nations-scoreboard-home {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+@media (min-width: 801px) {
+  .nations-home-live-list .nations-scoreboard-home {
+    padding: 14px 18px;
+  }
+  .nations-home-live-list .nations-scoreboard-home .nations-scoreline {
+    max-width: 560px;
+  }
+  .nations-home-live-list .nations-scoreboard-home .nations-crest {
+    width: 54px;
+    height: 54px;
+  }
+  .nations-home-live-list .nations-scoreboard-home .nations-score {
+    font-size: 1.9rem;
+  }
+}
+@media (max-width: 800px) {
+  .nations-home-live-list {
+    grid-template-columns: 1fr;
+    margin-bottom: 14px;
+  }
+}
