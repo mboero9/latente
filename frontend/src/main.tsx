@@ -1982,7 +1982,6 @@ function App() {
               ["/football/standings", "Posiciones fútbol"],
               ["/football/scorers", "Goleadores fútbol"],
               ["/tv", "📺 Dónde ver"],
-              ["/poker", "♠ Póker"],
               ["/world-scorers", "✦ HISTÓRICO"],
               ...[...sports].sort((a,b) => SPORT_NAV_ORDER.indexOf(a.slug) -
                 SPORT_NAV_ORDER.indexOf(b.slug))
@@ -1990,7 +1989,7 @@ function App() {
                 .map(sport => [`/sport/${sport.slug}`, sport.name])
                 .flatMap(([path,label])=>path==="/sport/nba"
                   ? [[path,label],["/league/253","MLS"]]
-                  : [[path,label]]),
+                  : path==="/sport/rugby" ? [[path,label],["/poker","♠ Póker"]] : [[path,label]]),
             ].map(([path, label]) => {
               const navSport = path.startsWith("/sport/")
                 ? sports.find(sport => path === `/sport/${sport.slug}`)
