@@ -1,3 +1,4 @@
+import "./poker-hub.css";
 import { useState } from "preact/hooks";
 
 const tours = [
