@@ -150,37 +150,46 @@ export function BetssonResponsiveBanner() {
     const host = mountRef.current;
     if (!host) return;
     const mobileViewport = window.matchMedia("(max-width: 800px)");
+    let currentFrame: HTMLIFrameElement | null = null;
+
     const syncBanner = () => {
       const variant = mobileViewport.matches ? "mobile" : "desktop";
       if (host.dataset.betssonVariant === variant) return;
-      // Top-of-page placement: request the approved creative immediately.
-      // The previous IntersectionObserver could leave the desktop slot empty.
-      host.replaceChildren();
       host.dataset.betssonVariant = variant;
-      const script = document.createElement("script");
-      script.src = betssonCreatives[variant];
-      script.async = true;
-      host.appendChild(script);
+      host.replaceChildren();
+
+      // Bannerflow supplies an actual script tag, not an image or referral link.
+      // Render it inside a separate HTML document, where document.write-based
+      // third-party tags work without overwriting the main Preact application.
+      const iframe = document.createElement("iframe");
+      iframe.title = variant === "desktop" ? "Banner oficial Betsson para PC" : "Banner oficial Betsson para celular";
+      iframe.setAttribute("sandbox", "allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation");
+      iframe.setAttribute("scrolling", "no");
+      iframe.style.cssText = "display:block;width:100%;height:100%;border:0;background:transparent;";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.loading = "eager";
+      const url = betssonCreatives[variant].replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+      iframe.srcdoc = `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+        html,body{margin:0;padding:0;width:100%;background:transparent;overflow:hidden}
+        body{display:flex;align-items:flex-start;justify-content:center;min-height:0}
+        body>iframe,body>img,body>div,body>ins{max-width:100%}
+      </style></head><body><script async src="${url}"></` + `script></body></html>`;
+      currentFrame = iframe;
+      host.appendChild(iframe);
     };
 
     syncBanner();
     mobileViewport.addEventListener("change", syncBanner);
-
     return () => {
       mobileViewport.removeEventListener("change", syncBanner);
+      currentFrame = null;
       host.replaceChildren();
     };
   }, []);
 
   return (
-    <aside class="latente-ad latente-ad--betsson" aria-label="Publicidad de Betsson para mayores de 18 años">
+    <aside class="latente-ad latente-ad--betsson" aria-label="Publicidad oficial de Betsson para mayores de 18 años">
       <div ref={mountRef} class="latente-ad__betsson-unit" />
-      <a class="latente-ad__betsson-fallback"
-        href="https://record.caba.betsson.bet.ar/_wWgR2CkEwCk7nqAkBHEfy9Z9mTUf6nDH/1"
-        target="_blank" rel="noopener noreferrer sponsored"
-        aria-label="Betsson · Abrir el sitio oficial del anunciante">
-        <strong>Betsson</strong><span>Ver promociones</span>
-      </a>
       <small class="latente-ad__betsson-note">Jugá responsablemente. Solo mayores de 18 años.</small>
     </aside>
   );
