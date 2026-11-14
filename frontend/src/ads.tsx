@@ -154,26 +154,18 @@ export function BetssonResponsiveBanner() {
     const syncBanner = () => {
       const variant = mobileViewport.matches ? "mobile" : "desktop";
       if (host.dataset.betssonVariant === variant) return;
-      host.dataset.betssonVariant = variant;
+      // Insert the owner's original Bannerflow script into the page.
+      // The previous sandboxed srcdoc iframe could block the provider's
+      // normal creative rendering, click tracking and redirects.
       host.replaceChildren();
-
-      // Bannerflow supplies an actual script tag, not an image or referral link.
-      // Render it inside a separate HTML document, where document.write-based
-      // third-party tags work without overwriting the main Preact application.
-      const iframe = document.createElement("iframe");
-      iframe.title = variant === "desktop" ? "Banner oficial Betsson para PC" : "Banner oficial Betsson para celular";
-      iframe.setAttribute("sandbox", "allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation");
-      iframe.setAttribute("scrolling", "no");
-      iframe.style.cssText = "display:block;width:100%;height:100%;border:0;background:transparent;";
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
-      iframe.loading = "eager";
-      const url = betssonCreatives[variant].replaceAll("&", "&amp;").replaceAll('"', "&quot;");
-      iframe.srcdoc = `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>
-        html,body{margin:0;padding:0;width:100%;background:transparent;overflow:hidden}
-        body{display:flex;align-items:flex-start;justify-content:center;min-height:0}
-        body>iframe,body>img,body>div,body>ins{max-width:100%}
-      </style></head><body><script async src="${url}"></` + `script></body></html>`;
-      host.appendChild(iframe);
+      host.dataset.betssonVariant = variant;
+      const script = document.createElement("script");
+      script.src = betssonCreatives[variant];
+      script.async = true;
+      script.addEventListener("error", () => {
+        host.dataset.betssonError = "network";
+      }, { once: true });
+      host.appendChild(script);
     };
 
     syncBanner();
