@@ -1152,8 +1152,7 @@ function FixturesView({
                 <div><span class="eyebrow">EL ARCHIVO DE LATENTE</span><h2>Históricos del fútbol</h2></div>
               </div>
               <nav class="home-historics-jumps" aria-label="Ir a una tabla histórica">
-                <a class="legends-nav-shortcut" href="#/messi">Lionel Messi · Estadísticas y récords ↗</a>
-                <a class="legends-nav-shortcut" href="#/legends">⚽ Messi · Maradona · Cristiano · Pelé ↗</a>
+                <a class="legends-nav-shortcut" href="#/legends">⚽ Ficha de Messi y comparación de leyendas ↗</a>
                 <button type="button" onClick={() => document.getElementById("goleadores-historicos")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Goleadores</button>
                 <button type="button" onClick={() => document.getElementById("copas-clubes")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Copas internacionales</button>
                 <button type="button" onClick={() => document.getElementById("copas-selecciones")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Selecciones</button>
@@ -1894,8 +1893,9 @@ function App() {
   const leagues = leaguesApi.result?.data || [],
     status = statusApi.result?.data;
   const mode = status?.mode || leaguesApi.result?.meta.mode;
-  const [, view = "", rawId = "", sportSection = ""] = route.split("/"),
-    id = Number(rawId);
+  const [, routeView = "", rawId = "", sportSection = ""] = route.split("/");
+  const view = routeView === "messi" ? "legends" : routeView;
+  const id = Number(rawId);
   const isClausuraBracket = view === "bracket" && id === 128 && sportSection === "clausura";
   const league = leagues.find((l) => l.id === id) ?? (isClausuraBracket
     ? { id: 128, name: "Liga Profesional Argentina", country: "Argentina", kind: "League",
@@ -1913,8 +1913,7 @@ function App() {
       teams: "Clubes y equipos", match: "Resultado y estadísticas del partido",
       sport: "Resultados y estadísticas deportivas",
       "world-scorers": "Histórico deportivo",
-      messi: "Lionel Messi | Estadísticas, títulos y récords",
-      legends: "Messi vs Maradona vs Cristiano Ronaldo vs Pelé | Estadísticas históricas",
+      legends: "Lionel Messi | Estadísticas y comparación de leyendas",
       leagues: "Ligas y copas", tv: "Dónde ver deportes en vivo",
     };
     const subject = (isClausuraBracket ? "Torneo Clausura 2026" : league?.name) || (view === "sport"
@@ -1926,7 +1925,7 @@ function App() {
       ? language === "en" ? "Latente | Live Results and Sports Statistics"
         : language === "pt" ? "Latente | Resultados ao Vivo e Estatísticas Esportivas"
         : "Latente | Resultados en Vivo y Estadísticas Deportivas"
-      : view === "messi" ? `${topic} | Latente`
+      : view === "legends" ? `${topic} | Latente`
       : language === "es" ? `${topic} de ${subject} | Latente`
         : `${localizedTopic} · ${subject} | Latente`;
     const description = view === ""
@@ -1994,7 +1993,7 @@ function App() {
               ["/football/scorers", "Goleadores fútbol"],
               ["/tv", "📺 Dónde ver"],
               ["/world-scorers", "✦ HISTÓRICO"],
-              ["/messi", "Messi"],
+              ["/legends", "Messi"],
               ...[...sports].sort((a,b) => SPORT_NAV_ORDER.indexOf(a.slug) -
                 SPORT_NAV_ORDER.indexOf(b.slug))
                 .filter(sport=>!["volleyball","handball"].includes(sport.slug))
@@ -2242,10 +2241,15 @@ function App() {
           ) : view === "tv" ? (
             Number.isInteger(id) && id>0 ? <Suspense fallback={<Loading />}><WatchView id={id} /></Suspense> :
               <Suspense fallback={<Loading />}><WatchGuide initialSport={rawId || undefined} fixtureTitle={tvEventLabel(route)} /></Suspense>
-          ) : view === "messi" ? (
-            <Suspense fallback={<Loading />}><MessiCareerPage /></Suspense>
           ) : view === "legends" ? (
-            <Suspense fallback={<Loading />}><FootballLegendsCompare /></Suspense>
+            <Suspense fallback={<Loading />}>
+              <div class="messi-legends-page">
+                <MessiCareerPage />
+                <div id="comparacion-leyendas" class="messi-legends-comparison" tabIndex={-1}>
+                  <FootballLegendsCompare />
+                </div>
+              </div>
+            </Suspense>
           ) : view === "world-scorers" ? (
             <Suspense fallback={<Loading />}><WorldScorersPage sport={rawId} /></Suspense>
           ) : view === "leagues" ? (

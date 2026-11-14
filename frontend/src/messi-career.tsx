@@ -181,7 +181,11 @@ export function MessiCareerPage() {
         <span class="eyebrow">Histórico del fútbol</span>
         <h1>Lionel Messi</h1>
         <p>Estadísticas, partidos, títulos y récords</p>
-        <a href="#/legends">Comparar con Maradona, Cristiano y Pelé →</a>
+        <button type="button" aria-controls="comparacion-leyendas" onClick={() => {
+          const comparison = document.getElementById("comparacion-leyendas");
+          comparison?.focus({ preventScroll: true });
+          comparison?.scrollIntoView({ block: "start" });
+        }}>Comparar con Maradona, Cristiano y Pelé ↓</button>
       </div>
       <a href={portrait} class="messi-portrait" target="_blank" rel="noopener noreferrer" aria-label="Crédito de la foto de Lionel Messi">
         <IdentityImage sources={[PLAYERS_IMAGES["Lionel Messi"], "https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_WC2022.jpg"]}

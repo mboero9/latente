@@ -69,3 +69,6 @@
   .messi-hero { min-height: 165px; }
   .messi-honours dl > div { grid-template-columns: 1fr; gap: 2px; }
 }
+
+.messi-legends-page { display: grid; gap: 28px; min-width: 0; }
+.messi-legends-comparison { min-width: 0; scroll-margin-top: 90px; }
