@@ -1993,7 +1993,6 @@ function App() {
               ["/football/scorers", "Goleadores fútbol"],
               ["/tv", "📺 Dónde ver"],
               ["/world-scorers", "✦ HISTÓRICO"],
-              ["/legends", "Messi"],
               ...[...sports].sort((a,b) => SPORT_NAV_ORDER.indexOf(a.slug) -
                 SPORT_NAV_ORDER.indexOf(b.slug))
                 .filter(sport=>!["volleyball","handball"].includes(sport.slug))
