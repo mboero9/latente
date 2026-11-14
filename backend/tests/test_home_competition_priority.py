@@ -51,9 +51,9 @@ def feed(limit=300,offset=0,live=False,league_id=None):
 def test_majors_lead_before_limit_and_offset():
     seed_day()
     first=feed(limit=4)
-    assert [r["league_id"] for r in first["data"]]==[2,13,3,128]
+    assert [r["league_id"] for r in first["data"]]==[128,13,11,2]
     assert first["meta"]["total"]==12
-    assert [r["league_id"] for r in feed(limit=3,offset=4)["data"]]==[11,39,308]
+    assert [r["league_id"] for r in feed(limit=3,offset=4)["data"]]==[3,39,308]
 
 
 def test_live_reserves_and_youth_stay_available_below_senior_matches():
@@ -67,5 +67,5 @@ def test_live_reserves_and_youth_stay_available_below_senior_matches():
 def test_major_order_is_the_same_when_all_competitions_are_live():
     seed_day(all_live=True)
     ids=[r["league_id"] for r in feed(live=True)["data"]]
-    assert ids[:6]==[2,13,3,128,11,39]
+    assert ids[:6]==[128,13,11,2,3,39]
     assert set(ids[-5:])=={906,14,1200,703,701}
