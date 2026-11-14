@@ -1,43 +1,53 @@
 import "./poker-hub.css";
 import { useState } from "preact/hooks";
-
-const tours = [
-  {name:"World Series of Poker (WSOP)", kind:"Circuito y campeonato mundial",url:"https://www.wsop.com/tournaments/"},
-  {name:"World Poker Tour (WPT)",kind:"Circuito internacional",url:"https://www.wpt.com/"},
-  {name:"European Poker Tour (EPT)",kind:"Circuito europeo",url:"https://www.pokerstarslive.com/ept/"},
-  {name:"Triton Poker Series",kind:"Torneos de altas apuestas",url:"https://triton-series.com/"},
-  {name:"PokerGO Tour (PGT)",kind:"Circuito de torneos",url:"https://www.pgt.com/"},
+type Tournament={circuit:string;name:string;dates:string;place:string;buyin:string;pool:string;winner:string;prize:string;status:string;source:string};
+const tournaments:Tournament[]=[
+{circuit:"WPT",name:"World Championship 2026",dates:"13–20 dic 2026",place:"Las Vegas, EE. UU.",buyin:"USD 10.400",pool:"Por confirmar",winner:"—",prize:"Por confirmar",status:"Próximo",source:"https://www.cardplayer.com/poker-tournaments/wpt"},
+{circuit:"WPT",name:"Venetian Las Vegas Fall Festival",dates:"5–10 nov 2026",place:"Las Vegas, EE. UU.",buyin:"USD 5.000",pool:"USD 2.346.000",winner:"Craig Mason",prize:"USD 358.800",status:"Finalizado",source:"https://www.cardplayer.com/poker-tournaments/wpt"},
+{circuit:"WPT",name:"WPT Australia",dates:"24–30 sep 2026",place:"Sídney, Australia",buyin:"USD 3.490",pool:"USD 1.693.745",winner:"Alex Thompson",prize:"USD 326.130",status:"Finalizado",source:"https://www.cardplayer.com/poker-tournaments/wpt"},
+{circuit:"EPT",name:"Barcelona Main Event",dates:"22 ago 2026",place:"Barcelona, España",buyin:"EUR 5.300",pool:"EUR 8.841.550",winner:"Manuel Ferrari",prize:"EUR 1.002.488",status:"Finalizado",source:"https://www.wsop.com/tournaments/result/20115/"},
+{circuit:"Triton",name:"Jeju · Main Event",dates:"14 sep 2026",place:"Jeju, Corea del Sur",buyin:"USD 106.000",pool:"USD 19.600.000",winner:"Nick Schulman",prize:"USD 7.709.776",status:"Finalizado",source:"https://www.wsop.com/tournaments/result/20102/"},
+{circuit:"Triton",name:"Jeju · 8-Handed #2",dates:"5 sep 2026",place:"Jeju, Corea del Sur",buyin:"USD 21.200",pool:"USD 3.480.000",winner:"Klemens Roiter",prize:"USD 1.542.000",status:"Finalizado",source:"https://www.wsop.com/tournaments/result/20101/"},
+{circuit:"CAP",name:"Rosario · Monster Stack #1",dates:"9–11 may 2026",place:"Rosario, Argentina",buyin:"USD 250",pool:"No confirmado",winner:"No confirmado",prize:"No confirmado",status:"Finalizado",source:"https://pokerdb.thehendonmob.com/player.php?a=r&n=465239"}
 ];
-const legends = [
-  {name:"Phil Hellmuth",highlight:"Récord histórico de brazaletes WSOP",source:"https://www.wsop.com/"},
-  {name:"Phil Ivey",highlight:"Múltiple campeón WSOP y referente del circuito",source:"https://www.wsop.com/"},
-  {name:"Daniel Negreanu",highlight:"Campeón WSOP y referente de premios de torneos",source:"https://www.wsop.com/"},
-  {name:"Erik Seidel",highlight:"Múltiple campeón WSOP",source:"https://www.wsop.com/"},
-  {name:"Bryn Kenney",highlight:"Referente de ganancias en torneos en vivo",source:"https://www.thehendonmob.com/"},
+const players=[
+{name:"Klemens Roiter",circuit:"Triton Jeju #2",place:"1.º",earn:"USD 1.542.000"},
+{name:"Alejandro Lococo",circuit:"Triton Jeju #2",place:"2.º",earn:"USD 1.040.000"},
+{name:"Justin Saliba",circuit:"Triton Jeju #2",place:"3.º",earn:"USD 716.000"},
+{name:"Mehdi Chaoui",circuit:"Triton Jeju #2",place:"4.º",earn:"USD 584.000"},
+{name:"Chinwei Lim",circuit:"Triton Jeju #2",place:"6.º",earn:"USD 358.000"},
+{name:"Nick Schulman",circuit:"Triton Jeju Main Event",place:"1.º",earn:"USD 7.709.776"},
+{name:"Bernhard Binder",circuit:"Triton Jeju Main Event",place:"2.º",earn:"USD 6.160.224"},
+{name:"Manuel Ferrari",circuit:"EPT Barcelona",place:"1.º",earn:"EUR 1.002.488"},
+{name:"Lukas van Eeden",circuit:"EPT Barcelona",place:"2.º",earn:"EUR 927.420"},
+{name:"Jose Roman",circuit:"EPT Barcelona",place:"3.º",earn:"EUR 910.642"},
+{name:"Diego Aime",circuit:"CAP Rosario · Monster Stack",place:"57.º",earn:"USD 350"},
+{name:"Craig Mason",circuit:"WPT Venetian",place:"1.º",earn:"USD 358.800"},
+{name:"Alex Thompson",circuit:"WPT Australia",place:"1.º",earn:"USD 326.130"}
 ];
-export function PokerPage() {
-  const [tab,setTab]=useState<"torneos"|"jugadores"|"historia">("torneos");
-  return <section class="poker-hub" aria-label="Póker">
-    <div class="poker-hero"><span class="poker-eyebrow">LATENTE · COMPETICIÓN</span><h1>♠ PÓKER</h1>
-      <p>Los grandes circuitos, jugadores destacados y récords históricos del póker competitivo.</p>
-      <small>Información editorial. No ofrecemos apuestas, mesas con dinero ni enlaces para apostar.</small>
-    </div>
-    <nav class="poker-tabs" aria-label="Secciones de póker">
-      {([["torneos","Torneos"],["jugadores","Jugadores"],["historia","Históricos"]] as const).map(([id,label])=>
-        <button key={id} class={tab===id?"selected":""} onClick={()=>setTab(id)} aria-pressed={tab===id}>{label}</button>)}
-    </nav>
-    {tab==="torneos"&&<><h2>Principales circuitos y calendario</h2>
-      <p>Consultá en cada fuente oficial los torneos en juego, las próximas fechas, sedes, inscripciones y resultados. No se indican fechas ni estados en vivo sin una fuente verificada.</p>
-      <div class="poker-grid">{tours.map(t=><article class="poker-tile" key={t.name}><h3>{t.name}</h3><p>{t.kind}</p><a href={t.url} target="_blank" rel="noopener noreferrer">Calendario y resultados oficiales ↗</a></article>)}</div>
-    </>}
-    {tab==="jugadores"&&<><h2>Jugadores destacados</h2><p>Selección editorial, no un ranking actual por ganancias. Para tablas cuantitativas se requiere una fuente actualizada y fecha de corte.</p>
-      <div class="poker-grid">{legends.map(p=><article class="poker-tile" key={p.name}><h3>{p.name}</h3><p>{p.highlight}</p><a href={p.source} target="_blank" rel="noopener noreferrer">Consultar estadísticas ↗</a></article>)}</div>
-      <p>Estadísticas previstas: premios en vivo (USD), cobros, mesas finales, títulos y brazaletes WSOP. No se publican cifras no verificadas.</p>
-    </>}
-    {tab==="historia"&&<><h2>Historia y récords</h2><div class="poker-grid">
-      <article class="poker-tile"><h3>Brazaletes WSOP</h3><p>Palmarés histórico por jugador y año.</p><a href="https://www.wsop.com/" target="_blank" rel="noopener noreferrer">Fuente oficial WSOP ↗</a></article>
-      <article class="poker-tile"><h3>Premios acumulados</h3><p>Ganancias de torneos en vivo, separadas de beneficios netos.</p><a href="https://www.thehendonmob.com/" target="_blank" rel="noopener noreferrer">Base histórica Hendon Mob ↗</a></article>
-      <article class="poker-tile"><h3>Campeones del Main Event</h3><p>Historial de campeones del torneo principal WSOP.</p><a href="https://www.wsop.com/" target="_blank" rel="noopener noreferrer">Archivo WSOP ↗</a></article>
-    </div></>}
-  </section>;
+const wptHistorical=[
+{name:"Carlos Mortensen",winnings:"USD 6.738.670",titles:"—",cashes:"—",finals:"—"},
+{name:"Daniel Negreanu",winnings:"USD 5.973.158",titles:"—",cashes:"—",finals:"—"},
+{name:"Daniel Sepiol",winnings:"USD 5.473.254",titles:"—",cashes:"—",finals:"—"},
+{name:"Michael Mizrachi",winnings:"USD 5.135.478",titles:"—",cashes:"—",finals:"—"},
+{name:"Darren Elias",winnings:"USD 4.758.081",titles:"4",cashes:"48",finals:"13"},
+{name:"Tuan Le",winnings:"USD 4.508.943",titles:"—",cashes:"—",finals:"—"},
+{name:"Chris Moorman",winnings:"USD 4.424.785",titles:"—",cashes:"—",finals:"—"},
+{name:"Andrew Lichtenberger",winnings:"USD 4.317.725",titles:"—",cashes:"—",finals:"—"},
+{name:"Eliot Hudon",winnings:"USD 4.225.780",titles:"—",cashes:"—",finals:"—"},
+{name:"Georgios Sotiropoulos",winnings:"USD 4.186.846",titles:"—",cashes:"—",finals:"—"}
+];
+export function PokerPage(){
+ const [tab,setTab]=useState<"torneos"|"jugadores"|"historia">("torneos");
+ const [circuit,setCircuit]=useState("Todos");
+ const visible=tournaments.filter(t=>circuit==="Todos"||t.circuit===circuit);
+ return <section class="poker-hub" aria-label="Póker">
+ <div class="poker-hero"><span class="poker-eyebrow">LATENTE · CIRCUITOS INTERNACIONALES</span><h1>♠ PÓKER</h1><p>Torneos, resultados, jugadores y estadísticas históricas, en tablas propias de Latente.</p><small>Datos documentados al 14/11/2026. Sin apuestas ni mesas con dinero.</small></div>
+ <nav class="poker-tabs" aria-label="Secciones de póker">{([["torneos","Torneos"],["jugadores","Jugadores"],["historia","Históricos"]] as const).map(([id,label])=><button key={id} class={tab===id?"selected":""} onClick={()=>setTab(id)} aria-pressed={tab===id}>{label}</button>)}</nav>
+ {tab==="torneos"&&<><h2>Calendario y resultados</h2><p>Próximos y finalizados verificados. No se marca ningún torneo «en vivo» sin datos actualizados de la organización.</p><div class="poker-filter">{["Todos","WPT","EPT","Triton","CAP"].map(c=><button class={c===circuit?"selected":""} onClick={()=>setCircuit(c)} key={c}>{c}</button>)}</div>
+ <div class="poker-table-wrap"><table class="poker-table"><thead><tr><th>Circuito / torneo</th><th>Fecha</th><th>Sede</th><th>Entrada</th><th>Bolsa</th><th>Ganador</th><th>Premio 1.º</th><th>Estado</th></tr></thead><tbody>{visible.map(t=><tr key={t.name}><td><strong>{t.circuit}</strong> · {t.name}</td><td>{t.dates}</td><td>{t.place}</td><td>{t.buyin}</td><td>{t.pool}</td><td>{t.winner}</td><td>{t.prize}</td><td>{t.status}</td></tr>)}</tbody></table></div>
+ <p class="poker-footnote">Fuentes: registros WPT, EPT, Triton y CAP. Torneos sin cifras confirmadas muestran «No confirmado». La inscripción no implica disponibilidad de cupos.</p></>}
+ {tab==="jugadores"&&<><h2>Resultados de jugadores · distintos circuitos</h2><p>Posiciones y premios de eventos concretos, no un ranking mundial combinado. Monedas y circuitos se mantienen separados.</p><div class="poker-table-wrap"><table class="poker-table"><thead><tr><th>Jugador</th><th>Torneo</th><th>Posición</th><th>Premio</th></tr></thead><tbody>{players.map(p=><tr key={p.name}><td>{p.name}</td><td>{p.circuit}</td><td>{p.place}</td><td>{p.earn}</td></tr>)}</tbody></table></div><p class="poker-footnote">Diego Aime aparece únicamente en su resultado confirmado del CAP Rosario (mayo 2026); no hay evidencia verificada de que esté jugando un torneo actualmente. Fuente: Hendon Mob / GPI.</p></>}
+ {tab==="historia"&&<><h2>Histórico WPT · premios acumulados</h2><p>Tabla histórica del World Poker Tour, no de todos los circuitos. Las ganancias son premios brutos reportados, no beneficios netos.</p><div class="poker-table-wrap"><table class="poker-table"><thead><tr><th>#</th><th>Jugador</th><th>Premios WPT</th><th>Títulos</th><th>Cobros</th><th>Mesas finales</th></tr></thead><tbody>{wptHistorical.map((p,i)=><tr key={p.name}><td>{i+1}</td><td>{p.name}</td><td>{p.winnings}</td><td>{p.titles}</td><td>{p.cashes}</td><td>{p.finals}</td></tr>)}</tbody></table></div><p class="poker-footnote">Fuente: clasificación WPT 2026 publicada por CardPlayer. «—» significa dato no verificado para esa fila, no cero.</p></>}
+ </section>
 }
