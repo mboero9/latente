@@ -187,7 +187,7 @@ def _candidates(now):
         ]
 
 
-def _apply_match(fixture, event, now):
+def _apply_match(fixture, event, now, provider="ESPN"):
     with session_scope() as db:
         row = db.get(Fixture, ("api", fixture["id"]))
         if not row or row.league_id != fixture["league_id"] or row.status in FINISHED:
@@ -205,12 +205,16 @@ def _apply_match(fixture, event, now):
         if (row.away_goals is not None and event["away_goals"] < row.away_goals
                 and now - aware(row.updated_at) < timedelta(minutes=10)):
             return False
+        previous_backup = saved_score.get("_latente_backup") or {}
+        if (provider == "ESPN" and previous_backup.get("provider") in ("SportScore", "TheSportsDB")
+                and now - aware(row.updated_at) < timedelta(minutes=10)):
+            return False
         score = dict(saved_score)
         if event["status"] in FINISHED:
             score["fulltime"] = {"home": event["home_goals"],
                                  "away": event["away_goals"]}
         score["_latente_backup"] = {
-            "provider": "ESPN", "event_id": event["id"],
+            "provider": {"sportscore": "SportScore", "sportsdb": "TheSportsDB"}.get(provider, provider), "event_id": event["id"],
             "checked_at": now.isoformat(),
         }
         row.status = event["status"]
