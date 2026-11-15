@@ -487,7 +487,8 @@ def fixture_focus_candidates():
                 or_(
                     Fixture.kickoff >= now - timedelta(minutes=5),
                     and_(
-                        or_(argentina_national_match, miami_match, argentine_marquee),
+                        or_(argentina_national_match, miami_match, argentine_marquee,
+                            Fixture.league_id == 5),
                         Fixture.kickoff >= now - timedelta(hours=3),
                     ),
                 ),
