@@ -135,3 +135,13 @@
 @media (max-width: 360px) {
   .mobile-messi-teams { gap: 1px; }
 }
+
+/* Colapinto shortcut: larger 43 tile with Alpine crest below and content nudged right. */
+@media(max-width:650px){
+.mobile-colapinto{gap:11px;padding-left:10px}
+.mobile-colapinto .colapinto-43{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:54px;height:62px;min-width:54px;padding:4px 3px;box-sizing:border-box;overflow:hidden}
+.mobile-colapinto .colapinto-43 strong{font:italic 900 1.9rem/1 system-ui;color:#8be5ff}
+.mobile-colapinto .colapinto-43 img{display:block;width:43px;height:21px;object-fit:contain;filter:drop-shadow(0 1px 2px #0007)}
+.mobile-colapinto>span:nth-child(2){padding-left:3px}
+}
+@media(max-width:360px){.mobile-colapinto{gap:6px;padding-left:6px}.mobile-colapinto .colapinto-43{width:46px;min-width:46px;height:56px}.mobile-colapinto .colapinto-43 strong{font-size:1.65rem}.mobile-colapinto .colapinto-43 img{width:38px;height:18px}}
