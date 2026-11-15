@@ -815,7 +815,13 @@ function Focus({ match: m, tz, incidents }: {
         </div>
       </div>
       {shootout && <p class="focus-penalties">Tanda de penales · {shootout.home}–{shootout.away}</p>}
-      {active && <LiveIncidentStrip match={m} snapshot={incidents} compact />}
+      {(active || finished) && <>
+        <LiveIncidentStrip match={m} snapshot={incidents} compact />
+        {!incidents?.events?.length && <div class="focus-incidents-unavailable">
+          ⚽ 🟨 🟥 Goles y tarjetas: detalle pendiente de confirmación
+          <a href={link(`/match/${m.id}`)}>Ver ficha ↗</a>
+        </div>}
+      </>}
       <div class="focus-footer">
         <span title={delayedLive ? "Actualización demorada; minuto del último dato recibido" : undefined}>
           {active || delayedLive ? footballMatchTime(m)
