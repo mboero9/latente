@@ -123,3 +123,26 @@ def test_event_snapshots_do_not_erase_goals_if_provider_omits_events():
         db.expire_all()
         assert row.events[0]["player"] == "Autor verificado"
         assert row.events_checked_at is not None
+
+
+def test_empty_provider_events_never_erase_verified_espn_incidents():
+    with session_scope() as db:
+        league(db)
+        save_fixtures(db, [fixture(status="FT", goals={"home": 2, "away": 1})], [128])
+        store_details(db, 1, [{
+            "team": {"id": 1}, "time": {"elapsed": 35},
+            "player": {"name": "Goleador confirmado"},
+            "type": "Goal", "detail": "Normal Goal",
+        }, {
+            "team": {"id": 2}, "time": {"elapsed": 72},
+            "player": {"name": "Amonestado confirmado"},
+            "type": "Card", "detail": "Yellow Card",
+        }], None)
+    with session_scope() as db:
+        store_details(db, 1, [], [], mark_events_checked=True)
+        db.expire_all()
+        snap = db.get(FixtureDetails, ("api", 1))
+        assert [e["type"] for e in snap.events] == ["Goal", "Card"]
+        assert [e["player"] for e in snap.events] == [
+            "Goleador confirmado", "Amonestado confirmado",
+        ]
