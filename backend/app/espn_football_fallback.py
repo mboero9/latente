@@ -27,6 +27,9 @@ LOG = logging.getLogger("latente.espn_football")
 LEAGUES = {
     5: "uefa.nations",             # UEFA Nations League (API-Football id 5)
     128: "arg.1",                 # Primera División argentina
+    129: "arg.2",                 # Primera Nacional
+    131: "arg.3",                 # Primera B Metropolitana
+    132: "arg.4",                 # Primera C
     130: "arg.copa",              # Copa Argentina
     13: "conmebol.libertadores",
     11: "conmebol.sudamericana",
@@ -54,6 +57,7 @@ ALIASES = {
     "boca": "boca juniors",
     "ca banfield": "banfield",
     "river": "river plate",
+    "godoy cruz antonio tomba": "godoy cruz",
     "turkey": "turkiye",
     "czech republic": "czechia",
     "czech rep": "czechia",
@@ -173,7 +177,8 @@ def _candidates(now):
             Fixture.source == "api",
             Fixture.league_id.in_(tuple(LEAGUES)),
             or_(Fixture.status.in_(tuple(FALLBACK_STATES)),
-                and_(Fixture.league_id == 5, Fixture.status.in_(tuple(FINISHED)))), 
+                and_(Fixture.league_id.in_((5, 129, 131, 132)),
+                     Fixture.status.in_(tuple(FINISHED)))), 
             Fixture.kickoff >= now - timedelta(hours=7),
             Fixture.kickoff <= now + timedelta(hours=2),
         )
@@ -183,7 +188,7 @@ def _candidates(now):
             # Poll only already-started matches with missing or aged scores;
             # never label an upcoming fixture LIVE based on its kickoff.
             query = query.where(
-                Fixture.league_id == 5,
+                Fixture.league_id.in_((5, 129, 131, 132)),
                 Fixture.kickoff <= now - timedelta(minutes=5),
                 or_(
                     Fixture.status.in_(("NS", "TBD")),
@@ -192,7 +197,11 @@ def _candidates(now):
             )
         fixtures = list(db.scalars(
             query.order_by(
-                case((Fixture.league_id == 5, 0), else_=1),
+                case(
+                    (Fixture.league_id == 5, 0),
+                    (Fixture.league_id.in_((129, 131, 132)), 1),
+                    else_=2,
+                ),
                 Fixture.kickoff.desc(), Fixture.id,
             ).limit(MAX_MATCHES)
         ))
@@ -261,8 +270,19 @@ def refresh_espn_fallback():
     fixtures = _candidates(now)
     if not fixtures:
         return {"enabled": False, "leagues": 0, "updated": 0, "errors": 0}
-    selected = [league for league in LEAGUES if any(f["league_id"] == league for f in fixtures)][:MAX_LEAGUES]
+    # Nations League stays first; reserve slots for Argentine ascenso before
+    # other competitions so a six-league cap cannot starve its scoreboards.
+    selected = sorted(
+        {f["league_id"] for f in fixtures},
+        key=lambda lid: (
+            0 if lid == 5 else 1 if lid in (129, 131, 132) else 2,
+            tuple(LEAGUES).index(lid),
+        ),
+    )[:MAX_LEAGUES]
     updated = errors = 0
+    # ESPN summary calls are capped across *all* leagues, not per league.
+    from .espn_nations_details import MAX_SUMMARIES_PER_RUN, enrich_espn_match, should_fetch_summary
+    enriched = 0
     # Un único request por liga y tanda; las vistas siguen consultando DB.
     date_min = min(f["kickoff"].date() for f in fixtures)
     date_max = max(f["kickoff"].date() for f in fixtures)
@@ -282,30 +302,27 @@ def refresh_espn_fallback():
                           if (item := parsed_espn_event(raw)) is not None]
                 by_id = {str(raw.get("id") or ""): raw for raw in (payload.get("events") or [])
                          if isinstance(raw, dict)}
-                enriched = 0
                 for fixture in (f for f in fixtures if f["league_id"] == league_id):
                     event = find_unique_event(fixture, events)
                     if event is None:
                         continue
                     if _apply_match(fixture, event, utcnow()):
                         updated += 1
-                    # The scoreboard confirms the actual ESPN game; summary
-                    # adds scorers, cards, substitutions, lineups and team stats.
-                    # Limit requests and only hydrate Nations League from ESPN.
-                    if league_id == 5 and enriched < 4 and event["id"] in by_id:
+                    # Confirmed ESPN scoreboard -> matching summary only.
+                    # No invented goals/cards/lineups and no extra viewer calls.
+                    if league_id in (5, 129, 131, 132) and enriched < MAX_SUMMARIES_PER_RUN and event["id"] in by_id:
+                        with session_scope() as db:
+                            if not should_fetch_summary(db, fixture["id"], utcnow()):
+                                continue
+                        enriched += 1
                         try:
-                            from .espn_nations_details import enrich_nations_match, should_fetch_summary
-                            with session_scope() as db:
-                                if not should_fetch_summary(db, fixture["id"], utcnow()):
-                                    continue
-                            if enrich_nations_match(client, fixture, by_id[event["id"]], utcnow()):
-                                LOG.info("nations_details fixture=%s event=%s saved=1",
+                            if enrich_espn_match(client, fixture, by_id[event["id"]], utcnow()):
+                                LOG.info("%s_details fixture=%s event=%s saved=1",
+                                         "nations" if league_id == 5 else "argentina",
                                          fixture["id"], event["id"])
-                            enriched += 1
                         except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
-                            LOG.warning("nations_detail_unavailable fixture=%s type=%s",
-                                        fixture["id"], type(exc).__name__)
-                            enriched += 1
+                            LOG.warning("espn_detail_unavailable fixture=%s league=%s type=%s",
+                                        fixture["id"], league_id, type(exc).__name__)
             except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
                 errors += 1
                 LOG.warning("espn_backup_failed league=%s error_type=%s",
