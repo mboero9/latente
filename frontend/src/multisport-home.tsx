@@ -46,6 +46,7 @@ type HomeGame = {
   homeScore: number | null;
   awayScore: number | null;
   status: string;
+  league: string;
   live: boolean;
   finished: boolean;
   sport: Sport;
@@ -110,7 +111,7 @@ function normalizedGames(sports: Sport[], now: Date): HomeGame[] {
       homeLogo:game.home_logo || null, awayLogo:game.away_logo || null,
       homeScore:typeof game.home_score === "number" ? game.home_score : null,
       awayScore:typeof game.away_score === "number" ? game.away_score : null,
-      status, live, finished, sport,
+      status, league: game.league || "", live, finished, sport,
     });
   }
   return results;
@@ -121,6 +122,7 @@ function GameCard({ game }: { game: HomeGame }) {
   return <article class={"multi-home-game" + (game.live ? " multi-home-game-live" : "")}>
     <div class="multi-home-game-top">
       <span>{game.sport.icon} {game.sport.title}
+        {game.sport.slug === "rugby" && game.league && <span class="multi-home-competition"> · {game.league}</span>}
         {game.status && <span class="multi-home-competition"> · {game.status}</span>}
       </span>
       <span>{clockAR(new Date(game.date))}</span>
@@ -170,13 +172,12 @@ export function MultisportHome() {
   const { result:handball } = useApi<SnapshotFeed>("/api/sports/handball/overview", 300000);
   const { result:volleyball } = useApi<SnapshotFeed>("/api/sports/volleyball/overview", 300000);
   const { result:afl } = useApi<SnapshotFeed>("/api/sports/afl/overview", 300000);
-  const { result:rugbyFixtures } = useApi<SnapshotFeed>("/api/sports/rugby/overview", 180000);
 
   const sports: Sport[] = [
     {slug:"nba",title:"NBA",icon:"🏀",rank:0,games:nba?.data?.games || []},
     {slug:"rugby",title:"Rugby",icon:"🏉",rank:7,games:[
       ...(rugby?.data?.live || []), ...(rugby?.data?.upcoming || []),
-      ...(rugby?.data?.recent || []), ...(rugbyFixtures?.data?.matches || [])]},
+      ...(rugby?.data?.recent || [])]},
     {slug:"basketball",title:"Básquet",icon:"🏀",rank:6,games:basketball?.data?.matches || []},
     {slug:"handball",title:"Handball",icon:"🤾",rank:8,games:handball?.data?.matches || []},
     {slug:"volleyball",title:"Vóley",icon:"🏐",rank:9,games:volleyball?.data?.matches || []},
@@ -191,7 +192,8 @@ export function MultisportHome() {
   const all = normalizedGames(sports, now);
   const byRank = (a:HomeGame,b:HomeGame) =>
     a.sport.rank - b.sport.rank || a.date.localeCompare(b.date);
-  const live = all.filter(game=>game.live).sort(byRank).slice(0,24);
+  const liveRugby = all.filter(game=>game.live && game.sport.slug==="rugby").sort(byRank);
+  const live = all.filter(game=>game.live && game.sport.slug!=="rugby").sort(byRank).slice(0,24);
   const todayGames = all.filter(game=>!game.live && dayAR(new Date(game.date))===today)
     .sort((a,b)=>Number(!a.finished)-Number(!b.finished) || byRank(a,b)).slice(0,24);
   const upcoming = all.filter(game=>!game.live && !game.finished &&
@@ -221,7 +223,8 @@ export function MultisportHome() {
       {SPORT_LINKS.map(item=><a key={item.slug} href={"#/sport/" + item.slug}>
         {item.icon} {item.title}</a>)}
     </nav>
-    {live.length > 0 ? <GameStrip title="🔴 En vivo ahora" games={live}/> :
+    <GameStrip title="🏉 Rugby en vivo · Clubes y selecciones" games={liveRugby} caption="Competiciones internacionales y nacionales verificadas por las fuentes de Rugby." />
+    {live.length > 0 ? <GameStrip title="🔴 En vivo ahora · Otros deportes" games={live}/> :
       <p class="multi-home-empty">No hay otros partidos en vivo confirmados por las fuentes en este momento.</p>}
     <GameStrip title="Partidos de hoy" games={todayGames}/>
     <GameStrip title="Próximos encuentros" games={upcoming}/>
