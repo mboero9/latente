@@ -200,7 +200,7 @@ def save_catalog(s, rows):
 
     if not matched:
         raise ValueError("El catálogo no contiene las ligas configuradas")
-    s.execute(delete(SyncJob).where(SyncJob.key.not_in(active_keys), SyncJob.kind.not_in(("statistics", "details", "hydrate"))))
+    s.execute(delete(SyncJob).where(SyncJob.key.not_in(active_keys), SyncJob.kind.not_in(("statistics", "details", "hydrate", "espn"))))
 
 
 
@@ -423,6 +423,13 @@ def execute_job(client, kind, params):
         return None if close_snapshot else (3600 if terminal else max(
             settings.statistics_seconds, 300 if tier == 0 else 900
         ))
+    if kind == "espn":
+        from .espn_football_fallback import refresh_espn_fallback
+        report = refresh_espn_fallback()
+        if report["enabled"]:
+            log.info("espn_football_backup leagues=%s updated=%s errors=%s",
+                     report["leagues"], report["updated"], report["errors"])
+        return 120
     if kind == "catalog":
         rows = client.get("/leagues", {})
         log.info("provider_catalog_rows=%s", len(rows))
@@ -698,6 +705,7 @@ def tick(client):
                      SyncJob.params["league"].as_integer().in_((128,129,131,132,133)), -3),
                     # Live scores always win when their two-minute slot is due.
                     (SyncJob.key == "live", -4),
+                    (SyncJob.key == "espn", -3),
                     (SyncJob.key == "settle", -2),
                     (SyncJob.key == "scorers:253:2026", -2),
                     (SyncJob.key == "standings:128:2026", -1),
@@ -744,7 +752,7 @@ def tick(client):
         # All-league live feed is one batched provider request. Never let
         # historical imports, odds, full match details or archival rankings
         # consume the final live-score allowance.
-        essential = kind in {"live", "settle"}
+        essential = kind in {"live", "settle", "espn"}
         tier = job_priority_tier(s, kind, params) if not essential else 0
         # Reserve all future live-score polls, and an extra buffer for lower
         # priority ranks; never inflate the provider's actual quota headers.
@@ -915,6 +923,7 @@ def run(once=False, max_seconds=120):
             if settings.mode == "api":
                 ensure_job(s, "catalog", "catalog", {})
                 ensure_job(s, "live", "live", {}, utcnow() + timedelta(seconds=60))
+                ensure_job(s, "espn", "espn", {})
                 wake_live_after_local_budget_upgrade(s)
                 # La cola de goles debe existir incluso si el fixture completo
                 # se importó horas antes de activar la nueva versión.

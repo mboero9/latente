@@ -162,6 +162,7 @@ def match_payload(s, rows):
         {
             **public(r),
             "aggregate": aggregates.get(r.id),
+            "score_provider": "ESPN" if isinstance(r.score, dict) and isinstance(r.score.get("_latente_backup"), dict) else "API-Football",
             "home": teams[r.home_id],
             "away": teams[r.away_id],
             "league": leagues[r.league_id],

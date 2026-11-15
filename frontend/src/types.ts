@@ -60,6 +60,7 @@ export type Match = {
   venue: string | null;
   referee: string | null;
   score: Record<string, { home: number | null; away: number | null }>;
+  score_provider?: "API-Football" | "ESPN";
   aggregate?: { home: number; away: number } | null;
   resolution?: MatchResolution;
   updated_at: string;
