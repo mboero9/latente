@@ -424,11 +424,12 @@ def execute_job(client, kind, params):
             settings.statistics_seconds, 300 if tier == 0 else 900
         ))
     if kind == "espn":
-        from .espn_football_fallback import refresh_espn_fallback
-        report = refresh_espn_fallback()
+        # Reuse the existing 2-minute backup job; do not create another publisher.
+        from .home_score_fallback import refresh_home_fallback
+        report = refresh_home_fallback()
         if report["enabled"]:
-            log.info("espn_football_backup leagues=%s updated=%s errors=%s",
-                     report["leagues"], report["updated"], report["errors"])
+            log.info("home_football_backup sportscore=%s sportsdb=%s espn=%s errors=%s",
+                     report["sportscore"], report["sportsdb"], report["espn"], report["errors"])
         return 120
     if kind == "catalog":
         rows = client.get("/leagues", {})
