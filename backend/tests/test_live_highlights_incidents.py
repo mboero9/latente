@@ -59,7 +59,7 @@ def test_live_view_prioritizes_clubs_without_duplicate_goal_panels():
     assert "En vivo · competiciones principales" in view
     assert "focusPriority(b) - focusPriority(a)" in view
     assert "featuredIds = new Set(featuredLive.map(m=>m.id))" in view
-    assert "const pageSize = 35" in view
+    assert "const pageSize = league ? 35 : 300" in view
     # Show compact, provider-verified incidents for live and finished games.
     # This replaces the former no-incidents-on-home editorial preference.
     assert 'LiveIncidentStrip match={m} snapshot={incidents} compact' in view
@@ -131,3 +131,13 @@ def test_matchday_incident_endpoint_does_not_call_provider():
     assert '"FT", "AET", "PEN"' in method
     assert "client.get(" not in method
     assert "Fixture.league_id.in_(settings.league_ids)" in method
+
+
+def test_final_spotlight_keeps_goals_and_cards_visible():
+    view = (ROOT / "frontend/src/main.tsx").read_text(encoding="utf-8")
+    focus = view.split("function Focus({ match: m, tz, incidents }:", 1)[1].split(
+        "function MatchListing(", 1)[0]
+    assert "(active || finished)" in focus
+    assert "<LiveIncidentStrip match={m} snapshot={incidents} compact />" in focus
+    assert "Goles y tarjetas: detalle pendiente de confirmación" in focus
+    assert "Ver ficha ↗" in focus
