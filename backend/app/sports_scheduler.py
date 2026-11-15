@@ -127,7 +127,9 @@ def due_jobs(today=None):
     ).split(",") if s.strip() in SPORTS and s.strip() != "rugby"]
     # Always include the two newly requested disciplines, even if Railway
     # still has an older SPORTS_AUTOSYNC value without them.
-    enabled = list(dict.fromkeys([*enabled, "basketball", "handball", "volleyball"]))
+    # Keep AFL and MMA on the existing worker, with their own daily quota.
+    # An older Railway SPORTS_AUTOSYNC value must not silently disable them.
+    enabled = list(dict.fromkeys([*enabled, "basketball", "handball", "volleyball", "afl", "mma"]))
     jobs = []
     targets = configured_targets()
     catalogue_rotation = {}
@@ -203,7 +205,7 @@ def due_jobs(today=None):
                    (0, -1, 1, -2, 2, 7, 14, 21, 28)
                    if sport in {"basketball","handball","volleyball"} else
                    (0, -1, 1, -2, 2, 7, 14)
-                   if sport in {"nfl","nba","nhl","mlb"} else
+                   if sport in {"nfl","nba","nhl","mlb","afl","mma"} else
                    (0, -1, 1, -2, 2))
         for offset in offsets:
             target = today + timedelta(days=offset)
@@ -278,9 +280,10 @@ def sync_once(max_calls=3, fetch=extract):
         for sport, kind, ref, config in due_jobs():
             previous = db.get(SportSnapshot, (sport, kind, ref))
             offseason = {v.strip() for v in os.getenv("SPORTS_OFFSEASON", "").split(",")}
+            today_ref = now.astimezone(ZoneInfo("America/Argentina/Buenos_Aires")).date().isoformat()
             period = timedelta(days=7) if sport in offseason else (
-                timedelta(days=1) if kind == "games" and ref != now.astimezone(
-                    ZoneInfo("America/Argentina/Buenos_Aires")).date().isoformat()
+                timedelta(minutes=90) if kind == "games" and ref == today_ref and sport != "f1"
+                else timedelta(days=1) if kind == "games" and ref != today_ref
                 else DONE_TTL[kind]
             )
             if previous and aware(previous.updated_at) + period > now:
@@ -295,25 +298,37 @@ def sync_once(max_calls=3, fetch=extract):
     # Los campeonatos con partidos programados en días aislados necesitan
     # varios días. Mantener prioridad de deporte con menor consumo y día más
     # cercano, sin superar la cuota de 20 consultas por disciplina.
+    today_ref = now.astimezone(ZoneInfo("America/Argentina/Buenos_Aires")).date().isoformat()
     candidates.sort(key=lambda item: (
         used.get(item[0], 0),
-        0 if item[1] == "leagues" else 1,
+        0 if item[1] == "games" and item[2] == today_ref else
+          1 if item[1] == "leagues" else 2,
         abs((item[3] - now.astimezone(ZoneInfo("America/Argentina/Buenos_Aires")).date()).days)
             if item[1] == "games" else 99,
     ))
-    report = {"updated": [], "unavailable": [], "attempts": 0}
+    report = {"updated": [], "unavailable": [], "attempts": 0,
+              "due": len(candidates), "budget_skipped": 0}
     for sport, kind, ref, config in candidates:
         if report["attempts"] >= max_calls:
             break
         if not (os.getenv(SPORTS[sport][0]) or os.getenv("API_FOOTBALL_KEY")):
             report["unavailable"].append({"sport": sport, "reason": "not configured"})
             continue
-        if not reserve_quota(sport):
+        # Protect the last eight Free requests for today's genuine results.
+        # No additional API calls are made by website visitors.
+        is_today = kind == "games" and ref == today_ref
+        if not is_today and sport != "f1" and used.get(sport, 0) >= 12:
+            report["budget_skipped"] += 1
             continue
+        if not reserve_quota(sport):
+            report["budget_skipped"] += 1
+            continue
+        used[sport] = used.get(sport, 0) + 1
         report["attempts"] += 1
-        endpoint = "races" if sport == "f1" and kind == "games" else (
+        endpoint = "fights" if sport == "mma" and kind == "games" else (
+            "races" if sport == "f1" and kind == "games" else (
             "rankings/drivers" if kind == "drivers" else (
-                "rankings/teams" if kind == "constructors" else "games" if kind == "season_games" else kind))
+                "rankings/teams" if kind == "constructors" else "games" if kind == "season_games" else kind)))
         if kind == "leagues":
             params = {}
         elif kind == "season_games":
