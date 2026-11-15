@@ -279,10 +279,29 @@ def refresh_espn_fallback():
                     raise ValueError("ESPN scoreboard inválido")
                 events = [item for raw in (payload.get("events") or [])
                           if (item := parsed_espn_event(raw)) is not None]
+                by_id = {str(raw.get("id") or ""): raw for raw in (payload.get("events") or [])
+                         if isinstance(raw, dict)}
+                enriched = 0
                 for fixture in (f for f in fixtures if f["league_id"] == league_id):
                     event = find_unique_event(fixture, events)
-                    if event is not None and _apply_match(fixture, event, utcnow()):
+                    if event is None:
+                        continue
+                    if _apply_match(fixture, event, utcnow()):
                         updated += 1
+                    # The scoreboard confirms the actual ESPN game; summary
+                    # adds scorers, cards, substitutions, lineups and team stats.
+                    # Limit requests and only hydrate Nations League from ESPN.
+                    if league_id == 5 and enriched < 4 and event["id"] in by_id:
+                        try:
+                            from .espn_nations_details import enrich_nations_match
+                            if enrich_nations_match(client, fixture, by_id[event["id"]], utcnow()):
+                                LOG.info("nations_details fixture=%s event=%s saved=1",
+                                         fixture["id"], event["id"])
+                            enriched += 1
+                        except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
+                            LOG.warning("nations_detail_unavailable fixture=%s type=%s",
+                                        fixture["id"], type(exc).__name__)
+                            enriched += 1
             except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
                 errors += 1
                 LOG.warning("espn_backup_failed league=%s error_type=%s",
