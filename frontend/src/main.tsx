@@ -924,7 +924,11 @@ function FixturesView({
   useEffect(() => {
     setPage(0);
   }, [day, league?.id, live]);
-  const pageSize = 35; // Server-side pagination: bound payload and rendered match cards.
+  // Home must include the entire normal matchday (often 200+ games), not
+  // silently hide Argentine / international fixtures behind a 35-game page.
+  // Keep league-specific pages small for fast navigation on mobile.
+  // API endpoint still caps each DB response at 300 and supports pagination.
+  const pageSize = league ? 35 : 300;
   const { result, loading, error, retry } = useApi<Match[]>(
     `/api/fixtures?date=${day}&tz=${encodeURIComponent(tz)}&offset=${page * pageSize}&limit=${pageSize}${league ? `&league_id=${league.id}` : ""}${live ? "&live=true" : ""}`,
     live ? DISPLAY_REFRESH_MS : 10000,
