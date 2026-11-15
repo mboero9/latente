@@ -1134,6 +1134,7 @@ function FixturesView({
           )}
           {!league && matches.length > 0 && <DeferredSection minHeight={420} label="Resultados multideporte"><MultisportHome /></DeferredSection>}
           <Updated meta={result?.meta} />
+          {!league && <small class="home-score-attribution">Marcadores de respaldo: <a href="https://sportscore.com/" target="_blank" rel="noopener noreferrer">Powered by SportScore</a> · <a href="https://www.thesportsdb.com/" target="_blank" rel="noopener noreferrer">TheSportsDB</a></small>}
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
           {league?.id !== 253 && spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}
