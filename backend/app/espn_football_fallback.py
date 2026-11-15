@@ -13,7 +13,7 @@ import re
 import unicodedata
 
 import httpx
-from sqlalchemy import case, select, or_
+from sqlalchemy import and_, case, select, or_
 
 from .config import settings
 from .db import session_scope
@@ -172,7 +172,8 @@ def _candidates(now):
         query = select(Fixture).where(
             Fixture.source == "api",
             Fixture.league_id.in_(tuple(LEAGUES)),
-            Fixture.status.in_(tuple(FALLBACK_STATES)),
+            or_(Fixture.status.in_(tuple(FALLBACK_STATES)),
+                and_(Fixture.league_id == 5, Fixture.status.in_(tuple(FINISHED)))), 
             Fixture.kickoff >= now - timedelta(hours=7),
             Fixture.kickoff <= now + timedelta(hours=2),
         )
@@ -293,7 +294,10 @@ def refresh_espn_fallback():
                     # Limit requests and only hydrate Nations League from ESPN.
                     if league_id == 5 and enriched < 4 and event["id"] in by_id:
                         try:
-                            from .espn_nations_details import enrich_nations_match
+                            from .espn_nations_details import enrich_nations_match, should_fetch_summary
+                            with session_scope() as db:
+                                if not should_fetch_summary(db, fixture["id"], utcnow()):
+                                    continue
                             if enrich_nations_match(client, fixture, by_id[event["id"]], utcnow()):
                                 LOG.info("nations_details fixture=%s event=%s saved=1",
                                          fixture["id"], event["id"])

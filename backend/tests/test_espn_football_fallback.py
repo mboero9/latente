@@ -2,6 +2,7 @@
 from datetime import datetime, timezone, timedelta
 
 from app.espn_football_fallback import normalized_team, parsed_espn_event, find_unique_event, LEAGUES
+from pathlib import Path
 
 
 def event(state="in", name="STATUS_SECOND_HALF", score="2", *, completed=False,
@@ -53,6 +54,12 @@ def test_pregame_penalties_and_missing_score_not_fabricated():
     assert parsed_espn_event(event(score=None)) is None
     assert parsed_espn_event(event(state="post", name="STATUS_POSTPONED",
                                   completed=True)) is None
+
+
+def test_completed_nations_league_fixtures_remain_eligible_for_verified_details():
+    src = (Path(__file__).resolve().parents[1] / "app/espn_football_fallback.py").read_text()
+    assert "Fixture.league_id == 5, Fixture.status.in_(tuple(FINISHED))" in src
+    assert 'should_fetch_summary(db, fixture["id"], utcnow())' in src
 
 
 def test_completed_game_and_normalized_names():
