@@ -79,3 +79,10 @@
 @media(max-width:650px){.colapinto-body{padding:12px}.colapinto-chart-heading{margin:12px 0 6px}.colapinto-compare-heading{margin-top:16px;padding-top:12px}.colapinto-duel{padding:8px;gap:3px}.colapinto-legend{margin-bottom:7px}.colapinto-comparison-link{font-size:.72rem}}
 
 .colapinto-option{border-left:4px solid #007fae!important}.colapinto-option-gasly{border-left-color:#c44287!important}.colapinto-option-verstappen{border-left-color:#4e77e0!important}.colapinto-option-antonelli{border-left-color:#05a68a!important}.colapinto-option-hamilton{border-left-color:#f04b55!important}.colapinto-option-norris{border-left-color:#de8b16!important}
+
+/* Colapinto: dorsal y escudo Alpine dentro de una misma placa, desplazada a la derecha. */
+.colapinto-identity-copy{min-width:0;margin-left:12px}
+.colapinto-number-badge{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:86px;min-height:94px;padding:9px 12px;border:1px solid #6acaf58c;border-radius:13px;background:linear-gradient(145deg,#103a58,#071b30);box-shadow:0 6px 15px #0005,inset 0 1px #ffffff30}
+.colapinto-number-badge strong{font-size:2.35rem;line-height:1;font-weight:900;color:#fff;text-shadow:0 2px 6px #0008}
+.colapinto-number-badge .f1-team-logo{max-width:62px;max-height:30px;object-fit:contain}
+@media(max-width:480px){.colapinto-identity{gap:10px}.colapinto-identity-copy{margin-left:5px}.colapinto-number-badge{width:76px;min-height:82px;padding:7px}.colapinto-number-badge strong{font-size:2rem}}
