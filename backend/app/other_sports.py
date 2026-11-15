@@ -22,6 +22,7 @@ SPORTS = {
     "handball": ("HANDBALL_API_KEY", "https://v1.handball.api-sports.io", "games"),
     "volleyball": ("VOLLEYBALL_API_KEY", "https://v1.volleyball.api-sports.io", "games"),
     "afl": ("AFL_API_KEY", "https://v1.afl.api-sports.io", "games"),
+    "mma": ("MMA_API_KEY", "https://v1.mma.api-sports.io", "fights"),
 }
 _LOCK = threading.Lock()
 _CACHE: dict[tuple[str, str], tuple[float, dict[str, Any]]] = {}
@@ -109,6 +110,30 @@ def _trusted_logo(value):
 
 
 def _game_summary(sport: str, item: dict):
+    if sport == "mma":
+        # MMA has fighters.first/second, not soccer teams.home/away.
+        # Skip incomplete provider rows; never invent fighters or results.
+        fighters = item.get("fighters") or {}
+        first = fighters.get("first") or {}
+        second = fighters.get("second") or {}
+        if not first.get("name") or not second.get("name"):
+            return {"id": None}
+        status = item.get("status") or {}
+        short = status.get("short") if isinstance(status, dict) else str(status)
+        return {
+            "id": item.get("id"), "date": item.get("date"),
+            "home": first["name"], "away": second["name"],
+            "home_id": first.get("id"), "away_id": second.get("id"),
+            "home_logo": _trusted_logo(first.get("logo")),
+            "away_logo": _trusted_logo(second.get("logo")),
+            "league": item.get("slug") or "MMA",
+            "category": item.get("category"),
+            "is_main": item.get("is_main") is True,
+            "home_score": None, "away_score": None,
+            "status": short or "NS",
+            "home_winner": first.get("winner") if type(first.get("winner")) is bool else None,
+            "away_winner": second.get("winner") if type(second.get("winner")) is bool else None,
+        }
     if sport == "f1":
         race = item.get("competition") or {}
         return {"id": item.get("id"), "league": "Fórmula 1",
