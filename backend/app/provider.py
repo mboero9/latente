@@ -165,5 +165,46 @@ class FootballClient:
             time.sleep(settings.minimum_gap)
             page += 1
 
+    def reconcile_provider_quota(self):
+        """Recover from a same-day plan upgrade only after verified /status.
+
+        The provider's authenticated status endpoint reports actual daily
+        allowance and usage. Never clear a genuine upstream zero quota,
+        never reset the locally persisted request count, and never log keys.
+        Called at worker startup and on its existing 10-minute cadence.
+        """
+        now = utcnow()
+        with session_scope() as db:
+            usage = db.get(ApiUsage, now.date())
+            if not usage or usage.provider_remaining != 0:
+                return False
+        if not settings.api_key:
+            return False
+        try:
+            response = self.client.get("/status", timeout=httpx.Timeout(8, connect=4))
+            response.raise_for_status()
+            body = response.json()
+            if not isinstance(body, dict) or body.get("errors"):
+                return False
+            account = body.get("response") or {}
+            req = account.get("requests") or {}
+            if (account.get("subscription") or {}).get("active") is False:
+                return False
+            limit_day, current = req.get("limit_day"), req.get("current")
+            if type(limit_day) is not int or type(current) is not int:
+                return False
+            if not (0 <= current < limit_day <= 1500000):
+                return False
+            remaining = limit_day - current
+        except (httpx.HTTPError, ValueError, TypeError, AttributeError):
+            return False
+        with session_scope() as db:
+            usage = db.get(ApiUsage, now.date(), with_for_update=True)
+            if not usage or usage.provider_remaining != 0:
+                return False
+            usage.provider_remaining = remaining
+            usage.blocked_until = None
+        return True
+
     def close(self):
         self.client.close()
