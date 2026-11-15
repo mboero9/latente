@@ -18,6 +18,11 @@ from .db import session_scope
 
 LOG = logging.getLogger("latente.nations_details")
 SUMMARY_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.nations/summary"
+SUMMARY_BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
+# Hard-coded and audited endpoints. No user-supplied ESPN league slugs.
+ESPN_DETAILS_LEAGUES = {
+    5: "uefa.nations", 129: "arg.2", 131: "arg.3", 132: "arg.4",
+}
 MAX_SUMMARIES_PER_RUN = 4
 DETAIL_REFRESH = timedelta(minutes=5)
 
@@ -179,7 +184,9 @@ def should_fetch_summary(db, fixture_id, now):
     if not detail or not detail.events_checked_at:
         return True
     from .provider import aware
-    return aware(detail.events_checked_at) <= now - DETAIL_REFRESH
+    fixture = db.get(Fixture, ("api", fixture_id))
+    interval = timedelta(hours=1) if fixture and fixture.status in ("FT", "AET", "PEN") else DETAIL_REFRESH
+    return aware(detail.events_checked_at) <= now - interval
 
 
 def save_summary(fixture_id, events, lineups, statistics, now):
@@ -187,7 +194,7 @@ def save_summary(fixture_id, events, lineups, statistics, now):
     from .ingest import save_statistics
     with session_scope() as db:
         fixture = db.get(Fixture, ("api", fixture_id))
-        if not fixture or fixture.league_id != 5:
+        if not fixture or fixture.league_id not in ESPN_DETAILS_LEAGUES:
             return False
         existing = db.get(FixtureDetails, ("api", fixture_id))
         old_events = existing.events if existing else []
@@ -209,9 +216,10 @@ def save_summary(fixture_id, events, lineups, statistics, now):
         return bool(events or lineups or statistics)
 
 
-def enrich_nations_match(client, fixture, scoreboard, now):
-    """Fetch at most one verified ESPN summary for an existing fixture."""
-    if fixture["league_id"] != 5:
+def enrich_espn_match(client, fixture, scoreboard, now):
+    """Fetch verified scorecard details for a whitelisted league and existing fixture."""
+    league_slug = ESPN_DETAILS_LEAGUES.get(fixture["league_id"])
+    if not league_slug:
         return False
     event_id = str(scoreboard.get("id") or "")
     if not event_id.isdigit():
@@ -219,7 +227,7 @@ def enrich_nations_match(client, fixture, scoreboard, now):
     with session_scope() as db:
         if not should_fetch_summary(db, fixture["id"], now):
             return False
-    response = client.get(SUMMARY_URL, params={"event": event_id})
+    response = client.get(f"{SUMMARY_BASE}/{league_slug}/summary", params={"event": event_id})
     response.raise_for_status()
     payload = response.json()
     if not isinstance(payload, dict):
@@ -231,10 +239,15 @@ def enrich_nations_match(client, fixture, scoreboard, now):
         return False
     with session_scope() as db:
         row = db.get(Fixture, ("api", fixture["id"]))
-        if not row or row.league_id != 5:
+        if not row or row.league_id != fixture["league_id"]:
             return False
         home_id, away_id = row.home_id, row.away_id
     events = parse_summary_events(payload, scoreboard, home_id, away_id)
     lineups = parse_summary_lineups(payload, scoreboard, home_id, away_id)
     statistics = parse_summary_statistics(payload, scoreboard, home_id, away_id)
     return save_summary(fixture["id"], events, lineups, statistics, now)
+
+
+def enrich_nations_match(client, fixture, scoreboard, now):
+    """Backward-compatible entrypoint; keep UEFA Nations League unchanged."""
+    return enrich_espn_match(client, fixture, scoreboard, now) if fixture["league_id"] == 5 else False
