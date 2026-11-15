@@ -82,7 +82,7 @@ export function ColapintoPanel({complete=false}:{complete?:boolean}) {
       <div class="colapinto-hero-top"><span class="colapinto-kicker">ARGENTINA EN FÓRMULA 1</span>
         <a href="https://www.alpinef1.com/drivers/franco-colapinto" target="_blank" rel="noopener noreferrer" class="colapinto-team" aria-label="Franco Colapinto en el sitio oficial de Alpine"><F1TeamLogo name="Alpine"/></a></div>
       <div class="colapinto-identity"><F1Portrait name="Franco Colapinto" photo={PHOTO}/>
-        <div><span class="colapinto-number">#43 · ALPINE</span><h2 id="colapinto-heading">{complete?"Comparación completa F1":<>Franco<br/>Colapinto</>}</h2><span class="colapinto-origin">Pilar, Argentina · {ageAt("2003-05-27")} años</span></div></div>
+        <div class="colapinto-identity-copy"><span class="colapinto-number-badge"><strong>43</strong><F1TeamLogo name="Alpine"/></span><h2 id="colapinto-heading">{complete?"Comparación completa F1":<>Franco<br/>Colapinto</>}</h2><span class="colapinto-origin">Pilar, Argentina · {ageAt("2003-05-27")} años</span></div></div>
     </header>
     <div class="colapinto-body">
       <dl class="colapinto-bio"><div><dt>Nacimiento</dt><dd>27 mayo 2003</dd></div><div><dt>Altura</dt><dd>1,74 m</dd></div>
