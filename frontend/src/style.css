@@ -5677,3 +5677,26 @@ footer .footer-developer { order: 5; }
     }
   }
 }
+
+/* Finished spotlight retains verified goal/card timeline on mobile and desktop. */
+@layer components {
+  .focus-card .focus-incidents-unavailable {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:7px 12px;
+    padding:11px 2px 5px;
+    margin-top:12px;
+    border-top:1px solid #ffffff40;
+    color:#edf8ff;
+    font-size:.76rem;
+    line-height:1.45;
+  }
+  .focus-card .focus-incidents-unavailable a {
+    color:#edf8ff;
+    text-decoration:underline;
+    text-underline-offset:3px;
+    white-space:nowrap;
+  }
+}
