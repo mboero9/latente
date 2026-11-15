@@ -312,12 +312,15 @@ function MatchRow({
           {m.stale && LIVE.has(m.status)
             ? "Último reporte"
             : live
-            ? labels[m.status] || minute
+            ? (m.score_provider === "ESPN" && m.elapsed !== null
+                ? m.status === "HT" ? "Entretiempo" : m.status === "1H" ? "1.er tiempo" : m.status === "2H" ? "2.º tiempo" : "En juego"
+                : labels[m.status] || minute)
             : m.status === "NS"
               ? hour(m.kickoff, tz)
               : labels[m.status] || m.status}
         </span>
-        {m.score_provider === "ESPN" && <small title="Marcador actualizado con ESPN como fuente alternativa">ESPN · respaldo</small>}
+        {m.score_provider === "ESPN" && live && m.elapsed !== null &&
+          <small class="live-text" title="Minuto de juego">{minute}</small>}
         {live && showWatchLink && <a class="watch-live-link" href={link(`/tv/${m.id}`)} title="Guía por país para ver este partido" aria-label={`Dónde ver ${m.home.name} contra ${m.away.name}`}>📺 Ver</a>}
       </div>
       <a class="team home" href={link(`/team/${m.home.id}`)}>
@@ -776,7 +779,13 @@ function Focus({ match: m, tz, incidents, espn = false }: {
       {shootout && <p class="focus-penalties">Tanda de penales · {shootout.home}–{shootout.away}</p>}
       {active && <LiveIncidentStrip match={m} snapshot={incidents} compact />}
       <div class="focus-footer">
-        <span>{active ? (espn && m.elapsed !== null ? `${m.elapsed}′ · ESPN` : labels[m.status] || `${m.elapsed ?? "—"} minutos`) : finished ? "Resultado final" : delayedLive ? `Actualizado a las ${hour(m.updated_at, tz)} · aguardando actualización` : pendingUpdate ? `Inicio previsto ${hour(m.kickoff, tz)} · aguardando actualización` : `Comienza ${shortDate(m.kickoff, tz)} · ${hour(m.kickoff, tz)}`}{m.score_provider === "ESPN" ? " · ESPN (respaldo)" : ""}</span>
+        <span>{active ? ((espn || m.score_provider === "ESPN") && m.elapsed !== null
+          ? `${m.elapsed}${m.extra ? "+" + m.extra : ""}′`
+          : labels[m.status] || `${m.elapsed ?? "—"} minutos`)
+          : finished ? "Resultado final"
+          : delayedLive ? `Actualizado a las ${hour(m.updated_at, tz)} · aguardando actualización`
+          : pendingUpdate ? `Inicio previsto ${hour(m.kickoff, tz)} · aguardando actualización`
+          : `Comienza ${shortDate(m.kickoff, tz)} · ${hour(m.kickoff, tz)}`}</span>
         {telefe ? <a href={link(`/tv/${m.id}`)}>
           <img class="focus-channel-logo" src={telefe.logoSrc} width="24" height="24" alt={telefe.name} />
           Dónde verlo <span aria-hidden="true">↗</span>
