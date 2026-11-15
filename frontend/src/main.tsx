@@ -742,6 +742,24 @@ function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match |
   // Un único encuentro priorizado editorialmente, sin eliminar el resto del feed.
   // No se inventa el minuto: Focus usa el estado verificado del fixture.
   const spainEngland = matches.find(m => isSpainEnglandNationsFocus(m, now));
+  // Destacado editorial temporal: Ferro, 15/11/2026 (hora argentina).
+  // Solo fixtures reales del proveedor, sin inventar rival, resultado ni minuto.
+  // Vence automáticamente al terminar el partido (máximo 30 minutos tras FT).
+  const ferroFocus = matches.find(m => {
+    const teams = [m.home.name, m.away.name].map(normalizeForFocus);
+    if (!teams.some(name => name === "ferro" || name === "ferro carril oeste")) return false;
+    const kickoff = Date.parse(m.kickoff);
+    if (!Number.isFinite(kickoff)) return false;
+    const argentinaDay = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Argentina/Buenos_Aires", year: "numeric", month: "2-digit", day: "2-digit",
+    }).format(new Date(kickoff));
+    if (argentinaDay !== "2026-11-15" || kickoff > now + 4 * 3600_000) return false;
+    if (FINAL_FOOTBALL_STATUSES.has(m.status))
+      return Number.isFinite(Date.parse(m.updated_at)) && now - Date.parse(m.updated_at) <= 30 * 60_000;
+    return LIVE.has(m.status) && !m.stale ||
+      ["NS", "TBD"].includes(m.status) && now <= kickoff + 3 * 3600_000;
+  });
+  if (ferroFocus) return ferroFocus;
   if (spainEngland) return spainEngland;
   if (majorLive.length) return majorLive.sort(byEditorialPriority)[0];
   if (active.length) return active.sort(byEditorialPriority)[0];
