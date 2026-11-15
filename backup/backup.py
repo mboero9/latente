@@ -13,6 +13,12 @@ KEEP = 2
 
 
 def main():
+    # Railway cron cannot express exact 48-hour intervals across month edges.
+    # Run daily, but write on even UTC epoch days only (unless initial manual run).
+    today = dt.datetime.now(dt.timezone.utc).date()
+    if (today - dt.date(1970, 1, 1)).days % 2:
+        print("backup_skipped cadence=48h")
+        return
     required = ("DATABASE_URL", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_ENDPOINT_URL", "AWS_S3_BUCKET")
     missing = [key for key in required if not os.getenv(key)]
     if missing:
