@@ -61,7 +61,12 @@ const SPORT_LINKS = [
   {slug:"mlb",title:"MLB",icon:"⚾"},
   {slug:"f1",title:"F1",icon:"🏎️"},
   {slug:"motogp",title:"MotoGP",icon:"🏍️"},
-  {slug:"tennis",title:"Tenis",icon:"🎾"},
+  {slug:"tennis",title:"ATP · Tenis",icon:"🎾"},
+  {slug:"ufc",title:"UFC",icon:"🥊"},
+  {slug:"poker",title:"Póker",icon:"♠️"},
+  {slug:"handball",title:"Handball",icon:"🤾"},
+  {slug:"volleyball",title:"Vóley",icon:"🏐"},
+  {slug:"afl",title:"AFL",icon:"🏉"},
   {slug:"golf",title:"Golf",icon:"⛳"},
   {slug:"badminton",title:"Bádminton",icon:"🏸"},
   {slug:"cricket",title:"Cricket",icon:"🏏"},
@@ -162,13 +167,20 @@ export function MultisportHome() {
   const { result:motogp } = useApi<MotoGPFeed>("/api/reference/motogp?season="+new Date().getFullYear(), 300000);
   const { result:f1 } = useApi<F1ScheduleFeed>("/api/f1/live-timing", 60000);
   const { result:basketball } = useApi<SnapshotFeed>("/api/sports/basketball/overview", 300000);
+  const { result:handball } = useApi<SnapshotFeed>("/api/sports/handball/overview", 300000);
+  const { result:volleyball } = useApi<SnapshotFeed>("/api/sports/volleyball/overview", 300000);
+  const { result:afl } = useApi<SnapshotFeed>("/api/sports/afl/overview", 300000);
+  const { result:rugbyFixtures } = useApi<SnapshotFeed>("/api/sports/rugby/overview", 180000);
 
   const sports: Sport[] = [
     {slug:"nba",title:"NBA",icon:"🏀",rank:0,games:nba?.data?.games || []},
     {slug:"rugby",title:"Rugby",icon:"🏉",rank:7,games:[
       ...(rugby?.data?.live || []), ...(rugby?.data?.upcoming || []),
-      ...(rugby?.data?.recent || [])]},
+      ...(rugby?.data?.recent || []), ...(rugbyFixtures?.data?.matches || [])]},
     {slug:"basketball",title:"Básquet",icon:"🏀",rank:6,games:basketball?.data?.matches || []},
+    {slug:"handball",title:"Handball",icon:"🤾",rank:8,games:handball?.data?.matches || []},
+    {slug:"volleyball",title:"Vóley",icon:"🏐",rank:9,games:volleyball?.data?.matches || []},
+    {slug:"afl",title:"AFL",icon:"🏉",rank:10,games:afl?.data?.matches || []},
     {slug:"wnba",title:"WNBA",icon:"🏀",rank:5,games:wnba?.data?.games || []},
     {slug:"nfl",title:"NFL",icon:"🏈",rank:2,games:nfl?.data?.games || []},
     {slug:"nhl",title:"NHL",icon:"🏒",rank:4,games:nhl?.data?.games || []},
@@ -179,9 +191,9 @@ export function MultisportHome() {
   const all = normalizedGames(sports, now);
   const byRank = (a:HomeGame,b:HomeGame) =>
     a.sport.rank - b.sport.rank || a.date.localeCompare(b.date);
-  const live = all.filter(game=>game.live).sort(byRank).slice(0,12);
+  const live = all.filter(game=>game.live).sort(byRank).slice(0,24);
   const todayGames = all.filter(game=>!game.live && dayAR(new Date(game.date))===today)
-    .sort((a,b)=>Number(!a.finished)-Number(!b.finished) || byRank(a,b)).slice(0,12);
+    .sort((a,b)=>Number(!a.finished)-Number(!b.finished) || byRank(a,b)).slice(0,24);
   const upcoming = all.filter(game=>!game.live && !game.finished &&
       new Date(game.date).getTime() > now.getTime() &&
       dayAR(new Date(game.date))!==today)
@@ -239,6 +251,6 @@ export function MultisportHome() {
     {!all.length && <p class="multi-home-empty">Los resultados aparecerán cuando las fuentes
       publiquen datos confirmados. Mientras tanto, podés entrar a cada deporte.</p>}
     <p class="multi-home-footer">Fuente: ESPN (ligas estadounidenses), Rugby en PostgreSQL y calendario MotoGP. Los datos se conservan si se agota una cuota;
-      la frecuencia efectiva depende del proveedor.</p>
+      la frecuencia efectiva depende del proveedor. Los deportes sin feed de marcadores verificado se muestran solo como accesos.</p>
   </section>;
 }
