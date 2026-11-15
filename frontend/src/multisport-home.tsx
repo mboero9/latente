@@ -54,23 +54,25 @@ type HomeGame = {
 const ARG = "America/Argentina/Buenos_Aires";
 const SPORT_LINKS = [
   {slug:"nba",title:"NBA",icon:"🏀"},
-  {slug:"rugby",title:"Rugby",icon:"🏉"},
-  {slug:"basketball",title:"Básquet",icon:"🏀"},
-  {slug:"wnba",title:"WNBA",icon:"🏀"},
   {slug:"nfl",title:"NFL",icon:"🏈"},
   {slug:"nhl",title:"NHL",icon:"🏒"},
   {slug:"mlb",title:"MLB",icon:"⚾"},
-  {slug:"f1",title:"F1",icon:"🏎️"},
-  {slug:"motogp",title:"MotoGP",icon:"🏍️"},
   {slug:"tennis",title:"ATP · Tenis",icon:"🎾"},
-  {slug:"ufc",title:"UFC",icon:"🥊"},
+  {slug:"motogp",title:"MotoGP",icon:"🏍️"},
+  {slug:"rugby",title:"Rugby",icon:"🏉"},
+  {slug:"ufc",title:"UFC · MMA",icon:"🥊"},
   {slug:"poker",title:"Póker",icon:"♠️"},
+  {slug:"basketball",title:"Básquet",icon:"🏀"},
+  {slug:"wnba",title:"WNBA",icon:"🏀"},
+  {slug:"f1",title:"F1",icon:"🏎️"},
   {slug:"handball",title:"Handball",icon:"🤾"},
   {slug:"volleyball",title:"Vóley",icon:"🏐"},
   {slug:"afl",title:"AFL",icon:"🏉"},
+  {slug:"boxing",title:"Boxeo",icon:"🥊"},
   {slug:"golf",title:"Golf",icon:"⛳"},
   {slug:"badminton",title:"Bádminton",icon:"🏸"},
   {slug:"cricket",title:"Cricket",icon:"🏏"},
+  {slug:"hockey",title:"Hockey",icon:"🏒"},
 ] as const;
 
 const dateText = (raw: RawGame["date"]): string =>
@@ -122,7 +124,7 @@ function GameCard({ game }: { game: HomeGame }) {
   return <article class={"multi-home-game" + (game.live ? " multi-home-game-live" : "")}>
     <div class="multi-home-game-top">
       <span>{game.sport.icon} {game.sport.title}
-        {game.sport.slug === "rugby" && game.league && <span class="multi-home-competition"> · {game.league}</span>}
+        {game.league && <span class="multi-home-competition"> · {game.league}</span>}
         {game.status && <span class="multi-home-competition"> · {game.status}</span>}
       </span>
       <span>{clockAR(new Date(game.date))}</span>
@@ -175,7 +177,7 @@ export function MultisportHome() {
 
   const sports: Sport[] = [
     {slug:"nba",title:"NBA",icon:"🏀",rank:0,games:nba?.data?.games || []},
-    {slug:"rugby",title:"Rugby",icon:"🏉",rank:7,games:[
+    {slug:"rugby",title:"Rugby",icon:"🏉",rank:5,games:[
       ...(rugby?.data?.live || []), ...(rugby?.data?.upcoming || []),
       ...(rugby?.data?.recent || [])]},
     {slug:"basketball",title:"Básquet",icon:"🏀",rank:6,games:basketball?.data?.matches || []},
@@ -183,8 +185,8 @@ export function MultisportHome() {
     {slug:"volleyball",title:"Vóley",icon:"🏐",rank:9,games:volleyball?.data?.matches || []},
     {slug:"afl",title:"AFL",icon:"🏉",rank:10,games:afl?.data?.matches || []},
     {slug:"wnba",title:"WNBA",icon:"🏀",rank:5,games:wnba?.data?.games || []},
-    {slug:"nfl",title:"NFL",icon:"🏈",rank:2,games:nfl?.data?.games || []},
-    {slug:"nhl",title:"NHL",icon:"🏒",rank:4,games:nhl?.data?.games || []},
+    {slug:"nfl",title:"NFL",icon:"🏈",rank:1,games:nfl?.data?.games || []},
+    {slug:"nhl",title:"NHL",icon:"🏒",rank:2,games:nhl?.data?.games || []},
     {slug:"mlb",title:"MLB",icon:"⚾",rank:3,games:mlb?.data?.games || []},
   ];
   const now = new Date();
@@ -223,9 +225,9 @@ export function MultisportHome() {
       {SPORT_LINKS.map(item=><a key={item.slug} href={"#/sport/" + item.slug}>
         {item.icon} {item.title}</a>)}
     </nav>
-    <GameStrip title="🏉 Rugby en vivo · Clubes y selecciones" games={liveRugby} caption="Competiciones internacionales y nacionales verificadas por las fuentes de Rugby." />
-    {live.length > 0 ? <GameStrip title="🔴 En vivo ahora · Otros deportes" games={live}/> :
+    {live.length > 0 ? <GameStrip title="🔴 En vivo · NBA, NFL, NHL, MLB y otros deportes" games={live}/> :
       <p class="multi-home-empty">No hay otros partidos en vivo confirmados por las fuentes en este momento.</p>}
+    <GameStrip title="🏉 Rugby en vivo · Clubes y selecciones" games={liveRugby} caption="Competiciones internacionales y nacionales verificadas por las fuentes de Rugby." />
     <GameStrip title="Partidos de hoy" games={todayGames}/>
     <GameStrip title="Próximos encuentros" games={upcoming}/>
     {(races.length>0||f1NotOld)&&<section class="multi-home-strip" aria-label="Próximas carreras y sesiones">
