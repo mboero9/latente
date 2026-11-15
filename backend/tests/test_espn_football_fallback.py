@@ -65,7 +65,8 @@ def test_pregame_penalties_and_missing_score_not_fabricated():
 
 def test_completed_nations_league_fixtures_remain_eligible_for_verified_details():
     src = (Path(__file__).resolve().parents[1] / "app/espn_football_fallback.py").read_text()
-    assert "Fixture.league_id == 5, Fixture.status.in_(tuple(FINISHED))" in src
+    assert "Fixture.league_id.in_((5, 129, 131, 132))" in src
+    assert "Fixture.status.in_(tuple(FINISHED))" in src
     assert 'should_fetch_summary(db, fixture["id"], utcnow())' in src
 
 
