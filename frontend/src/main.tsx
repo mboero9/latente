@@ -705,6 +705,25 @@ function useArgentinaUruguayBackup(enabled: boolean) {
 const isArgentinaNationalMatch = (m: Match) =>
   m.home.id === ARGENTINA_NATIONAL_TEAM_ID || m.away.id === ARGENTINA_NATIONAL_TEAM_ID;
 
+// Pedido editorial del 15/11: España–Inglaterra en UEFA Nations League.
+ // En vivo o por comenzar, sin etiquetar LIVE si el proveedor no lo confirma.
+ // La excepción vence después del partido: no se deja una portada congelada.
+const isSpainEnglandNationsFocus = (m: Match, now: number): boolean => {
+  if (m.league_id !== 5) return false;
+  const home = normalizeForFocus(m.home.name);
+  const away = normalizeForFocus(m.away.name);
+  if (!(home === "spain" || home === "espana") ||
+      !(away === "england" || away === "inglaterra")) return false;
+  const kickoff = Date.parse(m.kickoff);
+  if (!Number.isFinite(kickoff) ||
+      kickoff > now + 4 * 3600_000 || now > kickoff + 4 * 3600_000) return false;
+  if (FINAL_FOOTBALL_STATUSES.has(m.status)) {
+    // Permanecer brevemente después del pitido final con marcador confirmado.
+    return now - Date.parse(m.updated_at) <= 30 * 60_000;
+  }
+  return ["NS", "TBD", ...LIVE].includes(m.status);
+};
+
 function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match | undefined {
   const now = Date.now();
   const active = matches.filter(m =>
@@ -720,6 +739,10 @@ function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match |
   const majorLive = active.filter(m =>
     FOCUS_LEAGUE_RANK.has(m.league_id) &&
     isFeaturedLeague(m.league_id, m.league.name));
+  // Un único encuentro priorizado editorialmente, sin eliminar el resto del feed.
+  // No se inventa el minuto: Focus usa el estado verificado del fixture.
+  const spainEngland = matches.find(m => isSpainEnglandNationsFocus(m, now));
+  if (spainEngland) return spainEngland;
   if (majorLive.length) return majorLive.sort(byEditorialPriority)[0];
   if (active.length) return active.sort(byEditorialPriority)[0];
   if (prioritizeArgentina) {
