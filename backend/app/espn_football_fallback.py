@@ -13,7 +13,7 @@ import re
 import unicodedata
 
 import httpx
-from sqlalchemy import select
+from sqlalchemy import case, select, or_
 
 from .config import settings
 from .db import session_scope
@@ -25,6 +25,7 @@ LOG = logging.getLogger("latente.espn_football")
 
 # IDs de API-Football -> slug de ESPN. No intercambiar IDs entre proveedores.
 LEAGUES = {
+    5: "uefa.nations",             # UEFA Nations League (API-Football id 5)
     128: "arg.1",                 # Primera División argentina
     130: "arg.copa",              # Copa Argentina
     13: "conmebol.libertadores",
@@ -53,6 +54,9 @@ ALIASES = {
     "boca": "boca juniors",
     "ca banfield": "banfield",
     "river": "river plate",
+    "turkey": "turkiye",
+    "czech republic": "czechia",
+    "czech rep": "czechia",
 }
 
 
@@ -162,16 +166,34 @@ def _quota_or_delayed(db, now):
 
 def _candidates(now):
     with session_scope() as db:
-        if not _quota_or_delayed(db, now):
+        if settings.mode != "api":
             return []
+        delayed = _quota_or_delayed(db, now)
+        query = select(Fixture).where(
+            Fixture.source == "api",
+            Fixture.league_id.in_(tuple(LEAGUES)),
+            Fixture.status.in_(tuple(FALLBACK_STATES)),
+            Fixture.kickoff >= now - timedelta(hours=7),
+            Fixture.kickoff <= now + timedelta(hours=2),
+        )
+        if not delayed:
+            # Nations League fixtures can remain NS long after kickoff, even
+            # while the global API-Football worker is nominally healthy.
+            # Poll only already-started matches with missing or aged scores;
+            # never label an upcoming fixture LIVE based on its kickoff.
+            query = query.where(
+                Fixture.league_id == 5,
+                Fixture.kickoff <= now - timedelta(minutes=5),
+                or_(
+                    Fixture.status.in_(("NS", "TBD")),
+                    Fixture.updated_at <= now - timedelta(seconds=90),
+                ),
+            )
         fixtures = list(db.scalars(
-            select(Fixture).where(
-                Fixture.source == "api",
-                Fixture.league_id.in_(tuple(LEAGUES)),
-                Fixture.status.in_(tuple(FALLBACK_STATES)),
-                Fixture.kickoff >= now - timedelta(hours=7),
-                Fixture.kickoff <= now + timedelta(hours=2),
-            ).order_by(Fixture.kickoff.desc(), Fixture.id).limit(MAX_MATCHES)
+            query.order_by(
+                case((Fixture.league_id == 5, 0), else_=1),
+                Fixture.kickoff.desc(), Fixture.id,
+            ).limit(MAX_MATCHES)
         ))
         ids = {team_id for row in fixtures for team_id in (row.home_id, row.away_id)}
         teams = {row.id: row.name for row in db.scalars(
@@ -207,7 +229,12 @@ def _apply_match(fixture, event, now, provider="ESPN"):
             return False
         previous_backup = saved_score.get("_latente_backup") or {}
         if (provider == "ESPN" and previous_backup.get("provider") in ("SportScore", "TheSportsDB")
-                and now - aware(row.updated_at) < timedelta(minutes=10)):
+                and row.league_id != 5 and now - aware(row.updated_at) < timedelta(minutes=10)):
+            return False
+        # An ESPN minute-accurate Nations League snapshot takes precedence
+        # over a score-only backup from less detailed scoreboard providers.
+        if (provider != "ESPN" and previous_backup.get("provider") == "ESPN"
+                and row.league_id == 5 and now - aware(row.updated_at) < timedelta(minutes=10)):
             return False
         score = dict(saved_score)
         if event["status"] in FINISHED:
@@ -228,7 +255,7 @@ def _apply_match(fixture, event, now, provider="ESPN"):
 
 
 def refresh_espn_fallback():
-    """Cupo agotado -> consultar hasta seis ligas relevantes y guardar en PostgreSQL."""
+    """Actualizar competiciones verificadas, incluyendo Nations League al iniciar."""
     now = utcnow()
     fixtures = _candidates(now)
     if not fixtures:

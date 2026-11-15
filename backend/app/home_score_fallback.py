@@ -98,6 +98,9 @@ def refresh_home_fallback():
     if not fixtures:
         return {"enabled": False, "sportscore": 0, "sportsdb": 0, "espn": 0, "errors": 0}
     remaining = {f["id"]: f for f in fixtures}
+    # UEFA Nations League needs ESPN's verified minute/period, not merely
+    # score-only backups. Use its existing two-minute worker job, no new cron.
+    espn_first = refresh_espn_fallback() if any(f["league_id"] == 5 for f in fixtures) else None
     updated = {"sportscore": 0, "sportsdb": 0}
     errors = 0
     with httpx.Client(timeout=httpx.Timeout(10, connect=4), trust_env=False,
@@ -124,5 +127,7 @@ def refresh_home_fallback():
                 LOG.warning("home_backup_failed provider=%s error_type=%s", source, type(exc).__name__)
     # ESPN remains the final option, but cannot overwrite a recently updated
     # SportScore/TheSportsDB record (guarded in _apply_match).
-    espn = refresh_espn_fallback() if remaining else {"updated": 0, "errors": 0}
+    espn = espn_first if espn_first is not None else (
+        refresh_espn_fallback() if remaining else {"updated": 0, "errors": 0}
+    )
     return {"enabled": True, **updated, "espn": espn["updated"], "errors": errors + espn["errors"]}

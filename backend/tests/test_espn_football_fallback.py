@@ -25,6 +25,7 @@ def fixture(away="Banfield", offset_minutes=0):
 
 
 def test_important_league_mapping():
+    assert LEAGUES[5] == "uefa.nations"
     assert LEAGUES[128] == "arg.1"
     assert LEAGUES[130] == "arg.copa"
     assert LEAGUES[13] == "conmebol.libertadores"
