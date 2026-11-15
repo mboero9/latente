@@ -164,8 +164,8 @@ def rugby_dashboard(now=None, load=None, catalog=None):
         if len(selected_tables) >= 12:
             break
     return {
-        "available": bool(events or selected_tables), "live": live[:16],
-        "upcoming": upcoming[:48], "recent": recent[:24],
+        "available": bool(events or selected_tables), "live": live[:80],
+        "upcoming": upcoming[:100], "recent": recent[:40],
         "tables": selected_tables, "checked_at": now.isoformat(),
         "source": "PostgreSQL · API-Rugby / ESPN / TheSportsDB / rugbyAPI.com",
         "coverage": {
