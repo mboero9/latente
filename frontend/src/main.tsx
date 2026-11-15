@@ -1218,7 +1218,6 @@ function FixturesView({
             <span class="f1-home-mobile-arrow" aria-hidden="true">↗</span>
           </a>}
           {!league && <F1LiveTiming compact/>}
-          {!league && <DeferredSection minHeight={680} label="Comparación de Colapinto"><ColapintoPanel/></DeferredSection>}
           {!league && <DeferredSection minHeight={500} label="Campeones de Fórmula 1"><F1Champions compact/></DeferredSection>}
           {!league && <DeferredSection minHeight={360} label="Deportes de combate"><CombatSportsPanel compact/></DeferredSection>}
           {!league && (
@@ -1233,7 +1232,6 @@ function FixturesView({
                 <button type="button" onClick={() => document.getElementById("copas-clubes")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Copas internacionales</button>
                 <button type="button" onClick={() => document.getElementById("copas-selecciones")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Selecciones</button>
               </nav>
-              <FootballLegendsCompare compact/>
               <WorldScorersSection/>
               <ClubHonours/>
               <NationalHonours/>
