@@ -895,6 +895,28 @@ def periodic_side_jobs():
             log.warning("rugbyapi_com_sync_error_type=%s",type(exc).__name__)
 
 
+def recover_confirmed_provider_plan(client):
+    """Unblock deferred football jobs only when authenticated /status is positive."""
+    if not client.reconcile_provider_quota():
+        return False
+    now = utcnow()
+    with session_scope() as db:
+        if not wake_live_after_local_budget_upgrade(db, now):
+            # A live job without a previous success can also be deferred.
+            job = db.get(SyncJob, "live")
+            if job and (job.message or "").startswith("Cuota diaria agotada") and (
+                not job.failures and aware(job.next_run) > now
+            ):
+                job.next_run, job.message = now, "Cuota verificada: reactivado"
+        for key in ("day:0", "settle", "catalog"):
+            job = db.get(SyncJob, key)
+            if job and not job.failures and (job.message or "").startswith("Cuota diaria agotada"):
+                job.next_run = now
+                job.message = "Cuota verificada: reactivado"
+    log.info("provider_quota_verified_recovery")
+    return True
+
+
 def run(once=False, max_seconds=120):
     deadline = time.monotonic() + max_seconds if once else float("inf")
     # Lock de sesión (no de transacción); liberar automáticamente al perder conexión.
@@ -1038,6 +1060,8 @@ def run(once=False, max_seconds=120):
         side_jobs_at = time.monotonic()
         client = FootballClient()
         try:
+            if settings.mode == "api":
+                recover_confirmed_provider_plan(client)
             if once and settings.mode == "api" and not settings.api_key:
                 heartbeat("Falta configurar API_FOOTBALL_KEY")
                 return
@@ -1046,6 +1070,7 @@ def run(once=False, max_seconds=120):
                 # heavy/media work at 10-minute intervals in this one worker,
                 # while the scheduled live job polls the provider every 120s.
                 if not once and time.monotonic() - side_jobs_at >= 600:
+                    recover_confirmed_provider_plan(client)
                     periodic_side_jobs()
                     side_jobs_at = time.monotonic()
                 # Fallar y reiniciar si se pierde la conexión que mantiene el liderazgo.
