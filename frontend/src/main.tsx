@@ -738,8 +738,8 @@ function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match |
   return selection.sort(byEditorialPriority)[0];
 }
 
-function Focus({ match: m, tz, incidents, espn = false }: {
-  match: Match; tz: string; incidents?: LiveIncidentSnapshot; espn?: boolean;
+function Focus({ match: m, tz, incidents }: {
+  match: Match; tz: string; incidents?: LiveIncidentSnapshot;
 }) {
   const telefe = m.id === ARGENTINA_URUGUAY_FIXTURE_ID ? TELEFE_ARGENTINA_URUGUAY : null;
   const ScoreDisplay = telefe ? "a" : "div";
@@ -994,7 +994,7 @@ function FixturesView({
         <section class="main-column">
           {/* En foco encabeza los destacados de la portada en teléfonos. */}
           {!league && <div class="mobile-home-focus">
-            {spotlight ? <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} espn={spotlight === backedUpFriendly} /> : <div class="focus-placeholder panel" role="status"><strong>En foco</strong><p>{loading ? "Buscando los partidos destacados…" : "No hay partidos destacados en este momento."}</p></div>}
+            {spotlight ? <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} /> : <div class="focus-placeholder panel" role="status"><strong>En foco</strong><p>{loading ? "Buscando los partidos destacados…" : "No hay partidos destacados en este momento."}</p></div>}
           </div>}
           {!league && <div class="f1-mobile-race-host"><F1RaceMobileSpotlight/></div>}
           {league ? (
@@ -1136,7 +1136,7 @@ function FixturesView({
           <Updated meta={result?.meta} />
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
-          {league?.id !== 253 && spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} espn={spotlight === backedUpFriendly} />}
+          {league?.id !== 253 && spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}
           {league && <MiniTable league={league} />}
           {!league && <AdPlacement placement="side" />}
           {!league && <a class="f1-home-feature panel" href={link("/sport/f1")}

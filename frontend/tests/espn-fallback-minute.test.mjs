@@ -4,10 +4,12 @@ import { readFileSync } from "node:fs";
 
 const main = readFileSync(new URL("../src/main.tsx", import.meta.url), "utf8");
 
-test("the home shows a verified match minute instead of an ESPN backup label", () => {
+test("the Home and En foco show the sourced minute with no provider or backup badge", () => {
   assert.doesNotMatch(main, />ESPN · respaldo</);
   assert.doesNotMatch(main, /ESPN \(respaldo\)/);
-  assert.match(main, /m\.score_provider === "ESPN" && live && m\.elapsed !== null/);
-  assert.match(main, /<small class="live-text" title="Minuto de juego">\{minute\}<\/small>/);
-  assert.match(main, /\(espn \|\| m\.score_provider === "ESPN"\) && m\.elapsed !== null/);
+  assert.doesNotMatch(main, /Último reporte|Último marcador/);
+  assert.match(main, /function footballMatchTime\(m: Match\): string/);
+  assert.match(main, /inProgress \? footballMatchTime\(m\)/);
+  assert.match(main, /active \|\| delayedLive \? footballMatchTime\(m\)/);
+  assert.match(main, /delayedLive \? "Minuto del último dato recibido/);
 });

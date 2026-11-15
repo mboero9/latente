@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 const main=readFileSync(new URL("../src/main.tsx",import.meta.url),"utf8");
 
-test("Inter Miami keeps priority only among confirmed live games",()=>{
-  assert.match(main,/const miamiLive = active\.find\(isInterMiamiMatch\)/);
-  assert.match(main,/if \(miamiLive\) return miamiLive;/);
-  assert.match(main,/const selection = active\.length \? active : matches\.filter/);
+test("Inter Miami has a bonus only for fresh live games and main live competitions win En foco",()=>{
+  assert.match(main,/LIVE\.has\(m\.status\) && !m\.stale\) score \+= 6000/);
+  assert.match(main,/const majorLive = active\.filter/);
+  assert.match(main,/if \(majorLive\.length\) return majorLive\.sort\(byEditorialPriority\)\[0\]/);
+  assert.match(main,/const selection = matches\.filter/);
   assert.match(main,/const isArgentineMarquee=\(m:Match\)=>/);
 });
 
@@ -25,7 +26,7 @@ test("Provider delay must not be mislabeled as live or invent a score",()=>{
   assert.match(main,/const pendingUpdate = \["NS", "TBD"\]\.includes\(m\.status\)/);
   assert.match(main,/pendingUpdate \? "Datos pendientes" : "Próximamente"/);
   assert.match(main,/aguardando actualización/);
-  assert.match(main,/LIVE\.has\(m\.status\) \? "En juego"/);
+  assert.match(main,/const live = LIVE\.has\(m\.status\) && !m\.stale/);
   assert.match(main,/<Focus match=\{spotlight\}/);
 });
 
@@ -33,7 +34,7 @@ test("Boca/River remain eligible during NS lag when there are no live games",()=
   assert.match(main,/const isArgentineMarquee=\(m:Match\)=>/);
   assert.match(main,/m\.league_id===128/);
   assert.match(main,/isArgentineMarquee\(m\) && new Date\(m\.kickoff\)\.getTime\(\) >= now - 3 \* 3600000/);
-  assert.match(main,/const selection = active\.length \? active : matches\.filter/);
+  assert.match(main,/const selection = matches\.filter/);
   assert.match(main,/pendingUpdate \? "Datos pendientes" : "Próximamente"/);
 });
 
