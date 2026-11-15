@@ -706,6 +706,9 @@ def tick(client):
                      SyncJob.params["league"].as_integer().in_((128,129,131,132,133)), -3),
                     # Live scores always win when their two-minute slot is due.
                     (SyncJob.key == "live", -4),
+                    # Today's full fixtures refresh must not starve behind
+                    # hundreds of historical standings/season imports.
+                    (SyncJob.key == "day:0", -3),
                     (SyncJob.key == "espn", -3),
                     (SyncJob.key == "settle", -2),
                     (SyncJob.key == "scorers:253:2026", -2),
@@ -810,6 +813,22 @@ def periodic_side_jobs():
         # limiter; no additional plans/services or unbounded pollers.
         with session_scope() as db:
             now=utcnow()
+            # The global live endpoint excludes finished matches, so refresh
+            # the full Argentine-local day every 15 minutes. Older Free-tier
+            # deferrals must not strand this job until tomorrow after a verified
+            # Pro quota recovery. This still uses the normal provider budget.
+            if settings.all_leagues:
+                ensure_job(db, "day:0", "day", {"offset": 0})
+                today_job = db.get(SyncJob, "day:0")
+                if (today_job and not today_job.failures and
+                    (not today_job.last_success or
+                     aware(today_job.last_success) <= now-timedelta(minutes=15)) and
+                    (not today_job.message or
+                     today_job.message.startswith(("Cuota diaria agotada",
+                                                  "Sincronización secundaria pospuesta")) or
+                     aware(today_job.next_run) <= now)):
+                    today_job.next_run = now
+                    today_job.message = "Partidos del día: recuperación prioritaria"
             queued=prioritize_recent_argentina_standings(db,now)
             if queued:
                 log.info("postmatch_tables_priority leagues=%s",queued)
@@ -947,6 +966,8 @@ def run(once=False, max_seconds=120):
                 ensure_job(s, "catalog", "catalog", {})
                 ensure_job(s, "live", "live", {}, utcnow() + timedelta(seconds=60))
                 ensure_job(s, "espn", "espn", {})
+                if settings.all_leagues:
+                    ensure_job(s, "day:0", "day", {"offset": 0})
                 wake_live_after_local_budget_upgrade(s)
                 # La cola de goles debe existir incluso si el fixture completo
                 # se importó horas antes de activar la nueva versión.
