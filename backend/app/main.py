@@ -375,7 +375,7 @@ def fixtures(
         # This is an editorial schedule order, not an inferred audience metric.
         order={
             # Major senior cups and Argentine Primera precede minor live games.
-            2:0,13:1,3:2,128:3,11:4,130:5,1:6,4:7,9:8,848:9,
+            2:0,13:1,3:2,128:3,11:4,130:5,5:6,1:7,4:8,9:9,848:10,
             39:10,140:11,135:12,78:13,61:14,71:15,253:16,262:17,
             94:18,88:19,16:20,179:21,144:22,203:23,
             239:24,265:25,268:26,242:27,281:28,250:29,
@@ -417,7 +417,7 @@ def fixtures(
 # El orden del feed se usa solo para recuperar candidatos; la selección final
 # considera clubes conocidos, estado y competición desde el frontend.
 FOCUS_LEAGUE_ORDER = (
-    128,13,11,130,2,3,1,4,9,848,
+    128,13,11,130,5,2,3,1,4,9,848,
     39,140,135,78,61,71,253,262,94,88,16,179,144,203,
     239,265,268,242,281,250,129,131,132,133,134,72,45,
 )

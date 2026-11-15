@@ -1,4 +1,5 @@
 import {test} from 'node:test';
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {editorialLeagueRank,isDevelopmentLeague,isFeaturedLeague} from '../src/league-editorial.ts';
 
@@ -27,6 +28,15 @@ test('Reserve, youth and development competitions cannot enter major live highli
  assert.equal(isFeaturedLeague(906,'Reserve League'),false);
  assert.equal(isFeaturedLeague(99999,'Regional League'),false);
  for(const id of [2,13,3,128,11,39,140,135,71,253])assert.ok(isFeaturedLeague(id));
+});
+
+test('UEFA Nations League is a verified featured competition for the live home spotlight',()=>{
+ assert.equal(isFeaturedLeague(5,'UEFA Nations League'),true);
+ assert.ok(editorialLeagueRank(5,'World','UEFA Nations League')<
+  editorialLeagueRank(906,'Argentina','Reserve League'));
+ const main=readFileSync(new URL('../src/main.tsx',import.meta.url),'utf8');
+ assert.match(main,/5: 1580/);
+ assert.match(main,/\[128, 13, 11, 130, 5,/);
 });
 
 test('Argentine nationality alone cannot outrank a senior continental competition',()=>{

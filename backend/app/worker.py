@@ -949,6 +949,16 @@ def run(once=False, max_seconds=120):
                         source="cup26v1", heartbeat=utcnow(),
                         message="Refresco inicial para seis copas continentales",
                     ))
+                # Incluir la UEFA Nations League 2026/27 sin esperar al siguiente
+                # catálogo diario después de desplegar la prioridad editorial.
+                if not s.get(WorkerState, "unl26v1"):
+                    catalog = s.get(SyncJob, "catalog")
+                    if catalog:
+                        catalog.next_run = utcnow()
+                    s.add(WorkerState(
+                        source="unl26v1", heartbeat=utcnow(),
+                        message="Refresco de UEFA Nations League 2026",
+                    ))
                 # Releer catálogo una vez tras ampliar cobertura a India, Irán
                 # y Argelia; reutilizar la clave Pro y la cuota normal.
                 if not s.get(WorkerState, "mls_2026"):

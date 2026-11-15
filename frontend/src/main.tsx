@@ -510,7 +510,7 @@ const TOP_LEAGUES: Record<number, number> = {
   // editorial. Es un ranking editorial, NO tráfico o ventas medidos.
   128: 2400,39: 1760,140: 1750,135: 1740,
   78: 1730,61: 1720,94: 1710,88: 1700,
-  2: 1660,13: 2300,1: 1270,11: 2200,
+  2: 1660,13: 2300,1: 1270,11: 2200,5: 1580,
   71: 1080,3: 1140,
   4: 1100, 9: 980, 45: 1020, 253: 1020,
   129: 790, 130: 2100, 262: 910,
@@ -518,7 +518,7 @@ const TOP_LEAGUES: Record<number, number> = {
 // Clubes de mayor convocatoria por país. Se comparan nombres completos o alias
 // explícitos: "Estudiantes Río Cuarto" no equivale a "Estudiantes (LP)".
 const FOCUS_LEAGUE_RANK = new Map(
-  [128, 13, 11, 130, ...FEATURED_SIDEBAR_SECTIONS[0].priorities.map(league => league.id)]
+  [128, 13, 11, 130, 5, ...FEATURED_SIDEBAR_SECTIONS[0].priorities.map(league => league.id)]
     .map((id, index) => [id, index]),
 );
 const ELITE_CLUBS = [
@@ -579,6 +579,17 @@ function focusPriority(m: Match): number {
   const elite = names.filter(name => matchesClub(name, ELITE_CLUBS)).length;
   const major = names.filter(name => matchesClub(name, MAJOR_CLUBS)).length;
   score += elite * 900 + major * 260;
+  // Dentro de Nations League, preferir cruces de selecciones de Liga A
+  // a encuentros de Liga C, pero solo si la API confirma que están en juego.
+  if (m.league_id === 5) {
+    const nationalPowers = new Set([
+      "spain", "england", "france", "italy", "belgium", "germany",
+      "portugal", "netherlands", "croatia", "turkiye", "denmark",
+      "norway", "serbia", "switzerland",
+    ]);
+    const strongTeams = names.filter(name => nationalPowers.has(name)).length;
+    score += strongTeams * 180 + (strongTeams === 2 ? 420 : 0);
+  }
   if (elite === 2) score += 500; // Clásico entre dos grandes.
   if (elite === 1 && major === 1) score += 180;
   // Miami solo recibe prioridad excepcional cuando realmente está en juego.

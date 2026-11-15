@@ -9,7 +9,7 @@ from __future__ import annotations
 # Verified API-SPORTS league identifiers; editorial importance, not popularity
 # inferred from user traffic. Additional LEAGUE_IDS remain high priority.
 PRIMARY_LEAGUES = frozenset({
-    128, 253,                 # Argentina Primera, MLS
+    128, 253, 5,              # Argentina Primera, MLS, UEFA Nations League
     39, 140, 135, 78, 61, 71, # Premier, La Liga, Serie A, Bundesliga, Ligue 1, Brazil
     2, 3, 13, 11, 848, 16,    # Major UEFA/CONMEBOL/CONCACAF cups
 })
