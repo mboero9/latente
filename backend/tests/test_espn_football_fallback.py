@@ -2,6 +2,7 @@
 from datetime import datetime, timezone, timedelta
 
 from app.espn_football_fallback import normalized_team, parsed_espn_event, find_unique_event, LEAGUES
+from app.espn_nations_details import ESPN_DETAILS_LEAGUES, enrich_nations_match
 from pathlib import Path
 
 
@@ -31,6 +32,12 @@ def test_important_league_mapping():
     assert LEAGUES[130] == "arg.copa"
     assert LEAGUES[13] == "conmebol.libertadores"
     assert LEAGUES[11] == "conmebol.sudamericana"
+    # The ascenso has independent ESPN endpoints; no removal of Nations League.
+    assert {league: LEAGUES[league] for league in (5, 129, 131, 132)} == {
+        5: "uefa.nations", 129: "arg.2", 131: "arg.3", 132: "arg.4"
+    }
+    assert ESPN_DETAILS_LEAGUES == {5: "uefa.nations", 129: "arg.2",
+                                    131: "arg.3", 132: "arg.4"}
 
 
 def test_espn_in_progress_match_and_verified_score():
@@ -69,3 +76,16 @@ def test_completed_game_and_normalized_names():
     assert normalized_team("París SG") == normalized_team("Paris Saint-Germain")
     assert normalized_team("Inter Miami CF") == normalized_team("Inter Miami")
     assert normalized_team("Barcelona SC") != normalized_team("Barcelona")
+
+
+def test_ascenso_team_matching_without_false_positives():
+    assert normalized_team("Godoy Cruz Antonio Tomba") == normalized_team("Godoy Cruz")
+    assert normalized_team("Deportivo Morón") == "deportivo moron"
+    assert normalized_team("Deportivo Español") == "deportivo espanol"
+    assert normalized_team("Tristán Suárez") == "tristan suarez"
+    assert normalized_team("Deportivo Español") != normalized_team("Estrella del Sur")
+
+
+def test_nations_only_entrypoint_rejects_other_leagues():
+    # Existing callers cannot silently start applying Argentina details to Nations.
+    assert enrich_nations_match(None, {"league_id": 129}, {}, None) is False
