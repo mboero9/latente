@@ -288,6 +288,15 @@ function Updated({ meta }: { meta: Meta | undefined }) {
   );
 }
 
+// Mostrar exclusivamente el minuto confirmado por la fuente, sin extrapolar
+// segundos desde el kickoff (entretiempo, suplementario o pausas).
+function footballMatchTime(m: Match): string {
+  const minute = m.elapsed == null ? null : `${m.elapsed}${m.extra ? "+" + m.extra : ""}′`;
+  if (m.status === "HT") return minute ? `Entretiempo · ${minute}` : "Entretiempo";
+  if (m.status === "P") return "Penales";
+  return minute || labels[m.status] || "En juego";
+}
+
 function MatchRow({
   match: m,
   tz,
@@ -300,27 +309,18 @@ function MatchRow({
   showWatchLink?: boolean;
 }) {
   const live = LIVE.has(m.status) && !m.stale;
-  const minute =
-    m.elapsed == null
-      ? "En juego"
-      : `${m.elapsed}${m.extra ? "+" + m.extra : ""}′`;
+  const inProgress = LIVE.has(m.status);
   return (
     <div class={`match-row ${live ? "is-live" : ""}`} data-scroll-anchor={`fixture-${m.id}`}>
       <div class="match-time">
         {withDate && <span class="match-day">{shortDate(m.kickoff, tz)}</span>}
-        <span class={live ? "live-text" : ""}>
-          {m.stale && LIVE.has(m.status)
-            ? "Último reporte"
-            : live
-            ? (m.score_provider === "ESPN" && m.elapsed !== null
-                ? m.status === "HT" ? "Entretiempo" : m.status === "1H" ? "1.er tiempo" : m.status === "2H" ? "2.º tiempo" : "En juego"
-                : labels[m.status] || minute)
+        <span class={live ? "live-text" : ""}
+          title={inProgress && m.stale ? "Minuto del último dato recibido; actualización demorada" : undefined}>
+          {inProgress ? footballMatchTime(m)
             : m.status === "NS"
               ? hour(m.kickoff, tz)
               : labels[m.status] || m.status}
         </span>
-        {m.score_provider === "ESPN" && live && m.elapsed !== null &&
-          <small class="live-text" title="Minuto de juego">{minute}</small>}
         {live && showWatchLink && <a class="watch-live-link" href={link(`/tv/${m.id}`)} title="Guía por país para ver este partido" aria-label={`Dónde ver ${m.home.name} contra ${m.away.name}`}>📺 Ver</a>}
       </div>
       <a class="team home" href={link(`/team/${m.home.id}`)}>
@@ -698,6 +698,19 @@ function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match |
   const now = Date.now();
   const active = matches.filter(m =>
     hasCurrentLiveScore(m, now) && !isDevelopmentLeague(m.league.name));
+  const byEditorialPriority = (a: Match, b: Match) =>
+    (FOCUS_LEAGUE_RANK.get(a.league_id) ?? FOCUS_LEAGUE_RANK.size) -
+      (FOCUS_LEAGUE_RANK.get(b.league_id) ?? FOCUS_LEAGUE_RANK.size) ||
+    focusPriority(b) - focusPriority(a) ||
+    a.kickoff.localeCompare(b.kickoff) || a.id - b.id;
+  // Un partido realmente en vivo de las ligas/copas principales de Europa y
+  // América debe ganar siempre a un Boca o Argentina programado o ya terminado.
+  // Nunca promover una actualización antigua como transmisión en vivo.
+  const majorLive = active.filter(m =>
+    FOCUS_LEAGUE_RANK.has(m.league_id) &&
+    isFeaturedLeague(m.league_id, m.league.name));
+  if (majorLive.length) return majorLive.sort(byEditorialPriority)[0];
+  if (active.length) return active.sort(byEditorialPriority)[0];
   if (prioritizeArgentina) {
     const boca = matches.find(match => match.id === BANFIELD_BOCA_FIXTURE_ID);
     // A delayed live snapshot may be missing from the global focus feed.
@@ -705,9 +718,7 @@ function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match |
         (LIVE.has(boca.status) || ["NS", "TBD"].includes(boca.status) ||
           (FINAL_FOOTBALL_STATUSES.has(boca.status) &&
             now - Date.parse(boca.updated_at) < 30 * 60_000))) return boca;
-    const argentinaLive = active.find(isArgentinaNationalMatch);
-    if (argentinaLive) return argentinaLive;
-    const today = formatDay(new Date(now));
+     const today = formatDay(new Date(now));
     const argentinaToday = matches.find(m => {
       const kickoff = Date.parse(m.kickoff);
       return isArgentinaNationalMatch(m) && ["NS", "TBD"].includes(m.status) &&
@@ -715,9 +726,7 @@ function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match |
     });
     if (argentinaToday) return argentinaToday;
   }
-  const miamiLive = active.find(isInterMiamiMatch);
-  if (miamiLive && !active.some(match => FOCUS_LEAGUE_RANK.has(match.league_id))) return miamiLive;
-  const selection = active.length ? active : matches.filter(m =>
+  const selection = matches.filter(m =>
     !isDevelopmentLeague(m.league.name) &&
     ["NS", "TBD"].includes(m.status) &&
     Number.isFinite(new Date(m.kickoff).getTime()) &&
@@ -726,12 +735,7 @@ function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match |
     new Date(m.kickoff).getTime() <= now + 36 * 3600000 &&
     focusPriority(m) >= 900
   );
-  return selection.sort((a,b) =>
-    (FOCUS_LEAGUE_RANK.get(a.league_id) ?? FOCUS_LEAGUE_RANK.size) -
-      (FOCUS_LEAGUE_RANK.get(b.league_id) ?? FOCUS_LEAGUE_RANK.size) ||
-    focusPriority(b) - focusPriority(a) ||
-    a.kickoff.localeCompare(b.kickoff) || a.id - b.id
-  )[0];
+  return selection.sort(byEditorialPriority)[0];
 }
 
 function Focus({ match: m, tz, incidents, espn = false }: {
@@ -749,7 +753,7 @@ function Focus({ match: m, tz, incidents, espn = false }: {
     <article class="focus-card" data-live={active ? "true" : "false"} aria-label={`En foco: ${m.home.name} contra ${m.away.name}`}>
       <div class="focus-label">
         <span>EN FOCO</span>
-        <span class="live-pill">{active ? "En juego" : finished ? "Finalizado" : delayedLive ? "Último marcador" : pendingUpdate ? "Datos pendientes" : "Próximamente"}</span>
+        <span class="live-pill" title={delayedLive ? "Minuto del último dato recibido; actualización demorada" : undefined}>{active ? "En juego" : finished ? "Finalizado" : delayedLive ? footballMatchTime(m) : pendingUpdate ? "Datos pendientes" : "Próximamente"}</span>
       </div>
       <a class="focus-competition" href={link(`/league/${m.league.id}`)}>
         <LeagueLogo league={m.league} />
@@ -779,13 +783,12 @@ function Focus({ match: m, tz, incidents, espn = false }: {
       {shootout && <p class="focus-penalties">Tanda de penales · {shootout.home}–{shootout.away}</p>}
       {active && <LiveIncidentStrip match={m} snapshot={incidents} compact />}
       <div class="focus-footer">
-        <span>{active ? ((espn || m.score_provider === "ESPN") && m.elapsed !== null
-          ? `${m.elapsed}${m.extra ? "+" + m.extra : ""}′`
-          : labels[m.status] || `${m.elapsed ?? "—"} minutos`)
+        <span title={delayedLive ? "Actualización demorada; minuto del último dato recibido" : undefined}>
+          {active || delayedLive ? footballMatchTime(m)
           : finished ? "Resultado final"
-          : delayedLive ? `Actualizado a las ${hour(m.updated_at, tz)} · aguardando actualización`
           : pendingUpdate ? `Inicio previsto ${hour(m.kickoff, tz)} · aguardando actualización`
-          : `Comienza ${shortDate(m.kickoff, tz)} · ${hour(m.kickoff, tz)}`}</span>
+          : `Comienza ${shortDate(m.kickoff, tz)} · ${hour(m.kickoff, tz)}`}
+        </span>
         {telefe ? <a href={link(`/tv/${m.id}`)}>
           <img class="focus-channel-logo" src={telefe.logoSrc} width="24" height="24" alt={telefe.name} />
           Dónde verlo <span aria-hidden="true">↗</span>
