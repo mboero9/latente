@@ -85,8 +85,58 @@ def mma_calendar(body, now):
     return sorted(unique.values(), key=lambda item: item["date"])[:6]
 
 
+def imported_mma_fights(now):
+    """Verified API-MMA schedule, cached by the worker in PostgreSQL."""
+    from datetime import timedelta
+    from sqlalchemy import select
+    from .db import session_scope
+    from .models import SportSnapshot
+    start = now.date().isoformat()
+    until = (now + timedelta(days=28)).date().isoformat()
+    with session_scope() as db:
+        batches = list(db.scalars(select(SportSnapshot.data).where(
+            SportSnapshot.sport == "mma",
+            SportSnapshot.dataset == "games",
+            SportSnapshot.ref >= start,
+            SportSnapshot.ref <= until,
+        ).order_by(SportSnapshot.ref).limit(29)))
+    output, seen = [], set()
+    for batch in batches:
+        for fight in batch or []:
+            if not isinstance(fight, dict):
+                continue
+            first, second, stamp = fight.get("home"), fight.get("away"), fight.get("date")
+            if not first or not second or not stamp:
+                continue
+            try:
+                when = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+            except (ValueError, TypeError):
+                continue
+            if when.tzinfo is None or when < now or when > now + timedelta(days=28):
+                continue
+            state = str(fight.get("status") or "").upper()
+            ident = fight.get("id")
+            if state in ("FT", "CANC", "PST") or ident in seen:
+                continue
+            seen.add(ident)
+            output.append({
+                "title": f"{first} vs. {second}"[:140],
+                "date": when.isoformat(), "location": None,
+                "weight": fight.get("category"), "status": state or "Programada",
+                "source": "API-MMA",
+            })
+    return sorted(output, key=lambda row: row["date"])[:12]
+
+
 def upcoming_mma(now, fetch=None):
     global _cache
+    if fetch is None:
+        try:
+            verified = imported_mma_fights(now)
+            if verified:
+                return verified
+        except (ImportError, RuntimeError, ValueError, TypeError):
+            pass
     with _lock:
         tick = time.monotonic()
         if tick < _cache["expires"]:
@@ -135,7 +185,7 @@ def overview(discipline, weight="heavyweight", now=None, fetch=None):
         "upcoming": fights,
         "schedule_source": "https://www.ufc.com/events" if discipline == "mma"
                            else "https://wbcboxing.com/en/events/",
-        "schedule_note": ("Agenda de UFC desde ESPN; puede haber cambios o cobertura parcial."
+        "schedule_note": ("Agenda importada de API-MMA; cobertura según el proveedor." if fights and fights[0].get("source") == "API-MMA" else "Agenda de UFC desde ESPN; puede haber cambios o cobertura parcial."
                           if discipline == "mma" else
                           "Peleas anunciadas en el calendario WBC; verificar actualizaciones oficiales."),
         "statistics": {"ranked_fighters": len(fighters), "upcoming_events": len(fights)},
