@@ -13,7 +13,7 @@ export function MobileHomeShortcuts() {
       <span class="mobile-athlete-mark messi-10" aria-hidden="true">
         {!photoFailed?<img src="/images/players/lionel-messi.webp" width="42" height="42" alt="" onError={()=>setPhotoFailed(true)}/>:"10"}
       </span>
-      <span><strong>Messi</strong><small>Cristiano · Diego · Pelé</small></span><span aria-hidden="true">↗</span>
+      <span><strong>Messi</strong><small>Status - Records</small></span><span aria-hidden="true">↗</span>
     </a>
   </nav>;
 }
