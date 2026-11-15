@@ -820,13 +820,33 @@ def periodic_side_jobs():
             if settings.all_leagues:
                 ensure_job(db, "day:0", "day", {"offset": 0})
                 today_job = db.get(SyncJob, "day:0")
-                if (today_job and not today_job.failures and
+                usage = db.get(ApiUsage, now.date())
+                # The old Free quota returned provider 'errors.requests', not
+                # always an HTTP 429. Its exponential retry count can strand
+                # today's full feed after upgrading to Pro. Re-enable only
+                # this exact quota error when a later successful authenticated
+                # call reported remaining requests. Other failures keep backoff.
+                verified_quota = bool(usage and
+                    usage.provider_remaining is not None and
+                    usage.provider_remaining > 0 and
+                    usage.requests < settings.daily_budget and
+                    (not usage.blocked_until or aware(usage.blocked_until) <= now))
+                old_quota_error = bool(today_job and today_job.message and
+                    today_job.message.startswith((
+                        "API rechazó la consulta: requests",
+                        "Cuota diaria agotada",
+                        "Sincronización secundaria pospuesta",
+                    )))
+                eligible = bool(today_job and
                     (not today_job.last_success or
                      aware(today_job.last_success) <= now-timedelta(minutes=15)) and
-                    (not today_job.message or
-                     today_job.message.startswith(("Cuota diaria agotada",
-                                                  "Sincronización secundaria pospuesta")) or
-                     aware(today_job.next_run) <= now)):
+                    (not today_job.failures or (old_quota_error and verified_quota)) and
+                    (not today_job.message or old_quota_error or
+                     aware(today_job.next_run) <= now))
+                if eligible:
+                    if today_job.failures and old_quota_error and verified_quota:
+                        log.info("matchday_quota_backoff_recovered")
+                        today_job.failures = 0
                     today_job.next_run = now
                     today_job.message = "Partidos del día: recuperación prioritaria"
             queued=prioritize_recent_argentina_standings(db,now)
