@@ -16,13 +16,30 @@
 @media(max-width:360px){.mobile-athlete-link{gap:6px;padding:8px 6px}.mobile-athlete-mark{width:34px;height:38px}.mobile-athlete-link small{font-size:.53rem}.mobile-athlete-link>span:last-child{display:none}}
 
 @media (max-width: 650px) {
-  .mobile-athlete-link.mobile-messi {
+  .mobile-athlete-link {
     background: linear-gradient(155deg, #fff 8%, #f5fbff 58%, #e6f4fb);
     border-color: #c3dce9;
     border-bottom-color: #accddd;
     box-shadow: inset 0 1px #fff, 0 3px 0 #c0dbe9, 0 6px 10px -6px #1b547a66;
     color: var(--text);
     text-decoration: none;
+  }
+  .mobile-colapinto .colapinto-43 {
+    box-shadow: inset 0 1px #ffffff35, inset 0 -7px 10px #041d2b38, 0 2px 4px #0b35513b;
+  }
+  .mobile-colapinto .colapinto-stats {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .colapinto-stats img {
+    flex: none;
+    width: 30px;
+    height: 11px;
+    padding: 2px 3px;
+    border-radius: 3px;
+    background: #fff;
+    object-fit: contain;
   }
   .mobile-messi .messi-10 {
     position: relative;
@@ -44,16 +61,16 @@
     min-height: 0;
     display: block;
   }
-  .mobile-messi strong {
+  .mobile-athlete-link strong {
     font-size: .86rem;
     line-height: 1.2;
   }
-  .mobile-messi small {
+  .mobile-athlete-link small {
     margin-top: 3px;
     font-weight: 650;
     line-height: 1.22;
   }
-  .mobile-messi > span:last-child {
+  .mobile-athlete-link > span:last-child {
     flex: 0 0 16px;
     line-height: 16px;
     border-radius: 5px;
@@ -61,17 +78,17 @@
     text-align: center;
     font-size: .65rem;
   }
-  .mobile-athlete-link.mobile-messi:active {
+  .mobile-athlete-link:active {
     transform: translateY(2px);
     box-shadow: inset 0 1px #fff, 0 1px 0 #c0dbe9;
   }
-  :root[data-theme="dark"] .mobile-athlete-link.mobile-messi {
+  :root[data-theme="dark"] .mobile-athlete-link {
     background: linear-gradient(155deg, #203e56, #14283a 70%);
     border-color: #345a72;
     border-bottom-color: #142b3d;
     box-shadow: inset 0 1px #ffffff1a, 0 3px 0 #0c1c29, 0 6px 10px -6px #000a;
   }
-  :root[data-theme="dark"] .mobile-messi > span:last-child {
+  :root[data-theme="dark"] .mobile-athlete-link > span:last-child {
     background: #284860;
   }
 }

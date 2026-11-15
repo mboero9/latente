@@ -7,7 +7,7 @@ export function MobileHomeShortcuts() {
   return <nav class="mobile-home-shortcuts" aria-label="Estadísticas de Colapinto y Messi">
     <a class="mobile-athlete-link mobile-colapinto" href="#/sport/f1/estadisticas">
       <span class="mobile-athlete-mark colapinto-43" aria-hidden="true">43<span>FC</span></span>
-      <span><strong>Colapinto</strong><small>Comparación F1</small></span><span aria-hidden="true">↗</span>
+      <span><strong>Colapinto</strong><small class="colapinto-stats"><img src="/sports/formula-one-logo.svg" alt="Fórmula 1" width="24" height="6" />Stats</small></span><span aria-hidden="true">↗</span>
     </a>
     <a class="mobile-athlete-link mobile-messi" href="#/legends">
       <span class="mobile-athlete-mark messi-10" aria-hidden="true">
