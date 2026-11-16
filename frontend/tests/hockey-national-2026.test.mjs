@@ -18,3 +18,14 @@ test("Hockey sobre césped independiente del hockey sobre hielo", () => {
   assert.match(hockey,/Noticias/);
   assert.match(hockey,/no son en vivo/);
 });
+
+test("escudos de torneo y equipos reales, fallback ante imágenes ausentes", () => {
+  assert.match(hockey,/HockeyIdentity/);
+  assert.match(hockey,/HockeyTeam name=\{row.team\}/);
+  assert.match(hockey,/HockeyTeam name=\{match.home\}/);
+  assert.match(hockey,/HockeyTeam name=\{match.away\}/);
+  assert.match(hockey,/HockeyTeam name=\{team\}/);
+  assert.match(hockey,/onError=\{\(\)=>setFailed\(true\)\}/);
+  assert.match(hockey,/CAH_HOCKEY_CREST/);
+  assert.doesNotMatch(hockey,/api-sports.io\/hockey\/teams/);
+});

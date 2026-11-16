@@ -43,6 +43,12 @@ export function SportNavLogo({slug,fallback}:{slug:string;fallback:string}) {
   const [failed,setFailed]=useState(false);
   const [mlsBackup,setMlsBackup]=useState(false);
   const [externalBackup,setExternalBackup]=useState(false);
+  // CAH: emblema institucional de hockey sobre césped, no el de NHL.
+  if(slug==="hockey")return failed
+    ? <span class="sport-nav-pictogram" aria-hidden="true">{fallback}</span>
+    : <img class="sport-nav-logo sport-nav-logo--hockey" src="https://media.giphy.com/avatars/argfieldhockey/Nwkbm0bsBVqg.png"
+        alt="Escudo CAH" title="Confederación Argentina de Hockey" width="25" height="25"
+        loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>;
   // Clear rugby-ball silhouette designed for Latente; locally served, no external CDN.
   if(slug==="rugby")return <img class="sport-nav-logo sport-nav-logo--rugby" src="/sports/rugby-ball-latente.svg" alt="Pelota de rugby" width="28" height="24" loading="lazy" decoding="async"/>;
   // The locally bundled, transparent WBC editorial badge never depends on a CDN.

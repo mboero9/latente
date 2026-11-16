@@ -5,6 +5,32 @@ import "./hockey-field.css";
  * API-Hockey de API-Sports cubre hockey sobre hielo: no mezclar esos datos con CAH.
  * Etapa de grupos: Sinté/CAH. Clasificación final: nota oficial CAH del 19/10/2026.
  */
+/** Logos institucionales contrastados con la identidad del club.
+ * Cada equipo sin imagen contrastada conserva monograma neutro, no un escudo inventado.
+ * La federación CAH identifica ambas competiciones organizadas por ella.
+ */
+export const CAH_HOCKEY_CREST = "https://media.giphy.com/avatars/argfieldhockey/Nwkbm0bsBVqg.png";
+const VERIFIED_TEAM_CRESTS: Record<string,string> = {
+  "Buenos Aires": "https://static.wixstatic.com/media/97ef38_24192eb49ba842d7aafe9aeca596b988~mv2.png/v1/fill/w_600%2Ch_600%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/logo-AHBA.png",
+  "Marista": "https://maristatienda.com/wp-content/uploads/2025/01/cropped-Logo-Maristas.png",
+  "Alemán": "https://clubalemandemendoza.com.ar/multimedia/clubAleman_logoWeb.webp",
+  "Jockey Club Rosario": "https://salidade22.com/wp-content/uploads/2025/03/Jockey-Rosario.png",
+  "Universitario de Córdoba": "https://pbs.twimg.com/profile_images/502990730181091329/bqDfm3AL_400x400.jpeg",
+};
+const crestName = (name:string) => name.replace(/ \(AHBA\)$/,"").trim();
+function HockeyIdentity({name,competition=false}:{name:string;competition?:boolean}) {
+  const [failed,setFailed]=useState(false);
+  const src=competition?CAH_HOCKEY_CREST:VERIFIED_TEAM_CRESTS[crestName(name)];
+  const short=competition?"CAH":name.replace(/\([^)]*\)/g,"").trim().split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join("");
+  return <span class={"field-hockey-identity "+(competition?"field-hockey-identity-tournament":"")} aria-label={src&&!failed?undefined:(competition?"CAH":name)} title={competition?"Confederación Argentina de Hockey":name}>
+    {src&&!failed?<img src={src} alt={competition?"Escudo de la Confederación Argentina de Hockey":`Escudo de ${name}`} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>:
+      <span class="field-hockey-monogram" aria-hidden="true">{short||"🏑"}</span>}
+  </span>;
+}
+function HockeyTeam({name,align}:{name:string;align?:"right"}) {
+  return <span class={"field-hockey-team "+(align==="right"?"field-hockey-team--right":"")}><HockeyIdentity name={name}/><span>{name}</span></span>;
+}
+
 type Branch = "damas" | "caballeros";
 type Tournament = "selecciones" | "superliga";
 type Row = { team: string; pts: number; pj: number; g: number; e: number; p: number; gf: number; gc: number };
@@ -110,7 +136,7 @@ export function HockeyFieldPage() {
   return <section class="field-hockey">
     <div class="view-heading field-hockey-heading">
       <div><span class="eyebrow">LATENTE · HOCKEY SOBRE CÉSPED · ARGENTINA</span>
-        <h1><span aria-hidden="true">🏑</span> Torneos nacionales</h1>
+        <h1><HockeyIdentity name="CAH" competition/> Torneos nacionales</h1>
         <p>Mayores · temporada 2026 · resultados y estadísticas documentadas, sin marcadores inventados.</p>
       </div>
       <a class="field-hockey-official-link" href={CAH_TOURNAMENTS} target="_blank" rel="noopener noreferrer">Torneos oficiales CAH ↗</a>
@@ -122,8 +148,8 @@ export function HockeyFieldPage() {
         <button type="button" class={branch==="caballeros"?"selected":""} aria-pressed={branch==="caballeros"} onClick={()=>{setBranch("caballeros");setShowAll(false);}}>Caballeros</button>
       </div>
       <div class="field-hockey-control" role="group" aria-label="Competencia">
-        <button type="button" class={isSelections?"selected":""} aria-pressed={isSelections} onClick={()=>{setTournament("selecciones");setShowAll(false);}}>Argentino de Selecciones</button>
-        <button type="button" class={!isSelections?"selected":""} aria-pressed={!isSelections} onClick={()=>{setTournament("superliga");setShowAll(false);}}>Súper Liga</button>
+        <button type="button" class={isSelections?"selected":""} aria-pressed={isSelections} onClick={()=>{setTournament("selecciones");setShowAll(false);}}><HockeyIdentity name="CAH" competition/> Argentino de Selecciones</button>
+        <button type="button" class={!isSelections?"selected":""} aria-pressed={!isSelections} onClick={()=>{setTournament("superliga");setShowAll(false);}}><HockeyIdentity name="CAH" competition/> Súper Liga</button>
       </div>
     </div>
 
@@ -131,20 +157,20 @@ export function HockeyFieldPage() {
       <article class="panel"><small>Participantes · fase publicada</small><strong>{edition.table.length}</strong><span>equipos del grupo mostrado</span></article>
       <article class="panel"><small>Partidos · fase publicada</small><strong>{edition.matches.length}/6</strong><span>resultados confirmados</span></article>
       <article class="panel"><small>Goles · fase publicada</small><strong>{goals}</strong><span>sumatoria de goles a favor</span></article>
-      <article class="panel"><small>{winner?"Campeón argentino 2026":"Líder de fase de grupos"}</small><strong class="field-hockey-kpi-name">{winner||edition.table[0].team}</strong><span>{winner?"clasificación final CAH":"no implica campeonato"}</span></article>
+      <article class="panel"><small>{winner?"Campeón argentino 2026":"Líder de fase de grupos"}</small><strong class="field-hockey-kpi-name"><HockeyTeam name={winner||edition.table[0].team}/></strong><span>{winner?"clasificación final CAH":"no implica campeonato"}</span></article>
     </div>
 
     <div class="field-hockey-columns">
       <div class="field-hockey-primary">
         {edition.finalOrder&&<article class="panel field-hockey-panel">
-          <div class="field-hockey-section-top"><div><span class="eyebrow">CAH · DEFINICIÓN DEL TÍTULO</span><h2>Campeonato Argentino 2026</h2></div><span class="field-hockey-tag">FINALIZADO</span></div>
+          <div class="field-hockey-section-top"><div><span class="eyebrow">CAH · DEFINICIÓN DEL TÍTULO</span><h2 class="field-hockey-heading-inline"><HockeyIdentity name="CAH" competition/> Campeonato Argentino 2026</h2></div><span class="field-hockey-tag">FINALIZADO</span></div>
           {edition.finalMatch&&<div class="field-hockey-result field-hockey-final">
             <span class="field-hockey-date">{edition.finalMatch.date}</span>
-            <strong>{edition.finalMatch.home}</strong><b>{edition.finalMatch.score}</b><strong>{edition.finalMatch.away}</strong>
+            <strong><HockeyTeam name={edition.finalMatch.home}/></strong><b>{edition.finalMatch.score}</b><strong><HockeyTeam name={edition.finalMatch.away} align="right"/></strong>
             <small>{edition.finalMatch.stage}</small>
           </div>}
           <h3>Clasificación final nacional</h3>
-          <ol class="field-hockey-final-order">{(showAll?edition.finalOrder:edition.finalOrder.slice(0,8)).map((team,i)=><li key={team}><span class="field-hockey-final-pos">{i+1}</span><span>{team}</span></li>)}</ol>
+          <ol class="field-hockey-final-order">{(showAll?edition.finalOrder:edition.finalOrder.slice(0,8)).map((team,i)=><li key={team}><span class="field-hockey-final-pos">{i+1}</span><HockeyTeam name={team}/></li>)}</ol>
           <button class="field-hockey-more" type="button" onClick={()=>setShowAll(!showAll)}>{showAll?"Ver principales puestos":"Ver los 16 puestos"} ↗</button>
           <p class="field-hockey-footnote">Esta es la <b>clasificación final</b>, distinta de las posiciones de la primera fase.</p>
           <a href={OFFICIAL_FINAL} target="_blank" rel="noopener noreferrer">Fuente: informe oficial CAH · 19/10/2026 ↗</a>
@@ -154,7 +180,7 @@ export function HockeyFieldPage() {
           <div class="field-hockey-table-scroll">
             <table class="field-hockey-table">
               <thead><tr><th scope="col">#</th><th scope="col">Equipo</th><th scope="col">Pts</th><th scope="col">PJ</th><th scope="col">G</th><th scope="col">E</th><th scope="col">P</th><th scope="col">GF</th><th scope="col">GC</th><th scope="col">DG</th></tr></thead>
-              <tbody>{edition.table.map((row,i)=><tr key={row.team}><td>{i+1}</td><th scope="row">{row.team}</th><td><b>{row.pts}</b></td><td>{row.pj}</td><td>{row.g}</td><td>{row.e}</td><td>{row.p}</td><td>{row.gf}</td><td>{row.gc}</td><td>{row.gf-row.gc>0?"+":""}{row.gf-row.gc}</td></tr>)}</tbody>
+              <tbody>{edition.table.map((row,i)=><tr key={row.team}><td>{i+1}</td><th scope="row"><HockeyTeam name={row.team}/></th><td><b>{row.pts}</b></td><td>{row.pj}</td><td>{row.g}</td><td>{row.e}</td><td>{row.p}</td><td>{row.gf}</td><td>{row.gc}</td><td>{row.gf-row.gc>0?"+":""}{row.gf-row.gc}</td></tr>)}</tbody>
             </table>
           </div>
           <p class="field-hockey-footnote">Tabla de primera fase. No representa las posiciones definitivas tras playoffs o finales.</p>
@@ -162,7 +188,7 @@ export function HockeyFieldPage() {
         </article>
         <article class="panel field-hockey-panel">
           <div class="field-hockey-section-top"><div><span class="eyebrow">FIXTURE / RESULTADOS</span><h2>Últimos partidos</h2></div><span class="field-hockey-tag">2026</span></div>
-          <div class="field-hockey-results">{edition.matches.map((match,i)=><div class="field-hockey-result" key={i}><span class="field-hockey-date">{match.date}</span><strong>{match.home}</strong><b>{match.score}</b><strong>{match.away}</strong></div>)}</div>
+          <div class="field-hockey-results">{edition.matches.map((match,i)=><div class="field-hockey-result" key={i}><span class="field-hockey-date">{match.date}</span><strong><HockeyTeam name={match.home}/></strong><b>{match.score}</b><strong><HockeyTeam name={match.away} align="right"/></strong></div>)}</div>
           <p class="field-hockey-footnote">Resultados del grupo mostrado; el calendario completo y las llaves de eliminación están en la fuente.</p>
         </article>
       </div>
@@ -188,6 +214,6 @@ export function HockeyFieldPage() {
         </article>
       </aside>
     </div>
-    <p class="field-hockey-disclaimer">Corte editorial: 16/11/2026. Los marcadores no son en vivo. Sinté es un visualizador independiente de datos publicados por la CAH; Latente no presenta esta instantánea como una conexión API en tiempo real. La API-Hockey de API-Sports corresponde a hockey sobre hielo (NHL y otras ligas), que se mantiene separado en Latente.</p>
+    <p class="field-hockey-disclaimer">Los escudos son identificaciones institucionales editoriales; cuando no hay imagen verificada se muestran iniciales neutras. Corte editorial: 16/11/2026. Los marcadores no son en vivo. Sinté es un visualizador independiente de datos publicados por la CAH; Latente no presenta esta instantánea como una conexión API en tiempo real. La API-Hockey de API-Sports corresponde a hockey sobre hielo (NHL y otras ligas), que se mantiene separado en Latente.</p>
   </section>;
 }

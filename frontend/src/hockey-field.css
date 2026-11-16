@@ -48,3 +48,23 @@
 .field-hockey-side>.panel>a{display:block;margin:.7rem 0 0}
 @media(max-width:980px){.field-hockey-columns{grid-template-columns:minmax(0,1fr)}.field-hockey-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.field-hockey{gap:.8rem}.field-hockey-heading h1{font-size:1.5rem}.field-hockey-panel{padding:.85rem}.field-hockey-result{grid-template-columns:52px minmax(0,1fr) 45px minmax(0,1fr);gap:.3rem;font-size:.75rem}.field-hockey-final-order{grid-template-columns:1fr}.field-hockey-kpis>.panel{padding:.7rem}.field-hockey-control button{padding:.5rem .6rem;font-size:.82rem}}
+
+/* Escudos reales con fallback neutro, legibles en tablas compactas y celulares. */
+.field-hockey-identity{width:29px;height:29px;flex:0 0 29px;display:inline-flex;align-items:center;justify-content:center;padding:2px;border:1px solid var(--line);border-radius:9px;background:#fff;box-shadow:0 2px 5px #00000015;vertical-align:middle;overflow:hidden}
+.field-hockey-identity img{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+.field-hockey-identity-tournament{width:35px;height:35px;flex-basis:35px;padding:3px;border-radius:11px}
+.field-hockey-monogram{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:var(--soft);color:var(--green);border-radius:6px;font-size:10px;letter-spacing:.02em;font-weight:900;white-space:nowrap}
+.field-hockey-team{display:inline-flex;align-items:center;gap:.43rem;min-width:0;text-align:left}
+.field-hockey-team>span:last-child{min-width:0;overflow-wrap:anywhere}
+.field-hockey-team--right{justify-content:flex-end;text-align:right;flex-direction:row-reverse}
+.field-hockey-team--right .field-hockey-identity{margin-left:.12rem}
+.field-hockey-heading-inline{display:flex;align-items:center;gap:.55rem}
+.field-hockey-heading .field-hockey-identity{width:45px;height:45px;flex-basis:45px}
+.field-hockey-controls .field-hockey-control button{display:inline-flex;align-items:center;gap:.48rem}
+.field-hockey-controls .field-hockey-identity{width:25px;height:25px;flex-basis:25px}
+.field-hockey-kpi-name .field-hockey-team{font-weight:750}
+.field-hockey-table th[scope="row"]{font-size:.82rem;font-weight:650}
+.field-hockey-final-order .field-hockey-identity{width:25px;height:25px;flex-basis:25px}
+.field-hockey-result>strong{min-width:0}
+.field-hockey-result>strong:last-child{text-align:right}
+@media(max-width:520px){.field-hockey-result .field-hockey-identity{width:21px;height:21px;flex-basis:21px;border-radius:6px}.field-hockey-result .field-hockey-team{gap:.26rem}.field-hockey-controls .field-hockey-identity{width:21px;height:21px;flex-basis:21px}.field-hockey-kpis .field-hockey-identity{width:24px;height:24px;flex-basis:24px}}
