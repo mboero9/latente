@@ -1,7 +1,7 @@
 import {useEffect,useState} from "preact/hooks";
 import "./latente-news.css";
 
-type Article = {kind:string;sport:string;id:string;title:string;source:string;source_url:string;published_at?:string;date?:string;image?:string;source_image?:string;thumb_image?:string;verified?:boolean};
+type Article = {kind:string;sport:string;id:string;title:string;source:string;source_url:string;published_at?:string;date?:string;image?:string;source_image?:string;thumb_image?:string;summary?:string;verified?:boolean};
 type Feed = {date_arg?:string;items?:Article[]};
 const names:Record<string,string>={futbol:"Fútbol",nba:"NBA",rugby:"Rugby",tenis:"Tenis",nfl:"NFL",nhl:"NHL",f1:"Fórmula 1",mlb:"MLB",wnba:"WNBA",basketball:"Básquet",cricket:"Cricket",golf:"Golf",boxing:"Boxeo",mma:"MMA · UFC",motogp:"MotoGP",hockey:"Hockey césped",handball:"Handball",volleyball:"Vóley",badminton:"Bádminton",poker:"Póker",afl:"Fútbol australiano"};
 const emojis:Record<string,string>={futbol:"⚽",nba:"🏀",rugby:"🏉",tenis:"🎾",nfl:"🏈",nhl:"🏒",f1:"🏎️",mlb:"⚾",wnba:"🏀",basketball:"🏀",cricket:"🏏",golf:"⛳",boxing:"🥊",mma:"🥋",motogp:"🏍️",hockey:"🏑",handball:"🤾",volleyball:"🏐",badminton:"🏸",poker:"♠",afl:"🏉"};
@@ -41,7 +41,9 @@ function NewsCard({article,first}:{article:Article;first:boolean}){
    <div class="latente-news-copy">
      {broken&&<span class="latente-news-text-category">{emojis[article.sport]||"📰"} {names[article.sport]||article.sport}</span>}
      <small>{labelDate(article.published_at||article.date)} · {article.source}</small>
-     <h3>{article.title}</h3><span>Leer noticia ↗</span>
+     <h3>{article.title}</h3>
+     {article.summary&&<p class="latente-news-summary">{article.summary}</p>}
+     <span>Leer noticia ↗</span>
    </div>
  </a>;
 }
@@ -70,7 +72,8 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
  const pool=(data?.items||[]).concat(scope==="hockey"?hockeyArchive:[])
    .filter(a=>a.kind==="noticias"&&a.verified===true&&a.title&&a.source&&/^https:\/\/[^/\s]+\//.test(a.source_url));
  const ordered=[...new Map(pool.map(a=>[a.source_url,a])).values()]
-   .sort((a,b)=>(b.published_at||b.date||"").localeCompare(a.published_at||a.date||""));
+   .sort((a,b)=>(b.published_at||b.date||"").localeCompare(a.published_at||a.date||"")||
+     Number(Boolean(b.thumb_image))-Number(Boolean(a.thumb_image)));
  const categoryItems=scope==="all"&&category!=="all"?ordered.filter(a=>matchSport(a,category)):ordered;
  const exact=scope==="all"?categoryItems:categoryItems.filter(a=>matchSport(a,scope));
  // Never label unrelated headlines as sport-specific. If this edition lacks
@@ -80,7 +83,7 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
  const spread=scope==="all"&&category==="all"
    ?[...new Map(exact.map(a=>[a.sport,a])).values(),...exact].filter((a,i,all)=>all.findIndex(x=>x.source_url===a.source_url)===i)
    :exact;
- const count=vertical?5:compact?6:4;
+ const count=vertical?3:compact?6:3;
  const cards=spread.length?spread:related;
  const visible=more?cards:cards.slice(0,count);
  const categories=[...new Set(ordered.map(x=>x.sport))];
@@ -97,6 +100,7 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
      {categories.map(id=><button type="button" key={id} class={category===id?"active":""} aria-pressed={category===id} onClick={()=>{setCategory(id);setMore(false);}}>{emojis[id]||"✦"} {names[id]||id}</button>)}</nav>}
    {data?.date_arg&&<small class="latente-news-edition">{old?"Archivo":"Edición"}: {labelDate(data.date_arg)} · No son noticias en vivo</small>}
    {fallback&&<p class="latente-news-fallback-label">Aún sin titulares de {names[scope]||scope} en esta edición. Otras noticias deportivas:</p>}
+   {scope!=="all"&&exact.length>0&&exact.length<3&&<p class="latente-news-coverage-note">{exact.length} de 3 noticias de esta actividad confirmadas · en actualización</p>}
    {visible.length?<div class="latente-news-grid">{visible.map((a,i)=><NewsCard key={a.id} article={a} first={i===0}/>)}</div>:
      <div class="latente-news-no-data"><span aria-hidden="true">{emojis[scope]||"📰"}</span><div><strong>{loading?"Consultando última edición…":"No hay titulares confirmados en la edición disponible."}</strong><p>Volvé a consultar cuando se publique una nueva edición.</p></div>
        <a href={sources[scope]||"/social/hora/"} target="_blank" rel="noopener noreferrer">Fuente oficial ↗</a></div>}

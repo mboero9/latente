@@ -23,7 +23,8 @@ function renderSection(target,items,type){
       const body=element("div","content");
       body.append(element("span","sport","# "+(LABEL[sport]||sport)+" | "+(type==="noticias"?"NOTICIAS":"PARTIDOS")));
       body.append(element("h3","",c.title));
-      body.append(element("p","detail",c.detail+" | "+c.competition));
+      if(type==="noticias"&&c.summary)body.append(element("p","detail",c.summary));
+      else body.append(element("p","detail",c.detail+" | "+c.competition));
       body.append(element("p","small","Fuente: "+c.source+" | "+c.date));
       const controls=element("div","actions");
       if(type!=="noticias"&&c.image){const view=element("a","","Ver imagen");view.href=c.image;view.target="_blank";view.rel="noopener";controls.append(view);}

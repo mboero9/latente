@@ -121,3 +121,14 @@ border-radius:9px;border:1px solid var(--line);background:var(--soft)}
 /* Small publisher-photo thumbnails with consistent 16:9 crop, no fake imagery. */
 .latente-news-photo,.latente-news--vertical .latente-news-photo{height:auto;aspect-ratio:16/9}
 .latente-news-photo>img,.latente-news--vertical .latente-news-photo>img{height:100%;aspect-ratio:16/9;object-fit:cover;object-position:center}
+
+/* Source-backed short summaries within each 3D card, 3 editorial items per sport. */
+.latente-news-summary{font-size:.77rem;line-height:1.46;color:var(--muted);margin:0;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;
+  overflow:hidden;overflow-wrap:anywhere}
+.latente-news-coverage-note{font-size:.7rem;line-height:1.4;color:var(--muted);
+  margin:.3rem 0 .7rem}
+.latente-news--vertical .latente-news-summary{font-size:.79rem;line-height:1.5}
+.latente-news--vertical .latente-news-grid{grid-template-columns:minmax(0,1fr)}
+.latente-news--vertical .latente-news-card{box-shadow:0 4px 0 #092b4260,0 14px 20px #03172b24}
+@media(max-width:580px){.latente-news--vertical .latente-news-grid{grid-template-columns:minmax(0,1fr)}}
