@@ -297,6 +297,18 @@
     },
     {
       "kind": "noticias",
+      "sport": "hockey",
+      "id": "curated-hockey-20261113",
+      "title": "La FIH prepara una nueva etapa de la Pro League con participación argentina",
+      "detail": "Noticia de la federación internacional publicada el 13 de noviembre.",
+      "competition": "HOCKEY CÉSPED",
+      "source": "FIH",
+      "source_url": "https://www.fih.hockey/News",
+      "date": "2026-11-13",
+      "verified": true
+    },
+    {
+      "kind": "noticias",
       "sport": "handball",
       "id": "curated-handball-20261115",
       "title": "Argentina y Brasil reparten los títulos sudamericanos juveniles de handball",
