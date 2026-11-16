@@ -45,7 +45,8 @@ SOURCE_RSS: dict[str, tuple[tuple[str, str, bool], ...]] = {
         ("https://www.skysports.com/rss/12118", "Sky Sports", False), ATHLETIC),
     "nhl": (("https://thehockeynews.com/rss/THNHOME/full/", "The Hockey News", False),
         ("https://www.espn.com/espn/rss/nhl/news", "ESPN", False), ATHLETIC),
-    "f1": (OLE, ("https://feeds.bbci.co.uk/sport/formula1/rss.xml", "BBC Sport", False),
+    "f1": (("https://es.motorsport.com/rss/f1/news/", "Motorsport.com ES", False),
+        OLE, ("https://feeds.bbci.co.uk/sport/formula1/rss.xml", "BBC Sport", False),
         ("https://www.theguardian.com/sport/formulaone/rss", "The Guardian", False),
         ("https://www.skysports.com/rss/12433", "Sky Sports", False)),
     "mlb": (("https://www.espn.com/espn/rss/mlb/news", "ESPN", False),
@@ -63,9 +64,11 @@ SOURCE_RSS: dict[str, tuple[tuple[str, str, bool], ...]] = {
         ("https://www.skysports.com/rss/12183", "Sky Sports", False)),
     "mma": (("https://feeds.bbci.co.uk/sport/mixed-martial-arts/rss.xml", "BBC Sport", False),
         ("https://www.mmafighting.com/rss/current", "MMA Fighting", False), ATHLETIC),
-    "motogp": (("https://www.autosport.com/rss/feed/all", "Autosport", True), OLE),
+    "motogp": (("https://es.motorsport.com/rss/motogp/news/", "Motorsport.com ES", False),
+        ("https://www.autosport.com/rss/motogp/news/", "Autosport", False), OLE),
     "hockey": (OLE,), "handball": (OLE,), "volleyball": (OLE,),
-    "badminton": (OLE,), "poker": (OLE,),
+    "badminton": (OLE,),
+    "poker": (("https://www.pokernews.com/rss.php?subset=q1ZKVLJS0lLSUSpRsjLQUSotBnKLiouVagE=", "PokerNews", False), OLE),
     "afl": (("https://www.afl.com.au/rss", "AFL", False),),
 }
 
@@ -149,7 +152,7 @@ def _read_feed(sport: str, source: tuple[str, str, bool]) -> list[dict]:
                 "source": publisher, "source_url": address,
                 "date": published.astimezone(ARG_TZ).date().isoformat(),
                 "published_at": published.isoformat(), "verified": True,
-                "language": "es" if publisher == "Olé" else "en",
+                "language": "es" if publisher in ("Olé", "Motorsport.com ES") else "en",
             })
             if len(result) >= 12:
                 break
