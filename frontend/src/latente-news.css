@@ -192,14 +192,14 @@ border-radius:9px;border:1px solid var(--line);background:var(--soft)}
 }
 .latente-news .latente-news-brand .latente-news-logo{
   position:absolute;left:0;top:50%;transform:translateY(-50%);
-  display:block;width:min(21%, 94px);height:auto;max-height:none;
+  display:block;width:min(18%, 92px);height:auto;max-height:none;
   min-width:0;margin:0;padding:0;object-fit:contain;
   flex:none;
 }
 .latente-news .latente-news-brand .latente-news-wordmark{
   position:absolute;left:50%;top:50%;transform:translate(-50%, -50%);
-  display:block;width:80px;height:auto;max-height:20px;
-  max-width:min(40%, 80px);min-width:0;margin:0;padding:0;
+  display:block;width:120px;height:25px;max-height:25px;
+  max-width:min(120px, 55%);min-width:0;margin:0;padding:0;
   object-fit:contain;image-rendering:auto;
   flex:none;filter:none;
 }
