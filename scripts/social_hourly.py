@@ -34,7 +34,13 @@ TZ = ZoneInfo("America/Argentina/Buenos_Aires")
 BASE = "https://latente.cfd"
 ORDER = ("futbol", "nba", "rugby", "tenis", "nfl", "nhl")
 SPORT_LABEL = {"futbol": "FÚTBOL", "nba": "NBA", "rugby": "RUGBY",
-               "tenis": "TENIS", "nfl": "NFL", "nhl": "NHL"}
+               "tenis": "TENIS", "nfl": "NFL", "nhl": "NHL",
+               "f1": "FÓRMULA 1", "mlb": "MLB", "wnba": "WNBA",
+               "basketball": "BÁSQUET", "golf": "GOLF", "cricket": "CRICKET",
+               "boxing": "BOXEO", "mma": "MMA", "motogp": "MOTOGP"}
+# RSS solamente; el cron NO agrega nuevas consultas a API-Sports.
+NEWS_ONLY_ORDER = ("f1", "mlb", "wnba", "basketball", "golf", "cricket", "boxing", "mma", "motogp")
+NEWS_ORDER = ORDER + NEWS_ONLY_ORDER
 SOURCE_FEEDS = {
     "futbol": ("https://feeds.bbci.co.uk/sport/football/rss.xml",
                "https://www.espn.com/espn/rss/soccer/news"),
@@ -48,6 +54,15 @@ SOURCE_FEEDS = {
             "https://www.espn.com/espn/rss/nfl/news"),
     "nhl": ("https://thehockeynews.com/rss/THNHOME/full/",
             "https://www.espn.com/espn/rss/nhl/news"),
+    "f1": ("https://feeds.bbci.co.uk/sport/formula1/rss.xml",),
+    "mlb": ("https://www.espn.com/espn/rss/mlb/news",),
+    "wnba": ("https://www.espn.com/espn/rss/wnba/news",),
+    "basketball": ("https://feeds.bbci.co.uk/sport/basketball/rss.xml",),
+    "golf": ("https://feeds.bbci.co.uk/sport/golf/rss.xml",),
+    "cricket": ("https://feeds.bbci.co.uk/sport/cricket/rss.xml",),
+    "boxing": ("https://feeds.bbci.co.uk/sport/boxing/rss.xml",),
+    "mma": ("https://feeds.bbci.co.uk/sport/mixed-martial-arts/rss.xml",),
+    "motogp": ("https://feeds.bbci.co.uk/sport/motorsport/rss.xml",),
 }
 TRUSTED_NEWS_HOSTS = {"www.bbc.co.uk", "www.bbc.com", "www.espn.com",
                       "www.espn.co.uk", "www.espn.in", "feeds.bbci.co.uk",
@@ -229,6 +244,9 @@ def rss_items(sport: str, now: datetime) -> list:
                 raw = item.findtext("pubDate")
                 if not title or not url or not raw:
                     continue
+                # Motorsport mezcla disciplinas; evitar titulares de F1 dentro de MotoGP.
+                if sport == "motogp" and not re.search(r"\b(motogp|moto gp|marquez|bagnaia|acosta)\b", title, re.I):
+                    continue
                 host = (urlparse(url).hostname or "").lower()
                 if urlparse(url).scheme != "https" or host not in TRUSTED_NEWS_HOSTS:
                     continue
@@ -345,10 +363,10 @@ def main() -> None:
     previous = load_json(STATE, {"schema_version": 1, "fingerprints": {}, "cards": {}})
     seen = previous.get("fingerprints") or {}
     cards = previous.get("cards") or {}
-    all_items = {"noticias": {s: [] for s in ORDER}, "partidos": {s: [] for s in ORDER}}
+    all_items = {"noticias": {s: [] for s in NEWS_ORDER}, "partidos": {s: [] for s in ORDER}}
     errors = []
     successful = 0
-    for sport in ORDER:
+    for sport in NEWS_ORDER:
         try:
             articles = rss_items(sport, now)
             successful += 1  # A readable feed with no recent items is allowed.
@@ -370,7 +388,7 @@ def main() -> None:
     selected = []
     IMAGES.mkdir(parents=True, exist_ok=True)
     for kind in ("noticias", "partidos"):
-        for sport in ORDER:
+        for sport in (NEWS_ORDER if kind == "noticias" else ORDER):
             for item in all_items[kind][sport]:
                 digest = fingerprint(item)
                 if seen.get(item["id"]) == digest and item["id"] not in cards:
@@ -395,7 +413,7 @@ def main() -> None:
                 selected.append(cards[item["id"]])
     # A transient provider outage cannot delete previously confirmed cards of the same day.
     for kind in ("noticias", "partidos"):
-        for sport in ORDER:
+        for sport in (NEWS_ORDER if kind == "noticias" else ORDER):
             if all_items[kind][sport]:
                 continue
             for prior in cards.values():
@@ -406,10 +424,10 @@ def main() -> None:
                     selected.append(prior)
     # Strict ordering regardless of chronological order of provider responses.
     selected.sort(key=lambda c: (0 if c["kind"] == "noticias" else 1,
-                                 ORDER.index(c["sport"]), c.get("time_arg") or "",
+                                 NEWS_ORDER.index(c["sport"]), c.get("time_arg") or "",
                                  c.get("title") or ""))
     payload = {"schema_version": 1, "date_arg": day, "timezone": str(TZ),
-               "source_checked_at": now.isoformat(), "order": list(ORDER),
+               "source_checked_at": now.isoformat(), "order": list(NEWS_ORDER),
                "items": selected, "source_errors": errors}
     DEST.mkdir(parents=True, exist_ok=True)
     old = load_json(DATA, {})

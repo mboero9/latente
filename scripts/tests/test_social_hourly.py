@@ -10,6 +10,13 @@ class HourlyEditorialTests(unittest.TestCase):
     def test_priority(self):
         self.assertEqual(s.ORDER, ("futbol", "nba", "rugby", "tenis", "nfl", "nhl"))
 
+    def test_new_editorial_feeds_do_not_add_paid_sports_api_calls(self):
+        self.assertEqual(s.ORDER, ("futbol", "nba", "rugby", "tenis", "nfl", "nhl"))
+        for sport in ("f1", "golf", "cricket", "boxing", "mma", "mlb"):
+            self.assertIn(sport, s.NEWS_ORDER)
+            self.assertNotIn(sport, s.ORDER)
+            self.assertTrue(s.SOURCE_FEEDS[sport])
+
     def test_football_date_in_argentina(self):
         self.assertEqual(s.local_day("2026-11-03T01:00:00Z"), "2026-11-02")
         self.assertEqual(s.time_arg("2026-11-03T01:00:00Z"), "22:00")

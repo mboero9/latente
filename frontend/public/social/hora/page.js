@@ -1,6 +1,6 @@
 "use strict";
-const SPORTS=["futbol","nba","rugby","tenis","nfl","nhl"];
-const LABEL={futbol:"FÚTBOL",nba:"NBA",rugby:"RUGBY",tenis:"TENIS",nfl:"NFL",nhl:"NHL"};
+const SPORTS=["futbol","nba","rugby","tenis","nfl","nhl","f1","mlb","wnba","basketball","golf","cricket","boxing","mma","motogp"];
+const LABEL={futbol:"FÚTBOL",nba:"NBA",rugby:"RUGBY",tenis:"TENIS",nfl:"NFL",nhl:"NHL",f1:"FORMULA 1",mlb:"MLB",wnba:"WNBA",basketball:"BÁSQUET",golf:"GOLF",cricket:"CRICKET",boxing:"BOXEO",mma:"MMA",motogp:"MOTOGP"};
 function element(tag,cls,value){const node=document.createElement(tag);if(cls)node.className=cls;if(value!==undefined)node.textContent=value;return node;}
 function renderSection(target,items,type){
   target.replaceChildren();
