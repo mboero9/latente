@@ -38,8 +38,8 @@
 
 /* Latente Noticias: the official wordmark and a true one-column editorial rail. */
 .latente-news-title{display:flex;flex-direction:column;align-items:flex-start;gap:.22rem;min-width:0}
-/* Minimal, centered header: the official Latente logo plus a single blue
-   typographic Noticias label. No secondary logo graphic or 3D gradients. */
+/* Header: original Latente wordmark on the left, user's attached 3D
+   Noticias graphic on the right, centered as a single horizontal unit. */
 .latente-news-header{
   display:flex;flex-direction:column;align-items:stretch;gap:.35rem;
   margin-bottom:.75rem;
@@ -49,24 +49,24 @@
   width:100%;gap:.27rem;min-width:0;
 }
 .latente-news-brand{
-  display:flex;align-items:center;justify-content:center;gap:0;
-  width:100%;max-width:100%;line-height:1.1;white-space:nowrap;
-  padding:.2rem 0 .15rem;
+  display:flex;flex-flow:row nowrap;align-items:center;justify-content:center;
+  gap:3px;width:100%;max-width:100%;min-width:0;
+  padding:.15rem 0;line-height:1;
 }
 .latente-news-brand .latente-news-logo{
-  display:block;flex:0 0 auto;width:111px;height:auto;max-height:37px;
-  object-fit:contain;margin-right:-10px;
+  display:block;flex:0 1 100px;width:100px;min-width:0;height:auto;
+  max-height:39px;object-fit:contain;margin:0;
 }
 .latente-news-brand .latente-news-wordmark{
-  display:block;min-width:0;white-space:nowrap;
-  font-family:"Nunito Sans","Arial Rounded MT Bold","Avenir Next","Montserrat",ui-sans-serif,sans-serif;
-  font-size:1.19rem;font-weight:900;letter-spacing:-.045em;line-height:1.1;
-  text-transform:none;color:#0875b5;
-  background:none;-webkit-text-fill-color:currentColor;text-shadow:none;filter:none;
+  display:block;flex:0 1 181px;width:181px;min-width:0;height:auto;
+  max-height:40px;object-fit:contain;margin:0;padding:0;
+  filter:none;background:none;border:0;
 }
 .latente-news-header>a{align-self:flex-end;margin-top:0;font-size:.74rem}
 .latente-news-header .latente-news-title h2{max-width:100%;text-align:center}
 .latente-news-header .latente-news-title p{max-width:100%;text-align:center}
+.latente-news--vertical .latente-news-logo{flex-basis:83px;width:83px}
+.latente-news--vertical .latente-news-wordmark{flex-basis:154px;width:154px}
 .latente-news-title .eyebrow{margin:.2rem 0 0;font-size:.64rem;letter-spacing:.14em;color:var(--muted)}
 .latente-news-title h2{margin:0;font-size:1.2rem;font-weight:850;letter-spacing:-.025em}
 .latente-news-title p{line-height:1.35}
@@ -96,8 +96,8 @@
   .activity-news-rail .latente-news--vertical .latente-news-grid,
   .right-column>.latente-news--vertical .latente-news-grid{grid-template-columns:minmax(0,1fr)}
   .latente-news--vertical .latente-news-image,.latente-news--vertical.latente-news-home .latente-news-image{height:155px}
-  .latente-news-brand .latente-news-logo{width:100px;margin-right:-8px}
-  .latente-news-brand .latente-news-wordmark{font-size:1.07rem}
+  .latente-news-brand .latente-news-logo{flex-basis:83px;width:83px}
+  .latente-news-brand .latente-news-wordmark{flex-basis:154px;width:154px}
 }
 
 /* Editorial photo + illustrated fallback; compact vertical cards keep readable type. */
@@ -167,14 +167,11 @@ border-radius:9px;border:1px solid var(--line);background:var(--soft)}
 .latente-news-sport-logo .sport-nav-pictogram{font-size:15px;line-height:1;color:#092843}
 .latente-news-text-category .latente-news-sport-logo{background:#daeef8}
 
-/* Solid blue in both themes: no bevel, shadows, borders or gradients. */
-[data-theme="dark"] .latente-news-brand .latente-news-wordmark,
-.dark .latente-news-brand .latente-news-wordmark{color:#66c8fa}
+/* Keep the original branded image colors and shadows in both themes. */
 @media(max-width:370px){
-  .latente-news-brand .latente-news-logo{width:91px;margin-right:-7px}
-  .latente-news-brand .latente-news-wordmark{font-size:1rem}
+  .latente-news-brand .latente-news-logo{flex-basis:78px;width:78px}
+  .latente-news-brand .latente-news-wordmark{flex-basis:146px;width:146px}
 }
-
 /* Override earlier rail-specific alignment so the logo and text remain
    visually centered in Home and within the narrow sports rail. */
 .latente-news--vertical .latente-news-header{align-items:stretch}
