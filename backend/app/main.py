@@ -52,6 +52,8 @@ app = FastAPI(
 # This is a read-only endpoint, not an image proxy or generic URL fetcher.
 from .news_photos import router as news_photos_router
 app.include_router(news_photos_router)
+from .activity_news import router as activity_news_router
+app.include_router(activity_news_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=list(settings.origins),

@@ -31,7 +31,9 @@ ARTICLE_HOSTS = frozenset({
     "www.ufc.com", "www.afl.com.au", "www.cahockey.org.ar",
     "www.ihf.info", "www.fivb.com", "bwfbadminton.com",
     "www.pokernews.com", "www.mmafighting.com", "www.boxingscene.com",
-    "en.volleyballworld.com",
+    "en.volleyballworld.com", "www.ole.com.ar", "www.theguardian.com",
+    "www.skysports.com", "www.nytimes.com", "www.autosport.com",
+    "www.reuters.com", "www.cbssports.com",
 })
 # Official media / publisher CDNs only. Keep explicit to prevent SSRF.
 PHOTO_HOST_SUFFIXES = (
@@ -44,7 +46,9 @@ PHOTO_HOST_SUFFIXES = (
     "cahockey.org.ar", "ihf.info", "fivb.com",
     "volleyballworld.com", "bwfbadminton.com",
     "pokernews.com", "mmafighting.com", "boxingscene.com",
-    "cloudinary.com",
+    "cloudinary.com", "ole.com.ar", "clarin.com",
+    "guim.co.uk", "theguardian.com", "365dm.com", "skysports.com",
+    "autosport.com", "nytimes.com", "nyt.com", "cbssports.com",
 )
 
 

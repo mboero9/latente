@@ -2,7 +2,7 @@ import {useEffect,useState} from "preact/hooks";
 import "./latente-news.css";
 import { SportNavLogo } from "./sport-nav-logo";
 
-type Article = {kind:string;sport:string;id:string;title:string;source:string;source_url:string;published_at?:string;date?:string;image?:string;source_image?:string;thumb_image?:string;summary?:string;verified?:boolean};
+type Article = {kind:string;sport:string;id:string;title:string;source:string;source_url:string;published_at?:string;date?:string;image?:string;source_image?:string;thumb_image?:string;summary?:string;photo_verified?:boolean;language?:string;verified?:boolean};
 type Feed = {date_arg?:string;items?:Article[]};
 const names:Record<string,string>={futbol:"Fútbol",nba:"NBA",rugby:"Rugby",tenis:"Tenis",nfl:"NFL",nhl:"NHL",f1:"Fórmula 1",mlb:"MLB",wnba:"WNBA",basketball:"Básquet",cricket:"Cricket",golf:"Golf",boxing:"Boxeo",mma:"MMA · UFC",motogp:"MotoGP",hockey:"Hockey césped",handball:"Handball",volleyball:"Vóley",badminton:"Bádminton",poker:"Póker",afl:"Fútbol australiano"};
 const emojis:Record<string,string>={futbol:"⚽",nba:"🏀",rugby:"🏉",tenis:"🎾",nfl:"🏈",nhl:"🏒",f1:"🏎️",mlb:"⚾",wnba:"🏀",basketball:"🏀",cricket:"🏏",golf:"⛳",boxing:"🥊",mma:"🥋",motogp:"🏍️",hockey:"🏑",handball:"🤾",volleyball:"🏐",badminton:"🏸",poker:"♠",afl:"🏉"};
@@ -62,6 +62,8 @@ function NewsCard({article,first}:{article:Article;first:boolean}){
 export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;compact?:boolean;vertical?:boolean}){
  const scope=canonicalSport(sport||"all");
  const [data,setData]=useState<Feed|null>(null);
+ const [fresh,setFresh]=useState<Article[]>([]);
+ const [freshLoading,setFreshLoading]=useState(true);
  const [loading,setLoading]=useState(true);
  const [category,setCategory]=useState("all");
  const [more,setMore]=useState(false);
@@ -80,12 +82,31 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
    void load();const timer=window.setInterval(()=>void load(),15*60*1000);
    return()=>{alive=false;controller.abort();window.clearInterval(timer);};
  },[]);
+ useEffect(()=>{
+   let alive=true;const controller=new AbortController();
+   setFreshLoading(true);
+   const get=async()=>{
+     if(document.hidden)return;
+     try{
+       const response=await fetch("/api/news/activity/"+encodeURIComponent(scope),{
+         cache:"no-store",signal:controller.signal});
+       if(!response.ok)throw new Error("Actualidad temporalmente no disponible");
+       const payload=await response.json() as {items?:Article[]};
+       if(alive&&Array.isArray(payload.items))setFresh(payload.items);
+     }catch{/* Keep source-backed static edition on temporary upstream failures. */}
+     finally{if(alive)setFreshLoading(false);}
+   };
+   void get();
+   const timer=window.setInterval(()=>void get(),30*60*1000);
+   return()=>{alive=false;controller.abort();window.clearInterval(timer);};
+ },[scope]);
 
- const pool=(data?.items||[]).concat(scope==="hockey"?hockeyArchive:[])
+ const pool=[...fresh,...(data?.items||[])].concat(scope==="hockey"?hockeyArchive:[])
    .filter(a=>a.kind==="noticias"&&a.verified===true&&a.title&&a.source&&isDirectArticle(a.source_url));
  const ordered=[...new Map(pool.map(a=>[a.source_url,a])).values()]
-   .sort((a,b)=>(b.published_at||b.date||"").localeCompare(a.published_at||a.date||"")||
-     Number(Boolean(b.thumb_image))-Number(Boolean(a.thumb_image)));
+   .sort((a,b)=>Number(Boolean(b.photo_verified||b.thumb_image))-
+      Number(Boolean(a.photo_verified||a.thumb_image))||
+      (b.published_at||b.date||"").localeCompare(a.published_at||a.date||""));
  const categoryItems=scope==="all"&&category!=="all"?ordered.filter(a=>matchSport(a,category)):ordered;
  const exact=scope==="all"?categoryItems:categoryItems.filter(a=>matchSport(a,scope));
  // Never label unrelated headlines as sport-specific. If this edition lacks
@@ -112,7 +133,10 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
      {categories.map(id=><button type="button" key={id} class={category===id?"active":""} aria-pressed={category===id} onClick={()=>{setCategory(id);setMore(false);}}>{emojis[id]||"✦"} {names[id]||id}</button>)}</nav>}
    {data?.date_arg&&<small class="latente-news-edition">{old?"Archivo":"Edición"}: {labelDate(data.date_arg)} · No son noticias en vivo</small>}
    {fallback&&<p class="latente-news-fallback-label">Aún sin titulares de {names[scope]||scope} en esta edición. Otras noticias deportivas:</p>}
-   {scope!=="all"&&exact.length>0&&exact.length<3&&<p class="latente-news-coverage-note">{exact.length} de 3 noticias de esta actividad confirmadas · en actualización</p>}
+   {scope!=="all"&&<p class="latente-news-coverage-note" role="status">
+     {Math.min(exact.filter(a=>a.photo_verified||Boolean(a.thumb_image)).length,3)} de 3 noticias con foto comprobada
+     {freshLoading?" · consultando medios…":""}
+   </p>}
    {visible.length?<div class="latente-news-grid">{visible.map((a,i)=><NewsCard key={a.id} article={a} first={i===0}/>)}</div>:
      <div class="latente-news-no-data"><span aria-hidden="true">{emojis[scope]||"📰"}</span><div><strong>{loading?"Consultando última edición…":"No hay titulares confirmados en la edición disponible."}</strong><p>Volvé a consultar cuando se publique una nueva edición.</p></div>
        <a href={sources[scope]||"/social/hora/"} target="_blank" rel="noopener noreferrer">Fuente oficial ↗</a></div>}
