@@ -73,7 +73,7 @@ export function ReferenceSportPage({slug}:{slug:string}) {
         isUS?"Clasificaciones de temporada, récords y archivo histórico":
         "Cricket internacional, IPL, ICC y resultados verificados"}</p>
     </div></div>
-    {!isNba&&<CompetitionRulesPanel sport={slug} format="league"/>
+    {!isNba&&<CompetitionRulesPanel sport={slug} format="league"/>}
     {isNba&&<nav class="nba-section-nav" aria-label="Secciones NBA">
       <button type="button" onClick={()=>document.getElementById("nba-live-games")?.scrollIntoView({behavior:"smooth"})}>En vivo</button>
       <button type="button" onClick={()=>document.getElementById("nba-results")?.scrollIntoView({behavior:"smooth"})}>Resultados</button>
