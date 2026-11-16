@@ -2091,7 +2091,7 @@ function App() {
                 .map(sport => [`/sport/${sport.slug}`, sport.name])
                 .flatMap(([path,label])=>path==="/sport/nba"
                   ? [[path,label],["/league/253","MLS"]]
-                  : path==="/sport/rugby" ? [[path,label],["/poker","♠ Póker"]] : [[path,label]]),
+                  : path==="/sport/rugby" ? [[path,label],["/poker","♠ Póker"],["/news","📰 Noticias Latente"]] : [[path,label]]),
             ].map(([path, label]) => {
               const navSport = path.startsWith("/sport/")
                 ? sports.find(sport => path === `/sport/${sport.slug}`)
@@ -2101,7 +2101,7 @@ function App() {
                 : ((view === "" && path === "/") || path.split("/")[1] === view);
               return <a key={path} class={(active ? "active " : "") +
                   (path==="/world-scorers"?"nav-history-feature":"") + (path==="/tv"?" nav-watch-feature":"")}
-                aria-current={active ? "page" : undefined} href={link(path)}
+                aria-current={active ? "page" : undefined} href={path==="/news" ? "/social/hora/" : link(path)}
                 title={path==="/world-scorers" ? "Abrir histórico deportivo" : undefined}>
                   {navSport && <SportNavLogo slug={navSport.slug} fallback={navSport.emoji}/>}
                   {path==="/league/253" && <SportNavLogo slug="mls" fallback="⚽"/>}
@@ -2189,7 +2189,6 @@ function App() {
           </a>
           <a class="panel-link" href="/guias-de-futbol.html">Guías para entender cada torneo ↗</a>
           <a class="panel-link" href="/partidos-hoy/">{language === "en" ? "Today's fixtures ↗" : language === "pt" ? "Jogos de hoje ↗" : "Partidos de hoy ↗"}</a>
-          <a class="panel-link" href="/social/hora/">📰 Noticias y placas deportivas del día ↗</a>
           <div class="sidebar-bottom">
             <span class="latente-logo"><img class="source-logo latente-source-full-logo" src="/images/brand/latente-logo-420.webp" width="120" height="40" alt="Latente" /></span>
             <div>
