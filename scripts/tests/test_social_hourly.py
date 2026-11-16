@@ -17,6 +17,15 @@ class HourlyEditorialTests(unittest.TestCase):
             self.assertNotIn(sport, s.ORDER)
             self.assertTrue(s.SOURCE_FEEDS[sport])
 
+    def test_news_cover_each_activity_without_new_paid_api_requests(self):
+        for sport in ("f1", "hockey", "handball", "volleyball", "badminton",
+                      "poker", "afl", "mma", "motogp"):
+            self.assertIn(sport, s.NEWS_ORDER)
+            self.assertIn(sport, s.GOOGLE_NEWS_QUERIES)
+            self.assertNotIn(sport, s.ORDER)
+            self.assertTrue(s.google_news_feed(sport).startswith("https://news.google.com/rss/"))
+        self.assertGreaterEqual(s.NEWS_LOOKBACK_DAYS, 7)
+
     def test_football_date_in_argentina(self):
         self.assertEqual(s.local_day("2026-11-03T01:00:00Z"), "2026-11-02")
         self.assertEqual(s.time_arg("2026-11-03T01:00:00Z"), "22:00")

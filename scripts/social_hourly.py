@@ -37,9 +37,13 @@ SPORT_LABEL = {"futbol": "FÚTBOL", "nba": "NBA", "rugby": "RUGBY",
                "tenis": "TENIS", "nfl": "NFL", "nhl": "NHL",
                "f1": "FÓRMULA 1", "mlb": "MLB", "wnba": "WNBA",
                "basketball": "BÁSQUET", "golf": "GOLF", "cricket": "CRICKET",
-               "boxing": "BOXEO", "mma": "MMA", "motogp": "MOTOGP"}
+               "boxing": "BOXEO", "mma": "MMA", "motogp": "MOTOGP",
+               "hockey":"HOCKEY CÉSPED","handball":"HANDBALL",
+               "volleyball":"VÓLEY","badminton":"BÁDMINTON",
+               "poker":"PÓKER","afl":"FÚTBOL AUSTRALIANO"}
 # RSS solamente; el cron NO agrega nuevas consultas a API-Sports.
-NEWS_ONLY_ORDER = ("f1", "mlb", "wnba", "basketball", "golf", "cricket", "boxing", "mma", "motogp")
+NEWS_ONLY_ORDER = ("f1", "mlb", "wnba", "basketball", "golf", "cricket", "boxing", "mma", "motogp",
+                   "hockey", "handball", "volleyball", "badminton", "poker", "afl")
 NEWS_ORDER = ORDER + NEWS_ONLY_ORDER
 SOURCE_FEEDS = {
     "futbol": ("https://feeds.bbci.co.uk/sport/football/rss.xml",
@@ -64,14 +68,64 @@ SOURCE_FEEDS = {
     "mma": ("https://feeds.bbci.co.uk/sport/mixed-martial-arts/rss.xml",),
     "motogp": ("https://feeds.bbci.co.uk/sport/motorsport/rss.xml",),
 }
+
+# Google News search is a fallback index, NOT a claim of primary-source fact checking.
+# Search by explicit discipline; the linked publisher is identified on each card.
+GOOGLE_NEWS_QUERIES = {
+    "futbol": '"fútbol" "liga argentina" OR "libertadores"',
+    "nba": '"NBA" resultados',
+    "rugby": '"rugby" "Los Pumas" OR "Six Nations"',
+    "tenis": '"ATP" OR "WTA" tenis',
+    "nfl": '"NFL" football',
+    "nhl": '"NHL" hockey',
+    "f1": '"Fórmula 1" pilotos',
+    "mlb": '"MLB" béisbol',
+    "wnba": '"WNBA" baloncesto',
+    "basketball": '"FIBA" baloncesto',
+    "golf": '"PGA Tour" golf',
+    "cricket": '"ICC" cricket',
+    "boxing": '"boxeo" "WBC" OR "WBA"',
+    "mma": '"UFC" artes marciales mixtas',
+    "motogp": '"MotoGP" carrera',
+    "hockey": '"hockey sobre césped" "Leonas" OR "Leones"',
+    "handball": '"handball" "IHF" OR "Argentina"',
+    "volleyball": '"voleibol" "FIVB" OR "Volleyball World"',
+    "badminton": '"bádminton" "BWF"',
+    "poker": '"póker" "WSOP" OR "PokerStars"',
+    "afl": '"AFL" "Australian rules football"',
+}
+
+def google_news_feed(sport: str) -> str:
+    return "https://news.google.com/rss/search?" + urlencode({
+        "q": GOOGLE_NEWS_QUERIES[sport] + " when:7d",
+        "hl": "es-419", "gl": "AR", "ceid": "AR:es-419",
+    })
+
+def rss_image(item: ET.Element) -> str:
+    # Only images explicitly provided by the RSS publisher are displayed.
+    for node in item.iter():
+        name = node.tag.rsplit("}", 1)[-1].lower()
+        url = node.attrib.get("url", "")
+        if name not in ("thumbnail", "content", "enclosure") or not url:
+            continue
+        if name == "enclosure" and not node.attrib.get("type", "").startswith("image/"):
+            continue
+        host = (urlparse(url).hostname or "").lower()
+        if urlparse(url).scheme == "https" and host and "." in host and len(url) < 1200:
+            return url
+    return ""
+
 TRUSTED_NEWS_HOSTS = {"www.bbc.co.uk", "www.bbc.com", "www.espn.com",
                       "www.espn.co.uk", "www.espn.in", "feeds.bbci.co.uk",
-                      "thehockeynews.com", "www.thehockeynews.com"}
+                      "thehockeynews.com", "www.thehockeynews.com",
+                      "news.google.com"}
 FOOTBALL_RANK = {2: 0, 13: 1, 3: 2, 128: 3, 11: 4, 130: 5,
                  39: 6, 140: 7, 135: 8, 78: 9, 61: 10, 71: 11}
 RUGBY_PRIORITY = ("urba", "championship", "top-14", "premiership",
                   "six-nations", "urc", "test-matches")
-MAX_NEWS_PER_SPORT = 2
+MAX_NEWS_PER_SPORT = 3
+NEWS_LOOKBACK_DAYS = 7
+NEWS_ARCHIVE_DAYS = 10
 MAX_MATCHES_PER_SPORT = 8
 MAX_BYTES = 8_000_000
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -234,7 +288,7 @@ def rugby_today(day: str) -> list:
 def rss_items(sport: str, now: datetime) -> list:
     candidates = []
     valid_feeds = 0
-    for feed in SOURCE_FEEDS[sport]:
+    for feed in (*SOURCE_FEEDS.get(sport, ()), google_news_feed(sport)):
         try:
             root = ET.fromstring(fetch(feed))
             valid_feeds += 1
@@ -254,15 +308,20 @@ def rss_items(sport: str, now: datetime) -> list:
                 if published.tzinfo is None:
                     continue
                 age = now - published.astimezone(timezone.utc)
-                if not timedelta(0) <= age <= timedelta(hours=24):
+                if not timedelta(0) <= age <= timedelta(days=NEWS_LOOKBACK_DAYS):
                     continue
+                publisher = clean(item.findtext("source"), 90)
+                source = ("Google Noticias · " + publisher if host == "news.google.com" and publisher
+                          else "Google Noticias" if host == "news.google.com"
+                          else "BBC Sport" if "bbc" in host
+                          else "The Hockey News" if "hockeynews" in host else "ESPN")
                 candidates.append({
                     "kind": "noticias", "sport": sport, "id": "news:" + keyify(url),
-                    "title": title, "detail": "Titular original del medio. Leer la noticia en su fuente.",
-                    "competition": SPORT_LABEL[sport], "source": "BBC Sport" if "bbc" in host else
-                    "The Hockey News" if "hockeynews" in host else "ESPN",
+                    "title": title, "detail": "Titular atribuido. Leer la noticia en su fuente.",
+                    "competition": SPORT_LABEL[sport], "source": source,
                     "source_url": url, "published_at": published.isoformat(),
-                    "date": published.astimezone(TZ).date().isoformat(), "verified": True})
+                    "date": published.astimezone(TZ).date().isoformat(), "verified": True,
+                    "source_image": rss_image(item)})
             if candidates:
                 break
         except (OSError, ValueError, ET.ParseError, TypeError) as exc:
@@ -411,17 +470,25 @@ def main() -> None:
                                          + " | " + item["source_url"]
                                          + " | https://latente.cfd")}
                 selected.append(cards[item["id"]])
-    # A transient provider outage cannot delete previously confirmed cards of the same day.
+    # Retain attributed, dated editorial archives across brief news outages.
+    # Match cards remain same-day only; archived match scores never pass as live.
     for kind in ("noticias", "partidos"):
         for sport in (NEWS_ORDER if kind == "noticias" else ORDER):
-            if all_items[kind][sport]:
+            count = sum(c.get("kind") == kind and c.get("sport") == sport for c in selected)
+            if kind == "partidos" and all_items[kind][sport]:
                 continue
-            for prior in cards.values():
-                if (prior.get("kind") == kind and prior.get("sport") == sport
-                        and prior.get("date") == day and
-                        (PUBLIC / str(prior.get("image", "")).lstrip("/")).exists()
+            prior_cards = sorted(cards.values(), key=lambda c:c.get("published_at") or c.get("date") or "", reverse=True)
+            for prior in prior_cards:
+                if kind == "noticias" and count >= MAX_NEWS_PER_SPORT:
+                    break
+                age_ok = (prior.get("date") == day if kind == "partidos"
+                    else isinstance(prior.get("date"), str)
+                    and day >= prior["date"] >= (now.astimezone(TZ).date() - timedelta(days=NEWS_ARCHIVE_DAYS)).isoformat())
+                if (age_ok and prior.get("kind") == kind and prior.get("sport") == sport
+                        and (PUBLIC / str(prior.get("image", "")).lstrip("/")).exists()
                         and prior not in selected):
                     selected.append(prior)
+                    count += 1
     # Strict ordering regardless of chronological order of provider responses.
     selected.sort(key=lambda c: (0 if c["kind"] == "noticias" else 1,
                                  NEWS_ORDER.index(c["sport"]), c.get("time_arg") or "",
