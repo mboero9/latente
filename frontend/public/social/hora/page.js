@@ -9,9 +9,15 @@ function renderSection(target,items,type){
     const subset=items.filter(c=>c.kind===type&&c.sport===sport);
     for(const c of subset){
       const article=element("article","card");
-      const img=element("img");
-      img.src=c.image;img.alt=(LABEL[sport]||sport)+": "+c.title;img.loading="lazy";img.decoding="async";
-      article.append(img);
+      if(c.image||c.source_image){
+        const img=element("img");
+        img.src=c.source_image||c.image;
+        img.alt=(LABEL[sport]||sport)+": "+c.title;img.loading="lazy";img.decoding="async";
+        img.onerror=()=>{if(c.image&&img.src!==new URL(c.image,location.origin).href){img.src=c.image;}else{img.replaceWith(element("div","fallback-art",(LABEL[sport]||sport)+" · LATENTE NOTICIAS"));}};
+        article.append(img);
+      }else{
+        article.append(element("div","fallback-art",(LABEL[sport]||sport)+" · LATENTE NOTICIAS"));
+      }
       const body=element("div","content");
       body.append(element("span","sport","# "+(LABEL[sport]||sport)+" | "+(type==="noticias"?"NOTICIAS":"PARTIDOS")));
       body.append(element("h3","",c.title));
