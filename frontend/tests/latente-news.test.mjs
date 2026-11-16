@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const widget=readFileSync(new URL("../src/latente-news.tsx",import.meta.url),"utf8");
+const main=readFileSync(new URL("../src/main.tsx",import.meta.url),"utf8");
+test("Noticias en Home, actividades y Poker",()=>{
+ assert.match(main,/<LatenteNews compact/);
+ assert.match(main,/view === "sport" && !sportSection/);
+ assert.match(main,/view === "poker"/);
+ assert.match(widget,/\/social\/hora\/data\.json/);
+ assert.match(widget,/item\.verified===true|a\.verified===true/);
+ assert.match(widget,/sources\[scope\]/);
+ assert.doesNotMatch(widget,/API_FOOTBALL_KEY|api-sports\.io/);
+});

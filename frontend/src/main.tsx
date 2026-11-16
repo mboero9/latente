@@ -78,6 +78,7 @@ import { LivePriorityWidget } from "./live-priority-widget";
 // match list and the live F1 timing card in the main JavaScript bundle.
 const PokerPage = lazy(() => import("./poker-hub").then(m => ({ default: m.PokerPage })));
 const SportPage = lazy(() => import("./other-sports").then(m => ({ default: m.SportPage })));
+const LatenteNews = lazy(() => import("./latente-news").then(m => ({ default: m.LatenteNews })));
 const NationsLiveHome = lazy(() => import("./nations-championship").then(m => ({ default: m.NationsLiveHome })));
 const HistoryPage = lazy(() => import("./other-sports").then(m => ({ default: m.HistoryPage })));
 const CupBracket = lazy(() => import("./cup-bracket").then(m => ({ default: m.CupBracket })));
@@ -1096,6 +1097,7 @@ function FixturesView({
                 </a>)}
             </div>
           </nav>}
+          {!league && <Suspense fallback={null}><LatenteNews compact/></Suspense>}
           {!league && !loading && matches.length === 0 && <DeferredSection minHeight={420} label="Resultados multideporte"><MultisportHome /></DeferredSection>}
           <div class="match-controls" aria-label="Filtrar partidos">
             <div class="segmented">
@@ -2208,6 +2210,7 @@ function App() {
           {/* One responsive campaign above the editorial content on Home,
               sports, leagues and championship pages (not individual matches). */}
           {view !== "bet" && view !== "match" && <BetssonResponsiveBanner />}
+          {((view === "sport" && !sportSection) || view === "poker") && <Suspense fallback={null}><LatenteNews key={view==="poker"?"poker":rawId} sport={view==="poker"?"poker":rawId}/></Suspense>}
           {!view && mode !== "demo" &&
             <Suspense fallback={null}><NationsLiveHome tz={tz} /></Suspense>}
           {!view && <OrganicDiscovery language={language} />}
