@@ -36,6 +36,8 @@ markupsafe==3.0.4
     # via mako
 opentelemetry-api==1.45.1
     # via fastapi
+Pillow==12.0.0
+    # via -r latente/backend/requirements.in
 psycopg==3.3.6
     # via -r latente/backend/requirements.in
 psycopg-binary==3.3.6

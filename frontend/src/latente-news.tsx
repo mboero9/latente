@@ -1,7 +1,7 @@
 import {useEffect,useState} from "preact/hooks";
 import "./latente-news.css";
 
-type Article = {kind:string;sport:string;id:string;title:string;source:string;source_url:string;published_at?:string;date?:string;image?:string;source_image?:string;verified?:boolean};
+type Article = {kind:string;sport:string;id:string;title:string;source:string;source_url:string;published_at?:string;date?:string;image?:string;source_image?:string;thumb_image?:string;verified?:boolean};
 type Feed = {date_arg?:string;items?:Article[]};
 const names:Record<string,string>={futbol:"Fútbol",nba:"NBA",rugby:"Rugby",tenis:"Tenis",nfl:"NFL",nhl:"NHL",f1:"Fórmula 1",mlb:"MLB",wnba:"WNBA",basketball:"Básquet",cricket:"Cricket",golf:"Golf",boxing:"Boxeo",mma:"MMA · UFC",motogp:"MotoGP",hockey:"Hockey césped",handball:"Handball",volleyball:"Vóley",badminton:"Bádminton",poker:"Póker",afl:"Fútbol australiano"};
 const emojis:Record<string,string>={futbol:"⚽",nba:"🏀",rugby:"🏉",tenis:"🎾",nfl:"🏈",nhl:"🏒",f1:"🏎️",mlb:"⚾",wnba:"🏀",basketball:"🏀",cricket:"🏏",golf:"⛳",boxing:"🥊",mma:"🥋",motogp:"🏍️",hockey:"🏑",handball:"🤾",volleyball:"🏐",badminton:"🏸",poker:"♠",afl:"🏉"};
@@ -25,33 +25,21 @@ const matchSport=(item:Article,sport:string)=>(aliases[sport]||[sport]).includes
 const safeImage=(s?:string)=>Boolean(s&&(/^\/social\/hora\/img\/[a-z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(s)||/^https:\/\/[a-z0-9][a-z0-9.-]+\//i.test(s)));
 const labelDate=(s?:string)=>{if(!s)return "Sin fecha";const d=new Date(s);return isNaN(d.getTime())?s:d.toLocaleDateString("es-AR",{timeZone:"America/Argentina/Buenos_Aires",day:"2-digit",month:"short",year:"numeric"});};
 function NewsCard({article,first}:{article:Article;first:boolean}){
- // Only a photograph provided by the article's publisher may occupy the image.
- // Original Latente editorial plates are never used in the news thumbnails.
- const [photo,setPhoto]=useState(article.source_image||"");
+ // Render a real, first-party 640x360 photo of the cited article. The
+ // server returns 404 when unavailable, never an unrelated Latente placard.
  const [broken,setBroken]=useState(false);
- useEffect(()=>{
-   let active=true;
-   const direct=safeImage(article.source_image)?article.source_image:"";
-   setPhoto(direct||"");
-   setBroken(false);
-   if(direct)return;
-   const controller=new AbortController();
-   const query=new URLSearchParams({url:article.source_url,title:article.title});
-   void fetch("/api/news/photo?"+query.toString(),{signal:controller.signal})
-     .then(r=>r.ok?r.json():null)
-     .then(payload=>{if(active&&payload&&safeImage(payload.image))setPhoto(payload.image);})
-     .catch(()=>{});
-   return()=>{active=false;controller.abort();};
- },[article.id,article.source_url,article.source_image,article.title]);
- const showPhoto=safeImage(photo)&&!broken;
- return <a class={"latente-news-card"+(first?" latente-news-featured":"")+(showPhoto?" latente-news-has-photo":"")} href={article.source_url} target="_blank" rel="noopener noreferrer">
-   {showPhoto&&<div class="latente-news-image latente-news-photo">
-     <img src={photo} loading="lazy" decoding="async" alt={"Fotografía de "+article.source+": "+article.title} referrerPolicy="no-referrer" onError={()=>setBroken(true)}/>
+ const image=article.thumb_image?.startsWith("/social/hora/thumbs/")
+   ? article.thumb_image
+   : "/api/news/thumb?"+new URLSearchParams({url:article.source_url,title:article.title}).toString();
+ useEffect(()=>setBroken(false),[article.id,image]);
+ return <a class={"latente-news-card"+(first?" latente-news-featured":"")+(broken?"":" latente-news-has-photo")} href={article.source_url} target="_blank" rel="noopener noreferrer">
+   {!broken&&<div class="latente-news-image latente-news-photo">
+     <img src={image} loading="lazy" decoding="async" width="640" height="360" alt={"Fotografía del artículo: "+article.title} onError={()=>setBroken(true)}/>
      <span class="latente-news-chip">{emojis[article.sport]||"✦"} {names[article.sport]||article.sport}</span>
      <span class="latente-news-photo-credit">{article.source}</span>
    </div>}
    <div class="latente-news-copy">
-     {!showPhoto&&<span class="latente-news-text-category">{emojis[article.sport]||"📰"} {names[article.sport]||article.sport}</span>}
+     {broken&&<span class="latente-news-text-category">{emojis[article.sport]||"📰"} {names[article.sport]||article.sport}</span>}
      <small>{labelDate(article.published_at||article.date)} · {article.source}</small>
      <h3>{article.title}</h3><span>Leer noticia ↗</span>
    </div>

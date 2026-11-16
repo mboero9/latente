@@ -12,16 +12,9 @@ function renderSection(target,items,type){
       if(type==="noticias"){
         const img=element("img");
         img.alt="Fotografía original de la noticia";
-        img.loading="lazy";img.decoding="async";
-        img.style.display="none";
+        img.loading="lazy";img.decoding="async";img.width=640;img.height=360;
+        img.src=c.thumb_image||"/api/news/thumb?"+new URLSearchParams({url:c.source_url,title:c.title}).toString();
         img.onerror=()=>img.remove();
-        if(c.source_image){img.src=c.source_image;img.style.display="block";}
-        else{
-          const params=new URLSearchParams({url:c.source_url,title:c.title});
-          fetch("/api/news/photo?"+params.toString()).then(r=>r.ok?r.json():null)
-            .then(info=>{if(info&&/^https:\/\//.test(info.image)){img.src=info.image;img.style.display="block";}})
-            .catch(()=>{});
-        }
         article.append(img);
       }else if(c.image){
         const img=element("img");img.src=c.image;img.loading="lazy";img.decoding="async";
@@ -33,7 +26,7 @@ function renderSection(target,items,type){
       body.append(element("p","detail",c.detail+" | "+c.competition));
       body.append(element("p","small","Fuente: "+c.source+" | "+c.date));
       const controls=element("div","actions");
-      const view=element("a","","Ver imagen");view.href=c.image;view.target="_blank";view.rel="noopener";controls.append(view);
+      if(type!=="noticias"&&c.image){const view=element("a","","Ver imagen");view.href=c.image;view.target="_blank";view.rel="noopener";controls.append(view);}
       const source=element("a","","Ver fuente");source.href=c.source_url;source.target="_blank";source.rel="noopener noreferrer";controls.append(source);
       const copy=element("button","","Copiar texto");copy.type="button";
       copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(c.caption);copy.textContent="Copiado ✓";}catch{copy.textContent="No se pudo copiar";}});
