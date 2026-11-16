@@ -1481,6 +1481,10 @@ function ScorersView({ league }: { league: League }) {
         season={season}
         setSeason={setSeason}
       />
+      {result?.meta.quality_issue && <div class="coverage-notice" role="alert">
+        <strong>Ranking temporalmente oculto.</strong> El proveedor devolvió datos inconsistentes:
+        {" "}{result.meta.quality_issue}. Se mostrará cuando exista una tabla confiable.
+      </div>}
       {result?.meta.provisional && <div class="coverage-notice" role="note">
         <strong>Goleadores parciales, no oficiales.</strong> Solo se contabilizan los autores
         verificados en {result.meta.matches_used ?? 0} partidos con eventos importados.
@@ -1491,9 +1495,11 @@ function ScorersView({ league }: { league: League }) {
         <Loading />
       ) : !result?.data.length ? (
         <Empty title="Sin goleadores disponibles">
-          {result?.meta.coverage === false
-            ? "Esta competición no tiene cobertura de goleadores."
-            : "Las estadísticas aparecerán al completar la sincronización."}
+          {result?.meta.quality_issue
+            ? "La tabla recibida no pasó los controles de integridad; no se publican cifras incompletas como oficiales."
+            : result?.meta.coverage === false
+              ? "Esta competición no tiene cobertura de goleadores."
+              : "Las estadísticas aparecerán al completar la sincronización."}
         </Empty>
       ) : (
         <article class="panel">

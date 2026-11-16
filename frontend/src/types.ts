@@ -10,6 +10,7 @@ export type Meta = {
   stale?: boolean;
   available?: boolean;
   recent_results_pending?: boolean;
+  quality_issue?: string;
 };
 export type Result<T> = { data: T; meta: Meta };
 export type Team = {

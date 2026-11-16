@@ -189,6 +189,15 @@ def save_scorers(s, rows, league, season, source="api"):
                 )
             )
     if normalized:
+        # Protect the last trustworthy snapshot from truncated provider responses.
+        from sqlalchemy import select, func
+        from .ranking_quality import scorer_ranking_issue
+        finished = s.scalar(select(func.count()).select_from(Fixture).where(
+            Fixture.source == source, Fixture.league_id == league,
+            Fixture.season == season, Fixture.status.in_(FINISHED),
+        )) or 0
+        if scorer_ranking_issue(normalized, finished):
+            return False
         s.execute(
             delete(Scorer).where(
                 Scorer.source == source,
