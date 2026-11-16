@@ -189,7 +189,16 @@ export function CupBracket({league,initialSeason=league.season}:{league:League;i
       </>:argentina2026?<p class="coverage-notice">
         Todavía no hay partidos eliminatorios importados para esta edición.
         La estructura reglamentaria aparece arriba, sin inventar resultados ni clasificados.
-      </p>:<div class="panel sport-intro"><h2>Llave pendiente de sincronización</h2>
+      </p>:league.id===5 && season===2026?<div class="panel sport-intro" role="status">
+        <h2>UEFA Nations League 2026/27 · Cruces aún no publicados</h2>
+        <p>La fase de grupos está en disputa. El sorteo oficial de cuartos de final y
+          playoffs está programado para el 20 de noviembre de 2026; los cruces
+          se jugarán del 25 al 30 de marzo de 2027 y la fase final del 9 al
+          13 de junio de 2027.</p>
+        <p>Las llaves aparecerán aquí cuando se publiquen encuentros confirmados.
+          Su ausencia antes del sorteo no indica un error de sincronización.</p>
+        <a href={`#/fixtures/${league.id}`}>Ver partidos y resultados de la Nations League</a>
+      </div>:<div class="panel sport-intro"><h2>Llave pendiente de sincronización</h2>
         <p>Esta edición todavía no dispone de rondas eliminatorias identificables en las fechas importadas.</p>
       </div>}
   </section>;
