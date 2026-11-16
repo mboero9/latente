@@ -125,11 +125,11 @@ def due_jobs(today=None):
     enabled = [s.strip() for s in os.getenv(
         "SPORTS_AUTOSYNC", "nhl,mlb,nba,basketball,f1,nfl,handball,volleyball"
     ).split(",") if s.strip() in SPORTS and s.strip() != "rugby"]
-    # Always include the two newly requested disciplines, even if Railway
-    # still has an older SPORTS_AUTOSYNC value without them.
-    # Keep AFL and MMA on the existing worker, with their own daily quota.
-    # An older Railway SPORTS_AUTOSYNC value must not silently disable them.
-    enabled = list(dict.fromkeys([*enabled, "basketball", "handball", "volleyball", "afl", "mma"]))
+    # Cover every API-Sports discipline already supported by the application,
+    # even when Railway retains an older SPORTS_AUTOSYNC value. Rugby has a
+    # dedicated ingestion pipeline and must not be queried twice here.
+    # Keep existing user-specified order and the 20-request/sport safety cap.
+    enabled = list(dict.fromkeys([*enabled, *(sport for sport in SPORTS if sport != "rugby")]))
     jobs = []
     targets = configured_targets()
     catalogue_rotation = {}
