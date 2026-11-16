@@ -103,3 +103,17 @@ border-radius:9px;border:1px solid var(--line);background:var(--soft)}
 .right-column>.latente-news--vertical .latente-news-grid{grid-template-columns:minmax(0,1fr)}
 .latente-news--vertical .latente-news-image{height:170px}
 }
+
+/* News images: photographs attached to the actual article only, never
+   brand placards, generic sports artwork or synthetic graphics. */
+.latente-news-card:not(.latente-news-has-photo) .latente-news-copy{border-top:3px solid var(--green);padding-top:1rem}
+.latente-news-text-category{display:inline-block;align-self:flex-start;border-radius:100px;
+  background:var(--soft);color:var(--text);font-size:.7rem;font-weight:800;padding:.28rem .58rem}
+.latente-news-photo{height:175px;position:relative;overflow:hidden;background:var(--soft)}
+.latente-news--vertical .latente-news-photo{height:184px}
+.latente-news--vertical .latente-news-photo>img,
+.latente-news-photo>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.latente-news-photo-credit{position:absolute;right:.5rem;top:.5rem;z-index:2;max-width:90%;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;
+  background:#061727d9;border-radius:5px;padding:.25rem .4rem;font-size:.6rem}
+@media(max-width:580px){.latente-news--vertical .latente-news-photo{height:180px}}

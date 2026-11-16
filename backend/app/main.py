@@ -48,6 +48,10 @@ app = FastAPI(
     redoc_url=None,
     lifespan=lifespan,
 )
+# Resolve publisher photo metadata on demand with a strict source-host allowlist.
+# This is a read-only endpoint, not an image proxy or generic URL fetcher.
+from .news_photos import router as news_photos_router
+app.include_router(news_photos_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=list(settings.origins),

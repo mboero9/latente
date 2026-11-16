@@ -9,14 +9,23 @@ function renderSection(target,items,type){
     const subset=items.filter(c=>c.kind===type&&c.sport===sport);
     for(const c of subset){
       const article=element("article","card");
-      if(c.image||c.source_image){
+      if(type==="noticias"){
         const img=element("img");
-        img.src=c.source_image||c.image;
-        img.alt=(LABEL[sport]||sport)+": "+c.title;img.loading="lazy";img.decoding="async";
-        img.onerror=()=>{if(c.image&&img.src!==new URL(c.image,location.origin).href){img.src=c.image;}else{img.replaceWith(element("div","fallback-art",(LABEL[sport]||sport)+" · LATENTE NOTICIAS"));}};
+        img.alt="Fotografía original de la noticia";
+        img.loading="lazy";img.decoding="async";
+        img.style.display="none";
+        img.onerror=()=>img.remove();
+        if(c.source_image){img.src=c.source_image;img.style.display="block";}
+        else{
+          const params=new URLSearchParams({url:c.source_url,title:c.title});
+          fetch("/api/news/photo?"+params.toString()).then(r=>r.ok?r.json():null)
+            .then(info=>{if(info&&/^https:\/\//.test(info.image)){img.src=info.image;img.style.display="block";}})
+            .catch(()=>{});
+        }
         article.append(img);
-      }else{
-        article.append(element("div","fallback-art",(LABEL[sport]||sport)+" · LATENTE NOTICIAS"));
+      }else if(c.image){
+        const img=element("img");img.src=c.image;img.loading="lazy";img.decoding="async";
+        img.alt=(LABEL[sport]||sport)+": "+c.title;article.append(img);
       }
       const body=element("div","content");
       body.append(element("span","sport","# "+(LABEL[sport]||sport)+" | "+(type==="noticias"?"NOTICIAS":"PARTIDOS")));

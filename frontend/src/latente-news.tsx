@@ -25,20 +25,36 @@ const matchSport=(item:Article,sport:string)=>(aliases[sport]||[sport]).includes
 const safeImage=(s?:string)=>Boolean(s&&(/^\/social\/hora\/img\/[a-z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(s)||/^https:\/\/[a-z0-9][a-z0-9.-]+\//i.test(s)));
 const labelDate=(s?:string)=>{if(!s)return "Sin fecha";const d=new Date(s);return isNaN(d.getTime())?s:d.toLocaleDateString("es-AR",{timeZone:"America/Argentina/Buenos_Aires",day:"2-digit",month:"short",year:"numeric"});};
 function NewsCard({article,first}:{article:Article;first:boolean}){
- const [failed,setFailed]=useState(false);
- const sourcePhoto=safeImage(article.source_image)&&!failed;
- const image=sourcePhoto?article.source_image:article.image;
- const hasImage=safeImage(image);
- return <a class={"latente-news-card"+(first?" latente-news-featured":"")} href={article.source_url} target="_blank" rel="noopener noreferrer">
-   <div class={"latente-news-image"+(sourcePhoto?" latente-news-photo":" latente-news-poster")}>
-     {hasImage?<img src={image} loading="lazy" decoding="async" alt={sourcePhoto?"Imagen publicada por "+article.source:"Placa editorial de Latente: "+article.title}
-        onError={()=>setFailed(true)}/>:
-       <div class="latente-news-generated"><i aria-hidden="true">{emojis[article.sport]||"📰"}</i><b>LATENTE / NOTICIAS</b><strong>{names[article.sport]||article.sport}</strong></div>}
+ // Only a photograph provided by the article's publisher may occupy the image.
+ // Original Latente editorial plates are never used in the news thumbnails.
+ const [photo,setPhoto]=useState(article.source_image||"");
+ const [broken,setBroken]=useState(false);
+ useEffect(()=>{
+   let active=true;
+   const direct=safeImage(article.source_image)?article.source_image:"";
+   setPhoto(direct||"");
+   setBroken(false);
+   if(direct)return;
+   const controller=new AbortController();
+   const query=new URLSearchParams({url:article.source_url,title:article.title});
+   void fetch("/api/news/photo?"+query.toString(),{signal:controller.signal})
+     .then(r=>r.ok?r.json():null)
+     .then(payload=>{if(active&&payload&&safeImage(payload.image))setPhoto(payload.image);})
+     .catch(()=>{});
+   return()=>{active=false;controller.abort();};
+ },[article.id,article.source_url,article.source_image,article.title]);
+ const showPhoto=safeImage(photo)&&!broken;
+ return <a class={"latente-news-card"+(first?" latente-news-featured":"")+(showPhoto?" latente-news-has-photo":"")} href={article.source_url} target="_blank" rel="noopener noreferrer">
+   {showPhoto&&<div class="latente-news-image latente-news-photo">
+     <img src={photo} loading="lazy" decoding="async" alt={"Fotografía de "+article.source+": "+article.title} referrerPolicy="no-referrer" onError={()=>setBroken(true)}/>
      <span class="latente-news-chip">{emojis[article.sport]||"✦"} {names[article.sport]||article.sport}</span>
-     {sourcePhoto&&<span class="latente-news-photo-credit">Imagen: {article.source}</span>}
+     <span class="latente-news-photo-credit">{article.source}</span>
+   </div>}
+   <div class="latente-news-copy">
+     {!showPhoto&&<span class="latente-news-text-category">{emojis[article.sport]||"📰"} {names[article.sport]||article.sport}</span>}
+     <small>{labelDate(article.published_at||article.date)} · {article.source}</small>
+     <h3>{article.title}</h3><span>Leer noticia ↗</span>
    </div>
-   <div class="latente-news-copy"><small>{labelDate(article.published_at||article.date)} · {article.source}</small><h3>{article.title}</h3>
-     <span>Leer noticia ↗</span></div>
  </a>;
 }
 export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;compact?:boolean;vertical?:boolean}){
@@ -86,7 +102,7 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
      <div class="latente-news-brand"><img src="/images/brand/latente-logo-420.webp" width="111" height="37" loading="lazy" decoding="async" alt="Latente" /><strong>NOTICIAS</strong></div>
      <span class="eyebrow">ACTUALIDAD DEPORTIVA</span>
      <h2>{scope==="all"?"Resumen general":names[scope]||scope}</h2>
-     <p>Placas originales · medios y federaciones acreditados.</p></div>
+     <p>Fotos de los medios · titulares con fuente.</p></div>
      <a href="/social/hora/">Ver todas ↗</a></header>
    {scope==="all"&&categories.length>1&&<nav class="latente-news-tabs" aria-label="Filtrar noticias">
      <button type="button" class={category==="all"?"active":""} aria-pressed={category==="all"} onClick={()=>{setCategory("all");setMore(false);}}>Todos</button>
