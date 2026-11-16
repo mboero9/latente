@@ -20,6 +20,7 @@ import { TeamMark } from "./team-mark";
 import { MotoGPPage } from "./motogp-page";
 import { CombatSportsPanel } from "./combat-sports";
 import { BadmintonPage } from "./badminton-page";
+import { HockeyFieldPage } from "./hockey-field";
 import { leagueHonours } from "./league-honours";
 import { SportCountryExplorer, countryForGame, matchesCompetition,
   normalizedSportCountry, competitionKey, type SportCompetition } from "./sport-country-explorer";
@@ -119,6 +120,7 @@ export function SportPage({ slug, section, tz }: { slug: string; section: string
     competitions={competitions} loading={catalogLoading} numberOfGames={filtered.length}/> : null;
   if (!sport) return <p>Deporte no disponible.</p>;
   if (slug === "motogp") return <MotoGPPage />;
+  if (slug === "hockey") return <HockeyFieldPage />;
   if (slug === "badminton") return <BadmintonPage />;
   if (slug === "tennis" || slug === "golf") return <IndividualSportPage key={slug} slug={slug}/>;
   if (slug === "rugby") return section === NATIONS_SLUG

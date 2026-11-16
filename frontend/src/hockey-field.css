@@ -1,0 +1,50 @@
+.field-hockey{display:grid;gap:1.2rem;padding-bottom:2rem;min-width:0}
+.field-hockey a{color:var(--green);font-weight:650;text-underline-offset:3px}
+.field-hockey-heading{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}
+.field-hockey-heading h1{display:flex;align-items:center;gap:.65rem}
+.field-hockey-official-link{border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;background:var(--surface)}
+.field-hockey-controls{display:flex;gap:.8rem;flex-wrap:wrap}
+.field-hockey-control{display:flex;flex-wrap:wrap;gap:.3rem;padding:.3rem;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.field-hockey-control button{border:0;background:transparent;color:var(--text);border-radius:9px;padding:.55rem .9rem;font:inherit;cursor:pointer;font-weight:680}
+.field-hockey-control button.selected{background:var(--surface);box-shadow:0 2px 12px #0002;color:var(--green)}
+.field-hockey-control button:focus-visible,.field-hockey-more:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.field-hockey-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.field-hockey-kpis>.panel{display:flex;flex-direction:column;gap:.25rem;padding:1rem;min-width:0;border-radius:14px}
+.field-hockey-kpis small{font-size:.75rem;color:var(--muted);font-weight:650}
+.field-hockey-kpis strong{font-size:1.7rem;line-height:1.2}
+.field-hockey-kpis .field-hockey-kpi-name{font-size:1.05rem;overflow-wrap:anywhere}
+.field-hockey-kpis span{font-size:.77rem;color:var(--muted)}
+.field-hockey-columns{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(260px,.88fr);gap:1rem;align-items:start}
+.field-hockey-primary,.field-hockey-side{display:grid;gap:1rem;min-width:0}
+.field-hockey-panel{min-width:0;padding:1.1rem;border-radius:16px;box-shadow:0 6px 20px #00000008}
+.field-hockey-panel h2{font-size:1.18rem;margin:.22rem 0 .8rem}
+.field-hockey-panel h3{font-size:1rem;margin:1rem 0 .5rem}
+.field-hockey-section-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.7rem}
+.field-hockey-tag{font-size:.67rem;font-weight:800;letter-spacing:.05em;color:var(--green);background:var(--soft);padding:.4rem .6rem;border-radius:30px;white-space:nowrap}
+.field-hockey-table-scroll{overflow-x:auto;max-width:100%}
+.field-hockey-table{border-collapse:collapse;width:100%;min-width:550px;font-size:.85rem;font-variant-numeric:tabular-nums}
+.field-hockey-table th,.field-hockey-table td{padding:.7rem .4rem;border-bottom:1px solid var(--line);text-align:center}
+.field-hockey-table th:nth-child(2){text-align:left;min-width:145px}
+.field-hockey-table tbody tr:first-child{background:var(--soft)}
+.field-hockey-table thead th{font-size:.74rem;color:var(--muted)}
+.field-hockey-footnote,.field-hockey-disclaimer{font-size:.78rem;color:var(--muted);line-height:1.5}
+.field-hockey-final-order{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem .8rem;padding:0;margin:.7rem 0}
+.field-hockey-final-order li{display:flex;gap:.5rem;align-items:center;font-size:.85rem;min-width:0}
+.field-hockey-final-pos{font-weight:850;color:var(--green);background:var(--soft);border-radius:8px;padding:.35rem .48rem;min-width:2rem;text-align:center}
+.field-hockey-more{padding:.5rem .75rem;background:var(--soft);color:var(--green);border:1px solid var(--line);border-radius:9px;font-weight:700;cursor:pointer}
+.field-hockey-results{display:grid}
+.field-hockey-result{display:grid;grid-template-columns:68px minmax(0,1fr) 54px minmax(0,1fr);gap:.5rem;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--line);font-size:.83rem}
+.field-hockey-result strong:last-child{text-align:right}
+.field-hockey-result b{text-align:center;font-weight:850;font-size:1rem;white-space:nowrap}
+.field-hockey-date{color:var(--muted);font-size:.72rem;white-space:nowrap}
+.field-hockey-final{grid-template-columns:68px minmax(0,1fr) 54px minmax(0,1fr);background:var(--soft);padding:.9rem;border-radius:11px;border:1px solid var(--line)}
+.field-hockey-final small{grid-column:1/-1;text-align:center;color:var(--muted)}
+.field-hockey-next p,.field-hockey-side p{line-height:1.5;font-size:.89rem}
+.field-hockey-future{display:grid;gap:.3rem;border-left:3px solid var(--green);padding:.6rem .8rem;margin:.8rem 0 1rem;background:var(--soft);border-radius:0 8px 8px 0}
+.field-hockey-future b{font-size:.82rem}.field-hockey-future span{font-size:.84rem}
+.field-hockey-news-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem;padding:.85rem 0;border-top:1px solid var(--line);text-decoration:none}
+.field-hockey-news-item small,.field-hockey-news-item strong{grid-column:1}.field-hockey-news-item small{color:var(--muted);font-weight:600}.field-hockey-news-item strong{font-size:.88rem}.field-hockey-news-item span{grid-column:2;grid-row:1/3;align-self:center}
+.field-hockey-news-all{display:block;margin-top:.7rem}
+.field-hockey-side>.panel>a{display:block;margin:.7rem 0 0}
+@media(max-width:980px){.field-hockey-columns{grid-template-columns:minmax(0,1fr)}.field-hockey-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.field-hockey{gap:.8rem}.field-hockey-heading h1{font-size:1.5rem}.field-hockey-panel{padding:.85rem}.field-hockey-result{grid-template-columns:52px minmax(0,1fr) 45px minmax(0,1fr);gap:.3rem;font-size:.75rem}.field-hockey-final-order{grid-template-columns:1fr}.field-hockey-kpis>.panel{padding:.7rem}.field-hockey-control button{padding:.5rem .6rem;font-size:.82rem}}

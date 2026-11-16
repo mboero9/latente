@@ -1,6 +1,7 @@
 // Lightweight navigation catalog; keep sport screens out of the initial bundle.
 export const sports = [
   { slug: "nhl", name: "NHL · Hockey", emoji: "🏒" },
+  { slug: "hockey", name: "Hockey césped", emoji: "🏑" },
   { slug: "mlb", name: "MLB · Béisbol", emoji: "⚾" },
   { slug: "nba", name: "NBA", emoji: "🏀" },
   { slug: "wnba", name: "WNBA", emoji: "🏀" },
