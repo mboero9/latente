@@ -1,5 +1,6 @@
 import {useEffect,useState} from "preact/hooks";
 import "./latente-news.css";
+import { SportNavLogo } from "./sport-nav-logo";
 
 type Article = {kind:string;sport:string;id:string;title:string;source:string;source_url:string;published_at?:string;date?:string;image?:string;source_image?:string;thumb_image?:string;summary?:string;verified?:boolean};
 type Feed = {date_arg?:string;items?:Article[]};
@@ -7,10 +8,7 @@ const names:Record<string,string>={futbol:"Fútbol",nba:"NBA",rugby:"Rugby",teni
 const emojis:Record<string,string>={futbol:"⚽",nba:"🏀",rugby:"🏉",tenis:"🎾",nfl:"🏈",nhl:"🏒",f1:"🏎️",mlb:"⚾",wnba:"🏀",basketball:"🏀",cricket:"🏏",golf:"⛳",boxing:"🥊",mma:"🥋",motogp:"🏍️",hockey:"🏑",handball:"🤾",volleyball:"🏐",badminton:"🏸",poker:"♠",afl:"🏉"};
 const sources:Record<string,string>={futbol:"https://www.bbc.com/sport/football",nba:"https://www.nba.com/news",rugby:"https://www.world.rugby/news",tenis:"https://www.atptour.com/en/news",nfl:"https://www.nfl.com/news/",nhl:"https://www.nhl.com/news",f1:"https://www.formula1.com/en/latest",mlb:"https://www.mlb.com/news",wnba:"https://www.wnba.com/news",basketball:"https://www.fiba.basketball/en/news",cricket:"https://www.icc-cricket.com/news",golf:"https://www.pgatour.com/news",boxing:"https://www.bbc.com/sport/boxing",mma:"https://www.ufc.com/news",motogp:"https://www.motogp.com/en/news",hockey:"https://www.cahockey.org.ar/",handball:"https://www.ihf.info/media-center/news",volleyball:"https://www.fivb.com/",badminton:"https://bwfbadminton.com/news/",poker:"https://www.pokernews.com/news/",afl:"https://www.afl.com.au/news"};
 // National hockey archive is source-backed and explicitly dated; it is not a live feed.
-const hockeyArchive:Article[]=[
-{kind:"noticias",sport:"hockey",id:"cah-3964",title:"Buenos Aires, campeón nacional de damas y caballeros",source:"Confederación Argentina de Hockey",source_url:"https://www.cahockey.org.ar/noticia/buenos-aires-campe%C3%93n-por-partida-doble/3964",date:"2026-10-19",verified:true},
-{kind:"noticias",sport:"hockey",id:"cah-3963",title:"Finales confirmadas en el Argentino de Selecciones",source:"Confederación Argentina de Hockey",source_url:"https://www.cahockey.org.ar/noticia/finales-confirmadas-en-el-argentino-de-selecciones/3963",date:"2026-10-18",verified:true}
-];
+const hockeyArchive:Article[]=[]; // old October archive excluded from current coverage
 
 const aliases:Record<string,string[]>={
   futbol:["futbol","football","soccer"],tenis:["tenis","tennis","atp","wta"],
@@ -22,7 +20,21 @@ const aliases:Record<string,string[]>={
 };
 const canonicalSport=(v:string)=>v==="tennis"?"tenis":v;
 const matchSport=(item:Article,sport:string)=>(aliases[sport]||[sport]).includes(item.sport.toLowerCase());
-const safeImage=(s?:string)=>Boolean(s&&(/^\/social\/hora\/img\/[a-z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(s)||/^https:\/\/[a-z0-9][a-z0-9.-]+\//i.test(s)));
+const isDirectArticle=(url:string)=>{
+ try {
+   const u=new URL(url);
+   if(u.protocol!=="https:"||u.hostname==="news.google.com")return false;
+   const path=u.pathname.replace(/\/$/,"");
+   const parts=path.split("/").filter(Boolean);
+   return parts.length>=2&&path.length>24&&!/\/(?:news|latest-news|live-reporting|media-center\/news)$/i.test(path);
+ }catch{return false;}
+};
+function SportNewsLogo({sport}:{sport:string}){
+ const slug=sport==="tenis"?"tennis":sport;
+ return <span class="latente-news-sport-logo" aria-hidden="true">
+   <SportNavLogo slug={slug} fallback={emojis[sport]||"📰"}/>
+ </span>;
+}
 const labelDate=(s?:string)=>{if(!s)return "Sin fecha";const d=new Date(s);return isNaN(d.getTime())?s:d.toLocaleDateString("es-AR",{timeZone:"America/Argentina/Buenos_Aires",day:"2-digit",month:"short",year:"numeric"});};
 function NewsCard({article,first}:{article:Article;first:boolean}){
  // Render a real, first-party 640x360 photo of the cited article. The
@@ -35,11 +47,11 @@ function NewsCard({article,first}:{article:Article;first:boolean}){
  return <a class={"latente-news-card"+(first?" latente-news-featured":"")+(broken?"":" latente-news-has-photo")} href={article.source_url} target="_blank" rel="noopener noreferrer">
    {!broken&&<div class="latente-news-image latente-news-photo">
      <img src={image} loading="lazy" decoding="async" width="640" height="360" alt={"Fotografía del artículo: "+article.title} onError={()=>setBroken(true)}/>
-     <span class="latente-news-chip">{emojis[article.sport]||"✦"} {names[article.sport]||article.sport}</span>
+     <span class="latente-news-chip"><SportNewsLogo sport={article.sport}/> {names[article.sport]||article.sport}</span>
      <span class="latente-news-photo-credit">{article.source}</span>
    </div>}
    <div class="latente-news-copy">
-     {broken&&<span class="latente-news-text-category">{emojis[article.sport]||"📰"} {names[article.sport]||article.sport}</span>}
+     {broken&&<span class="latente-news-text-category"><SportNewsLogo sport={article.sport}/> {names[article.sport]||article.sport}</span>}
      <small>{labelDate(article.published_at||article.date)} · {article.source}</small>
      <h3>{article.title}</h3>
      {article.summary&&<p class="latente-news-summary">{article.summary}</p>}
@@ -70,7 +82,7 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
  },[]);
 
  const pool=(data?.items||[]).concat(scope==="hockey"?hockeyArchive:[])
-   .filter(a=>a.kind==="noticias"&&a.verified===true&&a.title&&a.source&&/^https:\/\/[^/\s]+\//.test(a.source_url));
+   .filter(a=>a.kind==="noticias"&&a.verified===true&&a.title&&a.source&&isDirectArticle(a.source_url));
  const ordered=[...new Map(pool.map(a=>[a.source_url,a])).values()]
    .sort((a,b)=>(b.published_at||b.date||"").localeCompare(a.published_at||a.date||"")||
      Number(Boolean(b.thumb_image))-Number(Boolean(a.thumb_image)));

@@ -423,3 +423,10 @@
     margin-bottom: 14px;
   }
 }
+
+/* National flags for Scotland and Australia: SVG files are served locally,
+   independent of OS emoji fonts and the upstream rugby data provider. */
+.nations-crest-sco,.nations-crest-aus{background:linear-gradient(145deg,#fff,#e5f5ff)}
+.nations-crest-sco img,.nations-crest-aus img{width:100%;height:auto;max-height:100%;object-fit:contain;
+  border-radius:3px;box-shadow:0 1px 4px #0c1e3455}
+.nations-crest-flag{font-size:clamp(1.25rem,3vw,2rem);line-height:1;display:grid;place-items:center}

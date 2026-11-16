@@ -18,6 +18,10 @@ const TEAM_NAMES: Record<string, string> = {
 };
 // Los Pumas from UAR's identity page. Ireland from the official match centre.
 const CRESTS: Record<string, string> = { ARG: "argentina.svg", IRE: "ireland.svg" };
+/* Reliable local national flags when a federation crest is not available. */
+const LOCAL_FLAGS: Record<string, string> = {
+  SCO: "scotland-flag.svg", AUS: "australia-flag.svg",
+};
 // National flags are used when an official federation crest has not yet been supplied.
 // This avoids blank white placeholders without misrepresenting unofficial artwork as a crest.
 const TEAM_FLAGS: Record<string, string> = {
@@ -90,11 +94,20 @@ function statusLabel(status: MatchStatus) {
 }
 
 function Crest({ team }: { team: Team }) {
-  const src = team.code && CRESTS[team.code];
+  const [imageFailed,setImageFailed] = useState(false);
+  const code=team.code?.toUpperCase()||"";
+  const crest=CRESTS[code];
+  const localFlag=LOCAL_FLAGS[code];
+  const src=crest||localFlag;
   return <div class="nations-team">
-    <span class={`nations-crest nations-crest-${team.code?.toLowerCase() || "neutral"}`}>
-      {src ? <img src={`${ART}/${src}`} alt="" width="74" height="74" /> :
-        <span class="nations-crest-flag" role="img" aria-label={`Bandera de ${teamName(team)}`}>{team.code && TEAM_FLAGS[team.code] || "🏉"}</span>}
+    <span class={`nations-crest nations-crest-${code.toLowerCase() || "neutral"}`}>
+      {src&&!imageFailed
+        ? <img src={`${ART}/${src}`}
+            alt={crest?`Escudo de ${teamName(team)}`:`Bandera de ${teamName(team)}`}
+            width="74" height="74" onError={()=>setImageFailed(true)}/>
+        : <span class="nations-crest-flag" role="img" aria-label={`Identificador de ${teamName(team)}`}>
+            {TEAM_FLAGS[code]||code||"🏉"}
+          </span>}
     </span>
     <strong>{teamName(team)}</strong>
   </div>;
