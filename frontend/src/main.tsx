@@ -1097,7 +1097,6 @@ function FixturesView({
                 </a>)}
             </div>
           </nav>}
-          {!league && <Suspense fallback={null}><LatenteNews compact/></Suspense>}
           {!league && !loading && matches.length === 0 && <DeferredSection minHeight={420} label="Resultados multideporte"><MultisportHome /></DeferredSection>}
           <div class="match-controls" aria-label="Filtrar partidos">
             <div class="segmented">
@@ -1202,7 +1201,9 @@ function FixturesView({
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
           {league?.id !== 253 && spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}
+          {!league && <Suspense fallback={null}><LatenteNews compact vertical /></Suspense>}
           {league && <MiniTable league={league} />}
+          {league && <Suspense fallback={null}><LatenteNews sport="futbol" compact vertical /></Suspense>}
           {!league && <AdPlacement placement="side" />}
           {!league && <a class="f1-home-feature panel" href={link("/sport/f1")}
             aria-label="Abrir Fórmula 1, campeonato 2026 y campeones históricos">
@@ -1254,6 +1255,15 @@ function FixturesView({
       </div>
     </>
   );
+}
+
+function ActivityNewsLayout({sport,children}:{sport:string;children:ComponentChildren}) {
+  return <div class="activity-news-layout">
+    <div class="activity-news-main">{children}</div>
+    <aside class="activity-news-rail" aria-label="Noticias Latente de la actividad">
+      <Suspense fallback={null}><LatenteNews key={sport} sport={sport} compact vertical /></Suspense>
+    </aside>
+  </div>;
 }
 
 function Form({ value }: { value: string | null }) {
@@ -2210,7 +2220,6 @@ function App() {
           {/* One responsive campaign above the editorial content on Home,
               sports, leagues and championship pages (not individual matches). */}
           {view !== "bet" && view !== "match" && <BetssonResponsiveBanner />}
-          {((view === "sport" && !sportSection) || view === "poker") && <Suspense fallback={null}><LatenteNews key={view==="poker"?"poker":rawId} sport={view==="poker"?"poker":rawId}/></Suspense>}
           {!view && mode !== "demo" &&
             <Suspense fallback={null}><NationsLiveHome tz={tz} /></Suspense>}
           {!view && <OrganicDiscovery language={language} />}
@@ -2308,14 +2317,20 @@ function App() {
               </Empty>
             )
           ) : view === "football" && (rawId==="standings"||rawId==="scorers") ? (
-            <Suspense fallback={<Loading />}>
-              <FootballLeagueDashboard key={rawId} leagues={leagues}
-                initialView={rawId==="scorers"?"scorers":"standings"}/>
-            </Suspense>
+            <ActivityNewsLayout sport="futbol">
+              <Suspense fallback={<Loading />}>
+                <FootballLeagueDashboard key={rawId} leagues={leagues}
+                  initialView={rawId==="scorers"?"scorers":"standings"}/>
+              </Suspense>
+            </ActivityNewsLayout>
           ) : view === "poker" ? (
-            <Suspense fallback={<Loading />}><PokerPage /></Suspense>
+            <ActivityNewsLayout sport="poker">
+              <Suspense fallback={<Loading />}><PokerPage /></Suspense>
+            </ActivityNewsLayout>
           ) : view === "sport" ? (
-            <Suspense fallback={<Loading />}><SportPage slug={rawId} section={sportSection} tz={tz} /></Suspense>
+            <ActivityNewsLayout sport={rawId}>
+              <Suspense fallback={<Loading />}><SportPage slug={rawId} section={sportSection} tz={tz} /></Suspense>
+            </ActivityNewsLayout>
           ) : view === "bet" ? (
             <Empty title="Sección retirada">
               <a href={link("/")}>Ver partidos</a>

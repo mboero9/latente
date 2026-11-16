@@ -25,7 +25,7 @@ function NewsCard({article,first}:{article:Article;first:boolean}){
      <span>Leer en la fuente original ↗</span></div>
  </a>;
 }
-export function LatenteNews({sport,compact=false}:{sport?:string;compact?:boolean}){
+export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;compact?:boolean;vertical?:boolean}){
  const scope=sport==="tennis"?"tenis":sport||"all";
  const [data,setData]=useState<Feed|null>(null);
  const [loading,setLoading]=useState(true);
@@ -55,11 +55,13 @@ export function LatenteNews({sport,compact=false}:{sport?:string;compact?:boolea
  const count=compact?4:3;
  const visible=(more?spread:spread.slice(0,count));
  const old=Boolean(data?.date_arg&&Date.now()-new Date(data.date_arg+"T12:00:00-03:00").getTime()>36*3600000);
- return <section class={"latente-news panel"+(compact?" latente-news-home":"")} aria-label={"Noticias Latente "+(names[scope]||"deportivas")}>
-   <header class="latente-news-header"><div class="latente-news-title"><span class="latente-news-mark" aria-hidden="true">✦</span><div>
-     <span class="eyebrow">LATENTE · ACTUALIDAD DEPORTIVA</span><h2>{scope==="all"?"Noticias Latente · resumen general":"Noticias · "+(names[scope]||scope)}</h2>
-     <p>Placas originales · noticias de medios y federaciones acreditados.</p></div></div>
-     <a href="/social/hora/">Ver todas las noticias ↗</a></header>
+ return <section class={"latente-news panel"+(compact?" latente-news-home":"")+(vertical?" latente-news--vertical":"")} aria-label={"Noticias Latente "+(names[scope]||"deportivas")}>
+   <header class="latente-news-header"><div class="latente-news-title">
+     <div class="latente-news-brand"><img src="/images/brand/latente-logo-420.webp" width="111" height="37" loading="lazy" decoding="async" alt="Latente" /><strong>NOTICIAS</strong></div>
+     <span class="eyebrow">ACTUALIDAD DEPORTIVA</span>
+     <h2>{scope==="all"?"Resumen general":names[scope]||scope}</h2>
+     <p>Placas originales · medios y federaciones acreditados.</p></div>
+     <a href="/social/hora/">Ver todas ↗</a></header>
    {scope==="all"&&categories.length>1&&<nav class="latente-news-tabs" aria-label="Filtrar noticias">
      <button type="button" class={category==="all"?"active":""} aria-pressed={category==="all"} onClick={()=>{setCategory("all");setMore(false);}}>Todos</button>
      {categories.map(id=><button type="button" key={id} class={category===id?"active":""} aria-pressed={category===id} onClick={()=>{setCategory(id);setMore(false);}}>{emojis[id]||"✦"} {names[id]||id}</button>)}</nav>}

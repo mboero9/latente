@@ -34,3 +34,42 @@
 .latente-news-image,.latente-news-home .latente-news-image{height:104px}.latente-news-grid,.latente-news-home .latente-news-grid{gap:.55rem}
 .latente-news-copy{padding:.57rem}.latente-news-copy h3{font-size:.75rem}.latente-news-copy small{font-size:.6rem}.latente-news-chip{font-size:.58rem}}
 @media(prefers-reduced-motion:reduce){.latente-news-card{transition:none}.latente-news-card:hover{transform:none}}
+
+
+/* Latente Noticias: the official wordmark and a true one-column editorial rail. */
+.latente-news-title{display:flex;flex-direction:column;align-items:flex-start;gap:.22rem;min-width:0}
+.latente-news-brand{display:flex;align-items:center;gap:.45rem;max-width:100%;line-height:1}
+.latente-news-brand img{display:block;width:111px;height:auto;max-height:37px;object-fit:contain}
+.latente-news-brand strong{font-size:.85rem;letter-spacing:.09em;font-weight:900;color:var(--text)}
+.latente-news-title .eyebrow{margin:.2rem 0 0;font-size:.64rem;letter-spacing:.14em;color:var(--muted)}
+.latente-news-title h2{margin:0;font-size:1.2rem;font-weight:850;letter-spacing:-.025em}
+.latente-news-title p{line-height:1.35}
+.latente-news--vertical{width:100%;padding:.83rem;min-width:0}
+.latente-news--vertical .latente-news-header{align-items:flex-start;gap:.5rem}
+.latente-news--vertical .latente-news-header>a{white-space:nowrap}
+.latente-news--vertical .latente-news-grid,
+.latente-news--vertical.latente-news-home .latente-news-grid{grid-template-columns:minmax(0,1fr);gap:.85rem}
+.latente-news--vertical .latente-news-image,
+.latente-news--vertical.latente-news-home .latente-news-image{height:140px}
+.latente-news--vertical .latente-news-image>img{object-fit:contain;object-position:center;background:#072c48}
+.latente-news--vertical .latente-news-copy{padding:.75rem;gap:.4rem}
+.latente-news--vertical .latente-news-copy h3{font-size:.87rem;line-height:1.37}
+.latente-news--vertical .latente-news-tabs{padding:.3rem 0 .65rem}
+.latente-news--vertical .latente-news-edition{line-height:1.4}
+.activity-news-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,282px);align-items:start;gap:22px;min-width:0}
+.activity-news-main,.activity-news-rail{min-width:0}
+.activity-news-rail{display:block}
+@media(max-width:1100px){
+  .activity-news-layout{display:block}
+  .activity-news-rail{margin-top:24px}
+  .right-column>.latente-news--vertical{grid-column:1/-1}
+  .activity-news-rail .latente-news--vertical .latente-news-grid,
+  .right-column>.latente-news--vertical .latente-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:580px){
+  .activity-news-rail .latente-news--vertical .latente-news-grid,
+  .right-column>.latente-news--vertical .latente-news-grid{grid-template-columns:minmax(0,1fr)}
+  .latente-news--vertical .latente-news-image,.latente-news--vertical.latente-news-home .latente-news-image{height:155px}
+  .latente-news-brand img{width:104px}
+  .latente-news-brand strong{font-size:.79rem}
+}
