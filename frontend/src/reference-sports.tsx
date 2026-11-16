@@ -73,10 +73,12 @@ export function ReferenceSportPage({slug}:{slug:string}) {
         isUS?"Clasificaciones de temporada, récords y archivo histórico":
         "Cricket internacional, IPL, ICC y resultados verificados"}</p>
     </div></div>
-    <CompetitionRulesPanel sport={slug} format="league"/>
+    {!isNba&&<CompetitionRulesPanel sport={slug} format="league"/>
     {isNba&&<nav class="nba-section-nav" aria-label="Secciones NBA">
-      <button type="button" onClick={()=>document.getElementById("nba-history")?.scrollIntoView({behavior:"smooth"})}>Estadísticas históricas</button>
-      <button type="button" onClick={()=>document.getElementById("nba-teams")?.scrollIntoView({behavior:"smooth"})}>Equipos y planteles</button>
+      <button type="button" onClick={()=>document.getElementById("nba-live-games")?.scrollIntoView({behavior:"smooth"})}>En vivo</button>
+      <button type="button" onClick={()=>document.getElementById("nba-results")?.scrollIntoView({behavior:"smooth"})}>Resultados</button>
+      <button type="button" onClick={()=>document.getElementById("nba-standings")?.scrollIntoView({behavior:"smooth"})}>Posiciones</button>
+      <button type="button" onClick={()=>document.getElementById("nba-history")?.scrollIntoView({behavior:"smooth"})}>Históricos</button>
     </nav>}
     {isCricket ? <label class="season-label">Competición
       <select value={competition} onChange={e=>setCompetition(e.currentTarget.value)}>
@@ -93,7 +95,10 @@ export function ReferenceSportPage({slug}:{slug:string}) {
     {loading ? <p>Cargando tablas y estadísticas…</p> : error ?
       <Notice>La API no responde: {error} <button onClick={retry}>Reintentar</button></Notice> :
       !data?.available ? <Notice>{data?.message || "No hay posiciones verificadas disponibles para esta selección."}</Notice> : null}
-    {(isNba||isUS) && <ScoreboardPanel sport={slug} />}
+    {isNba&&<ScoreboardPanel sport={slug} standings={data?.available
+      ? <NBAContent data={data as NBA} sport={slug} sort={nbaSort} setSort={setNbaSort}/>
+      : <Notice>{data?.message||"La tabla NBA no está disponible para esta temporada."}</Notice>}/>}
+    {isUS&&<ScoreboardPanel sport={slug} />}
     {["mlb","nhl"].includes(slug) && <USPlayoffBracket sport={slug as "mlb"|"nhl"}
       logos={(data as NBA | undefined)?.rows || []} />}
     {isF1 && <a class="colapinto-footer-link" href="#/sport/f1/estadisticas">Ver comparación completa en F1 ↗</a>}
@@ -109,7 +114,8 @@ export function ReferenceSportPage({slug}:{slug:string}) {
         fuente YouGov, subido por TedNauru (CC BY 4.0)</a>.
       Las marcas pertenecen a sus titulares.</p>}
     {isF1 && <F1Champions/>}
-    {(isNba||isUS) && data?.available && <NBAContent data={data as NBA} sport={slug} sort={nbaSort} setSort={setNbaSort}/>}
+    {isUS&&data?.available&&<NBAContent data={data as NBA} sport={slug} sort={nbaSort} setSort={setNbaSort}/>}
+    {isNba&&<CompetitionRulesPanel sport={slug} format="league"/>}
     {isNba&&<NBAHistory/>}
     {isNba&&<NBATeams/>}
     {(isNba||slug==="nfl")&&<USPlayerGallery sport={isNba?"nba":"nfl"}/>}

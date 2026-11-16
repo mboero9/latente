@@ -1,5 +1,6 @@
 import { uiLocale } from "./ui-locale";
 import { useState } from "preact/hooks";
+import type { ComponentChildren } from "preact";
 import { useApi } from "./api";
 import { TeamMark } from "./team-mark";
 import { SportMatchHighlights } from "./sport-match-highlights";
@@ -13,7 +14,7 @@ type Game=NBAGameSummary & {
 };
 type Scoreboard={available:boolean;games?:Game[];provider?:string;message?:string;
   updated_at?:string;stale?:boolean;partial?:boolean};
-type Period="live"|"future"|"past";
+type Period="live"|"today"|"future"|"past";
 const LIVE=new Set(["in","live","playing"]);
 function argentinaDay(iso:string){
   const dt=new Date(iso);
@@ -30,13 +31,14 @@ function argentinaTime(iso:string){
 }
 export function classifySportMatch(game:Game,now=new Date()):Period{
   // Real in-progress state beats clock-time assumptions.
-  if(LIVE.has((game.state||"").toLowerCase()))return "live";
   if(game.completed||(game.state||"").toLowerCase()==="post")return "past";
+  if(LIVE.has((game.state||"").toLowerCase()))return "live";
   const kickoff=new Date(game.date);
-  return !Number.isNaN(kickoff.getTime()) && kickoff<now &&
-    argentinaDay(game.date)!==argentinaDay(now.toISOString()) ? "past" :
-    !Number.isNaN(kickoff.getTime()) && kickoff>now &&
-    argentinaDay(game.date)!==argentinaDay(now.toISOString()) ? "future" : "live";
+  const today=argentinaDay(now.toISOString());
+  const day=argentinaDay(game.date);
+  if(day===today)return "today"; // scheduled, not actually in progress
+  if(!Number.isNaN(kickoff.getTime())&&kickoff<now)return "past";
+  return "future";
 }
 function SportGame({game,sport}:{game:Game;sport:string}){
   const isNba=sport==="nba";
@@ -44,12 +46,13 @@ function SportGame({game,sport}:{game:Game;sport:string}){
   const hasStats=isNba&&(isLive||game.completed);
   const detailsUrl=isNba&&NBA_EVENT_ID.test(game.id)?`#/sport/nba/game-${game.id}`:null;
   const status=isNba?nbaGameStatus(game,isLive):game.status||"Sin confirmar";
-  return <article class={`panel sport-game sport-game-compact${isNba?" nba-score-3d":""}${isLive?" nba-score-live":""}`}
+  return <article class={`panel sport-game sport-game-compact${isNba?" nba-score-3d":""}${isNba&&isLive?" nba-score-live":""}`}
+    aria-label={isLive&&isNba?`NBA en vivo: ${game.home} contra ${game.away}`:undefined}
     data-scroll-anchor={isNba?`nba-game-${game.id}`:undefined}>
     <div class="sport-game-meta">
       <small class="sport-game-league">{game.league}</small>
       <small>{argentinaTime(game.date)}{status&&<> · {status}</>}</small>
-      {isNba&&(isLive||game.completed||!status)&&<strong class="nba-score-state">{isLive?"● EN VIVO":game.completed?"FINALIZADO":"PRÓXIMAMENTE"}</strong>}
+      {isNba&&<strong class="nba-score-state">{isLive?"● EN VIVO":game.completed?"FINALIZADO":"PRÓXIMAMENTE"}</strong>}
     </div>
     <div class="sport-game-teams">
       <strong class="sport-team">
@@ -69,12 +72,13 @@ function SportGame({game,sport}:{game:Game;sport:string}){
       sport={sport as "nba"|"nhl"|"mlb"} eventId={game.id} finished={game.completed}/>}
   </article>;
 }
-function GameGroup({title,games,sport,empty,initial}:{title:string;games:Game[];
-  sport:string;empty:string;initial:number}){
+function GameGroup({title,games,sport,empty,initial,highlight=false}:{title:string;games:Game[];
+  sport:string;empty:string;initial:number;highlight?:boolean}){
   const [all,setAll]=useState(false);
   const visible=all?games:games.slice(0,initial);
-  return <div class="sport-fixtures-group">
-    <h3>{title} <small>({games.length})</small></h3>
+  return <div class={`sport-fixtures-group${highlight&&games.length?" nba-live-group":""}`}
+    id={highlight?"nba-live-games":undefined}>
+    <h3>{highlight&&games.length>0&&<span class="nba-live-indicator" aria-hidden="true"/>}{title} <small>({games.length})</small></h3>
     {games.length>0?<div class="sports-games">
       {visible.map(g=><SportGame game={g} sport={sport} key={g.id}/>)}
     </div>:<p class="coverage-notice">{empty}</p>}
@@ -85,7 +89,7 @@ function GameGroup({title,games,sport,empty,initial}:{title:string;games:Game[];
 /** Every league gets explicit Live/Today, Upcoming and Previous sections.
  * A failed ESPN feed does not hide the other periods or fabricate matches.
  */
-export function ScoreboardPanel({sport}:{sport:string}){
+export function ScoreboardPanel({sport,standings}:{sport:string;standings?:ComponentChildren}){
   const isNba=sport==="nba";
   const {result,loading,error,retry}=useApi<Scoreboard>(`/api/scoreboard/${sport}`,sport==="nba"?30000:600000);
   // The scoreboard and calendar are cached independently. One failing
@@ -110,38 +114,61 @@ export function ScoreboardPanel({sport}:{sport:string}){
   const now=new Date();
   const sections={
     live:games.filter(g=>classifySportMatch(g,now)==="live")
-      .sort((a,b)=>Number(LIVE.has((b.state||"").toLowerCase()))-
-                    Number(LIVE.has((a.state||"").toLowerCase()))||
-                    a.date.localeCompare(b.date)),
+      .sort((a,b)=>a.date.localeCompare(b.date)),
+    today:games.filter(g=>classifySportMatch(g,now)==="today")
+      .sort((a,b)=>a.date.localeCompare(b.date)),
     future:games.filter(g=>classifySportMatch(g,now)==="future")
       .sort((a,b)=>a.date.localeCompare(b.date)),
     past:games.filter(g=>classifySportMatch(g,now)==="past")
       .sort((a,b)=>b.date.localeCompare(a.date)),
   };
-  return <section class="sport-fixtures-panel" aria-label="Partidos de la liga">
-    <h2 class="sport-section-title">Partidos · en vivo, próximos y anteriores</h2>
-    <CompetitionRulesPanel sport={sport} format="league" />
+  return <section class={`sport-fixtures-panel${isNba?" nba-fixtures-panel":""}`} id={isNba?"nba-results":undefined} aria-label="Partidos de la liga">
+    <h2 class="sport-section-title">{isNba?"NBA · En vivo y resultados":"Partidos · en vivo, próximos y anteriores"}</h2>
+    {!isNba&&<CompetitionRulesPanel sport={sport} format="league" />}
     <p class="updated">Marcadores y calendario de ESPN · horario argentino.
       Solo encuentros publicados por el proveedor.</p>
     {loading&&calendarLoading&&<p>Cargando calendario y marcadores…</p>}
     {error&&calendarError&&<p class="coverage-notice">Los dos proveedores de datos temporales no respondieron.
       <button type="button" onClick={()=>{retry();retryCalendar();}}>Reintentar</button></p>}
     {!(loading&&calendarLoading)&&!(error&&calendarError)&&<>
-      <GameGroup title="En vivo y partidos de hoy" sport={sport}
-        games={sections.live} initial={10}
-        empty="Por ahora no hay partidos de hoy confirmados en la fuente."/>
-      <GameGroup title="Próximos partidos" sport={sport}
-        games={sections.future} initial={12}
-        empty="Todavía no hay próximas fechas disponibles en la ventana consultada."/>
-      <GameGroup title="Resultados anteriores" sport={sport}
-        games={sections.past} initial={12}
-        empty="No hay marcadores anteriores verificados en las fechas consultadas."/>
+      {isNba ? <>
+        <GameGroup title="NBA EN VIVO AHORA" sport={sport} highlight
+          games={sections.live} initial={8}
+          empty="No hay partidos en vivo confirmados en este momento."/>
+        <GameGroup title="Últimos resultados NBA" sport={sport}
+          games={sections.past} initial={5}
+          empty="Todavía no hay resultados finales verificados en las fechas consultadas."/>
+        {standings&&<section class="nba-standings-priority" id="nba-standings" aria-label="Tablas de posiciones NBA">
+          <h2 class="sport-section-title">Tablas de posiciones · Este y Oeste</h2>
+          {standings}
+        </section>}
+        <GameGroup title="Programados para hoy" sport={sport}
+          games={sections.today} initial={4}
+          empty="No quedan encuentros programados para hoy."/>
+        <GameGroup title="Próximos partidos" sport={sport}
+          games={sections.future} initial={4}
+          empty="Todavía no hay próximas fechas en la ventana consultada."/>
+      </> : <>
+        <GameGroup title="En vivo y partidos de hoy" sport={sport}
+          games={[...sections.live,...sections.today]} initial={10}
+          empty="Por ahora no hay partidos de hoy confirmados en la fuente."/>
+        <GameGroup title="Próximos partidos" sport={sport}
+          games={sections.future} initial={12}
+          empty="Todavía no hay próximas fechas disponibles en la ventana consultada."/>
+        <GameGroup title="Resultados anteriores" sport={sport}
+          games={sections.past} initial={12}
+          empty="No hay marcadores anteriores verificados en las fechas consultadas."/>
+      </>}
       {result?.data?.message && !games.length&&
         <p class="updated">{result.data.message}</p>}
       {(result?.data?.partial||calendar?.data?.partial||error||calendarError)
         &&<p class="updated">Cobertura parcial de ESPN: algunas fechas todavía pueden faltar.
           Los partidos visibles provienen de respuestas verificadas.</p>}
     </>}
+    {isNba&&standings&&(loading&&calendarLoading||error&&calendarError)&&
+      <section class="nba-standings-priority" id="nba-standings">
+        <h2 class="sport-section-title">Tablas de posiciones · Este y Oeste</h2>{standings}
+      </section>}
     {result?.data?.updated_at&&<p class="updated">Consulta:
       {new Date(result.data.updated_at).toLocaleString(uiLocale())}
       {result.data.stale?" · Última copia disponible":""}</p>}
