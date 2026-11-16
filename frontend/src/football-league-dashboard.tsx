@@ -177,7 +177,9 @@ export function FootballLeagueDashboard({leagues,compact=false,initialView="stan
           </tr>)}</tbody>
         </table>
       </div> : <p class="coverage-notice">
-        {result?.meta.coverage===false
+        {result?.meta.quality_issue
+          ? "Tabla de goleadores temporalmente oculta: " + result.meta.quality_issue + "."
+          : result?.meta.coverage===false
           ?"El proveedor no cubre los goleadores de esta competición."
           :"Todavía no hay goleadores sincronizados para esta liga y temporada."}
       </p>}

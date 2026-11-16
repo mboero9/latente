@@ -1241,6 +1241,19 @@ def scorers(league_id: int, season: int | None = Query(None, ge=1900, le=2200)):
                 .order_by(Scorer.rank, Scorer.player_id)
             )
         )
+        if rows and settings.mode == "api":
+            from .ranking_quality import scorer_ranking_issue
+            finished = s.scalar(select(func.count()).select_from(Fixture).where(
+                Fixture.source == settings.mode,
+                Fixture.league_id == league_id,
+                Fixture.season == (season or league.season),
+                Fixture.status.in_(("FT", "AET", "PEN", "AWD", "WO")),
+            )) or 0
+            issue = scorer_ranking_issue(rows, finished)
+            if issue:
+                # Never label corrupted / provider-truncated data as official.
+                return {"data": [], "meta": meta(rows, coverage=False,
+                    provisional=False, quality_issue=issue)}
         if not rows and settings.mode == "api":
             from .scorer_fallback import partial_scorers
             provisional, checked = partial_scorers(
