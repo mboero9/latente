@@ -38,9 +38,19 @@
 
 /* Latente Noticias: the official wordmark and a true one-column editorial rail. */
 .latente-news-title{display:flex;flex-direction:column;align-items:flex-start;gap:.22rem;min-width:0}
-.latente-news-brand{display:flex;align-items:center;gap:.45rem;max-width:100%;line-height:1}
-.latente-news-brand img{display:block;width:111px;height:auto;max-height:37px;object-fit:contain}
-.latente-news-brand strong{font-size:.85rem;letter-spacing:.09em;font-weight:900;color:var(--text)}
+.latente-news-brand{display:inline-flex;align-items:center;gap:0;max-width:100%;line-height:1;white-space:nowrap}
+.latente-news-brand img{display:block;flex:0 0 auto;width:111px;height:auto;max-height:37px;object-fit:contain;margin-right:-12px}
+.latente-news-brand strong{
+  display:inline-block;position:relative;isolation:isolate;min-width:0;
+  font-family:"Avenir Next","Century Gothic","Montserrat","Arial Black",Inter,ui-sans-serif,sans-serif;
+  font-size:clamp(.91rem,1.55vw,1.09rem);font-weight:950;
+  line-height:1.05;letter-spacing:-.035em;text-transform:uppercase;
+  color:#006ab4;
+  background-image:linear-gradient(180deg,#30c8f5 0%,#087ebf 35%,#005c9c 72%,#003d70 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(1px 1px 0 #63c1e8) drop-shadow(1px 2px 0 #075283)
+    drop-shadow(1px 3px 0 #003859) drop-shadow(2px 4px 2px #001e3c66);
+}
 .latente-news-title .eyebrow{margin:.2rem 0 0;font-size:.64rem;letter-spacing:.14em;color:var(--muted)}
 .latente-news-title h2{margin:0;font-size:1.2rem;font-weight:850;letter-spacing:-.025em}
 .latente-news-title p{line-height:1.35}
@@ -70,8 +80,8 @@
   .activity-news-rail .latente-news--vertical .latente-news-grid,
   .right-column>.latente-news--vertical .latente-news-grid{grid-template-columns:minmax(0,1fr)}
   .latente-news--vertical .latente-news-image,.latente-news--vertical.latente-news-home .latente-news-image{height:155px}
-  .latente-news-brand img{width:104px}
-  .latente-news-brand strong{font-size:.79rem}
+  .latente-news-brand img{width:104px;margin-right:-11px}
+  .latente-news-brand strong{font-size:.94rem}
 }
 
 /* Editorial photo + illustrated fallback; compact vertical cards keep readable type. */
@@ -140,3 +150,15 @@ border-radius:9px;border:1px solid var(--line);background:var(--soft)}
 .latente-news-sport-logo .sport-nav-logo{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;filter:none}
 .latente-news-sport-logo .sport-nav-pictogram{font-size:15px;line-height:1;color:#092843}
 .latente-news-text-category .latente-news-sport-logo{background:#daeef8}
+
+/* Maintain brand-blue 3D contrast on dark pages as well as the light Home. */
+[data-theme="dark"] .latente-news-brand strong,
+.dark .latente-news-brand strong{
+  background-image:linear-gradient(180deg,#a4efff 0%,#43cafa 35%,#128add 75%,#0c5a9e 100%);
+  filter:drop-shadow(1px 1px 0 #074f82) drop-shadow(1px 2px 0 #063b68)
+    drop-shadow(1px 3px 0 #032944) drop-shadow(2px 4px 2px #0009);
+}
+@media(max-width:370px){
+  .latente-news-brand img{width:96px;margin-right:-10px}
+  .latente-news-brand strong{font-size:.87rem}
+}
