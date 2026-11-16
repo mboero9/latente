@@ -123,7 +123,7 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
  const old=Boolean(data?.date_arg&&Date.now()-new Date(data.date_arg+"T12:00:00-03:00").getTime()>36*3600000);
  return <section class={"latente-news panel"+(compact?" latente-news-home":"")+(vertical?" latente-news--vertical":"")} aria-label={"Noticias Latente "+(names[scope]||"deportivas")}>
    <header class="latente-news-header"><div class="latente-news-title">
-     <div class="latente-news-brand"><img class="latente-news-logo" src="/images/brand/latente-logo-420.webp" width="111" height="37" loading="lazy" decoding="async" alt="Latente" /><img class="latente-news-wordmark" src="/images/brand/noticias-wordmark.png" width="116" height="27" loading="lazy" decoding="async" alt="Noticias" /></div>
+     <div class="latente-news-brand"><img class="latente-news-logo" src="/images/brand/latente-logo-420.webp" width="111" height="37" loading="lazy" decoding="async" alt="Latente" /><strong class="latente-news-wordmark">noticias</strong></div>
      <span class="eyebrow">ACTUALIDAD DEPORTIVA</span>
      <h2>{scope==="all"?"Resumen general":names[scope]||scope}</h2>
      <p>Fotos de los medios · titulares con fuente.</p></div>
