@@ -164,7 +164,7 @@ def _same_article(expected: str, actual: str) -> bool:
     return a in b or SequenceMatcher(None, a, b).ratio() >= .52
 
 
-@lru_cache(maxsize=128)
+@lru_cache(maxsize=384)
 def _resolve_article_image(url: str, title: str) -> str:
     if not _article_url(url):
         return ""
@@ -204,7 +204,7 @@ def _resolve_article_image(url: str, title: str) -> str:
     return ""
 
 
-@lru_cache(maxsize=96)
+@lru_cache(maxsize=384)
 def _make_thumb(url: str, title: str) -> bytes | None:
     remote = _resolve_article_image(url, title)
     if not remote:
@@ -212,17 +212,29 @@ def _make_thumb(url: str, title: str) -> bytes | None:
     try:
         with httpx.Client(timeout=httpx.Timeout(7.0), follow_redirects=False,
                           trust_env=False, headers={"Accept":"image/avif,image/webp,image/jpeg,image/png,image/*"}) as client:
-            with client.stream("GET", remote) as r:
-                if r.status_code != 200 or not r.headers.get("content-type","").lower().startswith("image/"):
-                    return None
-                chunks=[]
-                length=0
-                for chunk in r.iter_bytes():
-                    length+=len(chunk)
-                    if length > 5_000_000:
+            image_url=remote
+            payload=None
+            for _ in range(3):
+                with client.stream("GET", image_url) as r:
+                    if r.status_code in (301,302,303,307,308):
+                        redirected=urljoin(image_url,r.headers.get("location",""))
+                        if not _public_https(redirected):
+                            return None
+                        image_url=redirected
+                        continue
+                    if r.status_code != 200 or not r.headers.get("content-type","").lower().startswith("image/"):
                         return None
-                    chunks.append(chunk)
-                payload=b"".join(chunks)
+                    chunks=[]
+                    length=0
+                    for chunk in r.iter_bytes():
+                        length+=len(chunk)
+                        if length > 5_000_000:
+                            return None
+                        chunks.append(chunk)
+                    payload=b"".join(chunks)
+                    break
+            if not payload:
+                return None
         with Image.open(io.BytesIO(payload)) as image:
             if image.width < 280 or image.height < 160 or image.width*image.height>24_000_000:
                 return None

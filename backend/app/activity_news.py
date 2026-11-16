@@ -179,7 +179,7 @@ def _sport_news(sport: str, limit: int) -> list[dict]:
     checked: dict[str, bool] = {}
     with ThreadPoolExecutor(max_workers=5) as pool:
         futures = {pool.submit(_make_thumb, a["source_url"], a["title"]):a["source_url"]
-                   for a in ranked[:16]}
+                   for a in ranked[:(12 if limit>=3 else 7)]}
         for future in as_completed(futures):
             try:
                 checked[futures[future]] = bool(future.result())
