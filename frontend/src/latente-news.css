@@ -177,3 +177,34 @@ border-radius:9px;border:1px solid var(--line);background:var(--soft)}
 .latente-news--vertical .latente-news-header{align-items:stretch}
 .latente-news--vertical .latente-news-title{align-items:center;text-align:center}
 .latente-news--vertical .latente-news-header>a{align-self:flex-end}
+
+
+/* Brand layout, Nov 16: the actual Noticias artwork remains centered in
+   the whole panel while Latente is anchored to its far-left edge.
+   Percentage sizing prevents overlap even in narrow 245px activity rails. */
+.latente-news .latente-news-header .latente-news-title{
+  align-items:center;text-align:center;width:100%;
+}
+.latente-news .latente-news-brand{
+  position:relative;display:block;width:100%;min-width:0;
+  height:clamp(46px, 7vw, 64px);padding:0;margin:0;
+  line-height:1;overflow:visible;
+}
+.latente-news .latente-news-brand .latente-news-logo{
+  position:absolute;left:0;top:50%;transform:translateY(-50%);
+  display:block;width:min(21%, 94px);height:auto;max-height:none;
+  min-width:0;margin:0;padding:0;object-fit:contain;
+  flex:none;
+}
+.latente-news .latente-news-brand .latente-news-wordmark{
+  position:absolute;left:50%;top:50%;transform:translate(-50%, -50%);
+  display:block;width:min(54%, 260px);height:auto;max-height:none;
+  max-width:none;min-width:0;margin:0;padding:0;object-fit:contain;
+  flex:none;filter:none;
+}
+.latente-news .latente-news-header>a{align-self:flex-end}
+@media(max-width:580px){
+  .latente-news .latente-news-brand{
+    height:48px;
+  }
+}
