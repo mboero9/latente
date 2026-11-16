@@ -30,6 +30,13 @@ http {
   # Static Vite assets are excluded to keep initial loads fast. No UA bot bans:
   # Googlebot / AdsBot / AdSense crawlers need to reach the same real content.
   limit_req_zone $latente_client_key zone=latente_page_ratelimit:10m rate=12r/s;
+  # Very small write surface: registration only, with an independent rate limit.
+  limit_req_zone $latente_client_key zone=latente_subscriptions_limit:1m rate=3r/m;
+  map "$request_method:$uri" $latente_forbidden_method {
+    default 1;
+    ~^(GET|HEAD|OPTIONS): 0;
+    "POST:/api/subscriptions" 0;
+  }
   limit_conn_zone $latente_client_key zone=latente_api_connections:10m;
   limit_req_status 429;
   limit_conn_status 429;
@@ -65,9 +72,9 @@ http {
     sub_filter_once off;
     sub_filter '<script' '<script nonce="$request_id"';
     sub_filter '<link rel="modulepreload"' '<link nonce="$request_id" rel="modulepreload"';
-    # Latente is read-only; mutating methods have no public endpoint.
-    # Preserve GET/HEAD for Google crawlers and OPTIONS for API preflight.
-    if ($request_method !~ ^(GET|HEAD|OPTIONS)$) { return 405; }
+    # All methods except GET/HEAD/OPTIONS and a single subscription POST
+    # stay forbidden (the sports APIs remain strictly read-only).
+    if ($latente_forbidden_method) { return 405; }
     # Pruebas de vulnerabilidades comunes: nunca tratar estos paths como SPA.
     location ~* ^/(\\.env|\\.git|wp-admin|wp-login\\.php|xmlrpc\\.php|phpmyadmin|cgi-bin|vendor/phpunit|server-status|actuator)(/|$) {
       return 404;
@@ -96,6 +103,23 @@ http {
     # Block descendants before FastAPI can redirect trailing slashes.
     location ~* ^/api/(?:docs|openapi\.json)(?:/|$) { return 404; }
 
+    location = /api/subscriptions {
+      # The only permitted write route, with dedicated per-client throttling.
+      limit_except POST { deny all; }
+      client_max_body_size 4k;
+      limit_req zone=latente_subscriptions_limit burst=4 nodelay;
+      limit_conn latente_api_connections 4;
+      resolver ${NGINX_RESOLVER} valid=10s ipv6=off;
+      set $api http://${API_HOST}:${API_PORT};
+      proxy_pass $api$request_uri;
+      proxy_http_version 1.1;
+      proxy_set_header Host $host;
+      proxy_set_header Connection "";
+      proxy_connect_timeout 10s;
+      proxy_read_timeout 15s;
+      proxy_hide_header Server;
+      add_header Cache-Control "no-store" always;
+    }
     location /api/ {
       limit_except GET OPTIONS { deny all; }
       # Control por IP: 12 r/s sostenidas y una rafaga acotada para la carga

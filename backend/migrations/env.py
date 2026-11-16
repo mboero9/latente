@@ -1,6 +1,7 @@
 from alembic import context
 from app.db import engine, Base
 from app import models  # noqa: F401
+from app import subscriptions  # noqa: F401 — new newsletter table
 
 if context.is_offline_mode():
     context.configure(url=engine.url, target_metadata=Base.metadata, literal_binds=True)

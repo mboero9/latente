@@ -1,4 +1,5 @@
 import "./style.css";
+import { SubscriptionButton } from "./subscription";
 import "./focus-card.css";
 import { ARGENTINA_URUGUAY_FIXTURE_ID, TELEFE_ARGENTINA_URUGUAY } from "./confirmed-match-transmissions";
 import { liveSnapshotExpiresAt, newestFootballFixtures } from "./football-live";
@@ -2201,7 +2202,8 @@ function App() {
           {!view && <MobileHomeShortcuts/>}
           <div class="utility-bar">
             <span>LATENTE.CFD - Clubes, Fútbol y Deportes</span>
-            <label class="timezone">
+            <div class="utility-controls">
+              <label class="timezone">
               Horarios
               <select
                 aria-label="Zona horaria"
@@ -2215,6 +2217,8 @@ function App() {
                 <option value="UTC">UTC</option>
               </select>
             </label>
+              <SubscriptionButton />
+            </div>
           </div>
           {/* One responsive campaign above the editorial content on Home,
               sports, leagues and championship pages (not individual matches). */}

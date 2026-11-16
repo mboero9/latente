@@ -1,0 +1,112 @@
+/* Latente — accessible, responsive 3D subscription CTA and modal */
+.utility-controls{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0}
+.subscribe-cta{
+  position:relative;isolation:isolate;display:inline-flex;align-items:center;
+  justify-content:center;gap:10px;min-width:183px;min-height:56px;
+  padding:7px 12px;color:#fff;border:1px solid #41c8ff;border-bottom:4px solid #09275f;
+  border-radius:14px;background:linear-gradient(145deg,#159ce9 0%,#076dc0 30%,#064591 64%,#09235e 100%);
+  box-shadow:inset 0 2px 0 #b1eeff83,inset 0 -2px 6px #001b50,
+     0 7px 14px #05356e4f,0 2px 0 #012344;
+  text-align:left;letter-spacing:0;overflow:hidden;cursor:pointer;
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+}
+.subscribe-cta:before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(110deg,transparent 32%,#ffffff25 47%,transparent 62%);
+  transform:translateX(-120%);transition:transform .55s ease;
+}
+.subscribe-cta:hover,.subscribe-cta:focus-visible{
+  color:#fff;transform:translateY(-4px) scale(1.035);
+  box-shadow:inset 0 2px #c2eeffb3,inset 0 -2px 8px #001b50,
+    0 12px 22px #064d8c88,0 4px 0 #022d62;
+}
+.subscribe-cta:hover:before,.subscribe-cta:focus-visible:before{
+  transform:translateX(120%)
+}
+.subscribe-cta:active{transform:translateY(1px) scale(.99)}
+.subscribe-cta-icon{
+  display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;
+  border:1px solid #6ce7ffad;border-radius:11px;
+  background:linear-gradient(155deg,#4ec9fa8a,#045cb0);
+  box-shadow:inset 0 1px #ffffff8c,0 4px 10px #00295b78;
+}
+.subscribe-cta-icon svg{width:24px;height:24px}
+.subscribe-cta-label{display:flex;flex-direction:column;gap:3px}
+.subscribe-cta-label strong{font-size:1.08rem;font-weight:900;font-style:italic;line-height:1}
+.subscribe-cta-label small{font-size:.64rem;line-height:1;letter-spacing:0;color:#e7f9ff;font-weight:600;white-space:nowrap}
+.subscribe-cta-chevron{font-size:1.6rem;font-weight:900;line-height:1;opacity:.9}
+.subscribe-dialog{
+  position:fixed;width:min(96vw,550px);max-height:min(90dvh,820px);padding:0;
+  border:1px solid #1c9bd7;border-radius:20px;
+  background:var(--surface);color:var(--text);overflow:auto;
+  box-shadow:0 22px 65px #01182cab,0 4px 0 #0478b1;
+}
+.subscribe-dialog::backdrop{background:#06182db8;backdrop-filter:blur(4px)}
+.subscribe-dialog-content{position:relative;padding:25px clamp(16px,4vw,30px) 30px}
+.subscribe-intro{text-align:center;padding:5px 18px 17px;border-bottom:1px solid var(--line)}
+.subscribe-intro img{display:block;margin:0 auto 7px;max-width:160px;object-fit:contain}
+.subscribe-intro-tag{font-size:.61rem;font-weight:850;color:var(--green);letter-spacing:.11em}
+.subscribe-intro h2{font-size:1.35rem;margin:6px 0;font-weight:900}
+.subscribe-intro p{font-size:.8rem;color:var(--muted)}
+.subscribe-close{
+  position:absolute;right:12px;top:10px;z-index:1;width:34px;height:34px;
+  padding:0;border-radius:50%;font-size:1.6rem;line-height:1;
+}
+.subscribe-form{display:flex;flex-direction:column;gap:13px;padding-top:16px}
+.subscribe-form>label,.subscribe-field-grid>label{
+  display:flex;flex-direction:column;align-items:stretch;gap:5px;
+  font-size:.79rem;font-weight:750;letter-spacing:0;
+}
+.subscribe-form label>span[aria-hidden]{color:#c52346}
+.subscribe-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.subscribe-form input:not([type="checkbox"]),.subscribe-form select{
+  width:100%;min-width:0;min-height:43px;padding:10px;
+  border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);
+}
+.subscribe-form fieldset{padding:10px 12px;border:1px solid var(--line);border-radius:11px;min-width:0}
+.subscribe-form legend{font-size:.79rem;font-weight:800;padding:0 5px}
+.subscribe-form legend span,.subscribe-optional{color:var(--muted);font-size:.7rem;font-weight:450}
+.subscribe-options,.subscribe-sport-list{display:flex;flex-wrap:wrap;gap:7px 12px}
+.subscribe-options label,.subscribe-sport-list label{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.75rem;font-weight:600;cursor:pointer;letter-spacing:0;
+}
+.subscribe-form input[type="checkbox"]{accent-color:#007dbf;width:16px;height:16px;min-height:auto;margin:0;flex-shrink:0}
+.subscribe-sport-list{max-height:124px;overflow:auto;align-content:flex-start}
+.subscribe-sport-list label{padding:4px 6px;background:var(--soft);border-radius:8px}
+.subscribe-consent{display:flex;flex-direction:row!important;align-items:flex-start!important;gap:10px!important;font-weight:450!important}
+.subscribe-consent span{font-size:.75rem;line-height:1.5}
+.subscribe-consent a{color:var(--green);text-decoration:underline}
+.subscribe-honeypot{position:absolute;left:-9999px;opacity:0;pointer-events:none}
+.subscribe-submit{
+  width:100%;min-height:47px;border-radius:11px;border:1px solid #45c4ff;
+  color:#fff;background:linear-gradient(140deg,#16aceb,#075faa 60%,#063b83);
+  box-shadow:0 4px 0 #002b5e,0 9px 12px #004f8d29;font-weight:850;
+}
+.subscribe-submit:hover{color:#fff;filter:brightness(1.09)}
+.subscribe-disclaimer{font-size:.69rem;line-height:1.5;color:var(--muted);text-align:center}
+.subscribe-error{color:#c32c45;font-size:.75rem;line-height:1.5}
+.subscribe-success{text-align:center;padding:34px 5px 15px}
+.subscribe-success>span{display:grid;place-items:center;margin:0 auto 12px;border-radius:50%;
+  width:56px;height:56px;background:#d5f9e6;color:#006c43;font-size:2rem;font-weight:900}
+.subscribe-success h3{font-size:1.25rem;margin-bottom:7px}
+.subscribe-success p{font-size:.85rem;line-height:1.55;color:var(--muted);margin-bottom:22px}
+@media(max-width:900px){
+  .utility-controls{gap:7px}
+  .subscribe-cta{min-width:130px;padding:6px 8px;min-height:46px}
+  .subscribe-cta-label strong{font-size:.92rem}
+  .subscribe-cta-label small{display:none}
+  .subscribe-cta-icon{flex-basis:29px;width:29px;height:29px}
+  .subscribe-cta-icon svg{width:20px;height:20px}
+}
+@media(max-width:600px){
+  .utility-bar{flex-wrap:wrap;row-gap:10px}
+  .utility-controls{width:100%;justify-content:space-between}
+  .subscribe-cta{min-width:142px}
+  .subscribe-field-grid{grid-template-columns:1fr}
+  .subscribe-dialog{max-height:92dvh}
+}
+@media(prefers-reduced-motion:reduce){
+  .subscribe-cta,.subscribe-cta:before{transition:none}
+  .subscribe-cta:hover,.subscribe-cta:focus-visible{transform:none}
+}

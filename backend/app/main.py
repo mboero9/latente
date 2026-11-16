@@ -30,6 +30,8 @@ from .competition_rules import rule_for, describe, match_resolution, sport_resol
 
 @asynccontextmanager
 async def lifespan(app):
+    from .subscriptions import ensure_subscriber_table
+    ensure_subscriber_table()
     if settings.mode == "demo":
         from .demo import seed_demo
 
@@ -54,11 +56,13 @@ from .news_photos import router as news_photos_router
 app.include_router(news_photos_router)
 from .activity_news import router as activity_news_router
 app.include_router(activity_news_router)
+from .subscriptions import router as subscription_router
+app.include_router(subscription_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=list(settings.origins),
-    allow_methods=["GET"],
-    allow_headers=["Accept"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Accept", "Content-Type"],
     allow_credentials=False,
 )
 
