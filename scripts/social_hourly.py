@@ -46,7 +46,8 @@ NEWS_ONLY_ORDER = ("f1", "mlb", "wnba", "basketball", "golf", "cricket", "boxing
                    "hockey", "handball", "volleyball", "badminton", "poker", "afl")
 NEWS_ORDER = ORDER + NEWS_ONLY_ORDER
 SOURCE_FEEDS = {
-    "futbol": ("https://feeds.bbci.co.uk/sport/football/rss.xml",
+    "futbol": ("https://www.ole.com.ar/rss/ultimas-noticias/",
+               "https://feeds.bbci.co.uk/sport/football/rss.xml",
                "https://www.espn.com/espn/rss/soccer/news"),
     "nba": ("https://feeds.bbci.co.uk/sport/basketball/rss.xml",
             "https://www.espn.com/espn/rss/nba/news"),
@@ -58,7 +59,8 @@ SOURCE_FEEDS = {
             "https://www.espn.com/espn/rss/nfl/news"),
     "nhl": ("https://thehockeynews.com/rss/THNHOME/full/",
             "https://www.espn.com/espn/rss/nhl/news"),
-    "f1": ("https://feeds.bbci.co.uk/sport/formula1/rss.xml",),
+    "f1": ("https://es.motorsport.com/rss/f1/news/",
+           "https://feeds.bbci.co.uk/sport/formula1/rss.xml",),
     "mlb": ("https://www.espn.com/espn/rss/mlb/news",),
     "wnba": ("https://www.espn.com/espn/rss/wnba/news",),
     "basketball": ("https://feeds.bbci.co.uk/sport/basketball/rss.xml",),
@@ -66,7 +68,8 @@ SOURCE_FEEDS = {
     "cricket": ("https://feeds.bbci.co.uk/sport/cricket/rss.xml",),
     "boxing": ("https://feeds.bbci.co.uk/sport/boxing/rss.xml",),
     "mma": ("https://feeds.bbci.co.uk/sport/mixed-martial-arts/rss.xml",),
-    "motogp": ("https://feeds.bbci.co.uk/sport/motorsport/rss.xml",),
+    "motogp": ("https://es.motorsport.com/rss/motogp/news/",
+               "https://feeds.bbci.co.uk/sport/motorsport/rss.xml",),
     "afl": ("https://www.afl.com.au/rss",),
 }
 
@@ -120,23 +123,11 @@ def rss_image(item: ET.Element) -> str:
 # Explicitly dated, source-backed editorial rescue edition.
 # This temporary archive disappears automatically after NEWS_ARCHIVE_DAYS.
 CURATED_NEWS = [
-    {"sport":"f1","title":"La F1 anticipa cinco claves del Gran Premio de Las Vegas 2026","source":"Formula 1","source_url":"https://www.formula1.com/en/latest/article/its-race-week-5-storylines-were-excited-about-ahead-of-the-2026-las-vegas-grand-prix.3fjavheTbHD8fjZI0i7BWd","date":"2026-11-16",
+    {"sport":"f1","title":"La F1 anticipa cinco claves del Gran Premio de Las Vegas 2026",
+     "source":"Formula 1","source_url":"https://www.formula1.com/en/latest/article/its-race-week-5-storylines-were-excited-about-ahead-of-the-2026-las-vegas-grand-prix.3fjavheTbHD8fjZI0i7BWd",
+     "date":"2026-11-16",
      "summary":"La Fórmula 1 llega a Las Vegas para la 21.ª fecha de 2026. Chris Medland repasa los cinco temas principales de la previa del Gran Premio.",
      "thumb_image":"/social/hora/thumbs/f1-las-vegas-2026-demo.webp"},
-    {"sport":"motogp","title":"MotoGP llega a Portugal con Márquez, Martín y Bezzecchi en la pelea por el título","source":"MotoGP","source_url":"https://www.motogp.com/en/news/latest-news","date":"2026-11-16"},
-    {"sport":"volleyball","title":"El Mundial de Clubes femenino 2026 anuncia sus planteles destacados","source":"Volleyball World","source_url":"https://en.volleyballworld.com/news/","date":"2026-11-13"},
-    {"sport":"handball","title":"Argentina y Brasil reparten los títulos sudamericanos juveniles de handball","source":"IHF","source_url":"https://www.ihf.info/media-center/news","date":"2026-11-15"},
-    {"sport":"golf","title":"McIlroy conquista otro título de temporada del DP World Tour","source":"PGA Tour","source_url":"https://www.pgatour.com/news","date":"2026-11-15"},
-    {"sport":"cricket","title":"La ICC confirma la reelección de Jay Shah como presidente","source":"International Cricket Council","source_url":"https://www.icc-cricket.com/media-releases/icc-board-confirms-jay-shah-s-unopposed-reappointment-as-chair-for-second-term","date":"2026-11-16"},
-    {"sport":"boxing","title":"Darius Fulghum sorprende a Diego Pacheco en su enfrentamiento","source":"BoxingScene","source_url":"https://www.boxingscene.com/","date":"2026-11-15"},
-    {"sport":"mma","title":"Ciryl Gane defiende el título de peso pesado en UFC 334","source":"MMA Fighting","source_url":"https://www.mmafighting.com/archives/latest-news/2026/11/1","date":"2026-11-15"},
-    {"sport":"poker","title":"Triton Poker North Cyprus reúne torneos de alto premio durante noviembre","source":"PokerNews","source_url":"https://www.pokernews.com/live-reporting/","date":"2026-11-15"},
-    {"sport":"badminton","title":"Lakshya Sen conquista el Kumamoto Masters y apunta al cierre del BWF Tour","source":"Karnataka Badminton Association","source_url":"https://kba.org.in/en/2026/","date":"2026-11-16"},
-    {"sport":"hockey","title":"La FIH prepara una nueva etapa de la Pro League con participación argentina","source":"FIH","source_url":"https://www.fih.hockey/News","date":"2026-11-13"},
-    {"sport":"afl","title":"La AFL anuncia modificaciones al reglamento para la temporada 2027","source":"AFL","source_url":"https://www.afl.com.au/news/1641536/changes-to-kick-in-rule-among-five-rule-tweaks-ahead-of-2027-season","date":"2026-11-16"},
-    {"sport":"mlb","title":"Milwaukee Brewers incorpora al relevista Ryan Walker desde San Francisco","source":"MLB.com","source_url":"https://www.mlb.com/news","date":"2026-11-15"},
-    {"sport":"wnba","title":"Toronto Tempo consigue la primera selección del Draft 2027 de la WNBA","source":"WNBA","source_url":"https://www.wnba.com/news","date":"2026-11-16"},
-    {"sport":"nfl","title":"La NFL repasa la jornada 10 con el encuentro Patriots–Lions en Múnich","source":"NFL","source_url":"https://www.nfl.com/news/nfl-how-to-watch-week-10-nfl-games-schedule-munich-game-details-and-more","date":"2026-11-15"},
 ]
 
 def curated_news(now: datetime, sport: str) -> list[dict]:
@@ -163,7 +154,7 @@ def curated_news(now: datetime, sport: str) -> list[dict]:
 TRUSTED_NEWS_HOSTS = {"www.bbc.co.uk", "www.bbc.com", "www.espn.com",
                       "www.espn.co.uk", "www.espn.in", "feeds.bbci.co.uk",
                       "thehockeynews.com", "www.thehockeynews.com",
-                      "www.afl.com.au", "news.google.com"}
+                      "www.afl.com.au", "www.ole.com.ar", "es.motorsport.com", "news.google.com"}
 FOOTBALL_RANK = {2: 0, 13: 1, 3: 2, 128: 3, 11: 4, 130: 5,
                  39: 6, 140: 7, 135: 8, 78: 9, 61: 10, 71: 11}
 RUGBY_PRIORITY = ("urba", "championship", "top-14", "premiership",
@@ -349,6 +340,13 @@ def rss_items(sport: str, now: datetime) -> list:
                 host = (urlparse(url).hostname or "").lower()
                 if urlparse(url).scheme != "https" or host not in TRUSTED_NEWS_HOSTS:
                     continue
+                # Google News can help the editor discover links, but its RSS
+                # URL is not a direct publisher article or validated photo.
+                if host == "news.google.com":
+                    continue
+                if host == "www.ole.com.ar" and sport == "futbol" and not re.search(
+                    r"\b(fútbol|futbol|boca|river|clausura|messi|liga|libertadores|sudamericana|selección|gol|fixture)\b", title, re.I):
+                    continue
                 published = parsedate_to_datetime(raw)
                 if published.tzinfo is None:
                     continue
@@ -359,7 +357,10 @@ def rss_items(sport: str, now: datetime) -> list:
                 source = ("Google Noticias · " + publisher if host == "news.google.com" and publisher
                           else "Google Noticias" if host == "news.google.com"
                           else "BBC Sport" if "bbc" in host
-                          else "The Hockey News" if "hockeynews" in host else "ESPN")
+                          else "The Hockey News" if "hockeynews" in host
+                          else "Olé" if "ole.com.ar" in host
+                          else "Motorsport.com ES" if "motorsport.com" in host
+                          else "ESPN")
                 # Use the publisher's own RSS description as a short factual excerpt.
                 # Never synthesize a story from its headline.
                 rss_description = item.findtext("description") or ""
@@ -547,6 +548,11 @@ def main() -> None:
                     and day >= prior["date"] >= (now.astimezone(TZ).date() - timedelta(days=NEWS_ARCHIVE_DAYS)).isoformat())
                 original_art_ok = prior.get("kind")=="noticias" and bool(prior.get("thumb_image"))
                 has_image = bool(prior.get("image")) and (PUBLIC / str(prior.get("image", "")).lstrip("/")).exists()
+                approved_rescue_urls = {x["source_url"] for x in CURATED_NEWS}
+                if (prior.get("kind") == "noticias"
+                        and str(prior.get("id", "")).startswith("curated-")
+                        and prior.get("source_url") not in approved_rescue_urls):
+                    continue
                 if (age_ok and prior.get("kind") == kind and prior.get("sport") == sport
                         and (has_image or original_art_ok)
                         and prior not in selected):
