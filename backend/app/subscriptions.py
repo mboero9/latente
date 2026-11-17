@@ -230,7 +230,7 @@ def send_welcome_email(subscriber_id: int) -> None:
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#07162c;padding:32px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;background:#0c2240;border-radius:18px">
 <tr><td style="padding:32px;text-align:center">
-<img src="https://latente.cfd/latente-logo-3d.png" width="160" alt="Latente" style="max-width:160px;height:auto">
+<img src="https://latente.cfd/images/brand/latente-welcome-mark.svg" width="160" height="160" alt="Latente" style="display:block;width:160px;height:160px;max-width:100%;object-fit:contain;margin:0 auto;border:0">
 <div style="height:3px;background:#44c9f4;margin:26px 0"></div>
 <h1 style="font-size:30px;color:#ffffff;margin:0 0 18px">¡Bienvenido, {safe_name}!</h1>
 <p style="font-size:17px;line-height:1.6;color:#e2f3ff">Ya estás suscripto a las novedades que seleccionaste.</p>
