@@ -350,6 +350,7 @@ def register_signup(payload: Signup, request: Request, background: BackgroundTas
     origin = request.headers.get("origin", "")
     if origin and origin not in (
         "https://latente.cfd", "https://www.latente.cfd",
+        "https://latente.ar", "https://www.latente.ar",
         "http://localhost:5173", "http://localhost:8080",
     ):
         raise HTTPException(403, "Origen no permitido")
