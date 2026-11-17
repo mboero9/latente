@@ -60,7 +60,7 @@ from .subscriptions import router as subscription_router
 app.include_router(subscription_router)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=list(settings.origins),
+    allow_origins=list(dict.fromkeys((*settings.origins, "https://latente.ar", "https://www.latente.ar"))),
     allow_methods=["GET", "POST"],
     allow_headers=["Accept", "Content-Type"],
     allow_credentials=False,
