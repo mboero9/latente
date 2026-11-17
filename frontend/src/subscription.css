@@ -1,5 +1,5 @@
 /* Latente — accessible, responsive 3D subscription CTA and modal */
-.utility-controls{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0}
+.utility-controls{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0;margin-left:auto}
 .subscribe-cta{
   position:relative;isolation:isolate;display:inline-flex;align-items:center;
   justify-content:center;gap:10px;min-width:183px;min-height:56px;
@@ -101,7 +101,7 @@
 }
 @media(max-width:600px){
   .utility-bar{flex-wrap:wrap;row-gap:10px}
-  .utility-controls{width:100%;justify-content:space-between}
+  .utility-controls{width:100%;justify-content:flex-end;gap:8px}
   .subscribe-cta{min-width:142px}
   .subscribe-field-grid{grid-template-columns:1fr}
   .subscribe-dialog{max-height:92dvh}
