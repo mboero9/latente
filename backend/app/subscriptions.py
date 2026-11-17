@@ -117,7 +117,7 @@ def send_signup_notification(subscriber_id: int) -> None:
             return
         message = EmailMessage()
         message["Subject"] = "Nueva solicitud de suscripción | Latente"
-        message["From"] = os.environ["SUBSCRIPTION_SMTP_FROM"]
+        message["From"] = (os.getenv("SUBSCRIPTION_RESEND_FROM") if resend_ready() else None) or os.getenv("SUBSCRIPTION_SMTP_FROM") or os.getenv("SMTP_FROM") or "Latente <onboarding@resend.dev>"
         message["To"] = os.getenv("SUBSCRIPTION_NOTIFY_TO", "contacto@latente.cfd")
         message.set_content(
             "Nueva solicitud registrada en latente.cfd\n\n"
@@ -308,6 +308,8 @@ def register_signup(payload: Signup, request: Request, background: BackgroundTas
                 # preferences, but allow testing a previously unsent alert.
                 if previous.notification_sent_at is None and notification_ready():
                     background.add_task(send_signup_notification, previous.id)
+                    # Retry welcome for existing registrations that have no confirmed notification.
+                    background.add_task(send_welcome_email, previous.id)
                 return {"status": "received"}
             sub = SportsSubscriber(
                 first_name=payload.first_name, last_name=payload.last_name,
