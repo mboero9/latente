@@ -181,7 +181,7 @@ def send_signup_notification(subscriber_id: int) -> None:
         message["From"] = (os.getenv("SUBSCRIPTION_RESEND_FROM") if resend_ready() else None) or os.getenv("SUBSCRIPTION_SMTP_FROM") or os.getenv("SMTP_FROM") or "Latente <onboarding@resend.dev>"
         message["To"] = os.getenv("SUBSCRIPTION_NOTIFY_TO", "contacto@latente.cfd")
         message.set_content(
-            "Nueva solicitud registrada en latente.cfd\n\n"
+            "Nueva solicitud registrada en latente.ar\n\n"
             "Nombre: " + sub.first_name + "\nApellido: " + sub.last_name +
             "\nEmail: " + sub.email + "\nDeportes: " + ", ".join(sub.sports) +
             "\nNoticias: " + ("sí" if sub.send_news else "no") +
@@ -284,7 +284,7 @@ def send_welcome_email(subscriber_id: int) -> None:
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#07162c;padding:32px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;background:#0c2240;border-radius:18px">
 <tr><td style="padding:32px;text-align:center">
-<img src="https://latente.cfd/latente-logo-3d.png" width="420" alt="Latente" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border:0">
+<img src="https://latente.ar/latente-logo-3d.png" width="420" alt="Latente" style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border:0">
 <div style="height:3px;background:#44c9f4;margin:26px 0"></div>
 <h1 style="font-size:30px;color:#ffffff;margin:0 0 18px">¡Bienvenido, {safe_name}!</h1>
 <p style="font-size:17px;line-height:1.6;color:#e2f3ff">Ya estás suscripto a las novedades que seleccionaste.</p>

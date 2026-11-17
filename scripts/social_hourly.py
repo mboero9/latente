@@ -31,7 +31,7 @@ DATA = DEST / "data.json"
 STATE = ROOT / "marketing" / "social-hourly-state.json"
 LOGO = PUBLIC / "latente-logo-3d.png"
 TZ = ZoneInfo("America/Argentina/Buenos_Aires")
-BASE = "https://latente.cfd"
+BASE = "https://latente.ar"
 ORDER = ("futbol", "nba", "rugby", "tenis", "nfl", "nhl")
 SPORT_LABEL = {"futbol": "FÚTBOL", "nba": "NBA", "rugby": "RUGBY",
                "tenis": "TENIS", "nfl": "NFL", "nhl": "NHL",
@@ -174,7 +174,7 @@ def fetch(url: str, *, max_bytes: int = 2_000_000) -> bytes:
     if urlparse(url).scheme != "https":
         raise ValueError("Solo HTTPS")
     request = Request(url, headers={"Accept": "application/json, application/rss+xml, application/xml",
-                                    "User-Agent": "LatenteEditorialBot/1.0 (https://latente.cfd)"})
+                                    "User-Agent": "LatenteEditorialBot/1.0 (https://latente.ar)"})
     for attempt in range(3):
         try:
             with urlopen(request, timeout=16) as response:
@@ -449,7 +449,7 @@ def render(item: dict, output: Path) -> None:
     draw.text((60, 1052), "# " + SPORT_LABEL[item["sport"]] + " | " + item["kind"].upper(),
               font=fnt(34, True), fill="#d5f6ff")
     draw.rounded_rectangle((50, 1130, 1030, 1260), 24, fill="#fa9c24")
-    draw.text((90, 1170), "SEGUÍ TODO EN LATENTE.CFD", font=fnt(41, True), fill="#101c2b")
+    draw.text((90, 1170), "SEGUÍ TODO EN LATENTE.AR", font=fnt(41, True), fill="#101c2b")
     draw.text((58, 1301), "Datos atribuidos y verificados | Latente", font=fnt(23), fill="#bad5dd")
     output.parent.mkdir(parents=True, exist_ok=True)
     image.save(output, "JPEG", quality=83, optimize=True, subsampling=1)
@@ -530,7 +530,7 @@ def main() -> None:
                                          + " | " + item["competition"] + " | " + item["detail"]
                                          + " | Fuente: " + item["source"]
                                          + " | " + item["source_url"]
-                                         + " | https://latente.cfd")}
+                                         + " | https://latente.ar")}
                 selected.append(cards[item["id"]])
     # Retain attributed, dated editorial archives across brief news outages.
     # Match cards remain same-day only; archived match scores never pass as live.

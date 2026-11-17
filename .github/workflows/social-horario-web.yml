@@ -89,5 +89,5 @@ jobs:
           done
           echo "::error::No fue posible actualizar main sin sobrescribir cambios ajenos."
           exit 1
-      - name: Verificar despliegue HTTPS visible en latente.cfd
+      - name: Verificar despliegue HTTPS visible en latente.ar
         run: python scripts/verify_social_hourly_live.py

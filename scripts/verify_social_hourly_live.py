@@ -12,7 +12,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
-ORIGIN = "https://latente.cfd"
+ORIGIN = "https://latente.ar"
 LOCAL = Path("frontend/public/social/hora/data.json")
 
 

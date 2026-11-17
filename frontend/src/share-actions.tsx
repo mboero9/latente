@@ -42,7 +42,7 @@ export function ShareActions({title, path, kind = "pagina", language = currentLa
   return <div class="share-actions" role="group" aria-label={t.label} data-no-translate>
     {showWhatsApp && <a class="share-whatsapp" href={window.LatenteShare?.urlFor(path, "whatsapp", kind)
       ? `https://wa.me/?text=${encodeURIComponent(`${title}\n${window.LatenteShare.urlFor(path, "whatsapp", kind)}`)}`
-      : `https://wa.me/?text=${encodeURIComponent(`${title}\nhttps://latente.cfd${path}`)}`}
+      : `https://wa.me/?text=${encodeURIComponent(`${title}\nhttps://latente.ar${path}`)}`}
       target="_blank" rel="noopener noreferrer nofollow"
       onClick={e => {e.preventDefault(); void send("whatsapp");}}>WhatsApp ↗</a>}
     <button type="button" onClick={() => void send("copy")}>{t.link}</button>

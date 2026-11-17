@@ -10,7 +10,6 @@ import { UI_COMPLETIONS_EN, UI_COMPLETIONS_PT } from "./i18n-editorial-completio
 import { UI_AUDIT_EN, UI_AUDIT_PT } from "./i18n-ui-audit.ts";
 export type Language = "es" | "en" | "pt";
 const dictionary: Record<string, string> = {
-  "LATENTE.CFD - Clubes, Fútbol y Deportes": "LATENTE.CFD - Clubs, Football and Sports",
   "Cuota de consultas agotada": "Daily API request quota exhausted",
   "Mostramos la última información disponible; puede estar desactualizada.": "Showing the latest available information; it may be out of date.",
   "Se conserva la última copia; las consultas se reanudan al renovar la cuota diaria.": "Last saved scores remain visible; updates resume when the daily API quota resets.",
@@ -20,7 +19,7 @@ const dictionary: Record<string, string> = {
   "← Volver al partido": "← Back to match",
   "Plataformas oficiales para consultar": "Official streaming platforms",
   "Otras agendas legales": "Other legal viewing schedules",
-  "LATENTE.CFD · TRANSMISIONES LEGALES": "LATENTE.CFD · OFFICIAL STREAMING",
+  "LATENTE.AR · TRANSMISIONES LEGALES": "LATENTE.AR · OFFICIAL STREAMING",
   "Pago": "Paid",
   "Gratis según evento": "Free for selected events",
   "Registro / TV paga": "Sign-in / paid TV",
@@ -40,7 +39,6 @@ const dictionary: Record<string, string> = {
   "Buscar una liga o un país": "Search for a league or country",
   "Buscar equipo": "Search teams",
   "Explorar todas las ligas": "Explore all leagues",
-  "latente.cfd - Clubes, Fútbol y Deportes": "latente.cfd - Clubs, Football & Sports",
   "LA JORNADA": "MATCHDAY",
   "EN FOCO": "SPOTLIGHT",
   "En juego": "Live",

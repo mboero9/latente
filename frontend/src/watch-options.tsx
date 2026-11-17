@@ -35,7 +35,7 @@ export function WatchView({ id }: { id:number }) {
   return <section class="watch-view">
     <a class="back-link" href={`#/match/${id}`}>← Volver al partido</a>
     <div class="view-heading watch-match-heading"><div>
-      <span class="eyebrow">LATENTE.CFD · GUÍA DE TRANSMISIÓN POR PAÍS</span>
+      <span class="eyebrow">LATENTE.AR · GUÍA DE TRANSMISIÓN POR PAÍS</span>
       <h1>📺 Dónde ver el partido</h1>
       {match && <p><span data-no-translate>{match.home.name}</span> vs. <span data-no-translate>{match.away.name}</span> · <span data-no-translate>{match.league.name}</span></p>}
     </div></div>

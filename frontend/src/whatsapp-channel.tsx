@@ -20,9 +20,9 @@ export function WhatsAppChannel({language}: {language: Language}) {
 }
 
 const instagramLabels: Record<Language, string> = {
-  es: "Seguinos en Instagram: @latente.cfd (abre en otra pestaña)",
-  en: "Follow Latente on Instagram: @latente.cfd (opens in a new tab)",
-  pt: "Siga o Latente no Instagram: @latente.cfd (abre em outra aba)",
+  es: "Seguinos en el Instagram oficial de Latente (abre en otra pestaña)",
+  en: "Follow Latente on Instagram (opens in a new tab)",
+  pt: "Siga o Latente no Instagram (abre em outra aba)",
 };
 
 /** Official Instagram profile; drawn as an accessible, self-contained 3D-styled link. */

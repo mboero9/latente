@@ -15,7 +15,7 @@ from urllib.request import Request, urlopen
 PUBLISHER = "pub-9760821039036895"
 CHECKS = (
     ("/", 200, "text/html", ("google-adsense-account", "ca-" + PUBLISHER)),
-    ("/robots.txt", 200, "text/plain", ("User-agent:", "Sitemap: https://latente.cfd/sitemap.xml")),
+    ("/robots.txt", 200, "text/plain", ("User-agent:", "Sitemap: https://latente.ar/sitemap.xml")),
     ("/sitemap.xml", 200, "xml", ("<urlset", "/analisis/promedios-descenso.html")),
     ("/ads.txt", 200, "text/plain", ("google.com, " + PUBLISHER + ", DIRECT",)),
     ("/sobre-latente.html", 200, "text/html", ("<h1>", "Latente")),
@@ -43,12 +43,12 @@ def request_once(base, path, agent):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--base-url", default="https://latente.cfd", help="HTTPS production origin")
+    p.add_argument("--base-url", default="https://latente.ar", help="HTTPS production origin")
     args = p.parse_args()
     base = args.base_url.rstrip("/")
     parsed = urlparse(base)
     if parsed.scheme != "https" or not parsed.hostname or parsed.path or parsed.query or parsed.fragment:
-        p.error("Use only an HTTPS origin such as https://latente.cfd")
+        p.error("Use only an HTTPS origin such as https://latente.ar")
     problems = []
 
     try:
