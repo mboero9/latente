@@ -17,7 +17,7 @@
 .latente-news-logo>img{display:block;width:100%;height:auto}
 .latente-news-wordmark{display:inline-flex;align-items:baseline;white-space:nowrap;
   padding:0 4px 4px 0;font-family:"Arial Black","Arial Rounded MT Bold",ui-sans-serif,system-ui,sans-serif;
-  font-size:clamp(27px,9cqi,46px);font-weight:1000;line-height:1;letter-spacing:-.075em;
+  font-size:clamp(21px,6.8cqi,34px);font-weight:1000;line-height:1;letter-spacing:-.075em;
   color:#039bd7;filter:drop-shadow(0 5px 4px #062e4c26)}
 .latente-news-wordmark>span:first-child{color:#08a6e2;
   text-shadow:0 1px 0 #72ddff,1px 2px 0 #0479b5,2px 3px 0 #075883,3px 4px 0 #063753}
