@@ -208,10 +208,7 @@ def send_welcome_email(subscriber_id: int) -> None:
         name = sub.first_name
         message = EmailMessage()
         message["Subject"] = "¡Bienvenido a Latente! Tu suscripción está confirmada"
-        message["From"] = (os.getenv("SMTP_FROM") or
-                           os.getenv("SUBSCRIPTION_SMTP_FROM") or
-                           os.getenv("SUBSCRIPTION_RESEND_FROM") or
-                           "Latente <onboarding@resend.dev>")
+        message["From"] = ((os.getenv("SUBSCRIPTION_RESEND_FROM") or "Latente <onboarding@resend.dev>") if resend_ready() else (os.getenv("SMTP_FROM") or os.getenv("SUBSCRIPTION_SMTP_FROM") or "Latente <onboarding@resend.dev>"))
         message["To"] = sub.email
         message.set_content(
             f"¡Bienvenido, {name}!\n\n"
@@ -262,7 +259,7 @@ def send_welcome_email(subscriber_id: int) -> None:
                         },
                     )
                 if response.status_code not in (200, 201, 202):
-                    logger.warning("Latente welcome email not sent: provider status %s", response.status_code)
+                    logger.warning("Latente welcome email not sent: provider status %s, response %s", response.status_code, response.text[:500])
                 return
             host = os.getenv("SMTP_HOST") or os.getenv("SUBSCRIPTION_SMTP_HOST")
             user = os.getenv("SMTP_USER") or os.getenv("SUBSCRIPTION_SMTP_USER")
