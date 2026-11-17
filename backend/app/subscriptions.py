@@ -140,6 +140,34 @@ def resend_error_name(response: httpx.Response) -> str:
         pass
     return "unknown"
 
+def send_resend_email(client: httpx.Client, kind: str, subscriber_id: int, payload: dict) -> httpx.Response:
+    """Try the configured sender; use the previously verified domain on 403.
+
+    This keeps subscriptions deliverable while a newly requested sending
+    domain is pending verification at the provider.
+    """
+    def send(data: dict) -> httpx.Response:
+        return client.post(
+            "https://api.resend.com/emails",
+            headers={
+                "Authorization": "Bearer " + os.environ["SUBSCRIPTION_RESEND_API_KEY"],
+                "Idempotency-Key": resend_idempotency_key(kind, subscriber_id, data),
+            },
+            json=data,
+        )
+
+    response = send(payload)
+    if response.status_code == 403:
+        fallback_sender = (os.getenv("SUBSCRIPTION_RESEND_FALLBACK_FROM")
+                           or "Latente <noticias@mbdevs.xyz>").strip()
+        if fallback_sender and fallback_sender != payload["from"]:
+            logger.warning(
+                "Latente %s sender rejected (403, %s); retrying via verified fallback sender",
+                kind, resend_error_name(response),
+            )
+            response = send({**payload, "from": fallback_sender})
+    return response
+
 def send_signup_notification(subscriber_id: int) -> None:
     """Best-effort admin mail, after the database transaction commits."""
     if not notification_ready():
@@ -177,15 +205,8 @@ def send_signup_notification(subscriber_id: int) -> None:
                     "text": message.get_content(),
                 }
                 with httpx.Client(timeout=10, follow_redirects=False) as client:
-                    response = client.post(
-                        "https://api.resend.com/emails",
-                        headers={
-                            "Authorization": "Bearer " + os.environ["SUBSCRIPTION_RESEND_API_KEY"],
-                            "Idempotency-Key": resend_idempotency_key(
-                                "subscription", subscriber_id, email_payload
-                            ),
-                        },
-                        json=email_payload,
+                    response = send_resend_email(
+                        client, "subscription", subscriber_id, email_payload
                     )
                 if response.status_code not in (200, 201, 202):
                     logger.warning("Latente signup saved; Resend API status %s (%s)",
@@ -287,15 +308,8 @@ def send_welcome_email(subscriber_id: int) -> None:
                     "text": message.get_body(preferencelist=("plain",)).get_content(),
                 }
                 with httpx.Client(timeout=10, follow_redirects=False) as client:
-                    response = client.post(
-                        "https://api.resend.com/emails",
-                        headers={
-                            "Authorization": "Bearer " + os.environ["SUBSCRIPTION_RESEND_API_KEY"],
-                            "Idempotency-Key": resend_idempotency_key(
-                                "welcome", subscriber_id, email_payload
-                            ),
-                        },
-                        json=email_payload,
+                    response = send_resend_email(
+                        client, "welcome", subscriber_id, email_payload
                     )
                 if response.status_code not in (200, 201, 202):
                     logger.warning(
