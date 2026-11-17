@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 
 /**
  * Optional ad spaces (including two desktop-only vertical rails).
@@ -65,6 +65,7 @@ function loadAdsense() {
 declare global {
   interface Window {
     adsbygoogle?: Record<string, unknown>[];
+    latenteManageCookies?: () => void;
   }
 }
 
@@ -142,6 +143,105 @@ const betssonCreatives = {
   mobile: "https://c.bannerflow.net/a/6687b6185c0c75372b08a43f?did=657fff592225a91f2b2e2296&deeplink=on&adgroupid=6687b6185c0c75372b08a446&redirecturl=https://record.caba.betsson.bet.ar/_wWgR2CkEwCnFzZ2jGQhZiWiIpv4mgE0q/1&media=208343&campaign=1",
   desktop: "https://c.bannerflow.net/a/6a35541c1a5b863d11126646?did=657fff592225a91f2b2e2296&deeplink=on&adgroupid=6687b6185c0c75372b08a446&redirecturl=https://record.caba.betsson.bet.ar/_wWgR2CkEwCk7nqAkBHEfy9Z9mTUf6nDH/1&media=210836&campaign=1",
 } as const;
+
+
+/**
+ * Home-only Adsterra display inventory supplied by the publisher.
+ * Never run third-party ad Javascript in the main document: sandbox it in a
+ * separate, opaque-origin srcdoc frame with no top-navigation permission.
+ * The placement is loaded only after explicit advertising consent.
+ */
+const adsterraDisplayUnits = {
+  desktop: {
+    key: "b40c160d5987ee27321eaa9d37ab8261",
+    url: "https://czernik.org/22/b40c160d5987ee27321eaa9d37ab8261",
+    width: 468,
+    height: 60,
+  },
+  mobile: {
+    key: "33ca3d18a03c73018b5986d4667f35ed",
+    url: "https://czernik.org/22/33ca3d18a03c73018b5986d4667f35ed",
+    width: 320,
+    height: 50,
+  },
+} as const;
+
+function hasAdvertisingConsent(): boolean {
+  try {
+    return JSON.parse(localStorage.getItem("latente-cookie-preferences-v1") || "null") === "all";
+  } catch {
+    return false;
+  }
+}
+
+export function LatenteDisplayBanner() {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [allowed, setAllowed] = useState(hasAdvertisingConsent);
+  const [mobile, setMobile] = useState(() => window.matchMedia("(max-width: 800px)").matches);
+  const unit = mobile ? adsterraDisplayUnits.mobile : adsterraDisplayUnits.desktop;
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 800px)");
+    const onResize = () => setMobile(query.matches);
+    query.addEventListener("change", onResize);
+    return () => query.removeEventListener("change", onResize);
+  }, []);
+
+  useEffect(() => {
+    const update = () => setAllowed(hasAdvertisingConsent());
+    window.addEventListener("latente:consent-updated", update);
+    window.addEventListener("storage", update);
+    return () => {
+      window.removeEventListener("latente:consent-updated", update);
+      window.removeEventListener("storage", update);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!allowed || !frame.current) return;
+    // Railway inserts this nonce into index.html. srcdoc frames inherit CSP.
+    const nonce = document.querySelector<HTMLScriptElement>("script[nonce]")?.nonce || "";
+    const nonceAttribute = nonce ? ' nonce="' + nonce + '"' : "";
+    const options = JSON.stringify({
+      key: unit.key, format: "iframe", height: unit.height, width: unit.width, params: {},
+    });
+    frame.current.srcdoc = '<!doctype html><html><head><meta charset="utf-8">'
+      + '<meta name="viewport" content="width=device-width,initial-scale=1"></head>'
+      + '<body style="margin:0;overflow:hidden;background:transparent">'
+      + '<script' + nonceAttribute + '>window.atOptions=' + options + ';</scr' + 'ipt>'
+      + '<script' + nonceAttribute + ' src="' + unit.url + '"></scr' + 'ipt>'
+      + '</body></html>';
+    return () => { if (frame.current) frame.current.srcdoc = ""; };
+  }, [allowed, mobile]);
+
+  return (
+    <aside class="latente-display-ad" aria-label="Publicidad">
+      <span class="latente-display-ad__label">Publicidad</span>
+      {allowed ? (
+        <iframe
+          key={mobile ? "mobile" : "desktop"}
+          ref={frame}
+          class="latente-display-ad__frame"
+          title="Publicidad deportiva"
+          width={unit.width}
+          height={unit.height}
+          scrolling="no"
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+        />
+      ) : (
+        <button
+          type="button"
+          class="latente-display-ad__preferences"
+          onClick={() => window.latenteManageCookies?.()}
+        >
+          Configurar preferencias de publicidad
+        </button>
+      )}
+    </aside>
+  );
+}
 
 export function BetssonResponsiveBanner() {
   const mountRef = useRef<HTMLDivElement>(null);

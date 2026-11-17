@@ -5700,3 +5700,83 @@ footer .footer-developer { order: 5; }
     white-space:nowrap;
   }
 }
+
+
+/* Adsterra horizontal placement uses the unused Home space beside Betsson.
+   The provider runs in an isolated frame and never changes the main layout. */
+@layer components {
+  .latente-home-ad-row {
+    display: grid;
+    grid-template-columns: 468px minmax(0, 1fr);
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(12px, 2vw, 28px);
+    min-width: 0;
+    width: 100%;
+    margin: 12px 0 18px;
+  }
+  .latente-home-ad-row > .latente-ad--betsson {
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+  }
+  .latente-display-ad {
+    width: min(100%, 468px);
+    max-width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 5px;
+    background: transparent;
+    overflow: hidden;
+  }
+  .latente-display-ad__label {
+    color: var(--muted);
+    font: 600 10px/1.1 system-ui,sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .latente-display-ad__frame {
+    display: block;
+    max-width: 100%;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+  }
+  .latente-display-ad__preferences {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: 500 11px/1.4 system-ui,sans-serif;
+    padding: 6px 9px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .latente-display-ad__preferences:hover,
+  .latente-display-ad__preferences:focus-visible {
+    color: var(--text);
+    border-color: var(--green);
+  }
+}
+@layer responsive {
+  @media (max-width: 1250px) {
+    .latente-home-ad-row {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+      gap: 8px;
+    }
+    .latente-home-ad-row > .latente-ad--betsson {
+      margin: 0;
+    }
+  }
+  @media (max-width: 800px) {
+    .latente-home-ad-row { gap: 5px; }
+    .latente-display-ad { width: min(100%, 320px); }
+  }
+  @media (max-width: 350px) {
+    .latente-display-ad { display: none; }
+  }
+}

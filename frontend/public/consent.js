@@ -33,9 +33,9 @@
     return choice==="en"||choice==="pt"?choice:"es";
   }
   var messages = {
-    es:["Privacidad y cookies","Usamos herramientas de medición y publicidad de Google. Elegí qué almacenamiento opcional permitir; podés cambiarlo después.","Rechazar","Solo analíticas","Aceptar todo","Política de privacidad"],
-    en:["Privacy and cookies","We use Google analytics and advertising tools. Choose optional storage preferences; you can change them later.","Reject","Analytics only","Accept all","Privacy policy"],
-    pt:["Privacidade e cookies","Usamos ferramentas de análise e publicidade do Google. Escolha o armazenamento opcional e altere depois, se quiser.","Rejeitar","Só análise","Aceitar tudo","Política de privacidade"]
+    es:["Privacidad y cookies","Usamos medición de Google y anuncios de redes como Adsterra. Los banners de esa red solo se cargan si aceptás publicidad. Podés modificar tu elección.","Rechazar","Solo analíticas","Aceptar todo","Política de privacidad"],
+    en:["Privacy and cookies","We use Google analytics and ads from networks such as Adsterra. Those banners load only if you accept advertising. You can change your choice.","Reject","Analytics only","Accept all","Privacy policy"],
+    pt:["Privacidade e cookies","Usamos análise do Google e anúncios de redes como Adsterra. Esses banners só carregam se você aceitar publicidade. Você pode mudar sua escolha.","Rejeitar","Só análise","Aceitar tudo","Política de privacidade"]
   };
   var notice = null;
   function show() {
@@ -59,6 +59,7 @@
       button.addEventListener("click",function(){
         consent("update",settings(choice[0]));
         try {localStorage.setItem(key,JSON.stringify(choice[0]));} catch (_){}
+        window.dispatchEvent(new Event("latente:consent-updated"));
         notice.remove();notice=null;
       });
       choices.appendChild(button);
