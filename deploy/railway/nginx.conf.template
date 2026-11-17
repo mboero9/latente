@@ -59,6 +59,8 @@ http {
     listen ${PORT};
     listen [::]:${PORT};
     server_name _;
+    # Preserve every old indexed URL with a permanent host-only redirect.
+    if ($host ~* ^(?:www\.)?latente\.cfd$) { return 301 https://latente.ar$request_uri; }
     root /usr/share/nginx/html;
     index index.html;
     add_header X-Content-Type-Options nosniff always;

@@ -73,7 +73,7 @@ function render() {
     ? `${tr("showing")}: ${rows.length}. ${tr("received")}: ${total}. ${total>matches.length ? tr("limited") : ""}` : "";
   byId("agenda-refresh").disabled=busy;
   for (const id of ["agenda-whatsapp","agenda-copy"]) byId(id).disabled=!rows.length;
-  byId("agenda-text").value = rows.length ? `${agendaText(rows,day,scope(),language)}\n${window.LatenteShare?.urlFor(publicPath(),"copy","agenda") || "https://latente.cfd/partidos-hoy/"}` : "";
+  byId("agenda-text").value = rows.length ? `${agendaText(rows,day,scope(),language)}\n${window.LatenteShare?.urlFor(publicPath(),"copy","agenda") || "https://latente.ar/partidos-hoy/"}` : "";
 }
 
 async function load() {

@@ -2201,7 +2201,6 @@ function App() {
         <main id="main" tabIndex={-1}>
           {!view && <MobileHomeShortcuts/>}
           <div class="utility-bar">
-            <span>LATENTE.CFD - Clubes, Fútbol y Deportes</span>
             <div class="utility-controls">
               <label class="timezone">
               Horarios

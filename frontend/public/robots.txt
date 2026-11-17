@@ -8,4 +8,4 @@ Disallow: /api/health
 Disallow: /api/docs
 Disallow: /api/openapi.json
 
-Sitemap: https://latente.cfd/sitemap.xml
+Sitemap: https://latente.ar/sitemap.xml

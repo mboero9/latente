@@ -1,7 +1,7 @@
 /* Shared by the live app and the public agenda. Sharing always requires a click. */
 (function (w, d) {
   "use strict";
-  var origin = "https://latente.cfd";
+  var origin = "https://latente.ar";
   var sources = {whatsapp: "whatsapp", copy: "compartir", native: "compartir_native"};
 
   function urlFor(path, method, kind) {
