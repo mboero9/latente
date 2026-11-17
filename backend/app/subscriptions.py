@@ -5,6 +5,7 @@ import os
 import re
 import smtplib
 import ssl
+import httpx
 from datetime import datetime, timezone
 from email.message import EmailMessage
 from typing import Literal
@@ -98,9 +99,16 @@ def smtp_ready() -> bool:
         "SUBSCRIPTION_SMTP_PASSWORD", "SUBSCRIPTION_SMTP_FROM",
     ))
 
+def resend_ready() -> bool:
+    return bool(os.getenv("SUBSCRIPTION_RESEND_API_KEY", "").strip())
+
+def notification_ready() -> bool:
+    # Prefer HTTPS email APIs on Railway Hobby, where outgoing SMTP is blocked.
+    return resend_ready() or smtp_ready()
+
 def send_signup_notification(subscriber_id: int) -> None:
     """Best-effort admin mail, after the database transaction commits."""
-    if not smtp_ready():
+    if not notification_ready():
         return
     with session_scope() as session:
         sub = session.get(SportsSubscriber, subscriber_id)
@@ -122,6 +130,33 @@ def send_signup_notification(subscriber_id: int) -> None:
             "\nConsentimiento: " + sub.consent_at.isoformat() + "\n"
         )
         try:
+            if resend_ready():
+                # Resend's REST API works over HTTPS/443 on Railway Hobby.
+                # The test sender can only message the Resend account owner
+                # until the Latente sending domain is verified.
+                sender = os.getenv("SUBSCRIPTION_RESEND_FROM",
+                                   "Latente <onboarding@resend.dev>")
+                with httpx.Client(timeout=10, follow_redirects=False) as client:
+                    response = client.post(
+                        "https://api.resend.com/emails",
+                        headers={
+                            "Authorization": "Bearer " + os.environ["SUBSCRIPTION_RESEND_API_KEY"],
+                            "Idempotency-Key": f"latente-subscription-{subscriber_id}",
+                        },
+                        json={
+                            "from": sender,
+                            "to": [message["To"]],
+                            "subject": str(message["Subject"]),
+                            "text": message.get_content(),
+                        },
+                    )
+                if response.status_code not in (200, 201, 202):
+                    logger.warning("Latente signup saved; Resend API status %s",
+                                   response.status_code)
+                    return
+                sub.notification_sent_at = utcnow()
+                sub.updated_at = utcnow()
+                return
             host = os.environ["SUBSCRIPTION_SMTP_HOST"]
             port = int(os.getenv("SUBSCRIPTION_SMTP_PORT", "587"))
             user = os.environ["SUBSCRIPTION_SMTP_USER"]
@@ -139,8 +174,8 @@ def send_signup_notification(subscriber_id: int) -> None:
                     smtp.send_message(message)
             sub.notification_sent_at = utcnow()
             sub.updated_at = utcnow()
-        except (smtplib.SMTPException, OSError, ValueError):
-            logger.warning("Latente signup saved; SMTP notification pending")
+        except (smtplib.SMTPException, httpx.HTTPError, OSError, ValueError):
+            logger.warning("Latente signup saved; mail notification pending")
 
 @router.post("/api/subscriptions", status_code=201)
 def register_signup(payload: Signup, request: Request, background: BackgroundTasks):
@@ -159,9 +194,14 @@ def register_signup(payload: Signup, request: Request, background: BackgroundTas
     new_id = None
     try:
         with session_scope() as session:
-            if session.scalar(select(SportsSubscriber.id).where(
+            previous = session.scalar(select(SportsSubscriber).where(
                 SportsSubscriber.email == payload.email
-            )):
+            ))
+            if previous:
+                # Safe idempotent re-submit: do not change stored consent or
+                # preferences, but allow testing a previously unsent alert.
+                if previous.notification_sent_at is None and notification_ready():
+                    background.add_task(send_signup_notification, previous.id)
                 return {"status": "received"}
             sub = SportsSubscriber(
                 first_name=payload.first_name, last_name=payload.last_name,
@@ -176,6 +216,6 @@ def register_signup(payload: Signup, request: Request, background: BackgroundTas
             new_id = sub.id
     except IntegrityError:
         return {"status": "received"}
-    if new_id and smtp_ready():
+    if new_id and notification_ready():
         background.add_task(send_signup_notification, new_id)
     return {"status": "received"}
