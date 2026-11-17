@@ -1,4 +1,4 @@
-import {useEffect,useState} from "preact/hooks";
+import {useEffect,useRef,useState} from "preact/hooks";
 import "./latente-news.css";
 import { SportNavLogo } from "./sport-nav-logo";
 
@@ -34,6 +34,33 @@ function SportNewsLogo({sport}:{sport:string}){
  return <span class="latente-news-sport-logo" aria-hidden="true">
    <SportNavLogo slug={slug} fallback={emojis[sport]||"📰"}/>
  </span>;
+}
+function NewsFilters({categories,category,onSelect}:{categories:string[];category:string;onSelect:(sport:string)=>void}){
+ const rail=useRef<HTMLElement>(null);
+ const [edges,setEdges]=useState({start:true,end:true});
+ useEffect(()=>{
+   const node=rail.current;
+   if(!node)return;
+   const measure=()=>setEdges({start:node.scrollLeft<=2,end:node.scrollLeft+node.clientWidth>=node.scrollWidth-2});
+   const observer=new ResizeObserver(measure);
+   observer.observe(node);
+   node.addEventListener("scroll",measure,{passive:true});
+   measure();
+   return()=>{observer.disconnect();node.removeEventListener("scroll",measure);};
+ },[categories.join(",")]);
+ const shift=(direction:number)=>rail.current?.scrollBy({left:direction*rail.current.clientWidth*.75,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+ return <div class="latente-news-filters">
+   <div class="latente-news-filter-heading"><span>Por actividad</span><div class="latente-news-filter-arrows">
+     <button type="button" aria-label="Actividades anteriores en noticias" disabled={edges.start} onClick={()=>shift(-1)}>‹</button>
+     <button type="button" aria-label="Más actividades en noticias" disabled={edges.end} onClick={()=>shift(1)}>›</button>
+   </div></div>
+   <nav ref={rail} class="latente-news-tabs" aria-label="Filtrar noticias">
+     <button type="button" class={category==="all"?"active":""} aria-pressed={category==="all"} onClick={()=>onSelect("all")}>
+       <span class="latente-news-all-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>Todos</span>
+     </button>
+     {categories.map(id=><button type="button" key={id} class={category===id?"active":""} aria-pressed={category===id} onClick={()=>onSelect(id)}><SportNewsLogo sport={id}/><span>{names[id]||id}</span></button>)}
+   </nav>
+ </div>;
 }
 const labelDate=(s?:string)=>{if(!s)return "Sin fecha";const d=new Date(s);return isNaN(d.getTime())?s:d.toLocaleDateString("es-AR",{timeZone:"America/Argentina/Buenos_Aires",day:"2-digit",month:"short",year:"numeric"});};
 function NewsCard({article,first}:{article:Article;first:boolean}){
@@ -123,14 +150,12 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
  const old=Boolean(data?.date_arg&&Date.now()-new Date(data.date_arg+"T12:00:00-03:00").getTime()>36*3600000);
  return <section class={"latente-news panel"+(compact?" latente-news-home":"")+(vertical?" latente-news--vertical":"")} aria-label={"Noticias Latente "+(names[scope]||"deportivas")}>
    <header class="latente-news-header"><div class="latente-news-title">
-     <div class="latente-news-brand"><img class="latente-news-logo" src="/images/brand/latente-logo-420.webp" width="111" height="37" loading="lazy" decoding="async" alt="Latente" /><img class="latente-news-wordmark" src="/images/brand/noticias-center-exact-120.png" width="120" height="25" loading="lazy" decoding="async" alt="Noticias." /></div>
-     <span class="eyebrow">ACTUALIDAD DEPORTIVA</span>
-     <h2>{scope==="all"?"Resumen general":names[scope]||scope}</h2>
-     <p>Fotos de los medios · titulares con fuente.</p></div>
-     <a href="/social/hora/">Ver todas ↗</a></header>
-   {scope==="all"&&categories.length>1&&<nav class="latente-news-tabs" aria-label="Filtrar noticias">
-     <button type="button" class={category==="all"?"active":""} aria-pressed={category==="all"} onClick={()=>{setCategory("all");setMore(false);}}>Todos</button>
-     {categories.map(id=><button type="button" key={id} class={category===id?"active":""} aria-pressed={category===id} onClick={()=>{setCategory(id);setMore(false);}}>{emojis[id]||"✦"} {names[id]||id}</button>)}</nav>}
+     <div class="latente-news-brand"><span class="latente-logo latente-news-logo"><img src="/images/brand/latente-logo-420.webp" width="111" height="37" loading="lazy" decoding="async" alt="Latente" /></span><span class="latente-news-wordmark" role="img" aria-label="Noticias"><span>noti</span><span>cias</span><b>.</b></span></div>
+     <div class="latente-news-heading-row"><div><span class="eyebrow">ACTUALIDAD DEPORTIVA</span>
+     <h2>{scope==="all"?"Resumen general":names[scope]||scope}</h2></div>
+     <a href="/social/hora/">Ver todas <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12 12 4M4 4h8v8"/></svg></span></a></div>
+     </div></header>
+   {scope==="all"&&categories.length>1&&<NewsFilters categories={categories} category={category} onSelect={id=>{setCategory(id);setMore(false);}}/>}
    {data?.date_arg&&<small class="latente-news-edition">{old?"Archivo":"Edición"}: {labelDate(data.date_arg)} · No son noticias en vivo</small>}
    {fallback&&<p class="latente-news-fallback-label">Aún sin titulares de {names[scope]||scope} en esta edición. Otras noticias deportivas:</p>}
    {scope!=="all"&&<p class="latente-news-coverage-note" role="status">
@@ -146,3 +171,4 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
    </footer>
  </section>;
 }
+
