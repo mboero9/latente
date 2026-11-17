@@ -1,5 +1,7 @@
 """User-requested Latente newsletter signups, stored in the existing Postgres DB."""
 from __future__ import annotations
+import hashlib
+import json
 import logging
 import os
 import re
@@ -122,6 +124,22 @@ def notification_ready() -> bool:
     # Prefer HTTPS email APIs on Railway Hobby, where outgoing SMTP is blocked.
     return resend_ready() or smtp_ready()
 
+def resend_idempotency_key(kind: str, subscriber_id: int, payload: dict) -> str:
+    """Stable for the exact request; new templates/senders get a new key."""
+    canonical = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:20]
+    return f"latente-{kind}-{subscriber_id}-{digest}"
+
+def resend_error_name(response: httpx.Response) -> str:
+    """Log only the provider's error type, never tokens or email addresses."""
+    try:
+        data = response.json()
+        if isinstance(data, dict):
+            return str(data.get("name") or data.get("error") or "unknown")[:80]
+    except ValueError:
+        pass
+    return "unknown"
+
 def send_signup_notification(subscriber_id: int) -> None:
     """Best-effort admin mail, after the database transaction commits."""
     if not notification_ready():
@@ -152,23 +170,26 @@ def send_signup_notification(subscriber_id: int) -> None:
                 # until the Latente sending domain is verified.
                 sender = os.getenv("SUBSCRIPTION_RESEND_FROM",
                                    "Latente <onboarding@resend.dev>")
+                email_payload = {
+                    "from": sender,
+                    "to": [message["To"]],
+                    "subject": str(message["Subject"]),
+                    "text": message.get_content(),
+                }
                 with httpx.Client(timeout=10, follow_redirects=False) as client:
                     response = client.post(
                         "https://api.resend.com/emails",
                         headers={
                             "Authorization": "Bearer " + os.environ["SUBSCRIPTION_RESEND_API_KEY"],
-                            "Idempotency-Key": f"latente-subscription-{subscriber_id}",
+                            "Idempotency-Key": resend_idempotency_key(
+                                "subscription", subscriber_id, email_payload
+                            ),
                         },
-                        json={
-                            "from": sender,
-                            "to": [message["To"]],
-                            "subject": str(message["Subject"]),
-                            "text": message.get_content(),
-                        },
+                        json=email_payload,
                     )
                 if response.status_code not in (200, 201, 202):
-                    logger.warning("Latente signup saved; Resend API status %s",
-                                   response.status_code)
+                    logger.warning("Latente signup saved; Resend API status %s (%s)",
+                                   response.status_code, resend_error_name(response))
                     return
                 sub.notification_sent_at = utcnow()
                 sub.updated_at = utcnow()
@@ -259,22 +280,28 @@ def send_welcome_email(subscriber_id: int) -> None:
             if resend_ready():
                 sender = os.getenv("SUBSCRIPTION_RESEND_FROM", "Latente <onboarding@resend.dev>")
                 html_part = message.get_body(preferencelist=("html",))
+                email_payload = {
+                    "from": sender, "to": [sub.email],
+                    "subject": str(message["Subject"]),
+                    "html": html_part.get_content() if html_part else "",
+                    "text": message.get_body(preferencelist=("plain",)).get_content(),
+                }
                 with httpx.Client(timeout=10, follow_redirects=False) as client:
                     response = client.post(
                         "https://api.resend.com/emails",
                         headers={
                             "Authorization": "Bearer " + os.environ["SUBSCRIPTION_RESEND_API_KEY"],
-                            "Idempotency-Key": f"latente-welcome-{subscriber_id}",
+                            "Idempotency-Key": resend_idempotency_key(
+                                "welcome", subscriber_id, email_payload
+                            ),
                         },
-                        json={
-                            "from": sender, "to": [sub.email],
-                            "subject": str(message["Subject"]),
-                            "html": html_part.get_content() if html_part else "",
-                            "text": message.get_body(preferencelist=("plain",)).get_content(),
-                        },
+                        json=email_payload,
                     )
                 if response.status_code not in (200, 201, 202):
-                    logger.warning("Latente welcome email pending: provider status %s", response.status_code)
+                    logger.warning(
+                        "Latente welcome email pending: provider status %s (%s)",
+                        response.status_code, resend_error_name(response),
+                    )
                     return
                 sub.welcome_sent_at = utcnow()
                 sub.welcome_retry_after = None
