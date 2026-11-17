@@ -5,6 +5,7 @@ import os
 import re
 import smtplib
 import ssl
+from html import escape
 import httpx
 from datetime import datetime, timezone
 from email.message import EmailMessage
@@ -177,6 +178,111 @@ def send_signup_notification(subscriber_id: int) -> None:
         except (smtplib.SMTPException, httpx.HTTPError, OSError, ValueError):
             logger.warning("Latente signup saved; mail notification pending")
 
+SPORT_LABELS = {
+    "all": "Todos los deportes", "futbol": "Fútbol", "nba": "NBA",
+    "wnba": "WNBA", "basketball": "Básquet", "nfl": "NFL", "nhl": "NHL",
+    "mlb": "MLB", "f1": "Fórmula 1", "motogp": "MotoGP", "tennis": "Tenis",
+    "rugby": "Rugby", "hockey": "Hockey", "volleyball": "Vóley",
+    "handball": "Handball", "golf": "Golf", "poker": "Póker",
+    "mma": "MMA / UFC", "boxing": "Boxeo", "cricket": "Críquet",
+    "badminton": "Bádminton", "afl": "Fútbol australiano",
+}
+FREQUENCY_LABELS = {
+    "daily": "Una vez por día",
+    "twice_daily": "Cada 12 horas",
+    "weekly": "Resumen semanal",
+}
+
+def send_welcome_email(subscriber_id: int) -> None:
+    """Send one welcome email for a newly created, consented subscription."""
+    with session_scope() as session:
+        sub = session.get(SportsSubscriber, subscriber_id)
+        if not sub or not sub.active:
+            return
+        sports = ", ".join(SPORT_LABELS.get(s, s) for s in sub.sports)
+        frequency = FREQUENCY_LABELS.get(sub.frequency, sub.frequency)
+        contents = ", ".join(
+            x for enabled, x in ((sub.send_news, "Noticias"), (sub.send_results, "Resultados"))
+            if enabled
+        )
+        name = sub.first_name
+        message = EmailMessage()
+        message["Subject"] = "¡Bienvenido a Latente! Tu suscripción está confirmada"
+        message["From"] = (os.getenv("SMTP_FROM") or
+                           os.getenv("SUBSCRIPTION_SMTP_FROM") or
+                           os.getenv("SUBSCRIPTION_RESEND_FROM") or
+                           "Latente <onboarding@resend.dev>")
+        message["To"] = sub.email
+        message.set_content(
+            f"¡Bienvenido, {name}!\n\n"
+            "Ya estás suscripto a las novedades que seleccionaste.\n\n"
+            f"Actividades: {sports}\nRecibirás: {contents}\n"
+            f"Frecuencia: {frequency}\n\n"
+            "Copyright Latente© - Mbdevs®\n"
+        )
+        safe_name = escape(name)
+        safe_sports = escape(sports)
+        safe_frequency = escape(frequency)
+        safe_contents = escape(contents)
+        message.add_alternative(f"""<!doctype html>
+<html lang="es"><head><meta charset="utf-8"></head>
+<body style="margin:0;background:#07162c;color:#edf5ff;font-family:Arial,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#07162c;padding:32px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;background:#0c2240;border-radius:18px">
+<tr><td style="padding:32px;text-align:center">
+<img src="https://latente.cfd/latente-logo-3d.png" width="160" alt="Latente" style="max-width:160px;height:auto">
+<div style="height:3px;background:#44c9f4;margin:26px 0"></div>
+<h1 style="font-size:30px;color:#ffffff;margin:0 0 18px">¡Bienvenido, {safe_name}!</h1>
+<p style="font-size:17px;line-height:1.6;color:#e2f3ff">Ya estás suscripto a las novedades que seleccionaste.</p>
+<table role="presentation" width="100%" cellpadding="8" cellspacing="0" style="text-align:left;color:#edf5ff;background:#123354;border-radius:12px">
+<tr><td><strong>Actividades seleccionadas</strong></td><td>{safe_sports}</td></tr>
+<tr><td><strong>Contenido</strong></td><td>{safe_contents}</td></tr>
+<tr><td><strong>Frecuencia</strong></td><td>{safe_frequency}</td></tr>
+</table>
+<div style="height:3px;background:#44c9f4;margin:26px 0"></div>
+<p style="font-size:12px;color:#b4c9d9">Copyright Latente© - Mbdevs®</p>
+</td></tr></table></td></tr></table></body></html>""", subtype="html")
+        try:
+            # Railway Hobby may restrict SMTP egress. Use HTTPS Resend if configured.
+            if resend_ready():
+                sender = os.getenv("SUBSCRIPTION_RESEND_FROM", "Latente <onboarding@resend.dev>")
+                html_part = message.get_body(preferencelist=("html",))
+                with httpx.Client(timeout=10, follow_redirects=False) as client:
+                    response = client.post(
+                        "https://api.resend.com/emails",
+                        headers={
+                            "Authorization": "Bearer " + os.environ["SUBSCRIPTION_RESEND_API_KEY"],
+                            "Idempotency-Key": f"latente-welcome-{subscriber_id}",
+                        },
+                        json={
+                            "from": sender, "to": [sub.email],
+                            "subject": str(message["Subject"]),
+                            "html": html_part.get_content() if html_part else "",
+                            "text": message.get_body(preferencelist=("plain",)).get_content(),
+                        },
+                    )
+                if response.status_code not in (200, 201, 202):
+                    logger.warning("Latente welcome email not sent: provider status %s", response.status_code)
+                return
+            host = os.getenv("SMTP_HOST") or os.getenv("SUBSCRIPTION_SMTP_HOST")
+            user = os.getenv("SMTP_USER") or os.getenv("SUBSCRIPTION_SMTP_USER")
+            password = os.getenv("SMTP_PASS") or os.getenv("SUBSCRIPTION_SMTP_PASSWORD")
+            port = int(os.getenv("SMTP_PORT") or os.getenv("SUBSCRIPTION_SMTP_PORT") or "465")
+            if not (host and user and password):
+                logger.warning("Latente welcome email pending: no mail provider configured")
+                return
+            if port == 465:
+                with smtplib.SMTP_SSL(host, port, timeout=10, context=ssl.create_default_context()) as smtp:
+                    smtp.login(user, password)
+                    smtp.send_message(message)
+            else:
+                with smtplib.SMTP(host, port, timeout=10) as smtp:
+                    smtp.starttls(context=ssl.create_default_context())
+                    smtp.login(user, password)
+                    smtp.send_message(message)
+        except (smtplib.SMTPException, httpx.HTTPError, OSError, ValueError):
+            logger.warning("Latente subscription saved but welcome email delivery failed")
+
 @router.post("/api/subscriptions", status_code=201)
 def register_signup(payload: Signup, request: Request, background: BackgroundTasks):
     origin = request.headers.get("origin", "")
@@ -216,6 +322,8 @@ def register_signup(payload: Signup, request: Request, background: BackgroundTas
             new_id = sub.id
     except IntegrityError:
         return {"status": "received"}
-    if new_id and notification_ready():
-        background.add_task(send_signup_notification, new_id)
+    if new_id:
+        background.add_task(send_welcome_email, new_id)
+        if notification_ready():
+            background.add_task(send_signup_notification, new_id)
     return {"status": "received"}
