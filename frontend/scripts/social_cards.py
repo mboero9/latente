@@ -148,7 +148,7 @@ def render_card(item, logo, destination):
     credit = "Fuentes: " + sources if sources else "Humor original de Latente"
     text_block(draw, credit, (70, 1135, 940, 90), 27, 23, "#bad3e1", bold=False)
     date = datetime.strptime(item["date"], "%Y-%m-%d").strftime("%d/%m/%Y")
-    draw.text((70, 1262), "LATENTE.CFD", font=font(29), fill="#56d5ff")
+    draw.text((70, 1262), "LATENTE.AR", font=font(29), fill="#56d5ff")
     draw.text((805, 1262), date, font=font(25, False), fill="#bad3e1")
     base.save(destination, "JPEG", quality=91, optimize=True, progressive=True)
     if destination.stat().st_size > 8_000_000:

@@ -22,7 +22,7 @@ await mkdir(root,{recursive:true});
 await Promise.all(MARKS.map(async mark=>{
   try {
     const response=await fetch(mark.url,{
-      headers:{"User-Agent":"LatenteSports/1.0 (editorial asset cache; https://latente.cfd)"},
+      headers:{"User-Agent":"LatenteSports/1.0 (editorial asset cache; https://latente.ar)"},
       signal:AbortSignal.timeout(10000)
     });
     if(!response.ok)throw new Error("HTTP "+response.status);

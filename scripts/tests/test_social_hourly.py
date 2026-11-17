@@ -46,7 +46,7 @@ class HourlyEditorialTests(unittest.TestCase):
 
     def test_same_facts_same_hash(self):
         a={"id":"game:nba:23","title":"A vs. B","detail":"Inicio 19:00","competition":"NBA",
-           "time_arg":"19:00","score":"","status":"PROGRAMADO / EN JUEGO","source_url":"https://latente.cfd"}
+           "time_arg":"19:00","score":"","status":"PROGRAMADO / EN JUEGO","source_url":"https://latente.ar"}
         b=dict(a)
         b["unrelated_last_check"]=datetime.now(timezone.utc).isoformat()
         self.assertEqual(s.fingerprint(a),s.fingerprint(b))

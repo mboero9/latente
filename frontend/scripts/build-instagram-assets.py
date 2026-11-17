@@ -97,9 +97,9 @@ def make_image(filename, headline, subtitle, eyebrow, description, accent):
     d.rounded_rectangle((75, 850, 1000, 1032), radius=24,
                         fill=(2, 19, 37, 240), outline=(*accent, 220), width=3)
     fitted(d, description, 890, 40, W - 150, (250, 253, 255, 255))
-    d.text((78, 1130), "SEGUINOS EN @LATENTE.CFD",
+    d.text((78, 1130), "SEGUINOS EN INSTAGRAM",
            font=font(43), fill=(255, 255, 255, 255))
-    d.text((78, 1228), "LATENTE.CFD",
+    d.text((78, 1228), "LATENTE.AR",
            font=font(34), fill=(85, 212, 255, 255))
     ASSETS.mkdir(parents=True, exist_ok=True)
     base.convert("RGB").save(ASSETS / filename, format="JPEG", quality=89,

@@ -69,14 +69,14 @@ def main():
     paths = ("/", "/publicidad.html", "/robots.txt", "/api/health", "/api/status", "/api/leagues")
     for label, agent in agents.items():
         for path in paths:
-            record, body = fetch("https://latente.cfd" + path, agent)
+            record, body = fetch("https://latente.ar" + path, agent)
             record["agent"] = label
             if path == "/" and body:
                 parser = Scripts()
                 parser.feed(body.decode("utf-8", errors="replace"))
                 record["script_sources"] = parser.sources
             records.append(record)
-    redirect, _ = fetch("http://latente.cfd/", agents["browser"])
+    redirect, _ = fetch("http://latente.ar/", agents["browser"])
     records.append(redirect)
     # Public container named in the repository. Download for manual review;
     # do not execute third-party code or recursively follow discovered URLs.
@@ -100,7 +100,7 @@ def main():
     # helps distinguish quota state from an API that is still starting.
     for delay in (2, 5, 10):
         time.sleep(delay)
-        record, _ = fetch("https://latente.cfd/api/status", agents["browser"])
+        record, _ = fetch("https://latente.ar/api/status", agents["browser"])
         record["sample"] = "warm-follow-up"
         records.append(record)
         if record.get("status") == 200:

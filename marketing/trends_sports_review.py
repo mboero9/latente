@@ -51,7 +51,7 @@ def valid_landing(path: str | None) -> bool:
         return False
     html = file.read_text(encoding="utf-8")
     return ('name="robots" content="index,follow' in html
-            and f'href="https://latente.cfd{path}"' in html)
+            and f'href="https://latente.ar{path}"' in html)
 
 
 def parse_feed(xml: bytes) -> list[dict[str, str]]:
@@ -87,7 +87,7 @@ def shortlist(items: list[dict[str, str]]) -> list[dict]:
                 "group": name,
                 "match_type_proposed": "EXACT",
                 "traffic_band_from_trends": item.get("traffic", ""),
-                "landing": "https://latente.cfd" + landing if landing else None,
+                "landing": "https://latente.ar" + landing if landing else None,
                 "landing_has_indexable_html_in_repo": ready,
                 "review": "REVISAR CONTENIDO, EVENTO Y POLITICAS ANTES DE ANUNCIAR"
                           if ready else "BLOQUEADO: FALTA LANDING INDEXABLE RELEVANTE",

@@ -87,7 +87,7 @@ async function get(url) {
   const target=new URL(url);
   if(target.origin!==ORIGIN||!/^\/en\/results\/\d{4}\//.test(target.pathname))throw Error("Unexpected source URL");
   const response=await fetch(url,{signal:AbortSignal.timeout(9000),redirect:"error",
-    headers:{"User-Agent":"Latente/1.0 (https://latente.cfd)",Accept:"text/html"}});
+    headers:{"User-Agent":"Latente/1.0 (https://latente.ar)",Accept:"text/html"}});
   if(!response.ok||!response.headers.get("content-type")?.includes("text/html"))throw Error(`F1 HTTP ${response.status}`);
   const body=await response.text();if(body.length>5000000)throw Error("Oversized source");return body;
 }

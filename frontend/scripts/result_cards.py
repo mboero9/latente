@@ -108,7 +108,7 @@ def render(rows, day, logo, output, verified_at):
             note = 'Tras prórroga' if row['status'] == 'AET' else 'Tiempo reglamentario'
         d.text((540, y + height - 31), note, font=font(18), fill='#9bb9cb', anchor='mm')
     d.line((64, 1183, 1016, 1183), fill='#376078', width=2)
-    d.text((64, 1210), 'LATENTE.CFD', font=font(33, True), fill='#81e3ff')
+    d.text((64, 1210), 'LATENTE.AR', font=font(33, True), fill='#81e3ff')
     d.text((64, 1266), 'Fuente: Latente / API-Football', font=font(21), fill='#c2d3e0')
     clock = timestamp(verified_at).astimezone(ZONE).strftime('%H:%M')
     d.text((1016, 1277), 'Corte ' + clock + ' ARG', anchor='rm', font=font(20), fill='#c2d3e0')

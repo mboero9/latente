@@ -64,7 +64,7 @@ def current_driver_media(year):
         return []
     def produce():
         with httpx.Client(timeout=9, follow_redirects=False, trust_env=False,
-                          headers={"User-Agent":"Latente/1.0 (https://latente.cfd)"}) as client:
+                          headers={"User-Agent":"Latente/1.0 (https://latente.ar)"}) as client:
             resp = client.get(OPENF1_DRIVERS, params={"session_key":"latest"})
             resp.raise_for_status()
             items = resp.json()

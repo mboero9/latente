@@ -108,7 +108,7 @@ def refresh_home_fallback():
         for source in ("sportscore", "sportsdb"):
             try:
                 if source == "sportscore":
-                    response = client.get(SPORTSCORE, params={"sport": "football", "limit": 50, "src": "latente.cfd"})
+                    response = client.get(SPORTSCORE, params={"sport": "football", "limit": 50, "src": "latente.ar"})
                     response.raise_for_status()
                     events = sportscore_events(response.json())
                 else:

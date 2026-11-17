@@ -18,7 +18,7 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
-SITE = "https://latente.cfd"
+SITE = "https://latente.ar"
 GRAPH = "https://graph.instagram.com/v26.0"
 ZONE = ZoneInfo("America/Argentina/Buenos_Aires")
 PRIORITY = (2, 13, 3, 128, 11, 130, 39, 140, 135, 78, 61, 71, 253, 262)
