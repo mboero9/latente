@@ -176,7 +176,7 @@ def send_signup_notification(subscriber_id: int) -> None:
             sub.notification_sent_at = utcnow()
             sub.updated_at = utcnow()
         except (smtplib.SMTPException, httpx.HTTPError, OSError, ValueError):
-            logger.warning("Latente signup saved; mail notification pending")
+            logger.exception("Latente admin signup notification delivery failed")
 
 SPORT_LABELS = {
     "all": "Todos los deportes", "futbol": "Fútbol", "nba": "NBA",
@@ -269,7 +269,7 @@ def send_welcome_email(subscriber_id: int) -> None:
             password = os.getenv("SMTP_PASS") or os.getenv("SUBSCRIPTION_SMTP_PASSWORD")
             port = int(os.getenv("SMTP_PORT") or os.getenv("SUBSCRIPTION_SMTP_PORT") or "465")
             if not (host and user and password):
-                logger.warning("Latente welcome email pending: no mail provider configured")
+                logger.warning("Latente welcome email pending: SMTP and Resend credentials absent")
                 return
             if port == 465:
                 with smtplib.SMTP_SSL(host, port, timeout=10, context=ssl.create_default_context()) as smtp:
@@ -281,7 +281,7 @@ def send_welcome_email(subscriber_id: int) -> None:
                     smtp.login(user, password)
                     smtp.send_message(message)
         except (smtplib.SMTPException, httpx.HTTPError, OSError, ValueError):
-            logger.warning("Latente subscription saved but welcome email delivery failed")
+            logger.exception("Latente welcome email delivery failed (SMTP or HTTPS provider)")
 
 @router.post("/api/subscriptions", status_code=201)
 def register_signup(payload: Signup, request: Request, background: BackgroundTasks):
