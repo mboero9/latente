@@ -7,12 +7,12 @@ import smtplib
 import ssl
 from html import escape
 import httpx
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from email.message import EmailMessage
 from typing import Literal
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
 from pydantic import BaseModel, Field, field_validator
-from sqlalchemy import Boolean, DateTime, Integer, JSON, String, UniqueConstraint, select
+from sqlalchemy import Boolean, DateTime, Integer, JSON, String, UniqueConstraint, select, inspect
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, mapped_column
 from .db import Base, engine, session_scope
@@ -45,12 +45,27 @@ class SportsSubscriber(Base):
     consent_version: Mapped[str] = mapped_column(String(20), nullable=False, default="2026-11")
     active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     notification_sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Administrative alert and subscriber welcome are independent deliveries.
+    welcome_sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    welcome_retry_after: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)
 
 def ensure_subscriber_table() -> None:
     """Provision only the new table; existing sports tables are untouched."""
     Base.metadata.create_all(engine, tables=[SportsSubscriber.__table__], checkfirst=True)
+    # Existing Railway databases predate the two welcome-tracking columns.
+    # Provision safely without resetting subscribers or their consent.
+    existing = {c["name"] for c in inspect(engine).get_columns("sports_subscribers")}
+    missing = [name for name in ("welcome_sent_at", "welcome_retry_after") if name not in existing]
+    if missing:
+        with engine.begin() as conn:
+            for name in missing:
+                conn.exec_driver_sql(
+                    f"ALTER TABLE sports_subscribers ADD COLUMN {name} TIMESTAMPTZ"
+                    if engine.dialect.name == "postgresql"
+                    else f"ALTER TABLE sports_subscribers ADD COLUMN {name} DATETIME"
+                )
 
 class Signup(BaseModel):
     first_name: str = Field(min_length=2, max_length=80)
@@ -197,7 +212,7 @@ def send_welcome_email(subscriber_id: int) -> None:
     """Send one welcome email for a newly created, consented subscription."""
     with session_scope() as session:
         sub = session.get(SportsSubscriber, subscriber_id)
-        if not sub or not sub.active:
+        if not sub or not sub.active or sub.welcome_sent_at is not None:
             return
         sports = ", ".join(SPORT_LABELS.get(s, s) for s in sub.sports)
         frequency = FREQUENCY_LABELS.get(sub.frequency, sub.frequency)
@@ -259,7 +274,12 @@ def send_welcome_email(subscriber_id: int) -> None:
                         },
                     )
                 if response.status_code not in (200, 201, 202):
-                    logger.warning("Latente welcome email not sent: provider status %s, response %s", response.status_code, response.text[:500])
+                    logger.warning("Latente welcome email pending: provider status %s", response.status_code)
+                    return
+                sub.welcome_sent_at = utcnow()
+                sub.welcome_retry_after = None
+                sub.updated_at = utcnow()
+                logger.info("Latente welcome accepted by email provider")
                 return
             host = os.getenv("SMTP_HOST") or os.getenv("SUBSCRIPTION_SMTP_HOST")
             user = os.getenv("SMTP_USER") or os.getenv("SUBSCRIPTION_SMTP_USER")
@@ -277,8 +297,12 @@ def send_welcome_email(subscriber_id: int) -> None:
                     smtp.starttls(context=ssl.create_default_context())
                     smtp.login(user, password)
                     smtp.send_message(message)
+            sub.welcome_sent_at = utcnow()
+            sub.welcome_retry_after = None
+            sub.updated_at = utcnow()
+            logger.info("Latente welcome accepted by email provider")
         except (smtplib.SMTPException, httpx.HTTPError, OSError, ValueError):
-            logger.exception("Latente welcome email delivery failed (SMTP or HTTPS provider)")
+            logger.warning("Latente welcome delivery failed; safe retry remains available")
 
 @router.post("/api/subscriptions", status_code=201)
 def register_signup(payload: Signup, request: Request, background: BackgroundTasks):
@@ -301,12 +325,19 @@ def register_signup(payload: Signup, request: Request, background: BackgroundTas
                 SportsSubscriber.email == payload.email
             ))
             if previous:
-                # Safe idempotent re-submit: do not change stored consent or
-                # preferences, but allow testing a previously unsent alert.
+                # Keep the stored consent and preferences unchanged.
+                # Do not conflate admin notification with subscriber welcome.
+                now = utcnow()
+                retry_at = previous.welcome_retry_after
+                if retry_at is not None and retry_at.tzinfo is None:
+                    retry_at = retry_at.replace(tzinfo=timezone.utc)
+                if (previous.active and previous.welcome_sent_at is None
+                        and notification_ready()
+                        and (retry_at is None or retry_at <= now)):
+                    previous.welcome_retry_after = now + timedelta(minutes=10)
+                    background.add_task(send_welcome_email, previous.id)
                 if previous.notification_sent_at is None and notification_ready():
                     background.add_task(send_signup_notification, previous.id)
-                    # Retry welcome for existing registrations that have no confirmed notification.
-                    background.add_task(send_welcome_email, previous.id)
                 return {"status": "received"}
             sub = SportsSubscriber(
                 first_name=payload.first_name, last_name=payload.last_name,
@@ -318,6 +349,7 @@ def register_signup(payload: Signup, request: Request, background: BackgroundTas
             )
             session.add(sub)
             session.flush()
+            sub.welcome_retry_after = utcnow() + timedelta(minutes=10)
             new_id = sub.id
     except IntegrityError:
         return {"status": "received"}
