@@ -5828,16 +5828,19 @@ footer .footer-developer { order: 5; }
 @layer components {
   .latente-display-ad {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    gap: 9px;
+    justify-content: center;
+    align-self: center;
+    width: min(100%, 300px);
+    max-width: 300px;
     min-width: 0;
-    padding: 13px 8px 16px;
-    border: 1px solid var(--line);
-    border-radius: 15px;
-    background: linear-gradient(150deg, var(--surface), var(--soft));
-    box-shadow: 0 5px 14px rgba(6, 40, 60, .08);
+    margin-inline: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    box-shadow: none;
+    overflow: hidden;
   }
   .latente-display-ad--mobile { display: none; }
   .latente-display-ad__loading {
@@ -5873,8 +5876,9 @@ footer .footer-developer { order: 5; }
     }
     .home-content-columns .mobile-home-focus .latente-display-ad--mobile {
       display: flex;
-      width: 100%;
-      margin: 0;
+      width: min(100%, 300px);
+      max-width: 300px;
+      margin: 0 auto;
     }
     .home-content-columns .home-right-column > .latente-display-ad--desktop { display: none; }
   }
