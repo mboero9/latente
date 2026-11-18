@@ -4,3 +4,23 @@ button,select{font:inherit;font-size:.85rem;padding:10px 12px;border:1px solid #
 .agenda-list{display:grid;gap:10px}.agenda-match{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid #d7e9f6;border-radius:10px;padding:14px}.agenda-match time{font-size:1rem;font-weight:800;font-variant-numeric:tabular-nums}.agenda-match strong{font-size:.95rem;overflow-wrap:anywhere}.agenda-match p{margin:3px 0 0;font-size:.76rem;color:#58748b}.agenda-match .agenda-live{color:#008450;font-weight:800}.agenda-match-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.agenda-match-actions a{font-size:.78rem;font-weight:700;min-height:36px;display:inline-flex;align-items:center}.agenda-match-actions a:last-child{border:1px solid #c9e3f2;border-radius:7px;padding:5px 9px;text-decoration:none}
 .agenda-note{font-size:.8rem;color:#58748b}.agenda-share{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.agenda-share button:first-child{background:#e4f6ec;border-color:#acdcc0;color:#17623a}.agenda-preview{font-size:.85rem}.agenda-preview summary{cursor:pointer;font-weight:700}.agenda-preview textarea{width:100%;resize:vertical;margin-top:10px;border:1px solid #badceb;border-radius:8px;padding:12px;background:#fff;color:#18334a;font:inherit;line-height:1.6}.agenda-guide-link{font-size:.9rem;font-weight:700}#agenda-share-status{font-size:.85rem}#agenda-status:empty,#agenda-freshness:empty,#agenda-count:empty,#agenda-share-status:empty{display:none}.share-clipboard-fallback{position:fixed;inset:0 auto auto 0;width:1px;height:1px;opacity:0}.agenda-skip{position:absolute;top:-80px;left:16px}.agenda-skip:focus{top:8px;padding:10px;background:#fff;z-index:10}
 @media(max-width:600px){.agenda-panel{padding:15px 12px}.agenda-heading{gap:5px}.agenda-match{grid-template-columns:48px minmax(0,1fr);gap:8px;padding:12px}.agenda-match-actions{grid-column:2}.agenda-toolbar{align-items:flex-end}.agenda-toolbar label{display:grid;gap:4px}.agenda-toolbar select{max-width:205px}.agenda-share{flex-direction:column}.agenda-share button{width:100%}.site-header{padding:13px 18px}.site-header nav{gap:12px}.agenda-intro h1{font-size:1.85rem}}
+
+
+/* Curated broadcaster directory: links are to the operator, not pirate streams. */
+.free-tv-section{background:linear-gradient(150deg,#f9fdff,#eaf6ff);border:1px solid #c4e2f4;border-radius:16px;padding:22px;scroll-margin-top:30px}
+.free-tv-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.free-tv-heading h2{margin:4px 0 8px;font-size:1.3rem}
+.free-tv-heading small,.free-tv-controls span{color:#55758c;font-size:.74rem}
+.free-tv-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:17px 0}
+.free-tv-controls label{font-weight:800;font-size:.84rem}
+.free-tv-controls select{min-width:190px}
+.free-tv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+.free-tv-channel{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #d4e5f1;box-shadow:0 4px 13px #1547740d;border-radius:12px;padding:15px;min-width:0}
+.free-tv-channel h3{font-size:1rem;line-height:1.3;margin:0;overflow-wrap:anywhere}
+.free-tv-kind{align-self:flex-start;font-size:.63rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:#076b99;background:#ddf3ff;border-radius:6px;padding:5px 7px}
+.free-tv-channel p{font-size:.76rem;line-height:1.5;color:#496780;margin:0;flex:1}
+.free-tv-channel a{font-weight:800;font-size:.78rem;text-decoration:none;padding:9px 11px;background:#e4f3ff;border-radius:7px;align-self:flex-start}
+.free-tv-channel a:hover,.free-tv-channel a:focus-visible{background:#cdeaff;text-decoration:underline}
+.free-tv-notice{font-size:.77rem;color:#536e83;line-height:1.5;margin:19px 0 0}
+.agenda-match-actions a:last-child{border:1px solid #d1e7f4;border-radius:7px;padding:5px 9px;text-decoration:none}
+@media(max-width:600px){.free-tv-section{padding:15px 12px}.free-tv-grid{grid-template-columns:1fr}.free-tv-controls{align-items:stretch;flex-direction:column;gap:7px}.free-tv-controls select{width:100%}}

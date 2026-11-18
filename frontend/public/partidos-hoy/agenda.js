@@ -1,3 +1,4 @@
+import { initFreeTvDirectory, renderFreeTvDirectory } from "./free-tv.js";
 import {TIME_ZONE, argentinaDay, validFixtures, selectAgenda, dateLabel, fixtureSummary, agendaText} from "./agenda-model.js";
 
 const byId = id => document.getElementById(id);
@@ -18,9 +19,9 @@ const phrases = {
 };
 originals.set("sharing","Podés compartir esta agenda en tu grupo, canal o cuenta deportiva. El enlace permite consultar los datos que se actualicen después de publicarla. El texto incluye hasta ocho encuentros y prioriza los que están en juego y los próximos.");
 const dynamic = {
-  es:{empty:"No hay partidos de este filtro en los datos recibidos para hoy.",error:"No pudimos renovar la agenda. Reintentá con Actualizar.",retained:"Se conserva la última copia recibida para hoy.",demo:"Esta fuente está en modo demostración; no publicamos esos partidos como reales.",updated:"Último dato recibido",queried:"Consulta realizada",showing:"Partidos mostrados",received:"Recibidos para esta fecha",limited:"Esta vista incluye hasta 300 encuentros. Explorá los demás en Resultados.",details:"Detalle",watch:"Dónde ver",copied:"Agenda copiada. Ya podés pegarla en tu publicación.",copyError:"No pudimos compartir. Podés seleccionar y copiar el texto que aparece abajo.",shareGroup:"Compartir agenda",textLabel:"Agenda para publicar"},
-  en:{empty:"No fixtures in this filter have been received for today.",error:"The schedule could not be refreshed. Use Refresh to try again.",retained:"Showing the last copy received for today.",demo:"This source is in demo mode; these fixtures are not published as real.",updated:"Latest data received",queried:"Checked at",showing:"Fixtures shown",received:"Received for this date",limited:"This view includes up to 300 fixtures. Explore the rest in Scores.",details:"Details",watch:"Where to watch",copied:"Schedule copied. You can paste it into your post.",copyError:"Sharing failed. Select and copy the text shown below.",shareGroup:"Share schedule",textLabel:"Schedule to publish"},
-  pt:{empty:"Nenhum jogo deste filtro foi recebido para hoje.",error:"Não foi possível atualizar a agenda. Tente novamente em Atualizar.",retained:"Mostrando a última cópia recebida para hoje.",demo:"Esta fonte está em modo demonstração; estes jogos não são publicados como reais.",updated:"Último dado recebido",queried:"Consulta realizada",showing:"Jogos exibidos",received:"Recebidos para esta data",limited:"Esta página inclui até 300 jogos. Explore os demais em Resultados.",details:"Detalhes",watch:"Onde assistir",copied:"Agenda copiada. Agora você pode colá-la na publicação.",copyError:"Não foi possível compartilhar. Selecione e copie o texto abaixo.",shareGroup:"Compartilhar agenda",textLabel:"Agenda para publicar"},
+  es:{empty:"No hay partidos de este filtro en los datos recibidos para hoy.",error:"No pudimos renovar la agenda. Reintentá con Actualizar.",retained:"Se conserva la última copia recibida para hoy.",demo:"Esta fuente está en modo demostración; no publicamos esos partidos como reales.",updated:"Último dato recibido",queried:"Consulta realizada",showing:"Partidos mostrados",received:"Recibidos para esta fecha",limited:"Esta vista incluye hasta 300 encuentros. Explorá los demás en Resultados.",details:"Detalle",watch:"Dónde ver",copied:"Agenda copiada. Ya podés pegarla en tu publicación.",copyError:"No pudimos compartir. Podés seleccionar y copiar el texto que aparece abajo.",shareGroup:"Compartir agenda",textLabel:"Agenda para publicar",freeTv:"TV abierta gratis"},
+  en:{empty:"No fixtures in this filter have been received for today.",error:"The schedule could not be refreshed. Use Refresh to try again.",retained:"Showing the last copy received for today.",demo:"This source is in demo mode; these fixtures are not published as real.",updated:"Latest data received",queried:"Checked at",showing:"Fixtures shown",received:"Received for this date",limited:"This view includes up to 300 fixtures. Explore the rest in Scores.",details:"Details",watch:"Where to watch",copied:"Schedule copied. You can paste it into your post.",copyError:"Sharing failed. Select and copy the text shown below.",shareGroup:"Share schedule",textLabel:"Schedule to publish",freeTv:"Free public TV"},
+  pt:{empty:"Nenhum jogo deste filtro foi recebido para hoje.",error:"Não foi possível atualizar a agenda. Tente novamente em Atualizar.",retained:"Mostrando a última cópia recebida para hoje.",demo:"Esta fonte está em modo demonstração; estes jogos não são publicados como reais.",updated:"Último dado recebido",queried:"Consulta realizada",showing:"Jogos exibidos",received:"Recebidos para esta data",limited:"Esta página inclui até 300 jogos. Explore os demais em Resultados.",details:"Detalhes",watch:"Onde assistir",copied:"Agenda copiada. Agora você pode colá-la na publicação.",copyError:"Não foi possível compartilhar. Selecione e copie o texto abaixo.",shareGroup:"Compartilhar agenda",textLabel:"Agenda para publicar",freeTv:"TV aberta grátis"},
 };
 let language = "es";
 try {
@@ -42,6 +43,7 @@ function render() {
   document.title = `${tr("heading")} | Latente`;
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=tr(el.dataset.i18n);});
   byId("agenda-language").value = language;
+  renderFreeTvDirectory(language);
   byId("agenda-date").textContent = dateLabel(day,language);
   byId("agenda-text").setAttribute("aria-label",tr("textLabel"));
   document.querySelector(".agenda-share").setAttribute("aria-label",tr("shareGroup"));
@@ -63,7 +65,7 @@ function render() {
     if (summary.live) detail.className="agenda-live";
     content.append(teams,detail);
     const actions = document.createElement("div");actions.className="agenda-match-actions";
-    for (const [key,path] of [["details",`/#/match/${m.id}`],["watch",`/#/watch/${m.id}`]]) {
+    for (const [key,path] of [["details",`/#/match/${m.id}`],["watch",`/#/watch/${m.id}`],["freeTv","#canales-gratis"]]) {
       const a = document.createElement("a");a.href=path;a.textContent=tr(key);a.setAttribute("aria-label",`${tr(key)}: ${m.home.name} vs ${m.away.name}`);actions.appendChild(a);
     }
     card.append(time,content,actions);fragment.appendChild(card);
@@ -126,4 +128,4 @@ byId("agenda-whatsapp").addEventListener("click",()=>void share("whatsapp"));
 byId("agenda-copy").addEventListener("click",()=>void share("copy"));
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)void load();});
 setInterval(()=>void load(),60000);
-render();void load();
+initFreeTvDirectory();render();void load();
