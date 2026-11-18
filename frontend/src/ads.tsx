@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 
 /**
  * Optional ad spaces (including two desktop-only vertical rails).
@@ -144,43 +144,136 @@ const betssonCreatives = {
 } as const;
 
 
+type BannerStatus = "loading" | "creative" | "fallback";
+
+// A rendered element is a best-effort signal, not a billable impression.
+// Only Bannerflow / the affiliate platform can confirm real impressions.
+function hasBannerArtwork(host: HTMLElement): boolean {
+  const media = host.querySelectorAll<HTMLElement>("iframe, img, video, canvas, svg, object, embed");
+  for (const node of media) {
+    const rect = node.getBoundingClientRect();
+    const width = rect.width || Number(node.getAttribute("width")) || 0;
+    const height = rect.height || Number(node.getAttribute("height")) || 0;
+    if (width >= 90 && height >= 35) return true;
+  }
+  for (const node of host.querySelectorAll<HTMLElement>("a, div, span")) {
+    if (!node.offsetWidth || !node.offsetHeight) continue;
+    if (getComputedStyle(node).backgroundImage !== "none" && node.offsetWidth >= 90 && node.offsetHeight >= 35) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function recordBannerState(status: "creative" | "fallback", variant: string, reason: string) {
+  // Analytics only when previously accepted. Events do not measure real
+  // provider impressions and may themselves be blocked by privacy tools.
+  try {
+    const consent = JSON.parse(localStorage.getItem("latente-cookie-preferences-v1") || "null");
+    if (consent !== "all" && consent !== "analytics") return;
+    const win = window as Window & { dataLayer?: Record<string, string>[] };
+    win.dataLayer?.push({
+      event: "latente_betsson_slot_status",
+      ad_provider: "betsson_bannerflow",
+      ad_variant: variant,
+      ad_result: status === "creative" ? "visual_candidate" : "fallback_editorial",
+      ad_reason: reason,
+    });
+  } catch {
+    // Analytics must never affect the banner or editorial fallback.
+  }
+}
+
 export function BetssonResponsiveBanner() {
   const mountRef = useRef<HTMLDivElement>(null);
+  const [status, setStatus] = useState<BannerStatus>("loading");
 
   useEffect(() => {
     const host = mountRef.current;
     if (!host) return;
     const mobileViewport = window.matchMedia("(max-width: 800px)");
+    let disposeCurrent = () => {};
 
-    const syncBanner = () => {
-      const variant = mobileViewport.matches ? "mobile" : "desktop";
-      if (host.dataset.betssonVariant === variant) return;
-      // Insert the owner's original Bannerflow script into the page.
-      // The previous sandboxed srcdoc iframe could block the provider's
-      // normal creative rendering, click tracking and redirects.
+    function syncBanner() {
+      // Tear down the old campaign on breakpoint changes. Do not retry on
+      // blocked clients: respect their browser choices.
+      disposeCurrent();
       host.replaceChildren();
-      host.dataset.betssonVariant = variant;
+      setStatus("loading");
+      const variant = mobileViewport.matches ? "mobile" : "desktop";
+      let settled = false;
       const script = document.createElement("script");
       script.src = betssonCreatives[variant];
       script.async = true;
-      script.addEventListener("error", () => {
-        host.dataset.betssonError = "network";
-      }, { once: true });
+
+      const complete = (outcome: "creative" | "fallback", reason: string) => {
+        if (settled) return;
+        settled = true;
+        setStatus(outcome);
+        recordBannerState(outcome, variant, reason);
+        observer.disconnect();
+        window.clearTimeout(deadline);
+        if (outcome === "fallback") host.replaceChildren();
+      };
+      const check = () => {
+        if (hasBannerArtwork(host)) complete("creative", "artwork_detected");
+      };
+      const observer = new MutationObserver(check);
+      observer.observe(host, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["src", "style", "class", "width", "height"],
+      });
+      // Some networks return 200 yet render no artwork. Never leave an
+      // indefinite blank area in the Home.
+      const deadline = window.setTimeout(() => {
+        check();
+        if (!settled) complete("fallback", "no_visible_artwork");
+      }, 10000);
+      script.addEventListener("load", check, { once: true });
+      script.addEventListener("error", () => complete("fallback", "script_error"), { once: true });
       host.appendChild(script);
-    };
+      disposeCurrent = () => {
+        settled = true;
+        observer.disconnect();
+        window.clearTimeout(deadline);
+        script.remove();
+      };
+    }
 
     syncBanner();
     mobileViewport.addEventListener("change", syncBanner);
     return () => {
       mobileViewport.removeEventListener("change", syncBanner);
+      disposeCurrent();
       host.replaceChildren();
     };
   }, []);
 
   return (
-    <aside class="latente-ad latente-ad--betsson" aria-label="Publicidad oficial de Betsson para mayores de 18 años">
-      <div ref={mountRef} class="latente-ad__betsson-unit" />
-      <small class="latente-ad__betsson-note">Jugá responsablemente. Solo mayores de 18 años.</small>
+    <aside
+      class={"latente-ad latente-ad--betsson latente-ad--betsson-" + status}
+      aria-label={status === "fallback" ? "Guía deportiva de Latente" : "Publicidad oficial de Betsson para mayores de 18 años"}
+    >
+      <div
+        ref={mountRef}
+        class="latente-ad__betsson-unit"
+        style={{ display: status === "fallback" ? "none" : undefined }}
+        aria-hidden={status === "fallback" ? "true" : undefined}
+      />
+      {status === "fallback" ? (
+        <a class="latente-betsson-fallback" href="#/tv" aria-label="Dónde ver deportes en vivo en Latente">
+          <span class="latente-betsson-fallback__icon" aria-hidden="true">📺</span>
+          <span class="latente-betsson-fallback__content">
+            <strong>¿Dónde ver los partidos de hoy?</strong>
+            <small>Canales y plataformas oficiales por país</small>
+          </span>
+          <span class="latente-betsson-fallback__link">Ver guía ↗</span>
+        </a>
+      ) : (
+        <small class="latente-ad__betsson-note">Jugá responsablemente. Solo mayores de 18 años.</small>
+      )}
     </aside>
   );
 }

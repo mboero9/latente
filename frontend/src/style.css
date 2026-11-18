@@ -5761,3 +5761,63 @@ footer .footer-developer { order: 5; }
     }
   }
 }
+
+
+/* First-party editorial alternative when Bannerflow cannot display an ad.
+   Do not mask/retry blocked network scripts or imitate a paid placement. */
+@layer components {
+  .latente-ad--betsson-fallback {
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+  .latente-betsson-fallback {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 700px;
+    min-width: 0;
+    min-height: 85px;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: var(--text);
+    background: linear-gradient(110deg, var(--surface), var(--soft));
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    box-shadow: 0 5px 14px rgba(6, 55, 91, .10);
+  }
+  .latente-betsson-fallback:hover,
+  .latente-betsson-fallback:focus-visible {
+    border-color: var(--green);
+    box-shadow: 0 7px 17px rgba(6, 55, 91, .16);
+  }
+  .latente-betsson-fallback__icon { font-size: 1.65rem; flex: 0 0 auto; }
+  .latente-betsson-fallback__content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+  }
+  .latente-betsson-fallback__content strong { font-size: .89rem; line-height: 1.25; }
+  .latente-betsson-fallback__content small { font-size: .71rem; color: var(--muted); line-height: 1.4; }
+  .latente-betsson-fallback__link {
+    flex: 0 0 auto;
+    color: var(--green);
+    font-size: .75rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+}
+@layer responsive {
+  @media (max-width: 800px) {
+    .latente-betsson-fallback { padding: 10px 12px; min-height: 72px; gap: 8px; }
+    .latente-betsson-fallback__content strong { font-size: .8rem; }
+    .latente-betsson-fallback__content small { font-size: .67rem; }
+    .latente-betsson-fallback__link { font-size: .7rem; }
+  }
+  @media (max-width: 360px) {
+    .latente-betsson-fallback__link { display: none; }
+  }
+}
