@@ -64,6 +64,7 @@ const SPORT_NAV_ORDER: string[] = [
   "wnba", "basketball", "tennis", "motogp", "golf", "badminton", "cricket",
 ];
 import { AdPlacement, BetssonResponsiveBanner, AdsterraDisplayBanner } from "./ads";
+import { HeardNotHurtPromo } from "./heard-not-hurt-promo";
 const WorldScorersPage = lazy(() => import("./world-scorers").then(m => ({ default: m.WorldScorersPage })));
 const WorldScorersSection = lazy(() => import("./world-scorers").then(m => ({ default: m.WorldScorersSection })));
 import { editorialLeagueRank, isTopFlightLeague, isFeaturedLeague, isDevelopmentLeague } from "./league-editorial";
@@ -1136,7 +1137,7 @@ function FixturesView({
           {/* En foco encabeza los destacados de la portada en teléfonos. */}
           {!league && <div class="mobile-home-focus">
             {spotlight ? <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} /> : <div class="focus-placeholder panel" role="status"><strong>En foco</strong><p>{loading ? "Buscando los partidos destacados…" : "No hay partidos destacados en este momento."}</p></div>}
-            <AdsterraDisplayBanner viewport="mobile" />
+            <HeardNotHurtPromo />
           </div>}
           {!league && <div class="f1-mobile-race-host"><F1RaceMobileSpotlight/></div>}
           {league ? (
@@ -1272,8 +1273,10 @@ function FixturesView({
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
           {league?.id !== 253 && spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}
-          {!league && <AdsterraDisplayBanner viewport="desktop" />}
+          {!league && <HeardNotHurtPromo />}
           {!league && <Suspense fallback={null}><LatenteNews compact vertical /></Suspense>}
+          {!league && <AdsterraDisplayBanner viewport="desktop" />}
+          {!league && <AdsterraDisplayBanner viewport="mobile" />
           {league && <MiniTable league={league} />}
           {league && <Suspense fallback={null}><LatenteNews sport="futbol" compact vertical /></Suspense>}
           {!league && <AdPlacement placement="side" />}
