@@ -20,7 +20,7 @@ export function WatchPlatformCard({source,accessLabel}:{source:WatchOperator;acc
     {!hasWorkingLogo && <span class="watch-logo-fallback" aria-hidden="true">{fallback}</span>}
     {hasWorkingLogo && <img class="watch-local-brand-image" src={logoSrc!}
       alt="" width="70" height="70" loading="lazy" decoding="async"
-      onError={()=>{ setFailedLogoSrc(logoSrc); }} />}
+      onError={()=>{ setFailedLogoSrc(logoSrc ?? null); }} />}
   </>;
   return <article class="watch-platform-card">
     <div class="watch-platform-main">
