@@ -134,8 +134,8 @@ export function AdPlacement({ placement }: { placement: AdPlacementName }) {
 
 /**
  * The original owner-provided Adsterra code is loaded in an actual HTML page
- * (public/ads/adsterra-300x250.html). Adsterra may use document.write and
- * srcDoc + inherited CSP/sandbox can prevent its creative from appearing.
+ * (public/ads/adsterra-300x250.html) on Railway\x27s separate service origin.
+ * That lets the iframe retain normal origin semantics while the main site stays isolated.
  *
  * A blocked provider or no-fill must not leave a permanent empty 300x250 card.
  * The message only confirms markup was mounted, never billable impressions.
@@ -161,7 +161,7 @@ export function AdsterraDisplayBanner({viewport}: {viewport:"mobile"|"desktop"})
     let confirmed=false;
     setStatus("loading");
     const onMessage=(event:MessageEvent)=>{
-      if(event.source!==frame.current?.contentWindow) return;
+      if(event.source!==frame.current?.contentWindow || event.origin!=="https://nginx-production-c1c2.up.railway.app") return;
       if(event.data?.source!=="latente-adsterra-banner"||event.data?.status!=="markup-present") return;
       confirmed=true;
       setStatus("markup");
@@ -169,7 +169,7 @@ export function AdsterraDisplayBanner({viewport}: {viewport:"mobile"|"desktop"})
     window.addEventListener("message",onMessage);
     const timeout=window.setTimeout(()=>{
       if(!confirmed) setStatus("unavailable");
-    },11000);
+    },8000);
     return ()=>{
       window.removeEventListener("message",onMessage);
       window.clearTimeout(timeout);
@@ -180,16 +180,15 @@ export function AdsterraDisplayBanner({viewport}: {viewport:"mobile"|"desktop"})
   return (
     <aside class={`latente-display-ad latente-display-ad--${viewport}`} aria-label="Publicidad de Adsterra">
       <span class="latente-display-ad__label">Publicidad</span>
-      {status==="loading"&&<small class="latente-display-ad__loading">Cargando anuncio…</small>}
       <iframe
         ref={frame}
         title="Banner publicitario externo"
         class="latente-display-ad__frame"
         width="300" height="250"
         loading="eager"
-        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
         referrerPolicy="strict-origin-when-cross-origin"
-        src="/ads/adsterra-300x250.html"
+        src="https://nginx-production-c1c2.up.railway.app/ads/adsterra-300x250.html"
       />
     </aside>
   );
