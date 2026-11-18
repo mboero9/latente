@@ -133,6 +133,54 @@ export function AdPlacement({ placement }: { placement: AdPlacementName }) {
 }
 
 /**
+ * Explicit, single-click Smartlink placement for the Home page.
+ * No automatic redirect, popup, third-party script, or simulated clicks.
+ * The advertiser's final destination is dynamic and controlled by Adsterra.
+ */
+const ADSTERRA_HOME_SMARTLINK = "https://asiafilm.org/4/cebab095831e25b3178d30a824b0aee1";
+
+function recordSmartlinkOutboundClick() {
+  // Measurement is optional and only uses analytics already consented to.
+  // Adsterra's publisher dashboard remains the authority for paid statistics.
+  try {
+    const consent = JSON.parse(localStorage.getItem("latente-cookie-preferences-v1") || "null");
+    if (consent !== "all" && consent !== "analytics") return;
+    const win = window as Window & { dataLayer?: Record<string, string>[] };
+    win.dataLayer?.push({
+      event: "latente_smartlink_outbound_click",
+      ad_provider: "adsterra",
+      ad_placement: "home",
+      ad_placement_id: "32349276",
+      ad_trial: "2026-11-18",
+    });
+  } catch {
+    // Analytics must never block the user's voluntary navigation.
+  }
+}
+
+export function AdsterraSmartlinkCard() {
+  return (
+    <aside class="latente-smartlink panel" aria-label="Publicidad de terceros">
+      <span class="latente-smartlink__label">PUBLICIDAD · ENLACE PATROCINADO</span>
+      <div class="latente-smartlink__body">
+        <div class="latente-smartlink__copy">
+          <strong>Espacio de anunciantes</strong>
+          <p>Publicidad externa. El destino puede variar según el anunciante.</p>
+        </div>
+        <a
+          class="latente-smartlink__cta"
+          href={ADSTERRA_HOME_SMARTLINK}
+          target="_blank"
+          rel="sponsored nofollow noopener noreferrer"
+          onClick={recordSmartlinkOutboundClick}
+          aria-label="Abrir enlace publicitario externo en una pestaña nueva"
+        >Ver publicidad <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+  );
+}
+
+/**
  * Official affiliate creatives supplied by the owner.
  * Only one Bannerflow campaign is injected according to viewport width.
  * Reused at the top of Home, sport hubs, leagues, cups and championships.
