@@ -726,21 +726,77 @@ const isSpainEnglandNationsFocus = (m: Match, now: number): boolean => {
   return ["NS", "TBD", ...LIVE].includes(m.status);
 };
 
+// Regla permanente de portada: selecciones primero; después clubes por país.
+// La clasificación es editorial, no una medición de audiencia.
+const NATIONAL_FOOTBALL_LEAGUE_IDS = new Set([
+  1, 4, 5, 6, 9, 10, 29, 30, 31, 32, 33, 34,
+]);
+const isNationalFixture = (m: Match): boolean => {
+  const league = normalizeForFocus(m.league.name);
+  // Evitar confundir el Mundial de Clubes o amistosos de clubes con selecciones.
+  if (/\b(club|clubs|clubes|youth|reserve|reserva)\b/.test(league)) return false;
+  return NATIONAL_FOOTBALL_LEAGUE_IDS.has(m.league_id) ||
+    /world cup|copa america|copa am[eé]rica|nations league|nations cup|national team|international friendl|friendlies|amistosos internacionales|eliminatorias|world championship|euro championship|european championship|gold cup|africa cup of nations|asian cup|world cup qualification|world cup qualifiers|qualifiers world cup/.test(league);
+};
+const NATIONAL_TEAMS_PRIORITY: string[][] = [
+  ["argentina"], ["brazil", "brasil"], ["uruguay"], ["paraguay"], ["colombia"],
+  ["spain", "espana"], ["france", "francia"], ["england", "inglaterra"],
+  ["portugal"], ["germany", "alemania"], ["italy", "italia"],
+  ["netherlands", "paises bajos", "holanda"], ["croatia", "croacia"],
+  ["mexico"], ["united states", "usa", "estados unidos"], ["chile"],
+];
+const nationalTeamRank = (m: Match): number => {
+  const names = [m.home.name, m.away.name].map(normalizeForFocus);
+  const index = NATIONAL_TEAMS_PRIORITY.findIndex(aliases =>
+    names.some(name => aliases.includes(name)));
+  return index < 0 ? NATIONAL_TEAMS_PRIORITY.length : index;
+};
+const EUROPEAN_CLUB_COUNTRIES = new Set([
+  "england", "inglaterra", "spain", "espana", "italy", "italia",
+  "germany", "alemania", "france", "francia", "portugal",
+  "netherlands", "paises bajos", "belgium", "belgica", "scotland",
+  "escocia", "turkey", "turkiye", "turquia", "greece", "grecia",
+  "switzerland", "suiza", "austria", "denmark", "dinamarca",
+  "norway", "noruega", "sweden", "suecia", "poland", "polonia",
+  "ukraine", "ucrania", "serbia", "croatia", "croacia",
+]);
+const CLUB_COUNTRY_PRIORITY: Record<string, number> = {
+  argentina: 0, brazil: 1, brasil: 1,
+  uruguay: 3, paraguay: 4, colombia: 5,
+  chile: 6, ecuador: 7, peru: 8, bolivia: 9, venezuela: 10,
+  mexico: 13, "united states": 14, usa: 14, "estados unidos": 14,
+};
+const clubCountryRank = (m: Match): number => {
+  // En copas internacionales manda el país de los equipos, no la sede de la liga.
+  const countries = [m.home.country, m.away.country, m.league.country]
+    .filter((value): value is string => !!value).map(normalizeForFocus);
+  return Math.min(99, ...countries.map(country =>
+    CLUB_COUNTRY_PRIORITY[country] ?? (EUROPEAN_CLUB_COUNTRIES.has(country) ? 2 : 99)));
+};
+const liveSpotlightOrder = (a: Match, b: Match): number => {
+  const aNational = isNationalFixture(a), bNational = isNationalFixture(b);
+  // Ningún partido de clubes desplaza a una selección nacional en vivo.
+  if (aNational !== bNational) return aNational ? -1 : 1;
+  const countryOrder = aNational
+    ? nationalTeamRank(a) - nationalTeamRank(b)
+    : clubCountryRank(a) - clubCountryRank(b);
+  return countryOrder || focusPriority(b) - focusPriority(a) ||
+    a.kickoff.localeCompare(b.kickoff) || a.id - b.id;
+};
+
 function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match | undefined {
   const now = Date.now();
-  const active = matches.filter(m =>
-    hasCurrentLiveScore(m, now) && !isDevelopmentLeague(m.league.name));
+  const live = matches.filter(m => hasCurrentLiveScore(m, now));
+  const seniorLive = live.filter(m => !isDevelopmentLeague(m.league.name));
+  // Nunca dejar En foco con un programado/final si existe un LIVE confirmado.
+  // Si solo hay juveniles, mostrar ese partido antes que inventar un vivo.
+  if (seniorLive.length || live.length)
+    return (seniorLive.length ? seniorLive : live).sort(liveSpotlightOrder)[0];
   const byEditorialPriority = (a: Match, b: Match) =>
     (FOCUS_LEAGUE_RANK.get(a.league_id) ?? FOCUS_LEAGUE_RANK.size) -
       (FOCUS_LEAGUE_RANK.get(b.league_id) ?? FOCUS_LEAGUE_RANK.size) ||
     focusPriority(b) - focusPriority(a) ||
     a.kickoff.localeCompare(b.kickoff) || a.id - b.id;
-  // Un partido realmente en vivo de las ligas/copas principales de Europa y
-  // América debe ganar siempre a un Boca o Argentina programado o ya terminado.
-  // Nunca promover una actualización antigua como transmisión en vivo.
-  const majorLive = active.filter(m =>
-    FOCUS_LEAGUE_RANK.has(m.league_id) &&
-    isFeaturedLeague(m.league_id, m.league.name));
   // Un único encuentro priorizado editorialmente, sin eliminar el resto del feed.
   // No se inventa el minuto: Focus usa el estado verificado del fixture.
   const spainEngland = matches.find(m => isSpainEnglandNationsFocus(m, now));
@@ -773,11 +829,10 @@ function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match |
     return LIVE.has(m.status) && !m.stale ||
       ["NS", "TBD"].includes(m.status) && now <= kickoff + 3 * 3600_000;
   });
+  // Las excepciones puntuales solo rigen SIN ningún partido en vivo.
   if (argentinaCostaRica) return argentinaCostaRica;
   if (ferroFocus) return ferroFocus;
   if (spainEngland) return spainEngland;
-  if (majorLive.length) return majorLive.sort(byEditorialPriority)[0];
-  if (active.length) return active.sort(byEditorialPriority)[0];
   if (prioritizeArgentina) {
     const boca = matches.find(match => match.id === BANFIELD_BOCA_FIXTURE_ID);
     // A delayed live snapshot may be missing from the global focus feed.
