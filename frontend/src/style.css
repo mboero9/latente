@@ -5840,6 +5840,12 @@ footer .footer-developer { order: 5; }
     box-shadow: 0 5px 14px rgba(6, 40, 60, .08);
   }
   .latente-display-ad--mobile { display: none; }
+  .latente-display-ad__loading {
+    color: var(--muted);
+    font-size: .74rem;
+    line-height: 1.2;
+    text-align: center;
+  }
   .latente-display-ad__label {
     font-size: .66rem;
     font-weight: 750;
