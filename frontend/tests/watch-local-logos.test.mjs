@@ -38,7 +38,7 @@ test("Official cards never request Google favicons or show broken icons",()=>{
 });
 
 test("Freely available sharp TV marks replace low-resolution favicons",()=>{
-  for(const name of ["Telefe","TV Pública · Canal 7","DeporTV","eltrece","TV Brasil · EBC",
+  for(const name of ["Telefe","TV Pública · Canal 7","DeporTV","eltrece","El Nueve · Canal 9","América TV","TV Brasil · EBC",
       "Señal Colombia","Canal Once","RTVE Play · La 1 y La 2",
       "RTP1 · RTP Play","RaiPlay · Rai 1/2/3","Rai Sport","PBS · TV local"]){
     const src=localWatchLogo(name);
@@ -46,5 +46,5 @@ test("Freely available sharp TV marks replace low-resolution favicons",()=>{
     assert.match(src,/\.(svg|png)$/);
     assert.doesNotMatch(src,/favicon/i);
   }
-  assert.equal(localWatchLogo("El Nueve · Canal 9"),null);
+  assert.equal(localWatchLogo("Canal sin imagen verificada"),null);
 });
