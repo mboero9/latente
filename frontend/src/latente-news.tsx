@@ -63,6 +63,16 @@ function NewsFilters({categories,category,onSelect}:{categories:string[];categor
  </div>;
 }
 const labelDate=(s?:string)=>{if(!s)return "Sin fecha";const d=new Date(s);return isNaN(d.getTime())?s:d.toLocaleDateString("es-AR",{timeZone:"America/Argentina/Buenos_Aires",day:"2-digit",month:"short",year:"numeric"});};
+// Reject expired static editions AND API headlines, even if a refresh fails.
+// Date-only editorial entries are interpreted as midnight in Argentina.
+const NEWS_MAX_AGE_MS=36*60*60*1000;
+const isRecentArticle=(article:Article)=>{
+ const raw=article.published_at||article.date;
+ if(!raw)return false;
+ const timestamp=Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(raw)?raw+"T00:00:00-03:00":raw);
+ const age=Date.now()-timestamp;
+ return Number.isFinite(timestamp)&&age>=-10*60*1000&&age<=NEWS_MAX_AGE_MS;
+};
 function NewsCard({article,first}:{article:Article;first:boolean}){
  // Render a real, first-party 640x360 photo of the cited article. The
  // server returns 404 when unavailable, never an unrelated Latente placard.
@@ -129,11 +139,11 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
  },[scope]);
 
  const pool=[...fresh,...(data?.items||[])].concat(scope==="hockey"?hockeyArchive:[])
-   .filter(a=>a.kind==="noticias"&&a.verified===true&&a.title&&a.source&&isDirectArticle(a.source_url));
+   .filter(a=>a.kind==="noticias"&&a.verified===true&&a.title&&a.source&&isDirectArticle(a.source_url)&&isRecentArticle(a));
  const ordered=[...new Map(pool.map(a=>[a.source_url,a])).values()]
-   .sort((a,b)=>Number(Boolean(b.photo_verified||b.thumb_image))-
-      Number(Boolean(a.photo_verified||a.thumb_image))||
-      (b.published_at||b.date||"").localeCompare(a.published_at||a.date||""));
+   .sort((a,b)=>(b.published_at||b.date||"").localeCompare(a.published_at||a.date||"")||
+      Number(Boolean(b.photo_verified||b.thumb_image))-
+      Number(Boolean(a.photo_verified||a.thumb_image)));
  const categoryItems=scope==="all"&&category!=="all"?ordered.filter(a=>matchSport(a,category)):ordered;
  const exact=scope==="all"?categoryItems:categoryItems.filter(a=>matchSport(a,scope));
  // Never label unrelated headlines as sport-specific. If this edition lacks
@@ -147,7 +157,7 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
  const cards=spread.length?spread:related;
  const visible=more?cards:cards.slice(0,count);
  const categories=[...new Set(ordered.map(x=>x.sport))];
- const old=Boolean(data?.date_arg&&Date.now()-new Date(data.date_arg+"T12:00:00-03:00").getTime()>36*3600000);
+ const staticRecent=Boolean(data?.items?.some(a=>a.kind==="noticias"&&a.verified===true&&isRecentArticle(a)));
  return <section class={"latente-news panel"+(compact?" latente-news-home":"")+(vertical?" latente-news--vertical":"")} aria-label={"Noticias Latente "+(names[scope]||"deportivas")}>
    <header class="latente-news-header"><div class="latente-news-title">
      <div class="latente-news-brand"><span class="latente-logo latente-news-logo"><img src="/images/brand/latente-logo-420.webp" width="111" height="37" loading="lazy" decoding="async" alt="Latente" /></span><span class="latente-news-wordmark" role="img" aria-label="Noticias"><span>noti</span><span>cias</span><b>.</b></span></div>
@@ -156,7 +166,7 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
      <a href="/social/hora/">Ver todas <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12 12 4M4 4h8v8"/></svg></span></a></div>
      </div></header>
    {scope==="all"&&categories.length>1&&<NewsFilters categories={categories} category={category} onSelect={id=>{setCategory(id);setMore(false);}}/>}
-   {data?.date_arg&&<small class="latente-news-edition">{old?"Archivo":"Edición"}: {labelDate(data.date_arg)} · No son noticias en vivo</small>}
+   {staticRecent&&data?.date_arg&&<small class="latente-news-edition">Edición: {labelDate(data.date_arg)} · Noticias de las últimas 36 horas</small>}
    {fallback&&<p class="latente-news-fallback-label">Aún sin titulares de {names[scope]||scope} en esta edición. Otras noticias deportivas:</p>}
    {scope!=="all"&&<p class="latente-news-coverage-note" role="status">
      {Math.min(exact.filter(a=>a.photo_verified||Boolean(a.thumb_image)).length,3)} de 3 noticias con foto comprobada
