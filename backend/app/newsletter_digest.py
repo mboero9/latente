@@ -548,7 +548,7 @@ def send_real_digest_test() -> None:
     if not re.fullmatch(r"[^@\s<>]{1,64}@[a-z0-9-]+(?:\.[a-z0-9-]+)+", recipient):
         log.warning("newsletter_real_test_invalid_recipient")
         return
-    stamp = hashlib.sha256(("latente-real-digest-v2:" + recipient + ":" + os.getenv("SUBSCRIPTION_RESEND_FROM", "")).encode()).hexdigest()[:18]
+    stamp = hashlib.sha256(("latente-real-digest-v3-photo:" + recipient + ":" + os.getenv("SUBSCRIPTION_RESEND_FROM", "")).encode()).hexdigest()[:18]
     marker = "accepted:" + stamp
     with session_scope() as db:
         prior = db.get(WorkerState, "realdgst")
@@ -582,11 +582,13 @@ def send_real_digest_test() -> None:
     preview_news_sports = sports if len(sports) <= 8 else [
         name for name in ("futbol", "nba", "f1", "rugby") if name in sports
     ]
-    news = news_by_sport(preview_news_sports) if sub.send_news else {}
-    scores = results_by_sport(sports, now, timedelta(days=1)) if sub.send_results else {}
+    period = {"twice_daily": timedelta(hours=12), "daily": timedelta(days=1),
+              "weekly": timedelta(days=7)}.get(sub.frequency, timedelta(days=1))
+    news = news_by_sport(preview_news_sports, period) if sub.send_news else {}
+    scores = results_by_sport(sports, now, period) if sub.send_results else {}
     total_news = sum(len(x) for x in news.values())
     total_scores = sum(len(x) for x in scores.values())
-    payload = compose_digest(sub, "manual-real-digest", now, timedelta(days=1), news, scores)
+    payload = compose_digest(sub, "manual-real-digest", now, period, news, scores)
     if not payload:
         log.warning("newsletter_real_test_no_verified_content sports=%s", len(sports))
         return
@@ -595,9 +597,10 @@ def send_real_digest_test() -> None:
                        "verificada disponible y no modifica tu suscripción.\n\n"
                        + payload["text"])
     payload["html"] = payload["html"].replace(
-        '<h1 style="font-size:23px">', 
-        '<p style="color:#52d3f4;font-weight:bold">PRUEBA REAL DE ENVÍO · Datos actuales</p>'
-        '<h1 style="font-size:23px">', 1,
+        '<h1 style="font-size:26px;color:white;margin:0">',
+        '<p style="color:#52d3f4;font-size:12px;font-weight:bold">'
+        'PRUEBA REAL DE ENVÍO · Datos actuales</p>'
+        '<h1 style="font-size:26px;color:white;margin:0">', 1,
     )
     try:
         with httpx.Client(timeout=20, follow_redirects=False) as client:
