@@ -29,7 +29,7 @@ AR = ZoneInfo("America/Argentina/Buenos_Aires")
 SEND_HOURS = {"daily": (8,), "twice_daily": (8, 20), "weekly": (8,)}
 RETRY_DELAY = timedelta(minutes=20)
 FINISHED = frozenset({"FT", "AET", "PEN", "AWD", "WO", "CANC"}) - {"CANC"}
-OTHER_FINAL = frozenset({"FT", "FINAL", "FINISHED", "ENDED", "AET", "PEN", "3", "AFTER EXTRA TIME"})
+OTHER_FINAL = frozenset({"FT", "FINAL", "FINISHED", "ENDED", "AET", "PEN", "3", "AFTER EXTRA TIME", "GAME FINISHED", "MATCH FINISHED", "FULL TIME", "AFTER PENALTIES"})
 MAX_DELIVERIES_PER_RUN = 12
 
 
@@ -296,6 +296,7 @@ def dispatch_due_digests(now: datetime | None = None) -> dict[str, int]:
             if len(candidates) >= MAX_DELIVERIES_PER_RUN:
                 break
     if not candidates:
+        log.info("newsletter_dispatch due=0 sent=0 failed=0")
         return {"sent": 0, "failed": 0, "due": 0}
 
     # Capture scalar preferences inside the DB transaction above. Never
