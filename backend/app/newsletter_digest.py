@@ -381,7 +381,13 @@ def send_real_digest_test() -> None:
     sub = SimpleNamespace(**prefs)
     now = datetime.now(timezone.utc)
     sports = chosen_sports(sub)
-    news = news_by_sport(sports) if sub.send_news else {}
+    # The one-off preview is intentionally bounded to the leading four news
+    # feeds when ALL sports are selected. Its results still cover every sport.
+    # Scheduled subscriber digests retain their full preference list.
+    preview_news_sports = sports if len(sports) <= 8 else [
+        name for name in ("futbol", "nba", "f1", "rugby") if name in sports
+    ]
+    news = news_by_sport(preview_news_sports) if sub.send_news else {}
     scores = results_by_sport(sports, now, timedelta(days=1)) if sub.send_results else {}
     total_news = sum(len(x) for x in news.values())
     total_scores = sum(len(x) for x in scores.values())
