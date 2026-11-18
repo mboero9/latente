@@ -296,7 +296,7 @@ def dispatch_due_digests(now: datetime | None = None) -> dict[str, int]:
             if len(candidates) >= MAX_DELIVERIES_PER_RUN:
                 break
     if not candidates:
-        log.info("newsletter_dispatch due=0 sent=0 failed=0")
+        log.info("newsletter_dispatch active_subscribers=%s due=0 sent=0 failed=0", len(subs))
         return {"sent": 0, "failed": 0, "due": 0}
 
     # Capture scalar preferences inside the DB transaction above. Never
