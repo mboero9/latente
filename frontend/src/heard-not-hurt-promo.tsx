@@ -9,7 +9,7 @@ export function HeardNotHurtPromo() {
       href="https://heardnothurt.org/#inicio"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Conocer Heard Not Hurt: iniciativa sin fines de lucro contra el bullying, con apoyo, escucha y denuncias seguras"
+      aria-label="Heard Not Hurt: un espacio de apoyo para contar lo que pasa y pedir ayuda sin miedo, iniciativa sin fines de lucro"
     >
       <span class="hnh-promo__brand">
         <img
@@ -25,6 +25,7 @@ export function HeardNotHurtPromo() {
           <span aria-hidden="true">♡</span> Sin fines de lucro
         </span>
       </span>
+      <span class="hnh-promo__eyebrow">NO TE CALLES · ESTAMOS PARA ESCUCHARTE</span>
       <span class="hnh-promo__visual" aria-hidden="true">
         <svg viewBox="0 0 330 188" xmlns="http://www.w3.org/2000/svg" fill="none" role="presentation">
           <defs>
@@ -59,12 +60,16 @@ export function HeardNotHurtPromo() {
           <path d="M236 37l10-10m-6 25 16-5" stroke="#F0AD90" strokeWidth="5" strokeLinecap="round"/>
         </svg>
       </span>
-      <span class="hnh-promo__description">
-        Espacio de apoyo y concientización contra el bullying. Promueve la escucha,
-        el cuidado y la denuncia segura, incluso de forma anónima.
+      <span class="hnh-promo__message">
+        <strong class="hnh-promo__headline">¿Estás pasando por bullying?</strong>
+        <span class="hnh-promo__description">
+          Acá podés hablar, contar lo que pasa y pedir ayuda <strong>sin miedo</strong>.
+          <strong> Te escuchamos, te ayudamos y promovemos</strong> un espacio seguro,
+          incluso de forma anónima.
+        </span>
       </span>
       <span class="hnh-promo__bottom">
-        <span class="hnh-promo__cta">Conocer más <span aria-hidden="true">↗</span></span>
+        <span class="hnh-promo__cta">Pedí ayuda <span aria-hidden="true">↗</span></span>
         <span class="hnh-promo__domain">heardnothurt.org</span>
       </span>
       <span class="hnh-promo__social">♡ Iniciativa social de impacto positivo</span>
