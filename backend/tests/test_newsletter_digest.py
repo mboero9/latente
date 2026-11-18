@@ -122,3 +122,92 @@ def test_all_sports_news_budget_never_queries_21_simultaneous_feeds(monkeypatch)
     assert set(visited).issubset(set(sports) | {"tenis"})
     assert "futbol" in visited
     assert "nba" in visited
+
+
+def test_email_news_carries_real_photo_summary_source_and_date(monkeypatch):
+    from app.newsletter_digest import _email_photo_url
+    now = local(2026, 11, 18, 16)
+    sub = subscriber(sports=["futbol"], frequency="daily")
+    item = {
+        "title": "La selección argentina juega el próximo encuentro",
+        "summary": "El entrenador confirmó la convocatoria para el próximo partido oficial.",
+        "source": "Olé", "verified": True, "photo_verified": True,
+        "source_url": "https://www.ole.com.ar/futbol-internacional/seleccion-argentina-convocatoria.html",
+        "published_at": "2026-11-18T14:20:00+00:00",
+    }
+    photo = _email_photo_url(item)
+    assert photo.startswith("https://latente.ar/api/news/thumb?")
+    assert "url=" in photo and "title=" in photo
+    payload = compose_digest(sub, "daily:test", now, due_slot("daily", now)[2],
+                             {"futbol": [item]}, {"futbol": []})
+    assert payload is not None
+    html = payload["html"]
+    assert photo.replace("&", "&amp;") in html
+    assert "width=\"560\"" in html and "height=\"315\"" in html
+    assert "La selección argentina" in html
+    assert "El entrenador confirmó la convocatoria" in html
+    assert "Olé" in html
+    assert "Leer noticia" in html
+    assert "Resumen diario" in html
+    assert "16:00" in html and "16:00" in payload["text"]
+    # Never inject an unverified image into outbound emails.
+    assert not _email_photo_url({**item, "photo_verified": False})
+
+
+def test_daily_12hour_and_weekly_select_only_correct_news_windows():
+    now = local(2026, 11, 18, 20)
+    stories = [
+        {"title": "Esta tarde", "source_url": "https://example.org/news/a",
+         "source": "Fuente", "published_at": "2026-11-18T19:00:00+00:00"},
+        {"title": "Ayer", "source_url": "https://example.org/news/b",
+         "source": "Fuente", "published_at": "2026-11-17T14:00:00+00:00"},
+        {"title": "Hace cinco días", "source_url": "https://example.org/news/c",
+         "source": "Fuente", "published_at": "2026-11-13T15:00:00+00:00"},
+        {"title": "Hace diez días", "source_url": "https://example.org/news/d",
+         "source": "Fuente", "published_at": "2026-11-08T15:00:00+00:00"},
+    ]
+    cases = [
+        ("twice_daily", 1, ("Esta tarde",), ("Ayer", "Hace cinco días", "Hace diez días")),
+        ("daily", 1, ("Esta tarde",), ("Ayer", "Hace cinco días", "Hace diez días")),
+        ("weekly", 3, ("Esta tarde", "Ayer", "Hace cinco días"), ("Hace diez días",)),
+    ]
+    for frequency, count, include, exclude in cases:
+        sub = subscriber(frequency=frequency)
+        payload = compose_digest(sub, "test:" + frequency, now,
+                                 due_slot(frequency, now)[2],
+                                 {"futbol": stories}, {})
+        assert payload is not None
+        assert "Resumen " in payload["subject"]
+        for item in include:
+            assert item in payload["text"]
+        for item in exclude:
+            assert item not in payload["text"]
+
+
+def test_weekly_news_discovery_uses_168h_without_loosening_live_site(monkeypatch):
+    from app import activity_news
+    from app.newsletter_digest import news_by_sport
+    calls = []
+    def weekly(sport, limit, lookback_hours=36):
+        calls.append((sport, limit, lookback_hours))
+        return [{
+            "title": "Reporte semanal",
+            "source_url": "https://www.ole.com.ar/deporte/articulo-semanal.html",
+            "published_at": "2026-11-17T12:00:00+00:00",
+            "verified": True, "photo_verified": True,
+        }]
+    monkeypatch.setattr(activity_news, "_sport_news", weekly)
+    out = news_by_sport(["futbol"], window=__import__("datetime").timedelta(days=7))
+    assert out["futbol"][0]["title"] == "Reporte semanal"
+    assert calls == [("futbol", 5, 168)]
+
+
+def test_multisport_completed_events_are_timestamp_filtered():
+    from datetime import timedelta
+    from app.newsletter_digest import _event_in_period
+    now = local(2026, 11, 18, 20)
+    assert _event_in_period("2026-11-18T10:00:00-03:00", now, timedelta(hours=12))
+    assert not _event_in_period("2026-11-18T06:00:00-03:00", now, timedelta(hours=12))
+    assert _event_in_period("2026-11-15T09:00:00-03:00", now, timedelta(days=7))
+    assert not _event_in_period("2026-11-09T09:00:00-03:00", now, timedelta(days=7))
+    assert not _event_in_period("2026-11-18", now, timedelta(hours=12))
