@@ -1,7 +1,7 @@
 """Recent photo-backed sports headlines from attributable publisher RSS feeds.
 
-This is on-demand, half-hour cached discovery (the editorial ChatGPT task runs
-every twelve hours). Stories enter the public response ONLY when the linked
+This is on-demand, half-hour cached discovery. Only headlines from the last
+36 hours are eligible for the current news panels. Stories enter the public response ONLY when the linked
 publisher article and its 640x360 photo can actually be fetched and resized.
 Google News is used by the editorial agent for *discovery*, not as a substitute
 for a publisher article URL. Reuters has no active public RSS endpoint.
@@ -125,7 +125,7 @@ def _read_feed(sport: str, source: tuple[str, str, bool]) -> list[dict]:
         if response.status_code != 200 or len(response.content) > 2_000_000:
             return []
         root = ET.fromstring(response.content)
-        cutoff = datetime.now(timezone.utc) - timedelta(days=8)
+        cutoff = datetime.now(timezone.utc) - timedelta(hours=36)
         result: list[dict] = []
         for item in root.findall(".//item")[:35]:
             title = _short_text(item.findtext("title") or "", 180)
@@ -169,10 +169,11 @@ def _sport_news(sport: str, limit: int) -> list[dict]:
         for rows in pool.map(lambda source: _read_feed(sport, source), feeds):
             for row in rows:
                 candidates.setdefault(row["source_url"], row)
-    # Spanish sources first; then newer coverage by named publishers.
-    ranked = sorted(candidates.values(), key=lambda x:(
-        0 if x["language"] == "es" else 1,
+    # Prefer the freshest headline, using language only to break ties.
+    # Prioritizing Spanish first could hide today's stories behind old items.
+    ranked = sorted(candidates.values(), key=lambda x: (
         -datetime.fromisoformat(x["published_at"]).timestamp(),
+        0 if x["language"] == "es" else 1,
     ))
     # Limit upstream photo downloads per visit. Photos must resolve to the
     # actual publisher article, and _make_thumb enforces media host allowlists.
@@ -209,7 +210,7 @@ def _activity_snapshot(scope: str, bucket: int) -> dict:
 def current_photo_news(sport: str):
     if sport not in SOURCE_RSS and sport != "all":
         raise HTTPException(404, "Disciplina desconocida")
-    # Half-hour cache for network efficiency. The editorial automation runs
-    # every 12 hours separately and can commit new static editions.
+    # Half-hour cache for network efficiency; stale headlines are rejected
+    # at feed ingestion, regardless of any older static editorial edition.
     result = _activity_snapshot(sport, int(time.time() // 1800))
     return result
