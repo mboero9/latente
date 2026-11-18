@@ -5713,12 +5713,15 @@ footer .footer-developer { order: 5; }
     gap: clamp(12px, 2vw, 28px);
     min-width: 0;
     width: 100%;
-    margin: 12px 0 18px;
+    margin: 12px 0 8px;
   }
   .latente-home-ad-row > .latente-ad--betsson {
     min-width: 0;
     width: 100%;
     margin: 0;
+    /* Align the shorter horizontal banner with the bottom of the 300x250 unit,
+       directly above Agenda de hoy, without cropping either advertisement. */
+    align-self: end;
   }
   .latente-display-ad {
     width: min(100%, 300px);
@@ -5764,6 +5767,7 @@ footer .footer-developer { order: 5; }
     }
     .latente-home-ad-row > .latente-ad--betsson {
       margin: 0;
+      align-self: start;
     }
   }
   @media (max-width: 800px) {
