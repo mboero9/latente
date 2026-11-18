@@ -1,8 +1,22 @@
 /**
- * Curated channel marks: self-hosted SVG first, then the provider's own site
- * favicon, then initials. Never use Google favicon services or pretend a
- * directory partner is confirmed as a broadcaster for a particular match.
+ * Editorial broadcaster marks: prefer verified full-size SVG and 900px originals,
+ * then existing self-hosted SVG. Unknown providers show initials until an
+ * appropriate brand asset is sourced, not a tiny favicon stretched to 60px.
  */
+// Verified broadcaster marks with scalable originals (Wikimedia Commons).
+// Use these rather than upscaling 16–32 px favicon.ico files.
+// SVG originals retain sharp edges at every DPR; the eltrece PNG is 900px.
+const VERIFIED_HIGH_RES_LOGOS: {test:RegExp;path:string}[] = [
+  {test:/\btelefe\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/f/f7/Televisi%C3%B3n_Federal_Logo.svg"},
+  {test:/\btv\s+p[úu]blica\b|\bcanal\s*7\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/a/a5/TVP_-_Televisi%C3%B3n_P%C3%BAblica_%282021%29.svg"},
+  {test:/\bdepor\s*tv\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/0/0c/Deportv.svg"},
+  {test:/\beltrece\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/4/45/Eltrece_logotipo_2018.png"},
+  {test:/\btv\s+brasil\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/b/b9/TV_Brasil_logo_2023.svg"},
+  {test:/\bse[ñn]al\s+colombia\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/e/e0/Se%C3%B1al_Colombia_logo.svg"},
+  {test:/\bcanal\s+once\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_Canal_Once_M%C3%A9xico.svg"},
+  {test:/\brtve\b|\btve\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/e/e7/TVE.svg"},
+  {test:/\brtp\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/8/81/RTP_2026.svg"},
+];
 const SOURCE_LOGOS: {test:RegExp;path:string}[] = [
   {test:/\btelefe\b/i,path:"/watch-logos/telefe.svg"},
   {test:/\btnt\s+sports\b/i,path:"/watch-logos/tnt-sports.svg"},
@@ -27,7 +41,8 @@ const SOURCE_LOGOS: {test:RegExp;path:string}[] = [
 // Generic media logos should not be substituted for specific broadcasters.
 // For example a YouTube icon is not the logo of CazéTV.
 export function localWatchLogo(name:string):string|null {
-  return SOURCE_LOGOS.find(({test})=>test.test(name))?.path||null;
+  return VERIFIED_HIGH_RES_LOGOS.find(({test})=>test.test(name))?.path ||
+    SOURCE_LOGOS.find(({test})=>test.test(name))?.path || null;
 }
 export function officialWatchFavicon(url:string):string|null {
   try {
