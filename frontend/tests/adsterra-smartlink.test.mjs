@@ -20,17 +20,20 @@ test("Banner uses the original Adsterra 300x250 script in a real HTML document",
 
 test("Adsterra banner page can be embedded without weakening global CSP",()=>{
  assert.match(conf,/location = \/ads\/adsterra-300x250\.html \{/);
- assert.match(conf,/add_header X-Frame-Options SAMEORIGIN always/);
- assert.match(conf,/frame-ancestors 'self'/);
+ assert.doesNotMatch(conf,/add_header X-Frame-Options SAMEORIGIN always/);
+ assert.match(conf,/frame-ancestors https:\/\/latente\.ar https:\/\/nginx-production-c1c2\.up\.railway\.app/);
  assert.match(conf,/try_files \/ads\/adsterra-300x250\.html =404/);
- assert.match(ads,/sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"/);
- assert.doesNotMatch(ads,/allow-same-origin/);
+ assert.match(ads,/sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"/);
+ assert.match(ads,/https:\/\/nginx-production-c1c2\.up\.railway\.app\/ads\/adsterra-300x250\.html/);
  assert.doesNotMatch(ads,/allow-top-navigation/);
 });
 
 test("Do not reserve permanent empty advertising cards",()=>{
  assert.match(ads,/status==="unavailable"/);
  assert.match(ads,/event\.source!==frame\.current\?\.contentWindow/);
+ assert.match(ads,/event\.origin!==/);
+ assert.match(html,/<meta name="referrer" content="origin">/);
+ assert.match(html,/postMessage\(\{source:'latente-adsterra-banner',status:'markup-present'\}, 'https:\/\/latente\.ar'\)/);
  assert.match(ads,/latente-adsterra-banner/);
  assert.match(ads,/setStatus\("unavailable"\)/);
  assert.match(html,/MutationObserver/);
