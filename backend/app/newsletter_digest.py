@@ -339,6 +339,9 @@ def dispatch_due_digests(now: datetime | None = None) -> dict[str, int]:
     if not resend_ready():
         log.warning("newsletter_dispatch_disabled: Resend key not configured for ingest")
         return {"sent": 0, "failed": 0, "due": 0}
+    if os.getenv("SUBSCRIPTION_DIAGNOSE") == "1":
+        from .email_deliverability import diagnose
+        diagnose()
     send_manual_test_email()
     now = aware(now) or datetime.now(timezone.utc)
     candidates = []
