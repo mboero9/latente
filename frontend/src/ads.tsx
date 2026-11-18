@@ -179,7 +179,6 @@ export function AdsterraDisplayBanner({viewport}: {viewport:"mobile"|"desktop"})
   if(!visible || status==="unavailable") return null;
   return (
     <aside class={`latente-display-ad latente-display-ad--${viewport}`} aria-label="Publicidad de Adsterra">
-      <span class="latente-display-ad__label">Publicidad</span>
       <iframe
         ref={frame}
         title="Banner publicitario externo"
