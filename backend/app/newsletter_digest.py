@@ -88,10 +88,24 @@ def chosen_sports(sub: SportsSubscriber) -> list[str]:
 
 
 def news_by_sport(sports: list[str]) -> dict[str, list[dict]]:
-    """Use the existing verified, 36-hour photo-news snapshot."""
+    """Bound source-backed discovery so 21 subscriptions cannot OOM ingest.
+
+    Every requested sport remains eligible on a rotating day-based schedule.
+    Missing articles are never replaced with another sport's news.
+    """
     from .activity_news import _activity_snapshot
     import time as time_module
     bucket = int(time_module.time() // 1800)
+    if len(sports) > 6:
+        featured = [sport for sport in ("futbol", "nba", "f1", "rugby")
+                    if sport in sports]
+        remaining = sorted(set(sports) - set(featured))
+        day_index = datetime.now(AR).date().toordinal() % len(remaining) if remaining else 0
+        rotated = remaining[day_index:] + remaining[:day_index]
+        selected = (featured + rotated)[:6]
+        log.info("newsletter_news_source_budget selected=%s requested=%s",
+                 len(selected), len(sports))
+        sports = selected
 
     def fetch(sport: str):
         source_sport = "tenis" if sport == "tennis" else sport
@@ -105,7 +119,7 @@ def news_by_sport(sports: list[str]) -> dict[str, list[dict]]:
             log.warning("newsletter_news_unavailable sport=%s type=%s", sport, type(exc).__name__)
             return sport, []
 
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=min(2, max(1, len(sports)))) as pool:
         return dict(pool.map(fetch, sports))
 
 
