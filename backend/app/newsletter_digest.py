@@ -22,6 +22,7 @@ from .db import Base, session_scope
 from .models import Fixture, League, SportSnapshot, Team
 from .subscriptions import (
     SPORT_LABELS, SPORTS, SportsSubscriber, resend_ready, send_resend_email,
+    unsubscribe_url,
 )
 
 log = logging.getLogger("latente.newsletter")
@@ -231,10 +232,12 @@ def compose_digest(sub: SportsSubscriber, key: str, now: datetime, period: timed
     if not any_content:
         # Skip this cycle instead of sending fabricated/empty news digests.
         return None
+    optout = unsubscribe_url(getattr(sub, "id", 0), sub.email)
     pieces.extend([
         "Los datos se basan en las fuentes disponibles al momento del envío.",
         "Ver más: https://latente.ar/",
-        "Para dejar de recibir estos correos, solicitá la baja a contacto@latente.ar.",
+        ("Para dejar de recibir estos correos: " + optout
+         if optout else "Para dejar de recibir estos correos, escribí a contacto@latente.ar."),
     ])
     text_body = "\n".join(pieces)
     html_body = (
@@ -246,17 +249,26 @@ def compose_digest(sub: SportsSubscriber, key: str, now: datetime, period: timed
         f'<p>Hola {escape(sub.first_name)}, estas son las novedades de tus deportes.</p>'
         + "\n".join(sections)
         + '<hr><p><a href="https://latente.ar/" style="color:#50caff">Ver Latente</a></p>'
-        + '<small>Si querés dejar de recibir estos correos, escribí a '
-          '<a href="mailto:contacto@latente.ar" style="color:#50caff">contacto@latente.ar</a>.</small>'
+        + ('<small>Podés cancelar tu suscripción cuando quieras: '
+           '<a href="' + escape(optout, quote=True)
+           + '" style="color:#50caff">Dar de baja</a>.</small>'
+           if optout else '<small>Para solicitar la baja escribí a contacto@latente.ar.</small>')
         + '</div></body></html>'
     )
-    return {
+    payload = {
         "from": os.getenv("SUBSCRIPTION_RESEND_FROM") or "Latente <noticias@mbdevs.xyz>",
         "to": [sub.email],
         "subject": subject,
         "html": html_body,
         "text": text_body,
     }
+    if optout:
+        payload["headers"] = {
+            "List-Unsubscribe": "<" + optout + ">",
+            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+            "List-Id": "Latente Noticias y Resultados <boletin.latente.ar>",
+        }
+    return payload
 
 
 
