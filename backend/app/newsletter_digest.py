@@ -299,9 +299,12 @@ def dispatch_due_digests(now: datetime | None = None) -> dict[str, int]:
         return {"sent": 0, "failed": 0, "due": 0}
 
     needed_sports = sorted({sport for *_, sports in candidates for sport in sports})
-    news_sports = sorted({sport for subid, *_ in candidates
-                          for sub in subs if sub.id == subid and sub.send_news
-                          for sport in chosen_sports(sub)})
+    subscribed_by_id = {sub.id: sub for sub in subs}
+    news_sports = sorted({
+        sport for subid, *_ in candidates
+        if subscribed_by_id[subid].send_news
+        for sport in chosen_sports(subscribed_by_id[subid])
+    })
     # News comes from the existing photo/news discovery service, not API-Football.
     headlines = news_by_sport(news_sports) if news_sports else {}
     results_cache: dict[str, dict[str, list[dict]]] = {}
@@ -326,6 +329,7 @@ def dispatch_due_digests(now: datetime | None = None) -> dict[str, int]:
                         # No verified news/results: keep eligible for the next
                         # scheduled poll, don't send an empty digest.
                         delivery.claimed_at = now - RETRY_DELAY
+                        delivery.attempts -= 1
                         delivery.status = "empty"
                         continue
                     delivery.payload = payload
