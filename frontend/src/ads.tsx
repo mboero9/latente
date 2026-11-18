@@ -153,10 +153,10 @@ const betssonCreatives = {
  */
 const adsterraDisplayUnits = {
   desktop: {
-    key: "b40c160d5987ee27321eaa9d37ab8261",
-    url: "https://czernik.org/22/b40c160d5987ee27321eaa9d37ab8261",
-    width: 468,
-    height: 60,
+    key: "029c531eb87ee44e4740cd8714177a0d",
+    url: "https://czernik.org/22/029c531eb87ee44e4740cd8714177a0d",
+    width: 300,
+    height: 250,
   },
   mobile: {
     key: "33ca3d18a03c73018b5986d4667f35ed",
@@ -216,7 +216,6 @@ export function LatenteDisplayBanner() {
 
   return (
     <aside class="latente-display-ad" aria-label="Publicidad">
-      <span class="latente-display-ad__label">Publicidad</span>
       {allowed ? (
         <iframe
           key={mobile ? "mobile" : "desktop"}
@@ -236,7 +235,7 @@ export function LatenteDisplayBanner() {
           class="latente-display-ad__preferences"
           onClick={() => window.latenteManageCookies?.()}
         >
-          Configurar preferencias de publicidad
+          Activar anuncios
         </button>
       )}
     </aside>

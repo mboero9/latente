@@ -5702,13 +5702,13 @@ footer .footer-developer { order: 5; }
 }
 
 
-/* Adsterra horizontal placement uses the unused Home space beside Betsson.
+/* Adsterra compact rectangular placement uses the unused Home space beside Betsson.
    The provider runs in an isolated frame and never changes the main layout. */
 @layer components {
   .latente-home-ad-row {
     display: grid;
-    grid-template-columns: 468px minmax(0, 1fr);
-    align-items: center;
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
     justify-content: space-between;
     gap: clamp(12px, 2vw, 28px);
     min-width: 0;
@@ -5721,22 +5721,16 @@ footer .footer-developer { order: 5; }
     margin: 0;
   }
   .latente-display-ad {
-    width: min(100%, 468px);
+    width: min(100%, 300px);
     max-width: 100%;
     min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    gap: 5px;
+    gap: 0;
     background: transparent;
     overflow: hidden;
-  }
-  .latente-display-ad__label {
-    color: var(--muted);
-    font: 600 10px/1.1 system-ui,sans-serif;
-    text-transform: uppercase;
-    letter-spacing: .06em;
   }
   .latente-display-ad__frame {
     display: block;
