@@ -334,6 +334,102 @@ def send_manual_test_email() -> None:
         log.warning("newsletter_test_error_type=%s", type(exc).__name__)
 
 
+
+def send_real_digest_test() -> None:
+    """Send one explicitly requested REAL digest preview, never a canned email.
+
+    The test honors persisted choices if the recipient is already subscribed.
+    Otherwise it uses the selection shown by the owner: noticias + resultados,
+    todos los deportes, diario, Argentina. It does not enroll the recipient.
+    """
+    import hashlib
+    import re
+    from types import SimpleNamespace
+    from .models import WorkerState
+
+    recipient = os.getenv("SUBSCRIPTION_REAL_TEST_TO", "").strip().casefold()
+    if not recipient:
+        return
+    if not re.fullmatch(r"[^@\s<>]{1,64}@[a-z0-9-]+(?:\.[a-z0-9-]+)+", recipient):
+        log.warning("newsletter_real_test_invalid_recipient")
+        return
+    stamp = hashlib.sha256(("latente-real-digest-v1:" + recipient).encode()).hexdigest()[:18]
+    marker = "accepted:" + stamp
+    with session_scope() as db:
+        prior = db.get(WorkerState, "realdgst")
+        if prior and prior.message == marker:
+            log.info("newsletter_real_test_already_accepted")
+            return
+        match = db.scalar(select(SportsSubscriber).where(SportsSubscriber.email == recipient))
+        if match and match.active:
+            prefs = dict(
+                first_name=match.first_name, email=recipient,
+                sports=list(match.sports or ["all"]),
+                send_news=bool(match.send_news), send_results=bool(match.send_results),
+                frequency=match.frequency,
+                country=match.country, favorite_team=match.favorite_team,
+            )
+            from_saved = True
+        else:
+            prefs = dict(
+                first_name="Suscriptor", email=recipient, sports=["all"],
+                send_news=True, send_results=True, frequency="daily",
+                country="Argentina", favorite_team=None,
+            )
+            from_saved = False
+
+    sub = SimpleNamespace(**prefs)
+    now = datetime.now(timezone.utc)
+    sports = chosen_sports(sub)
+    news = news_by_sport(sports) if sub.send_news else {}
+    scores = results_by_sport(sports, now, timedelta(days=1)) if sub.send_results else {}
+    total_news = sum(len(x) for x in news.values())
+    total_scores = sum(len(x) for x in scores.values())
+    payload = compose_digest(sub, "manual-real-digest", now, timedelta(days=1), news, scores)
+    if not payload:
+        log.warning("newsletter_real_test_no_verified_content sports=%s", len(sports))
+        return
+    payload["subject"] = "PRUEBA REAL · " + payload["subject"]
+    payload["text"] = ("Este correo es una prueba solicitada. Incluye información "
+                       "verificada disponible y no modifica tu suscripción.\n\n"
+                       + payload["text"])
+    payload["html"] = payload["html"].replace(
+        '<h1 style="font-size:23px">', 
+        '<p style="color:#52d3f4;font-weight:bold">PRUEBA REAL DE ENVÍO · Datos actuales</p>'
+        '<h1 style="font-size:23px">', 1,
+    )
+    try:
+        with httpx.Client(timeout=20, follow_redirects=False) as client:
+            response = send_resend_email(client, "real-digest-test", 0, payload)
+        if response.status_code in (200, 201, 202):
+            with session_scope() as db:
+                state = db.get(WorkerState, "realdgst")
+                if state is None:
+                    db.add(WorkerState(source="realdgst", heartbeat=datetime.now(timezone.utc),
+                                       message=marker))
+                else:
+                    state.heartbeat = datetime.now(timezone.utc)
+                    state.message = marker
+            sent_id = ""
+            try:
+                sent_id = str(response.json().get("id") or "")[:64]
+            except (ValueError, AttributeError):
+                pass
+            log.info(
+                "newsletter_real_test_accepted status=%s saved_prefs=%s sports=%s "
+                "news_found=%s results_found=%s resend_id=%s",
+                response.status_code, from_saved, len(sports), total_news,
+                total_scores, sent_id,
+            )
+        else:
+            log.warning(
+                "newsletter_real_test_rejected status=%s sports=%s news=%s results=%s",
+                response.status_code, len(sports), total_news, total_scores,
+            )
+    except (httpx.HTTPError, OSError, ValueError) as exc:
+        log.warning("newsletter_real_test_error_type=%s", type(exc).__name__)
+
+
 def dispatch_due_digests(now: datetime | None = None) -> dict[str, int]:
     """Called by the ingestion leader, at most every ten minutes."""
     if not resend_ready():
@@ -343,6 +439,7 @@ def dispatch_due_digests(now: datetime | None = None) -> dict[str, int]:
         from .email_deliverability import diagnose
         diagnose()
     send_manual_test_email()
+    send_real_digest_test()
     now = aware(now) or datetime.now(timezone.utc)
     candidates = []
     with session_scope() as db:
