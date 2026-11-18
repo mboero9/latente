@@ -121,7 +121,7 @@ def rss_image(item: ET.Element) -> str:
 
 
 # Explicitly dated, source-backed editorial rescue edition.
-# This temporary archive disappears automatically after NEWS_ARCHIVE_DAYS.
+# Editorial rescue items expire after one calendar day; no week-old archives.
 CURATED_NEWS = [
     {"sport":"f1","title":"La F1 anticipa cinco claves del Gran Premio de Las Vegas 2026",
      "source":"Formula 1","source_url":"https://www.formula1.com/en/latest/article/its-race-week-5-storylines-were-excited-about-ahead-of-the-2026-las-vegas-grand-prix.3fjavheTbHD8fjZI0i7BWd",
@@ -160,8 +160,8 @@ FOOTBALL_RANK = {2: 0, 13: 1, 3: 2, 128: 3, 11: 4, 130: 5,
 RUGBY_PRIORITY = ("urba", "championship", "top-14", "premiership",
                   "six-nations", "urc", "test-matches")
 MAX_NEWS_PER_SPORT = 3
-NEWS_LOOKBACK_DAYS = 7
-NEWS_ARCHIVE_DAYS = 10
+NEWS_LOOKBACK_HOURS = 36
+NEWS_ARCHIVE_DAYS = 1
 MAX_MATCHES_PER_SPORT = 8
 MAX_BYTES = 8_000_000
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -351,7 +351,7 @@ def rss_items(sport: str, now: datetime) -> list:
                 if published.tzinfo is None:
                     continue
                 age = now - published.astimezone(timezone.utc)
-                if not timedelta(0) <= age <= timedelta(days=NEWS_LOOKBACK_DAYS):
+                if not timedelta(0) <= age <= timedelta(hours=NEWS_LOOKBACK_HOURS):
                     continue
                 publisher = clean(item.findtext("source"), 90)
                 source = ("Google Noticias · " + publisher if host == "news.google.com" and publisher
@@ -374,8 +374,6 @@ def rss_items(sport: str, now: datetime) -> list:
                     "source_url": url, "published_at": published.isoformat(),
                     "date": published.astimezone(TZ).date().isoformat(), "verified": True,
                     "summary": rss_summary, "source_image": rss_image(item)})
-            if len(candidates)>=MAX_NEWS_PER_SPORT:
-                break
         except (OSError, ValueError, ET.ParseError, TypeError) as exc:
             log.warning("RSS %s (%s): %s", sport, feed, type(exc).__name__)
     if valid_feeds == 0:
@@ -532,7 +530,7 @@ def main() -> None:
                                          + " | " + item["source_url"]
                                          + " | https://latente.ar")}
                 selected.append(cards[item["id"]])
-    # Retain attributed, dated editorial archives across brief news outages.
+    # During brief feed outages, retain only truly recent attributed stories.
     # Match cards remain same-day only; archived match scores never pass as live.
     for kind in ("noticias", "partidos"):
         for sport in (NEWS_ORDER if kind == "noticias" else ORDER):
@@ -543,9 +541,19 @@ def main() -> None:
             for prior in prior_cards:
                 if kind == "noticias" and count >= MAX_NEWS_PER_SPORT:
                     break
-                age_ok = (prior.get("date") == day if kind == "partidos"
-                    else isinstance(prior.get("date"), str)
-                    and day >= prior["date"] >= (now.astimezone(TZ).date() - timedelta(days=NEWS_ARCHIVE_DAYS)).isoformat())
+                if kind == "partidos":
+                    age_ok = prior.get("date") == day
+                else:
+                    published = parse_datetime(prior.get("published_at"))
+                    if published:
+                        age_ok = timedelta(0) <= now - published.astimezone(timezone.utc) <= timedelta(hours=NEWS_LOOKBACK_HOURS)
+                    else:
+                        try:
+                            article_day = date.fromisoformat(prior.get("date", ""))
+                            days_old = (now.astimezone(TZ).date() - article_day).days
+                            age_ok = 0 <= days_old <= NEWS_ARCHIVE_DAYS
+                        except (ValueError, TypeError):
+                            age_ok = False
                 original_art_ok = prior.get("kind")=="noticias" and bool(prior.get("thumb_image"))
                 has_image = bool(prior.get("image")) and (PUBLIC / str(prior.get("image", "")).lstrip("/")).exists()
                 approved_rescue_urls = {x["source_url"] for x in CURATED_NEWS}
