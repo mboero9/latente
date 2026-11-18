@@ -379,7 +379,7 @@ def send_real_digest_test() -> None:
     if not re.fullmatch(r"[^@\s<>]{1,64}@[a-z0-9-]+(?:\.[a-z0-9-]+)+", recipient):
         log.warning("newsletter_real_test_invalid_recipient")
         return
-    stamp = hashlib.sha256(("latente-real-digest-v1:" + recipient).encode()).hexdigest()[:18]
+    stamp = hashlib.sha256(("latente-real-digest-v2:" + recipient + ":" + os.getenv("SUBSCRIPTION_RESEND_FROM", "")).encode()).hexdigest()[:18]
     marker = "accepted:" + stamp
     with session_scope() as db:
         prior = db.get(WorkerState, "realdgst")
