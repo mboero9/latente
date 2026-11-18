@@ -12,6 +12,7 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, time, timedelta, timezone
 from html import escape
+from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
 import httpx
@@ -87,13 +88,13 @@ def chosen_sports(sub: SportsSubscriber) -> list[str]:
     return list(dict.fromkeys(s for s in selections if s in SPORTS and s != "all"))
 
 
-def news_by_sport(sports: list[str]) -> dict[str, list[dict]]:
+def news_by_sport(sports: list[str], window: timedelta = timedelta(hours=36)) -> dict[str, list[dict]]:
     """Bound source-backed discovery so 21 subscriptions cannot OOM ingest.
 
     Every requested sport remains eligible on a rotating day-based schedule.
     Missing articles are never replaced with another sport's news.
     """
-    from .activity_news import _activity_snapshot
+    from .activity_news import _activity_snapshot, _sport_news
     import time as time_module
     bucket = int(time_module.time() // 1800)
     if len(sports) > 6:
@@ -110,11 +111,13 @@ def news_by_sport(sports: list[str]) -> dict[str, list[dict]]:
     def fetch(sport: str):
         source_sport = "tenis" if sport == "tennis" else sport
         try:
-            rows = _activity_snapshot(source_sport, bucket).get("items", [])
+            rows = (_sport_news(source_sport, 5, lookback_hours=168)
+                    if window >= timedelta(days=7) else
+                    _activity_snapshot(source_sport, bucket).get("items", []))
             return sport, [row for row in rows if (
                 isinstance(row, dict) and row.get("verified") is True and
                 row.get("title") and row.get("source_url") and row.get("published_at")
-            )][:3]
+            )][:5 if window >= timedelta(days=7) else 3]
         except (ValueError, httpx.HTTPError, RuntimeError) as exc:
             log.warning("newsletter_news_unavailable sport=%s type=%s", sport, type(exc).__name__)
             return sport, []
@@ -512,8 +515,14 @@ def dispatch_due_digests(now: datetime | None = None) -> dict[str, int]:
     needed_sports = sorted({sport for _, _, _, _, sports, _ in candidates for sport in sports})
     news_sports = sorted({sport for _, _, _, _, sports, wants_news in candidates
                           if wants_news for sport in sports})
-    # News comes from the existing photo/news discovery service, not API-Football.
-    headlines = news_by_sport(news_sports) if news_sports else {}
+    # Retrieve week-long article history only for subscribers who chose weekly.
+    # Keep the current Home/API freshness rules unchanged.
+    news_cache: dict[str, dict[str, list[dict]]] = {}
+    for _, _, _, window, _, wants_news in candidates:
+        if wants_news:
+            bucket = str(int(window.total_seconds()))
+            if bucket not in news_cache:
+                news_cache[bucket] = news_by_sport(news_sports, window)
     results_cache: dict[str, dict[str, list[dict]]] = {}
     sent = failed = 0
     for subid, delivery_id, key, window, sports, wants_news in candidates:
@@ -529,7 +538,7 @@ def dispatch_due_digests(now: datetime | None = None) -> dict[str, int]:
                     if sub.send_results and window_key not in results_cache:
                         results_cache[window_key] = results_by_sport(needed_sports, now, window)
                     payload = compose_digest(
-                        sub, key, now, window, headlines,
+                        sub, key, now, window, news_cache.get(window_key, {}),
                         results_cache.get(window_key, {}),
                     )
                     if payload is None:
