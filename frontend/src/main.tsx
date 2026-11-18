@@ -1,4 +1,5 @@
 import "./style.css";
+import "./watch-home-cta.css";
 import { SubscriptionButton } from "./subscription";
 import "./focus-card.css";
 import { ARGENTINA_URUGUAY_FIXTURE_ID, TELEFE_ARGENTINA_URUGUAY, TELEFE_ARGENTINA_COSTA_RICA } from "./confirmed-match-transmissions";
@@ -1155,12 +1156,14 @@ function FixturesView({
             </div>
           )}
           {!league && <a class="watch-home-cta watch-home-cta-mobile" href={link("/tv")}>
-            <span>📺 Dónde ver los partidos de hoy · Canales y plataformas por país</span>
-            <span aria-hidden="true">Ver opciones ↗</span>
+            <span class="watch-home-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M8 21h8M12 18v3m-2-12 5 3-5 3Z"/></svg></span>
+            <span class="watch-home-copy"><strong>¿Dónde ver los partidos de hoy?</strong><small>Canales y plataformas oficiales por país</small></span>
+            <span class="watch-home-action">Ver guía <span aria-hidden="true">↗</span></span>
           </a>}
           {!league && <a class="watch-home-cta watch-home-cta-desktop" href={link("/tv")}>
-             <span>📺 Dónde ver los partidos de hoy · Canales y plataformas por país</span>
-             <span aria-hidden="true">Ver opciones ↗</span>
+             <span class="watch-home-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M8 21h8M12 18v3m-2-12 5 3-5 3Z"/></svg></span>
+            <span class="watch-home-copy"><strong>¿Dónde ver los partidos de hoy?</strong><small>Canales y plataformas oficiales por país</small></span>
+            <span class="watch-home-action">Ver guía <span aria-hidden="true">↗</span></span>
            </a>}
           {league?.id === 128 && league.season === 2026 && <a class="panel clausura-league-link" href={CLAUSURA_PLAYOFFS}>
             Cuadro de playoffs del Torneo Clausura 2026 <span aria-hidden="true">↗</span>
