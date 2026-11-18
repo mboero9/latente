@@ -30,15 +30,17 @@ test("Approved artwork is uncropped and responsive, with legible phone contacts"
  assert.match(css,/object-fit: contain/);
  assert.match(css,/grid-template-columns: repeat\(2,minmax\(0,1fr\)\)/);
  assert.match(css,/@media \(max-width: 380px\)/);
- assert.match(css,/\.mobile-home-focus > \.hnh-promo/);
  assert.match(css,/\.home-right-column > \.hnh-promo/);
+ assert.doesNotMatch(css,/\.home-right-column > \.hnh-promo\s*\{\s*display:\s*none/);
 });
-test("Home on desktop and mobile keeps Heard Not Hurt immediately below En foco",()=>{
- assert.equal((main.match(/<HeardNotHurtPromo \/>/g)||[]).length,2);
- const mobile=main.slice(main.indexOf('class="mobile-home-focus"'));
- assert.ok(mobile.indexOf('<Focus match={spotlight}')<mobile.indexOf('<HeardNotHurtPromo />'));
+test("Desktop keeps the rail promo and mobile displays it just before Noticias",()=>{
+ assert.equal((main.match(/<HeardNotHurtPromo \/>/g)||[]).length,1);
+ const mobile=main.slice(main.indexOf('class="mobile-home-focus"'),main.indexOf('class="f1-mobile-race-host"'));
+ assert.ok(mobile.includes('<Focus match={spotlight}'));
+ assert.ok(!mobile.includes('<HeardNotHurtPromo />'));
  const right=main.slice(main.indexOf('class={"right-column"'));
  assert.ok(right.indexOf('<Focus match={spotlight}')<right.indexOf('<HeardNotHurtPromo />'));
  assert.ok(right.indexOf('<HeardNotHurtPromo />')<right.indexOf('<LatenteNews compact vertical'));
  assert.ok(right.indexOf('<LatenteNews compact vertical')<right.indexOf('<AdsterraDisplayBanner viewport="desktop" />'));
+ assert.match(css,/@media \(max-width: 800px\) \{\s*\.home-content-columns \.home-right-column > \.hnh-promo \{\s*display: flex/);
 });
