@@ -400,3 +400,68 @@ def register_signup(payload: Signup, request: Request, background: BackgroundTas
         if notification_ready():
             background.add_task(send_signup_notification, new_id)
     return {"status": "received"}
+
+
+# RFC 8058 unsubscribe for real subscriber newsletters. The visible link
+# opens a confirmation page; mailbox providers can issue a safe one-click POST.
+# Never unsubscribe on GET (email safety scanners prefetch links).
+def unsubscribe_url(subscriber_id: int, email: str) -> str | None:
+    import hmac
+    key = os.getenv("SUBSCRIPTION_UNSUB_SECRET", "")
+    if len(key) < 32 or subscriber_id < 1:
+        return None
+    value = f"latente:unsubscribe:{subscriber_id}:{email.casefold()}".encode("utf-8")
+    signature = hmac.new(key.encode(), value, hashlib.sha256).hexdigest()[:48]
+    return f"https://latente.ar/api/subscriptions/unsubscribe?token={subscriber_id}.{signature}"
+
+
+def verify_unsubscribe_token(token: str, subscriber: SportsSubscriber) -> bool:
+    import hmac
+    if not isinstance(token, str) or not re.fullmatch(r"[1-9][0-9]{0,12}\.[a-f0-9]{48}", token):
+        return False
+    expected = unsubscribe_url(subscriber.id, subscriber.email)
+    return bool(expected and hmac.compare_digest(token, expected.rsplit("token=", 1)[-1]))
+
+
+@router.get("/api/subscriptions/unsubscribe", response_class=__import__(
+    "fastapi.responses", fromlist=["HTMLResponse"]
+).HTMLResponse)
+def unsubscribe_confirmation(token: str):
+    from fastapi.responses import HTMLResponse
+    try:
+        subscriber_id = int(token.split(".", 1)[0])
+    except (TypeError, ValueError):
+        raise HTTPException(404, "Enlace de baja inválido") from None
+    with session_scope() as db:
+        sub = db.get(SportsSubscriber, subscriber_id)
+        if not sub or not verify_unsubscribe_token(token, sub):
+            raise HTTPException(404, "Enlace de baja inválido")
+        active = sub.active
+    if not active:
+        return HTMLResponse('<!doctype html><html lang="es"><meta charset="utf-8">'
+                            '<h1>Suscripción desactivada</h1>'
+                            '<p>Ya no recibirás los boletines de Latente.</p>')
+    # Text and markup are fixed, token is verified hex and numeric ID only.
+    return HTMLResponse('<!doctype html><html lang="es"><meta charset="utf-8">'
+                        '<h1>Cancelar suscripción a Latente</h1>'
+                        '<p>¿Querés dejar de recibir noticias y resultados deportivos?</p>'
+                        f'<form method="post" action="/api/subscriptions/unsubscribe?token={token}">'
+                        '<button type="submit">Dar de baja mi suscripción</button></form>')
+
+
+@router.post("/api/subscriptions/unsubscribe")
+def unsubscribe_one_click(token: str):
+    from fastapi.responses import HTMLResponse
+    try:
+        subscriber_id = int(token.split(".", 1)[0])
+    except (TypeError, ValueError):
+        raise HTTPException(404, "Enlace de baja inválido") from None
+    with session_scope() as db:
+        sub = db.get(SportsSubscriber, subscriber_id)
+        if not sub or not verify_unsubscribe_token(token, sub):
+            raise HTTPException(404, "Enlace de baja inválido")
+        sub.active = False
+        sub.updated_at = utcnow()
+    return HTMLResponse('<!doctype html><html lang="es"><meta charset="utf-8">'
+                        '<h1>Suscripción cancelada</h1>'
+                        '<p>Ya no recibirás los boletines deportivos de Latente.</p>')
