@@ -1,3 +1,4 @@
+import { useState } from "preact/hooks";
 import { playStoreForOperator } from "./watch-play-store";
 import { localWatchLogo, officialWatchFavicon, watchLogoInitials } from "./watch-logos";
 
@@ -10,16 +11,19 @@ export function WatchPlatformCard({source,accessLabel}:{source:WatchOperator;acc
   const localLogo=source.logoSrc || localWatchLogo(source.name);
   const officialFavicon=officialWatchFavicon(source.url);
   const logoSrc=localLogo || officialFavicon;
+  const [failedLogoSrc, setFailedLogoSrc] = useState<string|null>(null);
   const fallback=watchLogoInitials(source.name);
+  // Initials must be visible ONLY when no logo exists or both image sources fail.
+  const hasWorkingLogo=Boolean(logoSrc && failedLogoSrc!==logoSrc);
   const brandMark=<>
-    <span class="watch-logo-fallback" aria-hidden="true">{fallback}</span>
-    {logoSrc && <img class="watch-local-brand-image" src={logoSrc}
+    {!hasWorkingLogo && <span class="watch-logo-fallback" aria-hidden="true">{fallback}</span>}
+    {hasWorkingLogo && <img class="watch-local-brand-image" src={logoSrc!}
       alt="" width="70" height="70" loading="lazy" decoding="async"
       onError={e=>{
         if (localLogo && officialFavicon && !e.currentTarget.dataset.faviconTried) {
           e.currentTarget.dataset.faviconTried="true";
           e.currentTarget.src=officialFavicon;
-        } else { e.currentTarget.style.display="none"; }
+        } else { setFailedLogoSrc(logoSrc); }
       }} />}
   </>;
   return <article class="watch-platform-card">
