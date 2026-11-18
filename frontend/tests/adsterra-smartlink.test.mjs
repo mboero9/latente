@@ -14,7 +14,7 @@ test("Banner uses the original Adsterra 300x250 script in a real HTML document",
  assert.match(html,/'format' : 'iframe'/);
  assert.match(html,/'height' : 250/);
  assert.match(html,/'width' : 300/);
- assert.match(ads,/src="\/ads\/adsterra-300x250\.html"/);
+ assert.match(ads,/src="https:\/\/nginx-production-c1c2\.up\.railway\.app\/ads\/adsterra-300x250\.html"/);
  assert.doesNotMatch(ads,/srcDoc=/);
 });
 
@@ -50,4 +50,13 @@ test("Exactly one responsive banner position directly after En foco",()=>{
  assert.match(ads,/window\.matchMedia\("\(max-width: 800px\)"\)/);
  assert.match(css,/\.mobile-home-focus \.latente-display-ad--mobile/);
  assert.doesNotMatch(main,/AdsterraSmartlinkCard/);
+});
+
+test("Adsterra banner has no visible Publicidad caption and no full-width rectangle",()=>{
+ assert.doesNotMatch(ads,/<span class="latente-display-ad__label">Publicidad<\/span>/);
+ assert.match(ads,/aria-label="Publicidad de Adsterra"/);
+ assert.match(css,/\.latente-display-ad \{[^}]*width: min\(100%, 300px\);/s);
+ assert.match(css,/\.latente-display-ad \{[^}]*border: 0;/s);
+ assert.match(css,/\.latente-display-ad \{[^}]*box-shadow: none;/s);
+ assert.match(css,/\.mobile-home-focus \.latente-display-ad--mobile \{[^}]*max-width: 300px;/s);
 });
