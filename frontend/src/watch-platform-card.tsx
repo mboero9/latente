@@ -1,6 +1,6 @@
 import { useState } from "preact/hooks";
 import { playStoreForOperator } from "./watch-play-store";
-import { localWatchLogo, officialWatchFavicon, watchLogoInitials } from "./watch-logos";
+import { localWatchLogo, watchLogoInitials } from "./watch-logos";
 
 export type WatchOperator = {
   name:string; url:string; coverage:string; logoDomain?:string; logoSrc?:string;
@@ -9,8 +9,8 @@ export type WatchOperator = {
 export function WatchPlatformCard({source,accessLabel}:{source:WatchOperator;accessLabel?:string}) {
   const store=playStoreForOperator(source.name,source.url);
   const localLogo=source.logoSrc || localWatchLogo(source.name);
-  const officialFavicon=officialWatchFavicon(source.url);
-  const logoSrc=localLogo || officialFavicon;
+  // A provider favicon.ico is usually 16–32px and appears pixelated here.
+  const logoSrc=localLogo;
   const [failedLogoSrc, setFailedLogoSrc] = useState<string|null>(null);
   const fallback=watchLogoInitials(source.name);
   // Initials must be visible ONLY when no logo exists or both image sources fail.
@@ -19,12 +19,7 @@ export function WatchPlatformCard({source,accessLabel}:{source:WatchOperator;acc
     {!hasWorkingLogo && <span class="watch-logo-fallback" aria-hidden="true">{fallback}</span>}
     {hasWorkingLogo && <img class="watch-local-brand-image" src={logoSrc!}
       alt="" width="70" height="70" loading="lazy" decoding="async"
-      onError={e=>{
-        if (localLogo && officialFavicon && !e.currentTarget.dataset.faviconTried) {
-          e.currentTarget.dataset.faviconTried="true";
-          e.currentTarget.src=officialFavicon;
-        } else { setFailedLogoSrc(logoSrc); }
-      }} />}
+      onError={()=>{ setFailedLogoSrc(logoSrc); }} />}
   </>;
   return <article class="watch-platform-card">
     <div class="watch-platform-main">
