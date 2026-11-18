@@ -292,24 +292,22 @@ def dispatch_due_digests(now: datetime | None = None) -> dict[str, int]:
             delivery.status = "sending"
             delivery.attempts += 1
             delivery.claimed_at = now
-            candidates.append((sub.id, delivery.id, key, window, chosen_sports(sub)))
+            candidates.append((sub.id, delivery.id, key, window, chosen_sports(sub), bool(sub.send_news)))
             if len(candidates) >= MAX_DELIVERIES_PER_RUN:
                 break
     if not candidates:
         return {"sent": 0, "failed": 0, "due": 0}
 
-    needed_sports = sorted({sport for *_, sports in candidates for sport in sports})
-    subscribed_by_id = {sub.id: sub for sub in subs}
-    news_sports = sorted({
-        sport for subid, *_ in candidates
-        if subscribed_by_id[subid].send_news
-        for sport in chosen_sports(subscribed_by_id[subid])
-    })
+    # Capture scalar preferences inside the DB transaction above. Never
+    # dereference expired SQLAlchemy ORM objects after the session closes.
+    needed_sports = sorted({sport for _, _, _, _, sports, _ in candidates for sport in sports})
+    news_sports = sorted({sport for _, _, _, _, sports, wants_news in candidates
+                          if wants_news for sport in sports})
     # News comes from the existing photo/news discovery service, not API-Football.
     headlines = news_by_sport(news_sports) if news_sports else {}
     results_cache: dict[str, dict[str, list[dict]]] = {}
     sent = failed = 0
-    for subid, delivery_id, key, window, sports in candidates:
+    for subid, delivery_id, key, window, sports, wants_news in candidates:
         try:
             with session_scope() as db:
                 sub = db.get(SportsSubscriber, subid)
