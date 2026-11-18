@@ -5821,3 +5821,82 @@ footer .footer-developer { order: 5; }
     .latente-betsson-fallback__link { display: none; }
   }
 }
+
+
+/* Single, explicit outbound sponsor on Home. No ad overlays or forced redirects. */
+@layer components {
+  .latente-smartlink {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 14px 16px;
+    background: linear-gradient(150deg, var(--surface) 30%, var(--soft));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 7px 17px rgba(8, 40, 62, .10), inset 0 1px rgba(255, 255, 255, .12);
+    overflow: hidden;
+  }
+  .latente-smartlink__label {
+    color: var(--muted);
+    font-size: .63rem;
+    font-weight: 750;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+  }
+  .latente-smartlink__body {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    align-items: flex-start;
+  }
+  .latente-smartlink__copy strong {
+    display: block;
+    color: var(--text);
+    font-size: .93rem;
+    font-weight: 750;
+    line-height: 1.25;
+  }
+  .latente-smartlink__copy p {
+    color: var(--muted);
+    font-size: .76rem;
+    line-height: 1.45;
+    margin: 5px 0 0;
+  }
+  .latente-smartlink__cta {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: var(--green);
+    color: #fff;
+    font-size: .78rem;
+    font-weight: 750;
+    min-height: 37px;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .latente-smartlink__cta:hover,
+  .latente-smartlink__cta:focus-visible {
+    transform: translateY(-2px);
+    color: #fff;
+    box-shadow: 0 5px 10px rgba(8, 40, 62, .16);
+  }
+  :root[data-theme="dark"] .latente-smartlink__cta,
+  :root[data-theme="dark"] .latente-smartlink__cta:hover,
+  :root[data-theme="dark"] .latente-smartlink__cta:focus-visible {
+    color: #081b2b;
+  }
+}
+@layer responsive {
+  @media (max-width: 800px) {
+    .latente-smartlink { width: 100%; padding: 13px 14px; }
+    .latente-smartlink__body { gap: 9px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .latente-smartlink__cta { transition: none; }
+    .latente-smartlink__cta:hover { transform: none; }
+  }
+}
