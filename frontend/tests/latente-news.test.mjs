@@ -11,4 +11,6 @@ test("Noticias en Home, actividades y Poker",()=>{
  assert.match(widget,/item\.verified===true|a\.verified===true/);
  assert.match(widget,/sources\[scope\]/);
  assert.doesNotMatch(widget,/API_FOOTBALL_KEY|api-sports\.io/);
+ assert.match(widget,/isRecentArticle\(a\)/);
+ assert.match(widget,/NEWS_MAX_AGE_MS=36\*60\*60\*1000/);
 });
