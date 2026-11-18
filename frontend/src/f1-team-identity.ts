@@ -7,6 +7,11 @@ const ALIASES:Record<string,string>={
   "oracle red bull racing":"red bull","red bull racing":"red bull",
   "visa cash app racing bulls":"racing bulls","visa cash app racing bulls f1 team":"racing bulls",
   "visa cash app rb":"racing bulls","rb f1 team":"racing bulls","rb":"racing bulls",
+  // Provider labels often concatenate team name and engine sponsor.
+  // RB is Racing Bulls, not Oracle Red Bull Racing.
+  "rb f1 team, red bull":"racing bulls",
+  "rb f1 team red bull":"racing bulls",
+  "visa cash app rb f1 team":"racing bulls",
   "racing bulls f1 team":"racing bulls",
   "bwt alpine f1 team":"alpine","bwt alpine":"alpine","alpine f1 team":"alpine",
   "moneygram haas f1 team":"haas","tgr haas f1 team":"haas","haas f1 team":"haas",
