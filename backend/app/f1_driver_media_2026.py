@@ -6,6 +6,14 @@ published by OpenF1; no inferred athlete photos or generic stock photos.
 OpenF1 live response has priority; this is only an offline fallback.
 """
 ROOT = "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/"
+# Exact portrait linked by the official 2026 F1 driver profile (not a
+# fallback-image proxy). Official profile:
+# https://www.formula1.com/en/drivers/arvid-lindblad
+# Do not infer filenames for drivers whose portrait has not been verified.
+OFFICIAL_2026_PORTRAIT_OVERRIDES = {
+    "lindblad": "https://media.formula1.com/image/upload/c_fill%2Cw_720/q_auto/v1740000001/common/f1/2026/racingbulls/arvlin01/2026racingbullsarvlin01right.webp",
+}
+
 # driver number | full name | surname | team | RGB colour | observed URI suffix
 _MEDIA = """
 1|Lando Norris|Norris|McLaren|F47600|L/LANNOR01_Lando_Norris/lannor01.png.transform/1col/image.png
@@ -40,6 +48,8 @@ def saved_2026_media():
         number,name,last,team,colour,suffix=line.split("|")
         result.append({"driver_number":int(number),"full_name":name,
                        "last_name":last,"team_name":team,
-                       "team_colour":colour,"headshot_url":ROOT+suffix,
+                       "team_colour":colour,
+                       "headshot_url":OFFICIAL_2026_PORTRAIT_OVERRIDES.get(
+                           last.lower(), ROOT+suffix),
                        "source":"OpenF1 2026 driver list, verified snapshot"})
     return result
