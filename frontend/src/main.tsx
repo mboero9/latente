@@ -734,7 +734,7 @@ const NATIONAL_FOOTBALL_LEAGUE_IDS = new Set([
 const isNationalFixture = (m: Match): boolean => {
   const league = normalizeForFocus(m.league.name);
   // Evitar confundir el Mundial de Clubes o amistosos de clubes con selecciones.
-  if (/\\b(club|clubs|clubes|youth|reserve|reserva)\\b/.test(league)) return false;
+  if (/\b(club|clubs|clubes|youth|reserve|reserva)\b/.test(league)) return false;
   return NATIONAL_FOOTBALL_LEAGUE_IDS.has(m.league_id) ||
     /world cup|copa america|copa am[eé]rica|nations league|nations cup|national team|international friendl|friendlies|amistosos internacionales|eliminatorias|world championship|euro championship|european championship|gold cup|africa cup of nations|asian cup|world cup qualification|world cup qualifiers|qualifiers world cup/.test(league);
 };
