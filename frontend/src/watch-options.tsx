@@ -9,6 +9,7 @@ import { footballBroadcastCategory } from "./official-broadcasters";
 import { WATCH_COUNTRIES, officialViewingForMatch } from "./watch-guide";
 import type { Match } from "./types";
 import { WatchPlatformCard } from "./watch-platform-card";
+import { useFreeTvChannels } from "./free-tv-directory";
 import { ARGENTINA_URUGUAY_FIXTURE_ID, TELEFE_ARGENTINA_URUGUAY } from "./confirmed-match-transmissions";
 
 type Country = (typeof WATCH_COUNTRIES)[number]["code"];
@@ -32,6 +33,13 @@ export function WatchView({ id }: { id:number }) {
   const telefe = match && id === ARGENTINA_URUGUAY_FIXTURE_ID && country === "AR"
     ? TELEFE_ARGENTINA_URUGUAY : null;
   const countryName=WATCH_COUNTRIES.find(c=>c.code===country)?.name || country;
+  const freeChannels=useFreeTvChannels(country);
+  const combined=[
+    ...freeChannels.map(c=>({name:c.name,url:c.url,coverage:c.note,accessLabel:`GRATIS · ${c.kind.toUpperCase()}`})),
+    ...sources.local.map(c=>({...c,accessLabel:"OPERADOR / CONSULTAR PLAN"})),
+    ...sources.directory.map(c=>({...c,accessLabel:"GUÍA DE DERECHOS"})),
+  ].filter((c,i,items)=>items.findIndex(other=>
+    other.url===c.url || other.name.toLowerCase()===c.name.toLowerCase())===i);
   return <section class="watch-view">
     <a class="back-link" href={`#/match/${id}`}>← Volver al partido</a>
     <div class="view-heading watch-match-heading"><div>
@@ -52,37 +60,23 @@ export function WatchView({ id }: { id:number }) {
             </select>
           </label>
         </div>
-        {telefe ? <>
+        {telefe && <>
           <h3>Transmisión confirmada en {countryName}</h3>
           <div class="watch-services watch-platform-grid">
-            <WatchPlatformCard source={telefe} />
+            <WatchPlatformCard source={telefe} accessLabel="GRATIS · PARTIDO CONFIRMADO" />
           </div>
           <p><a href={telefe.evidence} target="_blank" rel="noopener noreferrer">Confirmación de Telefe Noticias ↗</a></p>
-        </> : <>
-        <p>Se muestran operadores con cobertura de la competición para <strong>{countryName}</strong>.
-          <strong> No verificamos que transmitan este partido específico.</strong>
-          Los derechos dependen del encuentro, la fecha, el plan y el país.</p>
-        {sources.local.length ? <>
-          <h3>Opciones para {countryName}</h3>
-          <div class="watch-services watch-platform-grid">
-            {sources.local.map(source=><WatchPlatformCard source={source} key={source.name+source.url}/>)}
-          </div>
-        </> : <>
-          <p class="coverage-notice">Todavía no hay un operador confirmado para esta competición
-            en {countryName}. No te dirigimos automáticamente a Disney+, DAZN ni otras plataformas
-            sin información territorial suficiente.</p>
-          {sources.directory.length>0 && <>
-            <h3>Consultá la guía oficial del torneo</h3>
-            <div class="watch-services watch-platform-grid">
-              {sources.directory.map(source=><WatchPlatformCard source={source} key={source.name+source.url}/>)}
-            </div>
-          </>}
         </>}
-        {!category && <p>No contamos todavía con una guía verificada de derechos para
-          esta liga. No se asigna ninguna plataforma por defecto.</p>}
-        <p class="updated">Estas opciones son enlaces a programación y operadores oficiales,
-          no a transmisiones directas garantizadas. Latente no aloja ni enlaza señales no autorizadas.</p>
-        </>}
+        <h3>📺 Canales abiertos, gratuitos y plataformas de pago · {countryName}</h3>
+        <p>Los canales abiertos aparecen junto a las opciones oficiales de la competición.
+          <strong> La inclusión de una señal gratuita no confirma que transmita este partido.</strong>
+          Revisá programación, país y condiciones de acceso.</p>
+        {combined.length ? <div class="watch-services watch-platform-grid">
+          {combined.map(source=><WatchPlatformCard source={source} accessLabel={source.accessLabel} key={source.name+source.url}/>)}
+        </div> : <p class="coverage-notice">Sin fuentes documentadas para esta combinación.</p>}
+        {!category && <p>No hay una guía verificada para los derechos de esta liga. No asignamos un operador por defecto.</p>}
+        <p class="updated">Los canales y plataformas se muestran como opciones para consultar.
+          Latente no aloja transmisiones ni enlaza emisiones no autorizadas.</p>
         <a class="back-link" href="#/tv">Ver guía general de transmisiones por país ↗</a>
       </article>}
   </section>;

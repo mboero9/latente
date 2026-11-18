@@ -5,7 +5,7 @@ export type WatchOperator = {
   name:string; url:string; coverage:string; logoDomain?:string; logoSrc?:string;
 };
 
-export function WatchPlatformCard({source}:{source:WatchOperator}) {
+export function WatchPlatformCard({source,accessLabel}:{source:WatchOperator;accessLabel?:string}) {
   const store=playStoreForOperator(source.name,source.url);
   const logoSrc=source.logoSrc || localWatchLogo(source.name);
   const fallback=watchLogoInitials(source.name);
@@ -27,7 +27,7 @@ export function WatchPlatformCard({source}:{source:WatchOperator}) {
       </div>
       <div class="watch-platform-copy">
         <h4>{source.name}</h4>
-        <span class="watch-platform-caption">PLATAFORMA O GUÍA OFICIAL</span>
+        <span class="watch-platform-caption">{accessLabel || "PLATAFORMA O GUÍA OFICIAL"}</span>
       </div>
     </div>
     <p>{source.coverage}</p>

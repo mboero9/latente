@@ -2,13 +2,14 @@ import { useEffect, useState } from "preact/hooks";
 import { useApi } from "./api";
 import { priorityOfficialChannels } from "./official-broadcasters";
 import { WatchPlatformCard } from "./watch-platform-card";
+import { useFreeTvChannels } from "./free-tv-directory";
 import "./watch-guide.css";
 
 /** Guía editorial de derechos. No garantiza que un partido específico esté disponible.
  * Fuentes oficiales 2026, revisables al cambiar los acuerdos.
  */
 type Channel = { name: string; url: string; coverage: string; logoDomain?: string };
-type Country = "AR"|"BR"|"US"|"CA"|"MX"|"ES"|"GB"|"AU"|"CL"|"CO"|"PE"|"UY"|"PY"|"EC"|"BO"|"VE"|"NZ"|"IT"|"DE"|"FR"|"DO";
+type Country = "AR"|"BR"|"US"|"CA"|"MX"|"ES"|"GB"|"AU"|"CL"|"CO"|"PE"|"UY"|"PY"|"EC"|"BO"|"VE"|"NZ"|"IT"|"DE"|"FR"|"DO"|"PT";
 type Category = string;
 const countries: {code:Country; name:string}[] = [
   {code:"AR",name:"Argentina"},{code:"BR",name:"Brasil"},{code:"US",name:"Estados Unidos"},
@@ -17,7 +18,7 @@ const countries: {code:Country; name:string}[] = [
   {code:"CL",name:"Chile"},{code:"CO",name:"Colombia"},{code:"PE",name:"Perú"},{code:"UY",name:"Uruguay"},
   {code:"PY",name:"Paraguay"},{code:"EC",name:"Ecuador"},{code:"BO",name:"Bolivia"},{code:"VE",name:"Venezuela"},
   {code:"NZ",name:"Nueva Zelanda"},{code:"IT",name:"Italia"},{code:"DE",name:"Alemania"},
-  {code:"FR",name:"Francia"},{code:"DO",name:"República Dominicana"},
+  {code:"FR",name:"Francia"},{code:"DO",name:"República Dominicana"},{code:"PT",name:"Portugal"},
 ];
 const categories: {code:Category; name:string}[] = [
   {code:"argentina",name:"Fútbol argentino / Copa Argentina"},
@@ -279,12 +280,23 @@ export function WatchGuide({ initialSport, initialCountry = "AR", fixtureTitle }
     const code=region?.data?.country;
     if(autoCountry&&code&&countries.some(c=>c.code===code)) setCountry(code as Country);
   },[region?.data?.country,autoCountry]);
+  const freeChannels = useFreeTvChannels(country);
   const verified = priorityOfficialChannels(country,category);
   const current = guide[country]?.[category] || [];
   const general = (directories[category]||[]).filter(s=>!current.some(x=>x.url===s.url));
   const displayed = [...verified,...current,...general].filter((c,i,items)=>
     // Named provider is unique per country / sport; verified local entries win.
     items.findIndex(other=>other.name===c.name)===i);
+  // Both access types are in ONE country-specific list. Free signals are
+  // directory entries, not claims that today's event is televised there.
+  const combined = [
+    ...freeChannels.map(c=>({
+      name:c.name, url:c.url, coverage:c.note,
+      accessLabel:`GRATIS · ${c.kind.toUpperCase()}`,
+    })),
+    ...displayed.map(c=>({...c,accessLabel:"OPERADOR / CONSULTAR PLAN"})),
+  ].filter((c,i,items)=>items.findIndex(other=>
+    other.url===c.url || other.name.toLowerCase()===c.name.toLowerCase())===i);
   return <section class="watch-guide panel">
     <div class="watch-guide-hero">
       <div class="watch-hero-brand"><span class="watch-hero-brand-icon" aria-hidden="true">▶</span>
@@ -292,8 +304,8 @@ export function WatchGuide({ initialSport, initialCountry = "AR", fixtureTitle }
       <h2>📺 Dónde ver deportes en vivo</h2>
       <span class="watch-hero-kicker">Todas tus competencias. Tu país. Tus plataformas.</span>
       {fixtureTitle && <p class="watch-fixture-title" data-no-translate>{fixtureTitle}</p>}
-      <p>Elegí tu país y competencia. Encontrá primero las opciones oficiales y,
-        en una sección separada y visible, información sobre servicios no verificados.</p>
+      <p>Todos juntos: canales de aire, televisión pública y streaming gratuito,
+        junto con operadores de pago y guías oficiales, según el país y la competencia.</p>
       <p class="updated">La programación cambia según la fecha, el plan y los derechos del torneo.
         No confirmamos que una señal transmita un encuentro concreto.</p>
     </div>
@@ -308,13 +320,13 @@ export function WatchGuide({ initialSport, initialCountry = "AR", fixtureTitle }
     <div class="watch-guide-sections">
     <section class="watch-source-section watch-official-section" aria-label="Fuentes oficiales">
     <div class="watch-section-heading"><div>
-      <span class="watch-section-overline">CON ENLACES A LOS OPERADORES</span>
-      <h3>✅ Fuentes oficiales · {countries.find(item=>item.code===country)?.name}</h3>
-    </div><span class="watch-info-tag">Consultar derechos por evento</span></div>
-    {displayed.length ? <div class="watch-links watch-platform-grid">
-      {displayed.map(c=><WatchPlatformCard source={c} key={c.name+c.url}/>)}
-    </div> : <p class="coverage-notice">Todavía no hay una fuente oficial verificada para esa combinación. No asignamos DAZN, TyC o Disney+ automáticamente a cada partido.</p>}
-    <p class="updated">Primero aparecen las señales documentadas para el país y torneo elegidos; luego, las guías oficiales de la competición. Los derechos pueden cambiar por fecha, paquete y zona. Un directorio internacional no garantiza transmisión local.</p>
+      <span class="watch-section-overline">TV ABIERTA · STREAMING · SUSCRIPCIONES</span>
+      <h3>📺 Canales gratuitos y pagos · {countries.find(item=>item.code===country)?.name}</h3>
+    </div><span class="watch-info-tag">Verificar programación por partido</span></div>
+    {combined.length ? <div class="watch-links watch-platform-grid">
+      {combined.map(c=><WatchPlatformCard source={c} accessLabel={c.accessLabel} key={c.name+c.url}/>)}
+    </div> : <p class="coverage-notice">Todavía no hay opciones documentadas para este país y competición. Revisá también la guía de derechos del torneo.</p>}
+    <p class="updated">Gratis significa que el canal ofrece acceso libre a su señal o plataforma, no que transmite este partido. Los operadores pueden exigir abono, registro o bloquear el contenido por territorio. Consultá siempre el horario y los derechos de cada evento.</p>
     </section>
     </div>
   </section>;
