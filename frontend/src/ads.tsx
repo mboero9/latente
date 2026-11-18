@@ -178,6 +178,7 @@ export function LatenteDisplayBanner() {
   const frame = useRef<HTMLIFrameElement>(null);
   const [allowed, setAllowed] = useState(hasAdvertisingConsent);
   const [mobile, setMobile] = useState(() => window.matchMedia("(max-width: 800px)").matches);
+  const [ready, setReady] = useState(false);
   const unit = mobile ? adsterraDisplayUnits.mobile : adsterraDisplayUnits.desktop;
 
   useEffect(() => {
@@ -198,45 +199,61 @@ export function LatenteDisplayBanner() {
   }, []);
 
   useEffect(() => {
+    // A request accepted by the ad provider is not the same as a creative
+    // rendered: reveal this slot only after its isolated document sees ad markup.
+    const onMessage = (event: MessageEvent) => {
+      if (event.source !== frame.current?.contentWindow) return;
+      if (event.data?.kind === "latente-adsterra-creative" && event.data?.key === unit.key) {
+        setReady(true);
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [unit.key]);
+
+  useEffect(() => {
+    setReady(false);
     if (!allowed || !frame.current) return;
-    // Railway inserts this nonce into index.html. srcdoc frames inherit CSP.
+    // Keep the provider outside the main page. srcdoc inherits the site's CSP.
+    // Its sandbox has an opaque origin, without allow-same-origin or navigation.
+    const activeFrame = frame.current;
     const nonce = document.querySelector<HTMLScriptElement>("script[nonce]")?.nonce || "";
     const nonceAttribute = nonce ? ' nonce="' + nonce + '"' : "";
     const options = JSON.stringify({
       key: unit.key, format: "iframe", height: unit.height, width: unit.width, params: {},
     });
-    frame.current.srcdoc = '<!doctype html><html><head><meta charset="utf-8">'
+    const observerScript =
+      '(function(){var notify=function(){'
+      + 'if(document.querySelector("iframe[src],img[src]"))'
+      + 'parent.postMessage({kind:"latente-adsterra-creative",key:' + JSON.stringify(unit.key) + '},"*");'
+      + '};new MutationObserver(notify).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});'
+      + 'addEventListener("load",notify);notify();})();';
+    activeFrame.srcdoc = '<!doctype html><html><head><meta charset="utf-8">'
       + '<meta name="viewport" content="width=device-width,initial-scale=1"></head>'
       + '<body style="margin:0;overflow:hidden;background:transparent">'
-      + '<script' + nonceAttribute + '>window.atOptions=' + options + ';</scr' + 'ipt>'
+      + '<script' + nonceAttribute + '>window.atOptions=' + options + ';'
+      + observerScript + '</scr' + 'ipt>'
       + '<script' + nonceAttribute + ' src="' + unit.url + '"></scr' + 'ipt>'
       + '</body></html>';
-    return () => { if (frame.current) frame.current.srcdoc = ""; };
-  }, [allowed, mobile]);
+    return () => { if (activeFrame.isConnected) activeFrame.srcdoc = ""; };
+  }, [allowed, unit.key]);
 
   return (
-    <aside class="latente-display-ad" aria-label="Publicidad">
-      {allowed ? (
+    <aside class="latente-display-ad" aria-label="Anuncio"
+      data-loaded={allowed && ready ? "true" : "false"}>
+      {allowed && (
         <iframe
-          key={mobile ? "mobile" : "desktop"}
+          key={unit.key}
           ref={frame}
           class="latente-display-ad__frame"
-          title="Publicidad deportiva"
+          title="Anuncio deportivo"
           width={unit.width}
           height={unit.height}
           scrolling="no"
-          loading="lazy"
+          loading="eager"
           referrerPolicy="strict-origin-when-cross-origin"
           sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
         />
-      ) : (
-        <button
-          type="button"
-          class="latente-display-ad__preferences"
-          onClick={() => window.latenteManageCookies?.()}
-        >
-          Activar anuncios
-        </button>
       )}
     </aside>
   );

@@ -5702,38 +5702,50 @@ footer .footer-developer { order: 5; }
 }
 
 
-/* Adsterra compact rectangular placement uses the unused Home space beside Betsson.
-   The provider runs in an isolated frame and never changes the main layout. */
+/* Compact Home promotion: never reserve a blank 300x250 slot if the ad
+   network does not render a creative (blocked, unavailable or no consent).
+   Show the Agenda immediately below Betsson on the right. */
 @layer components {
   .latente-home-ad-row {
+    position: relative;
     display: grid;
-    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    justify-content: space-between;
-    gap: clamp(12px, 2vw, 28px);
+    gap: 10px;
     min-width: 0;
     width: 100%;
-    margin: 12px 0 8px;
+    margin: 6px 0 10px;
   }
-  .latente-home-ad-row > .latente-ad--betsson {
-    min-width: 0;
-    width: 100%;
-    margin: 0;
-    /* Align the shorter horizontal banner with the bottom of the 300x250 unit,
-       directly above Agenda de hoy, without cropping either advertisement. */
-    align-self: end;
+  .latente-home-ad-row:has(> .latente-display-ad[data-loaded="true"]) {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: clamp(12px, 2vw, 26px);
   }
-  .latente-display-ad {
-    width: min(100%, 300px);
-    max-width: 100%;
-    min-width: 0;
+  .latente-home-promo-main {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 0;
-    background: transparent;
+    align-items: stretch;
+    min-width: 0;
+    gap: 8px;
+  }
+  .latente-home-promo-main > .latente-ad--betsson {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  .latente-display-ad {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+    width: 300px;
+    max-width: 100%;
+    height: 250px;
     overflow: hidden;
+    inset: 0 auto auto 0;
+  }
+  .latente-home-ad-row > .latente-display-ad[data-loaded="true"] {
+    position: static;
+    visibility: visible;
+    pointer-events: auto;
   }
   .latente-display-ad__frame {
     display: block;
@@ -5742,39 +5754,21 @@ footer .footer-developer { order: 5; }
     background: transparent;
     overflow: hidden;
   }
-  .latente-display-ad__preferences {
-    background: transparent;
-    color: var(--muted);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    font: 500 11px/1.4 system-ui,sans-serif;
-    padding: 6px 9px;
-    cursor: pointer;
-    text-align: left;
-  }
-  .latente-display-ad__preferences:hover,
-  .latente-display-ad__preferences:focus-visible {
-    color: var(--text);
-    border-color: var(--green);
-  }
 }
 @layer responsive {
-  @media (max-width: 1250px) {
-    .latente-home-ad-row {
+  @media (max-width: 1150px) {
+    .latente-home-ad-row:has(> .latente-display-ad[data-loaded="true"]) {
       grid-template-columns: minmax(0, 1fr);
-      justify-items: start;
       gap: 8px;
-    }
-    .latente-home-ad-row > .latente-ad--betsson {
-      margin: 0;
-      align-self: start;
     }
   }
   @media (max-width: 800px) {
-    .latente-home-ad-row { gap: 5px; }
-    .latente-display-ad { width: min(100%, 320px); }
+    .latente-home-ad-row { margin: 3px 0 10px; }
+    .latente-display-ad { width: min(100%, 320px); height: 50px; }
   }
   @media (max-width: 350px) {
     .latente-display-ad { display: none; }
   }
 }
+/* OrganicDiscovery's rules are unlayered, so this override must be unlayered. */
+.latente-home-promo-main > .organic-discovery { margin: 0; }

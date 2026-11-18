@@ -2245,13 +2245,16 @@ function App() {
             !view ? (
               <div class="latente-home-ad-row">
                 <LatenteDisplayBanner />
-                <BetssonResponsiveBanner />
+                <div class="latente-home-promo-main">
+                  <BetssonResponsiveBanner />
+                  <OrganicDiscovery language={language} />
+                </div>
               </div>
             ) : <BetssonResponsiveBanner />
           )}
           {!view && mode !== "demo" &&
             <Suspense fallback={null}><NationsLiveHome tz={tz} /></Suspense>}
-          {!view && <OrganicDiscovery language={language} />}
+
           {view && view !== "bet" && view !== "match" &&
             <ShareActions title={`${league?.name || (view === "sport" ? rawId.toUpperCase() : language === "en" ? "Sports results and statistics" : language === "pt" ? "Resultados e estatísticas esportivas" : "Resultados y estadísticas deportivas")} · Latente`}
               path={`/#${route}`} kind="seccion" language={language} />}
