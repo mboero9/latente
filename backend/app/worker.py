@@ -1099,6 +1099,29 @@ def run(once=False, max_seconds=120):
                     ))
         periodic_side_jobs()
         side_jobs_at = time.monotonic()
+        digest_thread = None
+
+        def maybe_run_newsletter():
+            nonlocal digest_thread
+            if once or settings.mode != "api" or (
+                digest_thread is not None and digest_thread.is_alive()
+            ):
+                return
+            def work():
+                try:
+                    from .newsletter_digest import dispatch_due_digests
+                    dispatch_due_digests()
+                except Exception as exc:
+                    # Subscriber emails/credentials are never written to logs.
+                    log.warning("newsletter_worker_error=%s", type(exc).__name__)
+            digest_thread = threading.Thread(
+                target=work, name="latente-newsletter", daemon=True
+            )
+            digest_thread.start()
+
+        # Keep newsletter RSS and email delivery off the live fixture loop.
+        # The existing PostgreSQL leader ensures a single scheduler instance.
+        maybe_run_newsletter()
         client = FootballClient()
         try:
             if settings.mode == "api":
@@ -1113,6 +1136,7 @@ def run(once=False, max_seconds=120):
                 if not once and time.monotonic() - side_jobs_at >= 600:
                     recover_confirmed_provider_plan(client)
                     periodic_side_jobs()
+                    maybe_run_newsletter()
                     side_jobs_at = time.monotonic()
                 # Fallar y reiniciar si se pierde la conexión que mantiene el liderazgo.
                 leader.execute(text("SELECT 1"))
