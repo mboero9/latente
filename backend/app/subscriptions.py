@@ -13,6 +13,7 @@ from datetime import datetime, timezone, timedelta
 from email.message import EmailMessage
 from typing import Literal
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import Boolean, DateTime, Integer, JSON, String, UniqueConstraint, select, inspect
 from sqlalchemy.exc import IntegrityError
@@ -423,9 +424,7 @@ def verify_unsubscribe_token(token: str, subscriber: SportsSubscriber) -> bool:
     return bool(expected and hmac.compare_digest(token, expected.rsplit("token=", 1)[-1]))
 
 
-@router.get("/api/subscriptions/unsubscribe", response_class=__import__(
-    "fastapi.responses", fromlist=["HTMLResponse"]
-).HTMLResponse)
+@router.get("/api/subscriptions/unsubscribe", response_class=HTMLResponse)
 def unsubscribe_confirmation(token: str):
     from fastapi.responses import HTMLResponse
     try:
