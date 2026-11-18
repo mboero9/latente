@@ -16,6 +16,9 @@ const VERIFIED_HIGH_RES_LOGOS: {test:RegExp;path:string}[] = [
   {test:/\bcanal\s+once\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_Canal_Once_M%C3%A9xico.svg"},
   {test:/\brtve\b|\btve\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/e/e7/TVE.svg"},
   {test:/\brtp\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/8/81/RTP_2026.svg"},
+  {test:/\brai\s*sport\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/1/1c/Rai_Sport_HD_-_Logo_2023.svg"},
+  {test:/\braiplay\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/6/6d/RaiPlay_2023_logo.svg"},
+  {test:/\bpbs\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/b/bb/PBS_%282025%29.svg"},
 ];
 const SOURCE_LOGOS: {test:RegExp;path:string}[] = [
   {test:/\btelefe\b/i,path:"/watch-logos/telefe.svg"},
