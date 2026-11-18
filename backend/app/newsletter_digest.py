@@ -259,11 +259,87 @@ def compose_digest(sub: SportsSubscriber, key: str, now: datetime, period: timed
     }
 
 
+
+def send_manual_test_email() -> None:
+    """One-off admin-triggered integration test for the production Resend path.
+
+    Requires an explicit SUBSCRIPTION_TEST_TO environment variable; no public
+    endpoint or automatic subscriber creation. Records acceptance in PostgreSQL
+    to avoid duplicate emails during Railway rolling deployments.
+    """
+    import hashlib
+    import re
+    from .models import WorkerState
+
+    recipient = os.getenv("SUBSCRIPTION_TEST_TO", "").strip().casefold()
+    if not recipient:
+        return
+    if not re.fullmatch(r"[^@\s<>]{1,64}@[a-z0-9-]+(?:\.[a-z0-9-]+)+", recipient):
+        log.warning("newsletter_test_invalid_recipient")
+        return
+
+    fingerprint = hashlib.sha256(("latente-test:" + recipient).encode()).hexdigest()[:18]
+    marker = "accepted:" + fingerprint
+    with session_scope() as db:
+        state = db.get(WorkerState, "testmail")
+        if state and state.message == marker:
+            log.info("newsletter_test_already_accepted")
+            return
+
+    text_body = (
+        "Hola,\n\nEste es un CORREO DE PRUEBA de Latente.\n\n"
+        "Estamos comprobando que el sistema de suscripciones puede enviar "
+        "mensajes mediante Resend desde Railway.\n\n"
+        "Los resúmenes reales se generan con tus preferencias: noticias, "
+        "resultados, deportes y frecuencia.\n\n"
+        "Este correo de prueba no modifica ninguna suscripción.\n\n"
+        "Latente · https://latente.ar/\n"
+    )
+    html_body = (
+        '<!doctype html><html lang="es"><meta charset="utf-8">'
+        '<body style="margin:0;background:#0b1622;color:#ebf5fc;font-family:Arial,sans-serif;">'
+        '<div style="padding:32px 16px;max-width:580px;margin:auto;text-align:center">'
+        '<img src="https://latente.ar/latente-logo-3d.png" alt="Latente" width="270" '
+        'style="max-width:100%;height:auto"><hr style="border-color:#2189b8">'
+        '<h1 style="font-size:25px">Correo de prueba de Latente</h1>'
+        '<p style="font-size:16px;line-height:1.6">Estamos verificando el envío '
+        'de noticias y resultados a través de Resend y Railway.</p>'
+        '<p>Este mensaje es una prueba y no cambia tus preferencias.</p>'
+        '<p><a href="https://latente.ar/" style="color:#51caff">Visitar Latente</a></p>'
+        '</div></body></html>'
+    )
+    payload = {
+        "from": os.getenv("SUBSCRIPTION_RESEND_FROM") or "Latente <noticias@mbdevs.xyz>",
+        "to": [recipient],
+        "subject": "Latente · Correo de prueba de suscripciones",
+        "text": text_body,
+        "html": html_body,
+    }
+    try:
+        with httpx.Client(timeout=15, follow_redirects=False) as client:
+            response = send_resend_email(client, "manual-test", 0, payload)
+        if response.status_code in (200, 201, 202):
+            with session_scope() as db:
+                state = db.get(WorkerState, "testmail")
+                if state is None:
+                    db.add(WorkerState(source="testmail", heartbeat=datetime.now(timezone.utc),
+                                       message=marker))
+                else:
+                    state.heartbeat = datetime.now(timezone.utc)
+                    state.message = marker
+            log.info("newsletter_test_accepted status=%s", response.status_code)
+        else:
+            log.warning("newsletter_test_rejected status=%s", response.status_code)
+    except (httpx.HTTPError, OSError, ValueError) as exc:
+        log.warning("newsletter_test_error_type=%s", type(exc).__name__)
+
+
 def dispatch_due_digests(now: datetime | None = None) -> dict[str, int]:
     """Called by the ingestion leader, at most every ten minutes."""
     if not resend_ready():
         log.warning("newsletter_dispatch_disabled: Resend key not configured for ingest")
         return {"sent": 0, "failed": 0, "due": 0}
+    send_manual_test_email()
     now = aware(now) or datetime.now(timezone.utc)
     candidates = []
     with session_scope() as db:
