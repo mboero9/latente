@@ -761,6 +761,19 @@ function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match |
     return LIVE.has(m.status) && !m.stale ||
       ["NS", "TBD"].includes(m.status) && now <= kickoff + 3 * 3600_000;
   });
+  // Argentina–Costa Rica: priorizar únicamente el fixture real del proveedor
+  // durante su ventana de juego; nunca fabricar marcador, minuto ni partido.
+  const argentinaCostaRica = matches.find(m => {
+    const teams = [m.home.name, m.away.name].map(normalizeForFocus);
+    if (!teams.includes("argentina") || !teams.includes("costa rica")) return false;
+    const kickoff = Date.parse(m.kickoff);
+    if (!Number.isFinite(kickoff) || kickoff > now + 4 * 3600_000 || now > kickoff + 4 * 3600_000) return false;
+    if (FINAL_FOOTBALL_STATUSES.has(m.status))
+      return Number.isFinite(Date.parse(m.updated_at)) && now - Date.parse(m.updated_at) <= 30 * 60_000;
+    return LIVE.has(m.status) && !m.stale ||
+      ["NS", "TBD"].includes(m.status) && now <= kickoff + 3 * 3600_000;
+  });
+  if (argentinaCostaRica) return argentinaCostaRica;
   if (ferroFocus) return ferroFocus;
   if (spainEngland) return spainEngland;
   if (majorLive.length) return majorLive.sort(byEditorialPriority)[0];
