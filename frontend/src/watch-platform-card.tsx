@@ -7,7 +7,9 @@ export type WatchOperator = {
 
 export function WatchPlatformCard({source,accessLabel}:{source:WatchOperator;accessLabel?:string}) {
   const store=playStoreForOperator(source.name,source.url);
-  const logoSrc=source.logoSrc || localWatchLogo(source.name);
+  const localLogo=source.logoSrc || localWatchLogo(source.name);
+  const officialFavicon=officialWatchFavicon(source.url);
+  const logoSrc=localLogo || officialFavicon;
   const fallback=watchLogoInitials(source.name);
   const brandMark=<>
     <span class="watch-logo-fallback" aria-hidden="true">{fallback}</span>
