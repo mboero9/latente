@@ -395,25 +395,6 @@ function LeagueHeader({
   season?: number;
   setSeason?: (n: number) => void;
 }) {
-  const topControls = (
-    <div class="utility-controls">
-      <label class="timezone">
-        Horarios
-        <select
-          aria-label="Zona horaria"
-          value={tz}
-          onChange={(e) => setTz(e.currentTarget.value)}
-        >
-          <option value={argentina}>Argentina (UTC−3)</option>
-          {systemZone !== argentina && (
-            <option value={systemZone}>Mi zona horaria</option>
-          )}
-          <option value="UTC">UTC</option>
-        </select>
-      </label>
-      <SubscriptionButton />
-    </div>
-  );
   return (
     <>
       <div class="view-heading">
@@ -2100,6 +2081,25 @@ function App() {
       (status.fixtures_today === 0 && (status.leagues_loaded ?? 0) > 0));
   // Quota is operational detail. Keep freshness and independent outages
   // visible to every visitor, without a prominent quota banner.
+  const topControls = (
+    <div class="utility-controls">
+      <label class="timezone">
+        Horarios
+        <select
+          aria-label="Zona horaria"
+          value={tz}
+          onChange={(e) => setTz(e.currentTarget.value)}
+        >
+          <option value={argentina}>Argentina (UTC−3)</option>
+          {systemZone !== argentina && (
+            <option value={systemZone}>Mi zona horaria</option>
+          )}
+          <option value="UTC">UTC</option>
+        </select>
+      </label>
+      <SubscriptionButton />
+    </div>
+  );
   return (
     <>
       <a
