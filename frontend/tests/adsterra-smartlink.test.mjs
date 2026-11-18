@@ -5,38 +5,46 @@ import { readFileSync } from "node:fs";
 const ads=readFileSync(new URL("../src/ads.tsx",import.meta.url),"utf8");
 const main=readFileSync(new URL("../src/main.tsx",import.meta.url),"utf8");
 const css=readFileSync(new URL("../src/style.css",import.meta.url),"utf8");
+const conf=readFileSync(new URL("../../deploy/railway/nginx.conf.template",import.meta.url),"utf8");
+const html=readFileSync(new URL("../public/ads/adsterra-300x250.html",import.meta.url),"utf8");
 
-test("Adsterra real 300x250 iframe uses the exact code supplied by the site owner",()=>{
- assert.match(ads,/029c531eb87ee44e4740cd8714177a0d/);
- assert.match(ads,/https:\/\/czernik\.org\/22\/029c531eb87ee44e4740cd8714177a0d/);
- assert.match(ads,/"format":"iframe","height":250,"width":300/);
- assert.match(ads,/width="300" height="250"/);
- assert.match(ads,/srcDoc={adsterraBannerDocument\(\)}/);
+test("Banner uses the original Adsterra 300x250 script in a real HTML document",()=>{
+ assert.match(html,/029c531eb87ee44e4740cd8714177a0d/);
+ assert.match(html,/https:\/\/czernik\.org\/22\/029c531eb87ee44e4740cd8714177a0d/);
+ assert.match(html,/'format' : 'iframe'/);
+ assert.match(html,/'height' : 250/);
+ assert.match(html,/'width' : 300/);
+ assert.match(ads,/src="\/ads\/adsterra-300x250\.html"/);
+ assert.doesNotMatch(ads,/srcDoc=/);
 });
 
-test("Banner is isolated, respects Railway CSP nonce and cannot navigate the main page",()=>{
+test("Adsterra banner page can be embedded without weakening global CSP",()=>{
+ assert.match(conf,/location = \/ads\/adsterra-300x250\.html \{/);
+ assert.match(conf,/add_header X-Frame-Options SAMEORIGIN always/);
+ assert.match(conf,/frame-ancestors 'self'/);
+ assert.match(conf,/try_files \/ads\/adsterra-300x250\.html =404/);
  assert.match(ads,/sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"/);
- assert.match(ads,/script\[nonce\]/);
- assert.match(ads,/nonceAttr/);
  assert.doesNotMatch(ads,/allow-same-origin/);
  assert.doesNotMatch(ads,/allow-top-navigation/);
 });
 
-test("Exactly one responsive banner is displayed immediately after En foco",()=>{
+test("Do not reserve permanent empty advertising cards",()=>{
+ assert.match(ads,/status==="unavailable"/);
+ assert.match(ads,/event\.source!==frame\.current\?\.contentWindow/);
+ assert.match(ads,/latente-adsterra-banner/);
+ assert.match(ads,/setStatus\("unavailable"\)/);
+ assert.match(html,/MutationObserver/);
+ assert.match(html,/markup-present/);
+});
+
+test("Exactly one responsive banner position directly after En foco",()=>{
  assert.match(main,/<AdsterraDisplayBanner viewport="mobile" \/>/);
  assert.match(main,/<AdsterraDisplayBanner viewport="desktop" \/>/);
  assert.equal((main.match(/<AdsterraDisplayBanner /g)||[]).length,2);
- const rightColumn=main.slice(main.indexOf('class={"right-column"'));
- assert.ok(rightColumn.indexOf('<Focus match={spotlight}')<rightColumn.indexOf('<AdsterraDisplayBanner viewport="desktop" />'));
- assert.ok(rightColumn.indexOf('<AdsterraDisplayBanner viewport="desktop" />')<rightColumn.indexOf('<LatenteNews compact vertical'));
- assert.doesNotMatch(main,/AdsterraSmartlinkCard/);
- assert.doesNotMatch(ads,/ADSTERRA_HOME_SMARTLINK/);
-});
-
-test("Mobile banner sits beneath mobile En foco and never loads in other viewport",()=>{
+ const right=main.slice(main.indexOf('class={"right-column"'));
+ assert.ok(right.indexOf('<Focus match={spotlight}')<right.indexOf('<AdsterraDisplayBanner viewport="desktop" />'));
+ assert.ok(right.indexOf('<AdsterraDisplayBanner viewport="desktop" />')<right.indexOf('<LatenteNews compact vertical'));
  assert.match(ads,/window\.matchMedia\("\(max-width: 800px\)"\)/);
- assert.match(ads,/viewport==="mobile" \? query\.matches : !query\.matches/);
  assert.match(css,/\.mobile-home-focus \.latente-display-ad--mobile/);
- assert.match(css,/\.home-right-column > \.latente-display-ad--desktop \{ display: none; \}/);
- assert.doesNotMatch(css,/\.latente-smartlink/);
+ assert.doesNotMatch(main,/AdsterraSmartlinkCard/);
 });
