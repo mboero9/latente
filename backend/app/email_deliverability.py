@@ -40,7 +40,7 @@ def diagnose() -> dict:
                 log.warning("mail_auth_resend_domain_api status=%s", response.status_code)
             # DNS-over-HTTPS reports whether records exist, not authentication
             # results of the previous delivered message.
-            for name in sorted({main, backup} - {""}):
+            for name in sorted({main, backup, "latente.ar", "latente.cfd"} - {""}):
                 checks = {}
                 for label, hostname in [
                     ("dmarc", "_dmarc." + name),
@@ -58,6 +58,9 @@ def diagnose() -> dict:
                         match = ("v=DMARC1" if label == "dmarc" else
                                  "v=spf1" if label == "spf" else "p=")
                         checks[label] = any(match.lower() in v.lower() for v in values)
+                        if label == "dmarc" and checks[label]:
+                            checks["dmarc_policy"] = next((policy for policy in ("reject", "quarantine", "none")
+                                if any("p=" + policy in v.lower() for v in values)), "unknown")
                     except (httpx.HTTPError, ValueError, KeyError):
                         checks[label] = None
                 report["dns"][name] = checks
