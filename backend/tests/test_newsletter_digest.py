@@ -77,3 +77,26 @@ def test_all_sports_expands_and_tennis_maps_only_to_tennis_news():
     assert "futbol" in chosen_sports(subscriber(sports=["all"]))
     assert "tennis" in chosen_sports(subscriber(sports=["all"]))
     assert chosen_sports(subscriber(sports=["nba", "f1", "nba"])) == ["nba", "f1"]
+
+
+def test_signed_unsubscribe_link_and_one_click_headers(monkeypatch):
+    from app.subscriptions import unsubscribe_url, verify_unsubscribe_token
+    monkeypatch.setenv("SUBSCRIPTION_UNSUB_SECRET", "A" * 64)
+    sub = subscriber(id=123)
+    link = unsubscribe_url(sub.id, sub.email)
+    assert link and link.startswith("https://latente.ar/api/subscriptions/unsubscribe?token=123.")
+    token = link.split("token=", 1)[1]
+    assert verify_unsubscribe_token(token, sub)
+    assert not verify_unsubscribe_token(token.replace("123.", "124.", 1), sub)
+
+    news = {"futbol": [{
+        "title": "Actualidad del torneo",
+        "source_url": "https://example.org/news/1",
+        "source": "Fuente",
+    }]}
+    payload = compose_digest(sub, "daily:test", local(2026, 11, 18, 8),
+                             due_slot("daily", local(2026, 11, 18, 8))[2], news, {})
+    assert payload["headers"]["List-Unsubscribe"] == "<" + link + ">"
+    assert payload["headers"]["List-Unsubscribe-Post"] == "List-Unsubscribe=One-Click"
+    assert "Dar de baja" in payload["html"]
+    assert link in payload["text"]
