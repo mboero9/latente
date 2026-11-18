@@ -63,7 +63,7 @@ const SPORT_NAV_ORDER: string[] = [
   "nba", "f1", "nfl", "mlb", "nhl", "hockey", "rugby", "mma", "boxing",
   "wnba", "basketball", "tennis", "motogp", "golf", "badminton", "cricket",
 ];
-import { AdPlacement, BetssonResponsiveBanner, AdsterraSmartlinkCard } from "./ads";
+import { AdPlacement, BetssonResponsiveBanner, AdsterraDisplayBanner } from "./ads";
 const WorldScorersPage = lazy(() => import("./world-scorers").then(m => ({ default: m.WorldScorersPage })));
 const WorldScorersSection = lazy(() => import("./world-scorers").then(m => ({ default: m.WorldScorersSection })));
 import { editorialLeagueRank, isTopFlightLeague, isFeaturedLeague, isDevelopmentLeague } from "./league-editorial";
@@ -1136,6 +1136,7 @@ function FixturesView({
           {/* En foco encabeza los destacados de la portada en teléfonos. */}
           {!league && <div class="mobile-home-focus">
             {spotlight ? <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} /> : <div class="focus-placeholder panel" role="status"><strong>En foco</strong><p>{loading ? "Buscando los partidos destacados…" : "No hay partidos destacados en este momento."}</p></div>}
+            <AdsterraDisplayBanner viewport="mobile" />
           </div>}
           {!league && <div class="f1-mobile-race-host"><F1RaceMobileSpotlight/></div>}
           {league ? (
@@ -1271,8 +1272,8 @@ function FixturesView({
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
           {league?.id !== 253 && spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}
+          {!league && <AdsterraDisplayBanner viewport="desktop" />}
           {!league && <Suspense fallback={null}><LatenteNews compact vertical /></Suspense>}
-          {!league && <AdsterraSmartlinkCard />}
           {league && <MiniTable league={league} />}
           {league && <Suspense fallback={null}><LatenteNews sport="futbol" compact vertical /></Suspense>}
           {!league && <AdPlacement placement="side" />}
