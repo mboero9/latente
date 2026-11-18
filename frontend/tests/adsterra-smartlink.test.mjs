@@ -2,36 +2,41 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const ads = readFileSync(new URL("../src/ads.tsx", import.meta.url), "utf8");
-const main = readFileSync(new URL("../src/main.tsx", import.meta.url), "utf8");
-const css = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
+const ads=readFileSync(new URL("../src/ads.tsx",import.meta.url),"utf8");
+const main=readFileSync(new URL("../src/main.tsx",import.meta.url),"utf8");
+const css=readFileSync(new URL("../src/style.css",import.meta.url),"utf8");
 
-test("Smartlink is a single explicit Home-only placement", () => {
-  assert.match(main, /!league && <AdsterraSmartlinkCard \/>/);
-  assert.equal((main.match(/<AdsterraSmartlinkCard\b/g) || []).length, 1);
-  assert.match(ads, /PUBLICIDAD · ENLACE PATROCINADO/);
-  assert.match(ads, /Espacio de anunciantes/);
-  assert.match(ads, /Ver publicidad/);
+test("Adsterra real 300x250 iframe uses the exact code supplied by the site owner",()=>{
+ assert.match(ads,/029c531eb87ee44e4740cd8714177a0d/);
+ assert.match(ads,/https:\/\/czernik\.org\/22\/029c531eb87ee44e4740cd8714177a0d/);
+ assert.match(ads,/"format":"iframe","height":250,"width":300/);
+ assert.match(ads,/width="300" height="250"/);
+ assert.match(ads,/srcDoc={adsterraBannerDocument\(\)}/);
 });
 
-test("Smartlink uses provided Adsterra direct URL; outbound only by voluntary click", () => {
-  assert.match(ads, /https:\/\/asiafilm\.org\/4\/cebab095831e25b3178d30a824b0aee1/);
-  assert.match(ads, /target="_blank"/);
-  assert.match(ads, /rel="sponsored nofollow noopener noreferrer"/);
-  assert.match(ads, /onClick={recordSmartlinkOutboundClick}/);
-  assert.doesNotMatch(ads, /window\.open\(ADSTERRA_HOME_SMARTLINK/);
-  assert.doesNotMatch(ads, /location\.href\s*=\s*ADSTERRA_HOME_SMARTLINK/);
+test("Banner is isolated, respects Railway CSP nonce and cannot navigate the main page",()=>{
+ assert.match(ads,/sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"/);
+ assert.match(ads,/script\[nonce\]/);
+ assert.match(ads,/nonceAttr/);
+ assert.doesNotMatch(ads,/allow-same-origin/);
+ assert.doesNotMatch(ads,/allow-top-navigation/);
 });
 
-test("Outbound analytics require prior user consent", () => {
-  assert.match(ads, /latente-cookie-preferences-v1/);
-  assert.match(ads, /consent !== "all" && consent !== "analytics"/);
-  assert.match(ads, /latente_smartlink_outbound_click/);
-  assert.match(ads, /ad_placement_id: "32349276"/);
+test("Exactly one responsive banner is displayed immediately after En foco",()=>{
+ assert.match(main,/<AdsterraDisplayBanner viewport="mobile" \/>/);
+ assert.match(main,/<AdsterraDisplayBanner viewport="desktop" \/>/);
+ assert.equal((main.match(/<AdsterraDisplayBanner /g)||[]).length,2);
+ const rightColumn=main.slice(main.indexOf('class={"right-column"'));
+ assert.ok(rightColumn.indexOf('<Focus match={spotlight}')<rightColumn.indexOf('<AdsterraDisplayBanner viewport="desktop" />'));
+ assert.ok(rightColumn.indexOf('<AdsterraDisplayBanner viewport="desktop" />')<rightColumn.indexOf('<LatenteNews compact vertical'));
+ assert.doesNotMatch(main,/AdsterraSmartlinkCard/);
+ assert.doesNotMatch(ads,/ADSTERRA_HOME_SMARTLINK/);
 });
 
-test("Smartlink keeps responsive dimensions and reduced-motion support", () => {
-  assert.match(css, /\.latente-smartlink__cta/);
-  assert.match(css, /@media \(max-width: 800px\)/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+test("Mobile banner sits beneath mobile En foco and never loads in other viewport",()=>{
+ assert.match(ads,/window\.matchMedia\("\(max-width: 800px\)"\)/);
+ assert.match(ads,/viewport==="mobile" \? query\.matches : !query\.matches/);
+ assert.match(css,/\.mobile-home-focus \.latente-display-ad--mobile/);
+ assert.match(css,/\.home-right-column > \.latente-display-ad--desktop \{ display: none; \}/);
+ assert.doesNotMatch(css,/\.latente-smartlink/);
 });
