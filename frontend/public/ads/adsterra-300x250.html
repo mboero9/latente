@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="origin">
   <title>Publicidad</title>
   <style>
     html,body { width:300px; height:250px; margin:0; padding:0; overflow:hidden; background:transparent; }
@@ -38,7 +39,7 @@
           var h=box.height || Number(media[i].getAttribute('height')) || 0;
           if (w >= 80 && h >= 35) {
             signalled=true;
-            parent.postMessage({source:'latente-adsterra-banner',status:'markup-present'}, '*');
+            parent.postMessage({source:'latente-adsterra-banner',status:'markup-present'}, 'https://latente.ar');
             return;
           }
         }
