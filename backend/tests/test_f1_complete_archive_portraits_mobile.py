@@ -73,3 +73,27 @@ def test_f1_mobile_cards_and_nonstretching_rankings():
     assert ".sport-landing .table-scroll>table{width:max-content;min-width:100%;}" in css
     assert "f1-home-mobile-copy" in home
     assert ".f1-home-mobile-copy" in css
+
+def test_lindblad_uses_specific_2026_f1_portrait_not_generic_placeholder(monkeypatch):
+    import app.f1_history as history
+    from app.f1_driver_media_2026 import OFFICIAL_2026_PORTRAIT_OVERRIDES
+    official=OFFICIAL_2026_PORTRAIT_OVERRIDES["lindblad"]
+    assert official.startswith("https://media.formula1.com/image/upload/")
+    assert "arvlin01" in official
+    assert "d_driver_fallback_image.png" not in official
+    media=saved_2026_media()
+    lindblad=next(d for d in media if d["last_name"]=="Lindblad")
+    assert lindblad["headshot_url"]==official
+    monkeypatch.setattr(history,"_cached",lambda *_args: {"available":True,"rows":[{
+        "full_name":"Arvid Lindblad","last_name":"Lindblad",
+        "headshot_url":history.permitted_photo(
+            "https://media.formula1.com/d_driver_fallback_image.png/old.jpg"),
+    }]})
+    gallery=history.f1_driver_gallery(2026)
+    assert next(d for d in gallery["drivers"] if d["name"]=="Arvid Lindblad")["photo"]==official
+    enriched=history.enrich_driver_rows(
+        [{"name":"Arvid Lindblad","family_name":"Lindblad"}],
+        [{"last_name":"Lindblad","headshot_url":
+            "https://media.formula1.com/d_driver_fallback_image.png/old.jpg"}],
+    )
+    assert enriched[0]["photo"]==official
