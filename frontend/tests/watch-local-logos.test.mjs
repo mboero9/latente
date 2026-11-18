@@ -28,7 +28,9 @@ test("Official cards never request Google favicons or show broken icons",()=>{
   assert.match(card,/localWatchLogo\(source\.name\)/);
   assert.match(card,/watch-local-brand-image/);
   assert.match(card,/watch-logo-fallback/);
-  assert.match(card,/onError=\{e=>\{e\.currentTarget\.style\.display="none"/);
+  assert.match(card,/!hasWorkingLogo\s*&&\s*<span class="watch-logo-fallback"/);
+  assert.match(card,/hasWorkingLogo\s*&&\s*<img class="watch-local-brand-image"/);
+  assert.match(card,/setFailedLogoSrc\(logoSrc\)/);
   assert.doesNotMatch(card,/google\.com\/s2\/favicons/);
   assert.match(card,/Google Play/);
 });
