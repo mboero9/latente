@@ -5823,80 +5823,56 @@ footer .footer-developer { order: 5; }
 }
 
 
-/* Single, explicit outbound sponsor on Home. No ad overlays or forced redirects. */
+/* Home Adsterra creative: real 300x250 display unit under En foco.
+   One viewport instance is visible; no auto-clicks, overlays or simulated artwork. */
 @layer components {
-  .latente-smartlink {
+  .latente-display-ad {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin: 0;
-    padding: 14px 16px;
-    background: linear-gradient(150deg, var(--surface) 30%, var(--soft));
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    box-shadow: 0 7px 17px rgba(8, 40, 62, .10), inset 0 1px rgba(255, 255, 255, .12);
-    overflow: hidden;
-  }
-  .latente-smartlink__label {
-    color: var(--muted);
-    font-size: .63rem;
-    font-weight: 750;
-    letter-spacing: .11em;
-    text-transform: uppercase;
-  }
-  .latente-smartlink__body {
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    align-items: flex-start;
-  }
-  .latente-smartlink__copy strong {
-    display: block;
-    color: var(--text);
-    font-size: .93rem;
-    font-weight: 750;
-    line-height: 1.25;
-  }
-  .latente-smartlink__copy p {
-    color: var(--muted);
-    font-size: .76rem;
-    line-height: 1.45;
-    margin: 5px 0 0;
-  }
-  .latente-smartlink__cta {
-    display: inline-flex;
-    justify-content: center;
     align-items: center;
-    gap: 8px;
-    padding: 9px 13px;
-    border-radius: 10px;
-    border: 1px solid transparent;
-    background: var(--green);
-    color: #fff;
-    font-size: .78rem;
+    justify-content: flex-start;
+    gap: 9px;
+    min-width: 0;
+    padding: 13px 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: linear-gradient(150deg, var(--surface), var(--soft));
+    box-shadow: 0 5px 14px rgba(6, 40, 60, .08);
+  }
+  .latente-display-ad--mobile { display: none; }
+  .latente-display-ad__label {
+    font-size: .66rem;
     font-weight: 750;
-    min-height: 37px;
-    transition: transform .15s ease, box-shadow .15s ease;
+    letter-spacing: .12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--muted);
   }
-  .latente-smartlink__cta:hover,
-  .latente-smartlink__cta:focus-visible {
-    transform: translateY(-2px);
-    color: #fff;
-    box-shadow: 0 5px 10px rgba(8, 40, 62, .16);
-  }
-  :root[data-theme="dark"] .latente-smartlink__cta,
-  :root[data-theme="dark"] .latente-smartlink__cta:hover,
-  :root[data-theme="dark"] .latente-smartlink__cta:focus-visible {
-    color: #081b2b;
+  .latente-display-ad__frame {
+    display: block;
+    flex: none;
+    width: 300px;
+    height: 250px;
+    max-width: 100%;
+    border: 0;
+    background: transparent;
   }
 }
 @layer responsive {
   @media (max-width: 800px) {
-    .latente-smartlink { width: 100%; padding: 13px 14px; }
-    .latente-smartlink__body { gap: 9px; }
+    .home-content-columns .mobile-home-focus {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .home-content-columns .mobile-home-focus .latente-display-ad--mobile {
+      display: flex;
+      width: 100%;
+      margin: 0;
+    }
+    .home-content-columns .home-right-column > .latente-display-ad--desktop { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .latente-smartlink__cta { transition: none; }
-    .latente-smartlink__cta:hover { transform: none; }
+  @media (max-width: 340px) {
+    .latente-display-ad { padding-inline: 0; }
   }
 }
