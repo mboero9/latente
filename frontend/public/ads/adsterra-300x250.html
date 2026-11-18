@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Publicidad</title>
+  <style>
+    html,body { width:300px; height:250px; margin:0; padding:0; overflow:hidden; background:transparent; }
+    #adsterra-unit { width:300px; height:250px; overflow:hidden; }
+  </style>
+</head>
+<body>
+  <div id="adsterra-unit">
+    <script>
+      atOptions = {
+        'key' : '029c531eb87ee44e4740cd8714177a0d',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+      };
+    </script>
+    <script src="https://czernik.org/22/029c531eb87ee44e4740cd8714177a0d"></script>
+  </div>
+  <script>
+    /* The parent only displays this slot after real banner markup appears.
+       This is not evidence of a paid impression or a verified creative. */
+    (function () {
+      var unit = document.getElementById('adsterra-unit');
+      var signalled = false;
+      function check() {
+        if (signalled) return;
+        var media = unit.querySelectorAll('iframe,img,object,embed,canvas,video');
+        for (var i=0; i<media.length; i++) {
+          var box=media[i].getBoundingClientRect();
+          var w=box.width || Number(media[i].getAttribute('width')) || 0;
+          var h=box.height || Number(media[i].getAttribute('height')) || 0;
+          if (w >= 80 && h >= 35) {
+            signalled=true;
+            parent.postMessage({source:'latente-adsterra-banner',status:'markup-present'}, '*');
+            return;
+          }
+        }
+      }
+      var observer=new MutationObserver(check);
+      observer.observe(unit,{childList:true,subtree:true,attributes:true,attributeFilter:['src','width','height','style']});
+      check();
+      window.addEventListener('load',check);
+      setTimeout(check,1200);
+      setTimeout(check,3500);
+    })();
+  </script>
+</body>
+</html>
