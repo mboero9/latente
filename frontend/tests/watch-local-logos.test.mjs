@@ -32,5 +32,19 @@ test("Official cards never request Google favicons or show broken icons",()=>{
   assert.match(card,/hasWorkingLogo\s*&&\s*<img class="watch-local-brand-image"/);
   assert.match(card,/setFailedLogoSrc\(logoSrc\)/);
   assert.doesNotMatch(card,/google\.com\/s2\/favicons/);
+  assert.doesNotMatch(card,/officialWatchFavicon\(/);
+  assert.doesNotMatch(card, /\/favicon\.ico/);
   assert.match(card,/Google Play/);
+});
+
+test("Freely available sharp TV marks replace low-resolution favicons",()=>{
+  for(const name of ["Telefe","TV Pública · Canal 7","DeporTV","eltrece","TV Brasil · EBC",
+      "Señal Colombia","Canal Once","RTVE Play · La 1 y La 2",
+      "RTP1 · RTP Play","RaiPlay · Rai 1/2/3","Rai Sport","PBS · TV local"]){
+    const src=localWatchLogo(name);
+    assert.ok(src?.startsWith("https://upload.wikimedia.org/wikipedia/commons/"),name);
+    assert.match(src,/\.(svg|png)$/);
+    assert.doesNotMatch(src,/favicon/i);
+  }
+  assert.equal(localWatchLogo("El Nueve · Canal 9"),null);
 });
