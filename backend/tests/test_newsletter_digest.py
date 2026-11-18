@@ -100,3 +100,25 @@ def test_signed_unsubscribe_link_and_one_click_headers(monkeypatch):
     assert payload["headers"]["List-Unsubscribe-Post"] == "List-Unsubscribe=One-Click"
     assert "Dar de baja" in payload["html"]
     assert link in payload["text"]
+
+
+def test_all_sports_news_budget_never_queries_21_simultaneous_feeds(monkeypatch):
+    from app import activity_news
+    from app.newsletter_digest import news_by_sport
+    from app.subscriptions import SPORTS
+
+    visited = []
+    def snapshot(sport, bucket):
+        visited.append(sport)
+        return {"items": [{"verified": True, "title": "Deporte verificado",
+                           "source_url": "https://example.org/news",
+                           "published_at": "2026-11-18T12:00:00+00:00"}]}
+
+    monkeypatch.setattr(activity_news, "_activity_snapshot", snapshot)
+    sports = sorted(SPORTS - {"all"})
+    output = news_by_sport(sports)
+    assert 0 < len(visited) <= 6
+    assert len(output) == len(visited)
+    assert set(visited).issubset(set(sports) | {"tenis"})
+    assert "futbol" in visited
+    assert "nba" in visited
