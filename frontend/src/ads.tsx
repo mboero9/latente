@@ -133,49 +133,42 @@ export function AdPlacement({ placement }: { placement: AdPlacementName }) {
 }
 
 /**
- * Explicit, single-click Smartlink placement for the Home page.
- * No automatic redirect, popup, third-party script, or simulated clicks.
- * The advertiser's final destination is dynamic and controlled by Adsterra.
+ * Adsterra banner supplied by the site owner (approved 300×250 ad unit).
+ * Run the third-party code only in a sandboxed srcDoc iframe so it cannot
+ * execute in Latente's application context or navigate the top-level page.
+ * Exactly one desktop/mobile instance loads at a time.
  */
-const ADSTERRA_HOME_SMARTLINK = "https://asiafilm.org/4/cebab095831e25b3178d30a824b0aee1";
+const ADSTERRA_BANNER_KEY = "029c531eb87ee44e4740cd8714177a0d";
+const ADSTERRA_BANNER_SCRIPT = "https://czernik.org/22/029c531eb87ee44e4740cd8714177a0d";
+const ADSTERRA_BANNER_HTML = `<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html,body{margin:0;padding:0;width:300px;height:250px;overflow:hidden;background:transparent}</style>
+</head><body>
+<script>window.atOptions={"key":"${ADSTERRA_BANNER_KEY}","format":"iframe","height":250,"width":300,"params":{}};<\/script>
+<script src="${ADSTERRA_BANNER_SCRIPT}"><\/script>
+</body></html>`;
 
-function recordSmartlinkOutboundClick() {
-  // Measurement is optional and only uses analytics already consented to.
-  // Adsterra's publisher dashboard remains the authority for paid statistics.
-  try {
-    const consent = JSON.parse(localStorage.getItem("latente-cookie-preferences-v1") || "null");
-    if (consent !== "all" && consent !== "analytics") return;
-    const win = window as Window & { dataLayer?: Record<string, string>[] };
-    win.dataLayer?.push({
-      event: "latente_smartlink_outbound_click",
-      ad_provider: "adsterra",
-      ad_placement: "home",
-      ad_placement_id: "32349276",
-      ad_trial: "2026-11-18",
-    });
-  } catch {
-    // Analytics must never block the user's voluntary navigation.
-  }
-}
-
-export function AdsterraSmartlinkCard() {
+export function AdsterraDisplayBanner({viewport}: {viewport:"mobile"|"desktop"}) {
+  const [visible,setVisible]=useState(false);
+  useEffect(()=>{
+    const query=window.matchMedia("(max-width: 800px)");
+    const sync=()=>setVisible(viewport==="mobile" ? query.matches : !query.matches);
+    sync();
+    query.addEventListener("change",sync);
+    return ()=>query.removeEventListener("change",sync);
+  },[viewport]);
   return (
-    <aside class="latente-smartlink panel" aria-label="Publicidad de terceros">
-      <span class="latente-smartlink__label">PUBLICIDAD · ENLACE PATROCINADO</span>
-      <div class="latente-smartlink__body">
-        <div class="latente-smartlink__copy">
-          <strong>Espacio de anunciantes</strong>
-          <p>Publicidad externa. El destino puede variar según el anunciante.</p>
-        </div>
-        <a
-          class="latente-smartlink__cta"
-          href={ADSTERRA_HOME_SMARTLINK}
-          target="_blank"
-          rel="sponsored nofollow noopener noreferrer"
-          onClick={recordSmartlinkOutboundClick}
-          aria-label="Abrir enlace publicitario externo en una pestaña nueva"
-        >Ver publicidad <span aria-hidden="true">↗</span></a>
-      </div>
+    <aside class={`latente-display-ad latente-display-ad--${viewport}`} aria-label="Publicidad de Adsterra">
+      <span class="latente-display-ad__label">Publicidad</span>
+      {visible&&<iframe
+        title="Banner publicitario externo"
+        class="latente-display-ad__frame"
+        width="300" height="250"
+        loading="lazy"
+        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+        referrerPolicy="strict-origin-when-cross-origin"
+        srcDoc={ADSTERRA_BANNER_HTML}
+      />}
     </aside>
   );
 }
