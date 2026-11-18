@@ -69,15 +69,25 @@ export function F1CountryFlag({name}:{name:string}) {
   onError={()=>setBad(true)}/>:
   <span class="f1-flag-fallback" aria-hidden="true">◻</span>;
 }
+// Official 2026 F1 driver-profile portrait (the OpenF1 fallback-image
+// path may deliver a generic silhouette with HTTP 200 instead of an error).
+// Only add independently verified full portrait URLs, never guessed slugs.
+const OFFICIAL_DRIVER_PORTRAITS:Record<string,string>={
+ "arvid lindblad":"https://media.formula1.com/image/upload/c_fill%2Cw_720/q_auto/v1740000001/common/f1/2026/racingbulls/arvlin01/2026racingbullsarvlin01right.webp",
+};
+
 export function F1Portrait({name,photo}:{name:string;photo?:string|null}) {
  const [bad,setBad]=useState(false);
+ // Verified profile portraits take priority over OpenF1's generic fallback
+ // images, which otherwise appear to load successfully as grey silhouettes.
+ const chosen=OFFICIAL_DRIVER_PORTRAITS[name.trim().toLowerCase()]||photo;
  let safe=false;
- try { const parsed=new URL(photo||""); safe=parsed.protocol==="https:" &&
+ try { const parsed=new URL(chosen||""); safe=parsed.protocol==="https:" &&
    ["media.formula1.com","www.formula1.com","media.api-sports.io"].includes(parsed.hostname); }
  catch { /* empty portrait */ }
  const initials=name.trim().split(/\s+/).slice(0,2).map(v=>v[0]||"").join("").toUpperCase();
- return <span class="f1-driver-photo" title={photo&&!bad?"Retrato: "+name:"Retrato no disponible"}>
-  {safe&&!bad?<img src={photo!} alt={`Retrato de ${name}`}
+ return <span class="f1-driver-photo" title={safe&&!bad?"Retrato: "+name:"Retrato no disponible"}>
+  {safe&&!bad?<img src={chosen!} alt={`Retrato de ${name}`}
     loading="lazy" decoding="async" onError={()=>setBad(true)}/>:
     <span aria-hidden="true">{initials}</span>}
  </span>;
