@@ -10,7 +10,7 @@ export function WatchPlatformCard({source,accessLabel}:{source:WatchOperator;acc
   const store=playStoreForOperator(source.name,source.url);
   // Prefer curated high-resolution marks over legacy low-res logoSrc overrides.
   const localLogo=localWatchLogo(source.name) || source.logoSrc;
-  // A provider favicon.ico is usually 16–32px and appears pixelated here.
+  // Tiny favicons are not suitable for these high-density broadcaster cards.
   const logoSrc=localLogo;
   const [failedLogoSrc, setFailedLogoSrc] = useState<string|null>(null);
   const fallback=watchLogoInitials(source.name);
