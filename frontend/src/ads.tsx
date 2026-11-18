@@ -140,13 +140,19 @@ export function AdPlacement({ placement }: { placement: AdPlacementName }) {
  */
 const ADSTERRA_BANNER_KEY = "029c531eb87ee44e4740cd8714177a0d";
 const ADSTERRA_BANNER_SCRIPT = "https://czernik.org/22/029c531eb87ee44e4740cd8714177a0d";
-const ADSTERRA_BANNER_HTML = `<!doctype html>
+function adsterraBannerDocument(): string {
+  // Railway's strict CSP propagates to srcDoc. Reuse its per-response script
+  // nonce so legitimate banner scripts can execute without relaxing page CSP.
+  const pageNonce=document.querySelector<HTMLScriptElement>("script[nonce]")?.nonce || "";
+  const nonceAttr=/^[a-fA-F0-9]{8,64}$/.test(pageNonce) ? ` nonce="${pageNonce}"` : "";
+  return `<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <style>html,body{margin:0;padding:0;width:300px;height:250px;overflow:hidden;background:transparent}</style>
 </head><body>
-<script>window.atOptions={"key":"${ADSTERRA_BANNER_KEY}","format":"iframe","height":250,"width":300,"params":{}};<\/script>
-<script src="${ADSTERRA_BANNER_SCRIPT}"><\/script>
+<script${nonceAttr}>window.atOptions={"key":"${ADSTERRA_BANNER_KEY}","format":"iframe","height":250,"width":300,"params":{}};<\/script>
+<script${nonceAttr} src="${ADSTERRA_BANNER_SCRIPT}"><\/script>
 </body></html>`;
+}
 
 export function AdsterraDisplayBanner({viewport}: {viewport:"mobile"|"desktop"}) {
   const [visible,setVisible]=useState(false);
@@ -167,7 +173,7 @@ export function AdsterraDisplayBanner({viewport}: {viewport:"mobile"|"desktop"})
         loading="lazy"
         sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
         referrerPolicy="strict-origin-when-cross-origin"
-        srcDoc={ADSTERRA_BANNER_HTML}
+        srcDoc={adsterraBannerDocument()}
       />}
     </aside>
   );
