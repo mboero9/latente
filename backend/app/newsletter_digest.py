@@ -126,6 +126,33 @@ def news_by_sport(sports: list[str], window: timedelta = timedelta(hours=36)) ->
         return dict(pool.map(fetch, sports))
 
 
+def _event_in_period(raw: object, now: datetime, window: timedelta) -> bool:
+    """Exclude dated events outside the subscriber's selected time window.
+
+    Date-only rows cannot prove a 12-hour range. For the longer windows,
+    their local calendar date is allowed only within the calendar span.
+    """
+    if not isinstance(raw, str) or not raw.strip():
+        return False
+    value = raw.strip()
+    if len(value) == 10:
+        if window < timedelta(days=1):
+            return False
+        try:
+            from datetime import date
+            day = date.fromisoformat(value)
+            local = now.astimezone(AR)
+            return (local - window).date() <= day <= local.date()
+        except ValueError:
+            return False
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        parsed = parsed.replace(tzinfo=AR) if parsed.tzinfo is None else parsed
+        return now - window <= parsed.astimezone(timezone.utc) <= now
+    except ValueError:
+        return False
+
+
 def results_by_sport(sports: list[str], now: datetime, window: timedelta) -> dict[str, list[dict]]:
     """Read only stored finished scores. No HTTP calls or fictional results."""
     result: dict[str, list[dict]] = {sport: [] for sport in sports}
@@ -138,7 +165,7 @@ def results_by_sport(sports: list[str], now: datetime, window: timedelta) -> dic
                 Fixture.kickoff <= now,
                 Fixture.status.in_(FINISHED),
                 Fixture.home_goals.is_not(None), Fixture.away_goals.is_not(None),
-            ).order_by(Fixture.kickoff.desc()).limit(90)))
+            ).order_by(Fixture.kickoff.desc()).limit(500 if window >= timedelta(days=7) else 150)))
             for match in rows:
                 local = db.get(Team, ("api", match.home_id))
                 away = db.get(Team, ("api", match.away_id))
@@ -164,7 +191,9 @@ def results_by_sport(sports: list[str], now: datetime, window: timedelta) -> dic
             seen: dict[str, set[str]] = {sport: set() for sport in others}
             for snap in sorted(snapshots, key=lambda row: row.ref, reverse=True):
                 for match in (snap.data or []):
-                    if not isinstance(match, dict):
+                    if not isinstance(match, dict) or not _event_in_period(
+                        match.get("date"), now, window
+                    ):
                         continue
                     status = str(match.get("status") or "").upper()
                     if status not in OTHER_FINAL:
