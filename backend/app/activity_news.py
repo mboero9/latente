@@ -115,7 +115,7 @@ def _feed_date(item: ET.Element) -> datetime | None:
         except (TypeError, ValueError):
             return None
 
-def _read_feed(sport: str, source: tuple[str, str, bool]) -> list[dict]:
+def _read_feed(sport: str, source: tuple[str, str, bool], lookback_hours: int = 36) -> list[dict]:
     url, publisher, generic = source
     try:
         with httpx.Client(timeout=httpx.Timeout(6.0), follow_redirects=False, trust_env=False,
@@ -125,7 +125,7 @@ def _read_feed(sport: str, source: tuple[str, str, bool]) -> list[dict]:
         if response.status_code != 200 or len(response.content) > 2_000_000:
             return []
         root = ET.fromstring(response.content)
-        cutoff = datetime.now(timezone.utc) - timedelta(hours=36)
+        cutoff = datetime.now(timezone.utc) - timedelta(hours=lookback_hours)
         result: list[dict] = []
         for item in root.findall(".//item")[:35]:
             title = _short_text(item.findtext("title") or "", 180)
@@ -160,13 +160,13 @@ def _read_feed(sport: str, source: tuple[str, str, bool]) -> list[dict]:
     except (httpx.HTTPError, ET.ParseError, UnicodeError, ValueError):
         return []
 
-def _sport_news(sport: str, limit: int) -> list[dict]:
+def _sport_news(sport: str, limit: int, lookback_hours: int = 36) -> list[dict]:
     feeds = SOURCE_RSS.get(sport, ())
     if not feeds:
         return []
     candidates: dict[str, dict] = {}
     with ThreadPoolExecutor(max_workers=min(len(feeds), 4)) as pool:
-        for rows in pool.map(lambda source: _read_feed(sport, source), feeds):
+        for rows in pool.map(lambda source: _read_feed(sport, source, lookback_hours), feeds):
             for row in rows:
                 candidates.setdefault(row["source_url"], row)
     # Prefer the freshest headline, using language only to break ties.
