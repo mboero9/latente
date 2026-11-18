@@ -1,16 +1,18 @@
 /**
- * Editorial broadcaster marks: prefer verified full-size SVG and 900px originals,
+ * Editorial broadcaster marks: prefer verified full-size SVG and large PNG originals,
  * then existing self-hosted SVG. Unknown providers show initials until an
  * appropriate brand asset is sourced, not a tiny favicon stretched to 60px.
  */
 // Verified broadcaster marks with scalable originals (Wikimedia Commons).
 // Use these rather than upscaling 16–32 px favicon.ico files.
-// SVG originals retain sharp edges at every DPR; the eltrece PNG is 900px.
+// SVG originals retain sharp edges at every DPR; large PNGs are 709–2453px.
 const VERIFIED_HIGH_RES_LOGOS: {test:RegExp;path:string}[] = [
   {test:/\btelefe\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/f/f7/Televisi%C3%B3n_Federal_Logo.svg"},
   {test:/\btv\s+p[úu]blica\b|\bcanal\s*7\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/a/a5/TVP_-_Televisi%C3%B3n_P%C3%BAblica_%282021%29.svg"},
   {test:/\bdepor\s*tv\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/0/0c/Deportv.svg"},
   {test:/\beltrece\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/4/45/Eltrece_logotipo_2018.png"},
+  {test:/\bel\s+nueve\b|\belnueve\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/archive/3/3a/20220427200017%21Canal_9_2015.png"},
+  {test:/\bam[ée]rica\s*tv\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/c/c8/Am%C3%A9rica_TV_%28Nuevo_logo_Junio_2020%29.png"},
   {test:/\btv\s+brasil\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/b/b9/TV_Brasil_logo_2023.svg"},
   {test:/\bse[ñn]al\s+colombia\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/e/e0/Se%C3%B1al_Colombia_logo.svg"},
   {test:/\bcanal\s+once\b/i,path:"https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_Canal_Once_M%C3%A9xico.svg"},
