@@ -11,7 +11,8 @@
           "name": "Telefe",
           "kind": "Aire",
           "url": "https://www.mitelefe.com/telefe-en-vivo",
-          "note": "Señal oficial. Algunos deportes o eventos pueden estar restringidos por derechos."
+          "note": "Señal oficial. Algunos deportes o eventos pueden estar restringidos por derechos.",
+          "logoSrc": "/watch-logos/telefe.svg"
         },
         {
           "name": "TV Pública · Canal 7",
@@ -47,7 +48,8 @@
           "name": "LPF Play",
           "kind": "Streaming deportivo",
           "url": "https://www.lpfplay.com/",
-          "note": "Torneos seleccionados de ascenso y fútbol femenino; no es el Pack Fútbol."
+          "note": "Torneos seleccionados de ascenso y fútbol femenino; no es el Pack Fútbol.",
+          "logoSrc": "/watch-logos/lpf-play.svg"
         }
       ]
     },

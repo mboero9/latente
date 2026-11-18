@@ -263,3 +263,55 @@
     .watch-platform-main {gap:.85rem;}
   }
 }
+
+/* Consistent neutral broadcaster badge; no stretched or cropped trademarks. */
+@layer components {
+  .watch-guide .watch-official-app-icon,
+  .watch-view .watch-official-app-icon {
+    width: 78px;
+    height: 78px;
+    flex-basis: 78px;
+    border-radius: 15px;
+    background: #ffffff;
+    border: 1px solid #e1e8ed;
+    box-shadow: 0 5px 13px rgba(13,45,70,.10);
+    transform: none;
+    overflow: hidden;
+  }
+  .watch-guide .watch-official-app-icon .watch-local-brand-image,
+  .watch-view .watch-official-app-icon .watch-local-brand-image {
+    position: absolute;
+    inset: 9px;
+    display: block;
+    width: calc(100% - 18px);
+    height: calc(100% - 18px);
+    object-fit: contain;
+    object-position: center;
+    border-radius: 8px;
+    padding: 0;
+    background: transparent;
+    image-rendering: auto;
+  }
+  .watch-guide .watch-official-app-icon::after,
+  .watch-view .watch-official-app-icon::after { display: none; }
+  .watch-guide .watch-logo-fallback,
+  .watch-view .watch-logo-fallback {
+    background: #f4f7fa;
+    color: #24415a;
+    border-radius: 12px;
+    font-size: 1.12rem;
+  }
+  .watch-platform-card:hover .watch-official-app-icon { transform: translateY(-2px); }
+}
+@layer responsive {
+  @media(max-width:400px) {
+    .watch-guide .watch-official-app-icon,
+    .watch-view .watch-official-app-icon { width: 66px; height: 66px; flex-basis: 66px; }
+    .watch-guide .watch-official-app-icon .watch-local-brand-image,
+    .watch-view .watch-official-app-icon .watch-local-brand-image {
+      inset: 8px;
+      width: calc(100% - 16px);
+      height: calc(100% - 16px);
+    }
+  }
+}

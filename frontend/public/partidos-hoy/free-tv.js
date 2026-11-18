@@ -63,6 +63,25 @@ export function renderFreeTvDirectory(language="es") {
     const card=document.createElement("article");
     card.className="free-tv-channel";
     const kind=document.createElement("span");kind.className="free-tv-kind";kind.textContent=channel.kind;
+    const brand=document.createElement("div");brand.className="free-tv-brand";
+    const initials=document.createElement("span");initials.className="free-tv-initials";
+    const words=channel.name.replace(/[^\p{L}\p{N}]+/gu," ").trim().split(/\s+/u);
+    initials.textContent=(words.length>1?words.slice(0,2).map(word=>word.charAt(0)).join(""):channel.name.slice(0,3)).toUpperCase();
+    brand.appendChild(initials);
+    let icon=channel.logoSrc||"";
+    if(!icon) {
+      try {
+        const site=new URL(channel.url);
+        if(site.protocol==="https:" && !/youtube\.com$/.test(site.hostname)) icon=site.origin+"/favicon.ico";
+      } catch (_) {}
+    }
+    if(icon) {
+      const img=document.createElement("img");
+      img.src=icon; img.alt=""; img.loading="lazy"; img.decoding="async"; img.width=60; img.height=60;
+      img.addEventListener("error",()=>{img.remove();});
+      brand.appendChild(img);
+    }
+    const heading=document.createElement("div");heading.className="free-tv-brand-title";
     const h=document.createElement("h3");h.textContent=channel.name;
     const detail=document.createElement("p");detail.textContent=channel.note;
     const anchor=document.createElement("a");
@@ -72,7 +91,8 @@ export function renderFreeTvDirectory(language="es") {
     anchor.referrerPolicy="no-referrer";
     anchor.textContent=t.watch;
     anchor.setAttribute("aria-label",t.watch+": "+channel.name);
-    card.append(kind,h,detail,anchor);
+    heading.append(kind,h);
+    card.append(brand,heading,detail,anchor);
     fragment.appendChild(card);
   }
   grid.replaceChildren(fragment);

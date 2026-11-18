@@ -1,5 +1,5 @@
 import { playStoreForOperator } from "./watch-play-store";
-import { localWatchLogo, watchLogoInitials } from "./watch-logos";
+import { localWatchLogo, officialWatchFavicon, watchLogoInitials } from "./watch-logos";
 
 export type WatchOperator = {
   name:string; url:string; coverage:string; logoDomain?:string; logoSrc?:string;
@@ -13,7 +13,12 @@ export function WatchPlatformCard({source,accessLabel}:{source:WatchOperator;acc
     <span class="watch-logo-fallback" aria-hidden="true">{fallback}</span>
     {logoSrc && <img class="watch-local-brand-image" src={logoSrc}
       alt="" width="70" height="70" loading="lazy" decoding="async"
-      onError={e=>{e.currentTarget.style.display="none";}} />}
+      onError={e=>{
+        if (localLogo && officialFavicon && !e.currentTarget.dataset.faviconTried) {
+          e.currentTarget.dataset.faviconTried="true";
+          e.currentTarget.src=officialFavicon;
+        } else { e.currentTarget.style.display="none"; }
+      }} />}
   </>;
   return <article class="watch-platform-card">
     <div class="watch-platform-main">
