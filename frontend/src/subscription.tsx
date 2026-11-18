@@ -100,8 +100,11 @@ export function SubscriptionButton() {
         {sendState === "saved" ? <div class="subscribe-success" role="status">
           <span aria-hidden="true">✓</span>
           <h3>¡Solicitud registrada!</h3>
-          <p>Guardamos tus datos y preferencias. El servicio de envíos por correo
-            se activará cuando esté configurado.</p>
+          <p>Solicitud guardada. Los envíos se programan en horario argentino:
+            una vez por día a las 08:00, cada 12 horas a las 08:00 y 20:00,
+            o los lunes a las 08:00 para el resumen semanal.
+            La primera entrega será en el próximo horario correspondiente,
+            siempre que haya información verificada.</p>
           <button type="button" class="subscribe-submit" onClick={close}>Cerrar</button>
         </div> : <form class="subscribe-form" onSubmit={submit}>
           <div class="subscribe-field-grid">
@@ -127,7 +130,15 @@ export function SubscriptionButton() {
           </fieldset>
           <fieldset class="subscribe-sports">
             <legend>Deportes de interés <span>(opcional)</span></legend>
-            <div class="subscribe-sport-list">
+            <div class="subscribe-sport-list" onChange={event => {
+              const input=event.target as HTMLInputElement;
+              if(input.name!=="sports"||!input.checked) return;
+              const checks=event.currentTarget.querySelectorAll<HTMLInputElement>('input[name="sports"]');
+              checks.forEach(other => {
+                if(input.value==="all" && other!==input) other.checked=false;
+                else if(input.value!=="all"&&other.value==="all") other.checked=false;
+              });
+            }}>
               <label><input type="checkbox" name="sports" value="all" defaultChecked/>
                 Todos los deportes</label>
               {SPORTS.map(([slug,name])=>
@@ -166,7 +177,8 @@ export function SubscriptionButton() {
             {sendState === "sending" ? "Registrando…" : "Enviar solicitud"}
           </button>
           <p class="subscribe-disclaimer">* Campos obligatorios. Tus datos no se publican.
-            El envío automático de novedades requiere habilitar el servicio de correo.</p>
+            Las noticias y los resultados se envían según disponibilidad verificada.
+            Si el correo ya estaba registrado, se mantienen sus preferencias anteriores.</p>
         </form>}
       </div>
     </dialog>
