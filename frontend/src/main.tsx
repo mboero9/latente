@@ -1,7 +1,7 @@
 import "./style.css";
 import { SubscriptionButton } from "./subscription";
 import "./focus-card.css";
-import { ARGENTINA_URUGUAY_FIXTURE_ID, TELEFE_ARGENTINA_URUGUAY } from "./confirmed-match-transmissions";
+import { ARGENTINA_URUGUAY_FIXTURE_ID, TELEFE_ARGENTINA_URUGUAY, TELEFE_ARGENTINA_COSTA_RICA } from "./confirmed-match-transmissions";
 import { liveSnapshotExpiresAt, newestFootballFixtures } from "./football-live";
 import { MobileHomeShortcuts } from "./mobile-home-shortcuts";
 import { CLAUSURA_PLAYOFFS } from "./clausura-2026";
@@ -808,7 +808,14 @@ function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match |
 function Focus({ match: m, tz, incidents }: {
   match: Match; tz: string; incidents?: LiveIncidentSnapshot;
 }) {
-  const telefe = m.id === ARGENTINA_URUGUAY_FIXTURE_ID ? TELEFE_ARGENTINA_URUGUAY : null;
+  // Vincular la transmisión solo al amistoso correcto, no a encuentros históricos.
+  const focusTeams = [m.home.name, m.away.name].map(normalizeForFocus);
+  const kickoff = Date.parse(m.kickoff);
+  const argentinaCostaRica = focusTeams.includes("argentina") && focusTeams.includes("costa rica") &&
+    Number.isFinite(kickoff) &&
+    new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Argentina/Buenos_Aires" }).format(new Date(kickoff)) === "2026-11-17";
+  const telefeCostaRica = argentinaCostaRica ? TELEFE_ARGENTINA_COSTA_RICA : null;
+  const telefe = m.id === ARGENTINA_URUGUAY_FIXTURE_ID ? TELEFE_ARGENTINA_URUGUAY : telefeCostaRica;
   const ScoreDisplay = telefe ? "a" : "div";
   const shootout = verifiedShootout(m);
   const delayedLive = LIVE.has(m.status) && m.stale;
@@ -862,9 +869,9 @@ function Focus({ match: m, tz, incidents }: {
           : pendingUpdate ? `Inicio previsto ${hour(m.kickoff, tz)} · aguardando actualización`
           : `Comienza ${shortDate(m.kickoff, tz)} · ${hour(m.kickoff, tz)}`}
         </span>
-        {telefe ? <a href={link(`/tv/${m.id}`)}>
+        {telefe ? <a href={telefeCostaRica ? telefe.url : link(`/tv/${m.id}`)} target={telefeCostaRica ? "_blank" : undefined} rel={telefeCostaRica ? "noopener noreferrer" : undefined}>
           <img class="focus-channel-logo" src={telefe.logoSrc} width="24" height="24" alt={telefe.name} />
-          Dónde verlo <span aria-hidden="true">↗</span>
+          {telefeCostaRica ? "Ver gratis en Telefe" : "Dónde verlo"} <span aria-hidden="true">↗</span>
         </a> : <a href={link(`/match/${m.id}`)}>Ver partido <span aria-hidden="true">→</span></a>}
       </div>
     </article>
