@@ -100,17 +100,15 @@ http {
       default_type text/plain;
       try_files /ads.txt =404;
     }
-    # Allow ONLY the dedicated first-party 300x250 ad document to be framed.
-    # The app's global X-Frame-Options DENY and CSP frame-ancestors 'none'
-    # otherwise block an iframe containing a normal Adsterra banner script.
-    # This document has a separate restrictive policy, not the app's CSP.
+    # Adsterra is hosted ONLY in the Railway service-domain frame.
+    # Isolate the third-party script on a different origin than latente.ar.
+    # Leave global application headers untouched. Never allow top navigation.
     location = /ads/adsterra-300x250.html {
       add_header X-Content-Type-Options nosniff always;
-      add_header X-Frame-Options SAMEORIGIN always;
       add_header Referrer-Policy strict-origin-when-cross-origin always;
       add_header Strict-Transport-Security "max-age=15552000" always;
       add_header X-Robots-Tag "noindex, nofollow" always;
-      add_header Content-Security-Policy "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https:; style-src 'unsafe-inline'; img-src https: data: blob:; connect-src https:; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'" always;
+      add_header Content-Security-Policy "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https:; style-src 'unsafe-inline'; img-src https: data: blob:; connect-src https:; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors https://latente.ar https://nginx-production-c1c2.up.railway.app" always;
       try_files /ads/adsterra-300x250.html =404;
     }
     location = /api/docs { return 404; }
