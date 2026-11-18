@@ -1137,7 +1137,6 @@ function FixturesView({
           {/* En foco encabeza los destacados de la portada en teléfonos. */}
           {!league && <div class="mobile-home-focus">
             {spotlight ? <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} /> : <div class="focus-placeholder panel" role="status"><strong>En foco</strong><p>{loading ? "Buscando los partidos destacados…" : "No hay partidos destacados en este momento."}</p></div>}
-            <HeardNotHurtPromo />
           </div>}
           {!league && <div class="f1-mobile-race-host"><F1RaceMobileSpotlight/></div>}
           {league ? (
