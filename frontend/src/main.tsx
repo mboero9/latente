@@ -1276,7 +1276,7 @@ function FixturesView({
           {!league && <HeardNotHurtPromo />}
           {!league && <Suspense fallback={null}><LatenteNews compact vertical /></Suspense>}
           {!league && <AdsterraDisplayBanner viewport="desktop" />}
-          {!league && <AdsterraDisplayBanner viewport="mobile" />
+          {!league && <AdsterraDisplayBanner viewport="mobile" />}
           {league && <MiniTable league={league} />}
           {league && <Suspense fallback={null}><LatenteNews sport="futbol" compact vertical /></Suspense>}
           {!league && <AdPlacement placement="side" />}
