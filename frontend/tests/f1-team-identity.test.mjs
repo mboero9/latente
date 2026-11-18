@@ -27,3 +27,11 @@ test("Unknown and mixed historical constructors do not acquire a current logo",(
     assert.equal(F1_TEAM_LOGO_FILES[canonicalF1TeamKey(name)],undefined,name);
   assert.equal(canonicalF1TeamKey("  MERCEDES–AMG  PETRONAS  "),"mercedes");
 });
+
+test("ESPN RB F1 Team, Red Bull is Racing Bulls, never Red Bull Racing",()=>{
+  const provider="RB F1 Team, Red Bull";
+  assert.equal(canonicalF1TeamKey(provider),"racing bulls");
+  assert.equal(F1_TEAM_LOGO_FILES[canonicalF1TeamKey(provider)],"racing-bulls.svg");
+  assert.equal(canonicalF1TeamKey("Oracle Red Bull Racing"),"red bull");
+  assert.notEqual(canonicalF1TeamKey(provider),canonicalF1TeamKey("Red Bull Racing"));
+});
