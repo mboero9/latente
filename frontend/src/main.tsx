@@ -102,9 +102,11 @@ const argentinaLeagueName = (l:League) =>
     : l.name;
 const LATENTE_PRIMARY_LEAGUES = [
   {id:13,label:"🏆 Libertadores"},
-  {id:3,label:"🏆 Europa League"},
   {id:11,label:"🏆 Sudamericana"},
   {id:130,label:"🏆 Copa Argentina"},
+  {id:2,label:"🏆 Champions League"},
+  {id:3,label:"🏆 Europa League"},
+  {id:848,label:"🏆 UEFA Conference League"},
 ] as const;
 const leaguePriority = (id:number,country?:string|null,name="") =>
   editorialLeagueRank(id,country,name);
