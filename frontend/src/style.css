@@ -5702,73 +5702,62 @@ footer .footer-developer { order: 5; }
 }
 
 
-/* Compact Home promotion: never reserve a blank 300x250 slot if the ad
-   network does not render a creative (blocked, unavailable or no consent).
-   Show the Agenda immediately below Betsson on the right. */
+/* Home top row: Betsson remains left; clock and subscription remain right.
+   No empty ad inventory is reserved or loaded. */
 @layer components {
-  .latente-home-ad-row {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    gap: 10px;
-    min-width: 0;
+  .latente-home-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(14px, 2.5vw, 32px);
     width: 100%;
+    min-width: 0;
     margin: 6px 0 10px;
   }
-  .latente-home-ad-row:has(> .latente-display-ad[data-loaded="true"]) {
-    grid-template-columns: 300px minmax(0, 1fr);
-    gap: clamp(12px, 2vw, 26px);
-  }
-  .latente-home-promo-main {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+  .latente-home-top-row > .latente-ad--betsson {
+    flex: 0 1 700px;
+    width: auto;
     min-width: 0;
-    gap: 8px;
-  }
-  .latente-home-promo-main > .latente-ad--betsson {
-    width: 100%;
-    min-width: 0;
+    max-width: min(100%, 700px);
     margin: 0;
   }
-  .latente-display-ad {
-    position: absolute;
-    visibility: hidden;
-    pointer-events: none;
-    width: 300px;
-    max-width: 100%;
-    height: 250px;
-    overflow: hidden;
-    inset: 0 auto auto 0;
+  .latente-home-top-row > .latente-ad--betsson .latente-ad__betsson-unit {
+    justify-content: flex-start;
   }
-  .latente-home-ad-row > .latente-display-ad[data-loaded="true"] {
-    position: static;
-    visibility: visible;
-    pointer-events: auto;
-  }
-  .latente-display-ad__frame {
-    display: block;
-    max-width: 100%;
-    border: 0;
-    background: transparent;
-    overflow: hidden;
+  .latente-home-top-row > .utility-controls {
+    flex: 0 0 auto;
+    margin-left: auto;
+    justify-content: flex-end;
+    gap: 12px;
   }
 }
 @layer responsive {
-  @media (max-width: 1150px) {
-    .latente-home-ad-row:has(> .latente-display-ad[data-loaded="true"]) {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 8px;
+  @media (max-width: 1250px) {
+    .latente-home-top-row {
+      flex-wrap: wrap;
+      row-gap: 12px;
+    }
+    .latente-home-top-row > .utility-controls {
+      margin-left: auto;
+      max-width: 100%;
     }
   }
   @media (max-width: 800px) {
-    .latente-home-ad-row { margin: 3px 0 10px; }
-    .latente-display-ad { width: min(100%, 320px); height: 50px; }
-  }
-  @media (max-width: 350px) {
-    .latente-display-ad { display: none; }
+    .latente-home-top-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 9px;
+    }
+    .latente-home-top-row > .latente-ad--betsson {
+      flex: none;
+      width: 100%;
+      max-width: 100%;
+    }
+    .latente-home-top-row > .utility-controls {
+      flex: none;
+      width: 100%;
+      margin-left: 0;
+      justify-content: flex-end;
+    }
   }
 }
-/* OrganicDiscovery's rules are unlayered, so this override must be unlayered. */
-.latente-home-promo-main > .organic-discovery { margin: 0; }

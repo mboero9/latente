@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useRef } from "preact/hooks";
 
 /**
  * Optional ad spaces (including two desktop-only vertical rails).
@@ -65,7 +65,6 @@ function loadAdsense() {
 declare global {
   interface Window {
     adsbygoogle?: Record<string, unknown>[];
-    latenteManageCookies?: () => void;
   }
 }
 
@@ -144,120 +143,6 @@ const betssonCreatives = {
   desktop: "https://c.bannerflow.net/a/6a35541c1a5b863d11126646?did=657fff592225a91f2b2e2296&deeplink=on&adgroupid=6687b6185c0c75372b08a446&redirecturl=https://record.caba.betsson.bet.ar/_wWgR2CkEwCk7nqAkBHEfy9Z9mTUf6nDH/1&media=210836&campaign=1",
 } as const;
 
-
-/**
- * Home-only Adsterra display inventory supplied by the publisher.
- * Never run third-party ad Javascript in the main document: sandbox it in a
- * separate, opaque-origin srcdoc frame with no top-navigation permission.
- * The placement is loaded only after explicit advertising consent.
- */
-const adsterraDisplayUnits = {
-  desktop: {
-    key: "029c531eb87ee44e4740cd8714177a0d",
-    url: "https://czernik.org/22/029c531eb87ee44e4740cd8714177a0d",
-    width: 300,
-    height: 250,
-  },
-  mobile: {
-    key: "33ca3d18a03c73018b5986d4667f35ed",
-    url: "https://czernik.org/22/33ca3d18a03c73018b5986d4667f35ed",
-    width: 320,
-    height: 50,
-  },
-} as const;
-
-function hasAdvertisingConsent(): boolean {
-  try {
-    return JSON.parse(localStorage.getItem("latente-cookie-preferences-v1") || "null") === "all";
-  } catch {
-    return false;
-  }
-}
-
-export function LatenteDisplayBanner() {
-  const frame = useRef<HTMLIFrameElement>(null);
-  const [allowed, setAllowed] = useState(hasAdvertisingConsent);
-  const [mobile, setMobile] = useState(() => window.matchMedia("(max-width: 800px)").matches);
-  const [ready, setReady] = useState(false);
-  const unit = mobile ? adsterraDisplayUnits.mobile : adsterraDisplayUnits.desktop;
-
-  useEffect(() => {
-    const query = window.matchMedia("(max-width: 800px)");
-    const onResize = () => setMobile(query.matches);
-    query.addEventListener("change", onResize);
-    return () => query.removeEventListener("change", onResize);
-  }, []);
-
-  useEffect(() => {
-    const update = () => setAllowed(hasAdvertisingConsent());
-    window.addEventListener("latente:consent-updated", update);
-    window.addEventListener("storage", update);
-    return () => {
-      window.removeEventListener("latente:consent-updated", update);
-      window.removeEventListener("storage", update);
-    };
-  }, []);
-
-  useEffect(() => {
-    // A request accepted by the ad provider is not the same as a creative
-    // rendered: reveal this slot only after its isolated document sees ad markup.
-    const onMessage = (event: MessageEvent) => {
-      if (event.source !== frame.current?.contentWindow) return;
-      if (event.data?.kind === "latente-adsterra-creative" && event.data?.key === unit.key) {
-        setReady(true);
-      }
-    };
-    window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
-  }, [unit.key]);
-
-  useEffect(() => {
-    setReady(false);
-    if (!allowed || !frame.current) return;
-    // Keep the provider outside the main page. srcdoc inherits the site's CSP.
-    // Its sandbox has an opaque origin, without allow-same-origin or navigation.
-    const activeFrame = frame.current;
-    const nonce = document.querySelector<HTMLScriptElement>("script[nonce]")?.nonce || "";
-    const nonceAttribute = nonce ? ' nonce="' + nonce + '"' : "";
-    const options = JSON.stringify({
-      key: unit.key, format: "iframe", height: unit.height, width: unit.width, params: {},
-    });
-    const observerScript =
-      '(function(){var notify=function(){'
-      + 'if(document.querySelector("iframe[src],img[src]"))'
-      + 'parent.postMessage({kind:"latente-adsterra-creative",key:' + JSON.stringify(unit.key) + '},"*");'
-      + '};new MutationObserver(notify).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});'
-      + 'addEventListener("load",notify);notify();})();';
-    activeFrame.srcdoc = '<!doctype html><html><head><meta charset="utf-8">'
-      + '<meta name="viewport" content="width=device-width,initial-scale=1"></head>'
-      + '<body style="margin:0;overflow:hidden;background:transparent">'
-      + '<script' + nonceAttribute + '>window.atOptions=' + options + ';'
-      + observerScript + '</scr' + 'ipt>'
-      + '<script' + nonceAttribute + ' src="' + unit.url + '"></scr' + 'ipt>'
-      + '</body></html>';
-    return () => { if (activeFrame.isConnected) activeFrame.srcdoc = ""; };
-  }, [allowed, unit.key]);
-
-  return (
-    <aside class="latente-display-ad" aria-label="Anuncio"
-      data-loaded={allowed && ready ? "true" : "false"}>
-      {allowed && (
-        <iframe
-          key={unit.key}
-          ref={frame}
-          class="latente-display-ad__frame"
-          title="Anuncio deportivo"
-          width={unit.width}
-          height={unit.height}
-          scrolling="no"
-          loading="eager"
-          referrerPolicy="strict-origin-when-cross-origin"
-          sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
-        />
-      )}
-    </aside>
-  );
-}
 
 export function BetssonResponsiveBanner() {
   const mountRef = useRef<HTMLDivElement>(null);

@@ -63,7 +63,7 @@ const SPORT_NAV_ORDER: string[] = [
   "nba", "f1", "nfl", "mlb", "nhl", "hockey", "rugby", "mma", "boxing",
   "wnba", "basketball", "tennis", "motogp", "golf", "badminton", "cricket",
 ];
-import { AdPlacement, BetssonResponsiveBanner, LatenteDisplayBanner } from "./ads";
+import { AdPlacement, BetssonResponsiveBanner } from "./ads";
 const WorldScorersPage = lazy(() => import("./world-scorers").then(m => ({ default: m.WorldScorersPage })));
 const WorldScorersSection = lazy(() => import("./world-scorers").then(m => ({ default: m.WorldScorersSection })));
 import { editorialLeagueRank, isTopFlightLeague, isFeaturedLeague, isDevelopmentLeague } from "./league-editorial";
@@ -395,6 +395,25 @@ function LeagueHeader({
   season?: number;
   setSeason?: (n: number) => void;
 }) {
+  const topControls = (
+    <div class="utility-controls">
+      <label class="timezone">
+        Horarios
+        <select
+          aria-label="Zona horaria"
+          value={tz}
+          onChange={(e) => setTz(e.currentTarget.value)}
+        >
+          <option value={argentina}>Argentina (UTC−3)</option>
+          {systemZone !== argentina && (
+            <option value={systemZone}>Mi zona horaria</option>
+          )}
+          <option value="UTC">UTC</option>
+        </select>
+      </label>
+      <SubscriptionButton />
+    </div>
+  );
   return (
     <>
       <div class="view-heading">
@@ -2220,38 +2239,18 @@ function App() {
         </aside>
         <main id="main" tabIndex={-1}>
           {!view && <MobileHomeShortcuts/>}
-          <div class="utility-bar">
-            <div class="utility-controls">
-              <label class="timezone">
-              Horarios
-              <select
-                aria-label="Zona horaria"
-                value={tz}
-                onChange={(e) => setTz(e.currentTarget.value)}
-              >
-                <option value={argentina}>Argentina (UTC−3)</option>
-                {systemZone !== argentina && (
-                  <option value={systemZone}>Mi zona horaria</option>
-                )}
-                <option value="UTC">UTC</option>
-              </select>
-            </label>
-              <SubscriptionButton />
+          {/* Desktop: Betsson on the left; timezone and subscription on the right. */}
+          {!view ? (
+            <div class="latente-home-top-row">
+              <BetssonResponsiveBanner />
+              {topControls}
             </div>
-          </div>
-          {/* One responsive campaign above the editorial content on Home,
-              sports, leagues and championship pages (not individual matches). */}
-          {view !== "bet" && view !== "match" && (
-            !view ? (
-              <div class="latente-home-ad-row">
-                <LatenteDisplayBanner />
-                <div class="latente-home-promo-main">
-                  <BetssonResponsiveBanner />
-                  <OrganicDiscovery language={language} />
-                </div>
-              </div>
-            ) : <BetssonResponsiveBanner />
+          ) : (
+            <div class="utility-bar">{topControls}</div>
           )}
+          {/* Keep the same Betsson placement on sport and league pages. */}
+          {view !== "" && view !== "bet" && view !== "match" && <BetssonResponsiveBanner />}
+          {!view && <OrganicDiscovery language={language} />}
           {!view && mode !== "demo" &&
             <Suspense fallback={null}><NationsLiveHome tz={tz} /></Suspense>}
 
