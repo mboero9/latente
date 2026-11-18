@@ -11,6 +11,7 @@ const countries = [
     {name:"TV Pública · Canal 7",kind:"Aire público",url:"https://www.tvpublica.com.ar/vivo/",note:"Señal del canal público; los partidos requieren programación confirmada."},
     {name:"DeporTV",kind:"Deportes públicos",url:"https://deportv.gob.ar/vivo",note:"Deporte argentino, torneos y disciplinas seleccionadas."},
     {name:"eltrece",kind:"Aire",url:"https://www.eltrecetv.com.ar/vivo/",note:"Señal oficial de televisión abierta; consultar programación."},
+    {name:"El Nueve · Canal 9",kind:"Aire",url:"https://www.elnueve.com.ar/en-vivo",note:"Transmisión en vivo oficial de Canal 9; confirmar la programación."},
     {name:"América TV",kind:"Aire",url:"https://www.americatv.com.ar/",note:"Acceso desde la web oficial; consultar señal y programación."},
     {name:"LPF Play",kind:"Streaming deportivo",url:"https://www.lpfplay.com/",note:"Torneos seleccionados de ascenso y fútbol femenino; no es el Pack Fútbol."}
   ]},
