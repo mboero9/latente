@@ -24,7 +24,8 @@ class HourlyEditorialTests(unittest.TestCase):
             self.assertIn(sport, s.GOOGLE_NEWS_QUERIES)
             self.assertNotIn(sport, s.ORDER)
             self.assertTrue(s.google_news_feed(sport).startswith("https://news.google.com/rss/"))
-        self.assertGreaterEqual(s.NEWS_LOOKBACK_DAYS, 7)
+        self.assertEqual(s.NEWS_LOOKBACK_HOURS, 36)
+        self.assertLessEqual(s.NEWS_ARCHIVE_DAYS, 1)
 
     def test_football_date_in_argentina(self):
         self.assertEqual(s.local_day("2026-11-03T01:00:00Z"), "2026-11-02")
