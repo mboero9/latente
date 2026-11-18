@@ -235,48 +235,160 @@ def prioritize(items: list[dict], favorite: str | None, country: str | None, lim
     ))[:limit]
 
 
+def _date_label(raw: object) -> str:
+    if not isinstance(raw, str) or not raw:
+        return ""
+    try:
+        parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        if parsed.tzinfo:
+            return parsed.astimezone(AR).strftime("%d/%m · %H:%M")
+        return parsed.strftime("%d/%m/%Y")
+    except ValueError:
+        return ""
+
+
+def _email_photo_url(item: dict) -> str:
+    """Never infer images. The first-party 640x360 WebP route verifies each photo."""
+    from .news_photos import _article_url
+    link = str(item.get("source_url") or "")
+    title = str(item.get("title") or "")
+    if item.get("photo_verified") is not True or not _article_url(link) or len(title) < 6:
+        return ""
+    return "https://latente.ar/api/news/thumb?" + urlencode({"url": link, "title": title})
+
+
+def _news_in_window(item: dict, now: datetime, period: timedelta) -> bool:
+    published = item.get("published_at")
+    if not published:
+        # The live discovery path always supplies a verified publication date.
+        # Legacy test fixtures do not; they can still exercise pure rendering.
+        return True
+    try:
+        dt = datetime.fromisoformat(str(published).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            return False
+        return now - period <= dt.astimezone(timezone.utc) <= now
+    except ValueError:
+        return False
+
+
+def _news_card(item: dict) -> str:
+    title = escape(str(item["title"]))
+    link = escape(str(item["source_url"]), quote=True)
+    source = escape(str(item.get("source") or "Fuente"))
+    date_label = escape(_date_label(item.get("published_at") or item.get("date")))
+    summary = str(item.get("summary") or "").strip()[:220]
+    summary_html = (f'<p style="margin:9px 0 12px;color:#b5c7d6;font-size:13px;line-height:1.55">'
+                    f'{escape(summary)}</p>') if summary else ""
+    picture = _email_photo_url(item)
+    image_html = (
+        '<tr><td style="padding:0">'
+        f'<a href="{link}" style="text-decoration:none">'
+        f'<img src="{escape(picture, quote=True)}" width="560" height="315" '
+        f'alt="Foto de la noticia: {title}" '
+        'style="width:100%;max-width:560px;height:auto;display:block;border:0;'
+        'border-radius:12px 12px 0 0;background:#14263a"></a></td></tr>'
+    ) if picture else ""
+    return (
+        '<table role="presentation" cellpadding="0" cellspacing="0" border="0" '
+        'style="width:100%;border:1px solid #2b4358;border-radius:12px;'
+        'background:#13283c;margin-bottom:12px;overflow:hidden">'
+        + image_html
+        + '<tr><td style="padding:16px">'
+        + f'<p style="font-size:11px;letter-spacing:.4px;color:#9fb9cf;margin:0 0 7px">'
+        + source + (" · " + date_label if date_label else "") + '</p>'
+        + f'<a href="{link}" style="color:#ffffff;text-decoration:none;'
+          f'font-weight:700;line-height:1.35;font-size:17px">{title}</a>'
+        + summary_html
+        + f'<p style="margin:11px 0 0"><a href="{link}" style="font-size:13px;'
+          'font-weight:700;color:#55c9ff;text-decoration:none">Leer noticia ›</a></p>'
+        + '</td></tr></table>'
+    )
+
+
+def _score_card(item: dict) -> str:
+    title = escape(str(item["title"]))
+    url = escape(str(item["url"]), quote=True)
+    context = escape(str(item.get("context") or ""))
+    date_label = escape(_date_label(item.get("date")))
+    meta = " · ".join(x for x in (context, date_label) if x)
+    return (
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" '
+        'style="border-bottom:1px solid #244056;margin-bottom:0"><tr>'
+        '<td style="padding:11px 4px 11px 0">'
+        + f'<strong style="font-size:14px;color:#f2f7fb">{title}</strong>'
+        + (f'<p style="margin:4px 0 0;color:#a3bacb;font-size:12px">{meta}</p>' if meta else "")
+        + '</td><td align="right" width="70" style="white-space:nowrap">'
+        + f'<a href="{url}" style="font-size:12px;color:#54caff;'
+          'text-decoration:none">Ver ›</a>'
+        + '</td></tr></table>'
+    )
+
+
 def compose_digest(sub: SportsSubscriber, key: str, now: datetime, period: timedelta,
                    headlines: dict[str, list[dict]], results: dict[str, list[dict]]) -> dict | None:
     sports = chosen_sports(sub)
-    freq = {"daily": "diario", "twice_daily": "de 12 horas", "weekly": "semanal"}.get(sub.frequency, "deportivo")
-    subject = f"Latente · Resumen {freq} · {now.astimezone(AR):%d/%m/%Y}"
+    freq = {"daily": "diario", "twice_daily": "de 12 horas", "weekly": "semanal"}.get(
+        sub.frequency, "deportivo")
+    news_limit, score_limit = {"twice_daily": (2, 4), "daily": (3, 5),
+                               "weekly": (5, 8)}.get(sub.frequency, (3, 5))
+    if len(sports) > 7:
+        # Avoid huge emails and Gmail clipping when ALL 21 sports are chosen.
+        news_limit = min(news_limit, 3)
+        score_limit = min(score_limit, 6)
+    local_start = (now - period).astimezone(AR)
+    local_end = now.astimezone(AR)
+    range_label = f"{local_start:%d/%m/%Y %H:%M} – {local_end:%d/%m/%Y %H:%M} (ARG)"
+    subject = f"Latente · Resumen {freq} · {local_end:%d/%m/%Y}"
     pieces = [f"Hola {sub.first_name},", "",
-              "Estas son las novedades verificadas según tu selección en Latente.",
-              f"Frecuencia: {freq}.", ""]
+              "Noticias y resultados verificados de tus deportes.",
+              f"Período: {range_label}", ""]
     sections = []
     any_content = False
+    news_total = score_total = 0
     for sport in sports:
-        news = prioritize(headlines.get(sport, []), sub.favorite_team, sub.country, 2 if len(sports)>7 else 3) if sub.send_news else []
-        scores = prioritize(results.get(sport, []), sub.favorite_team, sub.country, 3) if sub.send_results else []
+        source_news = [row for row in headlines.get(sport, [])
+                       if isinstance(row, dict) and row.get("title") and
+                       row.get("source_url") and _news_in_window(row, now, period)]
+        news = prioritize(source_news, sub.favorite_team, sub.country, news_limit) if sub.send_news else []
+        scores = prioritize(results.get(sport, []), sub.favorite_team, sub.country, score_limit) if sub.send_results else []
         if not news and not scores:
             continue
         any_content = True
+        news_total += len(news)
+        score_total += len(scores)
         label = SPORT_LABELS.get(sport, sport)
         pieces.extend([label.upper(), "-" * len(label)])
-        html_parts = [f'<h2 style="font-size:17px;color:#50caff">{escape(label)}</h2>']
+        html_parts = [
+            '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" '
+            'style="margin:22px 0 9px"><tr><td style="border-bottom:1px solid #28516c;'
+            'padding-bottom:10px">'
+            f'<strong style="color:#53cdff;font-size:19px">{escape(label)}</strong>'
+            '</td></tr></table>'
+        ]
         if news:
             pieces.append("NOTICIAS")
-            html_parts.append("<h3>Noticias</h3><ul>")
+            html_parts.append(
+                '<h3 style="color:#e5f2fb;font-size:13px;text-transform:uppercase;'
+                'letter-spacing:1px;margin:12px 0">Noticias</h3>'
+            )
             for item in news:
-                title, link, source = str(item["title"]), str(item["source_url"]), str(item["source"])
+                title, link, source = str(item["title"]), str(item["source_url"]), str(item.get("source") or "Fuente")
                 pieces.append(f"• {title} — {source}\n  {link}")
-                html_parts.append(
-                    f'<li><a href="{escape(link, quote=True)}">{escape(title)}</a>'
-                    f' <small>({escape(source)})</small></li>'
-                )
-            html_parts.append("</ul>")
+                html_parts.append(_news_card(item))
         if scores:
             pieces.append("RESULTADOS")
-            html_parts.append("<h3>Resultados</h3><ul>")
+            html_parts.append(
+                '<h3 style="color:#e5f2fb;font-size:13px;text-transform:uppercase;'
+                'letter-spacing:1px;margin:15px 0 5px">Resultados</h3>'
+            )
             for item in scores:
                 title, link = str(item["title"]), str(item["url"])
                 pieces.append(f"• {title}\n  {link}")
-                html_parts.append(f'<li>{escape(title)} · <a href="{escape(link, quote=True)}">Ver en Latente</a></li>')
-            html_parts.append("</ul>")
+                html_parts.append(_score_card(item))
         pieces.append("")
         sections.extend(html_parts)
     if not any_content:
-        # Skip this cycle instead of sending fabricated/empty news digests.
         return None
     optout = unsubscribe_url(getattr(sub, "id", 0), sub.email)
     pieces.extend([
@@ -287,22 +399,48 @@ def compose_digest(sub: SportsSubscriber, key: str, now: datetime, period: timed
     ])
     text_body = "\n".join(pieces)
     html_body = (
-        '<!doctype html><html lang="es"><meta charset="utf-8"><body '
-        'style="background:#0b1622;color:#ecf5fc;font-family:Arial,sans-serif;padding:20px">'
-        '<div style="max-width:620px;margin:auto"><img alt="Latente" width="220" '
-        'src="https://latente.ar/latente-logo-3d.png">'
-        f'<h1 style="font-size:23px">Resumen {escape(freq)}</h1>'
-        f'<p>Hola {escape(sub.first_name)}, estas son las novedades de tus deportes.</p>'
+        '<!doctype html><html lang="es"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1"></head>'
+        '<body style="margin:0;padding:0;background:#071321;color:#ecf4fb;'
+        'font-family:Arial,Helvetica,sans-serif">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" '
+        'style="background:#071321"><tr><td align="center" style="padding:18px 10px">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" '
+        'style="max-width:600px;width:100%;border-radius:18px;overflow:hidden;'
+        'background:#0d2135;border:1px solid #274256">'
+        '<tr><td style="padding:28px 22px 20px;text-align:center;'
+        'background:linear-gradient(145deg,#132c43,#081b2c)">'
+        '<a href="https://latente.ar/" style="text-decoration:none">'
+        '<img src="https://latente.ar/latente-logo-3d.png" alt="Latente" '
+        'width="225" style="display:block;width:225px;max-width:100%;height:auto;'
+        'border:0;margin:0 auto"></a>'
+        '<p style="color:#83b5d5;font-size:11px;letter-spacing:2px;'
+        'text-transform:uppercase;margin:20px 0 8px">NOTICIAS · RESULTADOS</p>'
+        f'<h1 style="font-size:26px;color:white;margin:0">Resumen {escape(freq)}</h1>'
+        f'<p style="font-size:13px;color:#a8c2d4;margin:12px 0 0">{escape(range_label)}</p>'
+        '</td></tr><tr><td style="padding:8px 18px 28px">'
+        f'<p style="color:#c5d8e7;font-size:15px;line-height:1.6;margin:20px 0 8px">'
+        f'Hola {escape(sub.first_name)}, este es tu resumen personalizado.</p>'
+        f'<p style="color:#93b2c7;font-size:12px;margin:0 0 14px">'
+        f'{news_total} noticias · {score_total} resultados seleccionados</p>'
         + "\n".join(sections)
-        + '<hr><p><a href="https://latente.ar/" style="color:#50caff">Ver Latente</a></p>'
-        + ('<small>Podés cancelar tu suscripción cuando quieras: '
+        + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
+          '<tr><td align="center" style="padding:24px 0">'
+          '<a href="https://latente.ar/" style="background:#137cb1;color:#fff;'
+          'font-size:14px;font-weight:bold;padding:13px 22px;border-radius:10px;'
+          'text-decoration:none;display:inline-block">Ver todos los deportes en Latente</a>'
+          '</td></tr></table>'
+        + '<p style="color:#8ca7ba;font-size:11px;line-height:1.6;margin:12px 0">'
+          'Solo publicamos información disponible y verificada al momento del envío.</p>'
+        + ('<p style="font-size:11px;color:#90a9ba">Podés cancelar tu suscripción: '
            '<a href="' + escape(optout, quote=True)
-           + '" style="color:#50caff">Dar de baja</a>.</small>'
-           if optout else '<small>Para solicitar la baja escribí a contacto@latente.ar.</small>')
-        + '</div></body></html>'
+           + '" style="color:#69cbf3">Dar de baja</a>.</p>'
+           if optout else '<p style="font-size:11px;color:#90a9ba">'
+              'Para solicitar la baja escribí a contacto@latente.ar.</p>')
+        + '</td></tr></table></td></tr></table></body></html>'
     )
     payload = {
-        "from": os.getenv("SUBSCRIPTION_RESEND_FROM") or "Latente <noticias@mbdevs.xyz>",
+        "from": os.getenv("SUBSCRIPTION_RESEND_FROM") or "Latente <contacto@latente.ar>",
         "to": [sub.email],
         "subject": subject,
         "html": html_body,
@@ -315,7 +453,6 @@ def compose_digest(sub: SportsSubscriber, key: str, now: datetime, period: timed
             "List-Id": "Latente Noticias y Resultados <boletin.latente.ar>",
         }
     return payload
-
 
 
 def send_manual_test_email() -> None:
