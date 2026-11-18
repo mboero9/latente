@@ -426,9 +426,10 @@ def fixtures(
 # Más vistos/relevantes editorialmente: el ID lo asigna API-Football.
 # El orden del feed se usa solo para recuperar candidatos; la selección final
 # considera clubes conocidos, estado y competición desde el frontend.
+FOCUS_NATIONAL_TEAM_LEAGUE_IDS = (1, 4, 5, 6, 9, 10, 29, 30, 31, 32, 33, 34)
 FOCUS_LEAGUE_ORDER = (
-    128,13,11,130,5,2,3,1,4,9,848,
-    39,140,135,78,61,71,253,262,94,88,16,179,144,203,
+    128,71,13,11,130,5,2,3,1,4,9,848,
+    39,140,135,78,61,253,262,94,88,16,179,144,203,
     239,265,268,242,281,250,129,131,132,133,134,72,45,
 )
 
@@ -471,10 +472,14 @@ def fixture_focus_candidates():
         Fixture.source == "api",
         or_(Fixture.home_id == 26, Fixture.away_id == 26),  # API-Football senior men's team
     )
+    # Asegurar que los partidos de selecciones entren en los lotes globales
+    # aunque el fixture del día tenga más de 160 encuentros en directo.
+    # El frontend conserva la clasificación editorial definitiva.
     priority = case(
-        (argentina_national_match, -2),
+        (argentina_national_match, -4),
+        (Fixture.league_id.in_(FOCUS_NATIONAL_TEAM_LEAGUE_IDS), -3),
+        (argentine_marquee, -2),
         (miami_match, -1),
-        (argentine_marquee, -1),
         *((Fixture.league_id == league_id, i)
           for i, league_id in enumerate(FOCUS_LEAGUE_ORDER)),
         else_=len(FOCUS_LEAGUE_ORDER),
