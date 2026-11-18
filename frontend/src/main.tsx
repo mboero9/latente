@@ -63,7 +63,7 @@ const SPORT_NAV_ORDER: string[] = [
   "nba", "f1", "nfl", "mlb", "nhl", "hockey", "rugby", "mma", "boxing",
   "wnba", "basketball", "tennis", "motogp", "golf", "badminton", "cricket",
 ];
-import { AdPlacement, BetssonResponsiveBanner } from "./ads";
+import { AdPlacement, BetssonResponsiveBanner, AdsterraSmartlinkCard } from "./ads";
 const WorldScorersPage = lazy(() => import("./world-scorers").then(m => ({ default: m.WorldScorersPage })));
 const WorldScorersSection = lazy(() => import("./world-scorers").then(m => ({ default: m.WorldScorersSection })));
 import { editorialLeagueRank, isTopFlightLeague, isFeaturedLeague, isDevelopmentLeague } from "./league-editorial";
@@ -1272,6 +1272,7 @@ function FixturesView({
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
           {league?.id !== 253 && spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}
           {!league && <Suspense fallback={null}><LatenteNews compact vertical /></Suspense>}
+          {!league && <AdsterraSmartlinkCard />}
           {league && <MiniTable league={league} />}
           {league && <Suspense fallback={null}><LatenteNews sport="futbol" compact vertical /></Suspense>}
           {!league && <AdPlacement placement="side" />}
