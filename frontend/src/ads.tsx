@@ -189,8 +189,9 @@ export function BetssonResponsiveBanner() {
   const [status, setStatus] = useState<BannerStatus>("loading");
 
   useEffect(() => {
-    const host = mountRef.current;
-    if (!host) return;
+    const currentHost = mountRef.current;
+    if (!currentHost) return;
+    const host: HTMLDivElement = currentHost;
     const mobileViewport = window.matchMedia("(max-width: 800px)");
     let disposeCurrent = () => {};
 
