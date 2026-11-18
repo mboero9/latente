@@ -40,15 +40,17 @@ test("Do not reserve permanent empty advertising cards",()=>{
  assert.match(html,/markup-present/);
 });
 
-test("Exactly one responsive banner position directly after En foco",()=>{
+test("Exactly one responsive Adsterra banner after Noticias, never underneath En foco",()=>{
  assert.match(main,/<AdsterraDisplayBanner viewport="mobile" \/>/);
  assert.match(main,/<AdsterraDisplayBanner viewport="desktop" \/>/);
  assert.equal((main.match(/<AdsterraDisplayBanner /g)||[]).length,2);
  const right=main.slice(main.indexOf('class={"right-column"'));
- assert.ok(right.indexOf('<Focus match={spotlight}')<right.indexOf('<AdsterraDisplayBanner viewport="desktop" />'));
- assert.ok(right.indexOf('<AdsterraDisplayBanner viewport="desktop" />')<right.indexOf('<LatenteNews compact vertical'));
+ assert.ok(right.indexOf('<Focus match={spotlight}') < right.indexOf('<HeardNotHurtPromo />'));
+ assert.ok(right.indexOf('<HeardNotHurtPromo />') < right.indexOf('<LatenteNews compact vertical'));
+ assert.ok(right.indexOf('<LatenteNews compact vertical') < right.indexOf('<AdsterraDisplayBanner viewport="desktop" />'));
+ assert.ok(right.indexOf('<LatenteNews compact vertical') < right.indexOf('<AdsterraDisplayBanner viewport="mobile" />'));
  assert.match(ads,/window\.matchMedia\("\(max-width: 800px\)"\)/);
- assert.match(css,/\.mobile-home-focus \.latente-display-ad--mobile/);
+ assert.match(css,/\.home-right-column > \.latente-display-ad--mobile/);
  assert.doesNotMatch(main,/AdsterraSmartlinkCard/);
 });
 
@@ -58,5 +60,5 @@ test("Adsterra banner has no visible Publicidad caption and no full-width rectan
  assert.match(css,/\.latente-display-ad \{[^}]*width: min\(100%, 300px\);/s);
  assert.match(css,/\.latente-display-ad \{[^}]*border: 0;/s);
  assert.match(css,/\.latente-display-ad \{[^}]*box-shadow: none;/s);
- assert.match(css,/\.mobile-home-focus \.latente-display-ad--mobile \{[^}]*max-width: 300px;/s);
+ assert.match(css,/\.home-right-column > \.latente-display-ad--mobile \{[^}]*max-width: 300px;/s);
 });
