@@ -49,7 +49,8 @@ def enrich_driver_rows(rows, openf1):
             record = matches[0]
             picture = permitted_photo(record.get("headshot_url"))
             if picture:
-                value["photo"] = picture
+                from .f1_driver_media_2026 import OFFICIAL_2026_PORTRAIT_OVERRIDES
+                value["photo"] = OFFICIAL_2026_PORTRAIT_OVERRIDES.get(surname, picture)
             colour = record.get("team_colour")
             if isinstance(colour, str) and re.fullmatch(r"[a-fA-F0-9]{6}", colour):
                 value["team_colour"] = "#" + colour
@@ -82,7 +83,9 @@ def current_driver_media(year):
         for row in live:
             key=norm(row.get("last_name"))
             if key in by_surname and permitted_photo(row.get("headshot_url")):
-                by_surname[key]=row
+                from .f1_driver_media_2026 import OFFICIAL_2026_PORTRAIT_OVERRIDES
+                if key not in OFFICIAL_2026_PORTRAIT_OVERRIDES:
+                    by_surname[key]=row
         return list(by_surname.values())
     return live
 
