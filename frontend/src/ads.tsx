@@ -133,29 +133,18 @@ export function AdPlacement({ placement }: { placement: AdPlacementName }) {
 }
 
 /**
- * Adsterra banner supplied by the site owner (approved 300×250 ad unit).
- * Run the third-party code only in a sandboxed srcDoc iframe so it cannot
- * execute in Latente's application context or navigate the top-level page.
- * Exactly one desktop/mobile instance loads at a time.
+ * The original owner-provided Adsterra code is loaded in an actual HTML page
+ * (public/ads/adsterra-300x250.html). Adsterra may use document.write and
+ * srcDoc + inherited CSP/sandbox can prevent its creative from appearing.
+ *
+ * A blocked provider or no-fill must not leave a permanent empty 300x250 card.
+ * The message only confirms markup was mounted, never billable impressions.
  */
-const ADSTERRA_BANNER_KEY = "029c531eb87ee44e4740cd8714177a0d";
-const ADSTERRA_BANNER_SCRIPT = "https://czernik.org/22/029c531eb87ee44e4740cd8714177a0d";
-function adsterraBannerDocument(): string {
-  // Railway's strict CSP propagates to srcDoc. Reuse its per-response script
-  // nonce so legitimate banner scripts can execute without relaxing page CSP.
-  const pageNonce=document.querySelector<HTMLScriptElement>("script[nonce]")?.nonce || "";
-  const nonceAttr=/^[a-fA-F0-9]{8,64}$/.test(pageNonce) ? ` nonce="${pageNonce}"` : "";
-  return `<!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<style>html,body{margin:0;padding:0;width:300px;height:250px;overflow:hidden;background:transparent}</style>
-</head><body>
-<script${nonceAttr}>window.atOptions={"key":"${ADSTERRA_BANNER_KEY}","format":"iframe","height":250,"width":300,"params":{}};<\/script>
-<script${nonceAttr} src="${ADSTERRA_BANNER_SCRIPT}"><\/script>
-</body></html>`;
-}
-
 export function AdsterraDisplayBanner({viewport}: {viewport:"mobile"|"desktop"}) {
+  const frame=useRef<HTMLIFrameElement>(null);
   const [visible,setVisible]=useState(false);
+  const [status,setStatus]=useState<"loading"|"markup"|"unavailable">("loading");
+
   useEffect(()=>{
     const query=window.matchMedia("(max-width: 800px)");
     const sync=()=>setVisible(viewport==="mobile" ? query.matches : !query.matches);
@@ -163,18 +152,45 @@ export function AdsterraDisplayBanner({viewport}: {viewport:"mobile"|"desktop"})
     query.addEventListener("change",sync);
     return ()=>query.removeEventListener("change",sync);
   },[viewport]);
+
+  useEffect(()=>{
+    if(!visible) {
+      setStatus("loading");
+      return;
+    }
+    let confirmed=false;
+    setStatus("loading");
+    const onMessage=(event:MessageEvent)=>{
+      if(event.source!==frame.current?.contentWindow) return;
+      if(event.data?.source!=="latente-adsterra-banner"||event.data?.status!=="markup-present") return;
+      confirmed=true;
+      setStatus("markup");
+    };
+    window.addEventListener("message",onMessage);
+    const timeout=window.setTimeout(()=>{
+      if(!confirmed) setStatus("unavailable");
+    },11000);
+    return ()=>{
+      window.removeEventListener("message",onMessage);
+      window.clearTimeout(timeout);
+    };
+  },[visible]);
+
+  if(!visible || status==="unavailable") return null;
   return (
     <aside class={`latente-display-ad latente-display-ad--${viewport}`} aria-label="Publicidad de Adsterra">
       <span class="latente-display-ad__label">Publicidad</span>
-      {visible&&<iframe
+      {status==="loading"&&<small class="latente-display-ad__loading">Cargando anuncio…</small>}
+      <iframe
+        ref={frame}
         title="Banner publicitario externo"
         class="latente-display-ad__frame"
         width="300" height="250"
-        loading="lazy"
+        loading="eager"
         sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
         referrerPolicy="strict-origin-when-cross-origin"
-        srcDoc={adsterraBannerDocument()}
-      />}
+        src="/ads/adsterra-300x250.html"
+      />
     </aside>
   );
 }
