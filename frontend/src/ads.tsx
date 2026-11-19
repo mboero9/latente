@@ -1,3 +1,4 @@
+import { SponsorBanners } from "./sponsor-banners";
 import { useEffect, useRef, useState } from "preact/hooks";
 
 /**
@@ -316,7 +317,7 @@ export function BetssonResponsiveBanner() {
   return (
     <aside
       class={"latente-ad latente-ad--betsson latente-ad--betsson-" + status}
-      aria-label={status === "fallback" ? "APPES, asesoramiento legal y contable asistido por inteligencia artificial" : "Publicidad oficial de Betsson para mayores de 18 años"}
+      aria-label={status === "fallback" ? "Publicidad de Hasan Dal Lago y APPES" : "Publicidad oficial de Betsson para mayores de 18 años"}
     >
       <div
         ref={mountRef}
@@ -325,22 +326,7 @@ export function BetssonResponsiveBanner() {
         aria-hidden={status === "fallback" ? "true" : undefined}
       />
       {status === "fallback" ? (
-        <a
-          class="latente-betsson-fallback appes-fallback-banner"
-          href="https://appes.lat/"
-          target="_blank"
-          rel="noopener noreferrer sponsored"
-          aria-label="APPES: asesoramiento profesional, legal y contable potenciado por IA. Abrir APPES."
-        >
-          <img
-            src="/images/appes-refined-872x121-v2.svg"
-            alt="APPES. Asesoramiento profesional, legal y contable potenciado por inteligencia artificial."
-            width="872"
-            height="121"
-            loading="eager"
-            decoding="async"
-          />
-        </a>
+        <SponsorBanners />
       ) : (
         <small class="latente-ad__betsson-note">Jugá responsablemente. Solo mayores de 18 años.</small>
       )}
