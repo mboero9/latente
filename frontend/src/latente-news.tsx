@@ -62,6 +62,54 @@ function NewsFilters({categories,category,onSelect}:{categories:string[];categor
    </nav>
  </div>;
 }
+// Country preference applies only within the currently selected sport.
+const countrySports:Record<string,string[]>={
+ AR:["futbol","rugby","hockey","nba","f1","tenis","basketball"],
+ BR:["futbol","volleyball","f1","mma","nba","basketball"],
+ US:["nba","nfl","nhl","mlb","wnba","futbol","basketball"],
+ CA:["nhl","nba","mlb","futbol","tenis"],
+ IN:["cricket","badminton","hockey","futbol","tenis"],
+ GB:["futbol","rugby","cricket","f1","tenis"],
+ AU:["afl","cricket","rugby","tenis","f1"],
+ ES:["futbol","basketball","tenis","f1","motogp"],
+ MX:["futbol","boxing","f1","nba","mlb"],
+ FR:["futbol","rugby","tenis","f1","basketball"],
+ DE:["futbol","f1","handball","basketball","tenis"],
+ JP:["mlb","futbol","f1","tenis","basketball"]
+};
+const countryNames:Record<string,string>={AR:"Argentina",BR:"Brasil",US:"Estados Unidos",CA:"Canadá",IN:"India",GB:"Reino Unido",AU:"Australia",ES:"España",MX:"México",FR:"Francia",DE:"Alemania",JP:"Japón"};
+const localTopics:Record<string,Record<string,RegExp>>={
+ AR:{
+  futbol:/\b(boca|river|racing|independiente|san lorenzo|huracan|estudiantes|liga profesional|primera nacional|copa argentina|torneo clausura|seleccion argentina|argentino?s?)\b/i,
+  rugby:/\b(los pumas|pumas|jaguares|urba|argentino?s?)\b/i,
+  hockey:/\b(las leonas|los leones|leonas|leones|argentino?s?)\b/i,
+  f1:/\b(colapinto|argentino?s?)\b/i
+ },
+ BR:{futbol:/\b(brasil|brasileirao|brasileir[ao]|flamengo|palmeiras|corinthians|santos|botafogo|fluminense|gremio|cruzeiro|sao paulo|vasco|bahia|atletico mineiro)\b/i},
+ US:{futbol:/\b(mls|inter miami|la galaxy|usmnt|united states)\b/i},
+ IN:{cricket:/\b(india|indian|ipl|bcci|kohli|rohit|mumbai|chennai|kolkata|delhi)\b/i}
+};
+const normalizeTopic=(value:string)=>(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const countrySportRank=(sport:string,country:string)=>{
+ const idx=(countrySports[country]||["futbol","nba","f1","rugby","tenis","cricket"]).indexOf(sport);
+ return idx<0?100:idx;
+};
+const localStoryScore=(article:Article,country:string)=>{
+ const topic=localTopics[country]?.[article.sport];
+ if(topic?.test(normalizeTopic(article.title+" "+(article.summary||""))))return 2;
+ if(country==="AR"&&article.source==="Olé")return 1;
+ if(country==="BR"&&article.source==="ge.globo")return 1;
+ return 0;
+};
+const browserCountry=()=>{
+ if(typeof navigator==="undefined")return "ZZ";
+ for(const language of navigator.languages||[navigator.language]){
+  const region=language.match(/^[a-z]{2,3}[-_]([a-z]{2})\b/i)?.[1];
+  if(region)return region.toUpperCase();
+ }
+ return "ZZ";
+};
+
 const labelDate=(s?:string)=>{if(!s)return "Sin fecha";const d=new Date(s);return isNaN(d.getTime())?s:d.toLocaleDateString("es-AR",{timeZone:"America/Argentina/Buenos_Aires",day:"2-digit",month:"short",year:"numeric"});};
 // Reject expired static editions AND API headlines, even if a refresh fails.
 // Date-only editorial entries are interpreted as midnight in Argentina.
@@ -103,6 +151,17 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
  const [freshLoading,setFreshLoading]=useState(true);
  const [loading,setLoading]=useState(true);
  const [category,setCategory]=useState("all");
+ const [visitorCountry,setVisitorCountry]=useState(browserCountry);
+ useEffect(()=>{
+   const controller=new AbortController();
+   void fetch("/api/visitor/country",{signal:controller.signal,cache:"no-store"})
+     .then(r=>r.ok?r.json():null)
+     .then(payload=>{
+       const code=payload?.data?.country;
+       if(typeof code==="string"&&/^[A-Z]{2}$/.test(code))setVisitorCountry(code);
+     }).catch(()=>{/* Browser locale is a privacy-safe fallback. */});
+   return()=>controller.abort();
+ },[]);
  const [more,setMore]=useState(false);
  useEffect(()=>{
    let alive=true;const controller=new AbortController();
@@ -125,7 +184,8 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
    const get=async()=>{
      if(document.hidden)return;
      try{
-       const response=await fetch("/api/news/activity/"+encodeURIComponent(scope),{
+       const response=await fetch("/api/news/activity/"+encodeURIComponent(scope)+
+         "?country="+encodeURIComponent(visitorCountry),{
          cache:"no-store",signal:controller.signal});
        if(!response.ok)throw new Error("Actualidad temporalmente no disponible");
        const payload=await response.json() as {items?:Article[]};
@@ -136,38 +196,39 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
    void get();
    const timer=window.setInterval(()=>void get(),30*60*1000);
    return()=>{alive=false;controller.abort();window.clearInterval(timer);};
- },[scope]);
+ },[scope,visitorCountry]);
 
  const pool=[...fresh,...(data?.items||[])].concat(scope==="hockey"?hockeyArchive:[])
    .filter(a=>a.kind==="noticias"&&a.verified===true&&a.title&&a.source&&isDirectArticle(a.source_url)&&isRecentArticle(a));
  const ordered=[...new Map(pool.map(a=>[a.source_url,a])).values()]
-   .sort((a,b)=>(b.published_at||b.date||"").localeCompare(a.published_at||a.date||"")||
+   .sort((a,b)=>
+      (scope==="all"&&category==="all"
+        ?countrySportRank(a.sport,visitorCountry)-countrySportRank(b.sport,visitorCountry):0)||
+      localStoryScore(b,visitorCountry)-localStoryScore(a,visitorCountry)||
+      (b.published_at||b.date||"").localeCompare(a.published_at||a.date||"")||
       Number(Boolean(b.photo_verified||b.thumb_image))-
       Number(Boolean(a.photo_verified||a.thumb_image)));
  const categoryItems=scope==="all"&&category!=="all"?ordered.filter(a=>matchSport(a,category)):ordered;
  const exact=scope==="all"?categoryItems:categoryItems.filter(a=>matchSport(a,scope));
- // Never label unrelated headlines as sport-specific. If this edition lacks
- // coverage, show other sports under an explicit editorial label.
- const related=scope!=="all"&&exact.length===0?ordered.slice(0,4):[];
- const fallback=related.length>0;
+ // An activity rail must NEVER use fallback stories from another sport.
  const spread=scope==="all"&&category==="all"
    ?[...new Map(exact.map(a=>[a.sport,a])).values(),...exact].filter((a,i,all)=>all.findIndex(x=>x.source_url===a.source_url)===i)
    :exact;
  const count=vertical?3:compact?6:3;
- const cards=spread.length?spread:related;
+ const cards=spread;
  const visible=more?cards:cards.slice(0,count);
  const categories=[...new Set(ordered.map(x=>x.sport))];
  const staticRecent=Boolean(data?.items?.some(a=>a.kind==="noticias"&&a.verified===true&&isRecentArticle(a)));
  return <section class={"latente-news panel"+(compact?" latente-news-home":"")+(vertical?" latente-news--vertical":"")} aria-label={"Noticias Latente "+(names[scope]||"deportivas")}>
    <header class="latente-news-header"><div class="latente-news-title">
      <div class="latente-news-brand"><span class="latente-logo latente-news-logo"><img src="/images/brand/latente-logo-420.webp" width="111" height="37" loading="lazy" decoding="async" alt="Latente" /></span><span class="latente-news-wordmark" role="img" aria-label="Noticias"><span>noti</span><span>cias</span><b>.</b></span></div>
-     <div class="latente-news-heading-row"><div><span class="eyebrow">ACTUALIDAD DEPORTIVA</span>
+     <div class="latente-news-heading-row"><div><span class="eyebrow">ACTUALIDAD DEPORTIVA{countryNames[visitorCountry]?" · "+countryNames[visitorCountry]:""}</span>
      <h2>{scope==="all"?"Resumen general":names[scope]||scope}</h2></div>
      <a href="/social/hora/">Ver todas <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12 12 4M4 4h8v8"/></svg></span></a></div>
      </div></header>
    {scope==="all"&&categories.length>1&&<NewsFilters categories={categories} category={category} onSelect={id=>{setCategory(id);setMore(false);}}/>}
    {staticRecent&&data?.date_arg&&<small class="latente-news-edition">Edición: {labelDate(data.date_arg)} · Noticias de las últimas 36 horas</small>}
-   {fallback&&<p class="latente-news-fallback-label">Aún sin titulares de {names[scope]||scope} en esta edición. Otras noticias deportivas:</p>}
+
    {scope!=="all"&&<p class="latente-news-coverage-note" role="status">
      {Math.min(exact.filter(a=>a.photo_verified||Boolean(a.thumb_image)).length,3)} de 3 noticias con foto comprobada
      {freshLoading?" · consultando medios…":""}
