@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 import xml.etree.ElementTree as ET
 
 import httpx
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 
 from .news_photos import _article_url, _make_thumb
 
@@ -29,9 +29,10 @@ router = APIRouter()
 ARG_TZ = ZoneInfo("America/Argentina/Buenos_Aires")
 # Verified active section feeds, not fabricated feeds for unavailable sports.
 OLE = ("https://www.ole.com.ar/rss/ultimas-noticias/", "Olé", True)
+GE_BR = ("https://pox.globo.com/rss/ge/", "ge.globo", True)
 ATHLETIC = ("https://www.nytimes.com/athletic/rss/news/", "The Athletic", True)
 SOURCE_RSS: dict[str, tuple[tuple[str, str, bool], ...]] = {
-    "futbol": (OLE,
+    "futbol": (OLE, GE_BR,
         ("https://feeds.bbci.co.uk/sport/football/rss.xml", "BBC Sport", False),
         ("https://www.skysports.com/rss/11095", "Sky Sports", False)),
     "nba": (OLE, ("https://www.espn.com/espn/rss/nba/news", "ESPN", False), ATHLETIC),
@@ -75,7 +76,7 @@ SOURCE_RSS: dict[str, tuple[tuple[str, str, bool], ...]] = {
 # General RSS feeds must explicitly match the sport. Dedicated section feeds
 # already identify their own sport and do not need keyword guesses.
 SPORT_WORDS: dict[str, re.Pattern[str]] = {
-    "futbol": re.compile(r"\b(fútbol|futbol|football|soccer|boca|river|selección argentina|libertadores|sudamericana|premier league|champions league|liga argentina|clausura|messi)\b", re.I),
+    "futbol": re.compile(r"\b(fútbol|futbol|futebol|brasileirão|brasileirao|football|soccer|boca|river|racing|flamengo|palmeiras|corinthians|santos|botafogo|fluminense|grêmio|gremio|cruzeiro|são paulo|selección argentina|libertadores|sudamericana|premier league|champions league|liga argentina|clausura|messi)\b", re.I),
     "nba": re.compile(r"\b(nba|celtics|lakers|knicks|warriors|cavaliers|bulls|basketball)\b", re.I),
     "rugby": re.compile(r"\b(rugby|pumas|all blacks|six nations|wallabies)\b", re.I),
     "tenis": re.compile(r"\b(tenis|tennis|atp|wta|alcaraz|sinner|zverev)\b", re.I),
@@ -97,6 +98,83 @@ SPORT_WORDS: dict[str, re.Pattern[str]] = {
     "poker": re.compile(r"\b(póker|poker|wsop|triton)\b", re.I),
     "afl": re.compile(r"\b(australian football|australian rules|afl)\b", re.I),
 }
+
+# Country-level editorial relevance. No IP address or location is stored.
+# A sport panel never borrows headlines from another discipline.
+COUNTRY_SPORTS: dict[str, tuple[str, ...]] = {
+    "AR": ("futbol", "rugby", "hockey", "nba", "f1", "tenis", "basketball"),
+    "BR": ("futbol", "volleyball", "f1", "mma", "nba", "basketball"),
+    "US": ("nba", "nfl", "nhl", "mlb", "wnba", "futbol", "basketball"),
+    "CA": ("nhl", "nba", "mlb", "futbol", "tenis"),
+    "IN": ("cricket", "badminton", "hockey", "futbol", "tenis"),
+    "GB": ("futbol", "rugby", "cricket", "f1", "tenis"),
+    "AU": ("afl", "cricket", "rugby", "tenis", "f1"),
+    "ES": ("futbol", "basketball", "tenis", "f1", "motogp"),
+    "MX": ("futbol", "boxing", "f1", "nba", "mlb"),
+    "FR": ("futbol", "rugby", "tenis", "f1", "basketball"),
+    "DE": ("futbol", "f1", "handball", "basketball", "tenis"),
+    "JP": ("mlb", "futbol", "f1", "tenis", "basketball"),
+}
+# Keys are actual news categories rather than inferred geography.
+COUNTRY_TOPICS: dict[str, dict[str, re.Pattern[str]]] = {
+    "AR": {
+        "futbol": re.compile(r"\b(boca|river|racing|independiente|san lorenzo|huracán|huracan|estudiantes|liga profesional|primera nacional|copa argentina|torneo clausura|selección argentina|argentin[ao])\b", re.I),
+        "rugby": re.compile(r"\b(los pumas|pumas|jaguares|urba|argentin[ao])\b", re.I),
+        "hockey": re.compile(r"\b(las leonas|los leones|leonas|leones|argentin[ao])\b", re.I),
+        "f1": re.compile(r"\b(colapinto|argentin[ao])\b", re.I),
+        "nba": re.compile(r"\b(argentin[ao]|campazzo|deck)\b", re.I),
+    },
+    "BR": {
+        "futbol": re.compile(r"\b(brasil|brasileir[aoã]|flamengo|palmeiras|corinthians|santos|botafogo|fluminense|grêmio|gremio|cruzeiro|são paulo|vasco|bahia|atletico mineiro|atlético-mg|seleção brasileira)\b", re.I),
+        "volleyball": re.compile(r"\b(brasil|brasileir[aoã]|superliga)\b", re.I),
+        "f1": re.compile(r"\b(brasil|brasileir[aoã]|bortoleto)\b", re.I),
+    },
+    "US": {
+        "nba": re.compile(r"\b(nba|lakers|celtics|warriors|knicks|bulls)\b", re.I),
+        "nfl": re.compile(r"\b(nfl|super bowl|chiefs|patriots|eagles)\b", re.I),
+        "nhl": re.compile(r"\b(nhl|rangers|bruins|penguins|red wings)\b", re.I),
+        "futbol": re.compile(r"\b(mls|inter miami|la galaxy|usmnt|united states)\b", re.I),
+    },
+    "IN": {
+        "cricket": re.compile(r"\b(india|indian|ipl|bcci|kohli|rohit|mumbai|chennai|kolkata|delhi)\b", re.I),
+        "hockey": re.compile(r"\b(india|indian)\b", re.I),
+        "badminton": re.compile(r"\b(india|indian|sindhu|sen)\b", re.I),
+    },
+}
+DEFAULT_SPORTS = ("futbol", "nba", "f1", "rugby", "tenis", "cricket")
+
+
+def _country_code(request: Request, requested: str | None = None) -> str:
+    # Prefer the edge's country over the language, which can differ from
+    # where a visitor is actually browsing. Explicit country is only a
+    # fallback for a deployment not behind Cloudflare.
+    edge = (request.headers.get("cf-ipcountry") or "").upper()
+    if len(edge) == 2 and edge.isalpha() and edge not in {"XX", "T1"}:
+        return edge
+    explicit = (requested or "").strip().upper()
+    if len(explicit) == 2 and explicit.isalpha() and explicit not in {"XX", "T1"}:
+        return explicit
+    locale = re.match(r"^[a-zA-Z]{2,3}[-_]([a-zA-Z]{2})\b",
+                      request.headers.get("accept-language", ""))
+    return locale.group(1).upper() if locale else "ZZ"
+
+
+def _story_relevance(article: dict, country: str) -> int:
+    keywords = COUNTRY_TOPICS.get(country, {}).get(article["sport"])
+    if keywords and keywords.search(article["title"] + " " + article.get("summary", "")):
+        return 2
+    if country == "BR" and article.get("source") == "ge.globo":
+        return 1
+    if country == "AR" and article.get("source") == "Olé":
+        return 1
+    return 0
+
+
+def _sport_order(country: str) -> tuple[str, ...]:
+    proposed = COUNTRY_SPORTS.get(country, DEFAULT_SPORTS)
+    # Exclude unavailable categories; don't fetch unrelated sport headlines.
+    return tuple(s for s in proposed if s in SOURCE_RSS)
+
 
 def _short_text(markup: str, limit: int = 210) -> str:
     raw = re.sub(r"<[^>]+>", " ", html.unescape(markup or ""))
@@ -160,7 +238,7 @@ def _read_feed(sport: str, source: tuple[str, str, bool], lookback_hours: int = 
     except (httpx.HTTPError, ET.ParseError, UnicodeError, ValueError):
         return []
 
-def _sport_news(sport: str, limit: int, lookback_hours: int = 36) -> list[dict]:
+def _sport_news(sport: str, limit: int, lookback_hours: int = 36, country: str = "ZZ") -> list[dict]:
     feeds = SOURCE_RSS.get(sport, ())
     if not feeds:
         return []
@@ -169,11 +247,11 @@ def _sport_news(sport: str, limit: int, lookback_hours: int = 36) -> list[dict]:
         for rows in pool.map(lambda source: _read_feed(sport, source, lookback_hours), feeds):
             for row in rows:
                 candidates.setdefault(row["source_url"], row)
-    # Prefer the freshest headline, using language only to break ties.
-    # Prioritizing Spanish first could hide today's stories behind old items.
+    # Local topics rank ahead of international headlines *within this sport*.
+    # Never compensate for missing local news with another discipline.
     ranked = sorted(candidates.values(), key=lambda x: (
+        -_story_relevance(x, country),
         -datetime.fromisoformat(x["published_at"]).timestamp(),
-        0 if x["language"] == "es" else 1,
     ))
     # Limit upstream photo downloads per visit. Photos must resolve to the
     # actual publisher article, and _make_thumb enforces media host allowlists.
@@ -192,25 +270,27 @@ def _sport_news(sport: str, limit: int, lookback_hours: int = 36) -> list[dict]:
         article["photo_credit"] = article["source"]
     return selected[:limit]
 
-@lru_cache(maxsize=100)
-def _activity_snapshot(scope: str, bucket: int) -> dict:
+@lru_cache(maxsize=180)
+def _activity_snapshot(scope: str, bucket: int, country: str = "ZZ") -> dict:
     if scope == "all":
-        selected = ("futbol", "nba", "f1", "rugby")
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            batches = list(pool.map(lambda s: _sport_news(s, 2), selected))
-        stories = [x for batch in batches for x in batch]
-        stories = sorted(stories, key=lambda x:x["published_at"], reverse=True)[:8]
-        return {"items":stories,"scope":"all","target":8,
+        selected = _sport_order(country)[:6]
+        with ThreadPoolExecutor(max_workers=min(len(selected), 6)) as pool:
+            batches = list(pool.map(lambda s: _sport_news(s, 2, country=country), selected))
+        # One story per preferred sport first, then the remaining local stories.
+        # This avoids a busy league suppressing a country's other sports.
+        featured = [batch[0] for batch in batches if batch]
+        secondary = [row for batch in batches for row in batch[1:]]
+        stories = (featured + secondary)[:10]
+        return {"items":stories,"scope":"all","country":country,"target":10,
                 "available":len(stories),"updated_at":datetime.now(timezone.utc).isoformat()}
-    stories = _sport_news(scope, 3)
-    return {"items":stories,"scope":scope,"target":3,
+    stories = _sport_news(scope, 3, country=country)
+    return {"items":stories,"scope":scope,"country":country,"target":3,
             "available":len(stories),"updated_at":datetime.now(timezone.utc).isoformat()}
 
 @router.get("/api/news/activity/{sport}")
-def current_photo_news(sport: str):
+def current_photo_news(sport: str, request: Request, country: str | None = None):
     if sport not in SOURCE_RSS and sport != "all":
         raise HTTPException(404, "Disciplina desconocida")
-    # Half-hour cache for network efficiency; stale headlines are rejected
-    # at feed ingestion, regardless of any older static editorial edition.
-    result = _activity_snapshot(sport, int(time.time() // 1800))
-    return result
+    # Half-hour country-scoped cache: no IP is retained in its keys.
+    code = _country_code(request, country)
+    return _activity_snapshot(sport, int(time.time() // 1800), code)
