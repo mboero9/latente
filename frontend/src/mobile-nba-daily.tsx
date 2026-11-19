@@ -1,4 +1,5 @@
 import { useEffect, useState } from "preact/hooks";
+import type { ComponentChildren } from "preact";
 import { useApi } from "./api";
 import { IdentityImage } from "./identity-image";
 import { TeamMark } from "./team-mark";
@@ -9,8 +10,8 @@ const MOBILE = "(max-width: 700px)";
 const shortName = (name: string) => name.split(" ").slice(-1)[0];
 const periodName = (period: number) => period > 4 ? `PR${period - 4}` : `C${period}`;
 
-function DailyCard() {
-  const { result, loading, error, retry } = useApi<{ games?: DailyNBAGame[] }>("/api/scoreboard/nba", 30000);
+function DailyCard({fallback}: {fallback: ComponentChildren}) {
+  const { result, error, retry } = useApi<{ games?: DailyNBAGame[] }>("/api/scoreboard/nba", 30000);
   const game = selectDailyNBA(result?.data.games || []);
   const live = game && nbaIsLive(game);
   const finished = game && (game.completed || game.state === "post");
@@ -27,6 +28,9 @@ function DailyCard() {
     const scorer = game.nba?.[side].scorer;
     return scorer ? [{ ...scorer, side, team: game[side] }] : [];
   }) : [];
+  // Keep this component mounted while showing the agenda so polling can
+  // automatically bring NBA back when the next day's games are published.
+  if (!game) return <>{fallback}</>;
   return <section class={`mobile-nba-daily${live ? " mobile-nba-daily--live" : ""}`} aria-label="Partido del día de NBA" data-no-translate>
     <header class="mobile-nba-heading">
       <a class="mobile-nba-logo" href="#/sport/nba" aria-label="Ir a la sección NBA">
@@ -35,7 +39,7 @@ function DailyCard() {
       <h2>Partido del día <span>NBA</span></h2>
       <span class="mobile-nba-status">{live && <i aria-label="En vivo"/>}{status}</span>
     </header>
-    {game ? <>
+    <>
       <div class="mobile-nba-teams">
         <div class="mobile-nba-team"><TeamMark name={game.home} logo={game.home_logo} sport="nba"/><strong>{game.home}</strong></div>
         <strong class="mobile-nba-score" aria-label={`${game.home_score ?? "sin marcador"} a ${game.away_score ?? "sin marcador"}`}>
@@ -58,11 +62,11 @@ function DailyCard() {
       </div>
       <a class="mobile-nba-details" href={/^[0-9]{5,20}$/.test(game.id) ? `#/sport/nba/game-${game.id}` : "#/sport/nba"}>Ver estadísticas del partido</a>
       {error && <p class="mobile-nba-pending" role="status">Actualización pendiente. <button type="button" onClick={retry}>Reintentar</button></p>}
-    </> : <p class="mobile-nba-empty" role="status">{loading ? "Cargando partido…" : error ? <>{error} <button type="button" onClick={retry}>Reintentar</button></> : <>No hay partidos de hoy publicados. <a href="#/sport/nba">Ver NBA</a></>}</p>}
+    </>
   </section>;
 }
 
-export function MobileNBADaily() {
+export function MobileNBADaily({fallback}: {fallback: ComponentChildren}) {
   const [mobile, setMobile] = useState(() => window.matchMedia(MOBILE).matches);
   useEffect(() => {
     const media = window.matchMedia(MOBILE);
@@ -71,5 +75,5 @@ export function MobileNBADaily() {
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
-  return mobile ? <DailyCard/> : null;
+  return mobile ? <DailyCard fallback={fallback}/> : <>{fallback}</>;
 }

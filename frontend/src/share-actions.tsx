@@ -53,15 +53,19 @@ export function ShareActions({title, path, kind = "pagina", language = currentLa
   </div>;
 }
 
-export function OrganicDiscovery({language}: {language: Language}) {
+function AgendaDiscovery({language}: {language: Language}) {
   const t = copy[language];
   const path = `/partidos-hoy/${language === "es" ? "" : `?lang=${language}`}`;
-  return <><MobileNBADaily/><section class="organic-discovery" aria-label={t.agenda} data-no-translate>
+  return <section class="organic-discovery" aria-label={t.agenda} data-no-translate>
     <div>
       <a class="organic-agenda-title" href={path}>{t.agenda} ↗</a>
       <p>{t.detail}</p>
       <p><a href="/analisis/leer-tabla-posiciones.html" hreflang="es">{t.analysis} ↗</a></p>
     </div>
     <ShareActions title={t.agenda + " · Latente"} path={path} kind="agenda" language={language} showWhatsApp={false}/>
-  </section></>;
+  </section>;
+}
+
+export function OrganicDiscovery({language}: {language: Language}) {
+  return <MobileNBADaily fallback={<AgendaDiscovery language={language}/>}/>;
 }
