@@ -16,3 +16,14 @@ test('chooses nearest tipoff, otherwise latest final', () => {
 test('does not invent a game on an empty day or select invalid/canceled games', () => {
   assert.equal(selectDailyNBA([game('bad','invalid'),game('tomorrow','2026-11-20T00:00Z'),{...game('canceled','2026-11-19T01:00Z'),status_detail:'Canceled'}],now),undefined);
 });
+test('features New Orleans versus Detroit today even while another game is live', () => {
+  const featured = {...game('401910013','2026-11-19T01:00Z'),home:'New Orleans Pelicans',away:'Detroit Pistons'};
+  const other = game('live','2026-11-19T00:00Z','in');
+  assert.equal(selectDailyNBA([other,featured],now).id,featured.id);
+  assert.equal(selectDailyNBA([other,{...featured,state:'post',completed:true}],now).id,featured.id);
+});
+test('editorial pick expires the next Argentine day and does not hide the fallback if missing', () => {
+  const next = new Date('2026-11-20T00:00Z');
+  assert.equal(selectDailyNBA([game('401910013','2026-11-20T01:00Z'),game('live','2026-11-20T00:00Z','in')],next).id,'live');
+  assert.equal(selectDailyNBA([game('live','2026-11-19T00:00Z','in')],now).id,'live');
+});
