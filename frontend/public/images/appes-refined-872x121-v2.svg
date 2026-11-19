@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872" height="121" viewBox="0 0 872 121" role="img" aria-labelledby="title desc">
+<title id="title">APPES · Asesoramiento profesional potenciado por IA</title>
+<desc id="desc">Asesoramiento legal y contable. Análisis, automatización y trazabilidad. Conocé APPES.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#100e20"/><stop offset="1" stop-color="#1c1428"/></linearGradient>
+  <radialGradient id="glow" cx="85%" cy="50%" r="65%"><stop stop-color="#d99273" stop-opacity=".12"/><stop offset="1" stop-color="#d99273" stop-opacity="0"/></radialGradient>
+  <linearGradient id="peach" x2=".8" y2="1"><stop stop-color="#ffd3b2"/><stop offset="1" stop-color="#edaa84"/></linearGradient>
+  <linearGradient id="line"><stop stop-color="#ffd5b7"/><stop offset="1" stop-color="#b97b66"/></linearGradient>
+  <clipPath id="copy-window"><rect x="201" y="12" width="390" height="97"/></clipPath>
+</defs>
+<style>
+text{font-family:'Segoe UI',Arial,sans-serif}
+.eyebrow{fill:#dcae96;font-size:9px;letter-spacing:1.65px;font-weight:600}
+.heading{fill:#fff8f3;font-size:25px;font-weight:650;letter-spacing:-.65px}
+.accent{fill:#efbb9b;font-family:Georgia,serif;font-size:20px;font-style:italic}
+.detail{fill:#c6becd;font-size:11.5px;font-weight:400}
+/* Each message rests for twelve seconds, then gently slides and fades.
+   The incoming/outgoing opacity sums to one, including the loop boundary. */
+.phase{opacity:0;animation-duration:42s;animation-timing-function:cubic-bezier(.4,0,.2,1);animation-iteration-count:infinite}
+#phase1{opacity:1;animation-name:first}
+#phase2{animation-name:second}
+#phase3{animation-name:third}
+@keyframes first{0%,28.571%{opacity:1;transform:translateY(0)}33.333%{opacity:0;transform:translateY(-5px)}33.334%,95.238%{opacity:0;transform:translateY(5px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes second{0%,28.571%{opacity:0;transform:translateY(5px)}33.333%,61.905%{opacity:1;transform:translateY(0)}66.667%{opacity:0;transform:translateY(-5px)}100%{opacity:0;transform:translateY(-5px)}}
+@keyframes third{0%,61.905%{opacity:0;transform:translateY(5px)}66.667%,95.238%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.phase{animation:none!important}#phase1{opacity:1}#phase2,#phase3{opacity:0}}
+</style>
+<rect width="872" height="121" rx="13" fill="url(#bg)"/>
+<rect width="872" height="121" rx="13" fill="url(#glow)"/>
+<rect x=".5" y=".5" width="871" height="120" rx="12.5" fill="none" stroke="#e1b197" stroke-opacity=".24"/>
+<!-- Crisp brand typography and a quiet divider, with room around the mark. -->
+<text x="22" y="61" fill="#fff6eb" stroke="#e9a373" stroke-width="2.2" paint-order="stroke" font-size="38" font-weight="850" letter-spacing="-2">appes</text>
+<path d="M132 30c-2-10 6-16 15-13 9 2 17 11 10 17 7 9 2 24 13 33 8 6 11-3 6-8" fill="none" stroke="url(#line)" stroke-width="2.2" stroke-linecap="round"/>
+<text x="24" y="84" fill="#d6aa90" font-size="8.6" font-weight="600" letter-spacing="1.05">LEGAL · CONTABLE · IA</text>
+<path d="M184 26v69" stroke="#e3ba9e" stroke-opacity=".24"/>
+<g clip-path="url(#copy-window)">
+  <g id="phase1" class="phase"><text class="eyebrow" x="205" y="27">SOLUCIONES PARA PROFESIONALES</text><text class="heading" x="205" y="55">Asesoramiento profesional</text><text class="accent" x="205" y="80">potenciado por IA</text><text class="detail" x="205" y="100">Análisis, automatización y trazabilidad.</text></g>
+  <g id="phase2" class="phase"><text class="eyebrow" x="205" y="27">DERECHO + INTELIGENCIA ARTIFICIAL</text><text class="heading" x="205" y="55">Asesoramiento legal</text><text class="accent" x="205" y="80">asistido por IA</text><text class="detail" x="205" y="100">Contratos, expedientes y búsqueda jurídica.</text></g>
+  <g id="phase3" class="phase"><text class="eyebrow" x="205" y="27">CONTABILIDAD + AUTOMATIZACIÓN</text><text class="heading" x="205" y="55">Asesoramiento contable</text><text class="accent" x="205" y="80">con más contexto</text><text class="detail" x="205" y="100">Conciliaciones, documentación y control.</text></g>
+</g>
+<!-- Self-contained vector illustration: no embedded raster or external image. -->
+<g fill="none" stroke="url(#line)" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="651" cy="60" r="42" stroke-opacity=".12"/>
+  <circle cx="651" cy="60" r="35" stroke-opacity=".18"/>
+  <path d="M651 38v42m-12 3h24m-8-42 24 6m-52 0 24-6m-17 7-9 17h18zm34 0-9 17h18z" stroke-width="1.6"/>
+  <path d="M626 65q8 9 16 0m18 0q8 9 16 0" stroke-width="1.6"/>
+  <circle cx="651" cy="36" r="2.7" fill="#e9b797" stroke="none"/>
+</g>
+<text x="782" y="40" text-anchor="middle" fill="#d6c8d2" font-size="10" letter-spacing=".6">Tu próxima solución</text>
+<rect x="716" y="51" width="134" height="34" rx="17" fill="url(#peach)"/>
+<text x="783" y="72.5" text-anchor="middle" fill="#281b29" font-size="12" font-weight="650">Conocé APPES</text>
+<text x="783" y="101" text-anchor="middle" fill="#b6a3b2" font-size="9.5" letter-spacing="1">appes.lat</text>
+</svg>

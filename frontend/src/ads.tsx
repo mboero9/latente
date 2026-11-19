@@ -333,7 +333,7 @@ export function BetssonResponsiveBanner() {
           aria-label="APPES: asesoramiento profesional, legal y contable potenciado por IA. Abrir APPES."
         >
           <img
-            src="/images/appes-animated-fallback-872x121.svg?v=20261119-smooth"
+            src="/images/appes-refined-872x121-v2.svg"
             alt="APPES. Asesoramiento profesional, legal y contable potenciado por inteligencia artificial."
             width="872"
             height="121"
