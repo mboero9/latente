@@ -5983,7 +5983,7 @@ footer .footer-developer { order: 5; }
 }
 @layer responsive {
   /* Reuse the desktop rail card on small screens: the rail follows the
-     scoreboard and this single promo stays immediately before Noticias. */
+     scoreboard and this single promo follows the Noticias block. */
   @media (max-width: 800px) {
     .home-content-columns .home-right-column > .hnh-promo {
       display: flex;
