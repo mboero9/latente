@@ -316,7 +316,7 @@ export function BetssonResponsiveBanner() {
   return (
     <aside
       class={"latente-ad latente-ad--betsson latente-ad--betsson-" + status}
-      aria-label={status === "fallback" ? "Guía deportiva de Latente" : "Publicidad oficial de Betsson para mayores de 18 años"}
+      aria-label={status === "fallback" ? "APPES, asesoramiento legal y contable asistido por inteligencia artificial" : "Publicidad oficial de Betsson para mayores de 18 años"}
     >
       <div
         ref={mountRef}
@@ -325,13 +325,21 @@ export function BetssonResponsiveBanner() {
         aria-hidden={status === "fallback" ? "true" : undefined}
       />
       {status === "fallback" ? (
-        <a class="latente-betsson-fallback" href="#/tv" aria-label="Dónde ver deportes en vivo en Latente">
-          <span class="latente-betsson-fallback__icon" aria-hidden="true">📺</span>
-          <span class="latente-betsson-fallback__content">
-            <strong>¿Dónde ver los partidos de hoy?</strong>
-            <small>Canales y plataformas oficiales por país</small>
-          </span>
-          <span class="latente-betsson-fallback__link">Ver guía ↗</span>
+        <a
+          class="latente-betsson-fallback appes-fallback-banner"
+          href="https://appes.lat/"
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          aria-label="APPES: asesoramiento profesional, legal y contable potenciado por IA. Abrir APPES."
+        >
+          <img
+            src="/images/appes-animated-fallback-872x121.svg"
+            alt="APPES. Asesoramiento profesional, legal y contable potenciado por inteligencia artificial."
+            width="872"
+            height="121"
+            loading="eager"
+            decoding="async"
+          />
         </a>
       ) : (
         <small class="latente-ad__betsson-note">Jugá responsablemente. Solo mayores de 18 años.</small>
