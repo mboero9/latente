@@ -12,7 +12,7 @@ import hashlib
 import html
 import re
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from functools import lru_cache
@@ -23,7 +23,7 @@ import xml.etree.ElementTree as ET
 import httpx
 from fastapi import APIRouter, HTTPException, Request
 
-from .news_photos import _article_url, _make_thumb
+from .news_photos import _article_url
 
 router = APIRouter()
 ARG_TZ = ZoneInfo("America/Argentina/Buenos_Aires")
@@ -196,7 +196,7 @@ def _feed_date(item: ET.Element) -> datetime | None:
 def _read_feed(sport: str, source: tuple[str, str, bool], lookback_hours: int = 36) -> list[dict]:
     url, publisher, generic = source
     try:
-        with httpx.Client(timeout=httpx.Timeout(6.0), follow_redirects=False, trust_env=False,
+        with httpx.Client(timeout=httpx.Timeout(4.0), follow_redirects=False, trust_env=False,
                           headers={"User-Agent":"LatenteNews/1.0 RSS reader",
                                    "Accept":"application/rss+xml,application/xml,text/xml,*/*"}) as client:
             response = client.get(url)
@@ -216,8 +216,8 @@ def _read_feed(sport: str, source: tuple[str, str, bool], lookback_hours: int = 
             description = _short_text(item.findtext("description") or "")
             if description.casefold() == title.casefold():
                 description = ""
-            if not description or len(description) < 34:
-                continue
+            # RSS may omit descriptions; a valid attributable title is still news.
+            # Generic sports feeds must match their sport explicitly.
             if generic and not SPORT_WORDS[sport].search(title + " " + description):
                 continue
             if sport == "motogp" and not SPORT_WORDS[sport].search(title + " " + description):
@@ -243,7 +243,7 @@ def _sport_news(sport: str, limit: int, lookback_hours: int = 36, country: str =
     if not feeds:
         return []
     candidates: dict[str, dict] = {}
-    with ThreadPoolExecutor(max_workers=min(len(feeds), 4)) as pool:
+    with ThreadPoolExecutor(max_workers=min(len(feeds), 2)) as pool:
         for rows in pool.map(lambda source: _read_feed(sport, source, lookback_hours), feeds):
             for row in rows:
                 candidates.setdefault(row["source_url"], row)
@@ -253,28 +253,17 @@ def _sport_news(sport: str, limit: int, lookback_hours: int = 36, country: str =
         -_story_relevance(x, country),
         -datetime.fromisoformat(x["published_at"]).timestamp(),
     ))
-    # Limit upstream photo downloads per visit. Photos must resolve to the
-    # actual publisher article, and _make_thumb enforces media host allowlists.
-    checked: dict[str, bool] = {}
-    with ThreadPoolExecutor(max_workers=5) as pool:
-        futures = {pool.submit(_make_thumb, a["source_url"], a["title"]):a["source_url"]
-                   for a in ranked[:(12 if limit>=3 else 7)]}
-        for future in as_completed(futures):
-            try:
-                checked[futures[future]] = bool(future.result())
-            except Exception:
-                checked[futures[future]] = False
-    selected = [a for a in ranked if checked.get(a["source_url"])]
-    for article in selected:
-        article["photo_verified"] = True
-        article["photo_credit"] = article["source"]
-    return selected[:limit]
+    # Never block the news rail while downloading/resizing publisher photos:
+    # on a 500 MB instance concurrent image processing exhausted the API.
+    # /api/news/thumb fetches an image lazily for each *visible* article and
+    # returns 404 when unavailable, where the frontend shows a text card.
+    return ranked[:limit]
 
 @lru_cache(maxsize=180)
 def _activity_snapshot(scope: str, bucket: int, country: str = "ZZ") -> dict:
     if scope == "all":
         selected = _sport_order(country)[:6]
-        with ThreadPoolExecutor(max_workers=min(len(selected), 6)) as pool:
+        with ThreadPoolExecutor(max_workers=min(len(selected), 3)) as pool:
             batches = list(pool.map(lambda s: _sport_news(s, 2, country=country), selected))
         # One story per preferred sport first, then the remaining local stories.
         # This avoids a busy league suppressing a country's other sports.
