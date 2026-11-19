@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872" height="121" viewBox="0 0 872 121" role="img" aria-label="APPES: asesoramiento profesional, legal y contable potenciado por IA">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08091f"/><stop offset=".58" stop-color="#15102b"/><stop offset="1" stop-color="#100922"/></linearGradient>
+ <radialGradient id="warm" cx="84%" cy="4%" r="65%"><stop stop-color="#f7715a" stop-opacity=".27"/><stop offset="1" stop-color="#55204c" stop-opacity="0"/></radialGradient>
+ <linearGradient id="peach" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc08f"/><stop offset="1" stop-color="#ff864e"/></linearGradient>
+ <linearGradient id="fade-mask"><stop stop-color="black"/><stop offset=".18" stop-color="white"/><stop offset=".9" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+ <mask id="mascot-fade"><rect x="595" width="176" height="121" fill="url(#fade-mask)"/></mask>
+ <pattern id="grid" width="43" height="43" patternUnits="userSpaceOnUse"><path d="M43 0H0V43" fill="none" stroke="#e0acff" stroke-opacity=".065" stroke-width=".7"/></pattern>
+</defs>
+<style>
+text{font-family:Inter,'Segoe UI',Arial,sans-serif}
+.eyebrow{fill:#f7a97b;font-size:9.6px;letter-spacing:1.85px;font-weight:800}
+.heading{fill:#fff9f8;font-size:25.5px;font-weight:850;letter-spacing:-.9px}
+.accent{fill:#ff9c77;font-family:Georgia,'Times New Roman',serif;font-size:20px;font-style:italic}
+.detail{fill:#e0d6e9;font-size:12px;font-weight:450}
+.phase{opacity:0} #phase1{opacity:1;animation:one 24s linear infinite} #phase2{animation:two 24s linear infinite} #phase3{animation:three 24s linear infinite}
+@keyframes one{0%,33.32%{opacity:1}33.34%,99.9%{opacity:0}100%{opacity:1}}
+@keyframes two{0%,33.32%{opacity:0}33.34%,66.65%{opacity:1}66.67%,100%{opacity:0}}
+@keyframes three{0%,66.65%{opacity:0}66.67%,99.9%{opacity:1}100%{opacity:0}}
+#mascot{animation:breathe 7s ease-in-out infinite;transform-origin:684px 91px}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+#star{animation:twinkle 6s ease-in-out infinite;transform-origin:center}
+@keyframes twinkle{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:.9;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.phase,#mascot,#star{animation:none!important}#phase1{opacity:1}#phase2,#phase3{opacity:0}}
+</style>
+<rect width="872" height="121" rx="13" fill="url(#bg)"/>
+<rect width="872" height="121" rx="13" fill="url(#warm)"/>
+<rect width="872" height="121" rx="13" fill="url(#grid)"/>
+<rect x=".75" y=".75" width="870.5" height="119.5" rx="12.25" fill="none" stroke="#f9a578" stroke-opacity=".26" stroke-width="1.5"/>
+<text x="19" y="54" fill="#fda765" stroke="#fda765" stroke-width="3.4" font-size="39" font-weight="900" letter-spacing="-2">appes</text>
+<text x="19" y="54" fill="#fff9ed" font-size="39" font-weight="900" letter-spacing="-2">appes</text>
+<path d="M128 21 C126 11 134 5 143 8 C152 10 161 19 154 25 C161 34 156 52 169 62 C180 68 181 54 174 49" fill="none" stroke="#ff9856" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M130 21 C127 13 134 9 143 11 C150 12 158 20 151 25 C159 36 156 53 167 61 C177 67 177 57 173 53" fill="none" stroke="#612c66" stroke-width="2.6" stroke-linecap="round"/>
+<text x="22" y="80" fill="#ffad83" font-size="10.6" font-weight="700" letter-spacing="1.2">LEGAL · CONTABLE · IA</text>
+<rect x="169" y="22" width="1" height="76" fill="#ff9f75" opacity=".46"/>
+<g id="phase1" class="phase"><text class="eyebrow" x="190" y="24">SOLUCIONES PARA PROFESIONALES</text><text class="heading" x="190" y="53">Asesoramiento profesional</text><text class="accent" x="190" y="77">potenciado por IA</text><text class="detail" x="190" y="99">Análisis, automatización y trazabilidad.</text></g>
+<g id="phase2" class="phase"><text class="eyebrow" x="190" y="24">DERECHO + INTELIGENCIA ARTIFICIAL</text><text class="heading" x="190" y="53">Asesoramiento legal</text><text class="accent" x="190" y="77">asistido por IA</text><text class="detail" x="190" y="99">Contratos, expedientes y búsqueda jurídica.</text></g>
+<g id="phase3" class="phase"><text class="eyebrow" x="190" y="24">CONTABILIDAD + AUTOMATIZACIÓN</text><text class="heading" x="190" y="53">Asesoramiento contable</text><text class="accent" x="190" y="77">con más contexto</text><text class="detail" x="190" y="99">Conciliaciones, documentación y control.</text></g>
+<g id="mascot" mask="url(#mascot-fade)"><image x="610" y="1" width="144" height="120" href="data:image/jpeg;base64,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"/></g>
+<g id="star" fill="#ffac78"><path d="M775 15l2-6 2 6-2 6z" opacity=".8"/><circle cx="769" cy="9" r="1.6"/><circle cx="783" cy="25" r="1.2"/></g>
+<rect x="729" y="77" width="130" height="31" rx="15.5" fill="url(#peach)"/>
+<text x="741" y="96.7" fill="#251529" font-size="12.2" font-weight="800">Hablar con APPES ↗</text>
+</svg>
