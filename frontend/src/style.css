@@ -6000,3 +6000,55 @@ footer .footer-developer { order: 5; }
     .hnh-promo__number { transition: none; }
   }
 }
+
+
+/* APPES replaces only the editorial fallback when Bannerflow is blocked.
+   Original animated SVG is exactly 872 × 121 px; never crop it. */
+@layer components {
+  .latente-betsson-fallback.appes-fallback-banner {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 872px;
+    min-height: 0;
+    padding: 0;
+    gap: 0;
+    aspect-ratio: 872 / 121;
+    overflow: hidden;
+    border: 0;
+    border-radius: 13px;
+    background: #100c23;
+    line-height: 0;
+  }
+  .latente-betsson-fallback.appes-fallback-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    aspect-ratio: 872 / 121;
+    object-fit: contain;
+  }
+  .latente-home-top-row > .latente-ad--betsson-fallback {
+    flex-basis: 872px;
+    max-width: min(100%, 872px);
+  }
+  .latente-betsson-fallback.appes-fallback-banner:hover,
+  .latente-betsson-fallback.appes-fallback-banner:focus-visible {
+    box-shadow: 0 7px 17px rgba(17, 12, 41, .22);
+    outline-offset: 2px;
+  }
+}
+@layer responsive {
+  @media (max-width: 800px) {
+    .latente-betsson-fallback.appes-fallback-banner {
+      padding: 0;
+      min-height: 0;
+      gap: 0;
+    }
+    .latente-home-top-row > .latente-ad--betsson-fallback {
+      flex: none;
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+}
