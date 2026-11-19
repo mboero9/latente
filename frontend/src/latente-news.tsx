@@ -149,6 +149,8 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
  const [data,setData]=useState<Feed|null>(null);
  const [fresh,setFresh]=useState<Article[]>([]);
  const [freshLoading,setFreshLoading]=useState(true);
+ const [newsError,setNewsError]=useState(false);
+ const [refreshKey,setRefreshKey]=useState(0);
  const [loading,setLoading]=useState(true);
  const [category,setCategory]=useState("all");
  const [visitorCountry,setVisitorCountry]=useState(browserCountry);
@@ -181,6 +183,7 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
  useEffect(()=>{
    let alive=true;const controller=new AbortController();
    setFreshLoading(true);
+   setNewsError(false);
    const get=async()=>{
      if(document.hidden)return;
      try{
@@ -189,14 +192,17 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
          cache:"no-store",signal:controller.signal});
        if(!response.ok)throw new Error("Actualidad temporalmente no disponible");
        const payload=await response.json() as {items?:Article[]};
-       if(alive&&Array.isArray(payload.items))setFresh(payload.items);
-     }catch{/* Keep source-backed static edition on temporary upstream failures. */}
+       if(alive&&Array.isArray(payload.items)){setFresh(payload.items);setNewsError(false);}
+     }catch(error){
+       // Keep source-backed static edition but report unavailable API explicitly.
+       if(alive&&!controller.signal.aborted)setNewsError(true);
+     }
      finally{if(alive)setFreshLoading(false);}
    };
    void get();
    const timer=window.setInterval(()=>void get(),30*60*1000);
    return()=>{alive=false;controller.abort();window.clearInterval(timer);};
- },[scope,visitorCountry]);
+ },[scope,visitorCountry,refreshKey]);
 
  const pool=[...fresh,...(data?.items||[])].concat(scope==="hockey"?hockeyArchive:[])
    .filter(a=>a.kind==="noticias"&&a.verified===true&&a.title&&a.source&&isDirectArticle(a.source_url)&&isRecentArticle(a));
@@ -230,12 +236,15 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
    {staticRecent&&data?.date_arg&&<small class="latente-news-edition">Edición: {labelDate(data.date_arg)} · Noticias de las últimas 36 horas</small>}
 
    {scope!=="all"&&<p class="latente-news-coverage-note" role="status">
-     {Math.min(exact.filter(a=>a.photo_verified||Boolean(a.thumb_image)).length,3)} de 3 noticias con foto comprobada
+     {Math.min(exact.length,3)} titulares recientes de {names[scope]||scope} · Imágenes de la fuente cuando estén disponibles
      {freshLoading?" · consultando medios…":""}
    </p>}
    {visible.length?<div class="latente-news-grid">{visible.map((a,i)=><NewsCard key={a.id} article={a} first={i===0}/>)}</div>:
-     <div class="latente-news-no-data"><span aria-hidden="true">{emojis[scope]||"📰"}</span><div><strong>{loading?"Consultando última edición…":"No hay titulares confirmados en la edición disponible."}</strong><p>Volvé a consultar cuando se publique una nueva edición.</p></div>
-       <a href={sources[scope]||"/social/hora/"} target="_blank" rel="noopener noreferrer">Fuente oficial ↗</a></div>}
+     <div class="latente-news-no-data"><span aria-hidden="true">{emojis[scope]||"📰"}</span><div>
+       <strong>{loading||freshLoading?"Consultando medios deportivos…":newsError?"Las noticias no están disponibles temporalmente.":"No encontramos titulares recientes de fuentes identificadas."}</strong>
+       <p>{newsError?"La fuente puede estar respondiendo lentamente. Podés reintentar la consulta.":"Volvé a consultar cuando se publiquen noticias nuevas."}</p>
+       {newsError&&<button type="button" onClick={()=>setRefreshKey(v=>v+1)}>Reintentar noticias</button>}
+       </div><a href={sources[scope]||"/social/hora/"} target="_blank" rel="noopener noreferrer">Fuente oficial ↗</a></div>}
    <footer class="latente-news-footer"><span>Fuentes externas identificadas · Lectura en sitio original</span>
      {cards.length>count&&<button type="button" onClick={()=>setMore(v=>!v)}>{more?"Mostrar menos":"Más noticias"} ↗</button>}
      {scope!=="all"&&<a href={sources[scope]||"/social/hora/"} target="_blank" rel="noopener noreferrer">Más actualidad ↗</a>}

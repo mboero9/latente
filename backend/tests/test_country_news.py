@@ -66,3 +66,33 @@ def test_frontend_never_shows_unrelated_sport_news():
     assert "const related=" not in source
     assert "/api/visitor/country" in source
     assert "visitorCountry" in source
+
+def test_recent_rss_title_without_description_is_kept(monkeypatch):
+    from datetime import datetime, timezone
+    from email.utils import format_datetime
+    import httpx
+
+    date = format_datetime(datetime.now(timezone.utc))
+    xml = (f"<rss><channel><item><title>Champions League semifinal confirmed</title>"
+           f"<link>https://www.bbc.co.uk/sport/football/articles/cklyegvq86w8o</link>"
+           f"<description></description><pubDate>{date}</pubDate></item></channel></rss>")
+    class FakeClient:
+        def __init__(self, *args, **kwargs): pass
+        def __enter__(self): return self
+        def __exit__(self, *args): pass
+        def get(self, url): return httpx.Response(200, content=xml.encode())
+    monkeypatch.setattr(news.httpx, "Client", FakeClient)
+    results = news._read_feed("futbol",
+        ("https://feeds.bbci.co.uk/sport/football/rss.xml", "BBC Sport", False))
+    assert len(results) == 1
+    assert results[0]["title"] == "Champions League semifinal confirmed"
+    assert results[0]["verified"] is True
+
+
+def test_news_returns_confirmed_rss_articles_without_waiting_for_photos(monkeypatch):
+    item = story("futbol", "Boca y River se preparan")
+    monkeypatch.setattr(news, "_read_feed", lambda sport, source, lookback: [dict(item)])
+    actual = news._sport_news("futbol", 3, country="AR")
+    assert len(actual) == 1
+    assert actual[0]["title"] == item["title"]
+    assert not actual[0].get("photo_verified", False)
