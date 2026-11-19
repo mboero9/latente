@@ -1,0 +1,40 @@
+.mobile-nba-daily{display:none}
+@media(max-width:700px){
+  .organic-discovery{display:none}
+  .mobile-nba-daily{display:grid;gap:9px;min-width:0;margin:12px 0 18px;padding:12px 14px;color:#eff6ff;
+    background:radial-gradient(ellipse at 30% -20%,#286baa,transparent 70%),linear-gradient(145deg,#153b69,#0b1932);
+    border:1px solid #608bb6;border-bottom:4px solid #07162b;border-radius:18px;
+    box-shadow:inset 0 1px #ffffff42,0 7px 14px #1634522e}
+  .mobile-nba-heading{display:flex;align-items:center;gap:9px;min-width:0}
+  .mobile-nba-logo{display:grid;place-items:center;flex:0 0 40px;min-height:44px;background:linear-gradient(145deg,#fff,#dce8f7);
+    border:1px solid #f9fcff;border-bottom:3px solid #92afd0;border-radius:10px;box-shadow:0 4px 7px #030e2980;color:#174589;text-decoration:none}
+  .mobile-nba-logo img{width:26px;height:34px;object-fit:contain;filter:drop-shadow(1px 2px 1px #14397566)}
+  .mobile-nba-heading h2{margin:0;font-size:1rem;line-height:1.2;color:#fff;letter-spacing:0;font-weight:800}
+  .mobile-nba-heading h2 span{display:block;font-size:.75rem;font-weight:600;color:#bed8f4;margin-top:2px}
+  .mobile-nba-status{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:.75rem;white-space:nowrap;color:#cee4ff;font-variant-numeric:tabular-nums}
+  .mobile-nba-status i{width:6px;height:6px;border-radius:50%;background:#a4f17b;box-shadow:0 0 7px #a4f17b}
+  .mobile-nba-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:9px}
+  .mobile-nba-team{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;min-width:0}
+  .mobile-nba-team .team-mark{width:34px;height:34px;min-width:34px;margin:0;flex:none}
+  .mobile-nba-team img{object-fit:contain;filter:drop-shadow(0 3px 2px #010a1f99)}
+  .mobile-nba-team strong{font-size:.875rem;line-height:1.2;color:#eff6ff;overflow-wrap:anywhere}
+  .mobile-nba-score{font-size:1.5rem;white-space:nowrap;font-variant-numeric:tabular-nums;padding:7px 9px;border:1px solid #7198c36b;
+    border-radius:10px;background:#07152b8c;box-shadow:inset 0 2px 5px #020a1e8c;color:#fff}
+  .mobile-nba-periods{min-width:0;overflow-x:auto;border:1px solid #7599c33d;border-radius:8px;background:#08172c7a}
+  .mobile-nba-periods table{width:100%;border-collapse:collapse;font-size:.75rem;font-variant-numeric:tabular-nums;color:#e6f1ff;min-width:0}
+  .mobile-nba-periods :is(th,td){padding:3px 5px;text-align:center;white-space:nowrap}
+  .mobile-nba-periods th:first-child{text-align:left;max-width:95px;overflow:hidden;text-overflow:ellipsis}
+  .mobile-nba-periods thead{color:#a9c8eb}.mobile-nba-periods tbody tr{border-top:1px solid #7599c329}
+  .mobile-nba-periods :is(th,td):last-child{font-weight:800;color:#fff}
+  .mobile-nba-leaders h3{margin:0 0 4px;font-size:.75rem;color:#b4cfea;font-weight:600}
+  .mobile-nba-leaders p{display:flex;justify-content:space-between;align-items:baseline;gap:7px;margin:3px 0;font-size:.875rem;line-height:1.2;color:#eff6ff}
+  .mobile-nba-leaders p>span{min-width:0}.mobile-nba-leaders small{font-size:.75rem;color:#b4cfea}
+  .mobile-nba-leaders b{white-space:nowrap;color:#a9dfff}
+  .mobile-nba-daily .mobile-nba-pending{font-size:.75rem;color:#bed5ee;margin:0}
+  .mobile-nba-details{display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;
+    border:1px solid #629ed1;border-bottom:3px solid #0a2b51;border-radius:9px;background:linear-gradient(145deg,#226aa6,#144477);
+    box-shadow:inset 0 1px #ffffff26;color:#fff;font-size:.875rem;font-weight:800;text-decoration:none}
+  .mobile-nba-empty{margin:5px 0;font-size:.875rem}.mobile-nba-empty a{color:#c5e6ff}
+  .mobile-nba-daily button{font:inherit;color:#c5e6ff;background:transparent;border:0;text-decoration:underline;min-height:44px;cursor:pointer}
+  .mobile-nba-daily :focus-visible{outline:2px solid #bee7ff;outline-offset:3px}
+}

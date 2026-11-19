@@ -2,6 +2,7 @@ import { useEffect, useState } from "preact/hooks";
 import { uiLocale } from "./ui-locale";
 import type { Language } from "./i18n";
 import "./share-actions.css";
+import { MobileNBADaily } from "./mobile-nba-daily";
 
 declare global {
   interface Window {
@@ -55,12 +56,12 @@ export function ShareActions({title, path, kind = "pagina", language = currentLa
 export function OrganicDiscovery({language}: {language: Language}) {
   const t = copy[language];
   const path = `/partidos-hoy/${language === "es" ? "" : `?lang=${language}`}`;
-  return <section class="organic-discovery" aria-label={t.agenda} data-no-translate>
+  return <><MobileNBADaily/><section class="organic-discovery" aria-label={t.agenda} data-no-translate>
     <div>
       <a class="organic-agenda-title" href={path}>{t.agenda} ↗</a>
       <p>{t.detail}</p>
       <p><a href="/analisis/leer-tabla-posiciones.html" hreflang="es">{t.analysis} ↗</a></p>
     </div>
     <ShareActions title={t.agenda + " · Latente"} path={path} kind="agenda" language={language} showWhatsApp={false}/>
-  </section>;
+  </section></>;
 }
