@@ -1272,8 +1272,8 @@ function FixturesView({
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
           {league?.id !== 253 && spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}
-          {!league && <HeardNotHurtPromo />}
           {!league && <Suspense fallback={null}><LatenteNews compact vertical /></Suspense>}
+          {!league && <HeardNotHurtPromo />}
           {!league && <AdsterraDisplayBanner viewport="desktop" />}
           {!league && <AdsterraDisplayBanner viewport="mobile" />}
           {league && <MiniTable league={league} />}
