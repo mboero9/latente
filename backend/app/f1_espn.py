@@ -11,6 +11,7 @@ import time
 import httpx
 
 from .f1_api_sports import _integer, _text
+from .f1_espn_timing import attach_timing, queue_timing
 
 SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/racing/f1/scoreboard"
 CORE = "https://sports.core.api.espn.com/v2/sports/racing/leagues/f1/events"
@@ -81,7 +82,7 @@ def normalize_order(event, session, core, now):
         if not isinstance(vehicle, dict):
             vehicle = {}
         # The public scoreboard supplies an actual order but no telemetry.
-        rows.append({"rank": rank, "driver": name,
+        rows.append({"rank": rank, "driver": name, "driver_id": str(pilot["id"]),
                      "number": _integer(vehicle.get("number"), 0, 99),
                      "team": _text(vehicle.get("manufacturer")),
                      "tyre": None, "tyre_laps": None, "pits": None,
@@ -97,12 +98,12 @@ def normalize_order(event, session, core, now):
                 "session": _KINDS[kind], "state": "LIVE" if active else "FINISHED",
                 "provider": "ESPN F1", "source_url": url,
                 "event": _text(event.get("name")), "positions_only": True,
-                "updated_at": now.isoformat(), "fixture_id": session["id"],
+                "updated_at": now.isoformat(), "event_id": event["id"], "fixture_id": session["id"],
                 "refresh_seconds": 30 if active else 300}
     if finished:
         snapshot["completed"] = {"available": True, "authorized": True,
             "kind": "qualifying" if kind == "Qual" else "race",
-            "rows": [{"rank": r["rank"], "driver": r["driver"],
+            "rows": [{"rank": r["rank"], "driver": r["driver"], "driver_id": r["driver_id"],
                       "number": str(r["number"]) if r["number"] is not None else "",
                       "team": r["team"] or "", "q1": None, "q2": None, "q3": None,
                       "time": "—"} for r in rows],
@@ -116,7 +117,7 @@ def espn_f1_timing(fetch=None, now=None):
         moment = time.monotonic()
         if (_cache["snapshot"] is not None and _cache["day"] == now.date()
                 and moment < _cache["expires"]):
-            return dict(_cache["snapshot"])
+            return attach_timing(_cache["snapshot"])
 
         def request(url, params=None):
             if fetch:
@@ -143,10 +144,12 @@ def espn_f1_timing(fetch=None, now=None):
                 except (httpx.HTTPError, ValueError, TypeError):
                     core = {}
                 snapshot = normalize_order(event, session, core, now)
+                queue_timing(event, session, core, request)
                 ttl = snapshot["refresh_seconds"]
             else:
                 ttl = 300
         except (httpx.HTTPError, ValueError, TypeError, KeyError, AttributeError):
             snapshot["reason_code"] = "provider_unavailable"
         _cache.update(day=now.date(), snapshot=snapshot, expires=moment + ttl)
-        return dict(snapshot)
+        return attach_timing(snapshot)
+

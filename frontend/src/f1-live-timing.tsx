@@ -36,7 +36,7 @@ const lang=()=>uiLocale().startsWith("pt")?"pt":uiLocale().startsWith("en")?"en"
 const content={
   es:{live:"EN VIVO",interrupted:"INTERRUMPIDA",schedule:"HORARIO OFICIAL",
     published:"RESULTADOS PUBLICADOS",publishedTitle:"Resultados",unofficial:"Resultados de la sesión, publicados por el proveedor.",
-    positionsOnly:"Posiciones actualizadas. Tiempos de vuelta pendientes del proveedor.",
+    positionsOnly:"La fuente todavía no informa tiempos de vuelta; se muestran las diferencias disponibles.",
     officialResults:"Ver resultados oficiales F1",stale:"Datos anteriores conservados durante una interrupción.",
     position:"Posiciones",driver:"Piloto",tyre:"Neum.",pits:"Boxes",gap:"Diferencia",
     last:"Últ.",fast:"Mejor",full:"Ver todos",less:"Ver menos",pit:"EN BOXES",
@@ -53,7 +53,7 @@ const content={
     calendar:"Calendario oficial",toF1:"Ir a la sección F1",grid:"Parrilla de salida",gridCaveat:"Orden provisional: puede cambiar por sanciones."},
   en:{live:"LIVE",interrupted:"INTERRUPTED",schedule:"OFFICIAL SCHEDULE",
     published:"RESULTS PUBLISHED",publishedTitle:"Results",unofficial:"Session results published by the provider.",
-    positionsOnly:"Updated positions. Lap times are pending from the provider.",
+    positionsOnly:"The source has not reported lap times yet; available gaps are shown.",
     officialResults:"Official F1 results",stale:"Previous data retained during provider outage.",
     position:"Running order",driver:"Driver",tyre:"Tyre",pits:"Pits",gap:"Gap",
     last:"Last",fast:"Best",full:"Show all",less:"Show less",pit:"IN PIT",
@@ -70,7 +70,7 @@ const content={
     calendar:"Official timetable",toF1:"Go to F1",grid:"Starting grid",gridCaveat:"Provisional order: penalties may change the grid."},
   pt:{live:"AO VIVO",interrupted:"INTERROMPIDA",schedule:"HORÁRIO OFICIAL",
     published:"RESULTADOS PUBLICADOS",publishedTitle:"Resultados",unofficial:"Resultados da sessão publicados pelo provedor.",
-    positionsOnly:"Posições atualizadas. Tempos de volta pendentes do provedor.",
+    positionsOnly:"A fonte ainda não informa tempos de volta; as diferenças disponíveis são exibidas.",
     officialResults:"Resultados oficiais F1",stale:"Dados anteriores mantidos durante uma interrupção.",
     position:"Posições",driver:"Piloto",tyre:"Pneu",pits:"Boxes",gap:"Diferença",
     last:"Últ.",fast:"Melhor",full:"Ver todos",less:"Ver menos",pit:"NOS BOXES",
@@ -149,6 +149,8 @@ export function F1LiveTiming({compact=true,homePlacement}:{compact?:boolean;home
     : published?(completed?.grid?t.grid:completed?.kind==="qualifying"?t.qualifying:t.race)
     : planned?sessionName(planned,t):"F1";
   const rows=verified?(all?data!.drivers:data!.drivers.slice(0,compact?8:22)):[];
+  const timingOnly=data?.provider==="ESPN F1";
+  const missingLaps=verified&&!data!.drivers.some(driver=>driver.lap_time||driver.fastest_lap);
   const completedRows=published?(all?completed!.rows:completed!.rows.slice(0,compact?8:22)):[];
   const canExpand=compact&&(verified?(data?.drivers.length||0)>8:published&&(completed?.rows.length||0)>8);
   const fetched=data?.updated_at?new Date(data.updated_at):null;
@@ -179,9 +181,12 @@ export function F1LiveTiming({compact=true,homePlacement}:{compact?:boolean;home
       <span>{unavailable}</span>
       {!data?.configured&&<small>{t.awaiting}</small>}
     </div>}
-    {verified&&<div class="f1-live-mini-table" data-positions-only={data?.positions_only||undefined} role="region" aria-label={t.position}>
+    {verified&&<div class="f1-live-mini-table" data-timing-only={timingOnly||undefined} role="region" aria-label={t.position}>
       <div class="f1-live-mini-labels" aria-hidden="true">
-        <span>#</span><span>{t.driver}</span><span>{t.tyre}</span><span>{t.pits}</span><span>{kind==="race"?t.gap:t.fast}</span>
+        <span>#</span><span>{t.driver}</span>
+        {!timingOnly&&<><span>{t.tyre}</span><span>{t.pits}</span></>}
+        {timingOnly&&<span>{kind==="race"?t.last:t.fast}</span>}
+        <span>{timingOnly?t.gap:kind==="race"?t.gap:t.fast}</span>
       </div>
       {rows.map(driver=><div class="f1-live-mini-row" key={driver.rank+"-"+driver.driver}>
         <strong class="f1-live-mini-rank">{driver.rank}</strong>
@@ -194,23 +199,24 @@ export function F1LiveTiming({compact=true,homePlacement}:{compact?:boolean;home
             {driver.fastest_lap&&<span>{t.fast}: {formatTime(driver.fastest_lap)}</span>}
           </span>}
         </div>
-        <div class="f1-live-mini-tyre">
+        {!timingOnly&&<><div class="f1-live-mini-tyre">
           {driver.tyre&&tyreNames[driver.tyre]
             ? <span class={`f1-live-compound f1-live-compound-${driver.tyre.toLowerCase()}`} title={driver.tyre}>{tyreNames[driver.tyre]}</span>
             : <span>—</span>}
           {driver.tyre_laps!=null&&<small>{driver.tyre_laps} L</small>}
         </div>
-        <span class="f1-live-mini-pits">{driver.in_pit?t.pit:(driver.pits??"—")}</span>
+        <span class="f1-live-mini-pits">{driver.in_pit?t.pit:(driver.pits??"—")}</span></>}
+        {timingOnly&&<div class="f1-live-mini-lap"><b>{formatTime(driver.lap_time||driver.fastest_lap)}</b></div>}
         <div class="f1-live-mini-gap">
-          <b>{kind==="race"?(driver.rank===1?t.leader:formatTime(driver.gap)):
+          <b>{timingOnly?(driver.rank===1?t.leader:formatTime(driver.gap)):kind==="race"?(driver.rank===1?t.leader:formatTime(driver.gap)):
             formatTime(driver.lap_time||driver.fastest_lap)}</b>
           {kind==="race"
             ? driver.interval&&<small>{driver.interval}</small>
-            : driver.rank>1&&driver.gap&&<small>+{driver.gap.replace(/^\+/,"")}</small>}
+            : !timingOnly&&driver.rank>1&&driver.gap&&<small>+{driver.gap.replace(/^\+/,"")}</small>}
         </div>
       </div>)}
     </div>}
-    {verified&&data?.positions_only&&<small class="f1-live-mini-foot">{t.positionsOnly}</small>}
+    {missingLaps&&<small class="f1-live-mini-foot">{t.positionsOnly}</small>}
     {published&&<div class="f1-live-mini-results" data-positions-only={completed?.positions_only||undefined} role="region" aria-label={t.publishedTitle}>
       <h3>{completed?.grid?t.grid:`${t.publishedTitle} · ${completed!.kind==="qualifying"?t.qualifying:t.race}`}</h3>
       <div class="f1-live-mini-result-labels" aria-hidden="true">
