@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-11-21",
+  "event": "Kevin Vallejos vs. Aljamain Sterling · UFC Qatar",
+  "official_card": "https://us.ufcespanol.com/event/ufc-fight-night-november-21-2026",
+  "status_and_records": "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=20261121",
+  "images": {
+    "vallejos.webp": "https://a.espncdn.com/i/headshots/mma/players/full/5145681.png",
+    "sterling.webp": "https://a.espncdn.com/i/headshots/mma/players/full/3031559.png"
+  },
+  "schedule": {
+    "prelims_utc": "2026-11-21T15:00:00Z",
+    "main_card_utc": "2026-11-21T18:00:00Z",
+    "bout_time": "Not fixed; follows the preceding fights."
+  }
+}

@@ -1,0 +1,56 @@
+.ufc-daily{display:none}
+@media(max-width:700px){
+  .ufc-daily{position:relative;isolation:isolate;display:grid;gap:10px;min-width:0;margin:12px 0 21px;padding:14px;
+    color:#f8f8fa;background:radial-gradient(ellipse at 6% 32%,#35648238,transparent 55%),radial-gradient(ellipse at 98% 15%,#b52d3430,transparent 58%),linear-gradient(145deg,#24262c,#101216 70%);
+    border:1px solid #4b4d56;border-bottom:4px solid #08090b;border-radius:17px;
+    box-shadow:inset 0 1px #ffffff29,0 5px 0 #08090b,0 13px 24px #0b102a32;overflow:hidden}
+  .ufc-daily::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.11;
+    background:repeating-linear-gradient(60deg,transparent 0 25px,#9b9ca4 26px,transparent 27px 51px),repeating-linear-gradient(-60deg,transparent 0 25px,#9b9ca4 26px,transparent 27px 51px);
+    mask-image:linear-gradient(#000,transparent 65%)}
+  .ufc-daily-header{display:flex;align-items:center;gap:10px;min-width:0}
+  .ufc-daily-logo{display:grid;place-items:center;flex:0 0 66px;height:42px;background:linear-gradient(145deg,#fff,#dce0e7);
+    border:1px solid #fff;border-bottom:3px solid #9599a4;border-radius:9px;box-shadow:0 4px 7px #0008}
+  .ufc-daily-logo img{display:block;width:57px;height:28px;object-fit:cover;filter:drop-shadow(0 1px 0 #fff)}
+  .ufc-daily-eyebrow{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#edafb0}
+  .ufc-daily-header h2{margin:1px 0;font-size:1.125rem;line-height:1.15;font-weight:850;color:#fff}
+  .ufc-daily-header p{margin:2px 0 0;font-size:.75rem;line-height:1.25;color:#c0c2cc}
+  .ufc-daily-date{margin-left:auto;flex:none;display:flex;flex-direction:column;gap:3px;text-align:center;font-size:.7rem;color:#d4d5dc}
+  .ufc-daily-date b{padding:4px 8px;border:1px solid #805357;border-radius:5px;background:#6e222b;font-size:.7rem;letter-spacing:.04em;color:#fff}
+  .ufc-daily-date--live b{background:#bf2736;border-color:#f16c78}
+  .ufc-daily-stage{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:center;gap:3px;position:relative;margin:0 -4px;padding:2px 0 8px;border-bottom:1px solid #ffffff1c}
+  .ufc-daily-fighter{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}
+  .ufc-daily-portrait{position:relative;align-self:stretch;min-width:0;height:112px;display:flex;align-items:flex-end;justify-content:center;
+    background:radial-gradient(ellipse at 50% 78%,#a13b4140,transparent 70%)}
+  .ufc-daily-fighter--arg .ufc-daily-portrait{background:radial-gradient(ellipse at 50% 78%,#62b0d842,transparent 70%)}
+  .ufc-daily-portrait img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 5px 7px #000b);mask-image:linear-gradient(#000 85%,transparent)}
+  .ufc-daily-country{font-size:.65rem;color:#d3d5df;line-height:1.3;white-space:nowrap}
+  .ufc-daily-fighter>strong{display:flex;flex-direction:column;color:#fff;font-size:1.2rem;font-weight:900;line-height:1.1;text-transform:uppercase;letter-spacing:-.025em;text-shadow:0 2px 2px #000}
+  .ufc-daily-fighter>strong>span{font-size:.8rem;font-weight:650;letter-spacing:.01em;text-transform:none;margin-bottom:1px;color:#dce0e9}
+  .ufc-daily-record{margin-top:3px;font-size:.7rem;color:#b5b9c8;white-space:nowrap}
+  .ufc-daily-record b{font-size:.95rem;font-variant-numeric:tabular-nums;color:#fff;margin-right:4px}
+  .ufc-daily-versus{position:relative;top:-8px;text-align:center;font:italic 900 1rem/1 system-ui;color:#f0b1b7;text-shadow:0 2px 0 #000}
+  .ufc-daily-schedule{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ufc-daily-schedule>div{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px;border:1px solid #ffffff1e;border-radius:8px;background:#080a0f70;box-shadow:inset 0 2px 4px #0005}
+  .ufc-daily-schedule span{font-size:.7rem;line-height:1.15;color:#bbc0cd}
+  .ufc-daily-schedule strong{font-size:1rem;white-space:nowrap;font-variant-numeric:tabular-nums;color:#fff}
+  .ufc-daily-schedule small{font-size:.6rem;color:#bfc5d2}
+  .ufc-daily-time-note{margin:0;font-size:.75rem;color:#c1c5d0;line-height:1.35;text-align:center}
+  .ufc-daily-watch{display:flex;align-items:center;gap:11px;min-height:50px;padding:8px 11px;color:#fff;text-decoration:none;
+    border:1px solid #c84b56;border-bottom:3px solid #56121a;border-radius:10px;background:linear-gradient(145deg,#a72836,#721923);
+    box-shadow:inset 0 1px #ffb3b43b,0 3px 6px #0005}
+  .ufc-daily-platform{display:grid;place-items:center;flex:0 0 80px;height:34px;border:1px solid #fff9;border-radius:6px;background:#f7f9ff;box-shadow:0 2px 3px #0005}
+  .ufc-daily-platform img{width:73px;height:28px;object-fit:contain}
+  .ufc-daily-watch>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:2px;min-width:0}
+  .ufc-daily-watch strong{font-size:.95rem;color:#fff;line-height:1.15}
+  .ufc-daily-watch small{font-size:.7rem;color:#f2d5d9;line-height:1.25}
+  .ufc-daily-watch>svg{flex:none;color:#fff}
+  .ufc-daily-watch:active{transform:translateY(1px);box-shadow:inset 0 2px 3px #0004}
+  .ufc-daily-footer{display:flex;justify-content:space-between;gap:10px}
+  .ufc-daily-footer a{display:inline-flex;align-items:center;min-height:28px;font-size:.75rem;font-weight:650;color:#c7d1e2;text-decoration:none}
+  .ufc-daily :focus-visible{outline:2px solid #fff;outline-offset:3px}
+}
+@media(max-width:360px){
+  .ufc-daily{padding:11px;gap:9px}.ufc-daily-header{gap:8px}.ufc-daily-logo{flex-basis:57px}.ufc-daily-logo img{width:49px}
+  .ufc-daily-portrait{height:98px}.ufc-daily-fighter>strong{font-size:1.05rem}.ufc-daily-stage{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}
+  .ufc-daily-schedule>div{padding:7px 6px}.ufc-daily-schedule strong{font-size:.875rem}.ufc-daily-platform{flex-basis:72px}.ufc-daily-platform img{width:65px}
+}

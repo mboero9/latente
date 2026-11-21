@@ -788,6 +788,12 @@ def audit_coverage(country: str = Query("Argentina", max_length=60),
             note="Cobertura real importada; cero no significa que el proveedor no cubra ese dato.")}
 
 
+@app.get("/api/combat/featured")
+def featured_combat_status():
+    from .featured_ufc import featured_ufc
+    return {"data": featured_ufc(), "meta": meta([], source="espn_ufc_featured_status")}
+
+
 @app.get("/api/combat/overview")
 def combat_overview(discipline: str = Query("mma", max_length=12),
                     weight: str = Query("heavyweight", max_length=32)):
