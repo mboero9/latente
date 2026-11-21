@@ -283,25 +283,33 @@ def refresh_espn_fallback():
     # ESPN summary calls are capped across *all* leagues, not per league.
     from .espn_nations_details import MAX_SUMMARIES_PER_RUN, enrich_espn_match, should_fetch_summary
     enriched = 0
-    # Un único request por liga y tanda; las vistas siguen consultando DB.
-    date_min = min(f["kickoff"].date() for f in fixtures)
-    date_max = max(f["kickoff"].date() for f in fixtures)
-    days = (date_min.strftime("%Y%m%d") if date_min == date_max else
-            f"{date_min:%Y%m%d}-{date_max:%Y%m%d}")
+    # Las vistas siguen consultando únicamente la base de datos.
     with httpx.Client(timeout=httpx.Timeout(8, connect=4), trust_env=False,
                       headers={"User-Agent": "Latente/1.0 (sports-scoreboard)"}) as client:
         for league_id in selected:
             try:
-                response = client.get(f"{SITE}/{LEAGUES[league_id]}/scoreboard",
-                                      params={"dates": days, "limit": 150})
-                response.raise_for_status()
-                payload = response.json()
-                if not isinstance(payload, dict):
-                    raise ValueError("ESPN scoreboard inválido")
-                events = [item for raw in (payload.get("events") or [])
+                # Request each relevant UTC date separately: ESPN can reject
+                # date ranges with HTTP 400. A failed day must not block the other.
+                league_fixtures = [f for f in fixtures if f["league_id"] == league_id]
+                days = sorted({f["kickoff"].strftime("%Y%m%d") for f in league_fixtures})
+                by_id = {}
+                for day in days:
+                    try:
+                        response = client.get(f"{SITE}/{LEAGUES[league_id]}/scoreboard",
+                                              params={"dates": day})
+                        response.raise_for_status()
+                        payload = response.json()
+                        if not isinstance(payload, dict):
+                            raise ValueError("ESPN scoreboard inválido")
+                        for raw in (payload.get("events") or []):
+                            if isinstance(raw, dict) and raw.get("id"):
+                                by_id[str(raw["id"])] = raw
+                    except (httpx.HTTPError, ValueError, TypeError, KeyError) as exc:
+                        errors += 1
+                        LOG.warning("espn_backup_day_failed league=%s day=%s error_type=%s",
+                                    LEAGUES[league_id], day, type(exc).__name__)
+                events = [item for raw in by_id.values()
                           if (item := parsed_espn_event(raw)) is not None]
-                by_id = {str(raw.get("id") or ""): raw for raw in (payload.get("events") or [])
-                         if isinstance(raw, dict)}
                 for fixture in (f for f in fixtures if f["league_id"] == league_id):
                     event = find_unique_event(fixture, events)
                     if event is None:
