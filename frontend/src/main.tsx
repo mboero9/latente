@@ -789,6 +789,22 @@ const liveSpotlightOrder = (a: Match, b: Match): number => {
 
 function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match | undefined {
   const now = Date.now();
+  // Editorial override for the Nov 21 MLS playoff: home only, real fixture,
+  // no fabricated score/minute, expires on completion or after three hours.
+  if (prioritizeArgentina) {
+    const kickoffExpected = Date.parse("2026-11-21T23:00:00Z");
+    if (now >= kickoffExpected - 30 * 60_000 && now <= kickoffExpected + 3 * 3600_000) {
+      const miamiPlayoff = matches.find(m => {
+        const teams = [m.home, m.away].map(t => normalizeForFocus(t.name));
+        return m.league_id === 253 && isInterMiamiMatch(m) &&
+          teams.some(name => name === "columbus crew" || name.startsWith("columbus crew ")) &&
+          Math.abs(Date.parse(m.kickoff) - kickoffExpected) <= 60 * 60_000 &&
+          !m.resolution?.completed && !FINAL_FOOTBALL_STATUSES.has(m.status) &&
+          (LIVE.has(m.status) || ["NS", "TBD"].includes(m.status));
+      });
+      if (miamiPlayoff) return miamiPlayoff;
+    }
+  }
   const live = matches.filter(m => hasCurrentLiveScore(m, now));
   const seniorLive = live.filter(m => !isDevelopmentLeague(m.league.name));
   // Nunca dejar En foco con un programado/final si existe un LIVE confirmado.
