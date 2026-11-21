@@ -255,7 +255,5 @@ export function MultisportHome() {
     <GameStrip title="Últimos resultados" games={recent}/>
     {!all.length && <p class="multi-home-empty">Los resultados aparecerán cuando las fuentes
       publiquen datos confirmados. Mientras tanto, podés entrar a cada deporte.</p>}
-    <p class="multi-home-footer">Fuente: ESPN (ligas estadounidenses), Rugby en PostgreSQL y calendario MotoGP. Los datos se conservan si se agota una cuota;
-      la frecuencia efectiva depende del proveedor. Los deportes sin feed de marcadores verificado se muestran solo como accesos.</p>
   </section>;
 }
