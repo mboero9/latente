@@ -4,17 +4,19 @@ import {readFileSync} from "node:fs";
 
 const source=path=>readFileSync(new URL("../src/"+path,import.meta.url),"utf8");
 
-test("mobile homepage swaps the ordinary watch link for an F1 race board, not desktop",()=>{
+test("homepage promotes one active session per viewport and restores ordinary content when hidden",()=>{
   const main=source("main.tsx");
-  const css=source("f1-race-home.css");
+  const css=source("f1-live-timing.css");
   const focus=main.indexOf('class="mobile-home-focus"');
-  const race=main.indexOf('<F1RaceMobileSpotlight/>');
-  const ordinary=main.indexOf('class="watch-home-cta watch-home-cta-desktop"');
-  assert.ok(focus>=0 && race>focus && ordinary>race);
-  assert.match(main, /!league && <div class="f1-mobile-race-host">/);
+  const race=main.indexOf('<F1LiveTiming compact homePlacement="mobile"/>');
+  assert.ok(race>=0 && race<focus);
+  assert.doesNotMatch(main, /<F1RaceMobileSpotlight/);
+  assert.equal((main.match(/<F1LiveTiming /g)||[]).length,2);
   assert.match(css, /max-width:800px/);
-  assert.match(css, /\.watch-home-cta-desktop \{display:none!important;/);
-  assert.match(css, /\.f1-mobile-race-host \{display:none;/);
+  assert.match(css, /\.f1-home-session--mobile\{display:none;/);
+  assert.match(css, /\.f1-home-session--mobile\{display:block;/);
+  assert.match(css, /\.f1-home-session--desktop\{display:none;/);
+  assert.match(source("f1-live-timing.tsx"), /if \(homePlacement && !homeKind\) return null;/);
 });
 
 test("race board checks verified race timing and automatically restores the TV link",()=>{
@@ -29,9 +31,9 @@ test("race board checks verified race timing and automatically restores the TV l
   assert.match(component, /activityPhase\(session,clock,finished\)==="active"/);
   assert.match(component, /freshActivitySnapshot\(feed\?\.updated_at,clock\)/);
   assert.match(component, /if \(!visible\) return null;/);
-  assert.match(source("main.tsx"), /watch-home-cta watch-home-cta-mobile/);
   assert.match(component, /\.sort\(\(a,b\)=>a.rank-b.rank\)/);
   assert.match(component, /<F1TeamLogo name=\{row.team\|\|""\}\/>/);
   assert.doesNotMatch(component, /mockData|Math\.random\(\).*rank|faker/i);
 });
+
 

@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 const source=path=>readFileSync(new URL("../src/"+path,import.meta.url),"utf8");
 test("F1 live panel renders only real active classifications",()=>{
  const page=source("f1-live-timing.tsx");
- assert.match(page,/if \(!weekend \|\| weekend.session.status==="finished_window"/);
+ assert.match(page,/if \(!homePlacement && \(!weekend \|\| weekend.session.status==="finished_window"/);
  assert.match(page,/Boolean\(data\?\.active && data\.drivers\?\.length\)/);
  assert.match(page,/\{verified&&<div class="f1-live-mini-table"/);
  assert.match(page,/!verified&&!published&&planned&&<div class="f1-live-mini-awaiting"/);
@@ -19,16 +19,16 @@ test("F1 live panel renders only real active classifications",()=>{
  assert.match(page,/driver\.lap_time/);
  assert.doesNotMatch(page,/Math\.random|mockData|placeholder.*drivers/i);
 });
-test("Home right rail keeps F1 card, live timing, Colapinto, champions, combat and football history",()=>{
+test("Home right rail places active F1 immediately below focus and keeps the ordinary sections",()=>{
  const main=source("main.tsx");
  const rail=main.split('aria-label="Resumen de la jornada e históricos"',2)[1].split("</aside>",1)[0];
- const order=['class="f1-home-feature panel"',"<F1LiveTiming compact/>","<ColapintoPanel/>",
-   "<F1Champions compact/>","<CombatSportsPanel compact/>",'class="home-historics"',"<FootballLegendsCompare compact/>",
+ const order=['<Focus match={spotlight}', '<F1LiveTiming compact homePlacement="desktop"/>', '<LatenteNews compact vertical />', 'class="f1-home-feature panel"',
+   "<F1Champions compact/>","<CombatSportsPanel compact/>",'class="home-historics"',
    "<WorldScorersSection/>","<ClubHonours/>","<NationalHonours/>"];
  const positions=order.map(marker=>rail.indexOf(marker));
  assert.ok(positions.every(p=>p>=0),JSON.stringify(positions));
  assert.deepEqual(positions,[...positions].sort((a,b)=>a-b));
- assert.match(main,/!league && <F1LiveTiming compact\/>/);
+ assert.match(main,/!league && <F1LiveTiming compact homePlacement="desktop"\/>/);
 });
 test("F1 timing is tiny and responsive in the home rail",()=>{
  const css=source("f1-live-timing.css");
@@ -64,4 +64,5 @@ test("F1 post-session fallback never masquerades as live and always links offici
  assert.match(css,/\.f1-live-mini-status--published/);
  assert.match(css,/\.f1-live-mini-result-row/);
 });
+
 

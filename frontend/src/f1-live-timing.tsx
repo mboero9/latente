@@ -1,4 +1,5 @@
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
+import { activeF1HomeSession } from "./f1-home-session";
 import { useApi } from "./api";
 import { F1TeamLogo, F1Portrait } from "./f1-media";
 import { SportNavLogo } from "./sport-nav-logo";
@@ -28,6 +29,7 @@ type F1LiveResponse = {
   drivers:F1LiveDriver[];total_laps?:number|null;
   updated_at?:string;provider?:string;weekend?:F1Weekend|null;
   reason_code?:string;positions_only?:boolean;event?:string;
+  race_finished?:boolean;refresh_seconds?:number;
   completed?:CompletedResults|null;
 };
 const lang=()=>uiLocale().startsWith("pt")?"pt":uiLocale().startsWith("en")?"en":"es";
@@ -109,11 +111,19 @@ const actualKind=(name:string|undefined):F1Session["kind"]|null=>{
 
 /** The official session schedule is visible even without a licensed timing feed.
  * A red LIVE indicator and drivers appear only when the provider confirms both. */
-export function F1LiveTiming({compact=true}:{compact?:boolean}){
+export function F1LiveTiming({compact=true,homePlacement}:{compact?:boolean;homePlacement?:"mobile"|"desktop"}){
   const {result}=useApi<F1LiveResponse>("/api/f1/live-timing",20000);
   const [all,setAll]=useState(false);
+  const [clock,setClock]=useState(()=>Date.now());
+  useEffect(()=>{
+    if (!homePlacement) return;
+    const timer=window.setInterval(()=>setClock(Date.now()),5000);
+    return ()=>window.clearInterval(timer);
+  },[homePlacement]);
   const data=result?.data;
   const weekend=data?.weekend;
+  const homeKind=activeF1HomeSession(data,clock);
+  if (homePlacement && !homeKind) return null;
   const verified=Boolean(data?.active && data.drivers?.length);
   const completed=data?.completed;
   // Show a paid-provider starting grid between qualifying and the race.
@@ -124,13 +134,13 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
      (completed.kind==="qualifying" && weekend?.session?.kind==="race" &&
       weekend?.session?.status==="upcoming")));
   // Hide the weekend sidebar after the race: historical results remain on the F1 page.
-  if (!weekend || weekend.session.status==="finished_window" && !weekend.next_session) return null;
+  if (!homePlacement && (!weekend || weekend.session.status==="finished_window" && !weekend.next_session)) return null;
   const t=content[lang()];
   const unavailable=data?.reason_code==="plan_required"?t.planUnavailable:
     data?.reason_code==="quota_exhausted"?t.quotaUnavailable:
     ["authentication_failed","provider_unavailable","provider_rejected","invalid_response"].includes(data?.reason_code||"")
       ?t.providerUnavailable:t.waiting;
-  const planned=weekend?.session;
+  const planned=homePlacement && weekend?.session.kind!==homeKind?undefined:weekend?.session;
   const kind=verified?(actualKind(data?.session)||planned?.kind||"race"):(planned?.kind||"race");
   const displayName=verified&&data?.session
     ? actualKind(data.session)==="qualifying"?t.qualifying:
@@ -145,7 +155,7 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
   const fetchedLabel=fetched&&!Number.isNaN(fetched.getTime())
     ? fetched.toLocaleTimeString(uiLocale(),{hour:"2-digit",minute:"2-digit",timeZone:"America/Argentina/Buenos_Aires"})
     : null;
-  return <section class="f1-live-mini panel" aria-label="F1 session and live timing">
+  return <section class={"f1-live-mini panel"+(homePlacement?` f1-home-session--${homePlacement}`:"")} aria-label="F1 session and live timing">
     <div class="f1-live-mini-head">
       <span class="f1-live-mini-brand" aria-hidden="true">
         <SportNavLogo slug="f1" fallback="F1"/>
@@ -236,4 +246,5 @@ export function F1LiveTiming({compact=true}:{compact?:boolean}){
     <a class="f1-live-mini-section-link" href="#/sport/f1">{t.toF1} ↗</a>
   </section>
 }
+
 

@@ -206,3 +206,11 @@
   font-size:.78rem;text-align:center;font-weight:750;text-decoration:none;}
 .f1-live-mini-section-link:hover{background:#2b5f87;color:#fff!important;}
 @media(max-width:550px){.f1-live-mini-driver-identity .f1-driver-photo{width:22px;height:22px;flex-basis:22px;}}
+
+/* The active session leads mobile Home and follows En foco in the desktop rail. */
+.home-content-columns .f1-home-session--mobile{display:none;}
+@media(max-width:800px){
+  .home-content-columns .f1-home-session--mobile{display:block;margin:0 0 15px;}
+  .home-content-columns .f1-home-session--desktop{display:none;}
+}
+
