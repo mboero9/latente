@@ -103,3 +103,21 @@ def test_failed_refresh_cannot_keep_old_live_times_visible_indefinitely():
     snapshot = {"event_id": "600057449", "fixture_id": "401839136",
                 "positions_only": True, "drivers": [{"driver_id": "5501", "gap": None}]}
     assert timing.attach_timing(snapshot)["drivers"][0]["gap"] is None
+
+
+def test_positions_without_times_activate_backup_and_replace_the_entire_order():
+    primary = {"active": True, "session": "3rd Qualifying", "drivers": [{"driver": "A", "lap_time": None}]}
+    fallback = {"active": True, "session": "Qualifying", "drivers": [{"driver": "B", "gap": "+0.165"}]}
+    assert timing.needs_timing_fallback(primary)
+    assert timing.choose_timing_feed(primary, fallback) is fallback
+    primary["drivers"][0]["lap_time"] = "1:34.123"
+    assert not timing.needs_timing_fallback(primary)
+    assert timing.choose_timing_feed(primary, fallback) is primary
+
+
+def test_earlier_practice_or_published_results_cannot_replace_active_qualifying():
+    primary = {"active": True, "session": "1st Qualifying", "drivers": [{"driver": "A"}]}
+    fallback = {"active": True, "session": "3rd Practice", "drivers": [{"lap_time": "1:34.123"}]}
+    assert timing.choose_timing_feed(primary, fallback) is primary
+    fallback = {"active": False, "completed": {"available": True}}
+    assert timing.choose_timing_feed(primary, fallback) is primary

@@ -1427,6 +1427,7 @@ def f1_live_timing_endpoint():
     from .f1_session_schedule import austin_weekend
     from .f1_completed_results import completed_f1_results
     from .f1_espn import espn_f1_timing
+    from .f1_espn_timing import needs_timing_fallback, choose_timing_feed
     from .f1_race_grid import current_race_grid
     from .f1_official_race_schedule import official_race_window
     from .f1_official_austin import austin_qualifying_snapshot
@@ -1436,10 +1437,9 @@ def f1_live_timing_endpoint():
     grid = current_race_grid() if settings.mode == "api" else {
         "weekend": None, "completed": None}
     live = f1_live_timing()
-    if not (live.get("active") and live.get("drivers")):
+    if needs_timing_fallback(live):
         fallback = espn_f1_timing()
-        if fallback.get("active") or (fallback.get("completed") or {}).get("available"):
-            live = fallback
+        live = choose_timing_feed(live, fallback)
     completed = live.pop("completed", None)
     if not (live.get("active") and live.get("drivers")):
         completed = (grid.get("completed") or austin_qualifying_snapshot() or
@@ -1708,3 +1708,4 @@ def rugby_reference_feed(competition: str, season: int | None = Query(None, ge=2
     except ValueError:
         raise HTTPException(422, "Competición o temporada inválida")
     return {"data": data, "meta": meta([], coverage=data.get("available", False))}
+

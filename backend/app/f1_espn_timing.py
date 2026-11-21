@@ -13,6 +13,29 @@ _lock = threading.Lock()
 _cache = {}
 
 
+def needs_timing_fallback(snapshot):
+    return not (snapshot.get("active") and snapshot.get("drivers") and
+                any(row.get("lap_time") or row.get("fastest_lap") or row.get("gap")
+                    for row in snapshot["drivers"]))
+
+
+def choose_timing_feed(primary, fallback):
+    """Select a complete classification; never mix orders from different feeds."""
+    primary_live = bool(primary.get("active") and primary.get("drivers"))
+    if primary_live and not needs_timing_fallback(primary):
+        return primary
+    def kind(data):
+        name = str(data.get("session") or "").lower()
+        return next((value for token, value in [("practice", "practice"), ("quali", "qualifying"),
+                    ("sprint", "sprint"), ("race", "race")] if token in name), None)
+    if fallback.get("active") and fallback.get("drivers"):
+        if not primary_live or (kind(primary) is not None and kind(primary) == kind(fallback)):
+            return fallback
+    if not primary_live and (fallback.get("completed") or {}).get("available"):
+        return fallback
+    return primary
+
+
 def _duration(stat):
     if not isinstance(stat, dict):
         return None
