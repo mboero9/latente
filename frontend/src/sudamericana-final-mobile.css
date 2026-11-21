@@ -1,5 +1,3 @@
-.sudamericana-final-mobile{display:none}
-@media(max-width:700px){
   .sudamericana-final-mobile{display:block;min-width:0;margin:12px 0 20px;overflow:hidden;color:#f5f4ef;background:linear-gradient(145deg,#25282d,#111317);border:1px solid #a28a54;border-bottom:4px solid #40331b;border-radius:15px;box-shadow:inset 0 1px #fff3,0 5px 0 #15100b,0 12px 24px #07152933}
   .sudamericana-final-mobile__art{display:block;line-height:0}
   .sudamericana-final-mobile__art img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain}
@@ -15,4 +13,48 @@
   .sudamericana-final-mobile__lineups a{color:#b6def6;text-decoration:underline}
   .sudamericana-final-mobile__more{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;color:#f3d58e;font-size:1rem;font-weight:750;text-decoration:none}
   .sudamericana-final-mobile :focus-visible{outline:3px solid #83d3ff;outline-offset:3px}
+.sudamericana-final-mobile__heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sudamericana-final-mobile__heading>div>span{display:block;margin-bottom:5px;color:#d5c18e;font-size:.875rem;letter-spacing:.06em}
+.sudamericana-final-mobile__badge{display:inline-block;padding:7px 9px;border:1px solid #b49b64;border-radius:6px;color:#f4db9e;font-size:.875rem;line-height:1.2}
+.sudamericana-final-mobile__badge.is-live{color:#fff;background:#a22030;border-color:#e27683}
+.sudamericana-final-mobile__content h3{margin:6px 0 10px;color:#f3d58e;font-size:1rem;line-height:1.35}
+.sudamericana-final-mobile__scoreboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,1fr) minmax(0,1fr);align-items:center;gap:8px;margin-top:14px;padding:15px 8px;background:radial-gradient(ellipse at top,#3b4e6b70,transparent 80%),#080b1170;border:1px solid #ffffff20;border-radius:12px;box-shadow:inset 0 2px 7px #0008}
+.sudamericana-final-mobile__scoreboard>a{display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;text-decoration:none;text-align:center;font-size:.875rem;line-height:1.3}
+.sudamericana-final-mobile__scoreboard .team-mark{width:58px;height:58px;background:#fff;border-radius:10px;padding:5px;box-sizing:border-box;box-shadow:0 4px 7px #0008}
+.sudamericana-final-mobile__scoreboard .team-mark img{width:100%;height:100%;object-fit:contain}
+.sudamericana-final-mobile__score{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;min-width:0}
+.sudamericana-final-mobile__score>strong{display:flex;justify-content:center;gap:7px;color:#fff;font-size:clamp(2rem,5vw,3rem);font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.sudamericana-final-mobile__score>strong>span{color:#b8c3d1}
+.sudamericana-final-mobile__score>span{font-size:.875rem;line-height:1.3;color:#dde1e8}
+.sudamericana-final-mobile__score>b{color:#f3d58e;font-size:1rem;font-variant-numeric:tabular-nums}
+.sudamericana-final-mobile__warning{padding:10px;background:#513f1f;border:1px solid #c5a463;border-radius:8px}
+.sudamericana-final-mobile__warning button{min-height:44px;padding:5px 12px;margin-top:5px;border:1px solid #c5a463;border-radius:6px;color:#fff;background:#2b261b;font-size:1rem;cursor:pointer}
+.sudamericana-final-mobile__shootout{text-align:center;border:1px solid #b49b64;border-radius:8px;padding:9px}
+.sudamericana-final-mobile__timeline{margin-top:15px;min-width:0}
+.sudamericana-final-mobile__timeline>ol{list-style:none;margin:0;padding:0;max-height:330px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.sudamericana-final-mobile__timeline li{display:grid;grid-template-columns:45px 28px minmax(0,1fr);gap:7px;padding:11px 0;border-bottom:1px solid #ffffff20;align-items:baseline;font-size:.875rem}
+.sudamericana-final-mobile__timeline li>b{color:#f3d58e;font-variant-numeric:tabular-nums}
+.sudamericana-final-mobile__timeline li>span{font-size:.875rem}
+.sudamericana-final-mobile__timeline li strong{color:#fff;font-size:.875rem}
+.sudamericana-final-mobile__timeline li p{margin:4px 0;font-size:1rem}
+.sudamericana-final-mobile__timeline li small{font-size:.875rem;color:#c7ced9}
+.sudamericana-final-mobile__squad{min-width:0;margin:10px 0;padding:10px;border:1px solid #ffffff20;border-radius:9px;background:#080b1140}
+.sudamericana-final-mobile__squad ol{list-style:none;margin:0;padding:0}
+.sudamericana-final-mobile__squad li{display:flex;gap:10px;padding:5px 0;font-size:1rem}
+.sudamericana-final-mobile__squad li b{flex:0 0 25px;color:#f3d58e}
+.sudamericana-final-mobile__squad summary{color:#d6e2f6;cursor:pointer;min-height:44px;padding:12px 0;box-sizing:border-box}
+@media(min-width:701px){
+  .sudamericana-final-mobile{display:grid;grid-template-columns:minmax(180px,25%) minmax(0,1fr);align-items:start;margin:15px 0 22px}
+  .sudamericana-final-mobile__content{padding:20px}
+  .sudamericana-final-mobile__content h2{font-size:1.5rem}
+  .sudamericana-final-mobile__watch{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sudamericana-final-mobile--tracking{display:block}
+  .sudamericana-final-mobile__live-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+  .sudamericana-final-mobile__squads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media(max-width:400px){
+  .sudamericana-final-mobile__content{padding:11px}
+  .sudamericana-final-mobile__heading{gap:7px}
+  .sudamericana-final-mobile__scoreboard{padding:12px 6px;gap:5px;grid-template-columns:minmax(0,1fr) 95px minmax(0,1fr)}
+  .sudamericana-final-mobile__scoreboard .team-mark{width:48px;height:48px}
 }
