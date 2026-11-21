@@ -216,8 +216,6 @@ export function MultisportHome() {
       <div>
         <span class="eyebrow">LATENTE · OTROS DEPORTES</span>
         <h2>Resultados en vivo · Multideporte</h2>
-        <p>El fútbol sigue siendo nuestra prioridad. Aquí mostramos marcadores verificados
-          de otras disciplinas, sin consumir consultas adicionales de API-Football.</p>
       </div>
       <span class="multi-home-source">Datos según cobertura · Hora ARG</span>
     </div>
