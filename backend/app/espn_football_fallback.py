@@ -272,10 +272,19 @@ def refresh_espn_fallback():
         return {"enabled": False, "leagues": 0, "updated": 0, "errors": 0}
     # Nations League stays first; reserve slots for Argentine ascenso before
     # other competitions so a six-league cap cannot starve its scoreboards.
+    # Temporary MLS playoff spotlight, without increasing the six-league cap.
+    miami_kickoff = datetime(2026, 11, 21, 23, tzinfo=timezone.utc)
+    miami_spotlight = (miami_kickoff - timedelta(minutes=30) <= now <= miami_kickoff + timedelta(hours=3)
+        and any(f["league_id"] == 253
+                and abs((f["kickoff"] - miami_kickoff).total_seconds()) <= 3600
+                and {normalized_team(f["home"]), normalized_team(f["away"])} &
+                    {"inter miami"}
+                and any(normalized_team(n).startswith("columbus crew") for n in (f["home"], f["away"]))
+                for f in fixtures))
     selected = sorted(
         {f["league_id"] for f in fixtures},
         key=lambda lid: (
-            0 if lid == 5 else 1 if lid in (129, 131, 132) else 2,
+            -1 if lid == 253 and miami_spotlight else 0 if lid == 5 else 1 if lid in (129, 131, 132) else 2,
             tuple(LEAGUES).index(lid),
         ),
     )[:MAX_LEAGUES]
