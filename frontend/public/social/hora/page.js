@@ -40,7 +40,15 @@ async function load(){
     const res=await fetch("/social/hora/data.json",{cache:"no-store"});
     if(!res.ok)throw new Error("HTTP "+res.status);
     const data=await res.json();
-    const items=Array.isArray(data.items)?data.items:[];
+    const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+    const now=Date.now();
+    const items=(Array.isArray(data.items)?data.items:[]).filter(c=>{
+      if(c.kind==="partidos")return c.date===today;
+      if(c.kind!=="noticias")return false;
+      const stamp=Date.parse(c.published_at||"");
+      if(Number.isFinite(stamp))return stamp<=now&&now-stamp<=48*3600*1000;
+      return c.date===today;
+    });
     renderSection(document.getElementById("noticias"),items,"noticias");
     renderSection(document.getElementById("partidos"),items,"partidos");
     const stamp=data.source_checked_at?new Date(data.source_checked_at).toLocaleString("es-AR",{timeZone:"America/Argentina/Buenos_Aires"}):"sin fecha";
@@ -51,3 +59,5 @@ async function load(){
   }
 }
 load();
+// Recheck the published edition and discard expired fixtures without a page reload.
+window.setInterval(load,60_000);
