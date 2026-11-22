@@ -2,37 +2,37 @@
   "data": {
     "version": 1,
     "season": 2026,
-    "updated_at": "2026-11-10T20:33:09.410Z",
-    "through": "2026-11-08",
+    "updated_at": "2026-11-22T16:12:23.674Z",
+    "through": "2026-11-21",
     "standings": {
       "antonelli": {
         "position": 1,
-        "points": 390,
+        "points": 402,
         "team": "Mercedes"
       },
       "verstappen": {
         "position": 2,
-        "points": 279,
+        "points": 304,
         "team": "Red Bull Racing"
       },
       "hamilton": {
-        "position": 4,
-        "points": 261,
+        "position": 3,
+        "points": 267,
         "team": "Ferrari"
       },
       "norris": {
-        "position": 6,
-        "points": 246,
+        "position": 5,
+        "points": 264,
         "team": "McLaren"
       },
       "gasly": {
         "position": 10,
-        "points": 42,
+        "points": 52,
         "team": "Alpine"
       },
       "colapinto": {
         "position": 12,
-        "points": 27,
+        "points": 35,
         "team": "Alpine"
       }
     },
@@ -1325,12 +1325,76 @@
           }
         },
         "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1299/brazil/fastest-laps"
+      },
+      {
+        "id": "1300",
+        "name": "Las Vegas",
+        "code": "LVG",
+        "date": "2026-11-21",
+        "source": "https://www.formula1.com/en/results/2026/races/1300/las-vegas/race-result",
+        "colapinto": {
+          "position": 6,
+          "status": "FIN",
+          "points": 8,
+          "team": "Alpine",
+          "laps": 50,
+          "time": "+7.955s",
+          "fastest_lap": "1:36.207"
+        },
+        "gasly": {
+          "position": 5,
+          "status": "FIN",
+          "points": 10,
+          "team": "Alpine",
+          "laps": 50,
+          "time": "+2.927s",
+          "fastest_lap": "1:36.057"
+        },
+        "comparisons": {
+          "verstappen": {
+            "position": 1,
+            "status": "FIN",
+            "laps": 50,
+            "time": "1:27:39.624",
+            "points": 25,
+            "team": "",
+            "fastest_lap": "1:36.450"
+          },
+          "antonelli": {
+            "position": 4,
+            "status": "FIN",
+            "laps": 50,
+            "time": "+2.574s",
+            "points": 12,
+            "team": "",
+            "fastest_lap": "1:36.235"
+          },
+          "hamilton": {
+            "position": 7,
+            "status": "FIN",
+            "laps": 50,
+            "time": "+12.795s",
+            "points": 6,
+            "team": "",
+            "fastest_lap": "1:36.452"
+          },
+          "norris": {
+            "position": 2,
+            "status": "FIN",
+            "laps": 50,
+            "time": "+0.639s",
+            "points": 18,
+            "team": "",
+            "fastest_lap": "1:36.182"
+          }
+        },
+        "fastest_laps_source": "https://www.formula1.com/en/results/2026/races/1300/las-vegas/fastest-laps"
       }
     ]
   },
   "meta": {
     "mode": "archive",
     "source": "Formula 1 · resultados oficiales",
-    "fetched_at": "2026-11-10T20:33:09.410Z"
+    "fetched_at": "2026-11-22T16:12:23.674Z"
   }
 }
