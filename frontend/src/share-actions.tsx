@@ -4,7 +4,6 @@ import type { Language } from "./i18n";
 import "./share-actions.css";
 import { MobileNBADaily } from "./mobile-nba-daily";
 import { MobileUFCDaily } from "./ufc-daily";
-import { SudamericanaFinalMobile } from "./sudamericana-final-mobile";
 
 declare global {
   interface Window {
@@ -69,7 +68,7 @@ function AgendaDiscovery({language}: {language: Language}) {
 }
 
 export function OrganicDiscovery({language}: {language: Language}) {
-  return <><SudamericanaFinalMobile/><MobileUFCDaily fallback={<MobileNBADaily fallback={<AgendaDiscovery language={language}/>}/>}/></>;
+  return <><MobileUFCDaily fallback={<MobileNBADaily fallback={<AgendaDiscovery language={language}/>}/>}/></>;
 }
 
 
