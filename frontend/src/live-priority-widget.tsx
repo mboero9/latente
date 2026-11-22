@@ -1,6 +1,7 @@
 import { useApi } from "./api";
 import { SportNavLogo } from "./sport-nav-logo";
 import { TeamMark } from "./team-mark";
+import { selectDailyNBA, type DailyNBAGame } from "./mobile-nba-model";
 import { pickPriorityGame } from "./live-priority-model";
 import type { Feed, Game, League } from "./live-priority-model";
 export { isConfirmedLive, pickPriorityGame } from "./live-priority-model";
@@ -20,13 +21,15 @@ function statusText(league:League, game:Game):string {
 
 /** One verified game, strict NBA → MLB → NFL → tennis → NHL priority. */
 export function LivePriorityWidget(){
-  const {result:nba}=useApi<Feed>("/api/scoreboard/nba",60000);
+  const {result:nba}=useApi<Feed & {games?:DailyNBAGame[]}>("/api/scoreboard/nba",30000);
   const {result:mlb}=useApi<Feed>("/api/scoreboard/mlb",60000);
   const {result:nfl}=useApi<Feed>("/api/scoreboard/nfl",60000);
   const {result:tennis}=useApi<Feed>("/api/scoreboard/tennis",60000);
   const {result:nhl}=useApi<Feed>("/api/scoreboard/nhl",60000);
+  const daily=selectDailyNBA(nba?.data.games || []);
+  const distinctNBA=nba?.data ? {...nba.data,games:nba.data.games?.filter(game=>game.id!==daily?.id)} : undefined;
   const pick=pickPriorityGame({
-    nba:nba?.data, mlb:mlb?.data, nfl:nfl?.data, tennis:tennis?.data, nhl:nhl?.data,
+    nba:distinctNBA, mlb:mlb?.data, nfl:nfl?.data, tennis:tennis?.data, nhl:nhl?.data,
   });
   if(!pick) return null;
   const {league,game}=pick;
