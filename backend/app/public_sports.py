@@ -103,6 +103,8 @@ def formula_one(year=None):
             return {"available": False, "message": "Temporada sin clasificaciones confirmadas"}
         return {
             "available": True, "season": year, "round": drivers.get("round"),
+            "constructors_round": constructors.get("round"),
+            "refresh_seconds": 300 if year == datetime.now(timezone.utc).year else 3600,
             "updated_at": datetime.now(timezone.utc).isoformat(),
             "provider": "Jolpica / Ergast",
             "drivers": enrich_driver_rows([{
@@ -120,7 +122,7 @@ def formula_one(year=None):
             } for row in constructors.get("ConstructorStandings", []) if row.get("position") and row.get("points")],
             "last_race": last_race, "upcoming": upcoming,
         }
-    return _cached(("f1", year), 3600, produce)
+    return _cached(("f1", year), 300 if year == datetime.now(timezone.utc).year else 3600, produce)
 
 
 def _nba_rows(node, label="NBA"):
@@ -186,7 +188,7 @@ def nba(season=None):
             "rows": entries, "count": len(entries),
             "note": "Temporada regular; la temporada NBA se identifica por el año de inicio.",
         }
-    return _cached(("nba_start_year_v2", season), 10800, produce)
+    return _cached(("nba_start_year_v2", season), 900, produce)
 
 
 def cricket(competition="ipl"):
@@ -258,4 +260,4 @@ def us_league(sport, season=None):
                 "updated_at": datetime.now(timezone.utc).isoformat(),
                 "provider": "ESPN", "count": len(entries),
                 "note": "Datos de temporada regular según el proveedor. La cobertura de temporadas antiguas puede variar."}
-    return _cached((sport, season), 10800, produce)
+    return _cached((sport, season), 900, produce)

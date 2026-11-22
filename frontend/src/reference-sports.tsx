@@ -17,7 +17,7 @@ import { SportNavLogo } from "./sport-nav-logo";
 import { NBAHistory, NBATeams } from "./nba-hub";
 import { USPlayoffBracket } from "./us-playoff-bracket";
 
-type F1 = { available:boolean; message?:string; season:number; round?:string;
+type F1 = { available:boolean; message?:string; season:number; round?:string; constructors_round?:string; refresh_seconds?:number;
   drivers:{rank:number;name:string;nationality?:string|null;team:string;family_name?:string|null;photo?:string|null;team_colour?:string|null;team_nationalities?:(string|null)[];points:number;wins:number}[];
   constructors:{rank:number;name:string;nationality?:string|null;points:number;wins:number}[];
   upcoming?:{name:string;date:string;circuit:string}|null;
@@ -62,7 +62,7 @@ export function ReferenceSportPage({slug}:{slug:string}) {
   const isUS=["nhl","mlb","nfl","wnba"].includes(slug);
   const query = isCricket ? `?competition=${competition}` : `?season=${season}`;
   const {result,loading,error,retry} = useApi<F1 | NBA | Cricket>(
-    isF1||isNba||isCricket||isUS ? `/api/reference/${slug}${query}` : null, isF1 ? 60000 : 3600000);
+    isF1||isNba||isCricket||isUS ? `/api/reference/${slug}${query}` : null, 60000);
   const data=result?.data;
   const f1Data=isF1 && data?.available ? data as F1 : undefined;
   const finish=isF1 ? selectRaceFinish(season,f1Data?.last_race) : null;
@@ -225,6 +225,13 @@ function F1Content({data,tab,setTab}:{data:F1;tab:"drivers"|"constructors"|"resu
       <button class={tab==="results"?"active":""} onClick={()=>setTab("results")}>Última carrera</button>
     </div>
     <h2 class="sport-section-title">{tab==="drivers"?"Campeonato de pilotos":tab==="constructors"?"Copa de constructores":"Resultado del último GP"} · {data.season}</h2>
+    <p class="updated">{tab==="results"
+      ? `Resultado del ${data.last_race?.date||"último GP"}`
+      : `Clasificación hasta la ronda ${(tab==="constructors"?data.constructors_round:data.round)||"no informada"}`}
+      {" · "}Consulta: {data.updated_at ? new Date(data.updated_at).toLocaleString(uiLocale()) : "pendiente"}
+      {data.stale && " · Se conserva la última actualización válida"}
+      {" · "}Comprobación automática cada {Math.round((data.refresh_seconds||300)/60)} minutos.
+    </p>
     <F1MobileRows data={data} tab={tab}/>
     <div class="panel table-scroll f1-desktop-standings" role="region"
       aria-label={`Tabla completa de ${tab==="drivers"?"pilotos":tab==="constructors"?"constructores":"última carrera"}`}
