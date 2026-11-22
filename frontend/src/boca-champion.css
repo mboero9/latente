@@ -63,3 +63,49 @@
   .boca-champion-stats > span { flex: 1 1 25%; min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .boca-champion-card { transition: none; } }
+
+
+/* Copa Sudamericana · photographic editorial card */
+.boca-victory{isolation:isolate;overflow:hidden;border:1px solid #c8ac665e;border-radius:20px;background:radial-gradient(ellipse at 90% 0,#1c3d62 0,transparent 52%),#07172d;color:#f6f6f0;box-shadow:0 20px 42px #05122336,0 3px 0 #031020,inset 0 1px #ffffff18}
+.boca-victory-header{padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #ffffff16}
+.boca-victory-edition{display:flex;align-items:center;gap:12px;color:#e3c983;font-size:.8rem;letter-spacing:.1em;font-weight:750}
+.boca-victory-edition b{padding-left:12px;border-left:1px solid #bba56680}
+.boca-victory-header>img{width:90px;height:32px;object-fit:contain;background:#f6f8fa;padding:5px;border-radius:6px}
+.boca-victory-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;padding:22px}
+.boca-victory-photos{display:flex;flex-direction:column;gap:12px;min-width:0}
+.boca-victory-main-photo{position:relative;flex:1;display:block;min-height:290px;border-radius:12px;overflow:hidden;background:#0d2747;box-shadow:0 10px 22px #0005,inset 0 1px #fff2}
+.boca-victory-main-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.boca-victory-photo-caption{position:absolute;inset:auto 0 0;padding:55px 18px 18px;background:linear-gradient(transparent,#031023e8);color:#fff;font-size:clamp(1rem,1.8vw,1.45rem);font-weight:850;letter-spacing:-.02em;text-shadow:0 2px 4px #0008}
+.boca-victory-photo-caption small{display:block;margin-top:7px;font-size:.8rem;font-weight:500;letter-spacing:.05em;color:#e3d3a5}
+.boca-victory-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.boca-victory-gallery a{display:block;aspect-ratio:2.1;overflow:hidden;border-radius:9px;background:#0d2747;box-shadow:0 5px 12px #0004}
+.boca-victory-gallery img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block;transition:transform .2s}
+.boca-victory-gallery a:hover img{transform:scale(1.03)}
+.boca-victory-copy{display:flex;flex-direction:column;gap:14px;min-width:0;padding:6px 2px}
+.boca-victory-tag{color:#e3c983;font-size:.8rem;letter-spacing:.1em;font-weight:750}
+.boca-victory-copy h2{font-size:clamp(2.4rem,5vw,4.4rem);line-height:.94;letter-spacing:-.065em;margin:0;color:#fff;font-weight:900;text-shadow:0 3px 0 #0003}
+.boca-victory-copy h2 em{font-style:normal;color:#f1d07b}
+.boca-victory-deck{margin:0;color:#cdd7e6;font-size:1rem;line-height:1.5}
+.boca-victory-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;text-align:center;text-decoration:none;color:inherit;padding:15px 10px;border:1px solid #e5c66d42;border-radius:13px;background:linear-gradient(145deg,#ffffff0e,#00000020);box-shadow:0 7px 14px #0003,inset 0 1px #ffffff18}
+.boca-victory-team{display:grid;justify-items:center;gap:8px;font-size:.875rem}
+.boca-victory-team .team-mark{width:48px;height:48px;filter:drop-shadow(0 4px 4px #0005)}
+.boca-victory-scoreline{display:grid;gap:6px}
+.boca-victory-scoreline strong{font-size:clamp(2rem,4vw,3rem);color:#f7d781;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.04em}
+.boca-victory-scoreline i{font-style:normal;color:#c7d2e080;font-weight:400}
+.boca-victory-scoreline small{font-size:.75rem;letter-spacing:.12em;color:#cdd7e6}
+.boca-victory-goals{margin:0;color:#e3c983;font-size:.75rem;font-weight:750;line-height:1.6;letter-spacing:.08em}
+.boca-victory-goals span{display:block;color:#e7edf5;font-size:.875rem;font-weight:500;letter-spacing:0}
+.boca-victory-titles{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.boca-victory-titles>span,.boca-victory-titles>strong{border:1px solid #e3c98340;border-radius:6px;padding:7px 9px;font-size:.875rem;color:#b3bfd0;background:#ffffff05}
+.boca-victory-titles>strong{background:linear-gradient(145deg,#fae8ae,#c3a255);color:#13233a;border-color:#f9dfa0;box-shadow:0 4px 9px #0003,inset 0 1px #fff6}
+.boca-victory-titles small{font-size:.8rem;color:#e3c983;letter-spacing:.08em;font-weight:750}
+.boca-victory-stat-labels,.boca-victory-stat-row{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px;text-align:center;align-items:center;padding:7px 0;font-size:.875rem;border-bottom:1px solid #ffffff0d}
+.boca-victory-stat-labels{font-size:.75rem;letter-spacing:.04em;color:#b6c4d9}
+.boca-victory-stat-row b:first-child{color:#f1d07b}
+.boca-victory-button{align-self:stretch;padding:12px 16px;text-align:center;border-radius:8px;color:#10203b;background:linear-gradient(145deg,#f4dfa3,#d9bb72);font-size:.875rem;font-weight:800;text-decoration:none;box-shadow:0 4px 0 #9a7b3b55,inset 0 1px #fff8}
+.boca-victory-button:hover{filter:brightness(1.08)}
+.boca-victory a:focus-visible{outline:3px solid #f1d07b;outline-offset:4px}
+.boca-victory-footer{padding:13px 22px;border-top:1px solid #ffffff13;display:flex;justify-content:space-between;flex-wrap:wrap;gap:9px;color:#aebed1;font-size:.75rem;line-height:1.5}
+.boca-victory-footer a{color:#d6c391;text-underline-offset:3px}
+@media(max-width:700px){.boca-victory-layout{grid-template-columns:minmax(0,1fr);gap:20px;padding:14px}.boca-victory-header{padding:13px 14px}.boca-victory-edition{font-size:.75rem;letter-spacing:.04em;gap:8px}.boca-victory-header>img{width:72px;height:28px}.boca-victory-main-photo{min-height:0;aspect-ratio:1.45}.boca-victory-gallery a{aspect-ratio:2.4}.boca-victory-copy h2{font-size:clamp(3rem,12vw,4.2rem)}.boca-victory-copy{gap:14px;padding:3px 3px 6px}.boca-victory-footer{padding:12px 16px}.boca-victory-photo-caption{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){.boca-victory-gallery img{transition:none}}

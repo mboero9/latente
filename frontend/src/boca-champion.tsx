@@ -11,7 +11,7 @@ const podium = [
   { position: 3, name: "Argentinos Juniors", points: 60, played: 32, won: 17, drawn: 9, lost: 6, difference: "+10" },
 ] as const;
 
-/** Confirmed continental final. The annual league summary below is independent. */
+/** Confirmed Copa Sudamericana final, with photographs from AFA's trophy gallery. */
 export function BocaChampionHome() {
   const { result: fixture } = useApi<Match>(`/api/fixtures/${SUDAMERICANA_FINAL.id}`, 60000);
   const { result: stats } = useApi<MatchStatistics[]>(`/api/fixtures/${SUDAMERICANA_FINAL.id}/statistics`, 60000);
@@ -26,44 +26,50 @@ export function BocaChampionHome() {
     .filter(row => row.b != null && row.m != null);
   const matchLink = `#/match/${SUDAMERICANA_FINAL.id}`;
   const source = "https://www.afa.com.ar/es/posts/boca-se-corono-campeon-de-la-conmebol-sudamericana";
-  return <section class="boca-champion-home" aria-label="Boca Juniors, campeón de la Copa Sudamericana 2026" data-no-translate>
-    <article class="boca-champion-card" style="border-color:#a78c48;box-shadow:0 14px 32px #04122645,inset 0 1px 0 #ffffff18">
-      <div class="boca-champion-art" style="position:relative;min-height:170px;align-items:stretch;flex-direction:column;overflow:hidden;background:linear-gradient(145deg,#172e52,#080f21)">
-        <a href={source} target="_blank" rel="noopener noreferrer" aria-label="Fotos oficiales de la consagración en AFA" style="position:relative;display:block;flex:1;min-height:160px">
-          <img src="https://www.afa.com.ar/upload/2026/Lau/00025012-00.JPG" width="1000" height="689" loading="lazy" decoding="async" alt="Boca Juniors celebra con el trofeo de la Sudamericana 2026 en Barranquilla" style="object-fit:cover;width:100%;height:100%;max-height:none;min-height:170px" onError={e => { e.currentTarget.style.display = "none"; }}/>
-          <span style="position:absolute;bottom:0;left:0;right:0;padding:12px;color:#fff;font-size:.68rem;background:linear-gradient(transparent,#06142cde)">Fotos oficiales · AFA ↗</span>
+  const photos = [
+    {file:"00025012-00.JPG",alt:"El plantel de Boca Juniors levanta la Copa Sudamericana 2026"},
+    {file:"00025012-06.JPG",alt:"Los jugadores de Boca celebran la consagración en Barranquilla"},
+    {file:"00025012-08.JPG",alt:"Boca Juniors festeja con la Copa Sudamericana y las medallas"},
+  ];
+  return <section class="boca-champion-home boca-victory" aria-labelledby="boca-sudamericana-title" data-no-translate>
+    <header class="boca-victory-header">
+      <span class="boca-victory-edition">CONMEBOL SUDAMERICANA <b>2026</b></span>
+      <img src="/images/brand/latente-logo-420.webp" width="100" height="36" alt="Latente"/>
+    </header>
+    <div class="boca-victory-layout">
+      <div class="boca-victory-photos">
+        <a class="boca-victory-main-photo" href={source} target="_blank" rel="noopener noreferrer">
+          <img src="/images/sudamericana/campeon-2026.jpg" width="1000" height="689" decoding="async"
+            alt={photos[0].alt} onError={e=>{e.currentTarget.onerror=null;e.currentTarget.src="https://www.afa.com.ar/upload/2026/Lau/"+photos[0].file;}}/>
+          <span class="boca-victory-photo-caption">LA COPA, OTRA VEZ EN CASA <small>Barranquilla · 21 NOV 2026</small></span>
         </a>
-        <a href={source} target="_blank" rel="noopener noreferrer" style="display:block;padding:8px 12px;color:#f0d784;font-size:.74rem;text-decoration:none">Ver galería de la premiación ↗</a>
+        <div class="boca-victory-gallery">{photos.slice(1).map((photo,i)=><a href={source} target="_blank" rel="noopener noreferrer" key={photo.file}>
+          <img src={`/images/sudamericana/festejo-2026-${i+1}.jpg`} width="1000" height="689" loading="lazy" decoding="async" alt={photo.alt}
+            onError={e=>{e.currentTarget.onerror=null;e.currentTarget.src="https://www.afa.com.ar/upload/2026/Lau/"+photo.file;}}/>
+        </a>)}</div>
       </div>
-      <div class="boca-champion-copy">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-          <span class="boca-champion-kicker">CONMEBOL SUDAMERICANA · FINAL 2026</span>
-          <img src="/images/brand/latente-logo-420.webp" width="84" height="30" alt="Latente" style="object-fit:contain;background:#f4f8fb;border-radius:5px;padding:3px"/>
-        </div>
-        <div class="boca-champion-heading"><div><strong>BOCA CAMPEÓN</strong><span>21 NOV · Barranquilla, Colombia</span></div></div>
-        <a href={matchLink} aria-label="Boca Juniors 2 a 0 Atlético Mineiro, abrir ficha final" style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;text-align:center;color:inherit;text-decoration:none;background:linear-gradient(155deg,#ffffff13,#00000025);box-shadow:inset 0 1px 0 #ffffff18,0 5px 12px #0003;border:1px solid #eec85b35;border-radius:12px;padding:12px 8px">
-          <div style="display:grid;justify-items:center;gap:5px;font-size:.72rem"><TeamMark name="Boca Juniors" teamId={451} sport="football"/><b>Boca Juniors</b></div>
-          <div style="display:grid;gap:2px"><strong style="font-size:clamp(1.65rem,4vw,2.6rem);color:#ffda64;line-height:1;white-space:nowrap">2 – 0</strong><small style="font-size:.62rem;color:#d7e1f0">FINAL</small></div>
-          <div style="display:grid;justify-items:center;gap:5px;font-size:.72rem"><TeamMark name="Atlético Mineiro" teamId={1062} sport="football"/><b>Atlético Mineiro</b></div>
+      <div class="boca-victory-copy">
+        <span class="boca-victory-tag">CAMPEÓN · FINALIZADO</span>
+        <h2 id="boca-sudamericana-title">BOCA<br/><em>CAMPEÓN</em></h2>
+        <p class="boca-victory-deck">La tercera Sudamericana.<br/>Una noche para la historia.</p>
+        <a class="boca-victory-score" href={matchLink} aria-label="Boca Juniors 2 a 0 Atlético Mineiro, ver la final">
+          <span class="boca-victory-team"><TeamMark name="Boca Juniors" teamId={451} sport="football"/><b>Boca</b></span>
+          <span class="boca-victory-scoreline"><strong>2 <i>–</i> 0</strong><small>FINAL</small></span>
+          <span class="boca-victory-team"><TeamMark name="Atlético Mineiro" teamId={1062} sport="football"/><b>Atl. Mineiro</b></span>
         </a>
-        <p>Goles de Santiago Ascacíbar y Miguel Merentiel. Boca conquistó su tercera Sudamericana tras los títulos de 2004 y 2005.</p>
-        <div class="boca-champion-stats" aria-label="Datos de la consagración">
-          <span><strong>3</strong><small>Sudamericanas</small></span>
-          <span><strong>2</strong><small>Goles en la final</small></span>
-          <span><strong>0</strong><small>Goles recibidos</small></span>
+        <p class="boca-victory-goals">GOLES <span>Santiago Ascacíbar · Miguel Merentiel</span></p>
+        <div class="boca-victory-titles" aria-label="Títulos de Boca en la Copa Sudamericana">
+          <span>2004</span><span>2005</span><strong>2026</strong><small>3 COPAS</small>
         </div>
-        {rows.length > 0 ? <div style="display:grid;gap:5px" aria-label="Estadísticas de la final">
-          <span class="boca-champion-kicker">ESTADÍSTICAS · BOCA / MINEIRO</span>
-          {rows.map(row => <div key={row.label} style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px;text-align:center;padding:6px;background:#ffffff09;border-radius:6px;font-size:.77rem"><b>{row.b}</b><span>{row.label}</span><b>{row.m}</b></div>)}
-        </div> : <div style="display:grid;gap:5px" aria-label="Estadísticas verificadas del primer tiempo">
-          <span class="boca-champion-kicker">PRIMER TIEMPO · BOCA / MINEIRO</span>
-          {[["66%","Posesión","34%"],["7","Remates","1"]].map(([b,l,m]) => <div key={l} style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px;text-align:center;padding:6px;background:#ffffff09;border-radius:6px;font-size:.77rem"><b>{b}</b><span>{l}</span><b>{m}</b></div>)}
-          <small style="font-size:.66rem;color:#d7e1f0">Parcial al descanso · <a style="color:inherit" href="https://www.clarosports.com/futbol/copa-sudamericana/atletico-mineiro-vs-boca-juniors-en-vivo-la-final-de-la-copa-sudamericana-goles-al-momento-resultado-y-minuto-a-minuto/" target="_blank" rel="noopener noreferrer">Claro Sports</a>. Estadísticas finales según disponibilidad.</small>
+        {rows.length>0&&<div class="boca-victory-match-stats" aria-label="Estadísticas finales, Boca y Mineiro">
+          <div class="boca-victory-stat-labels"><b>BOCA</b><span>LA FINAL EN NÚMEROS</span><b>MINEIRO</b></div>
+          {rows.map(row=><div class="boca-victory-stat-row" key={row.label}><b>{row.b}</b><span>{row.label}</span><b>{row.m}</b></div>)}
         </div>}
-        <a class="boca-champion-action" href={matchLink}>Ver goles, estadísticas y ficha de la final ↗</a>
-        <a href={source} target="_blank" rel="noopener noreferrer" style="color:#d7e1f0;font-size:.69rem">Resultado confirmado por AFA · latente.ar</a>
+        <a class="boca-victory-button" href={matchLink}>Goles y estadísticas de la final</a>
       </div>
-    </article>
+    </div>
+    <footer class="boca-victory-footer"><span>Estadio Metropolitano Roberto Meléndez · Barranquilla</span>
+      <a href={source} target="_blank" rel="noopener noreferrer">Resultado y fotos: AFA</a><span>latente.ar</span></footer>
   </section>;
 }
 
@@ -106,3 +112,4 @@ export function BocaChampionAnnualSummary() {
     <p class="boca-champion-attribution">Fuentes del resultado y la clasificación: Boca Juniors y cobertura periodística del 7/11/2026. Esta síntesis editorial no sustituye la tabla oficial completa ni la clasificación calculada por Latente.</p>
   </section>;
 }
+

@@ -8,6 +8,8 @@ import { TeamMark } from "./team-mark";
 import { F1CountryFlag, F1Portrait, F1TeamLogo } from "./f1-media";
 import { F1Champions } from "./f1-champions";
 import { F1LiveTiming } from "./f1-live-timing";
+import { F1RaceFinish } from "./f1-race-finish";
+import { selectRaceFinish } from "./f1-race-finish-model";
 import { F1DriverGallery } from "./f1-driver-gallery";
 import { USPlayerGallery, USChampionHistory, USUpcomingGames } from "./us-sport-features";
 import { ExtendedChampions, ExtendedSchedule } from "./extended-sports";
@@ -62,6 +64,13 @@ export function ReferenceSportPage({slug}:{slug:string}) {
   const {result,loading,error,retry} = useApi<F1 | NBA | Cricket>(
     isF1||isNba||isCricket||isUS ? `/api/reference/${slug}${query}` : null, isF1 ? 60000 : 3600000);
   const data=result?.data;
+  const f1Data=isF1 && data?.available ? data as F1 : undefined;
+  const finish=isF1 ? selectRaceFinish(season,f1Data?.last_race) : null;
+  const f1WithFinish=f1Data&&finish ? {...f1Data,last_race:{
+    name:finish.name,date:finish.date,circuit:finish.circuit,
+    podium:finish.results.filter(row=>row.position<=3).map(row=>({position:row.position,name:row.driver,team:row.team})),
+    results:finish.results.map(row=>({...row,time:row.time||undefined})),
+  }} : f1Data;
   const heading=isF1?"Fórmula 1":isNba?"NBA":isCricket?"Cricket":({nhl:"NHL · Hockey",mlb:"MLB · Béisbol",nfl:"NFL",wnba:"WNBA"} as Record<string,string>)[slug]||"Deportes";
   return <section class="sport-landing">
     <div class="view-heading"><div><span class="eyebrow">LATENTE · DEPORTES</span>
@@ -73,6 +82,7 @@ export function ReferenceSportPage({slug}:{slug:string}) {
         isUS?"Clasificaciones de temporada, récords y archivo histórico":
         "Cricket internacional, IPL, ICC y resultados verificados"}</p>
     </div></div>
+    {isF1&&<F1RaceFinish season={season} reference={f1Data?.last_race}/>}
     {!isNba&&<CompetitionRulesPanel sport={slug} format="league"/>}
     {isNba&&<nav class="nba-section-nav" aria-label="Secciones NBA">
       <button type="button" onClick={()=>document.getElementById("nba-live-games")?.scrollIntoView({behavior:"smooth"})}>En vivo</button>
@@ -102,8 +112,8 @@ export function ReferenceSportPage({slug}:{slug:string}) {
     {["mlb","nhl"].includes(slug) && <USPlayoffBracket sport={slug as "mlb"|"nhl"}
       logos={(data as NBA | undefined)?.rows || []} />}
     {isF1 && <a class="colapinto-footer-link" href="#/sport/f1/estadisticas">Ver comparación completa en F1 ↗</a>}
-    {isF1 && <F1LiveTiming compact={false}/>}
-    {isF1 && data?.available && <F1Content data={data as F1} tab={f1Tab} setTab={setF1Tab}/>}
+    {isF1 && finish?.date!==new Date().toISOString().slice(0,10) && <F1LiveTiming compact={false}/>}
+    {isF1 && f1WithFinish && <F1Content data={f1WithFinish} tab={f1Tab} setTab={setF1Tab}/>}
     {isF1 && <F1DriverGallery/>}
     {isF1 && <p class="updated f1-logo-credits">Logotipos de escuderías:
       <a href="https://commons.wikimedia.org/wiki/File:Cadillac_Formula_1_Team_logo.png"
@@ -207,13 +217,6 @@ function F1Content({data,tab,setTab}:{data:F1;tab:"drivers"|"constructors"|"resu
   return <>
     {data.upcoming && <article class="panel sport-intro"><span class="eyebrow">PRÓXIMO GRAN PREMIO</span>
       <h2>{data.upcoming.name} · {data.upcoming.date}</h2><p>{data.upcoming.circuit}</p></article>}
-    {data.last_race && <article class="panel sport-intro">
-      <span class="eyebrow">ÚLTIMO GRAN PREMIO FINALIZADO</span>
-      <h2>{data.last_race.name} · {data.last_race.date}</h2>
-      <p>{data.last_race.circuit}</p>
-      <div class="sports-clubs">{data.last_race.podium.map(p=><span class="sports-club" key={p.position}>
-        {p.position===1?"🏆 ":""}<F1Portrait name={p.name} photo={data.drivers.find(d=>d.name===p.name)?.photo}/>{p.position}º <span data-no-translate>{p.name}</span> <F1Nationality value={p.nationality}/> · <F1TeamLogo name={p.team}/><span data-no-translate>{p.team}</span> <F1Nationality value={p.team_nationality}/></span>)}</div>
-    </article>}
     <div class="sports-tabs" role="group" aria-label="Clasificación F1">
       <button class={tab==="drivers"?"active":""} onClick={()=>setTab("drivers")}>Pilotos</button>
       <button class={tab==="constructors"?"active":""} onClick={()=>setTab("constructors")}>Constructores</button>
@@ -354,5 +357,6 @@ export function ArgentinaAlltime() {
     </>}
   </section>;
 }
+
 
 
