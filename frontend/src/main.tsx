@@ -46,6 +46,7 @@ import { argentinePositionZone, ZoneTag, ZoneLegend } from "./argentina-table-zo
 import { lowerLeagueCode, LowerLeaguePromedios } from "./lower-league-promedios";
 import { ArgentinaAnnual } from "./argentina-annual";
 
+import { BocaChampionHome } from "./boca-champion";
 import { F1LiveTiming } from "./f1-live-timing";
 import "./f1-race-home.css";
 
@@ -2317,9 +2318,9 @@ function App() {
           )}
           {/* Keep the same Betsson placement on sport and league pages. */}
           {view !== "" && view !== "bet" && view !== "match" && <BetssonResponsiveBanner />}
-          {!view && <OrganicDiscovery language={language} />}
-          {!view && <F1LiveTiming compact homePlacement="mobile"/>}
           {!view && <F1LiveTiming compact homePlacement="desktop"/>}
+          {!view && <OrganicDiscovery language={language} />}
+          {view === "league" && id === 11 && <BocaChampionHome />}
           {!view && mode !== "demo" &&
             <Suspense fallback={null}><NationsLiveHome tz={tz} /></Suspense>}
 
