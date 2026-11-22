@@ -1150,7 +1150,6 @@ function FixturesView({
     <>
       <div class={"content-columns" + (!league ? " home-content-columns" : "")}>
         <section class="main-column">
-          {!league && <F1LiveTiming compact homePlacement="mobile"/>}
           {/* F1 encabeza la portada durante cada sesión; En foco conserva su lugar al finalizar. */}
           {!league && <div class="mobile-home-focus">
             {spotlight ? <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} /> : <div class="focus-placeholder panel" role="status"><strong>En foco</strong><p>{loading ? "Buscando los partidos destacados…" : "No hay partidos destacados en este momento."}</p></div>}
@@ -1288,7 +1287,6 @@ function FixturesView({
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
           {league?.id !== 253 && spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}
-          {!league && <F1LiveTiming compact homePlacement="desktop"/>}
           {!league && <Suspense fallback={null}><LatenteNews compact vertical /></Suspense>}
           {!league && <HeardNotHurtPromo />}
           {!league && <AdsterraDisplayBanner viewport="desktop" />}
@@ -2320,6 +2318,8 @@ function App() {
           {/* Keep the same Betsson placement on sport and league pages. */}
           {view !== "" && view !== "bet" && view !== "match" && <BetssonResponsiveBanner />}
           {!view && <OrganicDiscovery language={language} />}
+          {!view && <F1LiveTiming compact homePlacement="mobile"/>}
+          {!view && <F1LiveTiming compact homePlacement="desktop"/>}
           {!view && mode !== "demo" &&
             <Suspense fallback={null}><NationsLiveHome tz={tz} /></Suspense>}
 
