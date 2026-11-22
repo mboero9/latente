@@ -1,0 +1,52 @@
+name: Search discovery and IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/index.html'
+      - 'frontend/src/**'
+      - 'frontend/public/**/*.html'
+      - 'frontend/public/**/*.json'
+      - 'frontend/public/robots.txt'
+      - 'frontend/public/sitemap.xml'
+      - 'frontend/public/llms.txt'
+      - 'frontend/public/a936a29c3113c0afd13efc7a7b1af6b2.txt'
+      - 'deploy/railway/nginx.conf.template'
+      - 'scripts/submit-indexnow.py'
+      - 'scripts/indexnow-config.json'
+      - '.github/workflows/search-discovery.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: search-discovery
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Check URL selection and public crawl rules
+        run: python -m unittest discover -s scripts/tests -p 'test_search_discovery.py'
+      - name: Notify participating search engines after discovery files are live
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            python scripts/submit-indexnow.py --all
+          else
+            python scripts/submit-indexnow.py --before "$BEFORE" --after "$AFTER"
+          fi

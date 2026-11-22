@@ -1,0 +1,41 @@
+# Latente
+
+> Independent sports results, standings, calendars, statistics and explanatory guides at https://latente.ar/. Main editorial language: Spanish. Coverage depends on the competition and available providers.
+
+Canonical host: https://latente.ar/. The former latente.cfd host redirects to latente.ar.
+Live results require JavaScript and may be delayed. Static guides explain rules and methodology; they are not a live score feed. Verify the event date, competition, season, status and last update before quoting a result. Missing information is not a confirmed score or a zero.
+
+## Results and coverage
+- [Sports data directory](https://latente.ar/datos-deportivos.html): Find results and background guides; includes English and Portuguese source links.
+- [Live sports application](https://latente.ar/): Results, standings and statistics across available sports.
+- [Today's matches](https://latente.ar/partidos-hoy/): Match agenda; live updates require JavaScript.
+- [Football competition guides](https://latente.ar/guias-de-futbol.html): Explanations and links to competition coverage.
+
+## Football guides
+- [Argentine football](https://latente.ar/guias/futbol-argentino.html)
+- [Copa Argentina](https://latente.ar/guias/copa-argentina.html)
+- [Copa Libertadores](https://latente.ar/guias/copa-libertadores.html)
+- [Champions League](https://latente.ar/guias/champions-league.html)
+- [Premier League](https://latente.ar/guias/premier-league.html)
+- [Spanish league](https://latente.ar/guias/liga-espanola.html)
+- [Italian Serie A](https://latente.ar/guias/serie-a-italiana.html)
+- [Bundesliga](https://latente.ar/guias/bundesliga.html)
+
+## Explanatory articles
+- [Reading standings](https://latente.ar/analisis/leer-tabla-posiciones.html)
+- [Argentine relegation averages](https://latente.ar/analisis/promedios-descenso.html)
+- [Comparing goalscorers](https://latente.ar/analisis/como-comparar-goleadores.html)
+- [Formula 1 and Colapinto](https://latente.ar/analisis/formula1-colapinto.html)
+- [Messi, Inter Miami and MLS](https://latente.ar/analisis/messi-inter-miami-mls.html)
+
+## Provenance and corrections
+- [About Latente](https://latente.ar/sobre-latente.html)
+- [Sources and methodology](https://latente.ar/metodologia.html)
+- [English: about](https://latente.ar/en/sobre-latente.html)
+- [English: methodology](https://latente.ar/en/metodologia.html)
+- [Português: sobre](https://latente.ar/pt/sobre-latente.html)
+- [Português: metodologia](https://latente.ar/pt/metodologia.html)
+- [Image credits](https://latente.ar/creditos-imagenes.html)
+- [Terms](https://latente.ar/terminos-condiciones.html)
+
+Latente is not an official league, federation or club source. Provider data, images, names and marks remain subject to their respective rights and terms. This directory does not grant a bulk-data or model-training license. This optional navigation file is not an indexing or AI-inclusion guarantee.

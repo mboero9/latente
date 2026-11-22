@@ -2,10 +2,22 @@
 # Los resultados se cargan con fetch() desde /api/, por lo que NO hay
 # que bloquear toda esa ruta a Googlebot. robots.txt no es un firewall.
 User-agent: *
-Allow: /
 Disallow: /api/status
 Disallow: /api/health
 Disallow: /api/docs
 Disallow: /api/openapi.json
+Allow: /
 
 Sitemap: https://latente.ar/sitemap.xml
+
+# Search and answer-engine crawlers use the same public content and exclusions.
+# This does not grant a license to redistribute third-party sports data.
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+Disallow: /api/status
+Disallow: /api/health
+Disallow: /api/docs
+Disallow: /api/openapi.json
+Allow: /
+

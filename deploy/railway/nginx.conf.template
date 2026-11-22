@@ -100,6 +100,23 @@ http {
       default_type text/plain;
       try_files /ads.txt =404;
     }
+    # Discovery files must never fall back to the SPA shell.
+    location = /robots.txt {
+      default_type text/plain;
+      try_files $uri =404;
+    }
+    location = /sitemap.xml {
+      default_type application/xml;
+      try_files $uri =404;
+    }
+    location = /llms.txt {
+      default_type text/plain;
+      try_files $uri =404;
+    }
+    location = /a936a29c3113c0afd13efc7a7b1af6b2.txt {
+      default_type text/plain;
+      try_files $uri =404;
+    }
     # Adsterra is hosted ONLY in the Railway service-domain frame.
     # Isolate the third-party script on a different origin than latente.ar.
     # Leave global application headers untouched. Never allow top navigation.
@@ -206,4 +223,5 @@ http {
     location ~ /\. { deny all; }
   }
 }
+
 

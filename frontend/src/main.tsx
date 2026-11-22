@@ -2478,6 +2478,7 @@ function App() {
               <a href="/guias-de-futbol.html">Guías de fútbol</a>
               <a href={language === "en" ? "/en/sobre-latente.html" : language === "pt" ? "/pt/sobre-latente.html" : "/sobre-latente.html"}>Sobre Latente</a>
               <a href={language === "en" ? "/en/metodologia.html" : language === "pt" ? "/pt/metodologia.html" : "/metodologia.html"}>Fuentes</a>
+              <a href="/datos-deportivos.html">{language === "en" ? "Sports data" : language === "pt" ? "Dados esportivos" : "Datos deportivos"}</a>
               <a href={language === "en" ? "/en/publicidad.html" : language === "pt" ? "/pt/publicidad.html" : "/publicidad.html"}>Publicidad</a>
               <a href={language === "en" ? "/en/privacidad.html" : language === "pt" ? "/pt/privacidad.html" : "/privacidad.html"}>{language === "en" ? "Privacy" : language === "pt" ? "Privacidade" : "Privacidad"}</a>
               <a href={language === "en" ? "/en/terminos-condiciones.html" : language === "pt" ? "/pt/terminos-condiciones.html" : "/terminos-condiciones.html"}>{language === "en" ? "Terms and conditions" : language === "pt" ? "Termos e condições" : "Términos y condiciones"}</a>
@@ -2507,6 +2508,7 @@ function App() {
 }
 
 render(<App />, document.getElementById("app")!);
+
 
 
 
