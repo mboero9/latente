@@ -1,21 +1,8 @@
 name: Search discovery and IndexNow
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'frontend/index.html'
-      - 'frontend/src/**'
-      - 'frontend/public/**/*.html'
-      - 'frontend/public/**/*.json'
-      - 'frontend/public/robots.txt'
-      - 'frontend/public/sitemap.xml'
-      - 'frontend/public/llms.txt'
-      - 'frontend/public/a936a29c3113c0afd13efc7a7b1af6b2.txt'
-      - 'deploy/railway/nginx.conf.template'
-      - 'scripts/submit-indexnow.py'
-      - 'scripts/indexnow-config.json'
-      - '.github/workflows/search-discovery.yml'
+  # Automatic notifications run after Railway publication, independent of runners.
+  # This workflow is an optional manual recovery path.
   workflow_dispatch:
 
 permissions:

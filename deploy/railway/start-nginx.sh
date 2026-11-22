@@ -14,4 +14,7 @@ export NGINX_RESOLVER
 envsubst '${PORT} ${API_HOST} ${API_PORT} ${NGINX_RESOLVER}' \
   < /etc/nginx/latente.conf.template > /etc/nginx/nginx.conf
 nginx -t
+# Wait for this exact release on the canonical public host before notifying engines.
+sh /usr/local/bin/notify-search &
 exec nginx -g 'daemon off;'
+

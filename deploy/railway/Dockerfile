@@ -16,11 +16,17 @@ COPY frontend/ ./
 COPY --from=social /social-output/ ./public/instagram/automatico/
 # La copia servida por Nginx usa su propio /api. Cloudflare se compila por separado.
 RUN npm run build
+RUN node scripts/build-search-notification.mjs
 
 FROM nginx:1.28-alpine
+RUN apk add --no-cache curl
 COPY --from=build /frontend/dist /usr/share/nginx/html
+COPY --from=build /frontend/indexnow-payload.json /etc/nginx/indexnow-payload.json
+COPY --from=build /frontend/indexnow-count.txt /etc/nginx/indexnow-count.txt
 COPY deploy/railway/nginx.conf.template /etc/nginx/latente.conf.template
 COPY deploy/railway/start-nginx.sh /usr/local/bin/start-latente
+COPY deploy/railway/notify-search.sh /usr/local/bin/notify-search
 EXPOSE 8080
 ENTRYPOINT ["sh", "/usr/local/bin/start-latente"]
+
 
