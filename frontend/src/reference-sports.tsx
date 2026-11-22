@@ -66,7 +66,9 @@ export function ReferenceSportPage({slug}:{slug:string}) {
   const data=result?.data;
   const f1Data=isF1 && data?.available ? data as F1 : undefined;
   const finish=isF1 ? selectRaceFinish(season,f1Data?.last_race) : null;
-  const f1WithFinish=f1Data&&finish ? {...f1Data,last_race:{
+  const f1WithFinish=f1Data&&finish ? {...f1Data,
+    upcoming:f1Data.upcoming && f1Data.upcoming.date.slice(0,10)>finish.date ? f1Data.upcoming : null,
+    last_race:{
     name:finish.name,date:finish.date,circuit:finish.circuit,
     podium:finish.results.filter(row=>row.position<=3).map(row=>({position:row.position,name:row.driver,team:row.team})),
     results:finish.results.map(row=>({...row,time:row.time||undefined})),
