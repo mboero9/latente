@@ -8,6 +8,7 @@ duplicate JPEG or deployment. GitHub Actions pushes only changed website assets.
 from __future__ import annotations
 
 import hashlib
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import html
 import json
 import logging
@@ -475,13 +476,18 @@ def main() -> None:
     all_items = {"noticias": {s: [] for s in NEWS_ORDER}, "partidos": {s: [] for s in ORDER}}
     errors = []
     successful = 0
-    for sport in NEWS_ORDER:
-        try:
-            articles = rss_items(sport, now)
-            successful += 1  # A readable feed with no recent items is allowed.
-            all_items["noticias"][sport] = articles
-        except Exception as exc:
-            errors.append("news:" + sport + ":" + type(exc).__name__)
+    # Independent feeds must not block one another: a slow RSS host cannot
+    # exhaust the entire scheduled job before other sports are consulted.
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures = {pool.submit(rss_items, sport, now): sport for sport in NEWS_ORDER}
+        for future in as_completed(futures):
+            sport = futures[future]
+            try:
+                all_items["noticias"][sport] = future.result()
+                successful += 1
+            except Exception as exc:
+                errors.append("news:" + sport + ":" + type(exc).__name__)
+                log.warning("Noticias %s: %s", sport, str(exc)[:160])
     # When a feed has gaps, show a dated and sourced item from the verified
     # editorial rescue edition, never an invented same-day headline.
     for sport in NEWS_ORDER:
@@ -492,15 +498,19 @@ def main() -> None:
             if item["source_url"] not in have:
                 all_items["noticias"][sport].append(item)
                 have.add(item["source_url"])
-    for sport in ORDER:
-        try:
-            matches = (football_today(day) if sport == "futbol" else rugby_today(day)
-                       if sport == "rugby" else espn_today(sport, day))
-            all_items["partidos"][sport] = matches
-            successful += 1
-        except Exception as exc:
-            errors.append("matches:" + sport + ":" + type(exc).__name__)
-            log.warning("Partidos %s: %s", sport, str(exc)[:160])
+    def load_matches(sport):
+        return (football_today(day) if sport == "futbol" else rugby_today(day)
+                if sport == "rugby" else espn_today(sport, day))
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures = {pool.submit(load_matches, sport): sport for sport in ORDER}
+        for future in as_completed(futures):
+            sport = futures[future]
+            try:
+                all_items["partidos"][sport] = future.result()
+                successful += 1
+            except Exception as exc:
+                errors.append("matches:" + sport + ":" + type(exc).__name__)
+                log.warning("Partidos %s: %s", sport, str(exc)[:160])
     if successful < 6:
         raise RuntimeError("Fuentes insuficientes: sin publicación. " + ", ".join(errors))
     changed = 0
