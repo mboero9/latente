@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: '3.13'
       - name: Instalar renderizador seguro
-        run: python -m pip install "Pillow==12.0.0"
+        run: python -m pip install "Pillow==13.0.0"
       - name: Validar selección, deduplicación y gráfica
         run: python -m unittest scripts.tests.test_social_hourly -v
       - name: Producir nueva edición solo si hay hechos verificables

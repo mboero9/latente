@@ -52,7 +52,7 @@ function sharing({consent=null,copyError=false,nativeError=false}={}) {
 test("share campaigns keep the selected match hash and discard inherited tracking or arbitrary parameters",()=>{
   const {api}=sharing();
   const url=new URL(api.urlFor("/?utm_source=old&token=private#/match/123","whatsapp","partido"));
-  assert.equal(url.origin,"https://latente.cfd");
+  assert.equal(url.origin,"https://latente.ar");
   assert.equal(url.hash,"#/match/123");
   assert.equal(url.searchParams.get("utm_source"),"whatsapp");
   assert.equal(url.searchParams.get("utm_campaign"),"compartir_organico");
@@ -66,7 +66,7 @@ test("share campaigns keep the selected match hash and discard inherited trackin
 test("sharing is useful without analytics consent and only successful copies report a share",async()=>{
   const denied=sharing({consent:"none"});
   await denied.api.share({method:"copy",url:"/partidos-hoy/",kind:"agenda",text:"Today's fixtures"});
-  assert.ok(denied.copied[0].includes("Today's fixtures\nhttps://latente.cfd/partidos-hoy/"));
+  assert.ok(denied.copied[0].includes("Today's fixtures\nhttps://latente.ar/partidos-hoy/"));
   assert.equal(denied.events.length,0);
   const allowed=sharing({consent:"analytics"});
   await allowed.api.share({method:"copy",url:"/#/match/123",kind:"partido"});

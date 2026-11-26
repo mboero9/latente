@@ -9,6 +9,8 @@ on:
       - "frontend/index.html"
       - "deploy/cloudflare/**"
       - "scripts/check_adsense_public.py"
+      - "scripts/check_adsense_candidate.py"
+      - "scripts/tests/test_adsense_candidate.py"
       - ".github/workflows/adsense-public-audit.yml"
 permissions:
   contents: read
@@ -22,6 +24,11 @@ jobs:
         with:
           python-version: "3.13"
       - name: Check script syntax
-        run: python -m py_compile scripts/check_adsense_public.py
+        run: python -m py_compile scripts/check_adsense_public.py scripts/check_adsense_candidate.py
+      - name: Candidate static documents and negative 404
+        if: github.event_name == 'pull_request'
+        run: python scripts/check_adsense_candidate.py
       - name: Public DNS, HTML and crawler compatibility
+        if: github.event_name != 'pull_request'
         run: python scripts/check_adsense_public.py
+
