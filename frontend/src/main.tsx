@@ -623,6 +623,19 @@ function hasCurrentLiveScore(match: Match, now = Date.now()): boolean {
     kickoff <= now + 5 * 60_000 && liveSnapshotExpiresAt(match) > now;
 }
 
+// La final de Libertadores encabeza En foco durante la previa y el juego.
+// La ronda exacta excluye semifinales; la ventana evita destacar finales viejas.
+function isLibertadoresFinalFocus(match: Match, now: number): boolean {
+  if (match.league_id !== 13 || isDevelopmentLeague(match.league.name) ||
+      !/^(final|finals|final unica)$/.test(normalizeForFocus(match.round || "")) ||
+      match.resolution?.completed) return false;
+  const kickoff = Date.parse(match.kickoff);
+  if (!Number.isFinite(kickoff) || now < kickoff - 4 * 3600_000 ||
+      now > kickoff + 4 * 3600_000) return false;
+  return hasCurrentLiveScore(match, now) ||
+    (["NS", "TBD"].includes(match.status) && now <= kickoff + 3 * 3600_000);
+}
+
 // API-Football team ID for the senior men's Argentina national team.
 const ARGENTINA_NATIONAL_TEAM_ID = 26;
 const BANFIELD_BOCA_FIXTURE_ID = 1642329;
@@ -790,6 +803,8 @@ const liveSpotlightOrder = (a: Match, b: Match): number => {
 
 function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match | undefined {
   const now = Date.now();
+  const libertadoresFinal = matches.find(m => isLibertadoresFinalFocus(m, now));
+  if (libertadoresFinal) return libertadoresFinal;
   // Editorial override for the Nov 21 MLS playoff: home only, real fixture,
   // no fabricated score/minute, expires on completion or after three hours.
   if (prioritizeArgentina) {
@@ -808,7 +823,7 @@ function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match |
   }
   const live = matches.filter(m => hasCurrentLiveScore(m, now));
   const seniorLive = live.filter(m => !isDevelopmentLeague(m.league.name));
-  // Inter Miami en vivo conserva prioridad absoluta sobre el orden por país.
+  // Inter Miami en vivo sigue a la final de Libertadores, antes del orden por país.
   // Solo usamos partidos mayores con datos vigentes, también en el entretiempo.
   const miamiLive = seniorLive.find(isInterMiamiMatch);
   if (miamiLive) return miamiLive;
@@ -2512,6 +2527,7 @@ function App() {
 }
 
 render(<App />, document.getElementById("app")!);
+
 
 
 
