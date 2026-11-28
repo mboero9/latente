@@ -1,0 +1,79 @@
+.weekend-publications{display:grid;gap:24px;margin:20px 0 26px;min-width:0}
+.weekend-publication{--weekend-accent:#dbbf78;position:relative;isolation:isolate;overflow:hidden;border:1px solid #58644b;border-radius:23px;color:#f6f7f4;background:#0c1714;box-shadow:0 15px 40px #0003,0 1px 0 #ffffff24 inset;font-family:Inter,Arial,sans-serif}
+.weekend-publication *{box-sizing:border-box}
+.weekend-publication a{color:inherit}
+.weekend-publication a:focus-visible,.weekend-publication button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.weekend-hero{position:relative;isolation:isolate;padding:20px 28px 26px;text-align:center;background:radial-gradient(ellipse at 50% 65%,#185b3c70,transparent 60%),linear-gradient(140deg,#031710,#112a1f 60%,#101b16);overflow:hidden}
+.weekend-hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url('/images/publications/libertadores-final-20261128.webp') center/cover no-repeat;opacity:.52}
+.weekend-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#03120e70,transparent 45%,#081812da);pointer-events:none}
+.weekend-publication-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:23px;text-align:left}
+.weekend-kicker{display:flex;align-items:center;gap:8px;color:#e8d9ac;font-size:10px;font-weight:800;letter-spacing:1.4px;line-height:1.65}
+.weekend-kicker b{font-size:9px;font-weight:600;letter-spacing:2px;color:#d6ded3}
+.weekend-kicker img{object-fit:contain}
+.weekend-brand{display:block;flex:0 0 auto;border-radius:10px;background:#060f18b8;padding:5px 10px;box-shadow:0 1px 0 #ffffff14 inset}
+.weekend-brand img{display:block;width:130px;height:auto;object-fit:contain}
+.weekend-edition{display:block;color:var(--weekend-accent);font-size:10px;font-weight:800;letter-spacing:2px;line-height:1.5}
+.weekend-hero h2{font-size:clamp(25px,3vw,38px);font-weight:900;line-height:1.12;letter-spacing:-1.4px;margin:10px 0 7px;color:#fff;text-wrap:balance;text-shadow:0 4px 20px #0008}
+.weekend-deck{margin:0;color:#d8e3db;font-size:13px;line-height:1.5}
+.weekend-scoreline{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,.8fr) minmax(0,1fr);align-items:center;max-width:650px;gap:10px;margin:26px auto 20px}
+.weekend-team{display:grid;place-items:center;gap:13px;min-width:0}
+.weekend-team>strong{font-size:14px;font-weight:800;letter-spacing:.1px;line-height:1.3;color:#fff}
+.weekend-crest{position:relative;display:grid;place-items:center;width:108px;height:108px;border-radius:26px;background:linear-gradient(145deg,#ffffff,#e0e4df 50%,#b8c1b7);border:1px solid #fff;box-shadow:2px 3px 0 #a4b3a3,4px 6px 0 #718471,8px 15px 24px #0008,0 2px 8px #fff8 inset;transform:perspective(700px) rotateX(7deg);padding:13px}
+.weekend-crest:after{content:"";position:absolute;inset:2px;border-radius:23px;border-top:1px solid #fff;pointer-events:none}
+.weekend-crest img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;filter:drop-shadow(0 3px 1px #0003)}
+.weekend-score{display:grid;place-items:center;gap:4px;min-width:0}
+.weekend-score>span{color:#f0e2bc;font-size:9px;font-weight:800;letter-spacing:1.8px;line-height:1.4}
+.weekend-score>strong{display:block;font-size:clamp(48px,6vw,76px);line-height:1.12;letter-spacing:-4px;white-space:nowrap;font-weight:900;text-shadow:0 3px 0 #9c9f8c,0 10px 25px #0008;color:#fff;font-variant-numeric:tabular-nums}
+.weekend-score i{font-style:normal;font-weight:400;color:#d2dacf;font-size:.7em;vertical-align:8%}
+.weekend-score small{font-size:8px;letter-spacing:1.5px;color:#ccd7ce;font-weight:600;line-height:1.5}
+.weekend-goal{display:flex;justify-content:center;flex-wrap:wrap;gap:7px 14px;padding:10px 17px;background:#04110cc9;border:1px solid #bdd2a42b;border-radius:9px;margin:0 auto 17px;max-width:460px;font-size:12px;line-height:1.45}
+.weekend-goal b{color:#f3db9a}.weekend-goal span{color:#d7e5dd}
+.weekend-stars{color:#e8cd7c;font-size:16px;letter-spacing:7px;line-height:1.4}
+.weekend-stars span{display:block;color:#c3d4c9;font-size:9px;letter-spacing:2.2px;margin-top:5px}
+.weekend-football-body{display:grid;grid-template-columns:1.1fr 1fr;gap:25px;padding:24px 26px;background:linear-gradient(130deg,#0b1c15,#101c19)}
+.weekend-section-label{color:var(--weekend-accent);font-size:9px;letter-spacing:1.3px;font-weight:800}
+.weekend-recap h3{font-size:19px;line-height:1.25;letter-spacing:-.5px;color:#fff;margin:9px 0 12px}
+.weekend-recap p{font-size:13px;line-height:1.75;color:#cddbd4;margin:0}
+.weekend-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:17px 0 0}
+.weekend-actions a{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:11px;line-height:1.5;text-decoration:none;padding:9px 10px;border:1px solid #ffffff28;border-radius:8px;font-weight:700}
+.weekend-actions a:hover{background:#ffffff18;text-decoration:underline}
+.weekend-actions a.weekend-action-primary{color:#061b12;background:#e5cc8b;border-color:#e5cc8b;box-shadow:0 3px 0 #8f7e50}
+.weekend-video{position:relative;aspect-ratio:16/9;background:#020906;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px #0005;border:1px solid #ffffff24}
+.weekend-video button{display:block;position:absolute;inset:0;width:100%;height:100%;cursor:pointer;border:0;padding:0;background:#000}
+.weekend-video button>img{display:block;width:100%;height:100%;object-fit:cover}
+.weekend-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:58px;height:58px;padding-left:4px;border:1px solid #ffffffb3;border-radius:50%;background:#06180ee6;color:#fff;font-size:23px;box-shadow:0 8px 24px #0009}
+.weekend-video iframe{border:0;position:absolute;inset:0;width:100%;height:100%}
+.weekend-video-block>p{color:#bdcbc3;font-size:10px;line-height:1.6;margin:8px 0 0}
+.weekend-rugby{--weekend-accent:#97d8ff;background:#071621;border-color:#396580}
+.weekend-rugby .weekend-hero{background:radial-gradient(ellipse at 50% 65%,#185b7b90,transparent 65%),linear-gradient(140deg,#031728,#0c2942 65%,#101929)}
+.weekend-rugby .weekend-hero:before{background-image:url('/images/publications/pumas-scotland-20261129.webp');opacity:.5}
+.weekend-rugby .weekend-hero:after{background:linear-gradient(180deg,#03112060,transparent 45%,#061824ec)}
+.weekend-rugby .weekend-kicker,.weekend-rugby .weekend-score>span{color:#a9dbff}
+.weekend-rugby .weekend-crest{background:linear-gradient(145deg,#fff,#dbe7ee 55%,#a7bacb);box-shadow:2px 3px 0 #a9bdcc,4px 6px 0 #6d879b,8px 15px 24px #0008,0 2px 8px #fff8 inset}
+.weekend-rugby-context{font-size:12px;line-height:1.7;color:#cbddec;margin:0 0 14px}
+.weekend-rugby-follow{display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;font-size:11px;font-weight:800;line-height:1.5;border:1px solid #91d0ff75;border-radius:8px;text-decoration:none;background:#133650a8}
+.weekend-rugby-follow:hover{background:#1f4b6c}
+.weekend-rugby-body{padding:22px 26px 25px;background:linear-gradient(130deg,#091e30,#0b1726)}
+.weekend-section-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.weekend-section-heading h3{font-size:16px;font-weight:800;line-height:1.4;color:#f5faff;margin:0;letter-spacing:-.4px}
+.weekend-section-heading>span{font-size:8px;font-weight:700;letter-spacing:1.1px;color:#94b4ce}
+.weekend-zones{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:24px}
+.weekend-zone{overflow:hidden;border:1px solid #80b9e62b;border-radius:11px;background:#04152450}
+.weekend-zone table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.4}
+.weekend-zone caption{text-align:left;padding:11px 12px;background:#153954;color:#d9efff;font-size:12px;font-weight:800}
+.weekend-zone thead{background:#102b3e}.weekend-zone th,.weekend-zone td{padding:7px 9px;border-bottom:1px solid #ffffff0d;text-align:center;color:#c8dae9;white-space:nowrap}
+.weekend-zone th:nth-child(2){text-align:left}.weekend-zone thead th{font-size:9px;color:#88a6be;font-weight:700}
+.weekend-zone tbody th{font-weight:600;text-align:left}.weekend-zone tbody tr:last-child>*{border-bottom:0}
+.weekend-zone td:first-child{color:#7897af}.weekend-zone td:last-child{color:#fff}
+.weekend-zone .weekend-zone-highlight>*{background:#2e71934d;color:#eaf8ff}.weekend-zone .weekend-zone-highlight th{color:#9de5ff;font-weight:800}
+.weekend-finals{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.weekend-finals li{display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;gap:6px;padding:10px 11px;border:1px solid #88b7d524;border-radius:8px;background:#0f2a3b60;font-size:10px;line-height:1.4}
+.weekend-finals li>span:first-child{text-align:right}.weekend-finals li>span:last-child{text-align:left}
+.weekend-finals li>div{text-align:center}.weekend-finals li strong{display:block;font-size:17px;font-weight:900;color:#eff8ff;font-variant-numeric:tabular-nums;line-height:1.25}
+.weekend-finals li small{display:block;font-size:7px;letter-spacing:.4px;color:#95b4cc;margin-top:3px;white-space:nowrap}
+.weekend-finals .weekend-finals-pumas{border-color:#7ac5f3;background:#1851748a}
+.weekend-rugby .weekend-actions a.weekend-action-primary{background:#a9dcff;color:#082238;border-color:#a9dcff;box-shadow:0 3px 0 #4e83a8}
+.weekend-snapshot-note{font-size:10px;line-height:1.5;color:#96b3c8;margin:12px 0 0}
+@media(min-width:1500px){.weekend-hero h2{font-size:38px}}
+@media(max-width:700px){.weekend-hero{padding:17px 17px 23px}.weekend-football-body{grid-template-columns:1fr;padding:21px;gap:21px}.weekend-rugby-body{padding:20px 16px}.weekend-publication-heading{margin-bottom:20px}.weekend-brand img{width:112px}.weekend-brand{padding:4px 7px}.weekend-kicker{font-size:9px;letter-spacing:1px}.weekend-kicker b{font-size:8px;letter-spacing:1.3px}.weekend-hero h2{font-size:29px}.weekend-scoreline{grid-template-columns:1fr 1.05fr 1fr;gap:8px;margin:24px auto 20px}.weekend-crest{width:84px;height:84px;padding:11px;border-radius:22px}.weekend-crest:after{border-radius:19px}.weekend-team>strong{font-size:12px}.weekend-score>strong{font-size:54px;letter-spacing:-2.8px}.weekend-score>span{font-size:8px;letter-spacing:1px}.weekend-score small{font-size:7px;letter-spacing:.7px}.weekend-deck{font-size:12px}.weekend-zones{gap:9px}.weekend-zone th,.weekend-zone td{padding:7px 6px;font-size:10px}.weekend-zone caption{padding:10px;font-size:11px}.weekend-finals{grid-template-columns:1fr}.weekend-finals li{grid-template-columns:1fr 110px 1fr;font-size:11px}.weekend-finals li small{font-size:8px}.weekend-finals li strong{font-size:19px}}
+@media(max-width:380px){.weekend-publication{border-radius:17px}.weekend-hero{padding-left:12px;padding-right:12px}.weekend-kicker{font-size:8px}.weekend-brand img{width:96px}.weekend-hero h2{font-size:26px}.weekend-crest{width:70px;height:70px;padding:9px;border-radius:19px}.weekend-crest:after{border-radius:16px}.weekend-score>strong{font-size:46px}.weekend-zone th,.weekend-zone td{padding:7px 4px;font-size:9px}.weekend-rugby-body{padding:18px 11px}}

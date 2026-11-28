@@ -47,6 +47,7 @@ import { lowerLeagueCode, LowerLeaguePromedios } from "./lower-league-promedios"
 import { ArgentinaAnnual } from "./argentina-annual";
 
 import { BocaChampionHome } from "./boca-champion";
+import { WeekendPublications } from "./weekend-publications";
 import { F1LiveTiming } from "./f1-live-timing";
 import "./f1-race-home.css";
 
@@ -2340,6 +2341,8 @@ function App() {
           {!view && <F1LiveTiming compact homePlacement="desktop"/>}
           {!view && <OrganicDiscovery language={language} />}
           {view === "league" && id === 11 && <BocaChampionHome />}
+          {mode !== "demo" && (!view || (view === "league" && id === 13) || (view === "sport" && rawId === "rugby")) &&
+            <WeekendPublications section={!view ? "home" : view === "league" ? "libertadores" : "rugby"} />}
           {!view && mode !== "demo" &&
             <Suspense fallback={null}><NationsLiveHome tz={tz} /></Suspense>}
 
@@ -2527,6 +2530,7 @@ function App() {
 }
 
 render(<App />, document.getElementById("app")!);
+
 
 
 

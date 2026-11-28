@@ -1,0 +1,281 @@
+{
+  "verifiedAt": "2026-11-28T22:51:00Z",
+  "standings": [
+    {
+      "hemisphere": "north",
+      "rows": [
+        {
+          "rank": 1,
+          "team": {
+            "code": "FRA",
+            "name": "FRA"
+          },
+          "played": 6,
+          "won": 5,
+          "drawn": 0,
+          "lost": 1,
+          "difference": 108,
+          "bonus": 6,
+          "points": 26
+        },
+        {
+          "rank": 2,
+          "team": {
+            "code": "ENG",
+            "name": "ENG"
+          },
+          "played": 6,
+          "won": 5,
+          "drawn": 0,
+          "lost": 1,
+          "difference": 159,
+          "bonus": 5,
+          "points": 25
+        },
+        {
+          "rank": 3,
+          "team": {
+            "code": "IRE",
+            "name": "IRE"
+          },
+          "played": 6,
+          "won": 5,
+          "drawn": 0,
+          "lost": 1,
+          "difference": 60,
+          "bonus": 4,
+          "points": 24
+        },
+        {
+          "rank": 4,
+          "team": {
+            "code": "SCO",
+            "name": "SCO"
+          },
+          "played": 6,
+          "won": 4,
+          "drawn": 0,
+          "lost": 2,
+          "difference": 54,
+          "bonus": 4,
+          "points": 20
+        },
+        {
+          "rank": 5,
+          "team": {
+            "code": "WAL",
+            "name": "WAL"
+          },
+          "played": 6,
+          "won": 3,
+          "drawn": 0,
+          "lost": 3,
+          "difference": -31,
+          "bonus": 5,
+          "points": 17
+        },
+        {
+          "rank": 6,
+          "team": {
+            "code": "ITA",
+            "name": "ITA"
+          },
+          "played": 6,
+          "won": 0,
+          "drawn": 0,
+          "lost": 6,
+          "difference": -163,
+          "bonus": 2,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "hemisphere": "south",
+      "rows": [
+        {
+          "rank": 1,
+          "team": {
+            "code": "RSA",
+            "name": "RSA"
+          },
+          "played": 6,
+          "won": 4,
+          "drawn": 0,
+          "lost": 2,
+          "difference": 135,
+          "bonus": 6,
+          "points": 22
+        },
+        {
+          "rank": 2,
+          "team": {
+            "code": "NZL",
+            "name": "NZL"
+          },
+          "played": 6,
+          "won": 4,
+          "drawn": 0,
+          "lost": 2,
+          "difference": 41,
+          "bonus": 6,
+          "points": 22
+        },
+        {
+          "rank": 3,
+          "team": {
+            "code": "AUS",
+            "name": "AUS"
+          },
+          "played": 6,
+          "won": 2,
+          "drawn": 0,
+          "lost": 4,
+          "difference": 6,
+          "bonus": 6,
+          "points": 14
+        },
+        {
+          "rank": 4,
+          "team": {
+            "code": "ARG",
+            "name": "ARG"
+          },
+          "played": 6,
+          "won": 2,
+          "drawn": 0,
+          "lost": 4,
+          "difference": -55,
+          "bonus": 3,
+          "points": 11
+        },
+        {
+          "rank": 5,
+          "team": {
+            "code": "JPN",
+            "name": "JPN"
+          },
+          "played": 6,
+          "won": 1,
+          "drawn": 0,
+          "lost": 5,
+          "difference": -158,
+          "bonus": 1,
+          "points": 5
+        },
+        {
+          "rank": 6,
+          "team": {
+            "code": "FIJ",
+            "name": "FIJ"
+          },
+          "played": 6,
+          "won": 1,
+          "drawn": 0,
+          "lost": 5,
+          "difference": -156,
+          "bonus": 0,
+          "points": 4
+        }
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "e7d020c9-fe59-405e-ab5e-39696c8ce9b7",
+      "kickoff": "2026-11-27T16:40:00+00:00",
+      "venue": "Allianz Stadium",
+      "home": {
+        "code": "ITA",
+        "name": "Italy"
+      },
+      "away": {
+        "code": "FIJ",
+        "name": "Fiji"
+      },
+      "status": "final",
+      "home_score": 23,
+      "away_score": 21
+    },
+    {
+      "id": "b1d07ba6-de16-4c54-99c1-fbc145c18c75",
+      "kickoff": "2026-11-27T20:10:00+00:00",
+      "venue": "Allianz Stadium",
+      "home": {
+        "code": "IRE",
+        "name": "Ireland"
+      },
+      "away": {
+        "code": "AUS",
+        "name": "Australia"
+      },
+      "status": "final",
+      "home_score": 38,
+      "away_score": 14
+    },
+    {
+      "id": "2920bb4c-fd91-4204-a5e1-4b02dad492eb",
+      "kickoff": "2026-11-28T13:10:00+00:00",
+      "venue": "Allianz Stadium",
+      "home": {
+        "code": "WAL",
+        "name": "Wales"
+      },
+      "away": {
+        "code": "JPN",
+        "name": "Japan"
+      },
+      "status": "final",
+      "home_score": 40,
+      "away_score": 10
+    },
+    {
+      "id": "92fc4306-b5bf-44b6-a061-6cc412c9f0bc",
+      "kickoff": "2026-11-28T16:40:00+00:00",
+      "venue": "Allianz Stadium",
+      "home": {
+        "code": "ENG",
+        "name": "England"
+      },
+      "away": {
+        "code": "NZL",
+        "name": "New Zealand"
+      },
+      "status": "final",
+      "home_score": 8,
+      "away_score": 26
+    },
+    {
+      "id": "01dcdaf6-4559-45e7-a55c-b50390bafe2a",
+      "kickoff": "2026-11-29T13:10:00+00:00",
+      "venue": "Allianz Stadium",
+      "home": {
+        "code": "SCO",
+        "name": "Scotland"
+      },
+      "away": {
+        "code": "ARG",
+        "name": "Argentina"
+      },
+      "status": "scheduled",
+      "home_score": null,
+      "away_score": null
+    },
+    {
+      "id": "bbe9b401-9955-4147-a612-d6d9d2ea469e",
+      "kickoff": "2026-11-29T16:40:00+00:00",
+      "venue": "Allianz Stadium",
+      "home": {
+        "code": "FRA",
+        "name": "France"
+      },
+      "away": {
+        "code": "RSA",
+        "name": "South Africa"
+      },
+      "status": "scheduled",
+      "home_score": null,
+      "away_score": null
+    }
+  ]
+}
