@@ -808,6 +808,10 @@ function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match |
   }
   const live = matches.filter(m => hasCurrentLiveScore(m, now));
   const seniorLive = live.filter(m => !isDevelopmentLeague(m.league.name));
+  // Inter Miami en vivo conserva prioridad absoluta sobre el orden por país.
+  // Solo usamos partidos mayores con datos vigentes, también en el entretiempo.
+  const miamiLive = seniorLive.find(isInterMiamiMatch);
+  if (miamiLive) return miamiLive;
   // Nunca dejar En foco con un programado/final si existe un LIVE confirmado.
   // Si solo hay juveniles, mostrar ese partido antes que inventar un vivo.
   if (seniorLive.length || live.length)
