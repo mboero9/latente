@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 const main=readFileSync(new URL("../src/main.tsx",import.meta.url),"utf8");
 
-test("Inter Miami has a bonus only for fresh live games and main live competitions win En foco",()=>{
+test("Inter Miami bonus only breaks ties after the permanent competition order",()=>{
   assert.match(main,/LIVE\.has\(m\.status\) && !m\.stale\) score \+= 6000/);
-  assert.match(main,/const majorLive = active\.filter/);
-  assert.match(main,/if \(majorLive\.length\) return majorLive\.sort\(byEditorialPriority\)\[0\]/);
+  assert.match(main,/focusLeagueRank\(a\) - focusLeagueRank\(b\)/);
+  assert.match(main,/seniorLive : live\)\.sort\(byEditorialPriority\)\[0\]/);
   assert.match(main,/const selection = matches\.filter/);
   assert.match(main,/const isArgentineMarquee=\(m:Match\)=>/);
 });
@@ -47,4 +47,5 @@ test("En foco name fallback requires the right country for generic league names"
   assert.match(block,/\/ligue 1\/\.test\(league\) && country === "france"/);
   assert.doesNotMatch(block,/\/premier league\/\.test\(league\) \? 1380/);
 });
+
 
