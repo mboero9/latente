@@ -85,7 +85,7 @@ def test_preferred_competitions_survive_limit_ahead_of_crowded_mls(monkeypatch):
             game["teams"]["away"] = {"id": 3000 + i, "name": f"Visita {i}"}
             crowded.append(game)
         for league_id, _, _ in preferred:
-            game = fixture(99000 + league_id, "1H", kickoff, {"home": 0, "away": 0})
+            game = fixture(200000 + league_id, "1H", kickoff, {"home": 0, "away": 0})
             game["league"]["id"] = league_id
             game["teams"]["home"] = {"id": 100000 + league_id * 2, "name": "Local"}
             game["teams"]["away"] = {"id": 100001 + league_id * 2, "name": "Visitante"}
