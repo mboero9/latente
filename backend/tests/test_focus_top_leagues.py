@@ -27,8 +27,9 @@ def test_spotlight_uses_candidates_not_first_300_chronologically():
     assert "newestFootballFixtures([" in frontend
     assert "focusCandidates?.data?.upcoming || []" in frontend
     assert '/api/fixtures?date=${day}&live=true&limit=300' not in frontend
-    # Outside the home exception for Argentina, live matches come first.
-    assert "const selection = active.length ? active : matches.filter(" in frontend
+    # Confirmed live games lead before scheduled games using the same ranking.
+    assert "if (seniorLive.length || live.length)" in frontend
+    assert frontend.index("if (seniorLive.length || live.length)") < frontend.index("const selection = matches.filter(")
     assert "Number.isFinite(new Date(m.kickoff).getTime())" in frontend
 
 
@@ -43,8 +44,8 @@ def test_premier_league_clubs_receive_high_editorial_priority():
     assert "if (m.stale) score -= 120" in frontend
 
 
-def test_inter_miami_is_in_spotlight_even_after_160_other_live_games(monkeypatch):
-    """The SQL LIMIT must not hide Red Bull New York v Inter Miami."""
+def test_preferred_competitions_survive_limit_ahead_of_crowded_mls(monkeypatch):
+    """Apply competition priority before LIMIT, even with 165 MLS fixtures."""
     from dataclasses import replace
     from datetime import timedelta
     from fastapi.testclient import TestClient
@@ -57,40 +58,55 @@ def test_inter_miami_is_in_spotlight_even_after_160_other_live_games(monkeypatch
     monkeypatch.setattr(main, "settings", replace(
         main.settings, mode="api", league_scope="all"))
     kickoff = utcnow() - timedelta(minutes=25)
+    preferred = [
+        (128, "Liga Profesional Argentina", "Argentina"),
+        (130, "Copa Argentina", "Argentina"),
+        (129, "Primera Nacional", "Argentina"),
+        (2, "UEFA Champions League", "World"),
+        (3, "UEFA Europa League", "World"),
+        (39, "Premier League", "England"),
+        (140, "LaLiga", "Spain"),
+        (135, "Serie A", "Italy"),
+    ]
     with session_scope() as db:
-        for league_id, name, country in (
-            (2, "UEFA Champions League", "World"),
-            (253, "Major League Soccer", "USA"),
-        ):
+        for league_id, name, country in preferred + [
+            (253, "Major League Soccer", "USA"), (5, "UEFA Nations League", "World"),
+        ]:
             upsert(db, League, {
                 "source": "api", "id": league_id, "name": name,
                 "country": country, "kind": "League", "season": 2026,
                 "seasons": [2026], "coverage": {}, "updated_at": utcnow(),
             })
-
         crowded = []
         for i in range(165):
-            game = fixture(1000 + i, "1H", kickoff,
-                           {"home": 0, "away": 0})
-            game["league"]["id"] = 2
+            game = fixture(1000 + i, "1H", kickoff, {"home": 0, "away": 0})
+            game["league"]["id"] = 253
             game["teams"]["home"] = {"id": 2000 + i, "name": f"Local {i}"}
             game["teams"]["away"] = {"id": 3000 + i, "name": f"Visita {i}"}
             crowded.append(game)
-        save_fixtures(db, crowded, [2, 253])
+        for league_id, _, _ in preferred:
+            game = fixture(200000 + league_id, "1H", kickoff, {"home": 0, "away": 0})
+            game["league"]["id"] = league_id
+            game["teams"]["home"] = {"id": 100000 + league_id * 2, "name": "Local"}
+            game["teams"]["away"] = {"id": 100001 + league_id * 2, "name": "Visitante"}
+            crowded.append(game)
         miami = fixture(99001, "2H", kickoff, {"home": 0, "away": 1})
         miami["league"]["id"] = 253
         miami["teams"]["home"] = {"id": 50001, "name": "Red Bull New York"}
         miami["teams"]["away"] = {"id": 50002, "name": "Inter Miami CF"}
-        save_fixtures(db, [miami], [2, 253])
+        national = fixture(99002, "1H", kickoff, {"home": 0, "away": 0})
+        national["league"]["id"] = 5
+        national["teams"]["home"] = {"id": 26, "name": "Argentina"}
+        national["teams"]["away"] = {"id": 7, "name": "Uruguay"}
+        save_fixtures(db, crowded + [miami, national], [row[0] for row in preferred] + [253, 5])
 
     with TestClient(main.app) as client:
         response = client.get("/api/fixtures/focus")
     assert response.status_code == 200
     live = response.json()["data"]["live"]
     assert len(live) == 160
-    assert live[0]["id"] == 99001
-    assert live[0]["away"]["name"] == "Inter Miami CF"
-    assert live[0]["status"] == "2H"
+    assert [game["league_id"] for game in live[:len(preferred)]] == [row[0] for row in preferred]
+    assert live[len(preferred)]["league_id"] == 5
 
 
 def test_inter_miami_remains_focus_candidate_after_kickoff_when_api_still_says_ns(monkeypatch):
@@ -141,7 +157,7 @@ def test_inter_miami_fallback_is_not_open_ended_after_kickoff():
     source = (ROOT / "backend/app/main.py").read_text(encoding="utf-8")
     block = source.split('@app.get("/api/fixtures/focus")', 1)[1].split(
         '@app.get("/api/history/scorer-leagues")', 1)[0]
-    assert "or_(argentina_national_match, miami_match, argentine_marquee)," in block
+    assert "or_(argentina_national_match, miami_match, argentine_marquee," in block
     assert "Fixture.kickoff >= now - timedelta(hours=3)" in block
     assert "Fixture.kickoff <= now + timedelta(hours=36)" in block
     assert 'Fixture.status.in_(("NS", "TBD"))' in block
@@ -152,11 +168,11 @@ def test_argentine_marquee_candidates_survive_delayed_ns():
         '@app.get("/api/history/scorer-leagues")', 1)[0]
     assert "Fixture.league_id == 128" in block
     assert '("boca juniors", "boca", "river plate", "river")' in block
-    assert "or_(argentina_national_match, miami_match, argentine_marquee)," in block
+    assert "or_(argentina_national_match, miami_match, argentine_marquee," in block
     assert "Fixture.kickoff >= now - timedelta(hours=3)" in block
 
 
-def test_argentina_is_a_focus_candidate_ahead_of_other_upcoming_matches(monkeypatch):
+def test_champions_precedes_national_friendlies_in_upcoming_candidates(monkeypatch):
     from dataclasses import replace
     from datetime import timedelta
     from fastapi.testclient import TestClient
@@ -192,6 +208,21 @@ def test_argentina_is_a_focus_candidate_ahead_of_other_upcoming_matches(monkeypa
         response = client.get("/api/fixtures/focus")
     assert response.status_code == 200
     upcoming = response.json()["data"]["upcoming"]
-    assert upcoming[0]["id"] == 99114
+    assert upcoming[0]["id"] == 99115
     assert upcoming[0]["status"] == "NS"
-    assert any(match["id"] == 99115 for match in upcoming)
+    assert any(match["id"] == 99114 for match in upcoming)
+
+
+def test_backend_and_frontend_share_the_permanent_focus_competition_order():
+    import ast
+    import re
+
+    source = (ROOT / "backend/app/main.py").read_text(encoding="utf-8")
+    frontend = (ROOT / "frontend/src/main.tsx").read_text(encoding="utf-8")
+    backend = ast.literal_eval("(" + source.split("FOCUS_LEAGUE_ORDER = (", 1)[1].split(")", 1)[0] + ")")
+    client = re.search(r"const FOCUS_LEAGUE_ORDER = \[([^\]]+)\]", frontend)
+    assert client is not None
+    order = tuple(map(int, re.findall(r"\d+", client[1])))
+    assert order == backend
+    assert order[:12] == (128, 130, 129, 131, 132, 133, 134, 2, 3, 39, 140, 135)
+

@@ -426,11 +426,11 @@ def fixtures(
 # Más vistos/relevantes editorialmente: el ID lo asigna API-Football.
 # El orden del feed se usa solo para recuperar candidatos; la selección final
 # considera clubes conocidos, estado y competición desde el frontend.
-FOCUS_NATIONAL_TEAM_LEAGUE_IDS = (1, 4, 5, 6, 9, 10, 29, 30, 31, 32, 33, 34)
 FOCUS_LEAGUE_ORDER = (
-    128,71,13,11,130,5,2,3,1,4,9,848,
-    39,140,135,78,61,253,262,94,88,16,179,144,203,
-    239,265,268,242,281,250,129,131,132,133,134,72,45,
+    128, 130, 129, 131, 132, 133, 134,
+    2, 3, 39, 140, 135, 13, 11, 78, 61, 848, 94, 88, 71,
+    1, 4, 5, 6, 9, 10, 29, 30, 31, 32, 33, 34,
+    253, 262, 16, 179, 144, 203, 239, 265, 268, 242, 281, 250, 72, 45,
 )
 
 
@@ -442,9 +442,8 @@ def fixture_focus_candidates():
     Filtering happens before LIMIT, unlike the former global first-300 query.
     """
     now = utcnow()
-    # Select the spotlight-worthy MLS club before the bounded candidate
-    # batches. Otherwise 160 other live fixtures from higher-ranked leagues
-    # can hide a confirmed Inter Miami match, even though the UI ranks it #1.
+    # Mantener el fixture de Miami disponible durante demoras del proveedor.
+    # Su club no altera el orden permanente de competiciones antes del LIMIT.
     miami_match = (
         select(Team.id)
         .where(
@@ -472,14 +471,9 @@ def fixture_focus_candidates():
         Fixture.source == "api",
         or_(Fixture.home_id == 26, Fixture.away_id == 26),  # API-Football senior men's team
     )
-    # Asegurar que los partidos de selecciones entren en los lotes globales
-    # aunque el fixture del día tenga más de 160 encuentros en directo.
-    # El frontend conserva la clasificación editorial definitiva.
+    # El mismo orden de competiciones que En foco se aplica ANTES del LIMIT.
+    # Así selecciones o MLS no ocultan fútbol argentino ni las ligas europeas.
     priority = case(
-        (argentina_national_match, -4),
-        (Fixture.league_id.in_(FOCUS_NATIONAL_TEAM_LEAGUE_IDS), -3),
-        (argentine_marquee, -2),
-        (miami_match, -1),
         *((Fixture.league_id == league_id, i)
           for i, league_id in enumerate(FOCUS_LEAGUE_ORDER)),
         else_=len(FOCUS_LEAGUE_ORDER),
@@ -1714,4 +1708,5 @@ def rugby_reference_feed(competition: str, season: int | None = Query(None, ge=2
     except ValueError:
         raise HTTPException(422, "Competición o temporada inválida")
     return {"data": data, "meta": meta([], coverage=data.get("available", False))}
+
 

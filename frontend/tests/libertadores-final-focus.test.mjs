@@ -41,11 +41,12 @@ test("Libertadores final leads En foco in every live phase ahead of Miami and na
   }
 });
 
-test("the real scheduled final is featured in its preview window without changing sourced data", () => {
+test("a scheduled final is previewed only when there is no confirmed live game", () => {
   for (const status of ["NS", "TBD"]) {
     const preview = { ...final, status, elapsed: null, home_goals: null, away_goals: null,
       kickoff: new Date(now + 2 * 3600_000).toISOString() };
-    assert.equal(selectSpotlight([miami, preview], true), preview);
+    assert.equal(selectSpotlight([preview], true), preview);
+    assert.equal(selectSpotlight([miami, preview], true).id, miami.id);
     assert.equal(preview.status, status);
     assert.equal(preview.home_goals, null);
   }
@@ -54,7 +55,7 @@ test("the real scheduled final is featured in its preview window without changin
 test("other rounds, completed finals and outdated live data restore normal priorities", () => {
   for (const overrides of [
     { round: "Semi-finals" }, { round: "Quarter-finals" }, { round: "1/8 Final" },
-    { league_id: 11 }, { league: { ...final.league, name: "Libertadores U20" } },
+    { league_id: 3 }, { league: { ...final.league, name: "Libertadores U20" } },
     { status: "FT" }, { status: "AET" }, { status: "PEN" },
     { status: "PST" }, { status: "CANC" }, { status: "INT" },
     { resolution: { completed: true } }, { stale: true },
@@ -63,9 +64,15 @@ test("other rounds, completed finals and outdated live data restore normal prior
     { kickoff: new Date(now + 5 * 3600_000).toISOString() },
     { kickoff: "invalid" },
   ]) {
-    assert.equal(selectSpotlight([{ ...final, ...overrides }, miami], true).id, miami.id,
+    assert.equal(selectSpotlight([{ ...final, ...overrides }, miami, boca], true).id, boca.id,
       JSON.stringify(overrides));
   }
+});
+
+test("Sudamericana finals retain the same live priority as Libertadores", () => {
+  const sudamericana = { ...final, league_id: 11,
+    league: { id: 11, name: "CONMEBOL Sudamericana", country: "World" } };
+  assert.equal(selectSpotlight([boca, miami, sudamericana]).id, final.id);
 });
 
 test("scheduled finals outside the preview window cannot displace live games", () => {
@@ -74,3 +81,4 @@ test("scheduled finals outside the preview window cannot displace live games", (
     assert.equal(selectSpotlight([upcoming, miami], true).id, miami.id);
   }
 });
+

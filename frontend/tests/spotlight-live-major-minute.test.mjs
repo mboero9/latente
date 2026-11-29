@@ -11,14 +11,15 @@ test("stale match rows show the last sourced minute instead of an outdated statu
   assert.match(main, /m\.status === "HT"/);
 });
 
-test("En foco picks a fresh, verified major competition live game before historical Boca overrides",()=>{
+test("En foco applies competition priority to fresh live games before upcoming previews",()=>{
   const block=main.split("function selectSpotlight(matches: Match[]",2)[1]
                   .split("function Focus(",1)[0];
   assert.ok(block);
-  assert.match(block, /const majorLive = active\.filter/);
+  assert.match(block, /const seniorLive = live\.filter/);
   assert.match(block, /hasCurrentLiveScore\(m, now\)/);
-  assert.match(block, /isFeaturedLeague\(m\.league_id, m\.league\.name\)/);
-  assert.ok(block.indexOf("if (majorLive.length)") < block.indexOf("const boca ="));
-  assert.ok(block.indexOf("if (active.length)") < block.indexOf("const boca ="));
+  assert.match(block, /!isDevelopmentLeague\(m\.league\.name\)/);
+  assert.ok(block.indexOf("if (seniorLive.length || live.length)") < block.indexOf("const preview ="));
+  assert.match(block, /seniorLive : live\)\.sort\(byEditorialPriority\)\[0\]/);
   assert.match(block, /return selection\.sort\(byEditorialPriority\)\[0\]/);
 });
+

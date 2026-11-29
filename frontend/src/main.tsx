@@ -57,7 +57,7 @@ import { MessiGoalTracker } from "./messi-goal-tracker";
 
 import { sports } from "./sport-catalog";
 import { NavRail } from "./nav-rail";
-import { FEATURED_SIDEBAR_SECTIONS, sidebarLeagueSections } from "./sidebar-featured-leagues";
+import { sidebarLeagueSections } from "./sidebar-featured-leagues";
 import { SportNavLogo } from "./sport-nav-logo";
 // Only the HEADER order changes. Keep the sport catalog and its routes intact.
 // Editorial prominence is not claimed to be a measured global audience ranking.
@@ -524,9 +524,17 @@ const TOP_LEAGUES: Record<number, number> = {
 };
 // Clubes de mayor convocatoria por país. Se comparan nombres completos o alias
 // explícitos: "Estudiantes Río Cuarto" no equivale a "Estudiantes (LP)".
+// Orden permanente de En foco, independiente del orden de la barra lateral.
+// Primero fútbol argentino; después Champions, Europa League y grandes ligas.
+// Los bonos de clubes solo desempatan dentro de la misma competición.
+const FOCUS_LEAGUE_ORDER = [
+  128, 130, 129, 131, 132, 133, 134,
+  2, 3, 39, 140, 135, 13, 11, 78, 61, 848, 94, 88, 71,
+  1, 4, 5, 6, 9, 10, 29, 30, 31, 32, 33, 34,
+  253, 262, 16, 179, 144, 203, 239, 265, 268, 242, 281, 250, 72, 45,
+];
 const FOCUS_LEAGUE_RANK = new Map(
-  [128, 13, 11, 130, 5, ...FEATURED_SIDEBAR_SECTIONS[0].priorities.map(league => league.id)]
-    .map((id, index) => [id, index]),
+  FOCUS_LEAGUE_ORDER.map((id, index) => [id, index]),
 );
 const ELITE_CLUBS = [
   ["river plate", "river"], ["boca juniors", "boca"],
@@ -621,13 +629,14 @@ const isArgentineMarquee=(m:Match)=>
 function hasCurrentLiveScore(match: Match, now = Date.now()): boolean {
   const kickoff = Date.parse(match.kickoff);
   return LIVE.has(match.status) && match.status !== "INT" && !match.stale &&
+    !match.resolution?.completed && kickoff >= now - 4 * 3600_000 &&
     kickoff <= now + 5 * 60_000 && liveSnapshotExpiresAt(match) > now;
 }
 
-// La final de Libertadores encabeza En foco durante la previa y el juego.
+// Las finales CONMEBOL conservan su destaque durante la previa y el juego.
 // La ronda exacta excluye semifinales; la ventana evita destacar finales viejas.
-function isLibertadoresFinalFocus(match: Match, now: number): boolean {
-  if (match.league_id !== 13 || isDevelopmentLeague(match.league.name) ||
+function isContinentalFinalFocus(match: Match, now: number): boolean {
+  if (![13, 11].includes(match.league_id) || isDevelopmentLeague(match.league.name) ||
       !/^(final|finals|final unica)$/.test(normalizeForFocus(match.round || "")) ||
       match.resolution?.completed) return false;
   const kickoff = Date.parse(match.kickoff);
@@ -744,158 +753,56 @@ const isSpainEnglandNationsFocus = (m: Match, now: number): boolean => {
   return ["NS", "TBD", ...LIVE].includes(m.status);
 };
 
-// Regla permanente de portada: selecciones primero; después clubes por país.
-// La clasificación es editorial, no una medición de audiencia.
-const NATIONAL_FOOTBALL_LEAGUE_IDS = new Set([
-  1, 4, 5, 6, 9, 10, 29, 30, 31, 32, 33, 34,
-]);
-const isNationalFixture = (m: Match): boolean => {
-  const league = normalizeForFocus(m.league.name);
-  // Evitar confundir el Mundial de Clubes o amistosos de clubes con selecciones.
-  if (/\b(club|clubs|clubes|youth|reserve|reserva)\b/.test(league)) return false;
-  return NATIONAL_FOOTBALL_LEAGUE_IDS.has(m.league_id) ||
-    /world cup|copa america|copa am[eé]rica|nations league|nations cup|national team|international friendl|friendlies|amistosos internacionales|eliminatorias|world championship|euro championship|european championship|gold cup|africa cup of nations|asian cup|world cup qualification|world cup qualifiers|qualifiers world cup/.test(league);
-};
-const NATIONAL_TEAMS_PRIORITY: string[][] = [
-  ["argentina"], ["brazil", "brasil"], ["uruguay"], ["paraguay"], ["colombia"],
-  ["spain", "espana"], ["france", "francia"], ["england", "inglaterra"],
-  ["portugal"], ["germany", "alemania"], ["italy", "italia"],
-  ["netherlands", "paises bajos", "holanda"], ["croatia", "croacia"],
-  ["mexico"], ["united states", "usa", "estados unidos"], ["chile"],
-];
-const nationalTeamRank = (m: Match): number => {
-  const names = [m.home.name, m.away.name].map(normalizeForFocus);
-  const index = NATIONAL_TEAMS_PRIORITY.findIndex(aliases =>
-    names.some(name => aliases.includes(name)));
-  return index < 0 ? NATIONAL_TEAMS_PRIORITY.length : index;
-};
-const EUROPEAN_CLUB_COUNTRIES = new Set([
-  "england", "inglaterra", "spain", "espana", "italy", "italia",
-  "germany", "alemania", "france", "francia", "portugal",
-  "netherlands", "paises bajos", "belgium", "belgica", "scotland",
-  "escocia", "turkey", "turkiye", "turquia", "greece", "grecia",
-  "switzerland", "suiza", "austria", "denmark", "dinamarca",
-  "norway", "noruega", "sweden", "suecia", "poland", "polonia",
-  "ukraine", "ucrania", "serbia", "croatia", "croacia",
-]);
-const CLUB_COUNTRY_PRIORITY: Record<string, number> = {
-  argentina: 0, brazil: 1, brasil: 1,
-  uruguay: 3, paraguay: 4, colombia: 5,
-  chile: 6, ecuador: 7, peru: 8, bolivia: 9, venezuela: 10,
-  mexico: 13, "united states": 14, usa: 14, "estados unidos": 14,
-};
-const clubCountryRank = (m: Match): number => {
-  // En copas internacionales manda el país de los equipos, no la sede de la liga.
-  const countries = [m.home.country, m.away.country, m.league.country]
-    .filter((value): value is string => !!value).map(normalizeForFocus);
-  return Math.min(99, ...countries.map(country =>
-    CLUB_COUNTRY_PRIORITY[country] ?? (EUROPEAN_CLUB_COUNTRIES.has(country) ? 2 : 99)));
-};
-const liveSpotlightOrder = (a: Match, b: Match): number => {
-  const aNational = isNationalFixture(a), bNational = isNationalFixture(b);
-  // Ningún partido de clubes desplaza a una selección nacional en vivo.
-  if (aNational !== bNational) return aNational ? -1 : 1;
-  const countryOrder = aNational
-    ? nationalTeamRank(a) - nationalTeamRank(b)
-    : clubCountryRank(a) - clubCountryRank(b);
-  return countryOrder || focusPriority(b) - focusPriority(a) ||
-    a.kickoff.localeCompare(b.kickoff) || a.id - b.id;
-};
+// Respaldo por nombre para feeds con otro ID: los nombres genéricos también
+// exigen el país correcto para no confundir, por ejemplo, las distintas Serie A.
+function focusLeagueRank(m: Match): number {
+  const known = FOCUS_LEAGUE_RANK.get(m.league_id);
+  if (known !== undefined) return known;
+  const name = normalizeForFocus(m.league.name);
+  const country = normalizeForFocus(m.league.country || "");
+  const aliases: [number, boolean][] = [
+    [128, country === "argentina" && /liga profesional|primera division|apertura|clausura/.test(name)],
+    [130, country === "argentina" && /copa argentina/.test(name)],
+    [129, country === "argentina" && /primera nacional|primera b nacional/.test(name)],
+    [2, /^uefa champions league\b/.test(name)],
+    [3, /^uefa europa league\b/.test(name)],
+    [39, country === "england" && /premier league/.test(name)],
+    [140, country === "spain" && /la liga|laliga/.test(name)],
+    [135, country === "italy" && /serie a/.test(name)],
+    [13, /libertadores/.test(name)],
+    [11, /sudamericana/.test(name)],
+    [78, country === "germany" && /bundesliga/.test(name)],
+    [61, country === "france" && /ligue 1/.test(name)],
+  ];
+  const canonical = aliases.find(([, matches]) => matches)?.[0];
+  return FOCUS_LEAGUE_RANK.get(canonical ?? m.league_id) ?? FOCUS_LEAGUE_RANK.size;
+}
+const byEditorialPriority = (a: Match, b: Match): number =>
+  focusLeagueRank(a) - focusLeagueRank(b) ||
+  focusPriority(b) - focusPriority(a) ||
+  a.kickoff.localeCompare(b.kickoff) || a.id - b.id;
 
-function selectSpotlight(matches: Match[], prioritizeArgentina = false): Match | undefined {
+function selectSpotlight(matches: Match[], _prioritizeArgentina = false): Match | undefined {
   const now = Date.now();
-  const libertadoresFinal = matches.find(m => isLibertadoresFinalFocus(m, now));
-  if (libertadoresFinal) return libertadoresFinal;
-  // Editorial override for the Nov 21 MLS playoff: home only, real fixture,
-  // no fabricated score/minute, expires on completion or after three hours.
-  if (prioritizeArgentina) {
-    const kickoffExpected = Date.parse("2026-11-21T23:00:00Z");
-    if (now >= kickoffExpected - 30 * 60_000 && now <= kickoffExpected + 3 * 3600_000) {
-      const miamiPlayoff = matches.find(m => {
-        const teams = [m.home, m.away].map(t => normalizeForFocus(t.name));
-        return m.league_id === 253 && isInterMiamiMatch(m) &&
-          teams.some(name => name === "columbus crew" || name.startsWith("columbus crew ")) &&
-          Math.abs(Date.parse(m.kickoff) - kickoffExpected) <= 60 * 60_000 &&
-          !m.resolution?.completed && !FINAL_FOOTBALL_STATUSES.has(m.status) &&
-          (LIVE.has(m.status) || ["NS", "TBD"].includes(m.status));
-      });
-      if (miamiPlayoff) return miamiPlayoff;
-    }
-  }
   const live = matches.filter(m => hasCurrentLiveScore(m, now));
   const seniorLive = live.filter(m => !isDevelopmentLeague(m.league.name));
-  // Inter Miami en vivo sigue a la final de Libertadores, antes del orden por país.
-  // Solo usamos partidos mayores con datos vigentes, también en el entretiempo.
-  const miamiLive = seniorLive.find(isInterMiamiMatch);
-  if (miamiLive) return miamiLive;
-  // Nunca dejar En foco con un programado/final si existe un LIVE confirmado.
-  // Si solo hay juveniles, mostrar ese partido antes que inventar un vivo.
+  // Finales vigentes primero entre los vivos; después el orden permanente.
+  // Miami y selecciones compiten con el mismo criterio que el resto del fútbol.
+  const continentalFinal = seniorLive.filter(m => isContinentalFinalFocus(m, now));
+  if (continentalFinal.length) return continentalFinal.sort(byEditorialPriority)[0];
+  // Un programado nunca desplaza a un partido con juego confirmado.
   if (seniorLive.length || live.length)
-    return (seniorLive.length ? seniorLive : live).sort(liveSpotlightOrder)[0];
-  const byEditorialPriority = (a: Match, b: Match) =>
-    (FOCUS_LEAGUE_RANK.get(a.league_id) ?? FOCUS_LEAGUE_RANK.size) -
-      (FOCUS_LEAGUE_RANK.get(b.league_id) ?? FOCUS_LEAGUE_RANK.size) ||
-    focusPriority(b) - focusPriority(a) ||
-    a.kickoff.localeCompare(b.kickoff) || a.id - b.id;
-  // Un único encuentro priorizado editorialmente, sin eliminar el resto del feed.
-  // No se inventa el minuto: Focus usa el estado verificado del fixture.
-  const spainEngland = matches.find(m => isSpainEnglandNationsFocus(m, now));
-  // Destacado editorial temporal: Ferro, 15/11/2026 (hora argentina).
-  // Solo fixtures reales del proveedor, sin inventar rival, resultado ni minuto.
-  // Vence automáticamente al terminar el partido (máximo 30 minutos tras FT).
-  const ferroFocus = matches.find(m => {
-    const teams = [m.home.name, m.away.name].map(normalizeForFocus);
-    if (!teams.some(name => name === "ferro" || name === "ferro carril oeste")) return false;
-    const kickoff = Date.parse(m.kickoff);
-    if (!Number.isFinite(kickoff)) return false;
-    const argentinaDay = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "America/Argentina/Buenos_Aires", year: "numeric", month: "2-digit", day: "2-digit",
-    }).format(new Date(kickoff));
-    if (argentinaDay !== "2026-11-15" || kickoff > now + 4 * 3600_000) return false;
-    if (FINAL_FOOTBALL_STATUSES.has(m.status))
-      return Number.isFinite(Date.parse(m.updated_at)) && now - Date.parse(m.updated_at) <= 30 * 60_000;
-    return LIVE.has(m.status) && !m.stale ||
-      ["NS", "TBD"].includes(m.status) && now <= kickoff + 3 * 3600_000;
-  });
-  // Argentina–Costa Rica: priorizar únicamente el fixture real del proveedor
-  // durante su ventana de juego; nunca fabricar marcador, minuto ni partido.
-  const argentinaCostaRica = matches.find(m => {
-    const teams = [m.home.name, m.away.name].map(normalizeForFocus);
-    if (!teams.includes("argentina") || !teams.includes("costa rica")) return false;
-    const kickoff = Date.parse(m.kickoff);
-    if (!Number.isFinite(kickoff) || kickoff > now + 4 * 3600_000 || now > kickoff + 4 * 3600_000) return false;
-    if (FINAL_FOOTBALL_STATUSES.has(m.status))
-      return Number.isFinite(Date.parse(m.updated_at)) && now - Date.parse(m.updated_at) <= 30 * 60_000;
-    return LIVE.has(m.status) && !m.stale ||
-      ["NS", "TBD"].includes(m.status) && now <= kickoff + 3 * 3600_000;
-  });
-  // Las excepciones puntuales solo rigen SIN ningún partido en vivo.
-  if (argentinaCostaRica) return argentinaCostaRica;
-  if (ferroFocus) return ferroFocus;
-  if (spainEngland) return spainEngland;
-  if (prioritizeArgentina) {
-    const boca = matches.find(match => match.id === BANFIELD_BOCA_FIXTURE_ID);
-    // A delayed live snapshot may be missing from the global focus feed.
-    if (boca && withinBocaFocusWindow(now) &&
-        (LIVE.has(boca.status) || ["NS", "TBD"].includes(boca.status) ||
-          (FINAL_FOOTBALL_STATUSES.has(boca.status) &&
-            now - Date.parse(boca.updated_at) < 30 * 60_000))) return boca;
-     const today = formatDay(new Date(now));
-    const argentinaToday = matches.find(m => {
-      const kickoff = Date.parse(m.kickoff);
-      return isArgentinaNationalMatch(m) && ["NS", "TBD"].includes(m.status) &&
-        kickoff >= now - 3 * 3600000 && formatDay(new Date(kickoff)) === today;
-    });
-    if (argentinaToday) return argentinaToday;
-  }
+    return (seniorLive.length ? seniorLive : live).sort(byEditorialPriority)[0];
+  const preview = matches.filter(m => isContinentalFinalFocus(m, now));
+  if (preview.length) return preview.sort(byEditorialPriority)[0];
   const selection = matches.filter(m =>
-    !isDevelopmentLeague(m.league.name) &&
+    !isDevelopmentLeague(m.league.name) && !m.resolution?.completed &&
     ["NS", "TBD"].includes(m.status) &&
     Number.isFinite(new Date(m.kickoff).getTime()) &&
     (new Date(m.kickoff).getTime() >= now - 5 * 60000 ||
       (isArgentineMarquee(m) && new Date(m.kickoff).getTime() >= now - 3 * 3600000)) &&
     new Date(m.kickoff).getTime() <= now + 36 * 3600000 &&
-    focusPriority(m) >= 900
+    (focusLeagueRank(m) < FOCUS_LEAGUE_RANK.size || focusPriority(m) >= 900)
   );
   return selection.sort(byEditorialPriority)[0];
 }
@@ -2530,6 +2437,7 @@ function App() {
 }
 
 render(<App />, document.getElementById("app")!);
+
 
 
 

@@ -36,7 +36,7 @@ test('UEFA Nations League is a verified featured competition for the live home s
   editorialLeagueRank(906,'Argentina','Reserve League'));
  const main=readFileSync(new URL('../src/main.tsx',import.meta.url),'utf8');
  assert.match(main,/5: 1580/);
- assert.match(main,/\[128, 13, 11, 130, 5,/);
+ assert.match(main,/128, 130, 129, 131, 132, 133, 134/);
 });
 
 test('Argentine nationality alone cannot outrank a senior continental competition',()=>{
@@ -45,3 +45,4 @@ test('Argentine nationality alone cannot outrank a senior continental competitio
  for(const name of ['UEFA Champions League','UEFA Europa League','Primera División',
   'CONMEBOL Libertadores','Premier League'])assert.equal(isDevelopmentLeague(name),false);
 });
+
