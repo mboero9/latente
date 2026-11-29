@@ -160,9 +160,10 @@ export function PumasScotlandPublication() {
 }
 
 export function WeekendPublications({ section }: { section: "home" | "libertadores" | "rugby" }) {
+  if (section === "home") return null;
   if (section !== "rugby" && Date.now() >= Date.parse("2026-12-02T03:00:00Z")) return null;
   return <div class="weekend-publications" aria-label="Publicaciones destacadas de Latente">
     {section === "libertadores" && <PalmeirasFinalPublication />}
-    {section !== "libertadores" && <PumasScotlandPublication />}
+    {section === "rugby" && <PumasScotlandPublication />}
   </div>;
 }
