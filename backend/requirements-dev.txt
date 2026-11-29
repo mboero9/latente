@@ -36,10 +36,14 @@ mako==1.4.3
     # via alembic
 markupsafe==3.0.4
     # via mako
-opentelemetry-api==1.45.1
-    # via fastapi
+opentelemetry-api==1.45.2
+    # via
+    #   -r latente/backend/requirements.in
+    #   fastapi
 packaging==26.3
     # via pytest
+pillow==13.0.0
+    # via -r latente/backend/requirements.in
 pluggy==1.6.0
     # via pytest
 psycopg==3.3.6

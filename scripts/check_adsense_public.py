@@ -49,10 +49,17 @@ def main():
     parsed = urlparse(base)
     if parsed.scheme != "https" or not parsed.hostname or parsed.path or parsed.query or parsed.fragment:
         p.error("Use only an HTTPS origin such as https://latente.ar")
+    return audit(base)
+
+
+def audit(base):
+    """Check one origin; candidate CI calls this with its loopback server."""
+    parsed = urlparse(base)
     problems = []
 
     try:
-        addresses = sorted({row[4][0] for row in socket.getaddrinfo(parsed.hostname, 443, type=socket.SOCK_STREAM)})
+        port = parsed.port or (443 if parsed.scheme == "https" else 80)
+        addresses = sorted({row[4][0] for row in socket.getaddrinfo(parsed.hostname, port, type=socket.SOCK_STREAM)})
         print(f"DNS OK {parsed.hostname}: {len(addresses)} address(es)")
     except OSError as err:
         problems.append(f"DNS failed for {parsed.hostname}: {err}")

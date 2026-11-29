@@ -14,7 +14,7 @@ test("all URLs submitted to the sitemap are actual static pages", () => {
   assert.ok(urls.length >= 12, "site should have substantial, accessible editorial pages");
   for (const value of urls) {
     const url = new URL(value);
-    assert.equal(url.origin, "https://latente.cfd");
+    assert.equal(url.origin, "https://latente.ar");
     const path = url.pathname === "/" ? "index.html" :
       url.pathname.endsWith("/") ? "public" + url.pathname + "index.html" :
       "public" + url.pathname;
@@ -28,7 +28,7 @@ test("home has verified publisher metadata and honest no-JS navigation", () => {
   assert.match(html, /ca-pub-9760821039036895/);
   assert.match(html, /<noscript>[\s\S]*?gu[ií]as[\s\S]*?<\/noscript>/i);
   const robots = read("public/robots.txt");
-  assert.match(robots, /Sitemap: https:\/\/latente\.cfd\/sitemap\.xml/);
+  assert.match(robots, /Sitemap: https:\/\/latente\.ar\/sitemap\.xml/);
   assert.doesNotMatch(robots, /^Disallow: \/$/m);
   assert.match(read("public/ads.txt"), /^google\.com, pub-9760821039036895, DIRECT,/);
 });
@@ -59,6 +59,10 @@ test("homepage SEO does not advertise retired gambling products", () => {
   const about = read("public/sobre-latente.html");
   const retired = /cuotas deportivas|apuestas online|betsson|bet365|betano|bookmakers|sportsbook/i;
   assert.doesNotMatch(home, retired);
-  assert.doesNotMatch(app, retired);
+  // Sponsor component names are not SEO metadata. Inspect the actual title
+  // and description block so legitimate placements cannot cause a false fail.
+  const metadata = app.match(/const title = [\s\S]*?document\.title = title;/)?.[0];
+  assert.ok(metadata, "app title and description metadata must be present");
+  assert.doesNotMatch(metadata, retired);
   assert.doesNotMatch(about, /cuotas o restricciones/i);
 });

@@ -52,7 +52,7 @@ class FixtureSelectionTests(unittest.TestCase):
         text = caption_for(fixture())
         self.assertIn("Local 2 - 1 Visitante", text)
         self.assertIn("#LatentePartido123", text)
-        self.assertIn("https://latente.cfd", text)
+        self.assertIn("https://latente.ar", text)
         self.assertNotIn("apuestas", text.lower())
 
 

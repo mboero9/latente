@@ -218,7 +218,8 @@ http {
       # Soft, per-visitor throttle on HTML and editorial paths (not assets/API).
       # Generous bursts allow navigation and accessibility without bot challenges.
       limit_req zone=latente_page_ratelimit burst=60 nodelay;
-      try_files $uri $uri/ /index.html;
+      # Hash navigation only requests /; unknown document paths must be real 404s.
+      try_files $uri $uri/ =404;
     }
     location ~ /\. { deny all; }
   }
