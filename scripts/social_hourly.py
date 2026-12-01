@@ -574,6 +574,15 @@ def main() -> None:
                 if (age_ok and prior.get("kind") == kind and prior.get("sport") == sport
                         and (has_image or original_art_ok)
                         and prior not in selected):
+                    prior = dict(prior)
+                    digest = fingerprint(prior)
+                    filename = keyify(prior["id"]) + "-" + digest[:12] + ".jpg"
+                    path = IMAGES / filename
+                    if not path.is_file():
+                        render(prior, path)
+                    prior["image"] = "/social/hora/img/" + filename
+                    prior["fingerprint"] = digest
+                    cards[prior["id"]] = prior
                     selected.append(prior)
                     count += 1
     # Strict ordering regardless of chronological order of provider responses.
@@ -586,8 +595,8 @@ def main() -> None:
     DEST.mkdir(parents=True, exist_ok=True)
     old = load_json(DATA, {})
     # Avoid committing a new generated_at on a run without new content.
-    material = lambda p: [(c["id"], c["fingerprint"]) for c in p.get("items", [])]
-    if material(old) != material(payload):
+    material = lambda p: [(c.get("id"), c.get("fingerprint"), c.get("image")) for c in p.get("items", [])]
+    if material(old) != material(payload) or old.get("date_arg") != day:
         DATA.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         log.info("Galería modificada: %s tarjetas (%s JPEG nuevos)", len(selected), changed)
     else:
