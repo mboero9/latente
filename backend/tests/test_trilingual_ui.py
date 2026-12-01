@@ -10,7 +10,7 @@ def test_editorial_pages_offer_es_en_ptbr_and_self_canonical():
     sitemap = (PUBLIC / "sitemap.xml").read_text(encoding="utf-8")
     for slug in SLUGS:
         for prefix, lang in (("", "es"), ("en/", "en"), ("pt/", "pt-BR")):
-            url = f"https://latente.cfd/{prefix}{slug}.html"
+            url = f"https://latente.ar/{prefix}{slug}.html"
             page = (PUBLIC / prefix / f"{slug}.html").read_text(encoding="utf-8")
             assert f'lang="{lang}"' in page
             assert f'<link rel="canonical" href="{url}"/>' in page
