@@ -12,9 +12,9 @@ def test_match_group_order_not_alphabetic_and_before_sql_limit():
     assert 'q.order_by(priority_bucket,rank,Fixture.kickoff,Fixture.id)' in segment
     assert 'priority_bucket=case(' in segment and '(development,3)' in segment
     assert segment.index('q.order_by(priority_bucket,rank,Fixture.kickoff,Fixture.id)')<segment.index('.limit(limit)')
-    assert segment.index('2:0,13:1,3:2,128:3')<segment.index('39:10')
+    assert segment.index('128:0,13:1,11:2,130:3,2:4,3:5')<segment.index('39:10')
     editorial=src("frontend/src/league-editorial.ts")
-    assert '2:0,13:1,3:2,128:3' in editorial
+    assert '128:0,13:1,11:2,130:3,2:4,3:5' in editorial
     page=src("frontend/src/main.tsx")
     assert 'editorialLeagueRank(id,country,name)' in page
     assert 'leagueOrder(a[0]) - leagueOrder(b[0])' in page
@@ -52,7 +52,8 @@ def test_other_historic_milestones_are_scoped():
 def test_featured_major_leagues_are_live_first_in_all_view():
     page=src("frontend/src/main.tsx")
     assert 'featuredLive = (() =>' in page
-    assert 'const focusFixtures = newestFootballFixtures([' in page
+    assert 'const storedFocusFixtures = newestFootballFixtures([' in page
+    assert 'const focusFixtures = backedUpFriendly' in page
     assert '...(focusCandidates?.data?.live || [])' in page
     assert 'hasCurrentLiveScore(m) && isFeaturedLeague' in page
     assert 'isFeaturedLeague(m.league_id,m.league.name)' in page

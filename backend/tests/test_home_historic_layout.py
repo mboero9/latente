@@ -6,18 +6,18 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def test_home_renders_three_full_historical_tables_in_order():
     main = (ROOT / "frontend/src/main.tsx").read_text(encoding="utf-8")
-    assert 'import { WorldScorersPage, WorldScorersSection }' in main
-    assert 'import { ClubHonours, NationalHonours }' in main
+    for component in ("WorldScorersPage", "WorldScorersSection", "ClubHonours", "NationalHonours"):
+        assert f'const {component} = lazy(' in main
     fixture_home = main[main.index('function FixturesView('):main.index('function Form(')]
     assert 'class="home-historics"' in fixture_home
     assert 'home-content-columns' in fixture_home
     aside = fixture_home.index('aria-label="Resumen de la jornada e históricos"')
-    focus = fixture_home.index('{spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}')
+    focus = fixture_home.index('league?.id !== 253 && spotlight && <Focus')
     mini = fixture_home.index('{league && <MiniTable league={league} />}')
-    f1 = fixture_home.index('<F1LiveTiming compact/>')
+    assert '{!view && <F1LiveTiming compact homePlacement="desktop"/>}' in main
     historical = fixture_home.index('class="home-historics"')
     note = fixture_home.index('<div class="quiet-note">')
-    assert fixture_home.index('</section>\n        <aside') < aside < focus < mini < f1 < historical < note
+    assert fixture_home.index('</section>\n        <aside') < aside < focus < mini < historical < note
     assert 'home-right-column' in fixture_home
     assert 'league || leagues.find(l => l.id === 128)' not in fixture_home
     assert '<Focus match={interMiamiFocus}' not in fixture_home

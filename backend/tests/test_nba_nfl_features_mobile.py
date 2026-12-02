@@ -66,7 +66,8 @@ def test_both_sports_sections_and_compact_mobile_standings():
     sports=read("frontend/src/us-sport-features.tsx")
     css=read("frontend/src/style.css")
     api=read("backend/app/main.py")
-    assert '{(isNba||isUS) && <ScoreboardPanel sport={slug} />}' in ref
+    assert '{isNba&&<ScoreboardPanel sport={slug} standings=' in ref
+    assert '{isUS&&<ScoreboardPanel sport={slug} />}' in ref
     assert 'En vivo y partidos de hoy' in read("frontend/src/scoreboards.tsx")
     assert '<USPlayerGallery sport={isNba?"nba":"nfl"}/>' in ref
     assert '<USChampionHistory sport={isNba?"nba":"nfl"}/>' in ref

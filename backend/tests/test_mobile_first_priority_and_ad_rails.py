@@ -51,7 +51,8 @@ def test_argentine_and_conmebol_links_and_editorial_priority():
     assert "<ClausuraShortcut />" in page
     assert "Torneo Clausura" in shortcut
     assert "Cuadro de playoffs" in shortcut
-    assert 'id:2,label:"🏆 Champions League"' not in page
+    assert page.index('id:13,label:') < page.index('id:2,label:')
+    assert page.index('id:11,label:') < page.index('id:2,label:')
     assert 'CURRENT_CLAUSURA_2026' in page
     for phrase in ('id:130,label:"🏆 Copa Argentina"',
                    'id:13,label:"🏆 Libertadores"',
@@ -64,8 +65,8 @@ def test_argentine_and_conmebol_links_and_editorial_priority():
     assert 'leaguePriority(id,leagueRow?.country,leagueRow?.name)' in page
     assert 'editorialLeagueRank(id,country,name)' in page
     assert 'a.name.localeCompare(b.name,"es")' in page
-    assert "128: 1800" in page and "13: 1650" in page
-    assert "130: 1560" in page and "11: 1580" in page
+    assert "128: 2400" in page and "13: 2300" in page
+    assert "130: 2100" in page and "11: 2200" in page
     # Keep global football, NBA and F1: this is navigation priority only.
     assert '...sports].sort(' in page
     assert 'href={link("/sport/f1")}' in page

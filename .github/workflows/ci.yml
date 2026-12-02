@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
-      - run: python -m pip install "Pillow==12.0.0"
+      - run: python -m pip install -r scripts/requirements-social.txt
       - run: python -m unittest discover -s scripts/tests -p 'test_*.py' -v
   frontend:
     runs-on: ubuntu-latest
@@ -53,6 +53,16 @@ jobs:
           path: frontend/dist/
           if-no-files-found: error
           retention-days: 14
+  cloudflare-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '24', cache: npm, cache-dependency-path: package-lock.json }
+      - run: npm ci --no-audit --no-fund
+      - run: npm audit --audit-level=high
+      - name: Validate existing Worker and assets without deploying
+        run: npx wrangler deploy --dry-run --outdir /tmp/latente-worker-check
   docker:
     runs-on: ubuntu-latest
     steps:

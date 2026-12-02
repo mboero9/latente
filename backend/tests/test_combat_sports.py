@@ -74,7 +74,7 @@ def test_ui_has_one_shared_raised_card_default_heavyweight_and_sports():
     panel=(root/"frontend/src/combat-sports.tsx").read_text(encoding="utf-8")
     css=(root/"frontend/src/combat-sports.css").read_text(encoding="utf-8")
     assert 'CombatSportsPanel compact' in nav
-    assert '"nhl", "rugby", "mma", "boxing"' in nav
+    assert '"nhl", "hockey", "rugby", "mma", "boxing"' in nav
     assert 'slug === "mma" || slug === "boxing"' in other
     assert 'useState("heavyweight")' in panel
     assert 'aria-label="Disciplina"' in panel

@@ -4,12 +4,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_three_advertising_positions_are_present():
+def test_current_responsive_advertising_positions_remain_opt_in():
     app = (ROOT / "frontend/src/main.tsx").read_text()
     ads = (ROOT / "frontend/src/ads.tsx").read_text()
     styles = (ROOT / "frontend/src/style.css").read_text()
 
-    assert 'placement="top"' in app
+    assert 'placement="rail-left"' in app
+    assert 'placement="rail-right"' in app
     assert 'placement="side"' in app
     assert 'placement="bottom"' in app
     assert 'view !== "bet"' in app

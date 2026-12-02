@@ -25,7 +25,7 @@ def test_three_privacy_languages_and_navigation():
         html=read("frontend/public/"+url)
         assert "mailto:" in html
         assert "consent=manage" in html
-        assert "https://latente.cfd/"+url in sitemap
+        assert "https://latente.ar/"+url in sitemap
         assert "/"+url in main
         for name in ("sobre-latente.html","metodologia.html","publicidad.html"):
             assert "/"+url in read("frontend/public/"+prefix+name)
@@ -40,7 +40,7 @@ def test_privacy_disclosures_and_terms_are_linked_in_all_languages():
         assert "policies.google.com/technologies/partner-sites" in privacy
         assert "myadcenter.google.com" in privacy
         assert f'href="/{terms}"' in privacy
-        assert f'href="https://latente.cfd/{terms}"' in page
+        assert f'href="https://latente.ar/{terms}"' in page
         assert f'href="/{prefix}privacidad.html"' in page
-        assert f"https://latente.cfd/{terms}" in sitemap
+        assert f"https://latente.ar/{terms}" in sitemap
         assert f'"/{terms}"' in main
