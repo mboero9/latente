@@ -52,7 +52,7 @@ class FixtureSelectionTests(unittest.TestCase):
         text = caption_for(fixture())
         self.assertIn("Local 2 - 1 Visitante", text)
         self.assertIn("#LatentePartido123", text)
-        self.assertIn("https://latente.cfd", text)
+        self.assertIn("https://latente.ar", text)
         self.assertNotIn("apuestas", text.lower())
 
 
@@ -61,8 +61,8 @@ class PublishingSafetyTests(unittest.TestCase):
     @patch("scripts.instagram_publisher.instagram_post")
     def test_account_mismatch_fails_closed(self, post, get):
         get.return_value = {"username": "otra-cuenta"}
-        with self.assertRaises(PublisherError):
-            publish(fixture(), "https://latente.cfd/post.jpg", "secret", "1234")
+        with self.assertRaisesRegex(PublisherError, "La cuenta vinculada no coincide"):
+            publish(fixture(), "https://latente.ar/post.jpg", "secret", "1234")
         post.assert_not_called()
 
     @patch("scripts.instagram_publisher.public_jpeg")
@@ -70,10 +70,10 @@ class PublishingSafetyTests(unittest.TestCase):
     @patch("scripts.instagram_publisher.instagram_get")
     def test_deduplicates_before_creating_media(self, get, post, jpeg):
         get.side_effect = [
-            {"username": "latente.cfd"},
+            {"username": "_latente.ar"},
             {"data": [{"id": "abc", "caption": "Final #LatentePartido123"}]},
         ]
-        result = publish(fixture(), "https://latente.cfd/post.jpg", "secret", "1234")
+        result = publish(fixture(), "https://latente.ar/post.jpg", "secret", "1234")
         self.assertIn("omitido", result)
         jpeg.assert_not_called()
         post.assert_not_called()
@@ -82,17 +82,18 @@ class PublishingSafetyTests(unittest.TestCase):
     @patch("scripts.instagram_publisher.instagram_post")
     @patch("scripts.instagram_publisher.instagram_get")
     def test_rejects_unavailable_image(self, get, post, jpeg):
-        get.side_effect = [{"username": "latente.cfd"}, {"data": []}]
-        with self.assertRaises(PublisherError):
-            publish(fixture(), "https://latente.cfd/post.png", "secret", "1234")
+        get.side_effect = [{"username": "_latente.ar"}, {"data": []}]
+        with self.assertRaisesRegex(PublisherError, "image/jpeg"):
+            publish(fixture(), "https://latente.ar/post.png", "secret", "1234")
+        jpeg.assert_called_once()
         post.assert_not_called()
 
     @patch("scripts.instagram_publisher.instagram_post")
     @patch("scripts.instagram_publisher.instagram_get")
     def test_fails_closed_when_history_unknown(self, get, post):
-        get.side_effect = [{"username": "latente.cfd"}, {}]
-        with self.assertRaises(PublisherError):
-            publish(fixture(), "https://latente.cfd/post.jpg", "secret", "1234")
+        get.side_effect = [{"username": "_latente.ar"}, {}]
+        with self.assertRaisesRegex(PublisherError, "verificar el historial"):
+            publish(fixture(), "https://latente.ar/post.jpg", "secret", "1234")
         post.assert_not_called()
 
 
