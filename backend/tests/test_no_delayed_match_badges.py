@@ -11,7 +11,9 @@ def test_no_public_delayed_labels_on_score_pages():
     for path in ("frontend/src/main.tsx","frontend/src/live-incidents.tsx",
                  "frontend/src/i18n.ts"):
         source=read(path)
-        assert not re.search(r"demorad[oa]s?",source,re.IGNORECASE), path
+        # Hover explanations preserve source freshness; no visible delay badge.
+        visible=re.sub(r'title=\{[^}]*\}', '', source)
+        assert not re.search(r"demorad[oa]s?",visible,re.IGNORECASE), path
         assert "Datos demorados" not in source
     main=read("frontend/src/main.tsx")
     assert "const hideGenericHomeDelay" not in main

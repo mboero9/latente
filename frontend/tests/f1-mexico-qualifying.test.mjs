@@ -8,7 +8,7 @@ test("expired Mexico qualifying stays off Home while the F1 rail remains",()=>{
  assert.ok(!main.includes("<F1MexicoQualifying/>"));
  assert.ok(main.includes("<F1Champions compact/>"));
  assert.ok(main.includes("<CombatSportsPanel compact/>"));
- assert.ok(main.includes("<F1LiveTiming compact/>"));
+ assert.ok(main.includes('<F1LiveTiming compact homePlacement="desktop"/>'));
 });
 test("Mexico widget has licensed Q1-Q3 timing and honest provisional labels",()=>{
  const page=read("f1-mexico-qualifying.tsx");

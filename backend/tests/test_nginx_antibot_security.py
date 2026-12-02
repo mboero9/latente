@@ -6,7 +6,10 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def test_nginx_read_only_and_scanner_shield():
     conf=(ROOT/"deploy/railway/nginx.conf.template").read_text(encoding="utf-8")
-    assert "if ($request_method !~ ^(GET|HEAD|OPTIONS)$) { return 405; }" in conf
+    assert "if ($latente_forbidden_method) { return 405; }" in conf
+    assert '"POST:/api/subscriptions" 0;' in conf
+    assert '~^(GET|HEAD|OPTIONS): 0;' in conf
+    assert 'default 1;' in conf
     assert "client_header_timeout 15s;" in conf
     assert "client_body_timeout 15s;" in conf
     assert "reset_timedout_connection on;" in conf

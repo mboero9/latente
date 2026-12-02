@@ -5,7 +5,8 @@ const widget=readFileSync(new URL("../src/latente-news.tsx",import.meta.url),"ut
 const main=readFileSync(new URL("../src/main.tsx",import.meta.url),"utf8");
 test("Noticias en Home, actividades y Poker",()=>{
  assert.match(main,/<LatenteNews compact/);
- assert.match(main,/view === "sport" && !sportSection/);
+ assert.match(main,/<ActivityNewsLayout sport=\{rawId\}>/);
+ assert.match(main,/<LatenteNews key=\{sport\} sport=\{sport\} compact vertical/);
  assert.match(main,/view === "poker"/);
  assert.match(widget,/\/social\/hora\/data\.json/);
  assert.match(widget,/item\.verified===true|a\.verified===true/);

@@ -38,8 +38,10 @@ test("compact navigation hides volley and handball and places MotoGP directly be
   assert.doesNotMatch(nav,/"volleyball"|"handball"/);
   assert.match(main,/\["volleyball","handball"\]\.includes\(sport\.slug\)/);
   const home=source("multisport-home.tsx");
-  assert.doesNotMatch(home,/\/api\/sports\/(volleyball|handball)\/overview/);
-  assert.doesNotMatch(home,/(slug:"volleyball"|slug:"handball")/);
+  assert.match(home,/\/api\/sports\/volleyball\/overview/);
+  assert.match(home,/\/api\/sports\/handball\/overview/);
+  assert.match(home,/slug:"volleyball"/);
+  assert.match(home,/slug:"handball"/);
   const watchGuide=source("watch-guide.tsx");
   assert.doesNotMatch(watchGuide,/\{code:"(volleyball|handball)",name:/);
 });
