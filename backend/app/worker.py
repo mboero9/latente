@@ -956,7 +956,31 @@ def recover_confirmed_provider_plan(client):
     return True
 
 
+def watchdog_expired(last_progress, now, timeout=900):
+    return now - last_progress >= timeout
+
+
 def run(once=False, max_seconds=120):
+    # A stuck network or database call must not leave an online but idle worker.
+    # Only the main scheduler can renew this monotonic lease.
+    progress = [time.monotonic()]
+    watchdog_done = threading.Event()
+
+    def watch():
+        while not watchdog_done.wait(15):
+            if watchdog_expired(progress[0], time.monotonic()):
+                log.critical("ingest_watchdog_timeout: restarting stalled scheduler")
+                os._exit(1)
+
+    if not once:
+        threading.Thread(target=watch, name="ingest-watchdog", daemon=True).start()
+    try:
+        return _run(once, max_seconds, progress)
+    finally:
+        watchdog_done.set()
+
+
+def _run(once, max_seconds, progress):
     deadline = time.monotonic() + max_seconds if once else float("inf")
     # Lock de sesión (no de transacción); liberar automáticamente al perder conexión.
     with engine.connect() as leader:
@@ -971,6 +995,7 @@ def run(once=False, max_seconds=120):
             # exiting successfully here leaves the new non-cron service idle.
             warned = False
             while not stop.is_set():
+                progress[0] = time.monotonic()
                 if leader.scalar(text("SELECT pg_try_advisory_lock(67120834)")):
                     break
                 if not warned:
@@ -1130,6 +1155,7 @@ def run(once=False, max_seconds=120):
                 heartbeat("Falta configurar API_FOOTBALL_KEY")
                 return
             while not stop.is_set() and time.monotonic() < deadline:
+                progress[0] = time.monotonic()
                 # Railway cron cannot run every two minutes. Keep the existing
                 # heavy/media work at 10-minute intervals in this one worker,
                 # while the scheduled live job polls the provider every 120s.
