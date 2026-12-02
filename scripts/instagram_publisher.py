@@ -127,10 +127,10 @@ def instagram_post(path: str, token: str, **fields: object) -> dict:
 
 
 def publish(fixture: dict, image_url: str, token: str, ig_id: str,
-            expected_username: str = "latente.cfd") -> str:
+            expected_username: str = "_latente.ar") -> str:
     profile = instagram_get(ig_id, token, fields="id,username")
     if profile.get("username", "").lower() != expected_username.lower():
-        raise PublisherError("La cuenta vinculada no coincide con @latente.cfd")
+        raise PublisherError(f"La cuenta vinculada no coincide con @{expected_username}")
     marker = "#LatentePartido" + str(fixture["id"])
     recent = instagram_get(ig_id + "/media", token, fields="id,caption", limit=50)
     if not isinstance(recent.get("data"), list):

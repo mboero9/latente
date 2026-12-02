@@ -4,7 +4,7 @@
 
 El Worker `latente` ya tiene configurado un **proxy same-origin de solo lectura** a la API pública de Railway. Esto permite publicar las correcciones del frontend con Cloudflare Workers sin reconstruir nginx. Ver [procedimiento de Cloudflare y Railway](docs/CLOUDFLARE-RAILWAY-FRONTEND.md). Latente retiró el directorio de apuestas, las comparaciones de cuotas y los enlaces a operadores. Los endpoints antiguos de cuotas responden 410 y el worker ya no consulta esos mercados.
 
-**Sitio publicado: [latente.cfd](https://latente.cfd/).**
+**Sitio publicado: [latente.ar](https://latente.ar/).**
 
 **Monetización publicitaria (preparada, aún no activa):** tres ubicaciones discretas de AdSense con vista previa local. La activación requiere cuenta aprobada, consentimiento y CSP compatible. Ver [guía de publicidad](docs/MONETIZACION-PUBLICIDAD.md). El dominio principal ya está asociado a Railway; [URL alternativa de Railway](https://nginx-production-c1c2.up.railway.app/).
 
@@ -195,7 +195,7 @@ Los nombres efectivos se leen del catálogo, porque pueden cambiar. `LEAGUE_IDS`
 | `TABLES_INTERVAL_SECONDS`, `SCORERS_INTERVAL_SECONDS` | Opcional; mínimo 3600 s |
 | `HTTP_BIND`, `HTTP_PORT` | Por defecto `127.0.0.1:8080` |
 | `CORS_ORIGINS` | Orígenes completos separados por comas, sin barra final ni comodines |
-| `VITE_API_BASE_URL` | Vacío en un único origen; `https://api.latente.cfd` en Pages, **sin `/api`** |
+| `VITE_API_BASE_URL` | Vacío en un único origen; `https://api.tu-dominio.example` en Pages, **sin `/api`** |
 | `CLOUDFLARE_TUNNEL_TOKEN` | Token secreto del túnel, solo en `.env` del VPS |
 | `DATABASE_URL` | Opcional para PostgreSQL externo: URL SQLAlchemy `postgresql+psycopg://...`; si no existe, se construye con `POSTGRES_*` |
 
@@ -229,15 +229,15 @@ Usá GitHub CLI (`gh auth login`), un credential manager o SSH para autenticarte
 
 El script `scripts/publish-github.sh` queda como utilidad para crear **otro repositorio nuevo** a partir del ZIP. No lo ejecutes para volver a crear `mboero9/latente`: ya existe, y el script no reemplaza repositorios ni remotos existentes.
 
-**Despliegue:** publicar el código en GitHub no publica la aplicación. Cloudflare requiere vincular tu cuenta y configurar el origen que aloja Nginx, API, worker y PostgreSQL según los pasos siguientes.
+**Despliegue:** producción usa Railway. Las opciones de Cloudflare y VPS siguientes son alternativas, no pasos para cambiar la configuración de producción.
 
-## 6. Despliegue recomendado: VPS + Cloudflare Tunnel
+## 6. Alternativa: VPS + Cloudflare Tunnel
 
 Cumple PostgreSQL y Nginx sin forzarlos dentro de Workers. Para una aplicación inicial es más simple operar un único origen con todos los contenedores. Cloudflare aporta el borde HTTPS/CDN; el VPS ejecuta los procesos y conserva la base. Necesitás tu dominio y una máquina Linux con Docker. Como punto de partida, 2 vCPU, 2 GB de RAM y disco persistente; dimensioná según tráfico, volumen de datos y retención.
 
 ### A. DNS y cuenta
 
-1. Agregá `latente.cfd` a tu cuenta Cloudflare y reemplazá los nameservers en tu registrador por los asignados. Esperá a que la zona figure activa.
+1. Agregá `latente.ar` a tu cuenta Cloudflare y reemplazá los nameservers en tu registrador por los asignados. Esperá a que la zona figure activa.
 2. En **SSL/TLS → Edge Certificates**, verificá Universal SSL y activá **Always Use HTTPS**. La emisión del certificado puede demorar.
 3. Conservá el modo de zona **Full (strict)** para los orígenes HTTPS convencionales. Con Tunnel, el transporte Cloudflare ↔ `cloudflared` ya va cifrado; el servicio configurado abajo es HTTP dentro de la red local de Docker. No uses Flexible ni desactives verificaciones de TLS.
 
@@ -259,7 +259,7 @@ API_FOOTBALL_KEY=TU_CLAVE_API_FOOTBALL
 SYNC_PROFILE=free
 API_DAILY_BUDGET=90
 HTTP_BIND=127.0.0.1
-CORS_ORIGINS=https://latente.cfd
+CORS_ORIGINS=https://latente.ar
 VITE_API_BASE_URL=
 ```
 
@@ -283,8 +283,8 @@ VITE_API_BASE_URL=
 
    | Campo | Valor |
    | --- | --- |
-   | Hostname público | `latente.cfd` |
-   | Domain | `latente.cfd` |
+   | Hostname público | `latente.ar` |
+   | Domain | `latente.ar` |
    | Subdomain | Vacío (dominio raíz) |
    | Service / tipo | `HTTP` |
    | Service URL | `nginx:8080` (URL completa: `http://nginx:8080`) |
@@ -292,9 +292,9 @@ VITE_API_BASE_URL=
 
    Dentro del contenedor del túnel, **`localhost` no es Nginx**. Usá el nombre de servicio `nginx`.
 
-5. El panel crea el CNAME proxied del hostname al túnel (nombre `@` para `latente.cfd`). Si lo configurás manualmente, el destino es `ID_DEL_TUNEL.cfargotunnel.com`, con proxy activado. No agregues además un registro A/AAAA para el mismo nombre.
-6. Esperá el estado Healthy del túnel y abrí [https://latente.cfd](https://latente.cfd). Probá `/api/health` y `/api/status` por HTTPS.
-7. Opcional: agregá también `www.latente.cfd` al túnel y una Redirect Rule de Cloudflare que redirija permanentemente `www.latente.cfd` a `https://latente.cfd`, conservando la ruta y los parámetros de consulta.
+5. El panel crea el CNAME proxied del hostname al túnel (nombre `@` para `latente.ar`). Si lo configurás manualmente, el destino es `ID_DEL_TUNEL.cfargotunnel.com`, con proxy activado. No agregues además un registro A/AAAA para el mismo nombre.
+6. Esperá el estado Healthy del túnel y abrí [https://latente.ar](https://latente.ar). Probá `/api/health` y `/api/status` por HTTPS.
+7. Opcional: agregá también `www.latente.ar` al túnel y una Redirect Rule de Cloudflare que redirija permanentemente `www.latente.ar` a `https://latente.ar`, conservando la ruta y los parámetros de consulta.
 
 No abras PostgreSQL, FastAPI ni 8080 a Internet. Permití únicamente tu acceso administrativo al VPS y la salida de `cloudflared` requerida por Cloudflare (puerto 7844); el túnel no necesita puertos de entrada web. Si agregás Cloudflare Access, afectará a los visitantes: omitilo para un sitio público.
 
@@ -311,7 +311,7 @@ No abras PostgreSQL, FastAPI ni 8080 a Internet. Permití únicamente tu acceso 
 git pull --ff-only
 bash scripts/backup.sh
 docker compose -f docker-compose.yml -f deploy/compose.tunnel.yml up -d --build
-bash scripts/smoke.sh https://latente.cfd
+bash scripts/smoke.sh https://latente.ar
 ```
 
 La migración corre antes de iniciar la API nueva. El despliegue por Compose es sencillo, pero no promete cero interrupciones. El volumen de estáticos conserva assets anteriores con hash para permitir que pestañas abiertas terminen de cargarlos; puede limpiarse durante una ventana de mantenimiento si crece mucho. En producción fijá las imágenes a digest después de verificarlas, especialmente `cloudflare/cloudflared:latest`, y actualizalas de forma controlada.
@@ -320,7 +320,7 @@ La migración corre antes de iniciar la API nueva. El despliegue por Compose es 
 
 Reutiliza el backend anterior y sirve JS/CSS desde Pages. Separa despliegues y descarga estáticos del VPS, a cambio de configurar un segundo dominio, CORS y la URL de API en cada build.
 
-1. En el mismo túnel, agregá `api.latente.cfd` → `http://nginx:8080`. Nginx sigue siendo el proxy de FastAPI y puede seguir sirviendo los estáticos como origen alternativo.
+1. En el mismo túnel, agregá `api.tu-dominio.example` → `http://nginx:8080`. Nginx sigue siendo el proxy de FastAPI y puede seguir sirviendo los estáticos como origen alternativo.
 2. En Cloudflare **Workers & Pages → Create application → Pages → Connect to Git**, conectá tu repositorio `mboero9/latente` y elegí la rama `main`.
 3. Configurá el build:
 
@@ -331,27 +331,27 @@ Reutiliza el backend anterior y sirve JS/CSS desde Pages. Separa despliegues y d
    | Build command | `npm run build` |
    | Build output directory | `dist` |
    | Variable `NODE_VERSION` | `24` |
-   | Variable `VITE_API_BASE_URL` | `https://api.latente.cfd` |
+   | Variable `VITE_API_BASE_URL` | `https://api.tu-dominio.example` |
 
-4. Publicá y anotá la URL `TU_PROYECTO.pages.dev`. En Pages → **Custom domains**, agregá `latente.cfd`. Si ese hostname estaba en el túnel de la alternativa anterior, quitá primero su ruta/registro del túnel. Pages y Tunnel no deben competir por el mismo nombre.
-5. Completá la validación DNS desde el panel de Pages. Para el dominio raíz `latente.cfd`, la zona debe estar activa en la misma cuenta Cloudflare, con sus nameservers delegados. Pages configura el CNAME `@` hacia `TU_PROYECTO.pages.dev`; Cloudflare resuelve el registro raíz mediante CNAME flattening. Agregá primero el dominio al proyecto, no solo un CNAME. Cloudflare provisiona su certificado HTTPS. Si querés admitir `www.latente.cfd`, agregalo también como dominio personalizado y configurá la redirección al dominio raíz.
+4. Publicá y anotá la URL `TU_PROYECTO.pages.dev`. En Pages → **Custom domains**, agregá `latente.ar`. Si ese hostname estaba en el túnel de la alternativa anterior, quitá primero su ruta/registro del túnel. Pages y Tunnel no deben competir por el mismo nombre.
+5. Completá la validación DNS desde el panel de Pages. Para el dominio raíz `latente.ar`, la zona debe estar activa en la misma cuenta Cloudflare, con sus nameservers delegados. Pages configura el CNAME `@` hacia `TU_PROYECTO.pages.dev`; Cloudflare resuelve el registro raíz mediante CNAME flattening. Agregá primero el dominio al proyecto, no solo un CNAME. Cloudflare provisiona su certificado HTTPS. Si querés admitir `www.latente.ar`, agregalo también como dominio personalizado y configurá la redirección al dominio raíz.
 6. Cambiá en el VPS:
 
    ```dotenv
-   CORS_ORIGINS=https://latente.cfd,https://www.latente.cfd,https://TU_PROYECTO.pages.dev
+   CORS_ORIGINS=https://latente.ar,https://www.latente.ar,https://TU_PROYECTO.pages.dev
    ```
 
    ```bash
    docker compose up -d --force-recreate api
    ```
 
-7. Probá la página desde ambos orígenes y revisá Network: consultas a `https://api.latente.cfd/api/...`, sin errores CORS ni contenido mixto. Si usás previews de PR, agregá sus orígenes exactos de forma deliberada; no habilites `*` automáticamente.
+7. Probá la página desde ambos orígenes y revisá Network: consultas a `https://api.tu-dominio.example/api/...`, sin errores CORS ni contenido mixto. Si usás previews de PR, agregá sus orígenes exactos de forma deliberada; no habilites `*` automáticamente.
 
 **No pongas** `API_FOOTBALL_KEY`, `POSTGRES_PASSWORD` ni `CLOUDFLARE_TUNNEL_TOKEN` en las variables de Pages. Solo necesita la URL pública de la API. La ingesta sigue funcionando en el VPS aunque nadie abra la página.
 
 ### Origen público con HTTPS, sin Tunnel
 
-También es posible usar un A/AAAA proxied `api.latente.cfd` hacia un VPS con Nginx en 443, certificado válido (Let's Encrypt u Origin CA), firewall que acepte HTTP(S) solo desde los rangos de Cloudflare y **Full (strict)**. Requiere mantener certificado, lista de IP y puertos. El Compose entregado usa Tunnel y no incluye ese terminador TLS; no expongas su listener HTTP creyendo que Full (strict) lo convierte en HTTPS.
+También es posible usar un A/AAAA proxied `api.tu-dominio.example` hacia un VPS con Nginx en 443, certificado válido (Let's Encrypt u Origin CA), firewall que acepte HTTP(S) solo desde los rangos de Cloudflare y **Full (strict)**. Requiere mantener certificado, lista de IP y puertos. El Compose entregado usa Tunnel y no incluye ese terminador TLS; no expongas su listener HTTP creyendo que Full (strict) lo convierte en HTTPS.
 
 ### ¿Todo dentro de Cloudflare?
 
@@ -446,4 +446,4 @@ Documentación consultada el 7–8 de octubre de 2026:
 
 La cuenta de datos, la autorización de uso/redistribución según el plan, el dominio, el VPS y las credenciales de publicación son del operador. Se evita reutilizar logos, imágenes o contenido editorial de terceros. La aplicación está inspirada en el tipo de información de sitios de resultados, con diseño y código propios. La cobertura y la exactitud final dependen del proveedor.
 
-El dominio previsto es `latente.cfd`. El stack se aloja en Railway; el DNS propio sigue pendiente. Las alternativas de Cloudflare/VPS de esta guía son opcionales. La clave deportiva se configura siguiendo DATOS-REALES.md.
+El dominio público es `latente.ar` y el stack de producción se aloja en Railway. Las alternativas de Cloudflare/VPS de esta guía son opcionales. La clave deportiva se configura siguiendo DATOS-REALES.md.
