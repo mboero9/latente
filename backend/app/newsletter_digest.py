@@ -16,7 +16,7 @@ from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
 import httpx
-from sqlalchemy import DateTime, ForeignKey, Integer, JSON, String, UniqueConstraint, select
+from sqlalchemy import DateTime, ForeignKey, Index, Integer, JSON, String, UniqueConstraint, select
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .db import Base, session_scope
@@ -39,10 +39,11 @@ class DigestDelivery(Base):
     __tablename__ = "subscriber_digest_deliveries"
     __table_args__ = (
         UniqueConstraint("subscriber_id", "slot", name="uq_subscriber_digest_slot"),
+        Index("ix_digest_subscriber", "subscriber_id"),
     )
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     subscriber_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("sports_subscribers.id", ondelete="CASCADE"), nullable=False, index=True
+        Integer, ForeignKey("sports_subscribers.id", ondelete="CASCADE"), nullable=False
     )
     slot: Mapped[str] = mapped_column(String(40), nullable=False)
     status: Mapped[str] = mapped_column(String(16), nullable=False, default="pending")
