@@ -383,6 +383,8 @@ def sync_once(max_calls=3, fetch=extract):
             if not stored:
                 raise SourceUnavailable("empty response would replace verified data")
             if stored:
+                logger.info("sport_snapshot_updated sport=%s kind=%s ref=%s rows=%s",
+                            sport, kind, ref, len(normalized))
                 report["updated"].append({"sport": sport, "kind": kind,
                                           "ref": ref, "rows": len(normalized)})
         except (SourceUnavailable, ValueError, TypeError):

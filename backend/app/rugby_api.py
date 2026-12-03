@@ -405,15 +405,15 @@ def read_competition(slug, season=None):
     rugbyapi_games = _snapshot("rugbyapi_games", f"{slug}:{year}")
     rugbyapi_table = _snapshot("rugbyapi_tables", f"{slug}:{year}")
     backup_stats = _snapshot("espn_statistics", f"{slug}:{year}")
-    game_source = (rugbyapi_games if rugbyapi_games and rugbyapi_games.data else
-                   primary_games if primary_games and primary_games.data else
+    game_source = (primary_games if primary_games and primary_games.data else
+                   rugbyapi_games if rugbyapi_games and rugbyapi_games.data else
                    backup_games if backup_games and backup_games.data else sportsdb_games)
-    table_source = (rugbyapi_table if rugbyapi_table and rugbyapi_table.data else
-                    primary_table if primary_table and primary_table.data else backup_table)
+    table_source = (primary_table if primary_table and primary_table.data else
+                    rugbyapi_table if rugbyapi_table and rugbyapi_table.data else backup_table)
     # Independent providers may publish only part of the calendar. Merge real
     # matches by teams and date, with fresh completed results taking precedence.
     by_game = {}
-    for source in (sportsdb_games, backup_games, primary_games, rugbyapi_games):
+    for source in (sportsdb_games, backup_games, rugbyapi_games, primary_games):
         for game in (source.data or []) if source else []:
             if not isinstance(game,dict) or not game.get("home") or not game.get("away"):
                 continue
