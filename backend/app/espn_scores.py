@@ -62,7 +62,24 @@ def _nba_score_details(competitor):
 
 def normalize_games(data, league):
     matches = []
-    for event in data.get("events") or []:
+    events = data.get("events") or []
+    if league == "TENNIS":
+        # Tennis events are tournaments. The match IDs, dates and athletes
+        # live under singles groupings, not the tournament's first contest.
+        flattened = []
+        for event in events:
+            if not isinstance(event, dict): continue
+            groups = event.get("groupings") or []
+            if not groups:
+                flattened.append(event)
+                continue
+            for group in groups:
+                if (group.get("grouping") or {}).get("slug") != "mens-singles": continue
+                for contest in group.get("competitions") or []:
+                    flattened.append({"id": contest.get("id"), "date": contest.get("date"),
+                                      "name": event.get("name"), "competitions": [contest]})
+        events = flattened
+    for event in events:
         if not isinstance(event, dict):
             continue
         contest = (event.get("competitions") or [{}])[0]
@@ -101,6 +118,15 @@ def normalize_games(data, league):
         }
         if league == "NBA":
             game["nba"] = {"home": _nba_score_details(home), "away": _nba_score_details(away)}
+        if league == "TENNIS":
+            # Set winners are explicit provider facts; don't turn missing
+            # tennis totals into zeroes or use games won as sets won.
+            def sets_won(side):
+                lines = side.get("linescores") or []
+                return sum(r.get("winner") is True for r in lines) if lines and status.get("completed") else None
+            game["home_score"], game["away_score"] = sets_won(home), sets_won(away)
+            game["score_unit"] = "sets"
+            game["tournament"] = event.get("name")
         matches.append(game)
     return sorted(matches, key=lambda item: (item["date"] or "", item["id"]))
 

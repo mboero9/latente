@@ -1465,6 +1465,9 @@ def reference_sport(sport: str, season: int | None = Query(None, ge=1949, le=210
         if sport == "badminton":
             from .badminton import badminton
             data = badminton()
+        elif sport == "tennis":
+            from .tennis_rankings import public_rankings
+            data = public_rankings()
         elif sport == "motogp":
             from .motogp import motogp
             data = motogp(season)

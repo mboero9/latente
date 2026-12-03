@@ -1,12 +1,13 @@
 import { uiLocale } from "./ui-locale";
 import { useState } from "preact/hooks";
+import { useApi } from "./api";
 import { SportNavLogo } from "./sport-nav-logo";
 import { HistoricFlag } from "./historic-flags";
 import {CompetitionRulesPanel} from "./competition-rules";
 import { INDIVIDUAL_SPORTS } from "./individual-sports-data";
 import {
   eventStatus, rankingNeedsReview, selectEvents, selectPlayers,
-  type IndividualSport, type RankedPlayer, type TourEvent, type CalendarPhase,
+  type IndividualSport, type IndividualSportData, type RankedPlayer, type TourEvent, type CalendarPhase,
 } from "./individual-sports-model";
 import "./individual-sports.css";
 
@@ -34,8 +35,7 @@ function PlayerPortrait({player}:{player:RankedPlayer}) {
 function PlayerCountry({player}:{player:RankedPlayer}) {
   return <span class="individual-country"><HistoricFlag country={player.country} compact/>{player.country}</span>;
 }
-function PlayerRanking({slug,query,sort}:{slug:IndividualSport;query:string;sort:"rank"|"name"}) {
-  const data=INDIVIDUAL_SPORTS[slug];
+function PlayerRanking({slug,data,query,sort}:{slug:IndividualSport;data:IndividualSportData;query:string;sort:"rank"|"name"}) {
   const rows=selectPlayers(data.players,query,sort);
   const golf=slug==="golf";
   const metric=(p:RankedPlayer)=>golf?number(p.average!,4):number(p.points);
@@ -96,7 +96,17 @@ function TournamentCard({event,today}:{event:TourEvent;today:string}) {
 }
 
 export function IndividualSportPage({slug}:{slug:IndividualSport}) {
-  const data=INDIVIDUAL_SPORTS[slug], golf=slug==="golf";
+  const baseData=INDIVIDUAL_SPORTS[slug], golf=slug==="golf";
+  const {result:ranking,loading:rankingLoading}=useApi<{available:boolean;players?:RankedPlayer[];
+    rankingDate?:string;rankingProvider?:string;rankingSource?:string;checked_at?:string;stale?:boolean}>(
+      slug==="tennis"?"/api/reference/tennis":null,3600000);
+  const liveRanking=ranking?.data;
+  const data:IndividualSportData=liveRanking?.available&&liveRanking.players&&liveRanking.rankingDate
+    ? {...baseData,players:liveRanking.players,rankingDate:liveRanking.rankingDate,
+       checkedAt:liveRanking.checked_at?.slice(0,10)||baseData.checkedAt,
+       rankingProvider:liveRanking.rankingProvider||baseData.rankingProvider,
+       rankingSource:liveRanking.rankingSource||baseData.rankingSource}
+    : baseData;
   const [tab,setTab]=useState<"ranking"|"major"|"tour"|"calendar">("ranking");
   const [query,setQuery]=useState("");
   const [playerSort,setPlayerSort]=useState<"rank"|"name">("rank");
@@ -151,7 +161,10 @@ export function IndividualSportPage({slug}:{slug:IndividualSport}) {
             <option value="all">Todos los torneos</option><option value="upcoming">Próximos y en curso</option>
             <option value="past">Finalizados</option></select></label>}
     </div>
-    {tab==="ranking"?<PlayerRanking slug={slug} query={query} sort={playerSort}/>:
+    {tab==="ranking"&&slug==="tennis"&&(!liveRanking?.available||liveRanking.stale)&&
+      <p class="coverage-notice">{rankingLoading?"Consultando la última clasificación verificada…":
+        "Se conserva un ranking fechado; la actualización de la fuente sigue pendiente."}</p>}
+    {tab==="ranking"?<PlayerRanking slug={slug} data={data} query={query} sort={playerSort}/>:
       <><p class="updated" role="status">{events.length} torneos de la selección editorial · {data.season}</p>
         {events.length?<div class="individual-tournament-grid">{events.map(event=><TournamentCard key={event.id} event={event} today={today}/>)}</div>:
           <article class="panel sport-intro"><h3>No hay torneos para estos filtros</h3>
@@ -163,7 +176,9 @@ export function IndividualSportPage({slug}:{slug:IndividualSport}) {
     <aside class="panel individual-data-note" aria-label="Actualización de datos">
       <strong>{rankingNeedsReview(data.rankingDate,today)?"Ranking pendiente de revisión semanal":"Fecha y fuente de los datos"}</strong>
       <p>Ranking: {dateLabel(data.rankingDate)} · {data.rankingProvider}. Calendario: temporada {data.season}.</p>
-      <p>Esta vista conserva un corte fechado. Los rankings y el calendario requieren revisión periódica.</p>
+      <p>{slug==="tennis"&&liveRanking?.available
+        ?"El ranking se actualiza automáticamente y conserva la fecha publicada por la fuente. El calendario muestra la selección editorial de la temporada."
+        :"Esta vista conserva un corte fechado. Los rankings y el calendario requieren revisión periódica."}</p>
     </aside>
   </section>;
 }
