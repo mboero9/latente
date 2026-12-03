@@ -111,6 +111,18 @@ def upcoming_games(sport):
     """
     if sport not in LEAGUE_PATH:
         raise ValueError("Unsupported upcoming sport")
+    from .sports_read_model import snapshot_scoreboard
+    primary = snapshot_scoreboard(sport, before=14, after=28)
+    if primary and not primary.get("stale"):
+        now = datetime.now(timezone.utc)
+        rows = primary["games"]
+        primary = {**primary,
+            "games": [g for g in rows if not g["completed"] and g["state"] == "pre"
+                      and datetime.fromisoformat(g["date"].replace("Z", "+00:00")) >= now],
+            "recent": sorted([g for g in rows if g["completed"]],
+                             key=lambda g: g["date"], reverse=True)[:16]}
+        if primary["games"] or primary["recent"]:
+            return primary
     def produce():
         now=datetime.now(timezone.utc)
         today=now.date()

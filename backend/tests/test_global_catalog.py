@@ -2,7 +2,7 @@ from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 
 from fastapi.testclient import TestClient
-from sqlalchemy import select
+from sqlalchemy import delete, select
 
 from app import main, worker
 from app.config import Settings
@@ -165,7 +165,7 @@ def test_pro_recovery_ids_fit_database_source_column():
     import re
 
     limit = WorkerState.__table__.c.source.type.length
-    source = inspect.getsource(worker.run)
+    source = inspect.getsource(worker._run)
     keys = re.findall(r'WorkerState\(source=["\']([^"\']+)["\']', source)
     keys += re.findall(r's\.get\(WorkerState, ["\']([^"\']+)["\']', source)
     assert keys
@@ -188,6 +188,8 @@ def test_current_league_season_beats_historical_jobs(monkeypatch):
                       next_run=current - timedelta(days=10)))
         s.get(SyncJob, "standings:128:2026").next_run = current
         s.get(SyncJob, "standings:129:2026").next_run = current
+        # Isolate bulk-season ordering from higher-priority live/catalog jobs.
+        s.execute(delete(SyncJob).where(SyncJob.kind != "standings"))
     picked = []
     monkeypatch.setattr(worker, "execute_job",
                         lambda _client, kind, params: picked.append(params.copy()) or None)

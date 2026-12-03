@@ -2,7 +2,7 @@
 
 ## Ruta alternativa de publicación durante pausas de Railway
 
-El Worker `latente` ya tiene configurado un **proxy same-origin de solo lectura** a la API pública de Railway. Esto permite publicar las correcciones del frontend con Cloudflare Workers sin reconstruir nginx. Ver [procedimiento de Cloudflare y Railway](docs/CLOUDFLARE-RAILWAY-FRONTEND.md). Latente retiró el directorio de apuestas, las comparaciones de cuotas y los enlaces a operadores. Los endpoints antiguos de cuotas responden 410 y el worker ya no consulta esos mercados.
+Producción usa Railway: Nginx sirve el frontend y comunica con FastAPI por la red privada. La ingesta única y PostgreSQL permanecen privados. Ver [arquitectura e inventario verificados](docs/INFRAESTRUCTURA-ACTUAL.md) y [controles de AI DevSecOps](docs/AI-DEVSECOPS.md). Latente retiró el directorio de apuestas, las comparaciones de cuotas y los enlaces a operadores; los endpoints antiguos de cuotas responden 410.
 
 **Sitio publicado: [latente.ar](https://latente.ar/).**
 
@@ -229,7 +229,7 @@ Usá GitHub CLI (`gh auth login`), un credential manager o SSH para autenticarte
 
 El script `scripts/publish-github.sh` queda como utilidad para crear **otro repositorio nuevo** a partir del ZIP. No lo ejecutes para volver a crear `mboero9/latente`: ya existe, y el script no reemplaza repositorios ni remotos existentes.
 
-**Despliegue:** producción usa Railway. Las opciones de Cloudflare y VPS siguientes son alternativas, no pasos para cambiar la configuración de producción.
+**Despliegue:** producción usa Railway. Las opciones de Cloudflare y VPS siguientes son alternativas; no son pasos para modificar producción.
 
 ## 6. Alternativa: VPS + Cloudflare Tunnel
 
@@ -446,4 +446,4 @@ Documentación consultada el 7–8 de octubre de 2026:
 
 La cuenta de datos, la autorización de uso/redistribución según el plan, el dominio, el VPS y las credenciales de publicación son del operador. Se evita reutilizar logos, imágenes o contenido editorial de terceros. La aplicación está inspirada en el tipo de información de sitios de resultados, con diseño y código propios. La cobertura y la exactitud final dependen del proveedor.
 
-El dominio público es `latente.ar` y el stack de producción se aloja en Railway. Las alternativas de Cloudflare/VPS de esta guía son opcionales. La clave deportiva se configura siguiendo DATOS-REALES.md.
+El dominio de producción es `latente.ar`, asociado a Railway con certificado válido y verificado el 3 de diciembre de 2026. Las alternativas de Cloudflare/VPS de esta guía son opcionales. La clave deportiva se configura siguiendo DATOS-REALES.md.

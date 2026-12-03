@@ -32,7 +32,7 @@ def test_whitelist_filters_non_sports_and_gambling():
     assert all("dolar" not in s["query"] for s in suggestions)
     ready = [s for s in suggestions if s["landing_has_indexable_html_in_repo"]]
     assert len(ready) == 3
-    assert all(s["landing"].startswith("https://latente.cfd/analisis/") for s in ready)
+    assert all(s["landing"].startswith("https://latente.ar/analisis/") for s in ready)
     pending = [s for s in suggestions if not s["landing_has_indexable_html_in_repo"]]
     assert len(pending) == 1 and pending[0]["landing"] is None
 

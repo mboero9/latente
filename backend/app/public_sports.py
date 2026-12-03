@@ -13,6 +13,9 @@ import httpx
 
 _CACHE = {}
 _LOCK = threading.RLock()
+_ESPN_BLOCKED_UNTIL = 0.0
+_ESPN_LOCK = threading.Lock()
+_ESPN_COOLDOWN = 900
 F1 = "https://api.jolpi.ca/ergast/f1"
 ESPN_NBA = "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"
 ESPN_US = {"nhl": "hockey/nhl", "mlb": "baseball/mlb", "nfl": "football/nfl", "wnba": "basketball/wnba"}
@@ -21,8 +24,18 @@ CRICKETDATA = "https://api.cricapi.com/v1/currentMatches"
 
 
 def _get(url, params=None):
+    global _ESPN_BLOCKED_UNTIL
+    from urllib.parse import urlsplit
+    espn = urlsplit(url).hostname == "site.api.espn.com"
+    if espn:
+        with _ESPN_LOCK:
+            if time.monotonic() < _ESPN_BLOCKED_UNTIL:
+                raise httpx.RequestError("ESPN cooldown active")
     with httpx.Client(timeout=7, follow_redirects=False, trust_env=False) as client:
         response = client.get(url, params=params)
+        if espn and response.status_code in (403, 429):
+            with _ESPN_LOCK:
+                _ESPN_BLOCKED_UNTIL = time.monotonic() + _ESPN_COOLDOWN
         response.raise_for_status()
         obj = response.json()
         if not isinstance(obj, dict):
@@ -160,6 +173,50 @@ def _nba_rows(node, label="NBA"):
     return rows
 
 
+def _nba_snapshot(season):
+    """Use only the requested season and preserve its real update timestamp."""
+    from .db import session_scope
+    from .models import SportSnapshot
+    from .provider import aware
+    with session_scope() as db:
+        snap = db.get(SportSnapshot, ("nba", "standings", f"standard:{season}"))
+        family = "nba"
+        if not snap or not snap.data:
+            catalogue = db.get(SportSnapshot, ("basketball", "leagues", "catalog"))
+            for league in (catalogue.data if catalogue else []) or []:
+                if (str(league.get("name") or "").upper() != "NBA" or
+                        str(league.get("country") or "").upper() != "USA"):
+                    continue
+                for entry in league.get("seasons") or []:
+                    raw = entry.get("season") if isinstance(entry, dict) else entry
+                    if str(raw) not in {str(season), f"{season}-{season + 1}"}:
+                        continue
+                    candidate = db.get(SportSnapshot, ("basketball", "standings", f"{league['id']}:{raw}"))
+                    if candidate and candidate.data:
+                        snap, family = candidate, "basketball"
+        if not snap or not snap.data:
+            return None
+        rows = []
+        for item in snap.data:
+            if not isinstance(item, dict) or not item.get("team") or not item.get("team_id"):
+                continue
+            wins, losses = item.get("won"), item.get("lost")
+            raw = item.get("raw_stats") or {}
+            win = raw.get("win") or {}
+            rows.append({"id": f"apisports-{family}-{item['team_id']}", "name": item["team"],
+                         "logo": item.get("logo"), "group": item.get("group"),
+                         "wins": wins, "losses": losses, "rank": item.get("rank"),
+                         "win_pct": win.get("percentage"), "games_back": raw.get("gamesBehind"),
+                         "points": None, "ot_losses": None})
+        if not rows:
+            return None
+        stamp = aware(snap.updated_at)
+        return {"available": True, "season": season, "provider": "API-Sports", "source_family": family,
+                "updated_at": stamp.isoformat(), "rows": rows, "count": len(rows),
+                "stale": (datetime.now(timezone.utc) - stamp).total_seconds() > 86400,
+                "note": "Clasificación de temporada regular guardada por la ingesta."}
+
+
 def nba(season=None):
     year = datetime.now(timezone.utc).year
     season = int(season if season is not None else year)
@@ -188,7 +245,16 @@ def nba(season=None):
             "rows": entries, "count": len(entries),
             "note": "Temporada regular; la temporada NBA se identifica por el año de inicio.",
         }
-    return _cached(("nba_start_year_v2", season), 900, produce)
+    primary = _nba_snapshot(season)
+    if primary and not primary.get("stale"):
+        return primary
+    result = _cached(("nba_start_year_v2", season), 900, produce)
+    if not result.get("available") or result.get("stale"):
+        fallback = primary
+        if fallback and (not result.get("available") or
+                         fallback["updated_at"] > result.get("updated_at", "")):
+            return fallback
+    return result
 
 
 def cricket(competition="ipl"):
@@ -261,3 +327,4 @@ def us_league(sport, season=None):
                 "provider": "ESPN", "count": len(entries),
                 "note": "Datos de temporada regular según el proveedor. La cobertura de temporadas antiguas puede variar."}
     return _cached((sport, season), 900, produce)
+

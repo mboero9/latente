@@ -26,7 +26,7 @@ def test_instagram_opens_official_profile_securely_and_is_accessible():
     assert 'href="https://www.instagram.com/latente.cfd/"' in jsx
     assert 'target="_blank" rel="noopener noreferrer"' in jsx
     assert 'aria-label={instagramLabels[language]}' in jsx
-    assert 'es: "Seguinos en Instagram' in jsx
+    assert 'es: "Seguinos en el Instagram oficial de Latente' in jsx
     assert 'en: "Follow Latente on Instagram' in jsx
     assert 'pt: "Siga o Latente no Instagram' in jsx
     assert 'class="instagram-channel"' in jsx

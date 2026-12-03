@@ -44,11 +44,11 @@ def test_historic_home_preview_and_dedicated_complete_view():
     page=read("frontend/src/football-legends.tsx")
     css=read("frontend/src/style.css")
     league=read("frontend/src/other-sports.tsx")
-    assert '<FootballLegendsCompare compact/>' in home
+    assert 'const FootballLegendsCompare = lazy(' in home
     assert '<FootballLegendsCompare />' in home
     assert 'view === "legends"' in home
     assert 'href="#/legends"' in home
-    assert home.index("<FootballLegendsCompare compact/>") < home.index("<WorldScorersSection/>")
+    assert home.index('class="legends-nav-shortcut" href="#/legends"') < home.index("<WorldScorersSection/>")
     assert 'href="#/legends"' in league
     for text in ("Contribuciones de gol / partido","Asistencias documentadas",
                  "Mundiales ganados","Ligas nacionales","UEFA Champions League",

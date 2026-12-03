@@ -870,17 +870,6 @@ def periodic_side_jobs():
         except Exception as exc:
             log.info("youtube_highlights_sync_unavailable type=%s",
                      type(exc).__name__)
-        # Official NBA/NHL/MLB/World Rugby highlights: bounded RSS and
-        # scoreboards on the same cron, NEVER on reader requests.
-        try:
-            from .multi_highlights import sync_once as sync_other_highlights
-            video_report=sync_other_highlights()
-            log.info("other_highlights_checked=%s matched=%s feeds=%s unavailable=%s",
-                     video_report["checked"],video_report["matched"],
-                     video_report["channels"],video_report["unavailable"])
-        except Exception as exc:
-            log.info("other_highlights_sync_unavailable type=%s",
-                     type(exc).__name__)
         # Otros deportes: presupuestos separados, snapshots persistidos.
         # Un fallo o plan no cubierto jamás detiene la ingesta de fútbol.
         try:
@@ -897,6 +886,17 @@ def periodic_side_jobs():
                      len(report["attempted"]), len(report["updated"]), len(report["unavailable"]))
         except Exception as exc:
             log.warning("api_rugby_sync_error_type=%s", type(exc).__name__)
+        # Official NBA/NHL/MLB/World Rugby highlights: bounded RSS and
+        # scoreboards on the same cron, NEVER on reader requests.
+        try:
+            from .multi_highlights import sync_once as sync_other_highlights
+            video_report=sync_other_highlights()
+            log.info("other_highlights_checked=%s matched=%s feeds=%s unavailable=%s",
+                     video_report["checked"],video_report["matched"],
+                     video_report["channels"],video_report["unavailable"])
+        except Exception as exc:
+            log.info("other_highlights_sync_unavailable type=%s",
+                     type(exc).__name__)
         # ESPN bridge: fills only genuine missing rugby fixture/table data,
         # rotates one competition per scheduled run without visitor calls.
         try:
@@ -957,6 +957,12 @@ def recover_confirmed_provider_plan(client):
 
 
 def run(once=False, max_seconds=120):
+    from .ingest_watchdog import SchedulerWatchdog
+    with SchedulerWatchdog(enabled=not once) as watchdog:
+        return _run(once, max_seconds, watchdog)
+
+
+def _run(once, max_seconds, watchdog):
     deadline = time.monotonic() + max_seconds if once else float("inf")
     # Lock de sesión (no de transacción); liberar automáticamente al perder conexión.
     with engine.connect() as leader:
@@ -971,6 +977,7 @@ def run(once=False, max_seconds=120):
             # exiting successfully here leaves the new non-cron service idle.
             warned = False
             while not stop.is_set():
+                watchdog.renew()
                 if leader.scalar(text("SELECT pg_try_advisory_lock(67120834)")):
                     break
                 if not warned:
@@ -1130,6 +1137,7 @@ def run(once=False, max_seconds=120):
                 heartbeat("Falta configurar API_FOOTBALL_KEY")
                 return
             while not stop.is_set() and time.monotonic() < deadline:
+                watchdog.renew()
                 # Railway cron cannot run every two minutes. Keep the existing
                 # heavy/media work at 10-minute intervals in this one worker,
                 # while the scheduled live job polls the provider every 120s.
@@ -1181,3 +1189,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

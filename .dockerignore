@@ -16,3 +16,5 @@
 backups
 docs
 .wrangler
+.tools
+.reports

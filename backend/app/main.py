@@ -385,7 +385,7 @@ def fixtures(
         # This is an editorial schedule order, not an inferred audience metric.
         order={
             # Major senior cups and Argentine Primera precede minor live games.
-            2:0,13:1,3:2,128:3,11:4,130:5,5:6,1:7,4:8,9:9,848:10,
+            128:0,13:1,11:2,130:3,2:4,3:5,5:6,1:7,4:8,9:9,848:10,
             39:10,140:11,135:12,78:13,61:14,71:15,253:16,262:17,
             94:18,88:19,16:20,179:21,144:22,203:23,
             239:24,265:25,268:26,242:27,281:28,250:29,

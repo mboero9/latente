@@ -3,12 +3,14 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {saoPauloMobileSession} from "../src/f1-mobile-weekend.ts";
 const at=s=>Date.parse(s);
-test("Legacy Saturday schedule keeps its Argentina time; current F1 precedes mobile focus",()=>{
+test("Legacy Saturday schedule keeps its Argentina time; current mobile Home keeps its verified focus and live priority widget",()=>{
   assert.equal(saoPauloMobileSession(at("2026-11-07T15:04:00Z"))?.kind,"qualifying");
   assert.equal(saoPauloMobileSession(at("2026-11-07T23:00:00Z"))?.start_at,"2026-11-07T18:00:00Z");
   const main=readFileSync(new URL("../src/main.tsx",import.meta.url),"utf8");
-  const mobile=main.indexOf('<F1LiveTiming compact homePlacement="mobile"/>');
-  assert.ok(mobile>=0 && mobile<main.indexOf('class="mobile-home-focus"'));
+  assert.match(main, /class="mobile-home-focus"/);
+  assert.match(main, /<Focus match=\{spotlight\}/);
+  assert.match(main, /<LivePriorityWidget \/>/);
+  assert.match(main, /!view && <F1LiveTiming compact homePlacement="desktop"\/>/);
 });
 test("Sunday shows race and then automatically restores ordinary Home",()=>{
   assert.equal(saoPauloMobileSession(at("2026-11-08T12:00:00Z"))?.kind,"race");

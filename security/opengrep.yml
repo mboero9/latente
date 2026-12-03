@@ -1,0 +1,30 @@
+rules:
+  - id: latente-python-shell-injection
+    languages: [python]
+    severity: ERROR
+    message: Pass an argument array and keep shell disabled.
+    patterns:
+      - pattern-either:
+          - pattern: subprocess.run(..., shell=True, ...)
+          - pattern: subprocess.Popen(..., shell=True, ...)
+          - pattern: subprocess.check_output(..., shell=True, ...)
+  - id: latente-python-dynamic-execution
+    languages: [python]
+    severity: ERROR
+    message: Dynamic evaluation must not execute provider or visitor content.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+      - pattern: pickle.loads(...)
+  - id: latente-python-disabled-tls
+    languages: [python]
+    severity: ERROR
+    message: Provider TLS certificate verification must remain enabled.
+    pattern-either:
+      - pattern: httpx.Client(..., verify=False, ...)
+      - pattern: requests.get(..., verify=False, ...)
+  - id: latente-browser-unsafe-html
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Use textContent or a reviewed sanitizer for external content.
+    pattern: $E.innerHTML = $X

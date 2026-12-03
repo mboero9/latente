@@ -10,7 +10,12 @@ from .other_sports import SPORTS, _game_summary, _trusted_logo as _trusted_team_
 
 
 class SourceUnavailable(Exception):
-    pass
+    def __init__(self, message, code="unavailable"):
+        super().__init__(message)
+        self.code = code if code in {
+            "unavailable", "missing_key", "http_401", "http_403", "http_429",
+            "http_5xx", "transport", "invalid_json", "subscription", "quota",
+            "parameters", "pagination", "invalid_response"} else "unavailable"
 
 
 def api_key(sport):
@@ -23,7 +28,7 @@ def extract(sport, endpoint, params, transport=None):
         raise ValueError("unknown sport")
     key = api_key(sport)
     if not key:
-        raise SourceUnavailable("missing subscription credential")
+        raise SourceUnavailable("missing subscription credential", "missing_key")
     base = SPORTS[sport][1]
     try:
         with httpx.Client(timeout=14, follow_redirects=False,
@@ -32,15 +37,29 @@ def extract(sport, endpoint, params, transport=None):
                                   headers={"x-apisports-key": key})
             response.raise_for_status()
             body = response.json()
-    except (httpx.HTTPError, ValueError) as exc:
-        raise SourceUnavailable("sports provider request failed") from exc
+    except httpx.HTTPStatusError as exc:
+        status = exc.response.status_code
+        code = f"http_{status}" if status in (401, 403, 429) else (
+            "http_5xx" if status >= 500 else "parameters")
+        raise SourceUnavailable("sports provider request failed", code) from exc
+    except httpx.HTTPError as exc:
+        raise SourceUnavailable("sports provider request failed", "transport") from exc
+    except ValueError as exc:
+        raise SourceUnavailable("invalid provider JSON", "invalid_json") from exc
     if not isinstance(body, dict) or body.get("errors"):
-        raise SourceUnavailable("endpoint not covered by subscription or invalid parameters")
+        # Persist only a fixed category, never upstream messages/headers/keys.
+        errors = body.get("errors") if isinstance(body, dict) else None
+        keys = {str(k).lower() for k in errors} if isinstance(errors, dict) else set()
+        code = ("quota" if keys & {"requests", "ratelimit", "rate_limit"} else
+                "subscription" if keys & {"subscription", "plan", "token"} else
+                "parameters" if keys & {"date", "season", "league", "id", "parameters"}
+                else "invalid_response")
+        raise SourceUnavailable("endpoint not covered by subscription or invalid parameters", code)
     rows = body.get("response")
     if not isinstance(rows, list):
-        raise SourceUnavailable("invalid provider response")
+        raise SourceUnavailable("invalid provider response", "invalid_response")
     if int((body.get("paging") or {}).get("total", 1) or 1) > 1:
-        raise SourceUnavailable("paged response needs a dedicated adapter")
+        raise SourceUnavailable("paged response needs a dedicated adapter", "pagination")
     return rows
 
 

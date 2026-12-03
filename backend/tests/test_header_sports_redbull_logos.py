@@ -10,7 +10,7 @@ def test_header_reorders_without_changing_other_sports_catalog():
     opening=main.split('<NavRail activePath={route}>',1)[1].split('</NavRail>',1)[0]
     prefix=[
         '["/", "Partidos"]', '["/leagues", "Ligas"]',
-        '"Posiciones"', '"Goleadores"',
+        '"Posiciones fútbol"', '"Goleadores fútbol"',
         '["/tv", "📺 Dónde ver"]',
         '...[...sports].sort(',
     ]
@@ -23,7 +23,7 @@ def test_header_reorders_without_changing_other_sports_catalog():
     slugs=[s.strip() for s in slugs]
     assert slugs[:2]==["nba","f1"]
     assert sorted(slugs)==sorted(["nba","f1","golf","tennis","cricket","nfl","rugby","mlb",
-                                  "nhl","wnba","basketball","motogp","badminton","mma","boxing"])
+                                  "nhl","hockey","wnba","basketball","motogp","badminton","mma","boxing"])
     tennis=slugs.index("tennis")
     assert slugs[tennis:tennis+4]==["tennis","motogp","golf","badminton"]
     nfl=slugs.index("nfl")
@@ -52,7 +52,8 @@ def test_redbull_racing_and_racing_bulls_logos_are_distinct():
     standings=(ROOT/"frontend/src/reference-sports.tsx").read_text(encoding="utf-8")
     assert '<F1TeamLogo name={d.team}/>' in standings
     assert '<F1TeamLogo name={t.name}/>' in standings
-    assert '<F1TeamLogo name={p.team}/>' in standings
+    assert '<F1TeamLogo name={d.team}/>' in standings
+    assert 'data.drivers.find(p=>p.name===d.driver)?.photo' in standings
     css=(ROOT/"frontend/src/style.css").read_text(encoding="utf-8")
     assert '.f1-identity .f1-redbull-logo' in css
 

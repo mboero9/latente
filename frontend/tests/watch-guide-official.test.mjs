@@ -13,7 +13,9 @@ test("Country directory has visible, clearly separated official and informationa
   assert.match(guide,/aria-label="Fuentes oficiales"/);
   assert.doesNotMatch(guide,/UnverifiedWatchInfo/);
   assert.doesNotMatch(perMatch,/UnverifiedWatchInfo/);
-  assert.match(guide,/Elegí tu país y competencia/);
+  assert.match(guide,/<label>País<select/);
+  assert.match(guide,/<label>Deporte \/ torneo<select/);
+  assert.match(guide,/No confirmamos que una señal transmita un encuentro concreto/);
 });
 
 test("Unofficial IPTV apps are never named, linked or shown with logos",()=>{
@@ -24,14 +26,15 @@ test("Unofficial IPTV apps are never named, linked or shown with logos",()=>{
     const text=file(name);
     assert.doesNotMatch(text,/Magis TV|Xuper TV|Zuper TV|Bix Plus|watch-brands/i,name);
   }
-  assert.match(perMatch,/Latente no aloja ni enlaza señales no autorizadas/);
+  assert.match(perMatch,/Latente no aloja transmisiones ni enlaza emisiones no autorizadas/);
 });
 
 test("Home and other sports route Dónde ver through the TV guide with event context",()=>{
   assert.match(home,/href=\{link\(\`\/tv\/\$\{m\.id\}\`\)\}/);
   assert.match(home,/view === "tv"/);
   assert.match(home,/WatchView id=\{id\}/);
-  assert.match(home,/watch-home-cta/);
+  assert.match(home,/\["\/tv", "📺 Dónde ver"\]/);
+  assert.match(home,/nav-watch-feature/);
   assert.match(home,/tvEventLabel\(route\)/);
   assert.match(multisport,/encodeURIComponent\(game\.home\)/);
   assert.match(multisport,/encodeURIComponent\(game\.away\)/);

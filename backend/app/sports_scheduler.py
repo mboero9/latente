@@ -7,6 +7,7 @@ league IDs and season numbers in SPORTS_TARGETS_JSON.
 import json
 import logging
 import os
+import re
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from sqlalchemy import select
@@ -18,6 +19,22 @@ from .other_sports import SPORTS
 from .sports_sources import extract, normalize_games, normalize_standings, SourceUnavailable
 
 logger = logging.getLogger("latente.multisport")
+FAIL_TTL = timedelta(hours=1)
+
+
+def nba_season(day):
+    """API-NBA seasons use the start year; Jan-June belongs to the prior season."""
+    return day.year - (day.month <= 6)
+
+
+def job_priority(kind, ref, today_ref):
+    if kind == "games" and ref == today_ref:
+        return 0
+    if kind in {"standings", "drivers", "constructors"}:
+        return 1
+    if kind == "leagues":
+        return 2
+    return 3
 DONE_TTL = {"games": timedelta(hours=6), "season_games": timedelta(days=3), "leagues": timedelta(days=1), "standings": timedelta(days=1),
             "drivers": timedelta(days=1), "constructors": timedelta(days=1)}
 
@@ -29,7 +46,7 @@ AUTO_LEAGUES = {
     "nhl": ("nhl",),
     "mlb": ("mlb",),
     "nfl": ("nfl",),
-    "basketball": ("liga nacional", "liga argentina", "euroleague", "liga acb",
+    "basketball": ("nba", "liga nacional", "liga argentina", "euroleague", "liga acb",
                    "basketball champions league americas"),
     "handball": ("nacional de clubes adultos a", "nacional de clubes a",
                  "liga de honor", "bundesliga", "champions league", "liga asobal"),
@@ -43,6 +60,33 @@ COUNTRY_PREFERENCE = {
     "handball": ("argentina", "germany", "europe", "spain", "world"),
     "volleyball": ("argentina", "italy", "poland", "europe", "world"),
 }
+
+
+def provider_season(raw, year):
+    """Keep the provider's year or cross-year ID; never coerce 2026-2027 to 2026."""
+    value = str(raw)
+    if re.fullmatch(r"\d{4}", value) and 2000 <= int(value) <= year + 1:
+        return int(value)
+    if re.fullmatch(r"\d{4}-\d{4}", value):
+        first, last = map(int, value.split("-"))
+        if 2000 <= first <= year + 1 and last == first + 1:
+            return value
+    raise ValueError("Invalid provider season")
+
+
+def catalogue_seasons(row, year, *, standings=False):
+    found = []
+    for entry in row.get("seasons") or []:
+        raw = entry.get("season", entry.get("year")) if isinstance(entry, dict) else entry
+        if standings and isinstance(entry, dict) and (entry.get("coverage") or {}).get("standings") is False:
+            continue
+        try:
+            value = provider_season(raw, year)
+            if int(str(value)[:4]) <= year:
+                found.append(value)
+        except (TypeError, ValueError):
+            pass
+    return found
 
 
 def automatic_targets(sport, catalogue, year):
@@ -66,16 +110,8 @@ def automatic_targets(sport, catalogue, year):
                      "basketball champions league americas"}:
             if title != "basketball champions league americas" and country != "argentina":
                 continue
-        years = []
-        for entry in row.get("seasons") or []:
-            raw = entry.get("season", entry.get("year")) if isinstance(entry, dict) else entry
-            try:
-                parsed = int(raw)
-                if 2000 <= parsed <= year + 1:
-                    years.append(parsed)
-            except (TypeError, ValueError):
-                continue
-        current = max((v for v in years if v <= year), default=None)
+        years = catalogue_seasons(row, year, standings=True)
+        current = max(years, key=lambda v: int(str(v)[:4]), default=None)
         if current is None:
             continue
         score = (goals.index(title), pref.index(country) if country in pref else len(pref))
@@ -110,10 +146,10 @@ def configured_targets():
                 continue
             try:
                 league = "standard" if sport == "nba" else ("drivers" if sport == "f1" else int(item["league"]))
-                season = int(item["season"])
+                season = provider_season(item["season"], utcnow().year)
             except (ValueError, KeyError, TypeError):
                 continue
-            if 2000 <= season <= utcnow().year + 1 and (league in ("standard", "drivers") or league > 0):
+            if league in ("standard", "drivers") or league > 0:
                 clean.append({"league": league, "season": season,
                               "country": str(item.get("country") or "")[:40]})
         allowed[sport] = clean
@@ -152,15 +188,9 @@ def due_jobs(today=None):
                 for row in snap.data:
                     if not isinstance(row, dict) or type(row.get("id")) is not int:
                         continue
-                    years=[]
-                    for entry in row.get("seasons") or []:
-                        raw=entry.get("season",entry.get("year")) if isinstance(entry,dict) else entry
-                        try:
-                            y=int(raw)
-                            if 2000<=y<=today.year: years.append(y)
-                        except (ValueError,TypeError): pass
+                    years = catalogue_seasons(row, today.year)
                     if years:
-                        choices.append({"league":row["id"],"season":max(years),
+                        choices.append({"league":row["id"],"season":max(years, key=lambda v: int(str(v)[:4])),
                                         "country":str(row.get("country") or "")})
                 choices.sort(key=lambda x:(0 if x["country"].lower()=="argentina"
                                            else 1,x["league"]))
@@ -183,7 +213,7 @@ def due_jobs(today=None):
     # Los errores de cobertura se preservan como no disponibles.
     year = today.year
     if "nba" in enabled and not targets.get("nba"):
-        targets["nba"] = [{"league": "standard", "season": year, "country": "USA"}]
+        targets["nba"] = [{"league": "standard", "season": nba_season(today), "country": "USA"}]
     if "nfl" in enabled and not targets.get("nfl"):
         targets["nfl"] = [{"league": 1, "season": year, "country": "USA"}]
     if "f1" in enabled and not targets.get("f1"):
@@ -288,6 +318,9 @@ def sync_once(max_calls=3, fetch=extract):
             )
             if previous and aware(previous.updated_at) + period > now:
                 continue
+            failure = db.get(SportSnapshot, (sport, "sync_diagnostic", f"{kind}:{ref}"))
+            if failure and aware(failure.updated_at) + FAIL_TTL > now:
+                continue
             candidates.append((sport, kind, ref, config))
     # Repartir equitativamente los turnos entre deportes de 100 requests/día.
     # Sin esto, los primeros 3 deportes monopolizan todos los cron.
@@ -301,8 +334,7 @@ def sync_once(max_calls=3, fetch=extract):
     today_ref = now.astimezone(ZoneInfo("America/Argentina/Buenos_Aires")).date().isoformat()
     candidates.sort(key=lambda item: (
         used.get(item[0], 0),
-        0 if item[1] == "games" and item[2] == today_ref else
-          1 if item[1] == "leagues" else 2,
+        job_priority(item[1], item[2], today_ref),
         abs((item[3] - now.astimezone(ZoneInfo("America/Argentina/Buenos_Aires")).date()).days)
             if item[1] == "games" else 99,
     ))
@@ -337,7 +369,7 @@ def sync_once(max_calls=3, fetch=extract):
             params = ({"season": config.year} if sport == "f1"
                       else {"date": ref})
             if sport == "nba":
-                params.update({"league": "standard", "season": config.year})
+                params.update({"league": "standard", "season": nba_season(config)})
         else:
             params = {"season": config["season"]}
             if kind == "standings":
@@ -358,13 +390,30 @@ def sync_once(max_calls=3, fetch=extract):
                 normalized = normalize_standings(rows, sport=sport)
             else:
                 normalized = rows[:200]  # F1 pilotos/constructores, registros originales
+            if (rows and not normalized) or (kind != "games" and not normalized):
+                raise SourceUnavailable("empty or unrecognized non-calendar response")
             stored = persist_snapshot(sport, kind, ref, normalized, len(rows),
                                       config.get("country", "") if isinstance(config, dict) else "")
+            if not stored:
+                raise SourceUnavailable("empty response would replace verified data")
             if stored:
+                logger.info("sport_snapshot_updated sport=%s kind=%s ref=%s rows=%s",
+                            sport, kind, ref, len(normalized))
                 report["updated"].append({"sport": sport, "kind": kind,
                                           "ref": ref, "rows": len(normalized)})
-        except (SourceUnavailable, ValueError, TypeError):
+        except (SourceUnavailable, ValueError, TypeError) as exc:
+            reason = exc.code if isinstance(exc, SourceUnavailable) else "invalid_response"
             # Preserve last good snapshot; errors must not erase prior data.
-            report["unavailable"].append({"sport": sport, "kind": kind,
-                                          "reason": "provider unavailable or uncovered"})
+            with session_scope() as db:
+                upsert(db, SportSnapshot, {
+                    "sport": sport, "dataset": "sync_diagnostic", "ref": f"{kind}:{ref}",
+                    "provider": "api_sports", "data": [{"status": "unavailable", "reason": reason}],
+                    "source_count": 1, "updated_at": utcnow(),
+                    "note": f"Provider unavailable ({reason}); retry after cooldown.",
+                })
+            logger.warning("sport_snapshot_unavailable sport=%s kind=%s ref=%s reason=%s",
+                           sport, kind, ref, reason)
+            report["unavailable"].append({"sport": sport, "kind": kind, "ref": ref,
+                                          "reason": reason})
     return report
+

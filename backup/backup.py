@@ -6,6 +6,7 @@ import datetime as dt
 import os
 import subprocess
 import tempfile
+from urllib.parse import urlsplit, unquote, parse_qs
 import boto3
 
 PREFIX = "postgres/"
@@ -36,9 +37,15 @@ def main():
         path = os.path.join(tmp, "postgres.dump")
         env = os.environ.copy()
         # psycopg driver URL is not a valid libpq URL; Railway provides postgres://.
-        url = env["DATABASE_URL"].replace("postgresql+psycopg://", "postgresql://", 1)
+        url = urlsplit(env.pop("DATABASE_URL").replace("postgresql+psycopg://", "postgresql://", 1))
+        env.update(PGHOST=url.hostname or "", PGPORT=str(url.port or 5432),
+                   PGUSER=unquote(url.username or ""), PGPASSWORD=unquote(url.password or ""),
+                   PGDATABASE=unquote(url.path.lstrip("/")))
+        sslmode = parse_qs(url.query).get("sslmode", [None])[0]
+        if sslmode:
+            env["PGSSLMODE"] = sslmode
         subprocess.run(["pg_dump", "--format=custom", "--no-owner", "--no-acl",
-                        "--file", path, "--dbname", url], check=True, timeout=1800)
+                        "--file", path], env=env, check=True, timeout=1800)
         size = os.path.getsize(path)
         if size < 1024:
             raise RuntimeError("Refusing suspiciously small PostgreSQL dump")

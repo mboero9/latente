@@ -1,0 +1,20 @@
+title = "Latente secret scanning"
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Public IndexNow ownership verification ID"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^a936a29c3113c0afd13efc7a7b1af6b2$''']
+paths = ['''(^|/)scripts/indexnow-config\.json$''', '''(^|/)frontend/scripts/build-search-notification\.mjs$''', '''(^|/)deploy/railway/notify-search\.sh$''']
+
+[[rules.allowlists]]
+description = "Public Adsterra placement identifier served in HTML"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^029c531eb87ee44e4740cd8714177a0d$''']
+paths = ['''(^|/)frontend/public/ads/adsterra-300x250\.html$''']
