@@ -113,6 +113,18 @@ class RecoveryTests(unittest.TestCase):
         self.assertFalse(scheduled_recovery([failed, ok], 3, "schedule", False))
         self.assertTrue(scheduled_recovery([ok], 3, "schedule", False))
 
+    def test_hourly_cards_accept_verified_api_sports_scoreboard(self):
+        day = self.now.astimezone(s.TZ).date().isoformat()
+        payload = {"data": {"available": True, "provider": "API-Sports", "games": [
+            {"id": "apisports-nba-42", "date": day + "T20:00:00Z", "league": "NBA",
+             "home": "Verified Home", "away": "Verified Away", "completed": True,
+             "home_score": 111, "away_score": 105}]}}
+        with patch.object(s, "api", return_value=payload):
+            rows = s.espn_today("nba", day)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["source"], "API-Sports / Latente")
+        self.assertEqual(rows[0]["score"], "111 – 105")
+
 
 if __name__ == "__main__":
     unittest.main()

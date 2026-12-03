@@ -387,16 +387,19 @@ def sync_once(max_calls=3, fetch=extract):
                             sport, kind, ref, len(normalized))
                 report["updated"].append({"sport": sport, "kind": kind,
                                           "ref": ref, "rows": len(normalized)})
-        except (SourceUnavailable, ValueError, TypeError):
+        except (SourceUnavailable, ValueError, TypeError) as exc:
+            reason = exc.code if isinstance(exc, SourceUnavailable) else "invalid_response"
             # Preserve last good snapshot; errors must not erase prior data.
             with session_scope() as db:
                 upsert(db, SportSnapshot, {
                     "sport": sport, "dataset": "sync_diagnostic", "ref": f"{kind}:{ref}",
-                    "provider": "api_sports", "data": [{"status": "unavailable"}],
+                    "provider": "api_sports", "data": [{"status": "unavailable", "reason": reason}],
                     "source_count": 1, "updated_at": utcnow(),
-                    "note": "Provider unavailable, uncovered or empty; retry after cooldown.",
+                    "note": f"Provider unavailable ({reason}); retry after cooldown.",
                 })
-            logger.warning("sport_snapshot_unavailable sport=%s kind=%s ref=%s", sport, kind, ref)
+            logger.warning("sport_snapshot_unavailable sport=%s kind=%s ref=%s reason=%s",
+                           sport, kind, ref, reason)
             report["unavailable"].append({"sport": sport, "kind": kind, "ref": ref,
-                                          "reason": "provider unavailable or uncovered"})
+                                          "reason": reason})
     return report
+
