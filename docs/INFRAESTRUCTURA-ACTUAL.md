@@ -6,7 +6,8 @@ Verificación: 03/12/2026, desde 05:19 UTC. Proyecto Railway `357c8d6b-9d28-43c6
 
 ```mermaid
 flowchart TD
-  U[Visitantes] -->|HTTPS 443| E[DNS y edge Railway]
+  U[Visitantes] -->|HTTPS 443| C[DNS y proxy Cloudflare]
+  C -->|HTTPS| E[Edge Railway]
   E -->|TCP 8080| N[Nginx y frontend Preact]
   N -->|HTTP privado 8000| A[FastAPI]
   A -->|PostgreSQL privado 5432| D[(PostgreSQL 18)]
@@ -26,15 +27,20 @@ flowchart TD
 | Tramo | Evidencia | Estado |
 | --- | --- | --- |
 | `latente.ar` → Railway | CNAME requerido `y99rq7aw.up.railway.app`, dominio verificado, certificado válido, DNS propagado según Railway | Confirmado; la respuesta no devolvió `currentValue` |
+| DNS público A | `104.21.16.21`, `172.67.165.247`; TTL 300 | Consulta Google Public DNS sobre HTTPS del 03/12; son direcciones del proxy, no IP fija del contenedor |
+| DNS público AAAA | `2606:4700:3034::6815:1015`, `2606:4700:3033::ac43:a5f7`; TTL 300 | Consulta pública del 03/12; direcciones del proxy |
+| Nameservers | `sergi.ns.cloudflare.com`, `norah.ns.cloudflare.com`; TTL 21600 | Confirmados por consulta NS; cabeceras públicas incluyen `cf-ray` y `cf-cache-status` |
 | Dominio de servicio | `nginx-production-c1c2.up.railway.app`, destino 8080 | Confirmado |
 | Edge → Nginx | IPv6 destino observado `fd12:7538:61a2:1:3000:203:4fdc:367a`, TCP 8080 a las 05:29 UTC | Dirección de réplica efímera |
 | Nginx → API | Destino observado `::ffff:10.223.82.25`, TCP 8000 a las 05:32 UTC; script usa `api.railway.internal` por defecto | Conexión privada confirmada |
 | API → PostgreSQL | Origen `fd12:7538:61a2:1:3000:1f2:9e5b:96e4`, destino `fd12:7538:61a2:1:e000:5:85e2:5f11`, TCP 5432 a las 05:29 UTC | Direcciones efímeras, sin proxy TCP público |
 | DNS de base | Endpoint privado declarado `postgres`; nombre de servicio `Postgres` | No se ha publicado la URL de conexión |
 | Proveedores, RSS y bucket | HTTPS 443 | Solo integraciones existentes y autorizadas |
-| A/AAAA públicos, CIDR/VPC, firewall físico y resolver interno | No suministrados por el inventario disponible; DNS directo del entorno de trabajo no resolvió | Pendiente; no se inventan IP estáticas ni subredes |
+| CIDR/VPC, firewall físico y resolver interno | No suministrados por el inventario disponible | Pendiente; no se inventan subredes ni reglas |
 
 Las direcciones observadas no se fijan en código ni DNS: Railway puede reemplazarlas en cada despliegue. No se modificaron DNS ni exposición de puertos.
+
+El proxy/DNS de Cloudflare sigue en el trayecto público; la desconexión anterior de los builds de GitHub/Workers no lo elimina. Railway conserva su dominio y origen verificados. Consultas reproducibles: `https://dns.google/resolve?name=latente.ar&type=A`, tipos `AAAA` y `NS`; se conservaron solo los registros públicos, sin credenciales.
 
 ## Servicios y persistencia
 
@@ -68,4 +74,6 @@ Los PR ejecutan backend/PostgreSQL, frontend, scripts editoriales, Docker, integ
 
 `audit_public_stack.py` reutiliza endpoints que leen PostgreSQL y produce evidencia compatible con los cinco roles locales. No consume cuotas de API-Sports. Se incorpora al publicador existente y al seguimiento horario; no crea un segundo cron de publicación.
 
-**Pendiente de cerrar:** dos ejecuciones programadas correctas del generador; recuperación de cada dataset actualmente ausente, tenis y MotoGP; prueba real de restauración en entorno aislado; activación de inferencia local solo con hardware existente adecuado. Un HTTP 200 o un deployment SUCCESS no acredita esas condiciones.
+**Evidencia actualizada:** la edición consultada a las 06:04 UTC contiene 35 JPG; los 35 se comprobaron por HTTP, SHA-256, formato y dimensiones. NBA devuelve 13 encuentros de API-Sports y NHL 17 en la ventana consultada. MotoGP ya recuperó sus 22 fechas y los 21 resultados de Valencia del 29/11; conserva posiciones del 24/10 con `stale=true`, porque el endpoint oficial de posiciones devuelve HTTP 424. F1 responde desde Jolpica con 25 pilotos, 11 constructores y última carrera del 29/11. El estado de cada una de estas secciones se verifica por separado.
+
+**Pendiente de cerrar:** dos ejecuciones `event=schedule` correctas del generador; recuperación de las tablas/datasets aún ausentes o limitados por suscripción; verificación de despliegue y primer snapshot automático ATP del PR #213; prueba real de restauración en entorno aislado; activación de inferencia local solo con hardware existente adecuado. Un HTTP 200 o un deployment SUCCESS no acredita esas condiciones.

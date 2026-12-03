@@ -23,8 +23,8 @@
 <text x="48" y="184" fill="#f5fbff" font-size="21" font-weight="700">Visitantes</text>
 <text x="48" y="213" fill="#bdd4e3" font-size="15">HTTPS 443</text>
 <rect x="360" y="150" width="300" height="90" rx="12" fill="#14283e" stroke="#35718c"/>
-<text x="378" y="184" fill="#f5fbff" font-size="21" font-weight="700">latente.ar</text>
-<text x="378" y="213" fill="#bdd4e3" font-size="15">CNAME y99rq7aw.up.railway.app</text>
+<text x="378" y="184" fill="#f5fbff" font-size="21" font-weight="700">latente.ar · Cloudflare</text>
+<text x="378" y="213" fill="#bdd4e3" font-size="15">DNS y proxy HTTPS hacia Railway</text>
 <rect x="720" y="150" width="330" height="90" rx="12" fill="#14283e" stroke="#35718c"/>
 <text x="738" y="184" fill="#f5fbff" font-size="21" font-weight="700">Edge Railway</text>
 <text x="738" y="213" fill="#bdd4e3" font-size="15">TLS válido · puerto destino 8080</text>
