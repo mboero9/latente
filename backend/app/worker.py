@@ -870,17 +870,6 @@ def periodic_side_jobs():
         except Exception as exc:
             log.info("youtube_highlights_sync_unavailable type=%s",
                      type(exc).__name__)
-        # Official NBA/NHL/MLB/World Rugby highlights: bounded RSS and
-        # scoreboards on the same cron, NEVER on reader requests.
-        try:
-            from .multi_highlights import sync_once as sync_other_highlights
-            video_report=sync_other_highlights()
-            log.info("other_highlights_checked=%s matched=%s feeds=%s unavailable=%s",
-                     video_report["checked"],video_report["matched"],
-                     video_report["channels"],video_report["unavailable"])
-        except Exception as exc:
-            log.info("other_highlights_sync_unavailable type=%s",
-                     type(exc).__name__)
         # Otros deportes: presupuestos separados, snapshots persistidos.
         # Un fallo o plan no cubierto jamás detiene la ingesta de fútbol.
         try:
@@ -897,6 +886,17 @@ def periodic_side_jobs():
                      len(report["attempted"]), len(report["updated"]), len(report["unavailable"]))
         except Exception as exc:
             log.warning("api_rugby_sync_error_type=%s", type(exc).__name__)
+        # Official NBA/NHL/MLB/World Rugby highlights: bounded RSS and
+        # scoreboards on the same cron, NEVER on reader requests.
+        try:
+            from .multi_highlights import sync_once as sync_other_highlights
+            video_report=sync_other_highlights()
+            log.info("other_highlights_checked=%s matched=%s feeds=%s unavailable=%s",
+                     video_report["checked"],video_report["matched"],
+                     video_report["channels"],video_report["unavailable"])
+        except Exception as exc:
+            log.info("other_highlights_sync_unavailable type=%s",
+                     type(exc).__name__)
         # ESPN bridge: fills only genuine missing rugby fixture/table data,
         # rotates one competition per scheduled run without visitor calls.
         try:

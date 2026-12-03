@@ -231,9 +231,12 @@ def nba(season=None):
             "rows": entries, "count": len(entries),
             "note": "Temporada regular; la temporada NBA se identifica por el año de inicio.",
         }
+    primary = _nba_snapshot(season)
+    if primary and not primary.get("stale"):
+        return primary
     result = _cached(("nba_start_year_v2", season), 900, produce)
     if not result.get("available") or result.get("stale"):
-        fallback = _nba_snapshot(season)
+        fallback = primary
         if fallback and (not result.get("available") or
                          fallback["updated_at"] > result.get("updated_at", "")):
             return fallback
