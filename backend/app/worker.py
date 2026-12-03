@@ -870,6 +870,15 @@ def periodic_side_jobs():
         except Exception as exc:
             log.info("youtube_highlights_sync_unavailable type=%s",
                      type(exc).__name__)
+        # ATP is not covered by this API-Sports integration. Refresh the
+        # public fallback here only; page readers never call the provider.
+        try:
+            from .tennis_rankings import sync_once as sync_tennis_rankings
+            tennis_report = sync_tennis_rankings()
+            log.info("tennis_rankings_attempts=%s updated=%s",
+                     tennis_report["attempts"], tennis_report["updated"])
+        except Exception as exc:
+            log.warning("tennis_rankings_sync_error_type=%s", type(exc).__name__)
         # Otros deportes: presupuestos separados, snapshots persistidos.
         # Un fallo o plan no cubierto jamás detiene la ingesta de fútbol.
         try:
