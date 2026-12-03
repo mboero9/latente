@@ -124,7 +124,7 @@ jobs:
           set +e
           docker run --rm --network host \
             -v "$PWD/security/zap-baseline.conf:/zap/wrk/policy.conf:ro" \
-            ghcr.io/zaproxy/zaproxy:2.17.1 zap-baseline.py \
+            ghcr.io/zaproxy/zaproxy:2.17.1@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c zap-baseline.py \
             -t http://127.0.0.1:8088 -m 1 -T 3 -c policy.conf -s
           result=$?
           if [ "$result" = 2 ]; then
