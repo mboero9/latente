@@ -120,6 +120,11 @@ def us_scoreboard(sport, day=None):
     if abs((requested - datetime.now(timezone.utc).date()).days) > 366:
         raise ValueError("Scoreboard outside supported date range")
 
+    from .sports_read_model import snapshot_scoreboard
+    primary = snapshot_scoreboard(sport, date_key)
+    if primary and not primary.get("stale"):
+        return primary
+
     def produce():
         url=f"{ESPN_SITE}/{US_SPORTS[sport]}/scoreboard"
         # Day-scoped requests avoid the 400/empty-range responses observed
@@ -167,7 +172,8 @@ def us_scoreboard(sport, day=None):
                 "provider":"ESPN","partial":failures>0,
                 "message":None if ordered else
                   "ESPN no entregó encuentros verificables en los días consultados."}
-    return _cached(("scoreboard_fast_v5",sport,date_key),30 if sport == "nba" else 600,produce)
+    result = _cached(("scoreboard_fast_v5",sport,date_key),30 if sport == "nba" else 600,produce)
+    return primary if primary and not result.get("available") else result
 
 
 def season_windows(year, days=28):

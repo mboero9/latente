@@ -297,9 +297,10 @@ def espn_today(sport: str, day: str) -> list:
     info = payload["data"]
     if not isinstance(info, dict) or not info.get("available") or info.get("stale"):
         return []
-    if info.get("provider") != "ESPN":
+    if info.get("provider") not in {"ESPN", "API-Sports"}:
         return []
-    games = [accept_game(sport, m, day, clean(m.get("league")) or SPORT_LABEL[sport], "ESPN / Latente")
+    source = info["provider"] + " / Latente"
+    games = [accept_game(sport, m, day, clean(m.get("league")) or SPORT_LABEL[sport], source)
              for m in info.get("games", []) if isinstance(m, dict)]
     return sorted((x for x in games if x), key=lambda g: g["time_arg"])[:MAX_MATCHES_PER_SPORT]
 

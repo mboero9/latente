@@ -36,8 +36,8 @@ def request(url, method="GET", max_bytes=4_000_000):
         return raw, res.headers.get("Content-Type", "")
 
 
-def check(expected):
-    validate_edition(expected)
+def check(expected, *, local_images=True):
+    validate_edition(expected, images=local_images)
     stamp = expected.get("source_checked_at") or "first"
     bust = urlencode({"v": stamp})
     home, mime = request(ORIGIN + "/?" + bust)
@@ -71,12 +71,14 @@ def check(expected):
 
 
 def main():
-    expected = json.loads(LOCAL.read_text(encoding="utf-8"))
+    remote = "--remote" in sys.argv[1:]
+    expected = (json.loads(request(ORIGIN + "/social/hora/data.json")[0])
+                if remote else json.loads(LOCAL.read_text(encoding="utf-8")))
     errors = []
     attempts = int(os.environ.get("SOCIAL_VERIFY_ATTEMPTS", "24"))
     for i in range(attempts):
         try:
-            num = check(expected)
+            num = check(expected, local_images=not remote)
             print("PUBLICADO Y VERIFICADO:", ORIGIN + "/social/hora/", "gráficas:", num)
             return 0
         except (OSError, ValueError, KeyError, RuntimeError, json.JSONDecodeError) as err:
