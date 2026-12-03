@@ -160,10 +160,11 @@ export function PumasScotlandPublication() {
 }
 
 export function WeekendPublications({ section }: { section: "home" | "libertadores" | "rugby" }) {
-  if (section === "home") return null;
-  if (section !== "rugby" && Date.now() >= Date.parse("2026-12-02T03:00:00Z")) return null;
+  // Finished editorial recaps must not mask the current sports dashboard.
+  // Keep the historical rugby publication in source, but do not mount it.
+  if (section !== "libertadores") return null;
+  if (Date.now() >= Date.parse("2026-12-02T03:00:00Z")) return null;
   return <div class="weekend-publications" aria-label="Publicaciones destacadas de Latente">
-    {section === "libertadores" && <PalmeirasFinalPublication />}
-    {section === "rugby" && <PumasScotlandPublication />}
+    <PalmeirasFinalPublication />
   </div>;
 }
