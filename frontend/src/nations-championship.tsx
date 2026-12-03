@@ -360,7 +360,7 @@ export function NationsChampionshipPage({ tz }: { tz: string }) {
     </div></div>
     <NationsFinalRanking />
     <div ref={scoreboard} tabIndex={-1}>
-      {selected && <div class="nations-filters"><button type="button" onClick={() => setSelected(undefined)}>Volver al partido destacado</button></div>}
+      {selected && <div class="nations-filters"><button type="button" onClick={() => setSelected(undefined)}>Cerrar estadísticas</button></div>}
       {selected && <NationsScoreboard tz={tz} matchId={selected} />}
     </div>
     <TournamentStandings />
