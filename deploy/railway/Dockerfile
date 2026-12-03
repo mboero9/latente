@@ -2,7 +2,7 @@ FROM python:3.13-slim AS social
 WORKDIR /social
 RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/*
-RUN python -m pip install --no-cache-dir "Pillow==12.0.0"
+RUN python -m pip install --no-cache-dir "Pillow==13.0.0"
 COPY frontend/scripts/social_cards.py ./social_cards.py
 COPY frontend/social/ ./content/
 COPY frontend/public/latente-logo-3d.png ./logo.png
@@ -26,6 +26,8 @@ COPY --from=build /frontend/indexnow-count.txt /etc/nginx/indexnow-count.txt
 COPY deploy/railway/nginx.conf.template /etc/nginx/latente.conf.template
 COPY deploy/railway/start-nginx.sh /usr/local/bin/start-latente
 COPY deploy/railway/notify-search.sh /usr/local/bin/notify-search
+RUN chown -R nginx:nginx /etc/nginx /var/cache/nginx
+USER nginx
 EXPOSE 8080
 ENTRYPOINT ["sh", "/usr/local/bin/start-latente"]
 

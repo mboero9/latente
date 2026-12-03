@@ -17,4 +17,6 @@ backups/
 .wrangler/
 test-results/
 playwright-report/
+.tools/
+.reports/
 .coverage

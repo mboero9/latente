@@ -7,7 +7,41 @@ on:
     - cron: '20 9 * * 1'
 permissions:
   contents: read
+concurrency:
+  group: security-audit-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
+  security-code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Install checksum-locked official security tools
+        run: python scripts/install_security_tools.py
+      - name: Opengrep SAST gate
+        run: .tools/opengrep scan --config security/opengrep.yml --error --json --output .reports/opengrep.json backend/app scripts frontend/src
+      - name: Gitleaks redacted secret gate
+        if: ${{ !cancelled() }}
+        run: .tools/gitleaks dir --redact=100 --report-format json --report-path .reports/gitleaks.json --no-banner --timeout 120 .
+      - name: Trivy dependency gate
+        if: ${{ !cancelled() }}
+        run: .tools/trivy fs --disable-telemetry --skip-version-check --scanners vuln --include-dev-deps --severity HIGH,CRITICAL --format json --output .reports/trivy.json --exit-code 1 --skip-dirs .tools --skip-dirs .reports --skip-dirs .git .
+      - name: Trivy infrastructure assessment
+        if: ${{ !cancelled() }}
+        run: .tools/trivy config --disable-telemetry --skip-version-check --severity HIGH,CRITICAL --format json --output .reports/trivy-config.json --exit-code 1 --skip-dirs .tools --skip-dirs .reports .
+      - name: Export sanitized findings
+        if: always()
+        run: python scripts/security_summary.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-summary
+          path: .reports/security-summary.json
+          retention-days: 7
   frontend-dependencies:
     runs-on: ubuntu-latest
     steps:
