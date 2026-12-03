@@ -18,7 +18,9 @@ test("official mobile and desktop campaigns retain their independent tracking co
 
 test("banner is shared by Home and sports/league routes, not individual matches", () => {
   assert.match(main, /view !== "bet" && view !== "match" && <BetssonResponsiveBanner \/>/);
-  assert.equal((main.match(/<BetssonResponsiveBanner \/>/g) || []).length, 1);
+  assert.equal((main.match(/<BetssonResponsiveBanner \/>/g) || []).length, 2);
+  assert.match(main, /!view \? \([\s\S]*?<BetssonResponsiveBanner \/>/);
+  assert.match(main, /view !== "" && view !== "bet" && view !== "match"/);
   assert.doesNotMatch(main, /<BetssonMobileHomeBanner/);
 });
 

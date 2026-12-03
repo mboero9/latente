@@ -1,0 +1,2 @@
+# Shared by CI, the existing hourly workflow, and local recovery checks.
+Pillow==13.0.0

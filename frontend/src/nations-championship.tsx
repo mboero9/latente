@@ -237,11 +237,48 @@ export function NationsLiveHome({ tz }: { tz: string }) {
   </section>;
 }
 
+// Historical results of the completed 2026 edition, not a live feed.
+// Match-ups: official Nations Championship Finals Weekend format.
+// Scores: Sky Sports finals results, cross-checked with UAR for Argentina.
+const FINAL_RESULTS_2026 = [
+  { place: 1, winner: "FRA", loser: "RSA", won: 40, lost: 34 },
+  { place: 3, winner: "NZL", loser: "ENG", won: 26, lost: 8 },
+  { place: 5, winner: "IRE", loser: "AUS", won: 38, lost: 14 },
+  { place: 7, winner: "ARG", loser: "SCO", won: 34, lost: 26 },
+  { place: 9, winner: "WAL", loser: "JPN", won: 40, lost: 10 },
+  { place: 11, winner: "ITA", loser: "FIJ", won: 23, lost: 21 },
+] as const;
+
+export function NationsFinalRanking({ compact = false }: { compact?: boolean }) {
+  if (compact) return <section class="nations-section" aria-label="Resultado final Nations Championship 2026">
+    <p><strong>Los Pumas · 7.º puesto final</strong> · Argentina 34–26 Escocia</p>
+    <a class="nations-cta" href={NATIONS_HASH}>Clasificación definitiva 2026 →</a>
+  </section>;
+  return <section class="nations-section" aria-labelledby="nations-final-ranking">
+    <h2 id="nations-final-ranking">Clasificación definitiva · 2026</h2>
+    <p class="nations-note">Torneo finalizado el 29/11/2026. Puestos definidos por los seis partidos de cierre; no se suman puntos a la tabla de fase regular.</p>
+    <div class="nations-table-wrap" tabIndex={0}>
+      <table class="nations-table">
+        <caption>Posiciones finales de las 12 selecciones</caption>
+        <thead><tr><th scope="col">Puesto</th><th scope="col">Selección</th><th scope="col">Marcador final</th></tr></thead>
+        <tbody>{FINAL_RESULTS_2026.flatMap(row => [
+          { place: row.place, code: row.winner, score: row.won, against: row.lost },
+          { place: row.place + 1, code: row.loser, score: row.lost, against: row.won },
+        ]).map(row => <tr key={row.place} class={row.code === "ARG" ? "nations-argentina" : ""}>
+          <td>{row.place}</td><th scope="row">{TEAM_NAMES[row.code]}</th><td>{row.score}–{row.against}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p class="nations-note">Fuentes: <a href="https://nationschampionshiprugby.com/en/news/explained-how-does-nations-championship-finals-weekend-work" target="_blank" rel="noopener noreferrer">Formato oficial</a> · <a href="https://www.skysports.com/rugby-union/news/13615041/nations-championship-results-france-beat-south-africa-in-final-as-england-lose-to-new-zealand-plus-ireland-topple-australia" target="_blank" rel="noopener noreferrer">Resultados de las finales</a> · <a href="https://uar.com.ar/los-pumas-cerraron-el-2026-con-triunfo/" target="_blank" rel="noopener noreferrer">UAR: séptimo puesto</a>.</p>
+  </section>;
+}
+
 function TournamentStandings() {
   const { result, loading, retry } = useApi<Standings>(`${API}/standings`, 60_000);
   const data = result?.data;
   return <section class="nations-section" aria-labelledby="nations-standings">
-    <h2 id="nations-standings">Tabla por hemisferio</h2>
+    <h2 id="nations-standings">Fase regular · tabla por hemisferio</h2>
+    <p class="nations-note">Seis jornadas, hasta el 21/11/2026. Los puntos de grupos no representan la clasificación definitiva.</p>
     {data?.stale && <p class="nations-note">Última tabla disponible de {data.source || "la fuente oficial"}.</p>}
     {data?.groups?.length ? <div class="nations-tables">
       {data.groups.map(({ hemisphere, rows }) => {
@@ -321,9 +358,10 @@ export function NationsChampionshipPage({ tz }: { tz: string }) {
       <h1>Nations Championship 2026</h1>
       <p>El torneo de doce selecciones de los hemisferios Norte y Sur.</p>
     </div></div>
+    <NationsFinalRanking />
     <div ref={scoreboard} tabIndex={-1}>
-      {selected && <div class="nations-filters"><button type="button" onClick={() => setSelected(undefined)}>Volver al partido destacado</button></div>}
-      <NationsScoreboard tz={tz} matchId={selected} />
+      {selected && <div class="nations-filters"><button type="button" onClick={() => setSelected(undefined)}>Cerrar estadísticas</button></div>}
+      {selected && <NationsScoreboard tz={tz} matchId={selected} />}
     </div>
     <TournamentStandings />
     <TournamentFixtures tz={tz} selected={selected} onSelect={selectMatch} />

@@ -31,8 +31,9 @@ def test_all_five_us_sports_have_three_periods_and_escudos():
     assert 'LIVE.has' in s
     assert 'America/Argentina/Buenos_Aires' in s
     assert '<TeamMark name={game.home}' in s
-    assert '{(isNba||isUS) && <ScoreboardPanel sport={slug} />}' in ref
-    assert ref.index('<ScoreboardPanel sport={slug} />') < ref.index('<NBAContent')
+    assert '{isNba&&<ScoreboardPanel sport={slug} standings=' in ref
+    assert '{isUS&&<ScoreboardPanel sport={slug} />}' in ref
+    assert ref.index('<ScoreboardPanel sport={slug} standings=') < ref.index('<NBAContent')
 
 def test_espn_fallback_does_not_require_date_ranges(monkeypatch):
     public_sports._CACHE.clear()

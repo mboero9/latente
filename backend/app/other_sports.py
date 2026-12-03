@@ -156,7 +156,8 @@ def _game_summary(sport: str, item: dict):
         return {
             "id": item.get("id"), "league": "NBA",
             "league_id": "standard", "country": "USA",
-            "date": item.get("date"), "home": home.get("name") or "Local",
+            "date": (item["date"].get("start") if isinstance(item.get("date"), dict)
+                     else item.get("date")), "home": home.get("name") or "Local",
             "away": away.get("name") or "Visitante",
             "home_id": home.get("id"), "away_id": away.get("id"),
             "home_logo": _trusted_logo(home.get("logo")),

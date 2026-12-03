@@ -18,6 +18,22 @@ from .other_sports import SPORTS
 from .sports_sources import extract, normalize_games, normalize_standings, SourceUnavailable
 
 logger = logging.getLogger("latente.multisport")
+FAIL_TTL = timedelta(hours=1)
+
+
+def nba_season(day):
+    """API-NBA seasons use the start year; Jan-June belongs to the prior season."""
+    return day.year - (day.month <= 6)
+
+
+def job_priority(kind, ref, today_ref):
+    if kind == "games" and ref == today_ref:
+        return 0
+    if kind in {"standings", "drivers", "constructors"}:
+        return 1
+    if kind == "leagues":
+        return 2
+    return 3
 DONE_TTL = {"games": timedelta(hours=6), "season_games": timedelta(days=3), "leagues": timedelta(days=1), "standings": timedelta(days=1),
             "drivers": timedelta(days=1), "constructors": timedelta(days=1)}
 
@@ -183,7 +199,7 @@ def due_jobs(today=None):
     # Los errores de cobertura se preservan como no disponibles.
     year = today.year
     if "nba" in enabled and not targets.get("nba"):
-        targets["nba"] = [{"league": "standard", "season": year, "country": "USA"}]
+        targets["nba"] = [{"league": "standard", "season": nba_season(today), "country": "USA"}]
     if "nfl" in enabled and not targets.get("nfl"):
         targets["nfl"] = [{"league": 1, "season": year, "country": "USA"}]
     if "f1" in enabled and not targets.get("f1"):
@@ -288,6 +304,9 @@ def sync_once(max_calls=3, fetch=extract):
             )
             if previous and aware(previous.updated_at) + period > now:
                 continue
+            failure = db.get(SportSnapshot, (sport, "sync_diagnostic", f"{kind}:{ref}"))
+            if failure and aware(failure.updated_at) + FAIL_TTL > now:
+                continue
             candidates.append((sport, kind, ref, config))
     # Repartir equitativamente los turnos entre deportes de 100 requests/día.
     # Sin esto, los primeros 3 deportes monopolizan todos los cron.
@@ -301,8 +320,7 @@ def sync_once(max_calls=3, fetch=extract):
     today_ref = now.astimezone(ZoneInfo("America/Argentina/Buenos_Aires")).date().isoformat()
     candidates.sort(key=lambda item: (
         used.get(item[0], 0),
-        0 if item[1] == "games" and item[2] == today_ref else
-          1 if item[1] == "leagues" else 2,
+        job_priority(item[1], item[2], today_ref),
         abs((item[3] - now.astimezone(ZoneInfo("America/Argentina/Buenos_Aires")).date()).days)
             if item[1] == "games" else 99,
     ))
@@ -337,7 +355,7 @@ def sync_once(max_calls=3, fetch=extract):
             params = ({"season": config.year} if sport == "f1"
                       else {"date": ref})
             if sport == "nba":
-                params.update({"league": "standard", "season": config.year})
+                params.update({"league": "standard", "season": nba_season(config)})
         else:
             params = {"season": config["season"]}
             if kind == "standings":
@@ -358,13 +376,27 @@ def sync_once(max_calls=3, fetch=extract):
                 normalized = normalize_standings(rows, sport=sport)
             else:
                 normalized = rows[:200]  # F1 pilotos/constructores, registros originales
+            if (rows and not normalized) or (kind != "games" and not normalized):
+                raise SourceUnavailable("empty or unrecognized non-calendar response")
             stored = persist_snapshot(sport, kind, ref, normalized, len(rows),
                                       config.get("country", "") if isinstance(config, dict) else "")
+            if not stored:
+                raise SourceUnavailable("empty response would replace verified data")
             if stored:
+                logger.info("sport_snapshot_updated sport=%s kind=%s ref=%s rows=%s",
+                            sport, kind, ref, len(normalized))
                 report["updated"].append({"sport": sport, "kind": kind,
                                           "ref": ref, "rows": len(normalized)})
         except (SourceUnavailable, ValueError, TypeError):
             # Preserve last good snapshot; errors must not erase prior data.
-            report["unavailable"].append({"sport": sport, "kind": kind,
+            with session_scope() as db:
+                upsert(db, SportSnapshot, {
+                    "sport": sport, "dataset": "sync_diagnostic", "ref": f"{kind}:{ref}",
+                    "provider": "api_sports", "data": [{"status": "unavailable"}],
+                    "source_count": 1, "updated_at": utcnow(),
+                    "note": "Provider unavailable, uncovered or empty; retry after cooldown.",
+                })
+            logger.warning("sport_snapshot_unavailable sport=%s kind=%s ref=%s", sport, kind, ref)
+            report["unavailable"].append({"sport": sport, "kind": kind, "ref": ref,
                                           "reason": "provider unavailable or uncovered"})
     return report

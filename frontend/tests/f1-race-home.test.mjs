@@ -8,10 +8,11 @@ test("homepage promotes one active session per viewport and restores ordinary co
   const main=source("main.tsx");
   const css=source("f1-live-timing.css");
   const focus=main.indexOf('class="mobile-home-focus"');
-  const race=main.indexOf('<F1LiveTiming compact homePlacement="mobile"/>');
-  assert.ok(race>=0 && race<focus);
+  const race=main.indexOf('<F1LiveTiming compact homePlacement="desktop"/>');
+  assert.ok(race>=0 && focus>=0);
+  assert.match(main, /<LivePriorityWidget \/>/);
   assert.doesNotMatch(main, /<F1RaceMobileSpotlight/);
-  assert.equal((main.match(/<F1LiveTiming /g)||[]).length,2);
+  assert.equal((main.match(/<F1LiveTiming /g)||[]).length,1);
   assert.match(css, /max-width:800px/);
   assert.match(css, /\.f1-home-session--mobile\{display:none;/);
   assert.match(css, /\.f1-home-session--mobile\{display:block;/);
