@@ -9,5 +9,7 @@ RUN npm run build
 
 # Inicializador del volumen compartido: Nginx sirve estos archivos sin Node en producción.
 FROM alpine:3.22
+RUN adduser -D -u 10001 latente && mkdir /output && chown latente:latente /output
 COPY --from=build /app/dist /dist
-CMD ["sh", "-c", "cp -a /dist/. /output/"]
+USER latente
+CMD ["sh", "-c", "cp -R /dist/. /output/"]

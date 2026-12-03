@@ -77,7 +77,12 @@ services:
     ports: ['${HTTP_BIND:-127.0.0.1}:${HTTP_PORT:-8080}:8080']
     volumes:
       - ./deploy/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-      - frontend_dist:/usr/share/nginx/html:ro
+      - type: volume
+        source: frontend_dist
+        target: /usr/share/nginx/html
+        read_only: true
+        volume:
+          nocopy: true
     networks: [backend]
     depends_on:
       frontend: { condition: service_completed_successfully }
