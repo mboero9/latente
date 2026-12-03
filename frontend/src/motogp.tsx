@@ -14,7 +14,9 @@ type Champion = {year:number;category:string;name:string;country?:string;country
   team:string;constructor:string;points:number|null;wins:number|null;source:string};
 type History = {from:number;through:number;checked_at:string;rows:Champion[];missing_seasons:unknown[]};
 type Data = {available:boolean;season:number;drivers:Rider[];calendar:Event[];upcoming:Event[];
-  last_race:Event|null;history:History;updated_at?:string;stale?:boolean;partial?:boolean;message?:string};
+  last_race:Event|null;history:History;updated_at?:string;stale?:boolean;partial?:boolean;message?:string;
+  checked_at?:string;calendar_updated_at?:string;standings_updated_at?:string;last_race_updated_at?:string;
+  resource_errors?:Record<string,string>};
 const date = (value:string) => new Date(value.slice(0,10)+"T12:00:00Z").toLocaleDateString(uiLocale(),
   {day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
 const MANUFACTURERS:Record<string,string>={Honda:"honda.svg",Yamaha:"yamaha.svg",Ducati:"ducati.svg","MV Agusta":"mv-agusta.png"};
@@ -120,7 +122,7 @@ export function MotoGPPage() {
     {loading&&<p role="status">Cargando MotoGP…</p>}
     {error&&<p class="coverage-notice">No se pudo consultar MotoGP. <button onClick={retry}>Reintentar</button></p>}
     {data&&!data.available&&<p class="coverage-notice">{data.message}</p>}
-    {data?.stale&&<p class="coverage-notice">Se conserva la última actualización válida. La fuente oficial no respondió.</p>}
+    {data?.stale&&<p class="coverage-notice">La fuente oficial no pudo actualizar todos los datos. Cada sección conserva su última fecha verificada.</p>}
     <div class="motogp-race-highlights">{data?.upcoming[0]&&<RaceCard event={data.upcoming[0]}/>}
       {data?.last_race&&<RaceCard event={data.last_race} last/>}</div>
     {!!data?.upcoming.length&&<section class="panel sport-intro"><h2>Próximas carreras</h2><div class="motogp-upcoming">
@@ -136,8 +138,11 @@ export function MotoGPPage() {
       <span class="eyebrow">{event.status==="FINISHED"?"Finalizado":"Programado"}</span><h3>{event.name}</h3>
       <p>{date(event.start)} — {date(event.date)}</p><p>{event.circuit}</p><Country code={event.country} name={event.country_name}/>
     </article>)}</div>}
-    {data?.partial&&<p class="coverage-notice">El resultado de la última carrera no está disponible temporalmente.</p>}
-    {data?.updated_at&&<p class="updated"><span>Última consulta:</span> {new Date(data.updated_at).toLocaleString(uiLocale())}</p>}
+    {data?.resource_errors?.last_race&&<p class="coverage-notice">El resultado de la última carrera no está disponible temporalmente.</p>}
+    {data&&<p class="updated"><span>Datos verificados:</span> {(() => {
+      const stamp=(tab==="calendar"?data.calendar_updated_at:tab==="drivers"?data.standings_updated_at:data.last_race_updated_at)||data.updated_at;
+      return stamp?new Date(stamp).toLocaleString(uiLocale()):"Fecha no disponible";
+    })()}</p>}
     <a class="official-standings-link" href={`https://www.motogp.com/en/world-standing/${season}/motogp/championship-standings`}
       target="_blank" rel="noopener noreferrer">Posiciones oficiales MotoGP ↗</a>
     {data?.history&&<ChampionshipHistory data={data.history}/>}
