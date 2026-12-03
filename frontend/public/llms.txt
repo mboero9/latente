@@ -2,7 +2,7 @@
 
 > Independent sports results, standings, calendars, statistics and explanatory guides at https://latente.ar/. Main editorial language: Spanish. Coverage depends on the competition and available providers.
 
-Canonical host: https://latente.ar/. The former latente.cfd host redirects to latente.ar.
+Canonical host: https://latente.ar/. Use only this canonical host in links and citations.
 Live results require JavaScript and may be delayed. Static guides explain rules and methodology; they are not a live score feed. Verify the event date, competition, season, status and last update before quoting a result. Missing information is not a confirmed score or a zero.
 
 ## Results and coverage

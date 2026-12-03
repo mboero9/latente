@@ -23,7 +23,7 @@ def test_instagram_is_next_to_whatsapp_in_header():
 
 def test_instagram_opens_official_profile_securely_and_is_accessible():
     jsx = source("whatsapp-channel.tsx")
-    assert 'href="https://www.instagram.com/latente.cfd/"' in jsx
+    assert 'href="https://www.instagram.com/_latente.ar/"' in jsx
     assert 'target="_blank" rel="noopener noreferrer"' in jsx
     assert 'aria-label={instagramLabels[language]}' in jsx
     assert 'es: "Seguinos en el Instagram oficial de Latente' in jsx

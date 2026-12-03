@@ -28,7 +28,7 @@ const instagramLabels: Record<Language, string> = {
 /** Official Instagram profile; drawn as an accessible, self-contained 3D-styled link. */
 export function InstagramChannel({language}: {language: Language}) {
   return <a class="instagram-channel" data-no-translate
-    href="https://www.instagram.com/latente.cfd/"
+    href="https://www.instagram.com/_latente.ar/"
     target="_blank" rel="noopener noreferrer"
     aria-label={instagramLabels[language]} title={instagramLabels[language]}>
     <svg viewBox="0 0 24 24" width="25" height="25"
