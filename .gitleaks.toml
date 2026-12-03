@@ -18,3 +18,10 @@ condition = "AND"
 regexTarget = "secret"
 regexes = ['''^029c531eb87ee44e4740cd8714177a0d$''']
 paths = ['''(^|/)frontend/public/ads/adsterra-300x250\.html$''']
+
+[[rules.allowlists]]
+description = "Generated SHA-256 deduplication fingerprints keyed by public API-Sports game IDs"
+condition = "AND"
+regexTarget = "line"
+regexes = ['''^\s*"game:[a-z]+:apisports-[a-z]+-[0-9]+": "[0-9a-f]{64}",?\s*$''']
+paths = ['''(^|/)marketing/social-hourly-state\.json$''']

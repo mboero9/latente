@@ -97,7 +97,20 @@ def season_events(payload, year):
     return sorted(events, key=lambda event: event["date"])
 
 
-def _produce(year):
+def _upcoming(events, now):
+    today = now.date().isoformat()
+    return [item for item in events if item.get("date", "") >= today
+            and item.get("status") not in {"FINISHED", "CANCELLED", "CANCELED"}][:6]
+
+
+def _failure_code(error):
+    if isinstance(error, httpx.HTTPStatusError):
+        return "http_" + str(error.response.status_code)
+    return "transport_error" if isinstance(error, httpx.HTTPError) else "invalid_response"
+
+
+def _produce(year, previous=None):
+    previous = previous if previous and previous.get("season") == year else {}
     seasons = _metadata("seasons")
     season = next((item for item in seasons if item.get("year") == year), None)
     if not season:
@@ -106,18 +119,37 @@ def _produce(year):
     category = next((item for item in categories if item.get("legacy_id") == 3), None)
     if not category:
         raise ValueError("MotoGP premier class unavailable")
+    now = datetime.now(timezone.utc)
+    checked_at = now.isoformat()
+    failures = {}
+    events = previous.get("calendar") or []
+    rows = previous.get("drivers") or []
+    calendar_at = previous.get("calendar_updated_at") or previous.get("updated_at")
+    standings_at = previous.get("standings_updated_at") or previous.get("updated_at")
+    standings_file = previous.get("standings_source")
     with ThreadPoolExecutor(max_workers=2) as executor:
         events_future = executor.submit(_request, "events", seasonUuid=season["id"])
         standings_future = executor.submit(_request, "standings", seasonUuid=season["id"], categoryUuid=category["id"])
-        events = season_events(events_future.result(), year)
-        standings = standings_future.result()
-    rows = rider_rows(standings)
-    now = datetime.now(timezone.utc)
+        try:
+            fresh_events = season_events(events_future.result(), year)
+            if not fresh_events:
+                raise ValueError("Empty MotoGP calendar")
+            events, calendar_at = fresh_events, checked_at
+        except _ERRORS as error:
+            failures["calendar"] = _failure_code(error)
+        try:
+            standings = standings_future.result()
+            fresh_rows = rider_rows(standings)
+            if not fresh_rows:
+                raise ValueError("Empty MotoGP standings")
+            rows, standings_at = fresh_rows, checked_at
+            standings_file = standings.get("file")
+        except _ERRORS as error:
+            failures["standings"] = _failure_code(error)
     today = now.date().isoformat()
-    next_events = [item for item in events if item["date"] >= today and item["status"] != "FINISHED"]
     completed = [item for item in events if item["status"] == "FINISHED" and item["date"] <= today]
     last = None
-    partial = False
+    race_at = None
     if completed:
         event = completed[-1]
         try:
@@ -128,15 +160,32 @@ def _produce(year):
                 race = max(races, key=lambda row: row["date"])
                 classification = _request("session/" + race["id"] + "/classification", test="false")
                 results = rider_rows(classification)
+                if not results:
+                    raise ValueError("Empty MotoGP race classification")
                 last = {**event, "date_time": race["date"], "results": results,
                         "podium": [row for row in results if row["rank"] in {1, 2, 3}]}
-        except _ERRORS:
-            partial = True
+                race_at = checked_at
+            else:
+                raise ValueError("Completed MotoGP race unavailable")
+        except _ERRORS as error:
+            failures["last_race"] = _failure_code(error)
+            old_race = previous.get("last_race") or {}
+            # A result from an earlier GP must never be labelled the latest.
+            if old_race.get("id") == event["id"]:
+                last = old_race
+                race_at = previous.get("last_race_updated_at") or previous.get("updated_at")
+    timestamps = [stamp for stamp, present in ((calendar_at, bool(events)),
+                  (standings_at, bool(rows)), (race_at, bool(last))) if stamp and present]
     return {
         "available": bool(rows or events), "season": year, "category": "MotoGP" if year >= 2002 else "500cc",
-        "drivers": rows, "calendar": events, "upcoming": next_events[:6], "last_race": last,
-        "standings_source": standings.get("file"), "partial": partial,
-        "provider": "MotoGP official results API", "updated_at": now.isoformat(), "stale": False,
+        "drivers": rows, "calendar": events, "upcoming": _upcoming(events, now), "last_race": last,
+        "standings_source": standings_file, "partial": bool(failures),
+        "provider": "MotoGP official results API", "checked_at": checked_at,
+        "updated_at": min(timestamps) if timestamps else None,
+        "calendar_updated_at": calendar_at if events else None,
+        "standings_updated_at": standings_at if rows else None,
+        "last_race_updated_at": race_at, "resource_errors": failures,
+        "stale": bool(failures),
     }
 
 
@@ -156,9 +205,10 @@ def motogp(year=None):
                 if snapshot.get("season") == year:
                     cached = (0, snapshot)
         if cached and cached[0] > now:
-            return {**cached[1], "history": champion_archive()}
+            return {**cached[1], "upcoming": _upcoming(cached[1].get("calendar") or [], datetime.now(timezone.utc)),
+                    "history": champion_archive()}
         try:
-            data = _produce(year)
+            data = _produce(year, previous=cached[1] if cached else None)
         except _ERRORS:
             data = {**cached[1], "stale": True} if cached and cached[1].get("available") else {
                 "available": False, "season": year, "drivers": [], "calendar": [], "upcoming": [],
@@ -166,4 +216,5 @@ def motogp(year=None):
             }
         ttl = 300 if data.get("available") and not data.get("stale") else 60
         _CACHE[year] = (now + ttl, data)
-        return {**data, "history": champion_archive()}
+        return {**data, "upcoming": _upcoming(data.get("calendar") or [], datetime.now(timezone.utc)),
+                "history": champion_archive()}
