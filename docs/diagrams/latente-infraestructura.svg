@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1110" viewBox="0 0 1560 1110">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#58d7c3"/></marker></defs>
+<rect width="1560" height="1110" fill="#0b1423"/>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="30" y="58" fill="#ffffff" font-size="34" font-weight="700">Latente.ar · Arquitectura verificada</text>
+<text x="30" y="94" fill="#a5bdd3" font-size="19">03 dic 2026 · Railway production · IP efímeras y DNS detallados en el inventario privado</text>
+<path d="M300,195 L360,195" stroke="#58d7c3" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M660,195 L720,195" stroke="#58d7c3" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1050,195 L1110,195" stroke="#58d7c3" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1305,240 L1305,325" stroke="#58d7c3" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1305,415 L1305,500" stroke="#58d7c3" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1000,545 L1110,545" stroke="#58d7c3" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M510,545 L650,545" stroke="#58d7c3" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1305,590 L1305,675" stroke="#58d7c3" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M1110,720 L1000,720" stroke="#58d7c3" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M330,945 L400,945" stroke="#58d7c3" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M700,945 L770,945" stroke="#58d7c3" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+
+<path d="M1070,945 L1530,945 L1530,285 L1305,285 L1305,240" stroke="#58d7c3" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M30,370 L15,370 L15,945 L30,945" stroke="#58d7c3" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="30" y="150" width="270" height="90" rx="12" fill="#14283e" stroke="#35718c"/>
+<text x="48" y="184" fill="#f5fbff" font-size="21" font-weight="700">Visitantes</text>
+<text x="48" y="213" fill="#bdd4e3" font-size="15">HTTPS 443</text>
+<rect x="360" y="150" width="300" height="90" rx="12" fill="#14283e" stroke="#35718c"/>
+<text x="378" y="184" fill="#f5fbff" font-size="21" font-weight="700">latente.ar</text>
+<text x="378" y="213" fill="#bdd4e3" font-size="15">CNAME y99rq7aw.up.railway.app</text>
+<rect x="720" y="150" width="330" height="90" rx="12" fill="#14283e" stroke="#35718c"/>
+<text x="738" y="184" fill="#f5fbff" font-size="21" font-weight="700">Edge Railway</text>
+<text x="738" y="213" fill="#bdd4e3" font-size="15">TLS válido · puerto destino 8080</text>
+<rect x="1110" y="150" width="390" height="90" rx="12" fill="#14283e" stroke="#35718c"/>
+<text x="1128" y="184" fill="#f5fbff" font-size="21" font-weight="700">Nginx + Preact</text>
+<text x="1128" y="213" fill="#bdd4e3" font-size="15">Frontend estático · único acceso público</text>
+<rect x="1110" y="325" width="390" height="90" rx="12" fill="#14283e" stroke="#35718c"/>
+<text x="1128" y="359" fill="#f5fbff" font-size="21" font-weight="700">FastAPI</text>
+<text x="1128" y="388" fill="#bdd4e3" font-size="15">HTTP 8000 privado · health y caché</text>
+<rect x="1110" y="500" width="390" height="90" rx="12" fill="#14283e" stroke="#35718c"/>
+<text x="1128" y="534" fill="#f5fbff" font-size="21" font-weight="700">PostgreSQL 18</text>
+<text x="1128" y="563" fill="#bdd4e3" font-size="15">5432 privado · volumen 500 MB</text>
+<rect x="650" y="500" width="350" height="90" rx="12" fill="#14283e" stroke="#35718c"/>
+<text x="668" y="534" fill="#f5fbff" font-size="21" font-weight="700">Ingest único</text>
+<text x="668" y="563" fill="#bdd4e3" font-size="15">Lock DB · cuotas · watchdog 15 min</text>
+<rect x="160" y="500" width="350" height="90" rx="12" fill="#14283e" stroke="#35718c"/>
+<text x="178" y="534" fill="#f5fbff" font-size="21" font-weight="700">API-Sports + fuentes</text>
+<text x="178" y="563" fill="#bdd4e3" font-size="15">HTTPS 443 · ESPN como respaldo</text>
+<rect x="1110" y="675" width="390" height="90" rx="12" fill="#14283e" stroke="#35718c"/>
+<text x="1128" y="709" fill="#f5fbff" font-size="21" font-weight="700">Backup existente</text>
+<text x="1128" y="738" fill="#bdd4e3" font-size="15">Cron diario · dump efectivo cada 48 h</text>
+<rect x="650" y="675" width="350" height="90" rx="12" fill="#14283e" stroke="#35718c"/>
+<text x="668" y="709" fill="#f5fbff" font-size="21" font-weight="700">Bucket privado</text>
+<text x="668" y="738" fill="#bdd4e3" font-size="15">2 dumps verificados · sin nuevo recurso</text>
+<rect x="30" y="900" width="300" height="90" rx="12" fill="#14283e" stroke="#35718c"/>
+<text x="48" y="934" fill="#f5fbff" font-size="21" font-weight="700">GitHub PR y CI</text>
+<text x="48" y="963" fill="#bdd4e3" font-size="15">Tests · Opengrep · Gitleaks · Trivy · ZAP</text>
+<rect x="400" y="900" width="300" height="90" rx="12" fill="#14283e" stroke="#35718c"/>
+<text x="418" y="934" fill="#f5fbff" font-size="21" font-weight="700">Gate del release</text>
+<text x="418" y="963" fill="#bdd4e3" font-size="15">Mismo SHA · todos los checks</text>
+<rect x="770" y="900" width="300" height="90" rx="12" fill="#14283e" stroke="#35718c"/>
+<text x="788" y="934" fill="#f5fbff" font-size="21" font-weight="700">Railway producción</text>
+<text x="788" y="963" fill="#bdd4e3" font-size="15">SUCCESS + comprobación pública</text>
+<rect x="30" y="325" width="420" height="90" rx="12" fill="#14283e" stroke="#35718c"/>
+<text x="48" y="359" fill="#f5fbff" font-size="21" font-weight="700">Generador horario existente</text>
+<text x="48" y="388" fill="#bdd4e3" font-size="15">Fuentes reales · JPEG + SHA-256 · sin duplicar</text>
+<text x="30" y="1045" fill="#f4c16d" font-size="18">IA local: 5 roles preparados; Ollama/OpenHands no están activos. Sin nuevas máquinas ni suscripciones.</text>
+<text x="30" y="1080" fill="#a5bdd3" font-size="16">El estado del hosting no prueba frescura deportiva. Cada dataset requiere fecha, fuente, temporada y filas verificables.</text>
+</g></svg>

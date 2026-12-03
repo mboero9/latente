@@ -7,6 +7,7 @@ league IDs and season numbers in SPORTS_TARGETS_JSON.
 import json
 import logging
 import os
+import re
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from sqlalchemy import select
@@ -45,7 +46,7 @@ AUTO_LEAGUES = {
     "nhl": ("nhl",),
     "mlb": ("mlb",),
     "nfl": ("nfl",),
-    "basketball": ("liga nacional", "liga argentina", "euroleague", "liga acb",
+    "basketball": ("nba", "liga nacional", "liga argentina", "euroleague", "liga acb",
                    "basketball champions league americas"),
     "handball": ("nacional de clubes adultos a", "nacional de clubes a",
                  "liga de honor", "bundesliga", "champions league", "liga asobal"),
@@ -59,6 +60,33 @@ COUNTRY_PREFERENCE = {
     "handball": ("argentina", "germany", "europe", "spain", "world"),
     "volleyball": ("argentina", "italy", "poland", "europe", "world"),
 }
+
+
+def provider_season(raw, year):
+    """Keep the provider's year or cross-year ID; never coerce 2026-2027 to 2026."""
+    value = str(raw)
+    if re.fullmatch(r"\d{4}", value) and 2000 <= int(value) <= year + 1:
+        return int(value)
+    if re.fullmatch(r"\d{4}-\d{4}", value):
+        first, last = map(int, value.split("-"))
+        if 2000 <= first <= year + 1 and last == first + 1:
+            return value
+    raise ValueError("Invalid provider season")
+
+
+def catalogue_seasons(row, year, *, standings=False):
+    found = []
+    for entry in row.get("seasons") or []:
+        raw = entry.get("season", entry.get("year")) if isinstance(entry, dict) else entry
+        if standings and isinstance(entry, dict) and (entry.get("coverage") or {}).get("standings") is False:
+            continue
+        try:
+            value = provider_season(raw, year)
+            if int(str(value)[:4]) <= year:
+                found.append(value)
+        except (TypeError, ValueError):
+            pass
+    return found
 
 
 def automatic_targets(sport, catalogue, year):
@@ -82,16 +110,8 @@ def automatic_targets(sport, catalogue, year):
                      "basketball champions league americas"}:
             if title != "basketball champions league americas" and country != "argentina":
                 continue
-        years = []
-        for entry in row.get("seasons") or []:
-            raw = entry.get("season", entry.get("year")) if isinstance(entry, dict) else entry
-            try:
-                parsed = int(raw)
-                if 2000 <= parsed <= year + 1:
-                    years.append(parsed)
-            except (TypeError, ValueError):
-                continue
-        current = max((v for v in years if v <= year), default=None)
+        years = catalogue_seasons(row, year, standings=True)
+        current = max(years, key=lambda v: int(str(v)[:4]), default=None)
         if current is None:
             continue
         score = (goals.index(title), pref.index(country) if country in pref else len(pref))
@@ -126,10 +146,10 @@ def configured_targets():
                 continue
             try:
                 league = "standard" if sport == "nba" else ("drivers" if sport == "f1" else int(item["league"]))
-                season = int(item["season"])
+                season = provider_season(item["season"], utcnow().year)
             except (ValueError, KeyError, TypeError):
                 continue
-            if 2000 <= season <= utcnow().year + 1 and (league in ("standard", "drivers") or league > 0):
+            if league in ("standard", "drivers") or league > 0:
                 clean.append({"league": league, "season": season,
                               "country": str(item.get("country") or "")[:40]})
         allowed[sport] = clean
@@ -168,15 +188,9 @@ def due_jobs(today=None):
                 for row in snap.data:
                     if not isinstance(row, dict) or type(row.get("id")) is not int:
                         continue
-                    years=[]
-                    for entry in row.get("seasons") or []:
-                        raw=entry.get("season",entry.get("year")) if isinstance(entry,dict) else entry
-                        try:
-                            y=int(raw)
-                            if 2000<=y<=today.year: years.append(y)
-                        except (ValueError,TypeError): pass
+                    years = catalogue_seasons(row, today.year)
                     if years:
-                        choices.append({"league":row["id"],"season":max(years),
+                        choices.append({"league":row["id"],"season":max(years, key=lambda v: int(str(v)[:4])),
                                         "country":str(row.get("country") or "")})
                 choices.sort(key=lambda x:(0 if x["country"].lower()=="argentina"
                                            else 1,x["league"]))
