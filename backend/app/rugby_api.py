@@ -487,6 +487,7 @@ def sync_once(max_calls=3, fetch=None):
                 result["updated"].append(f"{kind}:{ref}")
             else:
                 _write("diagnostic", error_ref, [{"message": "Sin cobertura o resultados"}], 1)
+                result["unavailable"].append(f"{kind}:{ref}")
         except (SourceUnavailable, ValueError, TypeError, KeyError):
             _write("diagnostic", error_ref, [{"message": "Proveedor no disponible o plan sin cobertura"}], 1)
             result["unavailable"].append(f"{kind}:{ref}")
