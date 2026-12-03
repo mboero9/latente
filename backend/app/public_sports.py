@@ -180,6 +180,20 @@ def _nba_snapshot(season):
     from .provider import aware
     with session_scope() as db:
         snap = db.get(SportSnapshot, ("nba", "standings", f"standard:{season}"))
+        family = "nba"
+        if not snap or not snap.data:
+            catalogue = db.get(SportSnapshot, ("basketball", "leagues", "catalog"))
+            for league in (catalogue.data if catalogue else []) or []:
+                if (str(league.get("name") or "").upper() != "NBA" or
+                        str(league.get("country") or "").upper() != "USA"):
+                    continue
+                for entry in league.get("seasons") or []:
+                    raw = entry.get("season") if isinstance(entry, dict) else entry
+                    if str(raw) not in {str(season), f"{season}-{season + 1}"}:
+                        continue
+                    candidate = db.get(SportSnapshot, ("basketball", "standings", f"{league['id']}:{raw}"))
+                    if candidate and candidate.data:
+                        snap, family = candidate, "basketball"
         if not snap or not snap.data:
             return None
         rows = []
@@ -189,7 +203,7 @@ def _nba_snapshot(season):
             wins, losses = item.get("won"), item.get("lost")
             raw = item.get("raw_stats") or {}
             win = raw.get("win") or {}
-            rows.append({"id": item["team_id"], "name": item["team"],
+            rows.append({"id": f"apisports-{family}-{item['team_id']}", "name": item["team"],
                          "logo": item.get("logo"), "group": item.get("group"),
                          "wins": wins, "losses": losses, "rank": item.get("rank"),
                          "win_pct": win.get("percentage"), "games_back": raw.get("gamesBehind"),
@@ -197,7 +211,7 @@ def _nba_snapshot(season):
         if not rows:
             return None
         stamp = aware(snap.updated_at)
-        return {"available": True, "season": season, "provider": "API-Sports",
+        return {"available": True, "season": season, "provider": "API-Sports", "source_family": family,
                 "updated_at": stamp.isoformat(), "rows": rows, "count": len(rows),
                 "stale": (datetime.now(timezone.utc) - stamp).total_seconds() > 86400,
                 "note": "Clasificación de temporada regular guardada por la ingesta."}
@@ -313,3 +327,4 @@ def us_league(sport, season=None):
                 "provider": "ESPN", "count": len(entries),
                 "note": "Datos de temporada regular según el proveedor. La cobertura de temporadas antiguas puede variar."}
     return _cached((sport, season), 900, produce)
+

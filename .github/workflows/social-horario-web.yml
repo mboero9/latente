@@ -87,6 +87,15 @@ jobs:
           exit 1
       - name: Verificar despliegue HTTPS visible en latente.ar
         run: python scripts/verify_social_hourly_live.py
+      - name: Registrar disponibilidad y frescura por dataset sin consumir API-Sports
+        run: python scripts/audit_public_stack.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-ops-evidence
+          path: .reports/ops-evidence.json
+          if-no-files-found: warn
+          retention-days: 7
       - name: Detectar fallos consecutivos y confirmar recuperación automática
         if: always()
         env:

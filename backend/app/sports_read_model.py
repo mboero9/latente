@@ -14,16 +14,27 @@ LIVE = {"live", "in progress", "q1", "q2", "q3", "q4", "ot", "ht", "bt"}
 
 
 def snapshot_scoreboard(sport, day=None, *, before=1, after=1):
+    families = ("nba", "basketball") if sport == "nba" else (sport,)
+    retained = None
+    for family in families:
+        result = _snapshot_scoreboard(sport, day, before=before, after=after, family=family)
+        if result and not result["stale"]:
+            return result
+        retained = retained or result
+    return retained
+
+
+def _snapshot_scoreboard(sport, day=None, *, before=1, after=1, family=None):
     if sport not in LEAGUES:
         return None
     requested = date.fromisoformat(day) if day else datetime.now(TZ).date()
     first, last = requested - timedelta(days=before), requested + timedelta(days=after)
     now = datetime.now(timezone.utc)
     games = {}
-    stamps = []
+    stamps, expired = [], []
     with session_scope() as db:
         snapshots = db.scalars(select(SportSnapshot).where(
-            SportSnapshot.sport == sport, SportSnapshot.dataset == "games",
+            SportSnapshot.sport == (family or sport), SportSnapshot.dataset == "games",
             SportSnapshot.provider == "api_sports",
             SportSnapshot.ref >= first.isoformat(), SportSnapshot.ref <= last.isoformat()
         ).order_by(SportSnapshot.updated_at))
@@ -49,12 +60,14 @@ def snapshot_scoreboard(sport, day=None, *, before=1, after=1):
                 state = str(row.get("status") or "").lower().strip()
                 complete = state in FINAL and all(type(row.get(k)) is int
                                                 for k in ("home_score", "away_score"))
-                ident = f"apisports-{sport}-{row['id']}"
+                ident = f"apisports-{family or sport}-{row['id']}"
                 games[ident] = {**row, "id": ident, "provider_id": str(row["id"]),
                     "provider": "API-Sports", "completed": complete,
                     "state": "post" if complete else "in" if state in LIVE else "pre",
                     "updated_at": stamp.isoformat()}
                 stamps.append(stamp)
+                ttl = 86400 if complete or at > now else 7200
+                expired.append((now - stamp).total_seconds() > ttl)
     if not games:
         return None
     oldest = min(stamps)
@@ -62,5 +75,5 @@ def snapshot_scoreboard(sport, day=None, *, before=1, after=1):
             "games": sorted(games.values(), key=lambda g: (g["date"], g["id"])),
             "from": first.isoformat(), "to": last.isoformat(),
             "updated_at": oldest.isoformat(),
-            "stale": (now - oldest).total_seconds() > 7200,
+            "stale": any(expired),
             "partial": True, "message": "Cobertura de las instantáneas verificadas disponibles."}

@@ -42,3 +42,21 @@ def test_stale_snapshot_keeps_real_timestamp(db):
     assert result["stale"]
     assert datetime.fromisoformat(result["updated_at"]) == stamp
     assert snapshot_scoreboard("nba", "2001-01-01") is None
+
+
+def test_basketball_nba_snapshot_is_a_verified_separate_provider_family(db, monkeypatch):
+    now = datetime.now(timezone.utc)
+    day = now.date().isoformat()
+    db.add(SportSnapshot(sport="basketball", dataset="games", ref=day,
+        provider="api_sports", source_count=1, updated_at=now,
+        data=[{"id": 519844, "league": "NBA", "league_id": 12,
+               "date": day + "T00:00:00+00:00", "home": "Detroit Pistons",
+               "away": "Memphis Grizzlies", "home_score": 97, "away_score": 89,
+               "status": "Game Finished"}]))
+    db.commit()
+    monkeypatch.setattr(espn_scores, "_get", lambda *a, **kw: (_ for _ in ()).throw(
+        AssertionError("Do not replace verified API-Basketball with ESPN")))
+    result = espn_scores.us_scoreboard("nba", day)
+    assert result["available"] and result["provider"] == "API-Sports"
+    assert result["games"][0]["id"] == "apisports-basketball-519844"
+    assert result["games"][0]["home_score"] == 97
