@@ -578,6 +578,66 @@
     "game:futbol:1557496": "045bc38a29217aceb160bd33ef3c378bf7901eb3d9ddf51a758fda5b80988674"
   },
   "cards": {
+    "news:1d77f3996fd087805c3005": {
+      "kind": "noticias",
+      "sport": "futbol",
+      "id": "news:1d77f3996fd087805c3005",
+      "title": "Arruabarrena, el DT del tricampeón: \"Boca se trata de ganar\"",
+      "detail": "Titular atribuido. Leer la noticia en su fuente.",
+      "competition": "FÚTBOL",
+      "source": "Olé",
+      "source_url": "https://www.ole.com.ar/futbol-primera/boca-copa-argentina-arruabarrena_0_YzXyuR5TVc.html",
+      "published_at": "2026-12-03T02:18:10+00:00",
+      "date": "2026-12-02",
+      "verified": true,
+      "summary": "El técnico destacó el apetito de su equipo, pero fue prudente y en conferencia ya pidió pensar en Central. \"Quiero que los jugadores hagan historia. La están haciend",
+      "source_image": "https://www.ole.com.ar/images/2026/12/03/HMKE4Y0pG_1200x630__1.jpg",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
+      "caption": "# FÚTBOL | Arruabarrena, el DT del tricampeón: \"Boca se trata de ganar\" | FÚTBOL | Titular atribuido. Leer la noticia en su fuente. | Fuente: Olé | https://www.ole.com.ar/futbol-primera/boca-copa-argentina-arruabarrena_0_YzXyuR5TVc.html | https://latente.ar",
+      "image": "/social/hora/img/894dd41610b5f3398deef6-30cf0fe515e0.jpg",
+      "fingerprint": "30cf0fe515e0b1f7e67f8f8d5c70132a3c7b60d44dcbb2c1ab873b2d69ef98f2",
+      "image_sha256": "0ec80727cafa0955ca941595b4875db218e62b1d91a15fdf9619cbd8f1341bd6"
+    },
+    "news:1ed29e4a844fdb841831cb": {
+      "kind": "noticias",
+      "sport": "futbol",
+      "id": "news:1ed29e4a844fdb841831cb",
+      "title": "Boca se reinventó en 130 días",
+      "detail": "Titular atribuido. Leer la noticia en su fuente.",
+      "competition": "FÚTBOL",
+      "source": "Olé",
+      "source_url": "https://www.ole.com.ar/boca-juniors/boca-copa-argentina-rodolfo-arruabarrena-campeon_0_uL1gNVBmQj.html",
+      "published_at": "2026-12-03T02:37:18+00:00",
+      "date": "2026-12-02",
+      "verified": true,
+      "summary": "En poco más de cuatro meses, el Xeneize del Vasco Arruabarrena pasó de un 0-3 ante Riestra en el Bajo Flores a ganar tres títulos. Y todavía tiene el Clausura en el ",
+      "source_image": "https://www.ole.com.ar/images/2026/12/03/6H485OdI3_1200x630__1.jpg",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
+      "caption": "# FÚTBOL | Boca se reinventó en 130 días | FÚTBOL | Titular atribuido. Leer la noticia en su fuente. | Fuente: Olé | https://www.ole.com.ar/boca-juniors/boca-copa-argentina-rodolfo-arruabarrena-campeon_0_uL1gNVBmQj.html | https://latente.ar",
+      "image": "/social/hora/img/8f02f0aa1ec7ea04c9cb1f-13d83d121b78.jpg",
+      "fingerprint": "13d83d121b78e790ce19f25a701f16138947b425434e509b44e201a31e5176ee",
+      "image_sha256": "afd5e2d8368e7408d66892c622e3d6652c22f23baef7bef440a6f8a37c81c181"
+    },
+    "news:544073ee18f7ab98712a5e": {
+      "kind": "noticias",
+      "sport": "futbol",
+      "id": "news:544073ee18f7ab98712a5e",
+      "title": "La camiseta especial de Boca Tricampeón y la particularidad en los tres festejos",
+      "detail": "Titular atribuido. Leer la noticia en su fuente.",
+      "competition": "FÚTBOL",
+      "source": "Olé",
+      "source_url": "https://www.ole.com.ar/boca-juniors/boca-camiseta-especial-tricampeon-copa-argentina-platense-santiago-estero_0_2K3zZwPrty.html",
+      "published_at": "2026-12-03T02:01:42+00:00",
+      "date": "2026-12-02",
+      "verified": true,
+      "summary": "El Xeneize se quedó con la Copa Argentina en Santiago del Estero y repitió una celebración un tanto particular.",
+      "source_image": "https://www.ole.com.ar/images/2026/12/03/oXEPptktC_1200x630__1.jpg",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
+      "caption": "# FÚTBOL | La camiseta especial de Boca Tricampeón y la particularidad en los tres festejos | FÚTBOL | Titular atribuido. Leer la noticia en su fuente. | Fuente: Olé | https://www.ole.com.ar/boca-juniors/boca-camiseta-especial-tricampeon-copa-argentina-platense-santiago-estero_0_2K3zZwPrty.html | https://latente.ar",
+      "image": "/social/hora/img/f13fbdee219c6dbb9d7b68-362db9ae64d5.jpg",
+      "fingerprint": "362db9ae64d5051f8d88f86408385341efe76b85111582a8c764b0baa7cfe69a",
+      "image_sha256": "ae169d1be9dd0237b394f14c90b6e049f2013a4b703e2a5179bca028fd58285d"
+    },
     "news:31c8c26c36af40c0a8783d": {
       "kind": "noticias",
       "sport": "rugby",
@@ -592,7 +652,7 @@
       "verified": true,
       "summary": "Ospreys coach Mark Jones says he is looking at signing short-term cover for his injured Wales fly-half Dan Edwards who is facing a Six nations fitness race.",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b094/live/996a1490-ee70-11f1-b90e-97940d1d4fba.jpg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# RUGBY | Edwards in Six Nations race as Ospreys seek cover | RUGBY | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/rugby-union/articles/cwkgrmjmldxdo?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/36c9cea0fe78a3faae1a35-9f7d9c5d5295.jpg",
       "fingerprint": "9f7d9c5d529523ea8c36e71316fd02f7af806c1b20219bfdce320501d6836baa",
@@ -612,7 +672,7 @@
       "verified": true,
       "summary": "Harlequins bring in three-times PWR finalist and USA captain Kate Zackary for the rest of the PWR season.",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9253/live/404ab7c0-ee57-11f1-b874-cd6f22e3a956.jpg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# RUGBY | Harlequins sign USA captain Zackary | RUGBY | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/rugby-union/articles/crvg2qkjyl9lo?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/ebc3b1326cb9e4be85094d-215c4fdb0c8a.jpg",
       "fingerprint": "215c4fdb0c8a9467a3ed817a30f2c7e40938ee35c9e1a9f5ea44a358a19e7266",
@@ -632,7 +692,7 @@
       "verified": true,
       "summary": "Chief executive Bill Sweeney says the Rugby Football Union is still ambitous to bring the men's Rugby World Cup back to England",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9ba2/live/d04be960-ee7b-11f1-8c7b-073ab5a87cc4.jpg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# RUGBY | Revamped Allianz could reignite bid to host men's Rugby World Cup | RUGBY | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/rugby-union/articles/cqwy0x2pe17no?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/b824933fe5cccdc6394d22-316d721b5c4f.jpg",
       "fingerprint": "316d721b5c4f5f05e9d72720bb58d331ce9648eac79534ca15d361ffe4ffac9e",
@@ -652,7 +712,7 @@
       "verified": true,
       "summary": "BBC Sport explores why a rising number of British women are heading to the US to play tennis in the college system.",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/dc86/live/aaae7a40-e72a-11f1-99b6-a35a62fa4264.jpg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# TENIS | 'Like Hogwarts' - why rising female tennis stars are off to US colleges | TENIS | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/tennis/articles/cq2e8x9mlyrro?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/806e590d158063eea1ea92-d742ec4fc506.jpg",
       "fingerprint": "d742ec4fc506c1462d4523bc6574e74f3f80193281874a7a0f0dc7ca811920db",
@@ -672,7 +732,7 @@
       "verified": true,
       "summary": "Veteran winger Vladimir Tarasenko has yet to sign a contract to play in the NHL this season, but there are more than a few teams out there looking for help with thei",
       "source_image": "https://deweb-519a7.b-cdn.net/post-images/7d4bd113-554a-434f-b6cf-042f2e7b2210.jpeg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# NHL | Five Potential NHL Landing Spots For Free Agent Vladimir Tarasenko | NHL | Titular atribuido. Leer la noticia en su fuente. | Fuente: The Hockey News | https://thehockeynews.com/news/latest-news/five-potential-nhl-landing-spots-for-free-agent-vladimir-tarasenko | https://latente.ar",
       "image": "/social/hora/img/e6877796814f893632f1a4-42802fe758b9.jpg",
       "fingerprint": "42802fe758b90d1be48bf25a697099e7b7836059d354472000147bf456c69da6",
@@ -692,7 +752,7 @@
       "verified": true,
       "summary": "With Simon Edvinsson reportedly willing to join the Toronto Maple Leafs, it's time to reflect on the moves that held the franchise back from making a serious proposa",
       "source_image": "https://deweb-519a7.b-cdn.net/post-images/c0488147-45f2-4015-b374-fb929ea4449d.jpeg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# NHL | Maple Leafs Haunted By Treliving's Tenure With Edvinsson Offer Sheet | NHL | Titular atribuido. Leer la noticia en su fuente. | Fuente: The Hockey News | https://thehockeynews.com/news/latest-news/maple-leafs-haunted-by-trelivings-tenure-with-edvinsson-offer-sheet | https://latente.ar",
       "image": "/social/hora/img/efc3125a788072fc9c0b8e-dc4118e6bcb0.jpg",
       "fingerprint": "dc4118e6bcb02d5aff344b9b5cad31dedd687895f266a71789caa00250e4f27c",
@@ -712,7 +772,7 @@
       "verified": true,
       "summary": "If NHL teams aren't putting their best young players in a position to succeed, they're probably failing in other areas as well.",
       "source_image": "https://deweb-519a7.b-cdn.net/post-images/bca145be-a77d-4c50-90c9-f4fefe387eaa.jpeg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# NHL | Opinion: Mismanaging Young NHL Players Is A Sign Of Bigger Organizational Problems | NHL | Titular atribuido. Leer la noticia en su fuente. | Fuente: The Hockey News | https://thehockeynews.com/news/latest-news/opinion-mismanaging-young-nhl-players-is-a-sign-of-bigger-organizational-problems | https://latente.ar",
       "image": "/social/hora/img/cd47fe0d83dd8862845c16-64fdb649a683.jpg",
       "fingerprint": "64fdb649a683e9eb36653bfd9baf6ebeb590add5ce7b21a618cd24ade4825287",
@@ -732,7 +792,7 @@
       "verified": true,
       "summary": "Entre las cualidades que el pensamiento renacentista atribuía al hombre de corte, había una particularmente refinada: la capacidad de disimular el arte con el que se",
       "source_image": "https://cdn-1.motorsport.com/images/amp/0JXR5kAY/s6/andrea-kimi-antonelli-mercedes.jpg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# FÓRMULA 1 | Antonelli y sus ensayos como primer piloto para 2027: qué dicen realmente sus radios en Qatar | FÓRMULA 1 | Titular atribuido. Leer la noticia en su fuente. | Fuente: Motorsport.com ES | https://es.motorsport.com/f1/news/antonelli-radios-qatar-ensayos-2027/10879879/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=es | https://latente.ar",
       "image": "/social/hora/img/e0807c37c9e707ebe6ed84-60994c3aeefe.jpg",
       "fingerprint": "60994c3aeefef92daadcf17da3d9c6d360e6e15ec45464de264d71e79af8c28d",
@@ -752,7 +812,7 @@
       "verified": true,
       "summary": "El director del equipo Mercedes de Fórmula 1, Toto Wolff, frenó los ataques de Andrea Kimi Antonelli a su compañero de equipo, George Russell, durante el Gran Premio",
       "source_image": "https://cdn-1.motorsport.com/images/amp/6zoDaxe0/s6/george-russell-mercedes-2.jpg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# FÓRMULA 1 | El fantasma de Hamilton y Rosberg que llevó a Wolff a frenar a Antonelli en Qatar | FÓRMULA 1 | Titular atribuido. Leer la noticia en su fuente. | Fuente: Motorsport.com ES | https://es.motorsport.com/f1/news/fantasma-hamilton-rosberg-wolff-antonelli-qatar/10879624/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=es | https://latente.ar",
       "image": "/social/hora/img/e217baed04b76f253426b7-e2e9b998d1ae.jpg",
       "fingerprint": "e2e9b998d1ae03aa2be78603a6ee3d83a696a4879d372dfa453bd54728abcaef",
@@ -772,7 +832,7 @@
       "verified": true,
       "summary": "Después de cuatro victorias en las últimas seis rondas, el equipo Red Bull de Fórmula 1 tuvo una especie de baño de realidad en el GP de Qatar. Max Verstappen lo rec",
       "source_image": "https://cdn-1.motorsport.com/images/amp/6b8ZeJL2/s6/andrea-kimi-antonelli-mercedes.jpg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# FÓRMULA 1 | Lo único que Max Verstappen y Red Bull quieren entender sobre el dominio de Mercedes | FÓRMULA 1 | Titular atribuido. Leer la noticia en su fuente. | Fuente: Motorsport.com ES | https://es.motorsport.com/f1/news/verstappen-red-bull-respuestas-dominio-mercedes-qatar/10879860/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=es | https://latente.ar",
       "image": "/social/hora/img/ab832d92b3c017ad68a7d8-6965777f8309.jpg",
       "fingerprint": "6965777f83098dd110f257cf5cbfac4f27ae4d9a15c357a896a01d4a7c1b4bd4",
@@ -792,7 +852,7 @@
       "verified": true,
       "summary": "Shane Lowry and Francesco Molinari are confirmed as the playing captains for the 2027 Team Cup in Abu Dhabi.",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6ec0/live/14e37750-ee72-11f1-b90e-97940d1d4fba.png",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# GOLF | Lowry and Molinari named playing Team Cup captains | GOLF | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/golf/articles/crgqxzjyj529o?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/0c9523c7b157074e5e0819-3f2986ac1a9a.jpg",
       "fingerprint": "3f2986ac1a9acbe9c93455932bdb36a1d3a5f5265e3711282e272267f6488f40",
@@ -812,7 +872,7 @@
       "verified": true,
       "summary": "Tiger Woods says he is \"trying to continue getting better\" as he prepares to play competitive golf for the first time since being arrested in March.",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9cf8/live/07266080-ed9d-11f1-ab94-57f965707d21.jpg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# GOLF | Woods on 'the good side' as he prepares to make comeback | GOLF | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/golf/articles/ckz74nwdwjx9o?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/f42cd623f3a3b89cc63ae0-56039e63d953.jpg",
       "fingerprint": "56039e63d95386b539b041a2e9e8c290f7827acd344c3ebd3d440ad6da0cf4ec",
@@ -832,7 +892,7 @@
       "verified": true,
       "summary": "Australia seal a consolation victory in the fifth T20 against England in a match dominated by two spectacular batting collapses.",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/97bb/live/dd78b050-ee4e-11f1-99a1-253766e7ad8b.jpg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# CRICKET | Australia win T20 marked by two spectacular collapses | CRICKET | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/cricket/articles/cm89488gk7z3o?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/915401414c805aa88dafab-88397db85dd9.jpg",
       "fingerprint": "88397db85dd9e08ef40b8dab988209178a4180fe006cef64ad44660df5c60b16",
@@ -852,7 +912,7 @@
       "verified": true,
       "summary": "Coach Brendon McCullum insists Thomas Rew and Asa Tribe will be \"better for the experience\" after their difficult debuts against Australia.",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b3e2/live/adfad0d0-ee56-11f1-b874-cd6f22e3a956.jpg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# CRICKET | Rew & Tribe 'will be better' for difficult debuts - McCullum | CRICKET | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/cricket/articles/c6n908qy88v2o?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/bbac53e160b039ee6e526a-95f144d082cb.jpg",
       "fingerprint": "95f144d082cb967796fc326e5cf23d8936c8265545b39cb5f75656e72b52948c",
@@ -872,7 +932,7 @@
       "verified": true,
       "summary": "Reaction from Tom Banton & Brendon McCullum as England lose final T20 in Canberra.",
       "source_image": "https://ichef.bbci.co.uk/images/ic/240x135/p0pr1bxp.jpg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# CRICKET | Test Match Special Podcast | CRICKET | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sounds/play/p0pr1bwj?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/fd0e6b57564e727026842d-79ff17eb75c8.jpg",
       "fingerprint": "79ff17eb75c8f89e17f7f7aac195f8edf16b86a5cf3fac1917dff3f4add0c47e",
@@ -892,7 +952,7 @@
       "verified": true,
       "summary": "Former world heavyweight champion Joseph Parker says he thought his career was over after he was suspended following a positive test for cocaine.",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ece1/live/b6db28c0-ee70-11f1-b90e-97940d1d4fba.jpg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# BOXEO | Parker thought career was over after positive drugs test | BOXEO | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/boxing/articles/c65y19ej3n58o?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/b0a4d69bd8004e99a15279-863cb172fd91.jpg",
       "fingerprint": "863cb172fd915a3dead448a6040e61d8239deda9bcb97d51d9f9cc070c6898c7",
@@ -912,7 +972,7 @@
       "verified": true,
       "summary": "Former UFC star Mirko Cro Cop will return to MMA at the age of 52.",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5126/live/457a0ae0-ee4b-11f1-af40-b749afbbc855.jpg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# MMA | Cro Cop returns to MMA seven years after stroke | MMA | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/mixed-martial-arts/articles/c893rnwdd6dro?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/63b58a322869bbd50291b9-6f80cc06ff7a.jpg",
       "fingerprint": "6f80cc06ff7a9910092508f97b67ac4a078ef55e677fb0c9860b635223f42eda",
@@ -932,7 +992,7 @@
       "verified": true,
       "summary": "Pecco Bagnaia pudo completar este pasado martes, en el test de Valencia, su ansiado debut con la Aprilia, por más que al principio no pareciera posible por su estado",
       "source_image": "https://cdn-1.motorsport.com/images/amp/63QaV1b2/s6/francesco-bagnaia-aprilia-raci.jpg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# MOTOGP | Bagnaia, feliz tras su debut con Aprilia: \"Me gustaría despertarme en Sepang\" | MOTOGP | Titular atribuido. Leer la noticia en su fuente. | Fuente: Motorsport.com ES | https://es.motorsport.com/motogp/news/bagnaia-feliz-debut-aprilia-gustaria-despertarme-sepang/10879870/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-MOTOGP&utm_term=News&utm_content=es | https://latente.ar",
       "image": "/social/hora/img/e83f635b67b6e43f0bba42-ff20a8b95cd2.jpg",
       "fingerprint": "ff20a8b95cd2f20c64c655608b9f8dca26ff5438925e1abe19f71c24fe6348f4",
@@ -952,7 +1012,7 @@
       "verified": true,
       "summary": "Con 21 años, el nuevo piloto alicantino de Gresini Racing fue, seguramente, una de las promociones a MotoGP más inesperadas del año. Desde su llegada al mundial de M",
       "source_image": "https://cdn-1.motorsport.com/images/amp/0kZXKrq6/s6/daniel-holgado-gresini-racing.jpg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# MOTOGP | Dani Holgado asombra en su primera aparición en MotoGP: \"El mejor día de mi vida\" | MOTOGP | Titular atribuido. Leer la noticia en su fuente. | Fuente: Motorsport.com ES | https://es.motorsport.com/motogp/news/holgado-asombra-primera-aparicion-motogp-mejor-dia-vida-declaraciones/10879900/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-MOTOGP&utm_term=News&utm_content=es | https://latente.ar",
       "image": "/social/hora/img/22c04af8a769aef22023bb-6bcf7febb6a2.jpg",
       "fingerprint": "6bcf7febb6a2c9b02b9bfeeb4473c92b29d77f56c6b1740d7ee2e8bfad8fb54d",
@@ -972,91 +1032,11 @@
       "verified": true,
       "summary": "Que la nueva generación de motos de 850cc de MotoGP será más lenta que sus predecesoras se sabía desde hacía años. Reducir la velocidad y hacer las carreras más segu",
       "source_image": "https://cdn-1.motorsport.com/images/amp/YE9EDPqY/s6/pedro-acosta-ducati-team-3.jpg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# MOTOGP | ¿Cuánto más lentas son las nuevas MotoGP de 850cc respecto a las bestias de 1000cc? | MOTOGP | Titular atribuido. Leer la noticia en su fuente. | Fuente: Motorsport.com ES | https://es.motorsport.com/motogp/news/lentas-nuevas-motogp-850cc-1000cc/10879824/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-MOTOGP&utm_term=News&utm_content=es | https://latente.ar",
       "image": "/social/hora/img/47b68badd936586dab8400-f547c6714dff.jpg",
       "fingerprint": "f547c6714dff82d55551c4632246de3cfd5185cf7810e721e1cafd1701749334",
       "image_sha256": "f009f858e58280315c883ecd49f108d58a195826a9ca8e6d686f5ef63b240c18"
-    },
-    "news:1ed29e4a844fdb841831cb": {
-      "kind": "noticias",
-      "sport": "futbol",
-      "id": "news:1ed29e4a844fdb841831cb",
-      "title": "Boca se reinventó en 130 días",
-      "detail": "Titular atribuido. Leer la noticia en su fuente.",
-      "competition": "FÚTBOL",
-      "source": "Olé",
-      "source_url": "https://www.ole.com.ar/boca-juniors/boca-copa-argentina-rodolfo-arruabarrena-campeon_0_uL1gNVBmQj.html",
-      "published_at": "2026-12-03T02:37:18+00:00",
-      "date": "2026-12-02",
-      "verified": true,
-      "summary": "En poco más de cuatro meses, el Xeneize del Vasco Arruabarrena pasó de un 0-3 ante Riestra en el Bajo Flores a ganar tres títulos. Y todavía tiene el Clausura en el ",
-      "source_image": "https://www.ole.com.ar/images/2026/12/03/6H485OdI3_1200x630__1.jpg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
-      "caption": "# FÚTBOL | Boca se reinventó en 130 días | FÚTBOL | Titular atribuido. Leer la noticia en su fuente. | Fuente: Olé | https://www.ole.com.ar/boca-juniors/boca-copa-argentina-rodolfo-arruabarrena-campeon_0_uL1gNVBmQj.html | https://latente.ar",
-      "image": "/social/hora/img/8f02f0aa1ec7ea04c9cb1f-13d83d121b78.jpg",
-      "fingerprint": "13d83d121b78e790ce19f25a701f16138947b425434e509b44e201a31e5176ee",
-      "image_sha256": "afd5e2d8368e7408d66892c622e3d6652c22f23baef7bef440a6f8a37c81c181"
-    },
-    "news:1d77f3996fd087805c3005": {
-      "kind": "noticias",
-      "sport": "futbol",
-      "id": "news:1d77f3996fd087805c3005",
-      "title": "Arruabarrena, el DT del tricampeón: \"Boca se trata de ganar\"",
-      "detail": "Titular atribuido. Leer la noticia en su fuente.",
-      "competition": "FÚTBOL",
-      "source": "Olé",
-      "source_url": "https://www.ole.com.ar/futbol-primera/boca-copa-argentina-arruabarrena_0_YzXyuR5TVc.html",
-      "published_at": "2026-12-03T02:18:10+00:00",
-      "date": "2026-12-02",
-      "verified": true,
-      "summary": "El técnico destacó el apetito de su equipo, pero fue prudente y en conferencia ya pidió pensar en Central. \"Quiero que los jugadores hagan historia. La están haciend",
-      "source_image": "https://www.ole.com.ar/images/2026/12/03/HMKE4Y0pG_1200x630__1.jpg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
-      "caption": "# FÚTBOL | Arruabarrena, el DT del tricampeón: \"Boca se trata de ganar\" | FÚTBOL | Titular atribuido. Leer la noticia en su fuente. | Fuente: Olé | https://www.ole.com.ar/futbol-primera/boca-copa-argentina-arruabarrena_0_YzXyuR5TVc.html | https://latente.ar",
-      "image": "/social/hora/img/894dd41610b5f3398deef6-30cf0fe515e0.jpg",
-      "fingerprint": "30cf0fe515e0b1f7e67f8f8d5c70132a3c7b60d44dcbb2c1ab873b2d69ef98f2",
-      "image_sha256": "0ec80727cafa0955ca941595b4875db218e62b1d91a15fdf9619cbd8f1341bd6"
-    },
-    "news:544073ee18f7ab98712a5e": {
-      "kind": "noticias",
-      "sport": "futbol",
-      "id": "news:544073ee18f7ab98712a5e",
-      "title": "La camiseta especial de Boca Tricampeón y la particularidad en los tres festejos",
-      "detail": "Titular atribuido. Leer la noticia en su fuente.",
-      "competition": "FÚTBOL",
-      "source": "Olé",
-      "source_url": "https://www.ole.com.ar/boca-juniors/boca-camiseta-especial-tricampeon-copa-argentina-platense-santiago-estero_0_2K3zZwPrty.html",
-      "published_at": "2026-12-03T02:01:42+00:00",
-      "date": "2026-12-02",
-      "verified": true,
-      "summary": "El Xeneize se quedó con la Copa Argentina en Santiago del Estero y repitió una celebración un tanto particular.",
-      "source_image": "https://www.ole.com.ar/images/2026/12/03/oXEPptktC_1200x630__1.jpg",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
-      "caption": "# FÚTBOL | La camiseta especial de Boca Tricampeón y la particularidad en los tres festejos | FÚTBOL | Titular atribuido. Leer la noticia en su fuente. | Fuente: Olé | https://www.ole.com.ar/boca-juniors/boca-camiseta-especial-tricampeon-copa-argentina-platense-santiago-estero_0_2K3zZwPrty.html | https://latente.ar",
-      "image": "/social/hora/img/f13fbdee219c6dbb9d7b68-362db9ae64d5.jpg",
-      "fingerprint": "362db9ae64d5051f8d88f86408385341efe76b85111582a8c764b0baa7cfe69a",
-      "image_sha256": "ae169d1be9dd0237b394f14c90b6e049f2013a4b703e2a5179bca028fd58285d"
-    },
-    "news:0b95239f76a963a78982fd": {
-      "kind": "noticias",
-      "sport": "afl",
-      "id": "news:0b95239f76a963a78982fd",
-      "title": "The list of nominees for the 2026 Telstra AFLW Draft as deadline nears",
-      "detail": "Titular atribuido. Leer la noticia en su fuente.",
-      "competition": "FÚTBOL AUSTRALIANO",
-      "source": "ESPN",
-      "source_url": "https://www.afl.com.au/aflw/news/1646479/the-list-of-nominees-for-the-2026-telstra-aflw-draft-as-deadline-nears",
-      "published_at": "2026-12-03T05:00:00+00:00",
-      "date": "2026-12-03",
-      "verified": true,
-      "summary": "Several delisted and retired players are among the nominees for the 2026 Telstra AFLW Draft",
-      "source_image": "https://resources.afl.com.au/photo-resources/2026/12/02/eae960b9-3e29-466f-b333-7ce6d6390fe1/WDraftNoms.jpg?width=1000",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
-      "caption": "# FÚTBOL AUSTRALIANO | The list of nominees for the 2026 Telstra AFLW Draft as deadline nears | FÚTBOL AUSTRALIANO | Titular atribuido. Leer la noticia en su fuente. | Fuente: ESPN | https://www.afl.com.au/aflw/news/1646479/the-list-of-nominees-for-the-2026-telstra-aflw-draft-as-deadline-nears | https://latente.ar",
-      "image": "/social/hora/img/99c590281cf9ce86f1e705-43e082de6659.jpg",
-      "fingerprint": "43e082de66598735268a70414c06288812ea1061dfa0c75ffcb443831c1e0fcb",
-      "image_sha256": "094b3d0e5d63e1ab1feb36ac03140afc541981b15b1faf3d2d434ab968cd6805"
     },
     "news:6b12b4eb1c979d0f29f07a": {
       "kind": "noticias",
@@ -1072,7 +1052,7 @@
       "verified": true,
       "summary": "Giants defender Cambridge McCormick is set to be a Blue",
       "source_image": "https://resources.afl.com.au/photo-resources/2026/08/16/8e5410a6-b2a6-4ded-82cd-252ba8a9887b/40EpTYFu.jpg?width=1000",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# FÚTBOL AUSTRALIANO | Blues set to land Giants defender in four-club deal | FÚTBOL AUSTRALIANO | Titular atribuido. Leer la noticia en su fuente. | Fuente: ESPN | https://www.afl.com.au/aflw/news/1646684/carlton-blues-set-to-land-greater-western-sydney-giants-defender-cambridge-mccormick-in-four-club-deal | https://latente.ar",
       "image": "/social/hora/img/0e007753d34f0f9c754f2c-82a6d57b03fc.jpg",
       "fingerprint": "82a6d57b03fc9b34379961ee441b934d42bf0274f198533f35af30d3dc89eb25",
@@ -1092,11 +1072,31 @@
       "verified": true,
       "summary": "Three former AFL players have signed with separate Division I US college football programs",
       "source_image": "https://resources.afl.com.au/photo-resources/2021/05/23/dbc1a9c7-78e6-485f-baf3-b96c3f4117c5/Ijy59ONe.jpg?width=1000",
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# FÚTBOL AUSTRALIANO | Former Pie among ex-AFL trio signed to punt in US college football | FÚTBOL AUSTRALIANO | Titular atribuido. Leer la noticia en su fuente. | Fuente: ESPN | https://www.afl.com.au/news/1646678/former-collingwood-magpie-caleb-poulter-among-ex-afl-trio-signed-to-punt-in-us-college-football | https://latente.ar",
       "image": "/social/hora/img/c1fad846139de99d07b0d9-fa50ce77055d.jpg",
       "fingerprint": "fa50ce77055d2c1cb7101e8c1e87d4199c380db058f26553d481e005bd8f836a",
       "image_sha256": "247b0654e327543f8b7a77be6038ed71ee058fa6da217197cb09190a1f789cb7"
+    },
+    "news:0b95239f76a963a78982fd": {
+      "kind": "noticias",
+      "sport": "afl",
+      "id": "news:0b95239f76a963a78982fd",
+      "title": "The list of nominees for the 2026 Telstra AFLW Draft as deadline nears",
+      "detail": "Titular atribuido. Leer la noticia en su fuente.",
+      "competition": "FÚTBOL AUSTRALIANO",
+      "source": "ESPN",
+      "source_url": "https://www.afl.com.au/aflw/news/1646479/the-list-of-nominees-for-the-2026-telstra-aflw-draft-as-deadline-nears",
+      "published_at": "2026-12-03T05:00:00+00:00",
+      "date": "2026-12-03",
+      "verified": true,
+      "summary": "Several delisted and retired players are among the nominees for the 2026 Telstra AFLW Draft",
+      "source_image": "https://resources.afl.com.au/photo-resources/2026/12/02/eae960b9-3e29-466f-b333-7ce6d6390fe1/WDraftNoms.jpg?width=1000",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
+      "caption": "# FÚTBOL AUSTRALIANO | The list of nominees for the 2026 Telstra AFLW Draft as deadline nears | FÚTBOL AUSTRALIANO | Titular atribuido. Leer la noticia en su fuente. | Fuente: ESPN | https://www.afl.com.au/aflw/news/1646479/the-list-of-nominees-for-the-2026-telstra-aflw-draft-as-deadline-nears | https://latente.ar",
+      "image": "/social/hora/img/99c590281cf9ce86f1e705-43e082de6659.jpg",
+      "fingerprint": "43e082de66598735268a70414c06288812ea1061dfa0c75ffcb443831c1e0fcb",
+      "image_sha256": "094b3d0e5d63e1ab1feb36ac03140afc541981b15b1faf3d2d434ab968cd6805"
     },
     "game:futbol:1557496": {
       "kind": "partidos",
@@ -1114,20 +1114,16 @@
       "status": "PROGRAMADO / EN JUEGO",
       "score": "",
       "verified": true,
-      "last_verified_at": "2026-12-03T05:26:32.463243+00:00",
+      "last_verified_at": "2026-12-03T05:34:52.846073+00:00",
       "caption": "# FÚTBOL | Tottenham vs. Fulham | Premier League | Inicio: 17:00 (ARG) | Fuente: Latente / API-Football | https://latente.ar/partidos-hoy/ | https://latente.ar",
       "image": "/social/hora/img/24dfe6b4cb75f0734a4b70-045bc38a2921.jpg",
       "fingerprint": "045bc38a29217aceb160bd33ef3c378bf7901eb3d9ddf51a758fda5b80988674",
       "image_sha256": "9cafdd6cabacb7f4a9959da0ca3bd9b44e7099b58f8e5bc672096156f951849f"
     }
   },
-  "last_success_at": "2026-12-03T05:26:40.671873+00:00",
+  "last_success_at": "2026-12-03T05:35:00.532439+00:00",
   "source_status": {
     "news:f1": {
-      "ok": true,
-      "items": 3
-    },
-    "news:nhl": {
       "ok": true,
       "items": 3
     },
@@ -1135,31 +1131,27 @@
       "ok": true,
       "items": 0
     },
-    "news:rugby": {
+    "news:nhl": {
       "ok": true,
       "items": 3
     },
-    "news:nba": {
+    "news:rugby": {
       "ok": true,
-      "items": 0
-    },
-    "news:nfl": {
-      "ok": true,
-      "items": 0
+      "items": 3
     },
     "news:tenis": {
       "ok": true,
       "items": 1
     },
+    "news:nba": {
+      "ok": true,
+      "items": 0
+    },
     "news:futbol": {
       "ok": true,
       "items": 3
     },
-    "news:golf": {
-      "ok": true,
-      "items": 2
-    },
-    "news:basketball": {
+    "news:nfl": {
       "ok": true,
       "items": 0
     },
@@ -1167,15 +1159,27 @@
       "ok": true,
       "items": 0
     },
+    "news:basketball": {
+      "ok": true,
+      "items": 0
+    },
     "news:cricket": {
       "ok": true,
       "items": 3
+    },
+    "news:golf": {
+      "ok": true,
+      "items": 2
     },
     "news:wnba": {
       "ok": true,
       "items": 0
     },
-    "news:handball": {
+    "news:mma": {
+      "ok": true,
+      "items": 1
+    },
+    "news:badminton": {
       "ok": true,
       "items": 0
     },
@@ -1187,13 +1191,9 @@
       "ok": true,
       "items": 1
     },
-    "news:badminton": {
+    "news:handball": {
       "ok": true,
       "items": 0
-    },
-    "news:mma": {
-      "ok": true,
-      "items": 1
     },
     "news:poker": {
       "ok": true,
@@ -1211,15 +1211,15 @@
       "ok": true,
       "items": 0
     },
-    "matches:nfl": {
-      "ok": true,
-      "items": 0
-    },
     "matches:nhl": {
       "ok": true,
       "items": 0
     },
     "matches:tenis": {
+      "ok": true,
+      "items": 0
+    },
+    "matches:nfl": {
       "ok": true,
       "items": 0
     },
