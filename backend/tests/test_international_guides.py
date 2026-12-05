@@ -17,6 +17,10 @@ GUIDES = {
     "en/mlb.html": ("en", "/#/sport/mlb"),
     "en/mls.html": ("en", "/#/league/253"),
     "en/wnba.html": ("en", "/#/sport/wnba"),
+    "en/premier-league.html": ("en", "/#/league/39"),
+    "en/champions-league.html": ("en", "/#/league/2"),
+    "en/europa-league.html": ("en", "/#/league/3"),
+    "en/conference-league.html": ("en", "/#/league/848"),
     "pt/brasileirao-serie-a.html": ("pt-BR", "/#/league/71"),
     "pt/brasileirao-serie-b.html": ("pt-BR", "/#/league/72"),
     "pt/brasileirao-serie-c.html": ("pt-BR", "/#/league/75"),
@@ -25,7 +29,7 @@ GUIDES = {
 }
 HUBS = {"en/guides.html": "en", "pt/guias.html": "pt-BR"}
 BANNED = ("apuesta", "aposta", "betting", "odds", "casino", "cassino", "betclic", "betano",
-          "bet365", "/logos/", "/images/clubs/", "escudo", "crest")
+          "bet365", "/logos/", "/images/clubs/", "media.api-sports.io")
 
 
 def sitemap_urls():

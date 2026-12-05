@@ -371,6 +371,169 @@ GUIDES = [
         ],
         "extra_links": [("Messi and Inter Miami (in Spanish)", "/analisis/messi-inter-miami-mls.html")],
     },
+    {
+        "path": "en/premier-league.html", "eyebrow": "FOOTBALL GUIDE · LATENTE", "live": {"league": 39, "news": "futbol", "news_sources": ["BBC Sport", "Sky Sports"]},
+        "chips": ["20 clubs", "38 matchdays", "3 relegated"], "ui": "en", "name": "Premier League",
+        "hero": "soccer-3d.svg", "hero_alt": "Original 3D football illustration in Latente's night-stadium style",
+        "title": "Premier League table, results and fixtures explained | Latente",
+        "description": ("Independent Premier League guide: 20 clubs, 38 matchdays, tiebreakers, European places "
+                        "and relegation, with live results, fixtures and the table on Latente."),
+        "h1": "Premier League: table, results and how the season works",
+        "intro": ("The 2026-27 Premier League has 20 clubs playing 38 matchdays from August to May. Arsenal start "
+                  "as defending champions, and Coventry City, Ipswich Town and Hull City return after promotion "
+                  "from the Championship, replacing West Ham United, Burnley and Wolverhampton Wanderers."),
+        "actions": [("Results and fixtures ↗", "/#/league/39"), ("Premier League table ↗", "/#/table/39"),
+                    ("Top scorers ↗", "/#/scorers/39")],
+        "facts": [("Clubs", "20"), ("Format", "Every club plays the other 19 home and away: 38 matchdays"),
+                  ("Points", "3 for a win, 1 for a draw, 0 for a loss"),
+                  ("Relegation", "The bottom three go down to the Championship")],
+        "sections": [
+            ("Promoted and relegated clubs",
+             ["Coventry City won the 2025-26 Championship and are back in the top flight after 25 years. Ipswich "
+              "Town finished second, and Hull City went up through the play-offs after finishing sixth.",
+              "Every season the bottom three clubs drop to the Championship and are replaced by its top two "
+              "and the play-off winner, so three of the 20 clubs change each summer."]),
+            ("Reading the table",
+             ["Clubs are ranked by points. When they finish level, goal difference decides first, then goals "
+              "scored; if they are still level, head-to-head results between them are used.",
+              "During winter, cup ties and European nights mean some clubs have games in hand, so compare "
+              "matches played as well as points before reading too much into the positions."]),
+            ("European places",
+             ["The top four usually qualify for the Champions League, and an extra place is possible when "
+              "English clubs top UEFA's ranking for the season. The next finishers and the domestic cup winners "
+              "go to the Europa League and the Conference League, so the exact cut-off can change in May."]),
+            ("Coverage on Latente",
+             ["Latente shows results, fixtures, the table and top scorers when our providers confirm them, "
+              "with each club's crest next to its name. A delayed status is not a final result."]),
+        ],
+        "faq": [
+            ("Is Latente an official Premier League website?",
+             "No. Latente is an independent sports-data site and is not affiliated with the Premier League or "
+             "its clubs. Competition and club names belong to their respective owners."),
+            ("How many clubs are relegated?",
+             "Three: the clubs finishing 18th, 19th and 20th."),
+        ],
+    },
+    {
+        "path": "en/champions-league.html", "eyebrow": "FOOTBALL GUIDE · LATENTE", "live": {"league": 2, "news": "futbol", "news_match": "Champions League|UEFA"},
+        "chips": ["36 clubs", "8 league-phase games", "Final: 5 June 2027"], "ui": "en", "name": "Champions League",
+        "hero": "trophy-3d.svg", "hero_alt": "Original 3D illustration of a generic trophy cup in Latente's night-stadium style",
+        "title": "Champions League table, results and format explained | Latente",
+        "description": ("Independent Champions League guide: the 36-club league phase, knockout play-offs, key "
+                        "dates and the 2027 final in Madrid, with live results and the table."),
+        "h1": "Champions League: league phase, knockouts and key dates",
+        "intro": ("The 2026-27 Champions League is the competition's 72nd season and the third with a single "
+                  "36-club league phase. Paris Saint-Germain are the holders after beating Arsenal on penalties "
+                  "in the 2026 final, and this season ends at the Estadio Metropolitano in Madrid on 5 June 2027."),
+        "actions": [("Results and fixtures ↗", "/#/league/2"), ("League-phase table ↗", "/#/table/2"),
+                    ("Top scorers ↗", "/#/scorers/2")],
+        "facts": [("Clubs", "36 in one league phase"), ("League phase", "8 matches per club, 8 September 2026 to 27 January 2027"),
+                  ("Knockouts", "Play-offs in February, round of 16 in March"),
+                  ("Final", "5 June 2027, Estadio Metropolitano, Madrid")],
+        "sections": [
+            ("How the league phase works",
+             ["Every club plays eight different opponents, four at home and four away, and all 36 share one "
+              "table. The top eight go straight to the round of 16; clubs ranked 9th to 24th enter the "
+              "knockout play-offs; the bottom 12 are eliminated.",
+              "Because no two clubs play the same schedule, goal difference and goals scored often separate "
+              "clubs on the same points, and the last matchday is played at the same time."]),
+            ("Knockout calendar",
+             ["The two-legged knockout play-offs are on 16/17 and 23/24 February 2027, followed by the round of "
+              "16 on 9/10 and 16/17 March. The quarter-finals are on 6/7 and 13/14 April, and the semi-finals "
+              "on 27/28 April and 4/5 May.",
+              "The final at Atlético de Madrid's stadium is a single match on Saturday 5 June 2027."]),
+            ("Reading the table",
+             ["Look at three lines in the table: 8th place, which separates a direct place in the round of 16 "
+              "from the play-offs, and 24th and 25th, which separate the play-offs from elimination."]),
+            ("Coverage on Latente",
+             ["Latente shows results, fixtures and the league-phase table when our providers confirm them, with "
+              "each club's crest next to its name."]),
+        ],
+        "faq": [
+            ("Is Latente an official UEFA website?",
+             "No. Latente is an independent sports-data site and is not affiliated with UEFA or the clubs. "
+             "Competition and club names belong to their respective owners."),
+            ("Do clubs play each other twice in the league phase?",
+             "No. Each club faces eight different opponents once, four at home and four away."),
+        ],
+    },
+    {
+        "path": "en/europa-league.html", "eyebrow": "FOOTBALL GUIDE · LATENTE", "live": {"league": 3, "news": "futbol", "news_match": "Europa League|UEFA"},
+        "chips": ["36 clubs", "8 league-phase games", "Final: 26 May 2027"], "ui": "en", "name": "Europa League",
+        "hero": "trophy-3d.svg", "hero_alt": "Original 3D illustration of a generic trophy cup in Latente's night-stadium style",
+        "title": "Europa League table, results and format explained | Latente",
+        "description": ("Independent Europa League guide: the 36-club league phase, the knockout route and the "
+                        "2027 final in Frankfurt, with live results and the table on Latente."),
+        "h1": "Europa League: league phase, knockouts and the 2027 final",
+        "intro": ("The Europa League uses the same structure as the Champions League: one 36-club league phase, "
+                  "knockout play-offs and two-legged ties until a single-match final. Aston Villa won the 2026 "
+                  "final, beating Freiburg 3-0 in Istanbul, and the 2027 final is at Stadion Frankfurt on 26 May."),
+        "actions": [("Results and fixtures ↗", "/#/league/3"), ("League-phase table ↗", "/#/table/3"),
+                    ("Top scorers ↗", "/#/scorers/3")],
+        "facts": [("Clubs", "36 in one league phase"), ("League phase", "8 matches per club"),
+                  ("Qualification", "Top 8 to the round of 16; 9th to 24th to the knockout play-offs"),
+                  ("Final", "26 May 2027, Stadion Frankfurt")],
+        "sections": [
+            ("How the league phase works",
+             ["Each club plays eight different opponents, four at home and four away, and all results go into "
+              "a single table. The top eight skip the knockout play-offs, clubs ranked 9th to 24th play them "
+              "over two legs, and the bottom 12 are out."]),
+            ("Why the Europa League matters",
+             ["The winners earn a place in the next season's Champions League league phase, which makes the "
+              "competition a second route into Europe's top club tournament."]),
+            ("Reading the table",
+             ["With eight games per club and different opponents for everyone, points are often tight. Goal "
+              "difference and goals scored are the first tools to separate clubs on the same points."]),
+            ("Coverage on Latente",
+             ["Latente shows results, fixtures and the table when our providers confirm them, with each club's "
+              "crest next to its name. A delayed status is not a final result."]),
+        ],
+        "faq": [
+            ("Is Latente an official UEFA website?",
+             "No. Latente is an independent sports-data site and is not affiliated with UEFA or the clubs."),
+            ("Where is the 2027 final?",
+             "At Stadion Frankfurt in Germany, on Wednesday 26 May 2027."),
+        ],
+    },
+    {
+        "path": "en/conference-league.html", "eyebrow": "FOOTBALL GUIDE · LATENTE", "live": {"league": 848, "news": "futbol", "news_match": "Conference League|UEFA"},
+        "chips": ["36 clubs", "6 league-phase games", "Final: 2 June 2027"], "ui": "en", "name": "Conference League",
+        "hero": "trophy-3d.svg", "hero_alt": "Original 3D illustration of a generic trophy cup in Latente's night-stadium style",
+        "title": "Conference League table, results and format explained | Latente",
+        "description": ("Independent Conference League guide: the 36-club, six-match league phase, knockouts "
+                        "and the 2027 final in Istanbul, with live results and the table."),
+        "h1": "Conference League: format, table and the 2027 final",
+        "intro": ("The Conference League is UEFA's third club competition. Its league phase has 36 clubs, like the "
+                  "other two, but each club plays six matches instead of eight. Crystal Palace won the 2026 "
+                  "final against Rayo Vallecano, and the 2027 final is at Beşiktaş Stadium in Istanbul on 2 June."),
+        "actions": [("Results and fixtures ↗", "/#/league/848"), ("League-phase table ↗", "/#/table/848"),
+                    ("Top scorers ↗", "/#/scorers/848")],
+        "facts": [("Clubs", "36 in one league phase"), ("League phase", "6 matches per club, three home and three away"),
+                  ("Qualification", "Top 8 to the round of 16; 9th to 24th to the knockout play-offs"),
+                  ("Final", "2 June 2027, Beşiktaş Stadium, Istanbul")],
+        "sections": [
+            ("How the league phase works",
+             ["Each club plays six different opponents. The single table then works like the other UEFA "
+              "competitions: the top eight go to the round of 16, 9th to 24th play the knockout play-offs and "
+              "the bottom 12 are eliminated."]),
+            ("A route back to Europe",
+             ["The winners qualify for the next season's Europa League league phase, unless they already have a "
+              "higher place through their domestic league."]),
+            ("Reading the table",
+             ["With only six matches, one result can move a club many places. Check goal difference and goals "
+              "scored, the first ways to separate clubs on the same points."]),
+            ("Coverage on Latente",
+             ["Latente shows results, fixtures and the table when our providers confirm them, with each club's "
+              "crest next to its name."]),
+        ],
+        "faq": [
+            ("Is Latente an official UEFA website?",
+             "No. Latente is an independent sports-data site and is not affiliated with UEFA or the clubs."),
+            ("Is there extra time in the final?",
+             "Yes. If the final is level after 90 minutes, two 15-minute periods of extra time are played, "
+             "followed by penalties if needed."),
+        ],
+    },
     # ------------------------------------------------------------------ PT (Brasil)
     {
         "path": "pt/brasileirao-serie-a.html", "live": {"league": 71, "news": "futbol", "news_sources": ["ge.globo"]}, "chips": ["20 clubes", "38 rodadas", "4 rebaixados"], "ui": "pt-BR", "name": "Série A",
@@ -592,16 +755,18 @@ GUIDES = [
 
 HUBS = [
     {
-        "path": "en/guides.html", "ui": "en", "art": "basketball-night.svg",
-        "title": "US sports guides: NBA, NFL, NHL, MLB, MLS and WNBA | Latente",
-        "description": ("Independent guides to the NBA, NFL, NHL, MLB, MLS and WNBA: formats, "
-                        "standings and playoffs explained, with links to live data on Latente."),
-        "h1": "US sports guides",
-        "intro": ("Original guides that explain how the main North American leagues work: the "
-                  "regular season, how to read the standings and how the playoffs are decided. Each "
-                  "guide links to the scores and schedules available on Latente."),
-        "list_h2": "Leagues",
-        "items": ["en/nba.html", "en/nfl.html", "en/nhl.html", "en/mlb.html", "en/mls.html", "en/wnba.html"],
+        "path": "en/guides.html", "eyebrow": "SPORTS GUIDES · LATENTE", "ui": "en", "art": "basketball-night.svg",
+        "title": "Sports guides: Premier League, Champions League, NBA, NFL and more | Latente",
+        "description": ("Independent guides to the Premier League, the UEFA competitions and the NBA, NFL, NHL, "
+                        "MLB, MLS and WNBA: formats, tables and playoffs, with live data on Latente."),
+        "h1": "Sports guides in English",
+        "intro": ("Original guides that explain how the Premier League, the three UEFA club competitions and the "
+                  "main North American leagues work: the season format, how to read the table and how titles "
+                  "are decided. Each guide shows live results and links to the full data on Latente."),
+        "sections": [("European football", ["en/premier-league.html", "en/champions-league.html",
+                                             "en/europa-league.html", "en/conference-league.html"]),
+                     ("US leagues", ["en/nba.html", "en/nfl.html", "en/nhl.html", "en/mlb.html", "en/mls.html",
+                                     "en/wnba.html"])],
         "more_h2": "More from Latente",
         "more": [("Football guides (in Spanish)", "/guias-de-futbol.html"),
                  ("Guias em português", "/pt/guias.html"),
@@ -619,9 +784,8 @@ HUBS = [
         "intro": ("Guias originais que explicam o formato de cada competição, como ler a tabela e "
                   "como funcionam o acesso e o rebaixamento. Cada guia leva aos resultados e "
                   "classificações disponíveis no Latente."),
-        "list_h2": "Competições",
-        "items": ["pt/brasileirao-serie-a.html", "pt/brasileirao-serie-b.html",
-                  "pt/brasileirao-serie-c.html", "pt/liga-portugal.html", "pt/liga-portugal-2.html"],
+        "sections": [("Competições", ["pt/brasileirao-serie-a.html", "pt/brasileirao-serie-b.html",
+                                       "pt/brasileirao-serie-c.html", "pt/liga-portugal.html", "pt/liga-portugal-2.html"])],
         "more_h2": "Mais no Latente",
         "more": [("Guias de futebol em espanhol", "/guias-de-futbol.html"),
                  ("US sports guides (in English)", "/en/guides.html"),
@@ -700,7 +864,7 @@ def guide_page(page: dict) -> str:
     url = f"{SITE}/{page['path']}"
     out = [head(page, ui, "Article", '<script src="/guide-live.js" defer></script>'), "<main>",
            '<header class="guide-banner"><div>'
-           f'<span class="eyebrow">{esc(ui["eyebrow"])}</span><h1>{esc(page["h1"])}</h1>'
+           f'<span class="eyebrow">{esc(page.get("eyebrow", ui["eyebrow"]))}</span><h1>{esc(page["h1"])}</h1>'
            f'<p class="guide-lede">{esc(page["intro"])}</p><div class="guide-chips">'
            + "".join(f"<span>{esc(c)}</span>" for c in page["chips"]) + "</div></div>"
            f'<img class="guide-banner-art" src="/images/guides/{page["hero"].replace("-3d.svg", "-night.svg")}" width="640" height="300" '
@@ -732,19 +896,22 @@ def guide_page(page: dict) -> str:
 
 def hub_page(hub: dict, guides: dict) -> str:
     ui = UI[hub["ui"]]
-    items = []
-    for path in hub["items"]:
+    blocks = []
+    for section_h2, paths in hub["sections"]:
+      items = []
+      for path in paths:
         g = guides[path]
         art = g["hero"].replace("-3d.svg", "-night.svg")
         items.append(f'<li><a href="/{path}"><img src="/images/guides/{art}" width="640" height="300" '
                      f'alt="" loading="lazy"/><strong>{esc(g["h1"])}</strong><span>{esc(g["description"])}</span></a></li>')
+      blocks.append(f'<h2>{esc(section_h2)}</h2><ul class="guide-cards">{"".join(items)}</ul>')
     return "".join([
         head(hub, ui, "CollectionPage"), "<main>",
         '<header class="guide-banner"><div>'
-        f'<span class="eyebrow">{esc(ui["eyebrow"])}</span><h1>{esc(hub["h1"])}</h1>'
+        f'<span class="eyebrow">{esc(hub.get("eyebrow", ui["eyebrow"]))}</span><h1>{esc(hub["h1"])}</h1>'
         f'<p class="guide-lede">{esc(hub["intro"])}</p></div>'
         f'<img class="guide-banner-art" src="/images/guides/{hub["art"]}" width="640" height="300" alt=""/></header>',
-        f'<h2>{esc(hub["list_h2"])}</h2><ul class="guide-cards">{"".join(items)}</ul>',
+        "".join(blocks),
         f'<h2>{esc(hub["more_h2"])}</h2><ul>'
         + "".join(f'<li><a href="{href}">{esc(label)}</a></li>' for label, href in hub["more"]) + "</ul>",
         f'<p>{esc(hub["note"])}</p>', "</main>", ui["footer"], "</body></html>\n",

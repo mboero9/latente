@@ -226,6 +226,29 @@ def soccer() -> str:
                panel(field) + sparks() + ball, clip)
 
 
+def trophy() -> str:
+    """A generic two-handled cup (not modelled on any competition's trophy)."""
+    field = (f'<path d="M40 268 H600"/><circle cx="{CX}" cy="268" r="70"/>')
+    cup = (
+        f'<g filter="url(#lift)">'
+        f'<path d="M{CX-58} 96 Q{CX-96} 100 {CX-90} 132 Q{CX-84} 160 {CX-50} 164" fill="none" '
+        f'stroke="{NAVY}" stroke-width="14" stroke-linecap="round"/>'
+        f'<path d="M{CX-58} 96 Q{CX-96} 100 {CX-90} 132 Q{CX-84} 160 {CX-50} 164" fill="none" '
+        f'stroke="{BLUE}" stroke-width="7" stroke-linecap="round"/>'
+        f'<path d="M{CX+58} 96 Q{CX+96} 100 {CX+90} 132 Q{CX+84} 160 {CX+50} 164" fill="none" '
+        f'stroke="{NAVY}" stroke-width="14" stroke-linecap="round"/>'
+        f'<path d="M{CX+58} 96 Q{CX+96} 100 {CX+90} 132 Q{CX+84} 160 {CX+50} 164" fill="none" '
+        f'stroke="{BLUE}" stroke-width="7" stroke-linecap="round"/>'
+        f'<path d="M{CX-70} 84 H{CX+70} Q{CX+66} 168 {CX+16} 186 V206 H{CX-16} V186 Q{CX-66} 168 {CX-70} 84 Z" '
+        f'fill="url(#gloss)" stroke="{NAVY}" stroke-width="7" stroke-linejoin="round"/>'
+        f'<rect x="{CX-44}" y="206" width="88" height="18" rx="6" fill="url(#gloss)" stroke="{NAVY}" stroke-width="6"/>'
+        f'<rect x="{CX-62}" y="224" width="124" height="26" rx="8" fill="url(#navyGloss)" stroke="{NAVY}" stroke-width="6"/>'
+        f'<ellipse cx="{CX}" cy="86" rx="68" ry="9" fill="{BLUE_LIGHT}" stroke="{NAVY}" stroke-width="5"/>'
+        f'{highlight(CX-34, 122, 12, 30, 8)}</g>'
+    )
+    return svg("Generic trophy cup illustration in Latente's 3D style", panel(field) + sparks(top=36) + cup)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     art = {
@@ -234,6 +257,7 @@ def main() -> None:
         "hockey-3d.svg": hockey(),
         "baseball-3d.svg": baseball(),
         "soccer-3d.svg": soccer(),
+        "trophy-3d.svg": trophy(),
     }
     for name, content in art.items():
         (OUT / name).write_text(content, encoding="utf-8")
@@ -246,6 +270,7 @@ def main() -> None:
         "hockey-night.svg": hockey(),
         "baseball-night.svg": baseball(),
         "soccer-night.svg": soccer(),
+        "trophy-night.svg": trophy(),
     }
     for name, content in night.items():
         (OUT / name).write_text(content, encoding="utf-8")
