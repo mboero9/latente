@@ -18,6 +18,7 @@ BLUE_DARK = "#0b6fa8"
 BLUE_LIGHT = "#6fd0ff"
 PANEL_TOP = "#e3f4ff"
 PANEL_BOTTOM = "#f8fcff"
+THEME = {"night": False}
 
 W, H = 640, 300
 CX, CY = 320, 160
@@ -46,11 +47,35 @@ def defs(extra: str = "") -> str:
   <filter id="lift" x="-20%" y="-20%" width="140%" height="150%">
     <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="{NAVY}" flood-opacity="0.28"/>
   </filter>
+  <radialGradient id="night" cx="0.75" cy="0.15" r="1.1">
+    <stop offset="0" stop-color="#1b6fa8"/><stop offset="0.45" stop-color="#0f2a44"/>
+    <stop offset="1" stop-color="#0b1b2c"/>
+  </radialGradient>
+  <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#bfe8ff" stop-opacity="0.55"/><stop offset="1" stop-color="#bfe8ff" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#3cc0ff" stop-opacity="0.65"/><stop offset="1" stop-color="#3cc0ff" stop-opacity="0"/>
+  </radialGradient>
   {extra}
 </defs>"""
 
 
 def panel(field: str) -> str:
+    if THEME["night"]:
+        beams = "".join(
+            f'<polygon points="{x},0 {x+46},0 {x+150 if x < CX else x-60},{H} {x+40 if x < CX else x-150},{H}" '
+            f'fill="url(#beam)" opacity="0.55"/>' for x in (70, 520))
+        dots = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#8fd3ff" opacity="{o}"/>' for x, y, r, o in (
+            (60, 40, 2, .7), (120, 90, 1.5, .5), (560, 52, 2.2, .7), (600, 120, 1.4, .5), (470, 30, 1.6, .6),
+            (180, 34, 1.2, .5), (430, 96, 1.2, .4), (90, 200, 1.6, .4), (580, 210, 1.8, .5)))
+        return (
+            f'<rect x="2" y="2" width="{W-4}" height="{H-4}" rx="22" fill="url(#night)" stroke="#1f5f8f" stroke-width="2"/>'
+            f'{beams}{dots}'
+            f'<g fill="none" stroke="#2a6fa3" stroke-width="3" opacity="0.75">{field}</g>'
+            f'<ellipse cx="{CX}" cy="252" rx="150" ry="22" fill="url(#glow)"/>'
+            f'<ellipse cx="{CX}" cy="252" rx="118" ry="14" fill="url(#shadow)"/>'
+        )
     return (
         f'<rect x="2" y="2" width="{W-4}" height="{H-4}" rx="22" fill="url(#panel)" '
         f'stroke="#d7e9f6" stroke-width="2"/>'
@@ -213,6 +238,19 @@ def main() -> None:
     for name, content in art.items():
         (OUT / name).write_text(content, encoding="utf-8")
         print("wrote", OUT / name)
+    # Night "stadium" variants for the page banners.
+    THEME["night"] = True
+    night = {
+        "basketball-night.svg": basketball(),
+        "american-football-night.svg": american_football(),
+        "hockey-night.svg": hockey(),
+        "baseball-night.svg": baseball(),
+        "soccer-night.svg": soccer(),
+    }
+    for name, content in night.items():
+        (OUT / name).write_text(content, encoding="utf-8")
+        print("wrote", OUT / name)
+    THEME["night"] = False
 
 
 if __name__ == "__main__":

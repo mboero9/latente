@@ -46,7 +46,10 @@ def test_guides_are_original_indexable_pages_in_their_language():
         assert '<link rel="stylesheet" href="/editorial.css"/>' in page, path
         assert 'src="/latente-logo-3d.png"' in page, path
         assert '<script src="/editorial-language.js" defer></script>' in page, path
-        assert re.search(r'class="guide-hero" src="/images/guides/[a-z-]+-3d\.svg"', page), path
+        assert re.search(r'class="guide-banner-art" src="/images/guides/[a-z-]+-night\.svg"', page), path
+        assert '<link rel="stylesheet" href="/guide-plus.css"/>' in page, path
+        assert '<script src="/guide-live.js" defer></script>' in page, path
+        assert re.search(r'<section class="live-board" data-live data-lang="%s"' % re.escape(lang), page), path
         assert page.count("<h1>") == 1 and page.count("<h2>") >= 5, path
         assert len(page) > 5000, path  # substantive text, not a thin landing page
         assert f'href="{data_link}"' in page, path
@@ -61,10 +64,11 @@ def test_guides_are_original_indexable_pages_in_their_language():
 def test_hero_art_exists_and_has_no_external_marks():
     for path in GUIDES:
         page = (PUBLIC / path).read_text(encoding="utf-8")
-        hero = re.search(r'src="/images/guides/([a-z-]+-3d\.svg)"', page).group(1)
-        svg = (PUBLIC / "images/guides" / hero).read_text(encoding="utf-8")
-        assert svg.startswith("<svg") and "<title" in svg
-        assert "<image" not in svg and "href=\"http" not in svg
+        hero = re.search(r'src="/images/guides/([a-z-]+-night\.svg)"', page).group(1)
+        for name in (hero, hero.replace("-night.svg", "-3d.svg")):
+            svg = (PUBLIC / "images/guides" / name).read_text(encoding="utf-8")
+            assert svg.startswith("<svg") and "<title" in svg
+            assert "<image" not in svg and "href=\"http" not in svg
 
 
 def test_hubs_link_every_guide_and_are_in_sitemap():
@@ -82,3 +86,14 @@ def test_hubs_link_every_guide_and_are_in_sitemap():
         assert 'href="/en/guides.html"' in (PUBLIC / path).read_text(encoding="utf-8")
     for path in ("pt/sobre-latente.html", "pt/metodologia.html", "pt/publicidad.html"):
         assert 'href="/pt/guias.html"' in (PUBLIC / path).read_text(encoding="utf-8")
+
+
+def test_live_script_is_safe_and_same_origin():
+    js = (PUBLIC / "guide-live.js").read_text(encoding="utf-8")
+    assert "innerHTML" not in js and "eval(" not in js and "document.write" not in js
+    assert "textContent" in js
+    # Only Latente's own API is called; images only from the providers the app already uses.
+    for path in re.findall(r"getJSON\(`([^`]+)`", js):
+        assert path.startswith("/api/"), path
+    assert '"media.api-sports.io"' in js and "CREST_HOSTS" in js
+    assert 'rel = "nofollow noopener noreferrer"' in js

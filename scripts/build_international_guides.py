@@ -33,6 +33,9 @@ UI = {
                    '<a href="/en/privacidad.html">Privacy</a><p>© 2026 Latente. Independent sports '
                    'website.</p></footer>'),
         "share_text": "{name} guide on Latente",
+        "board_h2": "Live on Latente", "board_fallback": "Scores and schedules from Latente's data providers appear here.",
+        "board_note": "Live data and headlines come from Latente's data providers and publisher feeds; they can be delayed. Headlines link to the original publisher.",
+        "m": {"recent": "Latest results", "upcoming": "Coming up", "standings": "Standings", "news": "Latest headlines"},
     },
     "pt-BR": {
         "lang": "pt-BR", "locale": "pt-BR", "eyebrow": "GUIA DE COMPETIÇÕES · LATENTE",
@@ -50,6 +53,9 @@ UI = {
                    'Publicidade</a><a href="/pt/privacidad.html">Privacidade</a><p>© 2026 Latente. '
                    'Site esportivo independente.</p></footer>'),
         "share_text": "Guia de {name} no Latente",
+        "board_h2": "Ao vivo no Latente", "board_fallback": "Os resultados e jogos dos nossos fornecedores aparecem aqui.",
+        "board_note": "Os dados ao vivo e as manchetes vêm dos fornecedores do Latente e dos feeds dos veículos; podem ter atraso. As manchetes levam ao site original.",
+        "m": {"recent": "Últimos resultados", "upcoming": "Próximos jogos", "standings": "Classificação", "news": "Últimas notícias"},
     },
     "pt-PT": {
         "lang": "pt-PT", "locale": "pt-PT", "eyebrow": "GUIA DE COMPETIÇÕES · LATENTE",
@@ -67,13 +73,16 @@ UI = {
                    'Publicidade</a><a href="/pt/privacidad.html">Privacidade</a><p>© 2026 Latente. '
                    'Site desportivo independente.</p></footer>'),
         "share_text": "Guia da {name} no Latente",
+        "board_h2": "Ao vivo no Latente", "board_fallback": "Os resultados e jogos dos nossos fornecedores aparecem aqui.",
+        "board_note": "Os dados ao vivo e as manchetes vêm dos fornecedores do Latente e dos feeds dos meios; podem ter atraso. As manchetes levam ao site original.",
+        "m": {"recent": "Últimos resultados", "upcoming": "Próximos jogos", "standings": "Classificação", "news": "Últimas notícias"},
     },
 }
 
 GUIDES = [
     # ------------------------------------------------------------------ EN
     {
-        "path": "en/nba.html", "ui": "en", "name": "NBA", "hero": "basketball-3d.svg",
+        "path": "en/nba.html", "live": {"us": "nba", "news": "nba", "news_sources": ["ESPN", "The Athletic"]}, "chips": ["30 teams", "82 games", "Play-in + playoffs"], "ui": "en", "name": "NBA", "hero": "basketball-3d.svg",
         "hero_alt": "Original 3D basketball illustration in Latente's blue style",
         "title": "NBA standings, schedule and scores explained | Latente",
         "description": ("Independent NBA guide: how the 82-game season, conferences, play-in and "
@@ -126,7 +135,7 @@ GUIDES = [
         ],
     },
     {
-        "path": "en/wnba.html", "ui": "en", "name": "WNBA", "hero": "basketball-3d.svg",
+        "path": "en/wnba.html", "live": {"us": "wnba", "news": "wnba", "news_sources": ["ESPN", "The Athletic"]}, "chips": ["15 teams", "44 games", "Top 8 make the playoffs"], "ui": "en", "name": "WNBA", "hero": "basketball-3d.svg",
         "hero_alt": "Original 3D basketball illustration in Latente's blue style",
         "title": "WNBA standings, schedule and playoffs explained | Latente",
         "description": ("Independent WNBA guide: 15 teams, the 44-game season, the Commissioner's Cup "
@@ -174,7 +183,7 @@ GUIDES = [
         ],
     },
     {
-        "path": "en/nfl.html", "ui": "en", "name": "NFL", "hero": "american-football-3d.svg",
+        "path": "en/nfl.html", "live": {"us": "nfl", "news": "nfl", "news_sources": ["ESPN", "Sky Sports", "The Athletic"]}, "chips": ["32 teams", "17 games, 18 weeks", "14-team playoffs"], "ui": "en", "name": "NFL", "hero": "american-football-3d.svg",
         "hero_alt": "Original 3D American football illustration in Latente's blue style",
         "title": "NFL standings, schedule and playoff picture explained | Latente",
         "description": ("Independent NFL guide: 32 teams, the 17-game, 18-week season, divisions, "
@@ -222,7 +231,7 @@ GUIDES = [
         ],
     },
     {
-        "path": "en/nhl.html", "ui": "en", "name": "NHL", "hero": "hockey-3d.svg",
+        "path": "en/nhl.html", "live": {"us": "nhl", "news": "nhl", "news_sources": ["The Hockey News", "ESPN", "The Athletic"]}, "chips": ["32 teams", "84 games", "2-1-0 points"], "ui": "en", "name": "NHL", "hero": "hockey-3d.svg",
         "hero_alt": "Original 3D ice hockey stick and puck illustration in Latente's blue style",
         "title": "NHL standings, points system and playoffs explained | Latente",
         "description": ("Independent NHL guide: the new 84-game season, how standings points work, "
@@ -269,7 +278,7 @@ GUIDES = [
         ],
     },
     {
-        "path": "en/mlb.html", "ui": "en", "name": "MLB", "hero": "baseball-3d.svg",
+        "path": "en/mlb.html", "live": {"us": "mlb", "news": "mlb", "news_sources": ["ESPN", "MLB", "The Athletic"]}, "chips": ["30 teams", "162 games", "12-team postseason"], "ui": "en", "name": "MLB", "hero": "baseball-3d.svg",
         "hero_alt": "Original 3D baseball illustration in Latente's blue style",
         "title": "MLB standings, schedule and postseason explained | Latente",
         "description": ("Independent MLB guide: 30 teams, the 162-game season, games behind, wild cards "
@@ -315,7 +324,7 @@ GUIDES = [
         ],
     },
     {
-        "path": "en/mls.html", "ui": "en", "name": "MLS", "hero": "soccer-3d.svg",
+        "path": "en/mls.html", "live": {"league": 253, "news": "futbol", "news_sources": ["BBC Sport", "Sky Sports"], "news_match": "MLS|Inter Miami|Messi|LAFC|LA Galaxy|Sounders|Whitecaps|Columbus Crew|Nashville SC|Cincinnati"}, "chips": ["30 clubs", "34 matches", "18-team playoffs"], "ui": "en", "name": "MLS", "hero": "soccer-3d.svg",
         "hero_alt": "Original 3D soccer ball illustration in Latente's blue style",
         "title": "MLS table, playoffs and 2027 calendar change explained | Latente",
         "description": ("Independent MLS guide: 30 clubs, the 34-match season, the 18-team MLS Cup "
@@ -364,7 +373,7 @@ GUIDES = [
     },
     # ------------------------------------------------------------------ PT (Brasil)
     {
-        "path": "pt/brasileirao-serie-a.html", "ui": "pt-BR", "name": "Série A",
+        "path": "pt/brasileirao-serie-a.html", "live": {"league": 71, "news": "futbol", "news_sources": ["ge.globo"]}, "chips": ["20 clubes", "38 rodadas", "4 rebaixados"], "ui": "pt-BR", "name": "Série A",
         "hero": "soccer-3d.svg", "hero_alt": "Ilustração 3D original de uma bola de futebol no estilo azul do Latente",
         "title": "Brasileirão Série A: tabela, rodadas e rebaixamento | Latente",
         "description": ("Guia independente da Série A do Brasileirão: 20 clubes, 38 rodadas, critérios "
@@ -410,7 +419,7 @@ GUIDES = [
         ],
     },
     {
-        "path": "pt/brasileirao-serie-b.html", "ui": "pt-BR", "name": "Série B",
+        "path": "pt/brasileirao-serie-b.html", "live": {"league": 72, "news": "futbol", "news_sources": ["ge.globo"]}, "chips": ["20 clubes", "4 sobem", "4 caem"], "ui": "pt-BR", "name": "Série B",
         "hero": "soccer-3d.svg", "hero_alt": "Ilustração 3D original de uma bola de futebol no estilo azul do Latente",
         "title": "Brasileirão Série B: tabela, acesso e rebaixamento | Latente",
         "description": ("Guia independente da Série B do Brasileirão: 20 clubes, 38 rodadas, quatro "
@@ -451,7 +460,7 @@ GUIDES = [
         ],
     },
     {
-        "path": "pt/brasileirao-serie-c.html", "ui": "pt-BR", "name": "Série C",
+        "path": "pt/brasileirao-serie-c.html", "live": {"league": 75, "news": "futbol", "news_sources": ["ge.globo"]}, "chips": ["24 clubes em 2027", "4 acessos", "Novo formato"], "ui": "pt-BR", "name": "Série C",
         "hero": "soccer-3d.svg", "hero_alt": "Ilustração 3D original de uma bola de futebol no estilo azul do Latente",
         "title": "Brasileirão Série C: formato, acesso e mudanças para 2027 | Latente",
         "description": ("Guia independente da Série C: primeira fase em turno único, quadrangulares de "
@@ -498,7 +507,7 @@ GUIDES = [
     },
     # ------------------------------------------------------------------ PT (Portugal)
     {
-        "path": "pt/liga-portugal.html", "ui": "pt-PT", "name": "Liga Portugal",
+        "path": "pt/liga-portugal.html", "live": {"league": 94, "news": "futbol", "news_match": "Benfica|Porto|Sporting|Braga|Guimar[aã]es|Liga Portugal|Primeira Liga|Portugu"}, "chips": ["18 equipas", "34 jornadas", "Play-off de manutenção"], "ui": "pt-PT", "name": "Liga Portugal",
         "hero": "soccer-3d.svg", "hero_alt": "Ilustração 3D original de uma bola de futebol no estilo azul do Latente",
         "title": "Liga Portugal: classificação, jornadas e descidas | Latente",
         "description": ("Guia independente da Primeira Liga portuguesa: 18 equipas, 34 jornadas, "
@@ -539,7 +548,7 @@ GUIDES = [
         ],
     },
     {
-        "path": "pt/liga-portugal-2.html", "ui": "pt-PT", "name": "Liga Portugal 2",
+        "path": "pt/liga-portugal-2.html", "live": {"league": 95, "news": "futbol", "news_match": "Liga 2|Liga Portugal 2|Mar[ií]timo|Torreense|Portugu"}, "chips": ["18 equipas", "2 sobem direto", "Equipas B não sobem"], "ui": "pt-PT", "name": "Liga Portugal 2",
         "hero": "soccer-3d.svg", "hero_alt": "Ilustração 3D original de uma bola de futebol no estilo azul do Latente",
         "title": "Liga Portugal 2: subida, descida e play-offs | Latente",
         "description": ("Guia independente da Liga Portugal 2: 18 equipas, 34 jornadas, duas subidas "
@@ -583,7 +592,7 @@ GUIDES = [
 
 HUBS = [
     {
-        "path": "en/guides.html", "ui": "en",
+        "path": "en/guides.html", "ui": "en", "art": "basketball-night.svg",
         "title": "US sports guides: NBA, NFL, NHL, MLB, MLS and WNBA | Latente",
         "description": ("Independent guides to the NBA, NFL, NHL, MLB, MLS and WNBA: formats, "
                         "standings and playoffs explained, with links to live data on Latente."),
@@ -602,7 +611,7 @@ HUBS = [
                  "league or team. League and team names belong to their respective owners."),
     },
     {
-        "path": "pt/guias.html", "ui": "pt-BR",
+        "path": "pt/guias.html", "ui": "pt-BR", "art": "soccer-night.svg",
         "title": "Guias de futebol do Brasil e de Portugal | Latente",
         "description": ("Guias independentes do Brasileirão Séries A, B e C, da Liga Portugal e da "
                         "Liga Portugal 2: formatos, tabela, acesso e rebaixamento."),
@@ -640,7 +649,7 @@ def lang_nav(ui_key: str) -> str:
             + "".join(parts) + "</nav>")
 
 
-def head(page: dict, ui: dict, kind: str) -> str:
+def head(page: dict, ui: dict, kind: str, extra_head: str = "") -> str:
     url = f"{SITE}/{page['path']}"
     ld = {"@context": "https://schema.org", "@type": kind, "name": page["title"].split(" | ")[0],
           "description": page["description"], "inLanguage": ui["locale"], "url": url,
@@ -650,6 +659,7 @@ def head(page: dict, ui: dict, kind: str) -> str:
         f'<!doctype html><html lang="{ui["lang"]}"><head><meta charset="utf-8"/>'
         '<meta name="viewport" content="width=device-width,initial-scale=1"/>'
         '<meta name="theme-color" content="#eef8ff"/><link rel="stylesheet" href="/editorial.css"/>'
+        '<link rel="stylesheet" href="/guide-plus.css"/>'
         '<link rel="icon" href="/latente-mark.png?v=3"/>'
         f'<title>{esc(page["title"])}</title><meta name="description" content="{esc(page["description"])}"/>'
         '<meta name="robots" content="index,follow,max-image-preview:large"/>'
@@ -657,21 +667,45 @@ def head(page: dict, ui: dict, kind: str) -> str:
         f'<meta property="og:title" content="{esc(page["title"])}"/><meta property="og:url" content="{url}"/>'
         f'<meta property="og:type" content="article"/><meta property="og:description" content="{esc(page["description"])}"/>'
         f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
-        '<script src="/editorial-language.js" defer></script></head><body>'
+        f'<script src="/editorial-language.js" defer></script>{extra_head}</head><body class="guide-plus">'
         '<header class="site-header"><a class="brand" href="/"><img class="latente-full-logo" '
         'src="/latente-logo-3d.png" width="150" height="50" alt="Latente"/></a>'
         f'{lang_nav(page["ui"])}</header>'
     )
 
 
+def live_board(page: dict, ui: dict) -> str:
+    live = page["live"]
+    attrs = [f'data-live data-lang="{ui["lang"]}"']
+    if "us" in live:
+        attrs.append(f'data-us="{esc(live["us"])}"')
+    if "league" in live:
+        attrs.append(f'data-league="{int(live["league"])}"')
+    if live.get("news"):
+        attrs.append(f'data-news="{esc(live["news"])}"')
+    if live.get("news_sources"):
+        attrs.append(f'data-news-sources="{esc(",".join(live["news_sources"]))}"')
+    if live.get("news_match"):
+        attrs.append(f'data-news-match="{esc(live["news_match"])}"')
+    modules = ["recent", "upcoming"] + (["standings"] if "league" in live else []) + ["news"]
+    cards = "".join(
+        f'<div class="live-card" data-module="{m}"><h3>{esc(ui["m"][m])}</h3>'
+        f'<p class="live-empty">{esc(ui["board_fallback"])}</p></div>' for m in modules)
+    return (f'<section class="live-board" {" ".join(attrs)}><h2>{esc(ui["board_h2"])}</h2>'
+            f'<div class="live-grid">{cards}</div><p class="live-note">{esc(ui["board_note"])}</p></section>')
+
+
 def guide_page(page: dict) -> str:
     ui = UI[page["ui"]]
     url = f"{SITE}/{page['path']}"
-    out = [head(page, ui, "Article"), "<main>",
-           f'<span class="eyebrow">{esc(ui["eyebrow"])}</span><h1>{esc(page["h1"])}</h1>',
-           f'<img class="guide-hero" src="/images/guides/{page["hero"]}" width="640" height="300" '
-           f'alt="{esc(page["hero_alt"])}"/>',
-           f'<p>{esc(page["intro"])}</p>',
+    out = [head(page, ui, "Article", '<script src="/guide-live.js" defer></script>'), "<main>",
+           '<header class="guide-banner"><div>'
+           f'<span class="eyebrow">{esc(ui["eyebrow"])}</span><h1>{esc(page["h1"])}</h1>'
+           f'<p class="guide-lede">{esc(page["intro"])}</p><div class="guide-chips">'
+           + "".join(f"<span>{esc(c)}</span>" for c in page["chips"]) + "</div></div>"
+           f'<img class="guide-banner-art" src="/images/guides/{page["hero"].replace("-3d.svg", "-night.svg")}" width="640" height="300" '
+           f'alt="{esc(page["hero_alt"])}"/></header>',
+           live_board(page, ui),
            f'<h2>{esc(ui["live_h2"])}</h2><p>{esc(ui["live_p"])}</p><div class="guide-actions">'
            + "".join(f'<a href="{href}">{esc(label)}</a>' for label, href in page["actions"])
            + "</div>",
@@ -701,12 +735,16 @@ def hub_page(hub: dict, guides: dict) -> str:
     items = []
     for path in hub["items"]:
         g = guides[path]
-        items.append(f'<li><a href="/{path}">{esc(g["h1"])}</a><span>{esc(g["description"])}</span></li>')
+        art = g["hero"].replace("-3d.svg", "-night.svg")
+        items.append(f'<li><a href="/{path}"><img src="/images/guides/{art}" width="640" height="300" '
+                     f'alt="" loading="lazy"/><strong>{esc(g["h1"])}</strong><span>{esc(g["description"])}</span></a></li>')
     return "".join([
         head(hub, ui, "CollectionPage"), "<main>",
-        f'<span class="eyebrow">{esc(ui["eyebrow"])}</span><h1>{esc(hub["h1"])}</h1>',
-        f'<p>{esc(hub["intro"])}</p>',
-        f'<h2>{esc(hub["list_h2"])}</h2><ul class="guide-index">{"".join(items)}</ul>',
+        '<header class="guide-banner"><div>'
+        f'<span class="eyebrow">{esc(ui["eyebrow"])}</span><h1>{esc(hub["h1"])}</h1>'
+        f'<p class="guide-lede">{esc(hub["intro"])}</p></div>'
+        f'<img class="guide-banner-art" src="/images/guides/{hub["art"]}" width="640" height="300" alt=""/></header>',
+        f'<h2>{esc(hub["list_h2"])}</h2><ul class="guide-cards">{"".join(items)}</ul>',
         f'<h2>{esc(hub["more_h2"])}</h2><ul>'
         + "".join(f'<li><a href="{href}">{esc(label)}</a></li>' for label, href in hub["more"]) + "</ul>",
         f'<p>{esc(hub["note"])}</p>', "</main>", ui["footer"], "</body></html>\n",

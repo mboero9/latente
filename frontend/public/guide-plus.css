@@ -1,0 +1,55 @@
+/* Richer layout for the EN/PT sports guides: night-stadium banner and live cards. */
+.guide-banner{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;
+  background:radial-gradient(120% 140% at 85% 15%,#1b6fa8 0%,#0f2a44 48%,#0b1b2c 100%);color:#fff;
+  border-radius:20px;padding:clamp(20px,4vw,34px);margin:0 0 26px;box-shadow:0 18px 40px rgba(15,34,54,.22)}
+.guide-banner h1{color:#fff;margin:.35em 0 .45em}
+.guide-banner .eyebrow{color:#8fd3ff}
+.guide-banner .guide-lede{color:#d9efff;margin:0}
+.guide-banner-art{width:100%;height:auto;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.guide-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.guide-chips span{background:rgba(255,255,255,.08);border:1px solid rgba(143,211,255,.5);color:#fff;
+  border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:750}
+.guide-plus main{max-width:980px}
+.guide-plus main section>h2,.guide-plus main>h2{border-left:4px solid #1aa7ee;padding-left:10px}
+.live-board{margin:26px 0;padding:18px;border-radius:18px;background:linear-gradient(180deg,#eef8ff,#fff);
+  border:1px solid #d7e9f6}
+.live-board>h2{margin-top:0}
+.live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.live-card{background:#fff;border:1px solid #d7e9f6;border-radius:14px;padding:14px 14px 8px;
+  box-shadow:0 6px 18px rgba(8,121,184,.08);min-width:0}
+.live-card h3{margin:0 0 8px;font-size:.95rem;color:#0a5c8f;display:flex;align-items:center;gap:8px}
+.live-card h3::before{content:"";width:8px;height:8px;border-radius:50%;background:#1aa7ee;
+  box-shadow:0 0 0 4px rgba(26,167,238,.18);flex:none}
+.live-list{list-style:none;margin:0;padding:0}
+.live-match,.live-headline{border-top:1px solid #e3eff7;padding:9px 0;font-size:.88rem}
+.live-match:first-child,.live-headline:first-child{border-top:0}
+.live-team{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.5}
+.live-team .n,.live-table .n{display:flex;align-items:center;gap:8px;min-width:0}
+.live-team .n span,.live-table .n span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live-crest{width:22px;height:22px;object-fit:contain;flex:none}
+.live-score{font-weight:800;font-variant-numeric:tabular-nums}
+.live-when,.live-headline .src{color:#58748b;font-size:.75rem;margin-top:2px}
+.live-headline a{font-weight:700;text-decoration:none;color:#18334a}
+.live-headline a:hover{text-decoration:underline;color:#0879b8}
+.live-empty{color:#58748b;font-size:.85rem;margin:.4em 0}
+main table.live-table{margin:0;font-size:.85rem;display:table;white-space:normal}
+main table.live-table th,main table.live-table td{padding:.45rem .3rem}
+main table.live-table th:first-child,main table.live-table td:first-child{width:2em;color:#58748b}
+.live-note{color:#58748b;font-size:.78rem;margin:12px 2px 0}
+.guide-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;list-style:none;padding:0}
+.guide-cards a{display:block;text-decoration:none;color:#18334a;background:#fff;border:1px solid #d7e9f6;
+  border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(8,121,184,.08);height:100%}
+.guide-cards img{display:block;width:100%;height:auto}
+.guide-cards strong{display:block;padding:12px 14px 4px;font-size:1rem}
+.guide-cards span{display:block;padding:0 14px 14px;color:#58748b;font-size:.82rem}
+.guide-cards a:hover{border-color:#8cd2f5;box-shadow:0 10px 24px rgba(8,121,184,.16)}
+@media(max-width:720px){.guide-banner{grid-template-columns:1fr}.guide-banner-art{order:-1}
+  .live-board{padding:12px}}
+main table.live-table th,main table.live-table td{overflow-wrap:normal;white-space:nowrap}
+main table.live-table{table-layout:fixed}
+main table.live-table td.n{display:table-cell;white-space:normal;overflow-wrap:anywhere}
+main table.live-table td.n img{vertical-align:middle;margin-right:7px}
+main table.live-table td.n span{vertical-align:middle}
+main table.live-table th:nth-child(2){width:auto}
+main table.live-table th:nth-child(n+3),main table.live-table td:nth-child(n+3){text-align:right;width:2.6em}
+.live-card[data-module="news"]{grid-column:1/-1}
