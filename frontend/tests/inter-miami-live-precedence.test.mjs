@@ -29,13 +29,14 @@ const miami = fixture(1, "Columbus Crew", "Inter Miami", 253, "USA");
 const moron = fixture(2, "Deportivo Moron", "Colon Santa Fe", 129, "Argentina");
 const argentina = fixture(3, "Argentina", "Brazil", 5, "World");
 const europe = fixture(4, "Real Madrid", "Barcelona", 140, "Spain");
+const primera = fixture(5, "Boca Juniors", "River Plate", 128, "Argentina");
 
-test("Argentine football leads En foco ahead of Miami, Europe and national teams", () => {
+test("Argentine Primera A leads, but Europe beats Argentine ascenso", () => {
   for (const home of [false, true]) {
     for (const status of ["1H", "HT", "2H", "ET", "BT", "P", "LIVE"]) {
       const current = { ...miami, status };
-      assert.equal(selectSpotlight([moron, europe, argentina, current], home).id, moron.id, status);
-      assert.equal(selectSpotlight([current, argentina, europe, moron], home).id, moron.id, status);
+      assert.equal(selectSpotlight([moron, europe, argentina, current], home).id, europe.id, status);
+      assert.equal(selectSpotlight([current, argentina, europe, moron, primera], home).id, primera.id, status);
     }
   }
 });
@@ -53,10 +54,10 @@ test("Inter Miami without a current live score cannot displace another live fixt
 });
 
 test("the competition order also applies when Inter Miami is absent", () => {
-  assert.equal(selectSpotlight([europe, moron]).id, moron.id);
-  assert.equal(selectSpotlight([moron, europe, argentina]).id, moron.id);
+  assert.equal(selectSpotlight([europe, moron]).id, europe.id);
+  assert.equal(selectSpotlight([moron, europe, argentina]).id, europe.id);
   assert.equal(selectSpotlight([europe, argentina]).id, europe.id);
-  assert.equal(selectSpotlight([miami, argentina]).id, argentina.id);
+  assert.equal(selectSpotlight([miami, argentina]).id, miami.id);
   assert.equal(selectSpotlight([miami]).id, miami.id);
   assert.equal(selectSpotlight([]), undefined);
 });

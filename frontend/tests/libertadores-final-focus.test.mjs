@@ -30,12 +30,13 @@ const miami = fixture(1, "Inter Miami", "Columbus Crew", 253, "USA");
 const argentina = fixture(2, "Argentina", "Brazil", 5, "World");
 const boca = fixture(3, "Boca Juniors", "River Plate", 128, "Argentina");
 
-test("Libertadores final leads En foco in every live phase ahead of Miami and national teams", () => {
+test("Libertadores final leads ahead of Miami and national teams but not Primera A", () => {
   for (const home of [false, true]) {
     for (const status of ["1H", "HT", "2H", "ET", "BT", "P", "LIVE"]) {
       const current = { ...final, status };
       for (const matches of [[miami, argentina, boca, current], [current, boca, argentina, miami]]) {
-        assert.equal(selectSpotlight(matches, home).id, final.id, status);
+        assert.equal(selectSpotlight(matches, home).id, boca.id, status);
+        assert.equal(selectSpotlight(matches.filter(m => m.id !== boca.id), home).id, final.id, status);
       }
     }
   }
@@ -72,7 +73,8 @@ test("other rounds, completed finals and outdated live data restore normal prior
 test("Sudamericana finals retain the same live priority as Libertadores", () => {
   const sudamericana = { ...final, league_id: 11,
     league: { id: 11, name: "CONMEBOL Sudamericana", country: "World" } };
-  assert.equal(selectSpotlight([boca, miami, sudamericana]).id, final.id);
+  assert.equal(selectSpotlight([boca, miami, sudamericana]).id, boca.id);
+  assert.equal(selectSpotlight([miami, sudamericana]).id, final.id);
 });
 
 test("scheduled finals outside the preview window cannot displace live games", () => {
