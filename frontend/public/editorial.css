@@ -30,3 +30,8 @@ main thead th{background:#eef8ff}
 
 /* Full official 3D wordmark; the small favicon is unchanged. */
 .site-header .brand img.latente-full-logo{width:clamp(120px,19vw,170px);height:auto;max-height:56px;object-fit:contain}
+
+/* Original 3D hero art for the EN/PT sports guides (no league or club marks). */
+.guide-hero{display:block;width:100%;max-width:640px;height:auto;margin:6px auto 22px;border-radius:18px}
+main tbody th{width:34%;color:#18334a;font-weight:700}
+@media(max-width:600px){main table.guide-facts{display:table;white-space:normal}main table.guide-facts th{width:38%}}

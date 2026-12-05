@@ -1,0 +1,727 @@
+#!/usr/bin/env python3
+"""Build Latente's English (US leagues) and Portuguese (Brazil/Portugal) guides.
+
+The pages are static, crawlable HTML that reuse editorial.css, the 3D Latente
+wordmark and original hero art from scripts/build_guide_heroes.py. They contain
+no league or club marks and state that Latente is independent.
+
+Usage: python scripts/build_international_guides.py
+"""
+from __future__ import annotations
+
+import html
+import json
+from pathlib import Path
+from urllib.parse import quote
+
+PUBLIC = Path(__file__).resolve().parents[1] / "frontend/public"
+SITE = "https://latente.ar"
+
+UI = {
+    "en": {
+        "lang": "en", "locale": "en", "eyebrow": "US SPORTS GUIDE · LATENTE",
+        "live_h2": "Check live data on Latente",
+        "live_p": ("This guide explains how the competition works. Scores, schedules and "
+                   "standings are on Latente's data pages, which depend on our providers' updates."),
+        "facts_caption": "Season at a glance", "share": "Share this guide:",
+        "faq": "Frequently asked questions",
+        "back": "← All sports guides", "hub": "/en/guides.html",
+        "method": "How we source data", "method_href": "/en/metodologia.html",
+        "footer": ('<footer><a href="/">Match results</a><a href="/en/guides.html">Sports guides</a>'
+                   '<a href="/en/sobre-latente.html">About Latente</a><a href="/en/metodologia.html">'
+                   'Sources and methodology</a><a href="/en/publicidad.html">Advertising</a>'
+                   '<a href="/en/privacidad.html">Privacy</a><p>© 2026 Latente. Independent sports '
+                   'website.</p></footer>'),
+        "share_text": "{name} guide on Latente",
+    },
+    "pt-BR": {
+        "lang": "pt-BR", "locale": "pt-BR", "eyebrow": "GUIA DE COMPETIÇÕES · LATENTE",
+        "live_h2": "Consulte os dados no Latente",
+        "live_p": ("Este guia explica como funciona a competição. Resultados, tabela e "
+                   "artilharia ficam nas páginas de dados do Latente, que dependem das "
+                   "atualizações dos nossos fornecedores."),
+        "facts_caption": "Resumo da temporada", "share": "Compartilhe este guia:",
+        "faq": "Perguntas frequentes",
+        "back": "← Todos os guias", "hub": "/pt/guias.html",
+        "method": "Como obtemos os dados", "method_href": "/pt/metodologia.html",
+        "footer": ('<footer><a href="/">Jogos e resultados</a><a href="/pt/guias.html">Guias '
+                   'esportivos</a><a href="/pt/sobre-latente.html">Sobre o Latente</a>'
+                   '<a href="/pt/metodologia.html">Fontes e metodologia</a><a href="/pt/publicidad.html">'
+                   'Publicidade</a><a href="/pt/privacidad.html">Privacidade</a><p>© 2026 Latente. '
+                   'Site esportivo independente.</p></footer>'),
+        "share_text": "Guia de {name} no Latente",
+    },
+    "pt-PT": {
+        "lang": "pt-PT", "locale": "pt-PT", "eyebrow": "GUIA DE COMPETIÇÕES · LATENTE",
+        "live_h2": "Consulte os dados no Latente",
+        "live_p": ("Este guia explica como funciona a competição. Resultados, classificação e "
+                   "melhores marcadores estão nas páginas de dados do Latente, que dependem das "
+                   "atualizações dos nossos fornecedores."),
+        "facts_caption": "A época em resumo", "share": "Partilhe este guia:",
+        "faq": "Perguntas frequentes",
+        "back": "← Todos os guias", "hub": "/pt/guias.html",
+        "method": "Como obtemos os dados", "method_href": "/pt/metodologia.html",
+        "footer": ('<footer><a href="/">Jogos e resultados</a><a href="/pt/guias.html">Guias '
+                   'esportivos</a><a href="/pt/sobre-latente.html">Sobre o Latente</a>'
+                   '<a href="/pt/metodologia.html">Fontes e metodologia</a><a href="/pt/publicidad.html">'
+                   'Publicidade</a><a href="/pt/privacidad.html">Privacidade</a><p>© 2026 Latente. '
+                   'Site desportivo independente.</p></footer>'),
+        "share_text": "Guia da {name} no Latente",
+    },
+}
+
+GUIDES = [
+    # ------------------------------------------------------------------ EN
+    {
+        "path": "en/nba.html", "ui": "en", "name": "NBA", "hero": "basketball-3d.svg",
+        "hero_alt": "Original 3D basketball illustration in Latente's blue style",
+        "title": "NBA standings, schedule and scores explained | Latente",
+        "description": ("Independent NBA guide: how the 82-game season, conferences, play-in and "
+                        "playoffs work, and how to read the standings. Follow scores on Latente."),
+        "h1": "NBA: how to follow the season, standings and playoffs",
+        "intro": ("The NBA regular season runs from October to April and is followed by the play-in "
+                  "tournament and the playoffs, which end with the Finals in June. Thirty teams play "
+                  "82 games each, so the standings change almost every night. This guide explains "
+                  "how to read them; live scores and schedules are on Latente's NBA page."),
+        "actions": [("NBA scores and schedule ↗", "/#/sport/nba")],
+        "facts": [("Teams", "30: 15 in the Eastern Conference and 15 in the Western Conference"),
+                  ("Regular season", "82 games per team, from October to April"),
+                  ("Postseason", "Play-in for seeds 7 to 10, then a 16-team playoff with best-of-seven series"),
+                  ("Standings", "Win–loss record, winning percentage and games behind")],
+        "sections": [
+            ("How the season is organized",
+             ["Each conference is split into three divisions of five teams, but playoff seeding is "
+              "decided by the conference standings, not by division titles. Every team faces every "
+              "other team at least twice, home and away, and plays its own division and conference "
+              "more often.",
+              "Early in the season the NBA Cup adds group-stage games in November and a knockout "
+              "round in December. Every Cup game except the championship game also counts in the "
+              "regular-season record, so those nights matter for the standings too."]),
+            ("Reading the standings",
+             ["Teams are ranked by winning percentage: wins divided by games played. Because teams "
+              "do not always have the same number of games, the games-behind column (GB) is the "
+              "quickest way to compare them: add the difference in wins to the difference in "
+              "losses with the leader and divide by two.",
+              "The last-ten and streak columns show current form. When two teams finish level, the "
+              "first tiebreaker is usually their head-to-head record during the season."]),
+            ("Play-in and playoffs",
+             ["The top six teams in each conference go straight to the playoffs. Teams seeded seventh "
+              "to tenth enter the play-in: the winner of 7 vs. 8 takes the seventh seed, the loser "
+              "meets the winner of 9 vs. 10 for the eighth seed.",
+              "The playoffs have four rounds, all best-of-seven: first round, conference semifinals, "
+              "conference finals and the NBA Finals. The team with the better regular-season record "
+              "has home-court advantage in each series."]),
+            ("Coverage on Latente",
+             ["Latente shows scores, schedules, standings and box scores when our providers confirm "
+              "them. A game can appear as delayed while a source refreshes; that is not a final "
+              "result. Times are shown in your selected time zone."]),
+        ],
+        "faq": [
+            ("Is Latente an official NBA website?",
+             "No. Latente is an independent sports-data site and is not affiliated with the NBA or "
+             "its teams. League and team names belong to their respective owners."),
+            ("Why can a team with more wins be lower in the table?",
+             "Rankings use winning percentage. A 20–10 team (.667) sits below a 19–8 team (.704) "
+             "even though it has one more win, because it has also lost more games."),
+        ],
+    },
+    {
+        "path": "en/wnba.html", "ui": "en", "name": "WNBA", "hero": "basketball-3d.svg",
+        "hero_alt": "Original 3D basketball illustration in Latente's blue style",
+        "title": "WNBA standings, schedule and playoffs explained | Latente",
+        "description": ("Independent WNBA guide: 15 teams, the 44-game season, the Commissioner's Cup "
+                        "and the playoff format explained. Follow scores on Latente."),
+        "h1": "WNBA: how the season, standings and playoffs work",
+        "intro": ("The WNBA plays a summer season, from May to September, with the playoffs and the "
+                  "Finals in the fall. The 2026 season, the league's 30th, grew to 15 teams with the "
+                  "arrival of the Toronto Tempo and the Portland Fire, the league's first Canadian "
+                  "franchise and a returning market. This guide explains the format and the table."),
+        "actions": [("WNBA scores and schedule ↗", "/#/sport/wnba")],
+        "facts": [("Teams", "15 in 2026: 7 in the Eastern Conference and 8 in the Western Conference"),
+                  ("Regular season", "44 games per team in 2026, 22 at home and 22 on the road"),
+                  ("In-season cup", "Commissioner's Cup games in June; all but the final count in the standings"),
+                  ("Postseason", "The eight best records qualify, regardless of conference")],
+        "sections": [
+            ("How the season is organized",
+             ["In 2026 the regular season ran from May 8 to September 24, with a break in September "
+              "for the FIBA Women's Basketball World Cup. Teams meet conference rivals more often, "
+              "and every team visits and hosts most of the league during the year.",
+              "In June, a 17-day window is reserved for Commissioner's Cup games. The conference "
+              "teams with the best Cup records meet in a title game; every other Cup game also counts "
+              "in the regular-season record."]),
+            ("Reading the standings",
+             ["As in the NBA, teams are ranked by winning percentage, and the games-behind column "
+              "compares teams that have played a different number of games. With only 44 games, a "
+              "two-game losing streak can move a team several places, so check the remaining "
+              "schedule as well as the current position."]),
+            ("Playoffs",
+             ["Playoff seeding uses the overall table rather than conference standings: the eight "
+              "teams with the best records qualify and are seeded one to eight. In recent seasons "
+              "the first round has been best-of-three, the semifinals best-of-five and the WNBA "
+              "Finals best-of-seven."]),
+            ("Coverage on Latente",
+             ["Latente lists scores, schedules and standings when our providers publish them. "
+              "Off-season dates and future formats depend on the league's collective bargaining "
+              "agreement, so we only show schedules once they are confirmed."]),
+        ],
+        "faq": [
+            ("Is Latente affiliated with the WNBA?",
+             "No. Latente is an independent sports-data site. League and team names belong to "
+             "their respective owners."),
+            ("Do conference standings decide the playoffs?",
+             "No. The WNBA seeds its playoffs by overall record, so two teams from the same "
+             "conference can meet in any round."),
+        ],
+    },
+    {
+        "path": "en/nfl.html", "ui": "en", "name": "NFL", "hero": "american-football-3d.svg",
+        "hero_alt": "Original 3D American football illustration in Latente's blue style",
+        "title": "NFL standings, schedule and playoff picture explained | Latente",
+        "description": ("Independent NFL guide: 32 teams, the 17-game, 18-week season, divisions, "
+                        "wild cards and the road to the Super Bowl. Follow scores on Latente."),
+        "h1": "NFL: how the season, standings and playoffs work",
+        "intro": ("The 2026 NFL regular season started on September 9 and finishes with Week 18 on "
+                  "January 9 and 10, 2027. Each of the 32 teams plays 17 games in 18 weeks, so every "
+                  "result weighs heavily. Super Bowl LXI is scheduled for February 14, 2027, at SoFi "
+                  "Stadium in Inglewood, California."),
+        "actions": [("NFL scores and schedule ↗", "/#/sport/nfl")],
+        "facts": [("Teams", "32: 16 in the AFC and 16 in the NFC, in four divisions of four"),
+                  ("Regular season", "17 games per team over 18 weeks, with one bye week"),
+                  ("Postseason", "14 teams, seven per conference, single elimination"),
+                  ("Standings", "Win–loss–tie record; a tie counts as half a win in the percentage")],
+        "sections": [
+            ("How the schedule is built",
+             ["Each conference has East, North, South and West divisions. Teams play their three "
+              "division rivals twice, and the rest of the schedule follows a rotating formula, so "
+              "every team meets every division of the other conference once every four years.",
+              "The league also stages regular-season games abroad. In 2026 the international slate "
+              "included games in Brazil, Australia, France, Germany, Mexico, Spain and the United "
+              "Kingdom."]),
+            ("Reading the standings",
+             ["Teams are ranked by winning percentage, where a tie counts as half a win and half a "
+              "loss. Division and conference records matter because they are among the first "
+              "tiebreakers; between division rivals, head-to-head results come first."]),
+            ("Playoff format",
+             ["In each conference the four division winners take seeds one to four, and the three "
+              "best remaining teams enter as wild cards, seeds five to seven. Only the top seed "
+              "skips the Wild Card round.",
+              "Every playoff game is single elimination: Wild Card round, Divisional round, "
+              "Conference Championships and the Super Bowl between the AFC and NFC champions."]),
+            ("Coverage on Latente",
+             ["Latente shows scores, schedules and standings when our providers confirm them. "
+              "Kick-off times for Week 18 are set late in the season, so we update them only once "
+              "they are announced."]),
+        ],
+        "faq": [
+            ("Is Latente an official NFL website?",
+             "No. Latente is an independent sports-data site and is not affiliated with the NFL or "
+             "its teams. League and team names belong to their respective owners."),
+            ("Can a division winner have a worse record than a wild card?",
+             "Yes. Division winners always receive seeds one to four, even if a wild-card team in "
+             "the same conference finishes with more wins."),
+        ],
+    },
+    {
+        "path": "en/nhl.html", "ui": "en", "name": "NHL", "hero": "hockey-3d.svg",
+        "hero_alt": "Original 3D ice hockey stick and puck illustration in Latente's blue style",
+        "title": "NHL standings, points system and playoffs explained | Latente",
+        "description": ("Independent NHL guide: the new 84-game season, how standings points work, "
+                        "wild cards and the Stanley Cup playoffs. Follow scores on Latente."),
+        "h1": "NHL: how points, standings and the playoffs work",
+        "intro": ("The 2026-27 NHL season is the first with an 84-game schedule, two more games per "
+                  "team than the 82-game format used since 1995-96. The regular season started in "
+                  "late September, the preseason was shortened to four games, and the Stanley Cup is "
+                  "expected to be awarded by mid-June."),
+        "actions": [("NHL scores and schedule ↗", "/#/sport/nhl")],
+        "facts": [("Teams", "32: Eastern Conference (Atlantic, Metropolitan) and Western Conference (Central, Pacific)"),
+                  ("Regular season", "84 games per team from 2026-27"),
+                  ("Points", "2 for a win, 1 for a loss in overtime or a shootout, 0 for a regulation loss"),
+                  ("Postseason", "16 teams, four best-of-seven rounds")],
+        "sections": [
+            ("How points work",
+             ["Hockey standings are ranked by points rather than winning percentage. A regular-season "
+              "game tied after 60 minutes goes to five minutes of three-on-three overtime and then a "
+              "shootout; the losing team still earns one point.",
+              "Because teams play on different nights, points percentage is the fairest early-season "
+              "comparison. The first tiebreaker is regulation wins (RW), which reward teams that win "
+              "without needing overtime."]),
+            ("Divisions and wild cards",
+             ["The top three teams in each of the four divisions qualify for the playoffs. The two "
+              "best remaining teams in each conference take the wild-card spots, whatever their "
+              "division, so a strong division can send five teams to the postseason."]),
+            ("The Stanley Cup playoffs",
+             ["Sixteen teams play four rounds, each best-of-seven: the first round, the second round, "
+              "the conference finals and the Stanley Cup Final. In the playoffs there are no "
+              "shootouts: overtime periods of 20 minutes at five-on-five continue until a goal is "
+              "scored."]),
+            ("Coverage on Latente",
+             ["Latente shows scores, schedules and standings when our providers confirm them. A late "
+              "goal or a shootout can take a few minutes to appear; a delayed status is not a "
+              "final result."]),
+        ],
+        "faq": [
+            ("Is Latente an official NHL website?",
+             "No. Latente is an independent sports-data site and is not affiliated with the NHL or "
+             "its clubs. League and team names belong to their respective owners."),
+            ("Why do some teams have more points but a lower position?",
+             "Early in the season some teams have played more games. Points percentage and games in "
+             "hand show who is really ahead."),
+        ],
+    },
+    {
+        "path": "en/mlb.html", "ui": "en", "name": "MLB", "hero": "baseball-3d.svg",
+        "hero_alt": "Original 3D baseball illustration in Latente's blue style",
+        "title": "MLB standings, schedule and postseason explained | Latente",
+        "description": ("Independent MLB guide: 30 teams, the 162-game season, games behind, wild cards "
+                        "and the 12-team postseason. Follow scores on Latente."),
+        "h1": "MLB: how to read the standings and the postseason",
+        "intro": ("Major League Baseball has the longest regular season in North American sport: 162 "
+                  "games per team from late March to late September, followed by a 12-team "
+                  "postseason in October. Over the winter, teams prepare for spring training, which "
+                  "begins in February."),
+        "actions": [("MLB scores and schedule ↗", "/#/sport/mlb")],
+        "facts": [("Teams", "30: 15 in the American League and 15 in the National League"),
+                  ("Divisions", "East, Central and West in each league, five teams each"),
+                  ("Regular season", "162 games per team"),
+                  ("Postseason", "12 teams: three division winners and three wild cards per league")],
+        "sections": [
+            ("Reading the standings",
+             ["Teams are ranked by winning percentage within each division. The games-behind column "
+              "(GB) shows how far a team trails the leader; wild-card standings use the same idea "
+              "for the teams chasing the last postseason places.",
+              "Late in the season fans follow the magic number: the combination of wins by the "
+              "leader and losses by the closest rival needed to clinch a place."]),
+            ("Postseason format",
+             ["In each league the two best division winners get a bye. The third division winner and "
+              "the three wild cards meet in the best-of-three Wild Card Series.",
+              "The winners advance to the best-of-five Division Series, then the best-of-seven League "
+              "Championship Series. The American League and National League champions meet in the "
+              "best-of-seven World Series."]),
+            ("Tiebreakers",
+             ["Ties for a postseason place are no longer decided by an extra game. Head-to-head "
+              "record comes first, followed by other criteria such as intradivision record."]),
+            ("Coverage on Latente",
+             ["Latente shows scores, schedules and standings when our providers confirm them. "
+              "Doubleheaders and weather delays can change start times, so check the game status "
+              "before assuming a result is final."]),
+        ],
+        "faq": [
+            ("Is Latente an official MLB website?",
+             "No. Latente is an independent sports-data site and is not affiliated with MLB or its "
+             "clubs. League and team names belong to their respective owners."),
+            ("When does the next season start?",
+             "Spring training starts in February and Opening Day is usually in late March. We list "
+             "games once the schedule is available from our providers."),
+        ],
+    },
+    {
+        "path": "en/mls.html", "ui": "en", "name": "MLS", "hero": "soccer-3d.svg",
+        "hero_alt": "Original 3D soccer ball illustration in Latente's blue style",
+        "title": "MLS table, playoffs and 2027 calendar change explained | Latente",
+        "description": ("Independent MLS guide: 30 clubs, the 34-match season, the 18-team MLS Cup "
+                        "Playoffs and the 2027 sprint season. Follow scores on Latente."),
+        "h1": "MLS: how the table, the playoffs and the new calendar work",
+        "intro": ("Major League Soccer has 30 clubs, 15 in each conference. In 2026 every club played "
+                  "34 regular-season matches from February 21 to Decision Day on November 7, and the "
+                  "season ends with MLS Cup on December 18. In 2027 the league moves toward a "
+                  "calendar aligned with the major international leagues."),
+        "actions": [("MLS results and fixtures ↗", "/#/league/253"),
+                    ("MLS table ↗", "/#/table/253"), ("Top scorers ↗", "/#/scorers/253")],
+        "facts": [("Clubs", "30: 15 in the Eastern Conference and 15 in the Western Conference"),
+                  ("Regular season", "34 matches: conference rivals twice plus six cross-conference opponents"),
+                  ("Points", "3 for a win, 1 for a draw, 0 for a loss"),
+                  ("Postseason", "18 clubs, the top nine in each conference")],
+        "sections": [
+            ("Reading the table",
+             ["Each conference has its own table, ranked by points. Because clubs only face six "
+              "opponents from the other conference, compare points per match when the number of "
+              "games played differs. The club with the best overall record wins the Supporters' "
+              "Shield, a trophy separate from MLS Cup."]),
+            ("MLS Cup Playoffs",
+             ["Seeds one to seven in each conference go straight to Round One, while seeds eight and "
+              "nine meet in a single Wild Card match; if it is level after 90 minutes, it goes "
+              "straight to penalties.",
+              "Round One is a best-of-three series. After that come the conference semifinals, the "
+              "conference finals and MLS Cup, all single matches."]),
+            ("The 2027 calendar change",
+             ["MLS will play a short sprint season from February to May 2027, with 14 matches per club "
+              "against conference opponents only. The 2027-28 season then starts in July 2027, "
+              "bringing MLS closer to the calendar of the main European leagues."]),
+            ("Messi, Inter Miami and coverage on Latente",
+             ["Latente follows the league with special attention to Argentine players. Our Spanish "
+              "analysis of Messi and Inter Miami links to the same match data. Scores and incidents "
+              "appear when our providers confirm them."]),
+        ],
+        "faq": [
+            ("Is Latente an official MLS website?",
+             "No. Latente is an independent sports-data site and is not affiliated with MLS or its "
+             "clubs. League and club names belong to their respective owners."),
+            ("Is the Supporters' Shield the same as MLS Cup?",
+             "No. The Supporters' Shield goes to the best regular-season record; MLS Cup is the "
+             "playoff final."),
+        ],
+        "extra_links": [("Messi and Inter Miami (in Spanish)", "/analisis/messi-inter-miami-mls.html")],
+    },
+    # ------------------------------------------------------------------ PT (Brasil)
+    {
+        "path": "pt/brasileirao-serie-a.html", "ui": "pt-BR", "name": "Série A",
+        "hero": "soccer-3d.svg", "hero_alt": "Ilustração 3D original de uma bola de futebol no estilo azul do Latente",
+        "title": "Brasileirão Série A: tabela, rodadas e rebaixamento | Latente",
+        "description": ("Guia independente da Série A do Brasileirão: 20 clubes, 38 rodadas, critérios "
+                        "de desempate, vagas continentais e rebaixamento. Resultados no Latente."),
+        "h1": "Brasileirão Série A: como acompanhar a tabela",
+        "intro": ("A Série A reúne os 20 principais clubes do país em pontos corridos: todos jogam "
+                  "contra todos em turno e returno, em 38 rodadas. Com o novo calendário da CBF, a "
+                  "edição de 2026 começou já em janeiro. Este guia explica como ler a tabela e o que "
+                  "está em jogo em cada faixa da classificação."),
+        "actions": [("Resultados e calendário ↗", "/#/league/71"), ("Tabela de classificação ↗", "/#/table/71"),
+                    ("Artilharia ↗", "/#/scorers/71")],
+        "facts": [("Clubes", "20"), ("Formato", "Pontos corridos, turno e returno, 38 rodadas"),
+                  ("Pontuação", "3 por vitória, 1 por empate, 0 por derrota"),
+                  ("Rebaixamento", "Os 4 últimos caem para a Série B")],
+        "sections": [
+            ("Critérios de desempate",
+             ["Quando dois ou mais clubes terminam com os mesmos pontos, a tabela usa, em ordem: "
+              "número de vitórias, saldo de gols, gols marcados, confronto direto, menor número de "
+              "cartões vermelhos, menor número de cartões amarelos e, por último, sorteio."]),
+            ("Libertadores, Sul-Americana e rebaixamento",
+             ["As primeiras posições garantem vaga na Libertadores do ano seguinte e as seguintes, na "
+              "Sul-Americana. O número exato de vagas pode mudar conforme os campeões da Copa do "
+              "Brasil e das competições continentais, por isso a zona de classificação muda ao longo "
+              "da temporada.",
+              "Do 17.º ao 20.º lugar, os quatro últimos são rebaixados para a Série B."]),
+            ("Como ler a tabela durante a rodada",
+             ["Com rodadas espalhadas entre a semana e o fim de semana, é comum que alguns clubes "
+              "tenham jogos a menos. Compare pontos, jogos disputados e aproveitamento antes de "
+              "concluir quem está à frente."]),
+            ("Cobertura no Latente",
+             ["O Latente mostra resultados, tabela e artilharia quando os fornecedores confirmam os "
+              "dados. Se uma fonte demora, o placar pode aparecer como atrasado; isso não representa "
+              "um resultado definitivo."]),
+        ],
+        "faq": [
+            ("O Latente é um site oficial do Brasileirão?",
+             "Não. O Latente é um site independente de dados esportivos, sem vínculo com a CBF ou com "
+             "os clubes. Nomes de competições e clubes pertencem aos seus titulares."),
+            ("Por que a zona de Libertadores muda durante o ano?",
+             "Porque algumas vagas dependem de quem vence a Copa do Brasil e as competições "
+             "continentais. Se um campeão já estiver classificado pela tabela, a vaga passa para o "
+             "colocado seguinte."),
+        ],
+    },
+    {
+        "path": "pt/brasileirao-serie-b.html", "ui": "pt-BR", "name": "Série B",
+        "hero": "soccer-3d.svg", "hero_alt": "Ilustração 3D original de uma bola de futebol no estilo azul do Latente",
+        "title": "Brasileirão Série B: tabela, acesso e rebaixamento | Latente",
+        "description": ("Guia independente da Série B do Brasileirão: 20 clubes, 38 rodadas, quatro "
+                        "vagas de acesso à Série A e quatro rebaixados. Resultados no Latente."),
+        "h1": "Brasileirão Série B: como funciona a briga pelo acesso",
+        "intro": ("A Série B é a segunda divisão nacional e uma das competições mais equilibradas do "
+                  "país. São 20 clubes em pontos corridos, com turno e returno em 38 rodadas. Os "
+                  "quatro primeiros sobem para a Série A, e os quatro últimos caem para a Série C."),
+        "actions": [("Resultados e calendário ↗", "/#/league/72"), ("Tabela de classificação ↗", "/#/table/72"),
+                    ("Artilharia ↗", "/#/scorers/72")],
+        "facts": [("Clubes", "20"), ("Formato", "Pontos corridos, turno e returno, 38 rodadas"),
+                  ("Acesso", "Os 4 primeiros sobem para a Série A"),
+                  ("Rebaixamento", "Os 4 últimos caem para a Série C")],
+        "sections": [
+            ("Por que a tabela é tão apertada",
+             ["Na Série B, poucos pontos costumam separar o G-4 do meio da tabela, e uma sequência de "
+              "três ou quatro rodadas muda completamente a disputa. Por isso vale olhar o "
+              "aproveitamento recente e o calendário restante, e não só a posição atual."]),
+            ("Critérios de desempate",
+             ["Em caso de empate em pontos, a classificação considera o número de vitórias, o saldo "
+              "de gols, os gols marcados, o confronto direto e a disciplina (cartões vermelhos e "
+              "amarelos), antes de um eventual sorteio."]),
+            ("Clubes que sobem e que caem",
+             ["Os clubes rebaixados da Série A entram na Série B do ano seguinte, assim como os quatro "
+              "que sobem da Série C. Assim, oito dos 20 participantes mudam de uma temporada "
+              "para a outra."]),
+            ("Cobertura no Latente",
+             ["O Latente mostra resultados, tabela e artilharia quando os fornecedores confirmam os "
+              "dados. Placar atrasado não significa resultado definitivo; confira o status de cada "
+              "jogo."]),
+        ],
+        "faq": [
+            ("O Latente é um site oficial da Série B?",
+             "Não. O Latente é um site independente de dados esportivos, sem vínculo com a CBF ou com "
+             "os clubes."),
+            ("O que é o G-4?",
+             "É a zona dos quatro primeiros colocados, que garantem o acesso à Série A."),
+        ],
+    },
+    {
+        "path": "pt/brasileirao-serie-c.html", "ui": "pt-BR", "name": "Série C",
+        "hero": "soccer-3d.svg", "hero_alt": "Ilustração 3D original de uma bola de futebol no estilo azul do Latente",
+        "title": "Brasileirão Série C: formato, acesso e mudanças para 2027 | Latente",
+        "description": ("Guia independente da Série C: primeira fase em turno único, quadrangulares de "
+                        "acesso, rebaixamento e a ampliação para 24 clubes em 2027."),
+        "h1": "Brasileirão Série C: fases, acesso e o novo formato",
+        "intro": ("A Série C é a terceira divisão nacional e passa por uma mudança importante. A "
+                  "edição de 2026, disputada entre abril e outubro, foi a última com 20 clubes: em "
+                  "2027 serão 24 participantes e, a partir de 2028, 28. O Maringá foi o campeão de "
+                  "2026."),
+        "actions": [("Resultados e calendário ↗", "/#/league/75"), ("Tabela de classificação ↗", "/#/table/75"),
+                    ("Artilharia ↗", "/#/scorers/75")],
+        "facts": [("Clubes", "20 em 2026; 24 em 2027; 28 a partir de 2028"),
+                  ("1ª fase (2026)", "Turno único, 19 rodadas"),
+                  ("Acesso", "4 clubes sobem para a Série B"),
+                  ("Rebaixamento (2026)", "Os 2 últimos da 1ª fase caem para a Série D")],
+        "sections": [
+            ("Como foi o formato de 2026",
+             ["Na primeira fase, os 20 clubes se enfrentaram uma vez, em 19 rodadas. Os oito melhores "
+              "avançaram para dois quadrangulares, com jogos de ida e volta dentro de cada grupo.",
+              "Os dois primeiros de cada quadrangular conquistaram o acesso à Série B, e os líderes "
+              "dos grupos decidiram o título. Em 2026 subiram Maringá, Ferroviária, Santa Cruz e "
+              "Inter de Limeira. O campeão também garante vaga na terceira fase da Copa do Brasil "
+              "do ano seguinte."]),
+            ("Por que só dois rebaixados",
+             ["Para ampliar a competição, a CBF reduziu o rebaixamento a dois clubes em 2026, enquanto "
+              "seis equipes subiram da Série D. Assim, a Série C de 2027 terá 24 clubes, mantendo a "
+              "lógica de primeira fase em pontos corridos e mata-mata de acesso."]),
+            ("O formato a partir de 2028",
+             ["Com 28 participantes, a Série C passará a ter dois grupos de 14 clubes, com jogos de "
+              "ida e volta, e seis rebaixados para a Série D. O Latente atualizará este guia quando "
+              "a CBF publicar o regulamento de cada edição."]),
+            ("Cobertura no Latente",
+             ["O Latente mostra resultados e tabela quando os fornecedores confirmam os dados. Em "
+              "divisões de acesso, a cobertura de estatísticas individuais pode ser mais limitada; "
+              "não completamos valores que não estejam confirmados."]),
+        ],
+        "faq": [
+            ("O Latente é um site oficial da Série C?",
+             "Não. O Latente é um site independente de dados esportivos, sem vínculo com a CBF ou com "
+             "os clubes."),
+            ("Quantos clubes sobem para a Série B?",
+             "Quatro: os dois primeiros de cada grupo da segunda fase."),
+        ],
+    },
+    # ------------------------------------------------------------------ PT (Portugal)
+    {
+        "path": "pt/liga-portugal.html", "ui": "pt-PT", "name": "Liga Portugal",
+        "hero": "soccer-3d.svg", "hero_alt": "Ilustração 3D original de uma bola de futebol no estilo azul do Latente",
+        "title": "Liga Portugal: classificação, jornadas e descidas | Latente",
+        "description": ("Guia independente da Primeira Liga portuguesa: 18 equipas, 34 jornadas, "
+                        "acesso às provas europeias, descidas e play-off de manutenção."),
+        "h1": "Liga Portugal: como acompanhar a classificação",
+        "intro": ("A Primeira Liga, conhecida como Liga Portugal, reúne 18 equipas que se defrontam a "
+                  "duas voltas, num total de 34 jornadas. A classificação final decide o campeão, os "
+                  "lugares nas competições europeias, as duas descidas diretas e a equipa que "
+                  "disputa o play-off de manutenção."),
+        "actions": [("Resultados e calendário ↗", "/#/league/94"), ("Classificação ↗", "/#/table/94"),
+                    ("Melhores marcadores ↗", "/#/scorers/94")],
+        "facts": [("Equipas", "18"), ("Formato", "Todos contra todos a duas voltas, 34 jornadas"),
+                  ("Pontuação", "3 por vitória, 1 por empate, 0 por derrota"),
+                  ("Descidas", "17.º e 18.º descem; o 16.º joga o play-off com o 3.º da Liga 2")],
+        "sections": [
+            ("Competições europeias",
+             ["O número de vagas europeias depende do ranking da UEFA de Portugal e de quem vence a "
+              "Taça de Portugal. Por isso, o lugar que dá acesso a cada prova pode mudar de uma época "
+              "para a outra; consulte sempre a época em curso."]),
+            ("Descidas e play-off de manutenção",
+             ["Os dois últimos classificados descem diretamente à Liga 2. O 16.º lugar disputa um "
+              "play-off a duas mãos com o terceiro classificado da Liga 2: o vencedor fica com o "
+              "lugar no escalão principal."]),
+            ("Desempate e leitura da classificação",
+             ["Em caso de igualdade pontual, o primeiro critério é o confronto direto entre as equipas "
+              "empatadas. Durante a época, compare também jogos disputados e diferença de golos, "
+              "porque jogos adiados podem alterar a leitura da tabela."]),
+            ("Cobertura no Latente",
+             ["O Latente mostra resultados, classificação e melhores marcadores quando os fornecedores "
+              "confirmam os dados. Um resultado em atraso não representa um resultado final."]),
+        ],
+        "faq": [
+            ("O Latente é um site oficial da Liga Portugal?",
+             "Não. O Latente é um site independente de dados desportivos, sem ligação à Liga "
+             "Portuguesa de Futebol Profissional nem aos clubes."),
+            ("Quantas equipas descem?",
+             "Duas descem diretamente; uma terceira pode descer se perder o play-off de manutenção."),
+        ],
+    },
+    {
+        "path": "pt/liga-portugal-2.html", "ui": "pt-PT", "name": "Liga Portugal 2",
+        "hero": "soccer-3d.svg", "hero_alt": "Ilustração 3D original de uma bola de futebol no estilo azul do Latente",
+        "title": "Liga Portugal 2: subida, descida e play-offs | Latente",
+        "description": ("Guia independente da Liga Portugal 2: 18 equipas, 34 jornadas, duas subidas "
+                        "diretas, play-off com a Liga Portugal, equipas B e descidas à Liga 3."),
+        "h1": "Liga Portugal 2: como funciona a luta pela subida",
+        "intro": ("A Liga Portugal 2 é o segundo escalão do futebol português. As 18 equipas jogam a "
+                  "duas voltas, em 34 jornadas, e a tabela decide quem sobe, quem vai aos play-offs e "
+                  "quem desce à Liga 3. O Marítimo foi o campeão da época 2025-26."),
+        "actions": [("Resultados e calendário ↗", "/#/league/95"), ("Classificação ↗", "/#/table/95"),
+                    ("Melhores marcadores ↗", "/#/scorers/95")],
+        "facts": [("Equipas", "18"), ("Formato", "Todos contra todos a duas voltas, 34 jornadas"),
+                  ("Subida", "1.º e 2.º sobem; o 3.º joga o play-off com o 16.º da Liga Portugal"),
+                  ("Descida", "Os 2 últimos descem; o 16.º joga o play-off com a Liga 3")],
+        "sections": [
+            ("Subida e play-offs",
+             ["Os dois primeiros sobem diretamente à Liga Portugal. O terceiro classificado disputa um "
+              "play-off a duas mãos com o 16.º do escalão principal.",
+              "Na parte de baixo, os dois últimos descem à Liga 3, e o 16.º joga um play-off com uma "
+              "equipa da Liga 3 para manter o lugar."]),
+            ("As equipas B",
+             ["As equipas B de clubes da Liga Portugal podem competir na Liga 2, mas não podem subir "
+              "ao escalão principal. Se uma equipa B terminar num lugar de subida, a vaga passa para "
+              "o clube seguinte elegível. As equipas B podem, no entanto, descer."]),
+            ("Uma época com Europa no segundo escalão",
+             ["Em 2026-27, o Torreense disputa a Liga 2 e, ao mesmo tempo, uma competição europeia, "
+              "depois de vencer a Taça de Portugal. É um exemplo de como a Taça pode abrir caminho "
+              "fora da classificação do campeonato."]),
+            ("Cobertura no Latente",
+             ["O Latente mostra resultados e classificação quando os fornecedores confirmam os dados. "
+              "Em escalões secundários, algumas estatísticas individuais podem não estar disponíveis."]),
+        ],
+        "faq": [
+            ("O Latente é um site oficial da Liga Portugal 2?",
+             "Não. O Latente é um site independente de dados desportivos, sem ligação à Liga "
+             "Portuguesa de Futebol Profissional nem aos clubes."),
+            ("Uma equipa B pode subir?",
+             "Não. As equipas B não podem subir à Liga Portugal; a vaga passa para o clube seguinte."),
+        ],
+    },
+]
+
+HUBS = [
+    {
+        "path": "en/guides.html", "ui": "en",
+        "title": "US sports guides: NBA, NFL, NHL, MLB, MLS and WNBA | Latente",
+        "description": ("Independent guides to the NBA, NFL, NHL, MLB, MLS and WNBA: formats, "
+                        "standings and playoffs explained, with links to live data on Latente."),
+        "h1": "US sports guides",
+        "intro": ("Original guides that explain how the main North American leagues work: the "
+                  "regular season, how to read the standings and how the playoffs are decided. Each "
+                  "guide links to the scores and schedules available on Latente."),
+        "list_h2": "Leagues",
+        "items": ["en/nba.html", "en/nfl.html", "en/nhl.html", "en/mlb.html", "en/mls.html", "en/wnba.html"],
+        "more_h2": "More from Latente",
+        "more": [("Football guides (in Spanish)", "/guias-de-futbol.html"),
+                 ("Guias em português", "/pt/guias.html"),
+                 ("Sources and methodology", "/en/metodologia.html"),
+                 ("About Latente", "/en/sobre-latente.html")],
+        "note": ("Latente is an independent sports-data website and is not affiliated with any "
+                 "league or team. League and team names belong to their respective owners."),
+    },
+    {
+        "path": "pt/guias.html", "ui": "pt-BR",
+        "title": "Guias de futebol do Brasil e de Portugal | Latente",
+        "description": ("Guias independentes do Brasileirão Séries A, B e C, da Liga Portugal e da "
+                        "Liga Portugal 2: formatos, tabela, acesso e rebaixamento."),
+        "h1": "Guias de futebol: Brasil e Portugal",
+        "intro": ("Guias originais que explicam o formato de cada competição, como ler a tabela e "
+                  "como funcionam o acesso e o rebaixamento. Cada guia leva aos resultados e "
+                  "classificações disponíveis no Latente."),
+        "list_h2": "Competições",
+        "items": ["pt/brasileirao-serie-a.html", "pt/brasileirao-serie-b.html",
+                  "pt/brasileirao-serie-c.html", "pt/liga-portugal.html", "pt/liga-portugal-2.html"],
+        "more_h2": "Mais no Latente",
+        "more": [("Guias de futebol em espanhol", "/guias-de-futbol.html"),
+                 ("US sports guides (in English)", "/en/guides.html"),
+                 ("Fontes e metodologia", "/pt/metodologia.html"),
+                 ("Sobre o Latente", "/pt/sobre-latente.html")],
+        "note": ("O Latente é um site independente de dados esportivos, sem vínculo com federações, "
+                 "ligas ou clubes. Os nomes pertencem aos seus titulares."),
+    },
+]
+
+
+def esc(text: str) -> str:
+    return html.escape(text, quote=True)
+
+
+def lang_nav(ui_key: str) -> str:
+    current = "en" if ui_key == "en" else "pt"
+    links = [("es", "/guias-de-futbol.html", "ES"), ("en", "/en/guides.html", "EN"),
+             ("pt-BR", "/pt/guias.html", "PT")]
+    parts = []
+    for lang, href, label in links:
+        aria = ' aria-current="page"' if lang.startswith(current) else ""
+        parts.append(f'<a class="editorial-language" href="{href}" lang="{lang}"{aria}>{label}</a>')
+    return ('<nav class="editorial-languages" aria-label="Idioma / Language">'
+            + "".join(parts) + "</nav>")
+
+
+def head(page: dict, ui: dict, kind: str) -> str:
+    url = f"{SITE}/{page['path']}"
+    ld = {"@context": "https://schema.org", "@type": kind, "name": page["title"].split(" | ")[0],
+          "description": page["description"], "inLanguage": ui["locale"], "url": url,
+          "isPartOf": {"@type": "WebSite", "name": "Latente", "url": f"{SITE}/"},
+          "publisher": {"@type": "Organization", "name": "Latente", "url": f"{SITE}/"}}
+    return (
+        f'<!doctype html><html lang="{ui["lang"]}"><head><meta charset="utf-8"/>'
+        '<meta name="viewport" content="width=device-width,initial-scale=1"/>'
+        '<meta name="theme-color" content="#eef8ff"/><link rel="stylesheet" href="/editorial.css"/>'
+        '<link rel="icon" href="/latente-mark.png?v=3"/>'
+        f'<title>{esc(page["title"])}</title><meta name="description" content="{esc(page["description"])}"/>'
+        '<meta name="robots" content="index,follow,max-image-preview:large"/>'
+        f'<link rel="canonical" href="{url}"/><link rel="alternate" hreflang="{ui["locale"]}" href="{url}"/>'
+        f'<meta property="og:title" content="{esc(page["title"])}"/><meta property="og:url" content="{url}"/>'
+        f'<meta property="og:type" content="article"/><meta property="og:description" content="{esc(page["description"])}"/>'
+        f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+        '<script src="/editorial-language.js" defer></script></head><body>'
+        '<header class="site-header"><a class="brand" href="/"><img class="latente-full-logo" '
+        'src="/latente-logo-3d.png" width="150" height="50" alt="Latente"/></a>'
+        f'{lang_nav(page["ui"])}</header>'
+    )
+
+
+def guide_page(page: dict) -> str:
+    ui = UI[page["ui"]]
+    url = f"{SITE}/{page['path']}"
+    out = [head(page, ui, "Article"), "<main>",
+           f'<span class="eyebrow">{esc(ui["eyebrow"])}</span><h1>{esc(page["h1"])}</h1>',
+           f'<img class="guide-hero" src="/images/guides/{page["hero"]}" width="640" height="300" '
+           f'alt="{esc(page["hero_alt"])}"/>',
+           f'<p>{esc(page["intro"])}</p>',
+           f'<h2>{esc(ui["live_h2"])}</h2><p>{esc(ui["live_p"])}</p><div class="guide-actions">'
+           + "".join(f'<a href="{href}">{esc(label)}</a>' for label, href in page["actions"])
+           + "</div>",
+           f'<table class="guide-facts"><caption>{esc(ui["facts_caption"])}</caption><tbody>'
+           + "".join(f'<tr><th scope="row">{esc(k)}</th><td>{esc(v)}</td></tr>' for k, v in page["facts"])
+           + "</tbody></table>"]
+    for h2, paragraphs in page["sections"]:
+        out.append(f"<section><h2>{esc(h2)}</h2>" + "".join(f"<p>{esc(p)}</p>" for p in paragraphs)
+                   + "</section>")
+    share_text = ui["share_text"].format(name=page["name"])
+    wa = quote(f"{share_text}: {url}", safe="")
+    tg_url, tg_text = quote(url, safe=""), quote(share_text, safe="")
+    out.append(f'<div class="guide-share" aria-label="{esc(ui["share"])}"><span>{esc(ui["share"])}</span>'
+               f'<a href="https://wa.me/?text={wa}" target="_blank" rel="nofollow noopener noreferrer">WhatsApp ↗</a>'
+               f'<a href="https://t.me/share/url?url={tg_url}&amp;text={tg_text}" target="_blank" '
+               f'rel="nofollow noopener noreferrer">Telegram ↗</a></div>')
+    out.append(f'<h2>{esc(ui["faq"])}</h2>'
+               + "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in page["faq"]))
+    links = [(ui["back"], ui["hub"])] + page.get("extra_links", []) + [(ui["method"], ui["method_href"])]
+    out.append("<p>" + " · ".join(f'<a href="{href}">{esc(label)}</a>' for label, href in links) + "</p>")
+    out.append("</main>" + ui["footer"] + "</body></html>\n")
+    return "".join(out)
+
+
+def hub_page(hub: dict, guides: dict) -> str:
+    ui = UI[hub["ui"]]
+    items = []
+    for path in hub["items"]:
+        g = guides[path]
+        items.append(f'<li><a href="/{path}">{esc(g["h1"])}</a><span>{esc(g["description"])}</span></li>')
+    return "".join([
+        head(hub, ui, "CollectionPage"), "<main>",
+        f'<span class="eyebrow">{esc(ui["eyebrow"])}</span><h1>{esc(hub["h1"])}</h1>',
+        f'<p>{esc(hub["intro"])}</p>',
+        f'<h2>{esc(hub["list_h2"])}</h2><ul class="guide-index">{"".join(items)}</ul>',
+        f'<h2>{esc(hub["more_h2"])}</h2><ul>'
+        + "".join(f'<li><a href="{href}">{esc(label)}</a></li>' for label, href in hub["more"]) + "</ul>",
+        f'<p>{esc(hub["note"])}</p>', "</main>", ui["footer"], "</body></html>\n",
+    ])
+
+
+def main() -> None:
+    by_path = {g["path"]: g for g in GUIDES}
+    for g in GUIDES:
+        (PUBLIC / g["path"]).write_text(guide_page(g), encoding="utf-8")
+        print("wrote", g["path"])
+    for hub in HUBS:
+        (PUBLIC / hub["path"]).write_text(hub_page(hub, by_path), encoding="utf-8")
+        print("wrote", hub["path"])
+
+
+if __name__ == "__main__":
+    main()
