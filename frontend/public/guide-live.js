@@ -8,13 +8,13 @@
   const LABELS = {
     en: {recent: "Latest results", upcoming: "Coming up", standings: "Standings", news: "Latest headlines",
          empty: "No data right now. Open the data page for the latest updates.", newsEmpty: "No recent headlines right now.",
-         pos: "#", team: "Team", played: "P", points: "Pts", final: "Final", more: "Full data on Latente ↗"},
+         pos: "#", team: "Team", played: "P", points: "Pts", final: "Final", live: "Live now", more: "Full data on Latente ↗"},
     "pt-BR": {recent: "Últimos resultados", upcoming: "Próximos jogos", standings: "Classificação", news: "Últimas notícias",
          empty: "Sem dados no momento. Abra a página de dados para ver as atualizações.", newsEmpty: "Sem notícias recentes no momento.",
-         pos: "#", team: "Clube", played: "J", points: "Pts", final: "Encerrado", more: "Dados completos no Latente ↗"},
+         pos: "#", team: "Clube", played: "J", points: "Pts", final: "Encerrado", live: "Ao vivo", more: "Dados completos no Latente ↗"},
     "pt-PT": {recent: "Últimos resultados", upcoming: "Próximos jogos", standings: "Classificação", news: "Últimas notícias",
          empty: "Sem dados de momento. Abra a página de dados para ver as atualizações.", newsEmpty: "Sem notícias recentes de momento.",
-         pos: "#", team: "Equipa", played: "J", points: "Pts", final: "Terminado", more: "Dados completos no Latente ↗"},
+         pos: "#", team: "Equipa", played: "J", points: "Pts", final: "Terminado", live: "Em direto", more: "Dados completos no Latente ↗"},
   };
   const CREST_HOSTS = new Set(["media.api-sports.io", "a.espncdn.com", "a1.espncdn.com", "a2.espncdn.com",
                                "cdn.espn.com", "cdn.nba.com"]);
@@ -87,10 +87,10 @@
         if (img) name.append(img);
         name.append(el("span", "", side[0] || "—"));
         line.append(name);
-        if (showScore && side[2] !== null && side[2] !== undefined) line.append(el("span", "live-score", side[2]));
+        if ((showScore || m.live) && side[2] !== null && side[2] !== undefined) line.append(el("span", "live-score", side[2]));
         item.append(line);
       }
-      item.append(el("div", "live-when", showScore ? `${t.final} · ${when(m.when, lang)}` : when(m.when, lang)));
+      item.append(el("div", "live-when", showScore ? `${t.final} · ${when(m.when, lang)}` : m.live ? t.live : when(m.when, lang)));
       list.append(item);
     }
     body(card).append(list);
@@ -147,12 +147,29 @@
     }
     const jobs = [];
     if (root.dataset.us) {
-      jobs.push(getJSON(`/api/us/${encodeURIComponent(root.dataset.us)}/upcoming`).then(json => {
-        const data = (json && json.data) || {};
-        const map = g => ({home: g.home, away: g.away, homeLogo: g.home_logo, awayLogo: g.away_logo,
-                           hs: g.home_score, as: g.away_score, when: g.date});
-        renderMatches(card("recent"), (data.recent || []).map(map), lang, t, true);
-        renderMatches(card("upcoming"), (data.games || []).map(map), lang, t, false);
+      const sport = encodeURIComponent(root.dataset.us);
+      const days = [-1, 0, 1].map(o => new Date(Date.now() + o * 86400000).toISOString().slice(0, 10));
+      const map = g => ({home: g.home, away: g.away, homeLogo: g.home_logo, awayLogo: g.away_logo,
+                         hs: g.home_score, as: g.away_score, when: g.date, live: g.state === "in"});
+      jobs.push(Promise.allSettled(days.map(d => getJSON(`/api/scoreboard/${sport}?day=${d}`))).then(async results => {
+        const games = new Map();
+        for (const r of results) {
+          const rows = r.status === "fulfilled" && r.value && r.value.data && Array.isArray(r.value.data.games) ? r.value.data.games : [];
+          for (const g of rows) if (g && g.id) games.set(String(g.id), g);
+        }
+        let list = [...games.values()];
+        if (!list.length) {
+          try {
+            const u = await getJSON(`/api/us/${sport}/upcoming`);
+            const data = (u && u.data) || {};
+            list = [...(data.recent || []), ...(data.games || [])];
+          } catch { list = []; }
+        }
+        const byDate = (a, b) => String(a.date || "").localeCompare(String(b.date || ""));
+        const recent = list.filter(g => g.completed).sort(byDate).reverse();
+        const next = list.filter(g => !g.completed && (g.state === "pre" || g.state === "in")).sort(byDate);
+        renderMatches(card("recent"), recent.map(map), lang, t, true);
+        renderMatches(card("upcoming"), next.map(map), lang, t, false);
       }).catch(() => { notice(card("recent"), t.empty); notice(card("upcoming"), t.empty); }));
     }
     if (root.dataset.league) {
