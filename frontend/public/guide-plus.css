@@ -43,7 +43,7 @@ main table.live-table th:first-child,main table.live-table td:first-child{width:
 .guide-cards strong{display:block;padding:12px 14px 4px;font-size:1rem}
 .guide-cards span{display:block;padding:0 14px 14px;color:#58748b;font-size:.82rem}
 .guide-cards a:hover{border-color:#8cd2f5;box-shadow:0 10px 24px rgba(8,121,184,.16)}
-@media(max-width:720px){.guide-banner{grid-template-columns:1fr}.guide-banner-art{order:-1}
+@media(max-width:720px){.guide-banner{grid-template-columns:1fr}.guide-visual{order:-1}
   .live-board{padding:12px}}
 main table.live-table th,main table.live-table td{overflow-wrap:normal;white-space:nowrap}
 main table.live-table{table-layout:fixed}
@@ -53,3 +53,13 @@ main table.live-table td.n span{vertical-align:middle}
 main table.live-table th:nth-child(2){width:auto}
 main table.live-table th:nth-child(n+3),main table.live-table td:nth-child(n+3){text-align:right;width:2.6em}
 .live-card[data-module="news"]{grid-column:1/-1}
+
+/* Competition logo tile over the stadium art (identification only). */
+.guide-visual{position:relative}
+.guide-visual>img:first-child{display:block}
+.guide-mark{position:absolute;left:14px;bottom:14px;width:88px;height:88px;box-sizing:border-box;padding:11px;
+  display:grid;place-items:center;background:#fff;border-radius:20px;
+  box-shadow:0 12px 28px rgba(2,10,22,.5),0 0 0 3px rgba(111,208,255,.45)}
+.guide-mark img,.guide-cards .guide-mark img{width:100%;height:100%;object-fit:contain;display:block}
+.guide-mark--card{left:10px;bottom:10px;width:58px;height:58px;padding:7px;border-radius:14px}
+@media(max-width:720px){.guide-mark{width:72px;height:72px;padding:9px;border-radius:16px}}

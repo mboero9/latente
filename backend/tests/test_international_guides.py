@@ -29,7 +29,7 @@ GUIDES = {
 }
 HUBS = {"en/guides.html": "en", "pt/guias.html": "pt-BR"}
 BANNED = ("apuesta", "aposta", "betting", "odds", "casino", "cassino", "betclic", "betano",
-          "bet365", "/logos/", "/images/clubs/", "media.api-sports.io")
+          "bet365", "/logos/", "/images/clubs/", "football/teams/")
 
 
 def sitemap_urls():
@@ -101,3 +101,25 @@ def test_live_script_is_safe_and_same_origin():
         assert path.startswith("/api/"), path
     assert '"media.api-sports.io"' in js and "CREST_HOSTS" in js
     assert 'rel = "nofollow noopener noreferrer"' in js
+
+
+LOGO_SRC = re.compile(
+    r'<div class="guide-mark(?: guide-mark--card)?"><img class="guide-league-logo" data-mark '
+    r'src="(https://media\.api-sports\.io/football/leagues/\d+\.png|'
+    r'https://commons\.wikimedia\.org/wiki/Special:FilePath/[A-Za-z0-9%._-]+)" alt="[^"]+"')
+
+
+def test_every_guide_and_hub_card_identifies_its_competition_logo():
+    for path in GUIDES:
+        html = (PUBLIC / path).read_text(encoding="utf-8")
+        assert len(LOGO_SRC.findall(html)) == 1, path
+        assert "not affiliated" in html or "não tem" in html, path
+    for hub, count in (("en/guides.html", 10), ("pt/guias.html", 5)):
+        html = (PUBLIC / hub).read_text(encoding="utf-8")
+        assert len(LOGO_SRC.findall(html)) == count, hub
+        assert "/guide-live.js" in html, hub
+
+
+def test_logo_tiles_are_dropped_when_an_image_fails():
+    js = (PUBLIC / "guide-live.js").read_text(encoding="utf-8")
+    assert 'img[data-mark]' in js and "naturalWidth === 0" in js

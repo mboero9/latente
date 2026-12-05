@@ -35,6 +35,8 @@ UI = {
         "share_text": "{name} guide on Latente",
         "board_h2": "Live on Latente", "board_fallback": "Scores and schedules from Latente's data providers appear here.",
         "board_note": "Live data and headlines come from Latente's data providers and publisher feeds; they can be delayed. Headlines link to the original publisher.",
+        "marks_note": "Competition logos and club crests are trademarks of their owners and appear only to identify them; Latente is not affiliated with them.",
+        "logo_alt": "{name} logo",
         "m": {"recent": "Latest results", "upcoming": "Coming up", "standings": "Standings", "news": "Latest headlines"},
     },
     "pt-BR": {
@@ -55,6 +57,8 @@ UI = {
         "share_text": "Guia de {name} no Latente",
         "board_h2": "Ao vivo no Latente", "board_fallback": "Os resultados e jogos dos nossos fornecedores aparecem aqui.",
         "board_note": "Os dados ao vivo e as manchetes vêm dos fornecedores do Latente e dos feeds dos veículos; podem ter atraso. As manchetes levam ao site original.",
+        "marks_note": "Os logotipos das competições e os escudos dos clubes são marcas de seus titulares e aparecem só para identificá-los; o Latente não tem vínculo com eles.",
+        "logo_alt": "Logotipo: {name}",
         "m": {"recent": "Últimos resultados", "upcoming": "Próximos jogos", "standings": "Classificação", "news": "Últimas notícias"},
     },
     "pt-PT": {
@@ -75,6 +79,8 @@ UI = {
         "share_text": "Guia da {name} no Latente",
         "board_h2": "Ao vivo no Latente", "board_fallback": "Os resultados e jogos dos nossos fornecedores aparecem aqui.",
         "board_note": "Os dados ao vivo e as manchetes vêm dos fornecedores do Latente e dos feeds dos meios; podem ter atraso. As manchetes levam ao site original.",
+        "marks_note": "Os logótipos das competições e os emblemas dos clubes são marcas dos respetivos titulares e surgem apenas para os identificar; o Latente não tem ligação a eles.",
+        "logo_alt": "Logótipo: {name}",
         "m": {"recent": "Últimos resultados", "upcoming": "Próximos jogos", "standings": "Classificação", "news": "Últimas notícias"},
     },
 }
@@ -856,7 +862,33 @@ def live_board(page: dict, ui: dict) -> str:
         f'<div class="live-card" data-module="{m}"><h3>{esc(ui["m"][m])}</h3>'
         f'<p class="live-empty">{esc(ui["board_fallback"])}</p></div>' for m in modules)
     return (f'<section class="live-board" {" ".join(attrs)}><h2>{esc(ui["board_h2"])}</h2>'
-            f'<div class="live-grid">{cards}</div><p class="live-note">{esc(ui["board_note"])}</p></section>')
+            f'<div class="live-grid">{cards}</div><p class="live-note">{esc(ui["board_note"])} {esc(ui["marks_note"])}</p></section>')
+
+
+# Competition logos: the same editorial sources the main app already shows
+# (API-Football league images; verified Wikimedia Commons files for US leagues).
+COMMONS = "https://commons.wikimedia.org/wiki/Special:FilePath/"
+US_LOGO_FILES = {
+    "nba": "National Basketball Association logo 2017-present.svg",
+    "wnba": "WNBA logo.png",
+    "nfl": "NFL wordmark logo 2008.svg",
+    "nhl": "National Hockey League shield.svg",
+    "mlb": "Major League Baseball logo.svg",
+}
+
+
+def league_logo(page: dict) -> str:
+    live = page["live"]
+    if "league" in live:
+        return f"https://media.api-sports.io/football/leagues/{int(live['league'])}.png"
+    return COMMONS + quote(US_LOGO_FILES[live["us"]])
+
+
+def logo_tile(page: dict, ui: dict, cls: str, lazy: bool) -> str:
+    alt = ui["logo_alt"].format(name=page["name"])
+    loading = ' loading="lazy"' if lazy else ""
+    return (f'<div class="{cls}"><img class="guide-league-logo" data-mark src="{league_logo(page)}" '
+            f'alt="{esc(alt)}" width="96" height="96" decoding="async"{loading} referrerpolicy="no-referrer"/></div>')
 
 
 def guide_page(page: dict) -> str:
@@ -867,8 +899,9 @@ def guide_page(page: dict) -> str:
            f'<span class="eyebrow">{esc(page.get("eyebrow", ui["eyebrow"]))}</span><h1>{esc(page["h1"])}</h1>'
            f'<p class="guide-lede">{esc(page["intro"])}</p><div class="guide-chips">'
            + "".join(f"<span>{esc(c)}</span>" for c in page["chips"]) + "</div></div>"
+           '<div class="guide-visual">'
            f'<img class="guide-banner-art" src="/images/guides/{page["hero"].replace("-3d.svg", "-night.svg")}" width="640" height="300" '
-           f'alt="{esc(page["hero_alt"])}"/></header>',
+           f'alt="{esc(page["hero_alt"])}"/>{logo_tile(page, ui, "guide-mark", False)}</div></header>',
            live_board(page, ui),
            f'<h2>{esc(ui["live_h2"])}</h2><p>{esc(ui["live_p"])}</p><div class="guide-actions">'
            + "".join(f'<a href="{href}">{esc(label)}</a>' for label, href in page["actions"])
@@ -902,11 +935,12 @@ def hub_page(hub: dict, guides: dict) -> str:
       for path in paths:
         g = guides[path]
         art = g["hero"].replace("-3d.svg", "-night.svg")
-        items.append(f'<li><a href="/{path}"><img src="/images/guides/{art}" width="640" height="300" '
-                     f'alt="" loading="lazy"/><strong>{esc(g["h1"])}</strong><span>{esc(g["description"])}</span></a></li>')
+        items.append(f'<li><a href="/{path}"><div class="guide-visual"><img src="/images/guides/{art}" width="640" height="300" '
+                     f'alt="" loading="lazy"/>{logo_tile(g, ui, "guide-mark guide-mark--card", True)}</div>'
+                     f'<strong>{esc(g["h1"])}</strong><span>{esc(g["description"])}</span></a></li>')
       blocks.append(f'<h2>{esc(section_h2)}</h2><ul class="guide-cards">{"".join(items)}</ul>')
     return "".join([
-        head(hub, ui, "CollectionPage"), "<main>",
+        head(hub, ui, "CollectionPage", '<script src="/guide-live.js" defer></script>'), "<main>",
         '<header class="guide-banner"><div>'
         f'<span class="eyebrow">{esc(hub.get("eyebrow", ui["eyebrow"]))}</span><h1>{esc(hub["h1"])}</h1>'
         f'<p class="guide-lede">{esc(hub["intro"])}</p></div>'
@@ -914,7 +948,7 @@ def hub_page(hub: dict, guides: dict) -> str:
         "".join(blocks),
         f'<h2>{esc(hub["more_h2"])}</h2><ul>'
         + "".join(f'<li><a href="{href}">{esc(label)}</a></li>' for label, href in hub["more"]) + "</ul>",
-        f'<p>{esc(hub["note"])}</p>', "</main>", ui["footer"], "</body></html>\n",
+        f'<p>{esc(hub["note"])} {esc(ui["marks_note"])}</p>', "</main>", ui["footer"], "</body></html>\n",
     ])
 
 

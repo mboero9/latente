@@ -199,5 +199,9 @@
     await Promise.allSettled(jobs);
   }
 
+  document.querySelectorAll("img[data-mark]").forEach(img => {
+    const drop = () => { const tile = img.parentElement; if (tile) tile.remove(); };
+    if (img.complete && img.naturalWidth === 0) drop(); else img.addEventListener("error", drop, {once: true});
+  });
   document.querySelectorAll("[data-live]").forEach(root => { board(root); });
 })();
