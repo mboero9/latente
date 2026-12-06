@@ -104,7 +104,8 @@ def test_preferred_competitions_survive_limit_ahead_of_crowded_mls(monkeypatch):
     live = response.json()["data"]["live"]
     assert len(live) == 160
     assert [game["league_id"] for game in live[:len(preferred)]] == [row[0] for row in preferred]
-    assert live[len(preferred)]["league_id"] == 5
+    # MLS now precedes UEFA Nations League in the requested editorial order.
+    assert live[len(preferred)]["league_id"] == 253
 
 
 def test_inter_miami_remains_focus_candidate_after_kickoff_when_api_still_says_ns(monkeypatch):
