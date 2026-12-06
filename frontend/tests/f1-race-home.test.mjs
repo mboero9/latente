@@ -12,12 +12,13 @@ test("homepage promotes one active session per viewport and restores ordinary co
   assert.ok(race>=0 && focus>=0);
   assert.match(main, /<LivePriorityWidget \/>/);
   assert.doesNotMatch(main, /<F1RaceMobileSpotlight/);
-  assert.equal((main.match(/<F1LiveTiming /g)||[]).length,1);
-  assert.match(css, /max-width:800px/);
+  assert.equal((main.match(/<F1LiveTiming /g)||[]).length,2);
+  assert.ok(main.indexOf('<F1LiveTiming compact homePlacement="mobile"/>')<main.indexOf('<MobileHomeShortcuts/>'));
+  assert.match(css, /max-width:1100px/);
   assert.match(css, /\.f1-home-session--mobile\{display:none;/);
   assert.match(css, /\.f1-home-session--mobile\{display:block;/);
   assert.match(css, /\.f1-home-session--desktop\{display:none;/);
-  assert.match(source("f1-live-timing.tsx"), /if \(homePlacement && !homeKind\) return null;/);
+  assert.match(source("f1-live-timing.tsx"), /if \(!inViewport \|\| \(homePlacement && !homeKind\)\) return null;/);
 });
 
 test("race board checks verified race timing and automatically restores the TV link",()=>{

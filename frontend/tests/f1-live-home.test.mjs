@@ -28,7 +28,8 @@ test("Home keeps focus/news/history in the rail and promotes the active F1 sessi
  const positions=order.map(marker=>rail.indexOf(marker));
  assert.ok(positions.every(p=>p>=0),JSON.stringify(positions));
  assert.deepEqual(positions,[...positions].sort((a,b)=>a-b));
- assert.match(main,/!view && <F1LiveTiming compact homePlacement="desktop"\/>/);
+ assert.match(rail,/!league && <F1LiveTiming compact homePlacement="desktop"\/>/);
+ assert.ok(rail.indexOf('<F1LiveTiming ')<rail.indexOf('<Focus match={spotlight}'));
 });
 test("F1 timing is tiny and responsive in the home rail",()=>{
  const css=source("f1-live-timing.css");

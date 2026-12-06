@@ -1,5 +1,4 @@
-/* Compact F1 timing appears ONLY during a source-verified active session.
-   Fits the home sidebar and mobile without copying third-party layouts. */
+/* Official grid/schedule and verified live timing share a responsive card. */
 .f1-live-mini{margin:0 0 16px;padding:11px!important;min-width:0;overflow:hidden;
   color:#e9f2fb;background:#101923!important;border:1px solid #233649!important;border-radius:14px;}
 .f1-live-mini-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px;}
@@ -215,10 +214,24 @@
 .f1-live-mini-section-link:hover{background:#2b5f87;color:#fff!important;}
 @media(max-width:550px){.f1-live-mini-driver-identity .f1-driver-photo{width:22px;height:22px;flex-basis:22px;}}
 
-/* The active session leads mobile Home and follows En foco in the desktop rail. */
-.home-content-columns .f1-home-session--mobile{display:none;}
-@media(max-width:800px){
-  .home-content-columns .f1-home-session--mobile{display:block;margin:0 0 15px;}
-  .home-content-columns .f1-home-session--desktop{display:none;}
+/* Match the home columns' breakpoint: first on small screens, first in the rail on PC. */
+.f1-home-session--mobile{display:none;}
+.home-right-column>.f1-home-session--desktop{margin:0;}
+@media(max-width:1100px){
+  .f1-home-session--mobile{display:block;margin:0 0 15px;}
+  .f1-home-session--desktop{display:none;}
 }
 
+.f1-live-mini{width:100%;max-width:100%;box-sizing:border-box;}
+.f1-live-mini-head small{max-width:100%;overflow-wrap:anywhere;}
+.f1-live-mini-row,.f1-live-mini-result-row{font-size:.82rem;}
+.f1-live-mini-pilot small,.f1-live-mini-result-driver small{font-size:.69rem;}
+.f1-live-mini-pilot strong,.f1-live-mini-result-driver strong{font-size:.82rem;}
+.f1-live-mini-table[data-gaps-only] .f1-live-mini-row,
+.f1-live-mini-table[data-gaps-only] .f1-live-mini-labels{
+  grid-template-columns:24px minmax(0,1fr) minmax(68px,auto);
+}
+.f1-live-mini-table[data-gaps-only] .f1-live-mini-gap>b{font-size:.82rem;}
+.f1-live-mini-toggle{min-height:44px;min-width:110px;font-size:.8rem;cursor:pointer;}
+.f1-live-mini-toggle:focus-visible{outline:2px solid #9ccaff;outline-offset:3px;}
+.f1-live-mini-official-results,.f1-live-mini-source{overflow-wrap:anywhere;}

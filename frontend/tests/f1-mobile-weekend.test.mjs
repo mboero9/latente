@@ -10,7 +10,7 @@ test("Legacy Saturday schedule keeps its Argentina time; current mobile Home kee
   assert.match(main, /class="mobile-home-focus"/);
   assert.match(main, /<Focus match=\{spotlight\}/);
   assert.match(main, /<LivePriorityWidget \/>/);
-  assert.match(main, /!view && <F1LiveTiming compact homePlacement="desktop"\/>/);
+  assert.match(main, /!view && <F1LiveTiming compact homePlacement="mobile"\/>/);
 });
 test("Sunday shows race and then automatically restores ordinary Home",()=>{
   assert.equal(saoPauloMobileSession(at("2026-11-08T12:00:00Z"))?.kind,"race");
