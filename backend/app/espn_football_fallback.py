@@ -188,7 +188,7 @@ def _candidates(now):
             # Poll only already-started matches with missing or aged scores;
             # never label an upcoming fixture LIVE based on its kickoff.
             query = query.where(
-                Fixture.league_id.in_((5, 129, 131, 132)),
+                Fixture.league_id.in_((128, 5, 129, 131, 132)),
                 Fixture.kickoff <= now - timedelta(minutes=5),
                 or_(
                     Fixture.status.in_(("NS", "TBD")),
@@ -198,9 +198,10 @@ def _candidates(now):
         fixtures = list(db.scalars(
             query.order_by(
                 case(
-                    (Fixture.league_id == 5, 0),
-                    (Fixture.league_id.in_((129, 131, 132)), 1),
-                    else_=2,
+                    (Fixture.league_id == 128, 0),
+                    (Fixture.league_id == 5, 1),
+                    (Fixture.league_id.in_((129, 131, 132)), 2),
+                    else_=3,
                 ),
                 Fixture.kickoff.desc(), Fixture.id,
             ).limit(MAX_MATCHES)
@@ -214,6 +215,8 @@ def _candidates(now):
                 "id": f.id, "league_id": f.league_id, "kickoff": aware(f.kickoff),
                 "home": teams[f.home_id], "away": teams[f.away_id],
                 "updated_at": aware(f.updated_at),
+                "status": f.status, "home_goals": f.home_goals, "away_goals": f.away_goals,
+                "backup_provider": ((f.score or {}).get("_latente_backup") or {}).get("provider"),
             }
             for f in fixtures if f.home_id in teams and f.away_id in teams
         ]
@@ -238,6 +241,8 @@ def _apply_match(fixture, event, now, provider="ESPN"):
                 and now - aware(row.updated_at) < timedelta(minutes=10)):
             return False
         previous_backup = saved_score.get("_latente_backup") or {}
+        if provider != "LPF" and previous_backup.get("provider") == "LPF" and now - aware(row.updated_at) < timedelta(minutes=10):
+            return False
         if (provider == "ESPN" and previous_backup.get("provider") in ("SportScore", "TheSportsDB")
                 and row.league_id != 5 and now - aware(row.updated_at) < timedelta(minutes=10)):
             return False
