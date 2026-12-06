@@ -530,8 +530,8 @@ const TOP_LEAGUES: Record<number, number> = {
 // Los bonos de clubes solo desempatan dentro de la misma competición.
 const FOCUS_LEAGUE_ORDER = [
   128, 2, 3, 39, 140, 135, 78, 61, 848, 94, 88, 45,
-  13, 11, 16, 253, 262, 71,
-  1, 4, 5, 6, 9, 10, 29, 30, 31, 32, 33, 34,
+  13, 11, 5, 16, 253, 262, 71,
+  1, 4, 6, 9, 10, 29, 30, 31, 32, 33, 34,
   179, 144, 203, 239, 265, 268, 242, 281, 250,
   130, 129, 131, 132, 133, 134, 72,
 ];

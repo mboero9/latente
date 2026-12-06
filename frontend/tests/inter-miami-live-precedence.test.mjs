@@ -57,7 +57,8 @@ test("the competition order also applies when Inter Miami is absent", () => {
   assert.equal(selectSpotlight([europe, moron]).id, europe.id);
   assert.equal(selectSpotlight([moron, europe, argentina]).id, europe.id);
   assert.equal(selectSpotlight([europe, argentina]).id, europe.id);
-  assert.equal(selectSpotlight([miami, argentina]).id, miami.id);
+  assert.equal(selectSpotlight([miami, argentina]).id, argentina.id);
+  assert.equal(selectSpotlight([miami, moron]).id, miami.id);
   assert.equal(selectSpotlight([miami]).id, miami.id);
   assert.equal(selectSpotlight([]), undefined);
 });
