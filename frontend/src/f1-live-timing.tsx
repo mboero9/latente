@@ -88,7 +88,7 @@ const content={
     calendar:"Calendário oficial",toF1:"Ir à seção F1",grid:"Grid de largada",gridCaveat:"Ordem provisória: penalidades podem alterá-la."},
 };
 const tyreNames:Record<string,string>={SOFT:"S",MEDIUM:"M",HARD:"H",INTERMEDIATE:"I",WET:"W"};
-const abbrev=(name:string)=>name.trim().split(/\s+/).slice(-1)[0]||name;
+const abbrev=(name:string)=>name.trim().replace(/\s+(?:Jr\.?|Sr\.?|Junior)$/i,"").split(/\s+/).slice(-1)[0]||name;
 const formatTime=(value:string|null)=>value||"—";
 const argentinaTime=(stamp:string,includeDay=false)=>{
   const date=new Date(stamp);
