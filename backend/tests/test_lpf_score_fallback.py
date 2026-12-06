@@ -35,3 +35,8 @@ def test_no_repeated_live_freshness():
 
 def test_only_recent_official_primera_articles():
     assert article_urls(f'<a href="{URL}">match</a><a href="https://elsewhere.example/notas/primera/2026/12/01/foo/">x</a>', NOW) == [URL]
+
+def test_recent_primary_snapshot_does_not_trigger_lpf_http():
+    from app.lpf_score_fallback import refresh_lpf
+    fixture = dict(FIXTURE, updated_at=NOW, status="2H")
+    assert refresh_lpf(None, [fixture], NOW) == (set(), 0)

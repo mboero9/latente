@@ -118,7 +118,9 @@ def parse_scores(html, url, fixtures, now):
 
 
 def refresh_lpf(client, fixtures, now):
-    fixtures = [f for f in fixtures if f["league_id"] == 128 and f["kickoff"] <= now]
+    fixtures = [f for f in fixtures if f["league_id"] == 128 and f["kickoff"] <= now
+                and (f.get("status") in ("NS", "TBD") or f.get("backup_provider") == "LPF"
+                     or f["updated_at"] <= now - timedelta(minutes=3))]
     if not fixtures:
         return set(), 0
     def read(url):
