@@ -22,16 +22,16 @@ const fixture = (id, overrides = {}) => ({
   status: "1H", elapsed: 20, home_goals: 0, away_goals: 0, stale: false,
   ...overrides,
 });
-const requestedOrder = [128, 130, 129, 131, 132, 133, 134, 2, 3, 39, 140, 135];
+const requestedOrder = [128, 2, 3, 39, 140, 135, 78, 61, 848, 94, 88, 45, 13, 11, 5, 16, 253, 262, 71, 130, 129, 131, 132, 133, 134];
 const miami = fixture(253, { home: { id: 9568, name: "Inter Miami" } });
 const national = fixture(5, { home: { id: 26, name: "Argentina" } });
 
-test("Argentine football, Champions, Europa, Premier, LaLiga and Serie A keep their order in every live phase", () => {
+test("Primera A, Europe, CONMEBOL, CONCACAF and lower divisions keep their order in every live phase", () => {
   for (const status of ["1H", "HT", "2H", "ET", "BT", "P", "LIVE"]) {
     for (let index = 0; index < requestedOrder.length; index++) {
       const games = requestedOrder.slice(index).map(id => fixture(id, { status }));
       for (const home of [false, true]) {
-        assert.equal(selectSpotlight([...games].reverse().concat(miami, national), home).id,
+        assert.equal(selectSpotlight([...games].reverse(), home).id,
           requestedOrder[index], `${status}, first league ${requestedOrder[index]}`);
       }
     }
@@ -63,8 +63,7 @@ test("upcoming games use the same competition order when no games are live", () 
 
 test("competition name fallback preserves the order and verifies generic names by country", () => {
   for (const [name, country] of [
-    ["Liga Profesional Argentina", "Argentina"], ["Copa Argentina", "Argentina"],
-    ["Primera Nacional", "Argentina"], ["UEFA Champions League", "World"],
+    ["Liga Profesional Argentina", "Argentina"], ["UEFA Champions League", "World"],
     ["UEFA Europa League", "World"], ["Premier League", "England"],
     ["La Liga", "Spain"], ["Serie A", "Italy"],
   ]) {
@@ -94,4 +93,19 @@ test("completed, interrupted, future, stale and youth games cannot displace a cu
     assert.equal(selectSpotlight([fixture(128, overrides), fixture(39)]).id, 39,
       JSON.stringify(overrides));
   }
+});
+
+test("Barcelona in Primera A of Spain beats Argentine lower divisions, not Argentine Primera A", () => {
+  const barca = fixture(140, {home:{id:529,name:"Barcelona"}});
+  const lower = [129,130,131,132,133,134].map(id => fixture(id));
+  assert.equal(selectSpotlight([...lower,barca]).id,barca.id);
+  assert.equal(selectSpotlight([...lower,barca,fixture(128)]).id,128);
+  assert.equal(selectSpotlight([fixture(129),miami,barca]).id,barca.id);
+  assert.equal(selectSpotlight([fixture(129),miami,fixture(16)]).id,16);
+  assert.equal(selectSpotlight([miami,national]).id,national.id);
+  for (const name of ["Primera Nacional","Copa Argentina"]) {
+    const alternate = fixture(90000,{league:{id:90000,name,country:"Argentina"}});
+    assert.equal(selectSpotlight([alternate,barca]).id,barca.id);
+  }
+  assert.equal(selectSpotlight([fixture(128,{status:"NS"}),barca]).id,barca.id);
 });

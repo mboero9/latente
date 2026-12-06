@@ -525,13 +525,15 @@ const TOP_LEAGUES: Record<number, number> = {
 // Clubes de mayor convocatoria por país. Se comparan nombres completos o alias
 // explícitos: "Estudiantes Río Cuarto" no equivale a "Estudiantes (LP)".
 // Orden permanente de En foco, independiente del orden de la barra lateral.
-// Primero fútbol argentino; después Champions, Europa League y grandes ligas.
+// Primera A argentina; luego grandes ligas y copas europeas, CONMEBOL,
+// CONCACAF y otras competiciones. El ascenso argentino queda más abajo.
 // Los bonos de clubes solo desempatan dentro de la misma competición.
 const FOCUS_LEAGUE_ORDER = [
-  128, 130, 129, 131, 132, 133, 134,
-  2, 3, 39, 140, 135, 13, 11, 78, 61, 848, 94, 88, 71,
-  1, 4, 5, 6, 9, 10, 29, 30, 31, 32, 33, 34,
-  253, 262, 16, 179, 144, 203, 239, 265, 268, 242, 281, 250, 72, 45,
+  128, 2, 3, 39, 140, 135, 78, 61, 848, 94, 88, 45,
+  13, 11, 5, 16, 253, 262, 71,
+  1, 4, 6, 9, 10, 29, 30, 31, 32, 33, 34,
+  179, 144, 203, 239, 265, 268, 242, 281, 250,
+  130, 129, 131, 132, 133, 134, 72,
 ];
 const FOCUS_LEAGUE_RANK = new Map(
   FOCUS_LEAGUE_ORDER.map((id, index) => [id, index]),
@@ -773,6 +775,9 @@ function focusLeagueRank(m: Match): number {
     [11, /sudamericana/.test(name)],
     [78, country === "germany" && /bundesliga/.test(name)],
     [61, country === "france" && /ligue 1/.test(name)],
+    [16, /^concacaf champions (cup|league)\b/.test(name)],
+    [253, country === "usa" && /major league soccer|^mls$/.test(name)],
+    [262, country === "mexico" && /liga mx/.test(name)],
   ];
   const canonical = aliases.find(([, matches]) => matches)?.[0];
   return FOCUS_LEAGUE_RANK.get(canonical ?? m.league_id) ?? FOCUS_LEAGUE_RANK.size;
@@ -786,10 +791,12 @@ function selectSpotlight(matches: Match[], _prioritizeArgentina = false): Match 
   const now = Date.now();
   const live = matches.filter(m => hasCurrentLiveScore(m, now));
   const seniorLive = live.filter(m => !isDevelopmentLeague(m.league.name));
-  // Finales vigentes primero entre los vivos; después el orden permanente.
-  // Miami y selecciones compiten con el mismo criterio que el resto del fútbol.
+  // Las finales CONMEBOL tienen preferencia sobre el resto de su bloque,
+  // pero nunca desplazan a Primera A ni a las grandes competiciones europeas.
   const continentalFinal = seniorLive.filter(m => isContinentalFinalFocus(m, now));
-  if (continentalFinal.length) return continentalFinal.sort(byEditorialPriority)[0];
+  const firstContinentalRank = FOCUS_LEAGUE_RANK.get(13)!;
+  if (continentalFinal.length && !seniorLive.some(m => focusLeagueRank(m) < firstContinentalRank))
+    return continentalFinal.sort(byEditorialPriority)[0];
   // Un programado nunca desplaza a un partido con juego confirmado.
   if (seniorLive.length || live.length)
     return (seniorLive.length ? seniorLive : live).sort(byEditorialPriority)[0];

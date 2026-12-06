@@ -60,8 +60,6 @@ def test_preferred_competitions_survive_limit_ahead_of_crowded_mls(monkeypatch):
     kickoff = utcnow() - timedelta(minutes=25)
     preferred = [
         (128, "Liga Profesional Argentina", "Argentina"),
-        (130, "Copa Argentina", "Argentina"),
-        (129, "Primera Nacional", "Argentina"),
         (2, "UEFA Champions League", "World"),
         (3, "UEFA Europa League", "World"),
         (39, "Premier League", "England"),
@@ -106,7 +104,9 @@ def test_preferred_competitions_survive_limit_ahead_of_crowded_mls(monkeypatch):
     live = response.json()["data"]["live"]
     assert len(live) == 160
     assert [game["league_id"] for game in live[:len(preferred)]] == [row[0] for row in preferred]
+    # A crowded MLS feed must not push Nations League outside the limit.
     assert live[len(preferred)]["league_id"] == 5
+    assert any(game["id"] == 99002 for game in live)
 
 
 def test_inter_miami_remains_focus_candidate_after_kickoff_when_api_still_says_ns(monkeypatch):
@@ -224,5 +224,7 @@ def test_backend_and_frontend_share_the_permanent_focus_competition_order():
     assert client is not None
     order = tuple(map(int, re.findall(r"\d+", client[1])))
     assert order == backend
-    assert order[:12] == (128, 130, 129, 131, 132, 133, 134, 2, 3, 39, 140, 135)
+    assert order[:12] == (128, 2, 3, 39, 140, 135, 78, 61, 848, 94, 88, 45)
+    assert order.index(5) < order.index(16) < order.index(253) < order.index(129)
+    assert all(order.index(140) < order.index(i) for i in (130, 129, 131, 132, 133, 134))
 
