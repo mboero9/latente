@@ -1214,6 +1214,7 @@ function FixturesView({
           {!league && <small class="home-score-attribution">Fuentes complementarias: <a href="https://sportscore.com/" target="_blank" rel="noopener noreferrer">Powered by SportScore</a> · <a href="https://www.thesportsdb.com/" target="_blank" rel="noopener noreferrer">TheSportsDB</a></small>}
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
+          {!league && <F1LiveTiming compact homePlacement="desktop"/>}
           {league?.id !== 253 && spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}
           {!league && <Suspense fallback={null}><LatenteNews compact vertical /></Suspense>}
           {!league && <HeardNotHurtPromo />}
@@ -2233,6 +2234,7 @@ function App() {
           </div>
         </aside>
         <main id="main" tabIndex={-1}>
+          {!view && <F1LiveTiming compact homePlacement="mobile"/>}
           {!view && <MobileHomeShortcuts/>}
           {/* Desktop: Betsson on the left; timezone and subscription on the right. */}
           {!view ? (
@@ -2245,7 +2247,6 @@ function App() {
           )}
           {/* Keep the same Betsson placement on sport and league pages. */}
           {view !== "" && view !== "bet" && view !== "match" && <BetssonResponsiveBanner />}
-          {!view && <F1LiveTiming compact homePlacement="desktop"/>}
           {!view && <OrganicDiscovery language={language} />}
           {view === "league" && id === 11 && <BocaChampionHome />}
           {mode !== "demo" && (!view || (view === "league" && id === 13) || (view === "sport" && rawId === "rugby")) &&

@@ -14,10 +14,11 @@ def test_home_renders_three_full_historical_tables_in_order():
     aside = fixture_home.index('aria-label="Resumen de la jornada e históricos"')
     focus = fixture_home.index('league?.id !== 253 && spotlight && <Focus')
     mini = fixture_home.index('{league && <MiniTable league={league} />}')
-    assert '{!view && <F1LiveTiming compact homePlacement="desktop"/>}' in main
+    timing = fixture_home.index('{!league && <F1LiveTiming compact homePlacement="desktop"/>}')
+    assert '{!view && <F1LiveTiming compact homePlacement="mobile"/>}' in main
     historical = fixture_home.index('class="home-historics"')
     note = fixture_home.index('<div class="quiet-note">')
-    assert fixture_home.index('</section>\n        <aside') < aside < focus < mini < historical < note
+    assert fixture_home.index('</section>\n        <aside') < aside < timing < focus < mini < historical < note
     assert 'home-right-column' in fixture_home
     assert 'league || leagues.find(l => l.id === 128)' not in fixture_home
     assert '<Focus match={interMiamiFocus}' not in fixture_home

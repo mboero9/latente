@@ -1,5 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
-import { activeF1HomeSession } from "./f1-home-session";
+import { activeF1HomeSession, visibleF1HomeSession } from "./f1-home-session";
+import { activityPhase } from "./activity-lifecycle";
 import { useApi } from "./api";
 import { F1TeamLogo, F1Portrait } from "./f1-media";
 import { SportNavLogo } from "./sport-nav-logo";
@@ -112,19 +113,31 @@ const actualKind=(name:string|undefined):F1Session["kind"]|null=>{
 /** The official session schedule is visible even without a licensed timing feed.
  * A red LIVE indicator and drivers appear only when the provider confirms both. */
 export function F1LiveTiming({compact=true,homePlacement}:{compact?:boolean;homePlacement?:"mobile"|"desktop"}){
-  const {result}=useApi<F1LiveResponse>("/api/f1/live-timing",20000);
+  const [mobile,setMobile]=useState(()=>window.matchMedia("(max-width: 1100px)").matches);
+  useEffect(()=>{
+    if (!homePlacement) return;
+    const media=window.matchMedia("(max-width: 1100px)");
+    const resize=()=>setMobile(media.matches);
+    resize();
+    media.addEventListener("change",resize);
+    return ()=>media.removeEventListener("change",resize);
+  },[homePlacement]);
+  const inViewport=!homePlacement || homePlacement===(mobile?"mobile":"desktop");
+  // Only the visible placement polls; resizing hands the feed to the other one.
+  const {result}=useApi<F1LiveResponse>(inViewport?"/api/f1/live-timing":null,20000);
   const [all,setAll]=useState(false);
   const [clock,setClock]=useState(()=>Date.now());
   useEffect(()=>{
-    if (!homePlacement) return;
+    if (!inViewport) return;
     const timer=window.setInterval(()=>setClock(Date.now()),5000);
     return ()=>window.clearInterval(timer);
-  },[homePlacement]);
+  },[inViewport]);
   const data=result?.data;
   const weekend=data?.weekend;
-  const homeKind=activeF1HomeSession(data,clock);
-  if (homePlacement && !homeKind) return null;
-  const verified=Boolean(data?.active && data.drivers?.length);
+  const liveKind=activeF1HomeSession(data,clock);
+  const homeKind=visibleF1HomeSession(data,clock);
+  if (!inViewport || (homePlacement && !homeKind)) return null;
+  const verified=Boolean(data?.active && data.drivers?.length) && Boolean(liveKind);
   const completed=data?.completed;
   // Show a paid-provider starting grid between qualifying and the race.
   // Unlike a published qualifying result, grid positions may reflect penalties.
@@ -148,10 +161,13 @@ export function F1LiveTiming({compact=true,homePlacement}:{compact?:boolean;home
       actualKind(data.session)==="practice"?`${t.practice} ${data.session.match(/\d/)?.[0]||""}`.trim():data.session
     : published?(completed?.grid?t.grid:completed?.kind==="qualifying"?t.qualifying:t.race)
     : planned?sessionName(planned,t):"F1";
-  const rows=verified?(all?data!.drivers:data!.drivers.slice(0,compact?8:22)):[];
-  const timingOnly=data?.provider==="ESPN F1";
+  const orderedDrivers=verified?[...data!.drivers].sort((a,b)=>a.rank-b.rank):[];
+  const rows=all?orderedDrivers:orderedDrivers.slice(0,compact?8:22);
+  const timingOnly=data?.provider==="ESPN F1" || Boolean(verified &&
+    !data!.drivers.some(driver=>driver.tyre || driver.tyre_laps!=null || driver.pits!=null || driver.in_pit));
   const missingLaps=verified&&!data!.drivers.some(driver=>driver.lap_time||driver.fastest_lap);
-  const completedRows=published?(all?completed!.rows:completed!.rows.slice(0,compact?8:22)):[];
+  const orderedGrid=published?[...completed!.rows].sort((a,b)=>a.rank-b.rank):[];
+  const completedRows=all?orderedGrid:orderedGrid.slice(0,compact?8:22);
   const canExpand=compact&&(verified?(data?.drivers.length||0)>8:published&&(completed?.rows.length||0)>8);
   const fetched=data?.updated_at?new Date(data.updated_at):null;
   const fetchedLabel=fetched&&!Number.isNaN(fetched.getTime())
@@ -171,21 +187,21 @@ export function F1LiveTiming({compact=true,homePlacement}:{compact?:boolean;home
             published?t.published:t.schedule}
         </span>
         <h2>{displayName}</h2>
-        {(data?.event||weekend)&&<small data-no-translate>{data?.event||weekend?.event}</small>}
+        {(verified?data?.event||weekend?.event:weekend?.event)&&<small data-no-translate>{verified?data?.event||weekend?.event:weekend?.event}</small>}
         {planned&&<small class="f1-live-mini-date">{argentinaTime(planned.start_at,true)}–{argentinaTime(planned.end_at)} ARG</small>}
       </div>
       <a class="f1-live-mini-link" href="#/sport/f1" aria-label="Abrir Fórmula 1">↗</a>
     </div>
     {!verified&&!published&&planned&&<div class="f1-live-mini-awaiting" role="status">
-      <strong>{planned.status==="scheduled_window"?t.window:t.upcoming}</strong>
+      <strong>{activityPhase(planned,clock)==="active"?t.window:t.upcoming}</strong>
       <span>{unavailable}</span>
       {!data?.configured&&<small>{t.awaiting}</small>}
     </div>}
-    {verified&&<div class="f1-live-mini-table" data-timing-only={timingOnly||undefined} role="region" aria-label={t.position}>
+    {verified&&<div class="f1-live-mini-table" data-timing-only={timingOnly||undefined} data-gaps-only={timingOnly&&missingLaps||undefined} role="region" aria-label={t.position}>
       <div class="f1-live-mini-labels" aria-hidden="true">
         <span>#</span><span>{t.driver}</span>
         {!timingOnly&&<><span>{t.tyre}</span><span>{t.pits}</span></>}
-        {timingOnly&&<span>{kind==="race"?t.last:t.fast}</span>}
+        {timingOnly&&!missingLaps&&<span>{kind==="race"?t.last:t.fast}</span>}
         <span>{timingOnly?t.gap:kind==="race"?t.gap:t.fast}</span>
       </div>
       {rows.map(driver=><div class="f1-live-mini-row" key={driver.rank+"-"+driver.driver}>
@@ -206,7 +222,7 @@ export function F1LiveTiming({compact=true,homePlacement}:{compact?:boolean;home
           {driver.tyre_laps!=null&&<small>{driver.tyre_laps} L</small>}
         </div>
         <span class="f1-live-mini-pits">{driver.in_pit?t.pit:(driver.pits??"—")}</span></>}
-        {timingOnly&&<div class="f1-live-mini-lap"><b>{formatTime(driver.lap_time||driver.fastest_lap)}</b></div>}
+        {timingOnly&&!missingLaps&&<div class="f1-live-mini-lap"><b>{formatTime(driver.lap_time||driver.fastest_lap)}</b></div>}
         <div class="f1-live-mini-gap">
           <b>{timingOnly?(driver.rank===1?t.leader:formatTime(driver.gap)):kind==="race"?(driver.rank===1?t.leader:formatTime(driver.gap)):
             formatTime(driver.lap_time||driver.fastest_lap)}</b>
@@ -217,7 +233,7 @@ export function F1LiveTiming({compact=true,homePlacement}:{compact?:boolean;home
       </div>)}
     </div>}
     {missingLaps&&<small class="f1-live-mini-foot">{t.positionsOnly}</small>}
-    {published&&<div class="f1-live-mini-results" data-positions-only={completed?.positions_only||undefined} role="region" aria-label={t.publishedTitle}>
+    {published&&<div class="f1-live-mini-results" data-positions-only={completed?.grid||completed?.positions_only||undefined} role="region" aria-label={completed?.grid?t.grid:t.publishedTitle}>
       <h3>{completed?.grid?t.grid:`${t.publishedTitle} · ${completed!.kind==="qualifying"?t.qualifying:t.race}`}</h3>
       <div class="f1-live-mini-result-labels" aria-hidden="true">
         <span>#</span><span>{t.driver}</span><span>{completed!.kind==="qualifying"?"Q1 / Q2 / Q3":t.gap}</span>

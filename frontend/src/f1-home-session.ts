@@ -35,3 +35,24 @@ export function activeF1HomeSession(data: HomeTiming | null | undefined, now: nu
       activityPhase(scheduled, now) !== "active") return null;
   return kind;
 }
+
+/** Promote the official schedule shortly before a session and during its
+ * scheduled window, without converting the schedule into live confirmation. */
+export function visibleF1HomeSession(data: HomeTiming | null | undefined, now: number) {
+  const live = activeF1HomeSession(data, now);
+  if (live) return live;
+  const session = data?.weekend?.session;
+  const phase = activityPhase(session, now);
+  const kind = session?.kind;
+  if (kind !== "practice" && kind !== "qualifying" && kind !== "race") return null;
+  if (phase === "upcoming" && Date.parse(session?.start_at || "") - now <= 2 * 3600_000) return kind;
+  if (phase !== "active") return null;
+  // A fresh, terminal snapshot of this session ends the scheduled takeover.
+  const updated = Date.parse(data?.updated_at || "");
+  if (f1SessionKind(data?.session) === kind &&
+      updated >= Date.parse(session?.start_at || "") &&
+      freshActivitySnapshot(data?.updated_at, now, 360_000) &&
+      (/^(finished|completed|ended|cancelled|canceled|post)$/i.test(data?.state || "") ||
+       (kind === "race" && data?.race_finished))) return null;
+  return kind;
+}
