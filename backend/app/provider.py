@@ -153,7 +153,19 @@ class FootballClient:
                 data = response.json()
             except ValueError as exc:
                 raise ProviderError("Proveedor devolvió un JSON inválido") from exc
-            all_rows.extend(validate_payload(data))
+            try:
+                all_rows.extend(validate_payload(data))
+            except ProviderError:
+                errors = data.get("errors") if isinstance(data, dict) else None
+                if isinstance(errors, dict) and "requests" in errors:
+                    # A HTTP 200 rejection must pause all API consumers, even
+                    # if quota response headers are missing or inconsistent.
+                    with session_scope() as db:
+                        usage = db.get(ApiUsage, day, with_for_update=True)
+                        if usage:
+                            until = utcnow() + timedelta(minutes=15)
+                            usage.blocked_until = max(until, aware(usage.blocked_until)) if usage.blocked_until else until
+                raise
             total = int(data.get("paging", {}).get("total") or 1)
             if page >= total:
                 return all_rows

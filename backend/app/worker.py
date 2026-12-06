@@ -428,8 +428,10 @@ def execute_job(client, kind, params):
         from .home_score_fallback import refresh_home_fallback
         report = refresh_home_fallback()
         if report["enabled"]:
-            log.info("home_football_backup sportscore=%s sportsdb=%s espn=%s errors=%s",
-                     report["sportscore"], report["sportsdb"], report["espn"], report["errors"])
+            log.info("home_football_backup lpf=%s sportscore=%s sportsdb=%s espn=%s errors=%s",
+                     report.get("lpf", 0), report["sportscore"], report["sportsdb"], report["espn"], report["errors"])
+            if report["errors"] and not sum(report.get(k, 0) for k in ("lpf", "sportscore", "sportsdb", "espn")):
+                raise Deferred(utcnow() + timedelta(seconds=120), "Contingencia sin resultados recuperados")
         return 120
     if kind == "catalog":
         rows = client.get("/leagues", {})

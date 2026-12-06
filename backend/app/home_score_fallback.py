@@ -96,16 +96,28 @@ def refresh_home_fallback():
     now = utcnow()
     fixtures = _candidates(now)[:MAX_FIXTURES]
     if not fixtures:
-        return {"enabled": False, "sportscore": 0, "sportsdb": 0, "espn": 0, "errors": 0}
+        return {"enabled": False, "sportscore": 0, "sportsdb": 0, "espn": 0, "lpf": 0, "errors": 0}
     remaining = {f["id"]: f for f in fixtures}
     # UEFA Nations League needs ESPN's verified minute/period, not merely
     # score-only backups. Use its existing two-minute worker job, no new cron.
     espn_first = refresh_espn_fallback() if any(f["league_id"] == 5 for f in fixtures) else None
-    updated = {"sportscore": 0, "sportsdb": 0}
+    updated = {"sportscore": 0, "sportsdb": 0, "lpf": 0}
     errors = 0
     with httpx.Client(timeout=httpx.Timeout(10, connect=4), trust_env=False,
                       headers={"User-Agent": "Latente/1.0 (editorial sports scoreboard)"}) as client:
+        from .lpf_score_fallback import refresh_lpf
+        try:
+            applied, lpf_errors = refresh_lpf(client, list(remaining.values()), now)
+            errors += lpf_errors
+            updated["lpf"] = len(applied)
+            for key in applied:
+                remaining.pop(key, None)
+        except (httpx.HTTPError, ValueError, TypeError, KeyError) as exc:
+            errors += 1
+            LOG.warning("home_backup_failed provider=LPF error_type=%s", type(exc).__name__)
         for source in ("sportscore", "sportsdb"):
+            if not remaining:
+                break
             try:
                 if source == "sportscore":
                     response = client.get(SPORTSCORE, params={"sport": "football", "limit": 50, "src": "latente.ar"})
