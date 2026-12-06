@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { activeF1HomeSession } from "../src/f1-home-session.ts";
+import { activeF1HomeSession, visibleF1HomeSession } from "../src/f1-home-session.ts";
 
 const now=Date.parse("2026-11-21T01:00:00Z");
 const feed=(session="3rd Practice")=>({
@@ -43,4 +43,25 @@ test("idle, empty, invalid and stale feeds never promote a grid or old results",
     assert.equal(activeF1HomeSession(data,now),null);
   }
   assert.equal(activeF1HomeSession({...feed(),weekend:null},now),"practice");
+});
+
+test("Abu Dhabi preview and scheduled race stay visible without claiming live timing",()=>{
+  const start=Date.parse("2026-12-06T13:00:00Z");
+  const data={active:false,drivers:[],weekend:{session:{
+    kind:"race",start_at:new Date(start).toISOString(),
+    end_at:new Date(start+7200_000).toISOString(),status:"upcoming"
+  }}};
+  assert.equal(visibleF1HomeSession(data,start-7200_001),null);
+  assert.equal(visibleF1HomeSession(data,start-19*60_000),"race");
+  assert.equal(activeF1HomeSession(data,start-19*60_000),null);
+  assert.equal(visibleF1HomeSession(data,start+1000),"race");
+  assert.equal(activeF1HomeSession(data,start+1000),null);
+  assert.equal(visibleF1HomeSession(data,start+7200_000),null);
+  const old={...data,active:true,session:"Race",drivers:[{rank:1}],updated_at:new Date(start-86400_000).toISOString()};
+  assert.equal(visibleF1HomeSession(old,start+1000),"race");
+  assert.equal(activeF1HomeSession(old,start+1000),null);
+  const fresh={...old,state:"LIVE",updated_at:new Date(start+1000).toISOString()};
+  assert.equal(activeF1HomeSession(fresh,start+1000),"race");
+  assert.equal(visibleF1HomeSession({...fresh,state:"FINISHED"},start+1000),null);
+  assert.equal(visibleF1HomeSession(null,start),null);
 });

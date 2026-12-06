@@ -1,5 +1,5 @@
 import { useEffect, useState } from "preact/hooks";
-import { activeF1HomeSession } from "./f1-home-session";
+import { activeF1HomeSession, visibleF1HomeSession } from "./f1-home-session";
 import { useApi } from "./api";
 import { F1TeamLogo, F1Portrait } from "./f1-media";
 import { SportNavLogo } from "./sport-nav-logo";
@@ -116,15 +116,15 @@ export function F1LiveTiming({compact=true,homePlacement}:{compact?:boolean;home
   const [all,setAll]=useState(false);
   const [clock,setClock]=useState(()=>Date.now());
   useEffect(()=>{
-    if (!homePlacement) return;
     const timer=window.setInterval(()=>setClock(Date.now()),5000);
     return ()=>window.clearInterval(timer);
-  },[homePlacement]);
+  },[]);
   const data=result?.data;
   const weekend=data?.weekend;
-  const homeKind=activeF1HomeSession(data,clock);
+  const liveKind=activeF1HomeSession(data,clock);
+  const homeKind=visibleF1HomeSession(data,clock);
   if (homePlacement && !homeKind) return null;
-  const verified=Boolean(data?.active && data.drivers?.length);
+  const verified=Boolean(data?.active && data.drivers?.length) && Boolean(liveKind);
   const completed=data?.completed;
   // Show a paid-provider starting grid between qualifying and the race.
   // Unlike a published qualifying result, grid positions may reflect penalties.
@@ -171,7 +171,7 @@ export function F1LiveTiming({compact=true,homePlacement}:{compact?:boolean;home
             published?t.published:t.schedule}
         </span>
         <h2>{displayName}</h2>
-        {(data?.event||weekend)&&<small data-no-translate>{data?.event||weekend?.event}</small>}
+        {(verified?data?.event||weekend?.event:weekend?.event)&&<small data-no-translate>{verified?data?.event||weekend?.event:weekend?.event}</small>}
         {planned&&<small class="f1-live-mini-date">{argentinaTime(planned.start_at,true)}–{argentinaTime(planned.end_at)} ARG</small>}
       </div>
       <a class="f1-live-mini-link" href="#/sport/f1" aria-label="Abrir Fórmula 1">↗</a>
