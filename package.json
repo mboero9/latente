@@ -10,7 +10,7 @@
     "build": "npm ci --prefix frontend --no-audit --no-fund && npm --prefix frontend run build"
   },
   "devDependencies": {
-    "wrangler": "4.170.0"
+    "wrangler": "4.171.0"
   },
   "overrides": {
     "ws": "8.23.0"
