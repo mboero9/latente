@@ -1,5 +1,6 @@
-/** CONMEBOL cup archives. Frozen snapshots; never combine competitions or live API subsets. */
+/** Verified editions plus settled single-match finals from persisted ingest. */
 import {useState} from "preact/hooks";
+import {conmebolArchive,useCupTitles} from "./cup-title-sync";
 import {HistoricClubCrest,HistoricPlayerPortrait} from "./historic-media";
 
 type CupKey="libertadores"|"sudamericana"|"recopa";
@@ -10,23 +11,10 @@ type Cup={name:string;scope:string;cutoff:string;winners:Winner[];scorers?:Score
 const CUPS:Record<CupKey,Cup>={
  libertadores:{
   name:"CONMEBOL Libertadores",scope:"Copa Libertadores, desde 1960. Solo campeonatos ganados en esta competencia.",
-  cutoff:"Ediciones finalizadas hasta 2025",lastWinner:"Flamengo · 2025",
-  titlesSource:"https://www.fifa.com/es/tournaments/mens/intercontinentalcup/2026/articles/estudiantes-palmeiras-copa-libertadores-resumen-semifinales",
+  cutoff:"Ediciones finalizadas hasta 2026",lastWinner:"Palmeiras · 2026",
+  titlesSource:"https://www.afa.com.ar/es/posts/estudiantes-cayo-1-0-ante-palmeiras-en-la-final",
   goalsSource:"https://gol.conmebol.com/libertadores/es/news/los-maximos-goleadores-de-la-historia-de-la-conmebol-libertadores",
-  winners:[
-   {name:"Independiente",country:"Argentina",count:7,years:"1964, 1965, 1972, 1973, 1974, 1975, 1984"},
-   {name:"Boca Juniors",country:"Argentina",count:6,years:"1977, 1978, 2000, 2001, 2003, 2007"},
-   {name:"Peñarol",country:"Uruguay",count:5,years:"1960, 1961, 1966, 1982, 1987"},
-   {name:"River Plate",country:"Argentina",count:4,years:"1986, 1996, 2015, 2018"},
-   {name:"Estudiantes de La Plata",country:"Argentina",count:4,years:"1968, 1969, 1970, 2009"},
-   {name:"Flamengo",country:"Brasil",count:4,years:"1981, 2019, 2022, 2025"},
-   {name:"Nacional",country:"Uruguay",count:3},
-   {name:"Olimpia",country:"Paraguay",count:3},
-   {name:"Palmeiras",country:"Brasil",count:3},
-   {name:"Santos",country:"Brasil",count:3},
-   {name:"São Paulo",country:"Brasil",count:3},
-   {name:"Grêmio",country:"Brasil",count:3},
-  ],
+  winners:[], // Derived from the complete edition ledger.
   scorers:[
    {name:"Alberto Spencer",goals:54},{name:"Fernando Morena",goals:37},
    {name:"Pedro Rocha",goals:37},{name:"Daniel Onega",goals:31},
@@ -34,26 +22,14 @@ const CUPS:Record<CupKey,Cup>={
    {name:"Julio César Morales",goals:30},{name:"Lucas Pratto",goals:30},
    {name:"Luizão",goals:29},{name:"Juan Carlos Sarnari",goals:29},
   ],
-  note:"Goleadores con corte CONMEBOL septiembre de 2026; el palmarés excluye la edición 2026 todavía no cerrada.",
+  note:"Goleadores con corte CONMEBOL septiembre de 2026; el palmarés incluye ediciones finalizadas y verificadas.",
  },
  sudamericana:{
   name:"CONMEBOL Sudamericana",scope:"Copa Sudamericana desde 2002. No incluye la antigua Copa CONMEBOL ni la Recopa.",
-  cutoff:"Palmarés hasta 2025 · goleadores al 30/09/2026",lastWinner:"Lanús · 2025",
-  titlesSource:"https://sagfutbol.com/campeones/conmebol/copas-internacionales/activas/copa-sudamericana",
+  cutoff:"Palmarés hasta 2026 · goleadores al 30/09/2026",lastWinner:"Boca Juniors · 2026",
+  titlesSource:"https://www.afa.com.ar/es/posts/boca-se-corono-campeon-de-la-conmebol-sudamericana",
   goalsSource:"https://gol.conmebol.com/sudamericana/es/news/los-maximos-goleadores-de-la-historia-de-la-conmebol-sudamericana",
-  winners:[
-   {name:"Lanús",country:"Argentina",count:2,years:"2013, 2025"},
-   {name:"Boca Juniors",country:"Argentina",count:2,years:"2004, 2005"},
-   {name:"Independiente",country:"Argentina",count:2,years:"2010, 2017"},
-   {name:"LDU Quito",country:"Ecuador",count:2,years:"2009, 2023"},
-   {name:"Athletico Paranaense",country:"Brasil",count:2,years:"2018, 2021"},
-   {name:"Independiente del Valle",country:"Ecuador",count:2,years:"2019, 2022"},
-   {name:"River Plate",country:"Argentina",count:1,years:"2014"},
-   {name:"Racing Club",country:"Argentina",count:1,years:"2024"},
-   {name:"Defensa y Justicia",country:"Argentina",count:1,years:"2020"},
-   {name:"San Lorenzo",country:"Argentina",count:1,years:"2002"},
-   {name:"Arsenal de Sarandí",country:"Argentina",count:1,years:"2007"},
-  ],
+  winners:[], // Derived from the complete edition ledger.
   scorers:[
    {name:"Hernán Barcos",goals:20},{name:"Gonzalo Mastriani",goals:19},
    {name:"Rodrigo López",goals:16},{name:"Miler Bolaños",goals:16},
@@ -88,7 +64,10 @@ const TABS:{id:CupKey;label:string}[]=[
 ];
 export function HistoricalConmebolCups(){
  const [selected,setSelected]=useState<CupKey>("libertadores");
- const info=CUPS[selected];
+ const cupId=selected==="libertadores"?13:selected==="sudamericana"?11:0;
+ const synced=useCupTitles(cupId);
+ const history=cupId===13||cupId===11?conmebolArchive(cupId,synced.result?.data):null;
+ const info=history?{...CUPS[selected],winners:history.winners,cutoff:`Ediciones verificadas hasta ${history.through}`,lastWinner:history.lastWinner}:CUPS[selected];
  return <section class="historical-conmebol-cups" id="copas-conmebol">
   <div class="view-heading"><div><span class="eyebrow">ARCHIVO DE COPAS · SUDAMÉRICA</span>
    <h2>Palmarés y récords de copas internacionales</h2></div></div>
@@ -111,6 +90,10 @@ export function HistoricalConmebolCups(){
       <span class="historic-national-number">{club.count}<small>copas</small></span>
      </div>)}</div>
     <a href={info.titlesSource} target="_blank" rel="noopener noreferrer">Fuente de campeones ↗</a>
+    {history&&<a href={history.archiveSource} target="_blank" rel="noopener noreferrer">Ediciones históricas ↗</a>}
+    {history?.lastSource&&<p class="updated">Edición incorporada desde API-Sports · final confirmada en el registro de partidos.</p>}
+    {history&&synced.error&&<p class="coverage-notice">No se pudo verificar una edición posterior; se conserva el archivo contrastado.</p>}
+    {history?.unresolved&&<p class="coverage-notice">Nueva final registrada: {history.unresolved.winner} · {history.unresolved.season}. Pendiente reconciliar identidad antes de sumar títulos.</p>}
    </div>
    {info.scorers&&<div class="historic-national-board panel">
     <h3>⚽ Goleadores históricos</h3>
