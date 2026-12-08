@@ -1,0 +1,8 @@
+# Históricos — actualización 08/12/2026
+
+- Libertadores: 67 ediciones 1960–2026, Palmeiras 4. Sudamericana: 25 ediciones 2002–2026, Boca 3. Archivo por edición en `frontend/src/conmebol-title-editions.json`, con fuente de histórico y confirmación AFA de 2026. Recopa independiente.
+- Las seis copas de final única Libertadores, Sudamericana, Champions, Europa League, Conference y Concacaf consultan los partidos persistidos por el worker existente. Sin nuevas peticiones al proveedor. Se exige final única, estado terminal, marcador coherente y penales cuando corresponda; no se confunden líderes de tabla ni series. Ediciones consecutivas y posteriores al archivo editorial únicamente. Si cambia el formato, hay huecos o identidad ambigua, no se inventa un título. Los archivos completos CONMEBOL deduplican por año; un club nuevo o alias no reconocido requiere reconciliación.
+- F1: 2026 verificado, Kimi Antonelli y Mercedes, fuente Formula1.com. No se declara un líder provisional campeón.
+- Cron existente `.github/workflows/latente-historical-audit.yml` (08:35 ART diario): se amplía inventario; fechas de commits no equivalen a frescura de datos. No hay nuevo cron ni servicio.
+- Posiciones actuales: conservar schedulers existentes, API-Sports primero, con cobertura por temporada y competición.
+- Pendiente: adaptadores específicos para ligas con playoffs o formatos cambiantes, NBA/WNBA/NFL/MLB/NHL, rugby y básquet de selecciones, ATP/WTA/Grand Slams, MotoGP, UFC/boxeo, hockey, handball, vóley, críquet, bádminton, AFL y demás archivos visibles. Un líder regular no es campeón. No declarar actualizadas fuentes que solo se auditaron. Sin gasto nuevo ni excepción de CI/release gate.
