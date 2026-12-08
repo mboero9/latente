@@ -1,6 +1,8 @@
+import {useCupTitles,type CupTitle} from "./cup-title-sync";
+
 /** Explicit, sourced RECENT champions; never infer champions from regular
  * season rank one, particularly for MLS/Argentina playoff formats.
- * Editorial snapshot at October 2026; NOT a claim of all-time completeness.
+ * Editorial snapshot; NOT a claim of all-time completeness.
  * Every competition includes its governing-body/primary source URL.
  */
 export type LeagueChampion = {
@@ -117,8 +119,9 @@ const CATALOG:Record<number,LeagueHonours> = {
     ]},
   13:{trophy:"CONMEBOL Libertadores · campeones",
     detail:"Ganadores de la final continental; no confundir clasificación de grupos con título.",
-    source:"https://gol.conmebol.com/libertadores/es/news/los-campeones-de-la-conmebol-libertadores-que-iran-por-una-nueva-corona",
+    source:"https://www.afa.com.ar/es/posts/estudiantes-cayo-1-0-ante-palmeiras-en-la-final",
     champions:[
+      {edition:"2026",winner:"Palmeiras"},
       {edition:"2025",winner:"Flamengo"},
       {edition:"2024",winner:"Botafogo"},
       {edition:"2023",winner:"Fluminense"},
@@ -158,8 +161,9 @@ const CATALOG:Record<number,LeagueHonours> = {
     ]},
   11:{trophy:"Copa Sudamericana · campeones",
     detail:"Campeones de la final continental; no líderes de fase de grupos.",
-    source:"https://gol.conmebol.com/sudamericana/es/news/lanus-campeon-de-la-conmebol-sudamericana",
+    source:"https://www.afa.com.ar/es/posts/boca-se-corono-campeon-de-la-conmebol-sudamericana",
     champions:[
+      {edition:"2026",winner:"Boca Juniors"},
       {edition:"2025",winner:"Lanús"},
       {edition:"2024",winner:"Racing Club"},
       {edition:"2023",winner:"LDU Quito"},
@@ -167,3 +171,22 @@ const CATALOG:Record<number,LeagueHonours> = {
     ]},
 };
 export const leagueHonours = (id:number):LeagueHonours|null => CATALOG[id]||null;
+
+/** Only newer, consecutive editions from settled single-match finals. */
+export function mergeLeagueHonours(base:LeagueHonours|null, updates:CupTitle[]):LeagueHonours|null {
+  if(!base||!base.champions.length) return base;
+  const cutoff=parseInt(base.champions[0].edition,10);
+  if(!Number.isFinite(cutoff)) return base;
+  let next=cutoff+1;
+  const newRows:LeagueChampion[]=[];
+  for(const row of [...updates].sort((a,b)=>a.season-b.season)){
+    if(row.season<next) continue;
+    if(row.season!==next) break;
+    newRows.push({edition:row.edition,winner:row.winner});next++;
+  }
+  return newRows.length?{...base,detail:base.detail+" Nuevas ediciones: finales registradas por API-Sports.",champions:[...newRows.reverse(),...base.champions]}:base;
+}
+export function useUpdatedLeagueHonours(id:number,base:LeagueHonours|null) {
+  const synced=useCupTitles(id);
+  return mergeLeagueHonours(base,synced.result?.data||[]);
+}
