@@ -1,9 +1,10 @@
 """F1 archive, portraits and phone-first championship tables do not disappear
 when an outside sports API is delayed, rate-limited or temporarily unavailable.
 """
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 import httpx
+import pytest
 
 from app.f1_archive import archive_champions
 from app.f1_driver_media_2026 import saved_2026_media
@@ -31,17 +32,34 @@ def test_all_f1_world_champions_1950_to_2025_are_present():
     assert constructors[1958]=="Vanwall"
     assert all(row["points"] is None and row["wins"] is None for row in data["drivers"])
 
-def test_archive_is_still_visible_if_jolpica_fails(monkeypatch):
+@pytest.mark.parametrize("calendar_year", [2026, 2027])
+def test_archive_is_still_visible_if_jolpica_fails(monkeypatch, calendar_year):
     import app.f1_history as history
-    monkeypatch.setattr(history,"_champion_rows",
-        lambda *_args: (_ for _ in ()).throw(httpx.ConnectError("offline")))
-    data=f1_champions()
+
+    class CalendarDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(calendar_year, 12, 8, tzinfo=tz)
+
+    attempts = []
+
+    def offline(category, end_year):
+        attempts.append((category, end_year))
+        raise httpx.ConnectError("offline")
+
+    monkeypatch.setattr(history, "datetime", CalendarDateTime)
+    monkeypatch.setattr(history, "_cached", lambda _key, _ttl, fetch: fetch())
+    monkeypatch.setattr(history, "_champion_rows", offline)
+    data = f1_champions()
+
     assert data["available"]
     assert data["cached_archive"] is True
-    assert len(data["drivers"])==76
-    assert len(data["constructors"])==68
-    assert not any(row["year"]>=datetime.now(timezone.utc).year
-                   for row in data["drivers"])
+    assert data["through"] == 2026
+    assert attempts == [("drivers", 2026), ("constructors", 2026)]
+    assert [row["year"] for row in data["drivers"]] == list(range(2026, 1949, -1))
+    assert [row["year"] for row in data["constructors"]] == list(range(2026, 1957, -1))
+    assert data["drivers"][0]["name"] == "Kimi Antonelli"
+    assert data["constructors"][0]["name"] == "Mercedes"
 
 def test_2026_gallery_contains_all_verified_openf1_headshots(monkeypatch):
     import app.f1_history as history
