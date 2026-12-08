@@ -26,6 +26,22 @@ ARCHIVE_FILES = [
     "frontend/src/historical-international.tsx",
     "frontend/src/f1-champions.tsx",
     "frontend/src/motogp-page.tsx",
+    "frontend/src/historical-conmebol.tsx",
+    "frontend/src/conmebol-title-editions.json",
+    "frontend/src/league-honours.ts",
+    "frontend/src/historical-sports.tsx",
+    "frontend/src/history-world-cups.ts",
+    "frontend/src/historical-goal-involvements.tsx",
+    "backend/app/f1_archive.py",
+    "backend/app/us_champions.py",
+    "backend/app/extended_champions.py",
+    "backend/app/data/nba_records.json",
+    "backend/app/data/motogp_champions.json",
+    "backend/app/data/badminton_history.json",
+    "backend/app/tennis_rankings.py",
+    "backend/app/nations_championship.py",
+    "backend/app/combat_sports.py",
+    "backend/app/sport_league_records.py",
 ]
 SPL_INDEX = "https://www1.spl.com.sa/en/players/cristiano-ronaldo/videos"
 
@@ -35,7 +51,7 @@ def official_spl_goal_index():
     try:
         request = urllib.request.Request(
             SPL_INDEX,
-            headers={"User-Agent": "Mozilla/5.0 (Latente historical audit; contact via latente.cfd)"},
+            headers={"User-Agent": "Mozilla/5.0 (Latente historical audit; contact via latente.ar)"},
         )
         with urllib.request.urlopen(request, timeout=10) as stream:
             html = stream.read(1_500_000).decode("utf-8", "ignore")
@@ -87,9 +103,11 @@ def audit(today: dt.date):
         if age >= 7:
             issues.append(f"Active goals snapshot needs review: {name}, {current[name]} as of {last} ({age} days old)")
 
+    archive_status = []
     for path in ARCHIVE_FILES:
         if not (ROOT / path).is_file():
             issues.append(f"Archive missing: {path}")
+            archive_status.append({"path": path, "status": "missing"})
             continue
         completed = subprocess.run(
             ["git", "log", "-1", "--format=%cs", "--", path],
@@ -97,6 +115,7 @@ def audit(today: dt.date):
         )
         if completed.returncode == 0 and completed.stdout.strip():
             last = dt.date.fromisoformat(completed.stdout.strip())
+            archive_status.append({"path":path,"last_code_change":last.isoformat(),"status":"review_due" if (today-last).days>90 else "source_review_not_proven"})
             if (today - last).days > 90:
                 issues.append(f"Historical data section older than 90 days: {path} ({last})")
 
@@ -112,6 +131,8 @@ def audit(today: dt.date):
         "checked_at": today.isoformat(),
         "players": {name: {"total": total, "as_of": as_of[name]} for name, total in current.items()},
         "source": SPL_INDEX,
+        "archive_inventory": archive_status,
+        "archive_note": "Git dates are code changes, not source freshness. Single-final football cup updates are read from persisted API-Sports fixtures; other static archives still need dedicated verified adapters.",
         "latest_official_spl_headline": spl_count,
         "requires_review": bool(issues),
         "issues": issues,
