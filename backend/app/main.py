@@ -516,6 +516,16 @@ def fixture_focus_candidates():
         }
 
 
+@app.get("/api/history/cup-champions/{league_id}")
+def historical_cup_champions(league_id: int):
+    from .cup_title_history import CUPS, cup_titles
+    if league_id not in CUPS:
+        raise HTTPException(404, "Copa sin adaptador de final única verificado")
+    with session_scope() as db:
+        data = cup_titles(db, league_id) if settings.mode == "api" else []
+    return {"data": data, "meta": meta([], source="api_football_persisted_finals")}
+
+
 @app.get("/api/history/scorer-leagues")
 def historical_leagues_with_loaded_scorers():
     from .historical_scorers import available_scorer_leagues
