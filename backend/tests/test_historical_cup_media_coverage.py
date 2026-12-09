@@ -12,6 +12,13 @@ def test_all_new_cup_clubs_have_explicit_verified_crest_file():
     source=src("frontend/src/historic-extra-media.ts")
     catalog=src("frontend/src/media-catalog.ts")
     new_keys=set(re.findall(r'name:"([^"]+)",country:"[^"]+",count:', cups))
+    # Preserve verified images for all previously curated leading clubs;
+    # additional champions may use the existing honest initials placeholder.
+    new_keys.update({"Independiente","Boca Juniors","Peñarol","River Plate",
+                     "Estudiantes de La Plata","Flamengo","Nacional","Olimpia",
+                     "Palmeiras","Santos","São Paulo","Grêmio","Lanús","LDU Quito",
+                     "Athletico Paranaense","Independiente del Valle","Racing Club",
+                     "Defensa y Justicia","San Lorenzo","Arsenal de Sarandí"})
     new_keys.update(re.findall(r'name:"([^"]+)",count:',league.split(" argentina:{",1)[1].split(" england:{",1)[0]))
     by_catalog=set(re.findall(r'^  "([^"]+)": "/images/clubs/',catalog,re.M))
     by_extra=mapped_keys(source.split("const CLUB_FILES:Record<string,string>={",1)[1].split("};",1)[0])

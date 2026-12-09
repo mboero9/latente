@@ -1,14 +1,19 @@
-"""Verified final Formula One titles, 1950–2025, maintained as a fallback.
+"""Verified final Formula One titles, 1950–2026, maintained as a fallback.
 
 Historic facts cross-checked against https://www.f1index.com/history and
 https://whenstherace.com/f1-world-champions/ (F1DB CC BY 4.0).
-This archive is not live race data, and 2026 is never treated as complete.
+2026 champions confirmed by Formula1.com after official title clinches:
+https://www.formula1.com/en/results/2026/drivers
+https://www.formula1.com/en/results/2026/team
+This archive is not live race data.
 Points/wins are not guessed from a title list. Jolpica provides them when
 available. Constructors' championship only exists from 1958.
 """
 # season | driver champion | nationality | driver's title-winning team
 # | official constructors' champion
+LAST_VERIFIED_SEASON = 2026
 _ARCHIVE = """
+2026|Kimi Antonelli|Italian|Mercedes|Mercedes
 2025|Lando Norris|British|McLaren|McLaren
 2024|Max Verstappen|Dutch|Red Bull|McLaren
 2023|Max Verstappen|Dutch|Red Bull|Red Bull

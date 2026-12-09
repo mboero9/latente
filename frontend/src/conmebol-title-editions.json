@@ -1,0 +1,378 @@
+{
+  "11": {
+    "through": 2026,
+    "source": "https://www.afa.com.ar/es/posts/boca-se-corono-campeon-de-la-conmebol-sudamericana",
+    "archiveSource": "https://sagfutbol.com/campeones/conmebol/copas-internacionales/activas/copa-sudamericana",
+    "clubs": [
+      {
+        "name": "Boca Juniors",
+        "country": "Argentina",
+        "years": [
+          2004,
+          2005,
+          2026
+        ]
+      },
+      {
+        "name": "Lanús",
+        "country": "Argentina",
+        "years": [
+          2013,
+          2025
+        ]
+      },
+      {
+        "name": "Independiente",
+        "country": "Argentina",
+        "years": [
+          2010,
+          2017
+        ]
+      },
+      {
+        "name": "LDU Quito",
+        "country": "Ecuador",
+        "years": [
+          2009,
+          2023
+        ]
+      },
+      {
+        "name": "Athletico Paranaense",
+        "country": "Brasil",
+        "years": [
+          2018,
+          2021
+        ]
+      },
+      {
+        "name": "Independiente del Valle",
+        "country": "Ecuador",
+        "years": [
+          2019,
+          2022
+        ]
+      },
+      {
+        "name": "River Plate",
+        "country": "Argentina",
+        "years": [
+          2014
+        ]
+      },
+      {
+        "name": "Racing Club",
+        "country": "Argentina",
+        "years": [
+          2024
+        ]
+      },
+      {
+        "name": "Defensa y Justicia",
+        "country": "Argentina",
+        "years": [
+          2020
+        ]
+      },
+      {
+        "name": "San Lorenzo",
+        "country": "Argentina",
+        "years": [
+          2002
+        ]
+      },
+      {
+        "name": "Arsenal de Sarandí",
+        "country": "Argentina",
+        "years": [
+          2007
+        ]
+      },
+      {
+        "name": "Cienciano",
+        "country": "Perú",
+        "years": [
+          2003
+        ]
+      },
+      {
+        "name": "Pachuca",
+        "country": "México",
+        "years": [
+          2006
+        ]
+      },
+      {
+        "name": "Internacional",
+        "country": "Brasil",
+        "years": [
+          2008
+        ]
+      },
+      {
+        "name": "Universidad de Chile",
+        "country": "Chile",
+        "years": [
+          2011
+        ]
+      },
+      {
+        "name": "São Paulo",
+        "country": "Brasil",
+        "years": [
+          2012
+        ]
+      },
+      {
+        "name": "Independiente Santa Fe",
+        "country": "Colombia",
+        "years": [
+          2015
+        ]
+      },
+      {
+        "name": "Chapecoense",
+        "country": "Brasil",
+        "years": [
+          2016
+        ]
+      }
+    ]
+  },
+  "13": {
+    "through": 2026,
+    "source": "https://www.afa.com.ar/es/posts/estudiantes-cayo-1-0-ante-palmeiras-en-la-final",
+    "archiveSource": "https://sagfutbol.com/campeones/conmebol/copas-internacionales/activas/copa-libertadores",
+    "clubs": [
+      {
+        "name": "Independiente",
+        "country": "Argentina",
+        "years": [
+          1964,
+          1965,
+          1972,
+          1973,
+          1974,
+          1975,
+          1984
+        ]
+      },
+      {
+        "name": "Boca Juniors",
+        "country": "Argentina",
+        "years": [
+          1977,
+          1978,
+          2000,
+          2001,
+          2003,
+          2007
+        ]
+      },
+      {
+        "name": "Peñarol",
+        "country": "Uruguay",
+        "years": [
+          1960,
+          1961,
+          1966,
+          1982,
+          1987
+        ]
+      },
+      {
+        "name": "River Plate",
+        "country": "Argentina",
+        "years": [
+          1986,
+          1996,
+          2015,
+          2018
+        ]
+      },
+      {
+        "name": "Estudiantes de La Plata",
+        "country": "Argentina",
+        "years": [
+          1968,
+          1969,
+          1970,
+          2009
+        ]
+      },
+      {
+        "name": "Flamengo",
+        "country": "Brasil",
+        "years": [
+          1981,
+          2019,
+          2022,
+          2025
+        ]
+      },
+      {
+        "name": "Palmeiras",
+        "country": "Brasil",
+        "years": [
+          1999,
+          2020,
+          2021,
+          2026
+        ]
+      },
+      {
+        "name": "Nacional",
+        "country": "Uruguay",
+        "years": [
+          1971,
+          1980,
+          1988
+        ]
+      },
+      {
+        "name": "Olimpia",
+        "country": "Paraguay",
+        "years": [
+          1979,
+          1990,
+          2002
+        ]
+      },
+      {
+        "name": "Santos",
+        "country": "Brasil",
+        "years": [
+          1962,
+          1963,
+          2011
+        ]
+      },
+      {
+        "name": "São Paulo",
+        "country": "Brasil",
+        "years": [
+          1992,
+          1993,
+          2005
+        ]
+      },
+      {
+        "name": "Grêmio",
+        "country": "Brasil",
+        "years": [
+          1983,
+          1995,
+          2017
+        ]
+      },
+      {
+        "name": "Cruzeiro",
+        "country": "Brasil",
+        "years": [
+          1976,
+          1997
+        ]
+      },
+      {
+        "name": "Atlético Nacional",
+        "country": "Colombia",
+        "years": [
+          1989,
+          2016
+        ]
+      },
+      {
+        "name": "Internacional",
+        "country": "Brasil",
+        "years": [
+          2006,
+          2010
+        ]
+      },
+      {
+        "name": "Racing Club",
+        "country": "Argentina",
+        "years": [
+          1967
+        ]
+      },
+      {
+        "name": "Argentinos Juniors",
+        "country": "Argentina",
+        "years": [
+          1985
+        ]
+      },
+      {
+        "name": "Colo-Colo",
+        "country": "Chile",
+        "years": [
+          1991
+        ]
+      },
+      {
+        "name": "Vélez Sarsfield",
+        "country": "Argentina",
+        "years": [
+          1994
+        ]
+      },
+      {
+        "name": "Vasco da Gama",
+        "country": "Brasil",
+        "years": [
+          1998
+        ]
+      },
+      {
+        "name": "Once Caldas",
+        "country": "Colombia",
+        "years": [
+          2004
+        ]
+      },
+      {
+        "name": "LDU Quito",
+        "country": "Ecuador",
+        "years": [
+          2008
+        ]
+      },
+      {
+        "name": "Corinthians",
+        "country": "Brasil",
+        "years": [
+          2012
+        ]
+      },
+      {
+        "name": "Atlético Mineiro",
+        "country": "Brasil",
+        "years": [
+          2013
+        ]
+      },
+      {
+        "name": "San Lorenzo",
+        "country": "Argentina",
+        "years": [
+          2014
+        ]
+      },
+      {
+        "name": "Fluminense",
+        "country": "Brasil",
+        "years": [
+          2023
+        ]
+      },
+      {
+        "name": "Botafogo",
+        "country": "Brasil",
+        "years": [
+          2024
+        ]
+      }
+    ]
+  }
+}

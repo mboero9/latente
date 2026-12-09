@@ -21,7 +21,7 @@ import { MotoGPPage } from "./motogp-page";
 import { CombatSportsPanel } from "./combat-sports";
 import { BadmintonPage } from "./badminton-page";
 import { HockeyFieldPage } from "./hockey-field";
-import { leagueHonours } from "./league-honours";
+import {leagueHonours,useUpdatedLeagueHonours} from "./league-honours";
 import { SportCountryExplorer, countryForGame, matchesCompetition,
   normalizedSportCountry, competitionKey, type SportCompetition } from "./sport-country-explorer";
 import type { League, Team } from "./types";
@@ -206,7 +206,7 @@ export function HistoryPage({ league }: { league: League }) {
     `/api/leagues/${league.id}/history`,120000);
   const stats=useApi<LeagueHistoryStats>(
     `/api/leagues/${league.id}/history/stats`,120000);
-  const honours=leagueHonours(league.id);
+  const honours=useUpdatedLeagueHonours(league.id,leagueHonours(league.id));
   const archive=result?.data||[];
   const records=stats.result?.data;
   const championRows=honours?.champions||[];

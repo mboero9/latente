@@ -19,22 +19,33 @@ def test_argentina_league_excludes_amateur_and_includes_ten_scorers():
     assert "https://cihf.com.ar/" in argentina
     assert "no se calculan G+A retroactivos" in argentina
 
-def test_cups_are_separate_and_not_mixed_with_in_progress_2026():
+def test_cups_are_separate_and_closed_editions_are_counted_once():
+    import json
     cups=src("frontend/src/historical-conmebol.tsx")
+    archive=json.loads(src("frontend/src/conmebol-title-editions.json"))
     assert 'type CupKey="libertadores"|"sudamericana"|"recopa"' in cups
-    assert 'lastWinner:"Flamengo · 2025"' in cups
-    assert 'lastWinner:"Lanús · 2025"' in cups
+    assert 'lastWinner:"Palmeiras · 2026"' in cups
+    assert 'lastWinner:"Boca Juniors · 2026"' in cups
     assert 'lastWinner:"Lanús · 2026"' in cups
-    for row in ('name:"Independiente",country:"Argentina",count:7',
-                'name:"Boca Juniors",country:"Argentina",count:6',
-                'name:"Flamengo",country:"Brasil",count:4',
-                'name:"Lanús",country:"Argentina",count:2',
-                'name:"Boca Juniors",country:"Argentina",count:4'):
-        assert row in cups
+    for league, first in (("13",1960),("11",2002)):
+        rows=archive[league]["clubs"]
+        years=[year for row in rows for year in row["years"]]
+        assert sorted(years)==list(range(first,2027))
+    lib={r["name"]:r["years"] for r in archive["13"]["clubs"]}
+    sud={r["name"]:r["years"] for r in archive["11"]["clubs"]}
+    assert lib["Palmeiras"]==[1999,2020,2021,2026]
+    assert len(lib["Independiente"])==7 and len(lib["Boca Juniors"])==6
+    assert len(lib["Flamengo"])==4 and len(sud["Lanús"])==2
+    assert sud["Boca Juniors"]==[2004,2005,2026]
+    assert 'name:"Boca Juniors",country:"Argentina",count:4' in cups
     assert "Hernán Barcos" in cups and "Alberto Spencer" in cups
     assert "gol.conmebol.com" in cups
     assert "href={info.titlesSource}" in cups
     assert "href={info.goalsSource}" in cups
+    recent=src("frontend/src/league-honours.ts")
+    assert 'edition:"2026",winner:"Palmeiras"' in recent
+    assert 'edition:"2026",winner:"Boca Juniors"' in recent
+
 
 def test_ga_is_separated_by_methodology_and_has_source_links():
     ga=src("frontend/src/historical-goal-involvements.tsx")

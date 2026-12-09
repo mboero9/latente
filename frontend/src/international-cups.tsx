@@ -1,7 +1,7 @@
 import { uiLocale } from "./ui-locale";
 import {useState} from "preact/hooks";
 import {useApi} from "./api";
-import {leagueHonours} from "./league-honours";
+import {leagueHonours,useUpdatedLeagueHonours} from "./league-honours";
 import type {League, Match, Standing, Scorer} from "./types";
 
 /** Six important continental cups, confirmed API-Football league IDs. */
@@ -28,7 +28,7 @@ export function InternationalCupOverview({league}:{league:League}) {
  const recent=useApi<Recent>(`/api/leagues/${league.id}/recent?season=${season}`,120000);
  const tables=useApi<Standing[]>(`/api/leagues/${league.id}/standings?season=${season}`,120000);
  const scorers=useApi<Scorer[]>(`/api/leagues/${league.id}/scorers?season=${season}`,120000);
- const honours=leagueHonours(league.id);
+ const honours=useUpdatedLeagueHonours(league.id,leagueHonours(league.id));
  const currentResults=recent.result?.data.recent||[];
  const nextGames=recent.result?.data.upcoming||[];
  const positions=tables.result?.data||[];

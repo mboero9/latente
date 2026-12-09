@@ -138,8 +138,9 @@ def _champion_rows(kind, end_year):
 
 def f1_champions():
     current = datetime.now(timezone.utc).year
-    # Do not call a provisional 2026 point leader a world champion.
-    end_year = current - 1
+    from .f1_archive import LAST_VERIFIED_SEASON
+    # Never promote a provisional leader; current-year titles only when explicitly verified.
+    end_year = min(current, LAST_VERIFIED_SEASON)
     def produce():
         from .f1_archive import archive_champions, CONSTRUCTOR_NATIONALITIES
         # The stable title archive prevents blank pages during Jolpica
@@ -155,7 +156,7 @@ def f1_champions():
             # overwrite a known champion with an unfinished live leader.
             index={row["year"]:row for row in official}
             provider_counts[kind]=len(index)
-            verified[kind]=[index.get(row["year"],row)
+            verified[kind]=[index.get(row["year"],row) if norm(index.get(row["year"],{}).get("name")) == norm(row["name"]) else row
                             for row in verified[kind]]
             if kind=="constructors":
                 for row in verified[kind]:
@@ -170,4 +171,4 @@ def f1_champions():
                             else "Archivo histórico contrastado · F1 Index / F1DB"),
                 "cached_archive":not any(provider_counts.values()),
                 "source":"https://www.f1index.com/history"}
-    return _cached(("f1_historical_champions_archive_v3",end_year),7*86400,produce)
+    return _cached(("f1_historical_champions_archive_v4",end_year),7*86400,produce)
