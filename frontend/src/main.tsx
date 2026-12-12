@@ -1,4 +1,5 @@
 import "./style.css";
+import { JoshuaFury } from "./joshua-fury";
 import { SubscriptionButton } from "./subscription";
 import "./focus-card.css";
 import { ARGENTINA_URUGUAY_FIXTURE_ID, TELEFE_ARGENTINA_URUGUAY, TELEFE_ARGENTINA_COSTA_RICA } from "./confirmed-match-transmissions";
@@ -2241,6 +2242,7 @@ function App() {
           </div>
         </aside>
         <main id="main" tabIndex={-1}>
+          {mode !== "demo" && (!view || (view === "sport" && rawId === "boxing")) && <JoshuaFury language={language} />}
           {!view && <F1LiveTiming compact homePlacement="mobile"/>}
           {!view && <MobileHomeShortcuts/>}
           {/* Desktop: Betsson on the left; timezone and subscription on the right. */}
