@@ -131,6 +131,41 @@ def normalize_games(data, league):
     return sorted(matches, key=lambda item: (item["date"] or "", item["id"]))
 
 
+def normalize_official_nba(data, requested):
+    """NBA's official current-day scoreboard, with source-specific IDs."""
+    rows = []
+    for game in (data.get("scoreboard") or {}).get("games") or []:
+        try:
+            start = datetime.fromisoformat(game["gameTimeUTC"].replace("Z", "+00:00"))
+            if abs((start.astimezone(timezone.utc).date() - requested).days) > 1:
+                continue
+            state = {1: "pre", 2: "in", 3: "post"}.get(game.get("gameStatus"))
+            if state is None or not game.get("gameId"):
+                continue
+            h, a = game["homeTeam"], game["awayTeam"]
+            if not all(t.get("teamCity") and t.get("teamName") and str(t.get("teamId", "")).isdigit() for t in (h, a)):
+                continue
+            import re
+            clock = re.fullmatch(r"PT(\d+)M(\d+(?:\.\d+)?)S", game.get("gameClock") or "")
+            display_clock = f"{int(clock[1])}:{int(float(clock[2])):02d}" if clock else None
+            def name(t):
+                return f'{t["teamCity"]} {t["teamName"]}'
+            def logo(t):
+                return f'https://cdn.nba.com/logos/nba/{t["teamId"]}/global/L/logo.svg'
+            rows.append({"id": "nba-official-" + str(game["gameId"]), "league": "NBA",
+                         "date": start.isoformat(), "home": name(h), "away": name(a),
+                         "home_logo": logo(h), "away_logo": logo(a),
+                         "home_score": _number(h.get("score")) if state != "pre" else None,
+                         "away_score": _number(a.get("score")) if state != "pre" else None,
+                         "status": (game.get("gameStatusText") or "").strip(),
+                         "period": game.get("period"), "clock": display_clock,
+                         "state": state, "completed": state == "post",
+                         "provider": "NBA", "source": "nba_official"})
+        except (KeyError, TypeError, ValueError, AttributeError):
+            continue
+    return rows
+
+
 def us_scoreboard(sport, day=None):
     """A dependable *bounded* match window, not one fragile date-range call.
 
@@ -155,6 +190,15 @@ def us_scoreboard(sport, day=None):
         return primary
 
     def produce():
+        if sport == "nba" and day is None:
+            try:
+                official = normalize_official_nba(_get("https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"), requested)
+                if official:
+                    return {"available": True, "games": official, "sport": sport,
+                            "updated_at": datetime.now(timezone.utc).isoformat(),
+                            "provider": "NBA", "partial": True}
+            except (httpx.HTTPError, ValueError, KeyError, TypeError):
+                pass
         url=f"{ESPN_SITE}/{US_SPORTS[sport]}/scoreboard"
         # Day-scoped requests avoid the 400/empty-range responses observed
         # on some leagues. A week of recent games plus near-future dates.
@@ -201,7 +245,7 @@ def us_scoreboard(sport, day=None):
                 "provider":"ESPN","partial":failures>0,
                 "message":None if ordered else
                   "ESPN no entregó encuentros verificables en los días consultados."}
-    result = _cached(("scoreboard_fast_v5",sport,date_key),30 if sport == "nba" else 600,produce)
+    result = _cached(("scoreboard_fast_v6",sport,date_key,day is None),30 if sport == "nba" else 600,produce)
     if supplement_nba:
         if result.get("stale"):
             return primary
@@ -221,13 +265,13 @@ def us_scoreboard(sport, day=None):
         for game in result.get("games") or []:
             key = fixture_key(game)
             if key not in keys:
-                games.append({**game, "source": "espn", "provider": "ESPN",
+                games.append({**game, "source": game.get("source", "espn"), "provider": game.get("provider", "ESPN"),
                               "updated_at": result.get("updated_at")})
                 keys.add(key)
         if len(games) > len(primary.get("games") or []):
             return {**primary, "games": sorted(games, key=lambda g: g.get("date") or ""),
-                    "provider": "API-Sports + ESPN",
-                    "message": "API-Sports con contingencia ESPN para encuentros faltantes."}
+                    "provider": "API-Sports + " + result.get("provider", "ESPN"),
+                    "message": "API-Sports con contingencia verificada para encuentros faltantes."}
         return primary
     return primary if primary and not result.get("available") else result
 
