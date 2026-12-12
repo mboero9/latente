@@ -4,6 +4,9 @@ are undocumented; missing coverage is reported, never fabricated.
 """
 from datetime import date, datetime, timedelta, timezone
 import httpx
+import logging
+
+log = logging.getLogger(__name__)
 
 from .public_sports import _cached, _get, _nba_rows
 
@@ -191,14 +194,20 @@ def us_scoreboard(sport, day=None):
 
     def produce():
         if sport == "nba" and day is None:
-            try:
-                official = normalize_official_nba(_get("https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"), requested)
-                if official:
-                    return {"available": True, "games": official, "sport": sport,
-                            "updated_at": datetime.now(timezone.utc).isoformat(),
-                            "provider": "NBA", "partial": True}
-            except (httpx.HTTPError, ValueError, KeyError, TypeError):
-                pass
+            # The NBA's public origin and CDN provide the same official feed.
+            for official_url in (
+                "https://nba-prod-us-east-1-mediaops-stats.s3.amazonaws.com/NBA/liveData/scoreboard/todaysScoreboard_00.json",
+                "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+            ):
+                try:
+                    official = normalize_official_nba(_get(official_url), requested)
+                    if official:
+                        return {"available": True, "games": official, "sport": sport,
+                                "updated_at": datetime.now(timezone.utc).isoformat(),
+                                "provider": "NBA", "partial": True}
+                    log.warning("Official NBA scoreboard returned no eligible games: %s", official_url)
+                except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
+                    log.warning("Official NBA scoreboard unavailable: %s (%s)", official_url, exc)
         url=f"{ESPN_SITE}/{US_SPORTS[sport]}/scoreboard"
         # Day-scoped requests avoid the 400/empty-range responses observed
         # on some leagues. A week of recent games plus near-future dates.
