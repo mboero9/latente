@@ -1,29 +1,19 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import {CLOSE, OPEN, fightView, showFight} from '../src/joshua-fury-model.ts';
+import test from "node:test";
+import assert from "node:assert/strict";
+import {runningTotal} from "../src/joshua-fury-model.ts";
 
-const now = Date.parse('2026-12-12T01:40:00Z');
-const base = {state:'waiting', checked_at:new Date(now).toISOString(), rounds:[]};
-test('Cardiff crosses midnight UTC and then leaves the home page', () => {
-  assert.equal(showFight(OPEN-1),false);
-  assert.equal(showFight(now),true);
-  assert.equal(showFight(CLOSE),false);
+const card = [{number: 1, score: [10, 9]}, {number: 2, score: [8, 10]}, {number: 3}];
+test("the selected round limits the running unofficial score", () => {
+  assert.deepEqual(runningTotal(card, 1), [10, 9]);
+  assert.deepEqual(runningTotal(card, 2), [18, 19]);
+  assert.equal(runningTotal(card, 3), null);
 });
-test('a clock cannot start rounds or declare a winner', () => {
-  const view = fightView(now,base);
-  assert.equal(view.onAir,false);
-  assert.equal(view.latest,0);
-  assert.equal(view.rounds.length,12);
-  assert.equal(view.final,null);
-  assert.equal(fightView(now + 180000,{...base,state:'on_air'}).onAir,false);
-  assert.equal(fightView(now,{...base,state:'on_air'},true).delayed,true);
-});
-test('only complete independent scores yield an unofficial total', () => {
-  const data = {...base, state:'reported',rounds:[{number:1, joshua:10,fury:9},{number:2,joshua:8,fury:10}]};
-  assert.deepEqual(fightView(now,data).totals,{joshua:18,fury:19});
-  assert.equal(fightView(now,data,true).latest,2);
-  data.rounds.push({number:3,joshua:null,fury:null});
-  assert.equal(fightView(now,data).totals.joshua,null);
-  data.rounds.push({number:13,joshua:10,fury:10});
-  assert.equal(fightView(now,data).latest,3);
+test("no score for a gap, missing points, invalid values or an out-of-range round", () => {
+  for (const through of [0, 13, 2.5, NaN]) assert.equal(runningTotal(card, through), null);
+  assert.equal(runningTotal([], 1), null);
+  assert.equal(runningTotal([card[1]], 1), null);
+  assert.equal(runningTotal([card[0], card[0]], 2), null);
+  for (const score of [[10], [9, 11], [0, 10], [10, 8.5]]) {
+    assert.equal(runningTotal([{number: 1, score}], 1), null);
+  }
 });

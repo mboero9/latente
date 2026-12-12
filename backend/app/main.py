@@ -72,7 +72,6 @@ app.add_middleware(
 # The upstream s-maxage allows the existing nginx proxy_cache to actually store
 # these responses; a blanket "no-store" previously prevented cache hits.
 PUBLIC_API_CACHE_SECONDS = {
-    "/api/combat/joshua-fury": 10,
     "/api/leagues": 300,
     "/api/status": 30,
     "/api/fixtures": 5,
@@ -795,9 +794,14 @@ def audit_coverage(country: str = Query("Argentina", max_length=60),
 
 
 @app.get("/api/combat/joshua-fury")
-def joshua_fury_status():
-    from .joshua_fury import coverage
-    return {"data": coverage(), "meta": meta([], source="joshua_fury_cardiff")}
+async def joshua_fury_status():
+    from .joshua_fury import scoreboard
+    data = await scoreboard()
+    return {"data": data, "meta": {
+        **meta([], source="joshua_fury_cardiff"),
+        "provider": "Netflix Tudum / CBS Sports / MMA Fighting / The Guardian",
+        "updated_at": data.get("checked_at"),
+    }}
 
 
 @app.get("/api/combat/featured")

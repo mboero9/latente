@@ -1,98 +1,106 @@
-import {useEffect, useState} from "preact/hooks";
-import {useApi} from "./api";
-import {CLOSE, RING_WALK_ESTIMATE, fightView, showFight, type Coverage} from "./joshua-fury-model";
+import { useEffect, useState } from "preact/hooks";
+import { useApi } from "./api";
+import type { Language } from "./i18n";
+import { runningTotal, type Round } from "./joshua-fury-model";
 import "./joshua-fury.css";
 
-const sources = {
-  cbs: "https://www.cbssports.com/boxing/news/tyson-fury-vs-anthony-joshua-live-updates-results-undercard-scorecard/live/",
-  mma: "https://www.mmafighting.com/boxing/525571/tyson-fury-vs-anthony-joshua-live-round-by-round-updates",
-  netflix: "https://www.netflix.com/tudum/features/tyson-fury-anthony-joshua-full-fight-card-results-winners",
-};
-const labels = {
-  es: {category:"Boxeo · Peso pesado", watch:"Dónde ver", wait:"A la espera del primer round",
-    approx:"Salida al ring", round:"Último round", onAir:"Estelar en Netflix", retry:"Actualización demorada",
-    total:"Total", card:"Tarjeta no oficial", log:"Round por round", won:"Ganó", draw:"Empate", decision:"por decisión"},
-  en: {category:"Boxing · Heavyweight", watch:"Watch on", wait:"Awaiting the first round",
-    approx:"Ring walks", round:"Latest round", onAir:"Main event on Netflix", retry:"Updates delayed",
-    total:"Total", card:"Unofficial card", log:"Round by round", won:"Winner", draw:"Draw", decision:"by decision"},
-  pt: {category:"Boxe · Peso pesado", watch:"Onde ver", wait:"Aguardando o primeiro round",
-    approx:"Entrada no ringue", round:"Último round", onAir:"Luta principal na Netflix", retry:"Atualização atrasada",
-    total:"Total", card:"Cartão não oficial", log:"Round a round", won:"Venceu", draw:"Empate", decision:"por decisão"},
+const start = Date.parse("2026-12-11T20:00:00-03:00");
+const end = Date.parse("2026-12-12T06:00:00-03:00");
+const report = "https://www.mmafighting.com/boxing/525571/tyson-fury-vs-anthony-joshua-live-round-by-round-updates";
+const alternate = "https://www.theguardian.com/sport/live/2026/dec/11/tyson-fury-v-anthony-joshua-heavyweight-boxing-updates-live";
+const results = "https://www.netflix.com/tudum/features/tyson-fury-anthony-joshua-full-fight-card-results-winners";
+
+const cbs = "https://www.cbssports.com/boxing/news/tyson-fury-vs-anthony-joshua-live-updates-results-undercard-scorecard/live/";
+
+type Fight = {
+  stage: "unknown" | "card" | "co_main" | "main" | "rounds" | "final" | "closed";
+  checked_at?: string;
+  source: "MMA Fighting" | "The Guardian" | "CBS Sports";
+  rounds: Round[];
+  stale?: boolean;
+  winner?: string;
+  method?: string;
 };
 
-export function JoshuaFury({language}:{language: keyof typeof labels}) {
+export function JoshuaFury({ language }: { language: Language }) {
   const [now, setNow] = useState(Date.now);
-  const active = showFight(now);
-  const {result, error} = useApi<Coverage>(active ? "/api/combat/joshua-fury" : null, 30000);
+  const [selected, select] = useState<number | null>(null);
+  const active = now >= start && now < end;
   useEffect(() => {
-    if (Date.now() >= CLOSE) return;
-    const timer = window.setInterval(() => {
-      const time = Date.now();
-      setNow(time);
-      if (time >= CLOSE) window.clearInterval(timer);
-    }, 15000);
-    return () => window.clearInterval(timer);
-  }, []);
-  const data = result?.data;
-  if (!active || data?.state === "expired") return null;
-  const t = labels[language];
-  const {rounds, latest, totals, delayed, final, onAir} = fightView(now, data, !!error);
-  const ko = final?.method === "tko" ? "TKO" :
-    final?.method === "ko" || final?.method === "knockout" ? "KO" : "";
-  const method = final?.method === "decision" ? t.decision :
-    ko ? (language === "en" ? "by " : "por ") + ko : "";
-  const estimate = language === "en" ? "Around 22:30 ARG" : "22:30 ARG aprox.";
-  const status = final ? final.winner === "draw" ? t.draw :
-      [t.won, final.winner, method].filter(Boolean).join(" ")
-    : latest ? t.round + " · " + latest + "/12"
-    : onAir ? t.onAir : now < RING_WALK_ESTIMATE ? <>{t.approx}<br/>{estimate}</> : t.wait;
-  return <section class="jf" aria-label="Anthony Joshua vs. Tyson Fury" data-no-translate>
-    <div class="jf-faceoff">
-      <img class="jf-art" src="/images/boxing/joshua-fury.webp" width="1400" height="560"
-        alt="Anthony Joshua vs. Tyson Fury" decoding="async" />
-      <div class="jf-meta"><span>{t.category}</span><span>Cardiff · 11 {language === "es" ? "DIC" : language === "pt" ? "DEZ" : "DEC"} 2026</span></div>
-      <h2 class="jf-title">
-        <span><small>Anthony</small><b>Joshua</b></span>
-        <em>VS</em>
-        <span><small>Tyson</small><b>Fury</b></span>
-      </h2>
-    </div>
-    <div class="jf-panel">
-      <div class="jf-top">
-        <div class="jf-copy" role="status" aria-live="polite">
-          <strong>{status}</strong>
-          {(delayed || (data && !data.scorecard_available && latest > 0)) && !final && <small>{t.retry}</small>}
-          {final && data?.result_source && <a href={sources[data.result_source]} target="_blank" rel="noopener noreferrer">
-            {data.result_source === "netflix" ? "Netflix" : data.result_source === "mma" ? "MMA Fighting" : "CBS Sports"} ↗
-          </a>}
+    if (!active) return;
+    const timer = window.setInterval(() => setNow(Date.now()), 15000);
+    return () => clearInterval(timer);
+  }, [active]);
+  const { result, error } = useApi<Fight>(active ? "/api/combat/joshua-fury" : null, 30000);
+  const fight = result?.data;
+  if (!active || fight?.stage === "closed") return null;
+
+  const t = (es: string, en: string, pt: string) => language === "es" ? es : language === "en" ? en : pt;
+  const list = fight?.rounds || [];
+  const last = list.at(-1);
+  const entry = list.find(round => round.number === selected) || last;
+  const final = fight?.stage === "final";
+  const checked = Date.parse(fight?.checked_at || "");
+  const delay = !final && (error || fight?.stale || (fight && (!Number.isFinite(checked) || now - checked > 90000)));
+  const source = fight?.source || "MMA Fighting";
+  const journal = source === "CBS Sports" ? cbs : source === "The Guardian" ? alternate : report;
+  const total = entry && runningTotal(list, entry.number);
+  const outcome = fight?.winner === "Empate" ? t("Empate", "Draw", "Empate")
+    : t("Ganó ", "Winner · ", "Vitória de ") + fight?.winner;
+  const stage = final ? t("Final", "Final", "Final") : delay ? t("En espera", "Pending", "Aguardando")
+    : last ? "Round " + last.number + "/12"
+    : fight?.stage === "main" ? t("Al aire", "On air", "No ar") : t("Previa", "Pre-fight", "Pré-luta");
+  const update = delay ? t("Esperando novedades", "Awaiting updates", "Aguardando notícias")
+    : fight?.stage === "co_main" ? t("Ahora", "Now", "Agora") + " · Wilder vs. Bakole"
+    : fight?.stage === "main" ? t("Esperando el primer reporte", "Awaiting the first report", "Aguardando o primeiro relato")
+    : t("A la espera de la campana", "Waiting for the bell", "Aguardando o gongo");
+  const tv = t("Dónde verlo", "Watch on", "Onde assistir");
+  return (
+    <section class="jf-card" aria-label="Anthony Joshua vs. Tyson Fury" data-no-translate="">
+      <div class="jf-poster">
+        <img src="/images/boxing/joshua-fury.webp" alt={t("Anthony Joshua frente a Tyson Fury", "Anthony Joshua faces Tyson Fury", "Anthony Joshua encara Tyson Fury")} width="1080" height="540" />
+        <h2 aria-label="Joshua vs. Fury"><span>JOSHUA</span><em>VS</em><span>FURY</span></h2>
+      </div>
+      <div class="jf-board">
+        <div class="jf-top">
+          <div class="jf-city">
+            <span>{t("Boxeo", "Boxing", "Boxe")} · {t("Peso pesado", "Heavyweight", "Peso pesado")}</span>
+            <small><svg width="13" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Cardiff · {t("Gales","Wales","País de Gales")}</small>
+          </div>
+          <a class="jf-tv" href="https://www.netflix.com/title/82792125" target="_blank" rel="noopener noreferrer" aria-label={tv + " · Netflix"}>
+            <svg width="17" height="24" viewBox="0 0 17 24" aria-hidden="true"><path fill="#b20710" d="M0 0h5v23l-5 .7zm12 0h5v23.7l-5-.7z"/><path fill="#fc1023" d="M0 0h5l12 23.7-5-.7z"/></svg>
+            <span><small>{tv}</small>Netflix</span>
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+          </a>
         </div>
-        <a class="jf-watch" href="https://www.netflix.com/ar/title/82792125"
-          target="_blank" rel="noopener noreferrer">
-          <svg width="17" height="24" viewBox="0 0 18 30" aria-hidden="true">
-            <path fill="#b20710" d="M0 0h6v29l-6 1zm12 0h6v30l-6-1z"/>
-            <path fill="#ff1226" d="M0 0h6l12 30-6-1z"/>
-          </svg>
-          <span><small>{t.watch}</small>Netflix</span>
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-            <path d="M4 16 16 4M5 4h11v11"/>
-          </svg>
-        </a>
+        <div class="jf-status" aria-live="polite">
+          <strong>{final ? outcome : t("Round a round", "Round by round", "Round a round")}</strong>
+          <span data-state={final ? "done" : delay ? "delay" : last ? "confirmed" : "pre"}>{stage}</span>
+        </div>
+        <div class="jf-track" role="group" aria-label={t("Seguimiento de los 12 rounds", "12-round tracker", "Acompanhe os 12 rounds")}>
+          {Array.from({ length: 12 }, (_, idx) => {
+            const n = idx + 1;
+            const row = list.find(r => r.number === n);
+            return <button key={n} type="button" disabled={!row}
+              aria-label={"Round " + n + (row?.score ? " · Joshua " + row.score[0] + " / Fury " + row.score[1] : "")}
+              aria-pressed={final ? selected === n : entry?.number === n} onClick={() => select(n === selected || (!final && n === last?.number) ? null : n)}>{n}</button>;
+          })}
+        </div>
+        <div class="jf-foot">
+          {entry && (!final || selected) ? <span>
+            <b>R{entry.number}</b> {entry.score
+              ? "Joshua " + entry.score[0] + " – " + entry.score[1] + " Fury"
+              : t("Reportado", "Reported", "Registrado")}
+          </span> : <span>{final ? (language === "es" && fight?.method || t("Resultado", "Result", "Resultado")) : update}</span>}
+          {final && !selected ? <a href={results} target="_blank" rel="noopener noreferrer">Netflix Tudum ↗</a>
+            : <a href={journal} target="_blank" rel="noopener noreferrer">{source} ↗</a>}
+        </div>
+        {entry?.score && (!final || selected) && <small class="jf-note">
+          {t("Tarjeta no oficial", "Unofficial scorecard", "Placar não oficial")}
+          {total && entry.number > 1 && <b> {t("Acumulado", "Total", "Parcial")} R{entry.number} · Joshua {total[0]} – {total[1]} Fury</b>}
+        </small>}
+        {delay && last && <small class="jf-note">{update}</small>}
       </div>
-      <table class="jf-rounds" aria-label={t.log + " · " + t.card + " CBS Sports"}>
-        <thead><tr><th scope="col">Round</th>
-          {rounds.map((r,i) => <th key={i} class={r ? "jf-reported" : ""} scope="col">{i+1}</th>)}
-          <th scope="col">{t.total}</th>
-        </tr></thead>
-        <tbody>{(["joshua", "fury"] as const).map(key => <tr key={key}>
-          <th scope="row">{key === "joshua" ? "Joshua" : "Fury"}</th>
-          {rounds.map((r,i) => <td key={i} class={r?.[key] != null ? "jf-scored" : ""}>{r?.[key] ?? "–"}</td>)}
-          <td>{totals[key] ?? "–"}</td>
-        </tr>)}</tbody>
-      </table>
-      <div class="jf-sources">
-        <a href={sources.cbs} target="_blank" rel="noopener noreferrer">{t.card} · CBS Sports ↗</a>
-        <a href={sources.mma} target="_blank" rel="noopener noreferrer">{t.log} ↗</a>
-      </div>
-    </div>
-  </section>;
+    </section>
+  );
 }

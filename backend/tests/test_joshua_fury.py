@@ -1,75 +1,98 @@
-from datetime import datetime, timezone
 import json
+from unittest import IsolatedAsyncioTestCase, TestCase
+from unittest.mock import AsyncMock, patch
 
-import pytest
 from app import joshua_fury as fight
+from app.joshua_fury import broadcast, guardian_report, report
 
-NOW = datetime(2026, 12, 12, 1, 32, tzinfo=timezone.utc)
-
-
-@pytest.fixture(autouse=True)
-def clear():
-    fight._cache.update(until=0, data=None)
+TITLE = "<h1>Tyson Fury vs. Anthony Joshua live round-by-round</h1>"
 
 
-def article(**props):
-    return '<script type="application/ld+json">' + json.dumps(
-        {"headline": "Tyson Fury vs. Anthony Joshua", **props}) + '</script>'
+class TestCardiff(TestCase):
+    def test_pregenerated_headings_and_sidebar_do_not_start_a_fight(self):
+        headings = "".join(f"<h2>Round {i}:</h2>" for i in range(1, 13))
+        self.assertEqual(report(TITLE + headings + "<h2>More</h2><p>Fury and Joshua.</p>"), [])
+        self.assertEqual(report(TITLE + headings + "<p>Tyson Fury vs Anthony Joshua</p>"), [])
+        self.assertIsNone(report("<h1>Other fight</h1><h2>Round 1</h2><p>Tyson Fury scores</p>"))
+
+    def test_order_joshua_fury_and_no_estimate(self):
+        page = TITLE + """<h2>Round 1:</h2><p>Fury starts the round.</p>
+            <p>MMA Fighting scores the round 10-9, Fury.</p>
+            <h2>Round 2</h2><p>MMA Fighting scores the round 10–8 Joshua.</p>
+            <h2>Round 3:</h2><p>Joshua and Fury in the ring</p>
+            <h2>Round 4:</h2><h2>Round 5:</h2>"""
+        self.assertEqual(report(page), [{"number": 1, "score": [9, 10]},
+                                        {"number": 2, "score": [10, 8]}, {"number": 3}])
+
+    def test_alternate_card_does_not_pick_up_an_undercard(self):
+        text = TITLE + "<p><strong>Round 1</strong></p><p>Guardian’s unofficial score: Wilder 9-10 Bakole</p>"
+        self.assertEqual(guardian_report(text), [])
+        self.assertEqual(guardian_report(text.replace("Wilder", "Fury").replace("Bakole", "Joshua")),
+                         [{"number": 1, "score": [10, 9]}])
+
+    def test_broadcast_does_not_confuse_preliminaries_and_result(self):
+        text = TITLE + "<li>CURRENTLY LIVE ON NETFLIX: Deontay Wilder vs. Martin Bakole</li>"
+        self.assertEqual(broadcast(text.replace("LIVE ON NETFLIX", "ONGOING")), {"stage": "co_main"})
+        self.assertEqual(broadcast(TITLE + "<p>Tyson Fury and Anthony Joshua fought to a draw.</p>"),
+                         {"stage": "final", "winner": "Empate"})
+        self.assertEqual(broadcast(text + "<p>Moses Jolly defeated Igor Macedo by decision</p>"),
+                         {"stage": "co_main"})
+        self.assertEqual(broadcast(TITLE + "<li>CURRENTLY LIVE ON NETFLIX: Tyson Fury vs. Anthony Joshua</li>"),
+                         {"stage": "main"})
+        self.assertEqual(broadcast(TITLE + "<p>Anthony Joshua defeated Tyson Fury by unanimous decision.</p>"),
+                         {"stage": "final", "winner": "Joshua", "method": "decisión unánime"})
 
 
-def blog(*titles):
-    return article(**{"@type": "LiveBlogPosting", "liveBlogUpdate": [{"headline": t} for t in titles]})
+class TestRoundUpdates(IsolatedAsyncioTestCase):
+    async def test_outage_keeps_last_report_and_does_not_invent_a_round(self):
+        async def fake(client, url):
+            return (TITLE + "<h2>Round 1:</h2><p>Fury and Joshua in the ring.</p>"
+                    if url == fight.REPORT else "")
 
+        with (patch.object(fight.httpx, "AsyncClient"), patch.object(fight, "datetime") as clock, patch.object(fight, "_last", {}),
+              patch.object(fight, "_expires", 0), patch.object(fight, "_download", AsyncMock(side_effect=fake)) as get):
+            clock.now.return_value = fight.START
+            first = await fight.scoreboard()
+            self.assertEqual(first["rounds"], [{"number": 1}])
+            self.assertEqual(first, await fight.scoreboard())
+            self.assertEqual(get.await_count, 4)
+            fight._expires = 0
+            get.side_effect = None
+            get.return_value = ""
+            later = await fight.scoreboard()
+            self.assertTrue(later["stale"])
+            self.assertEqual(later["rounds"], first["rounds"])
+            clock.now.return_value = fight.END
+            self.assertEqual((await fight.scoreboard())["stage"], "closed")
+            self.assertEqual(get.await_count, 8)
 
-def test_expires_and_never_polls_outside_event():
-    for now in [datetime(2026, 12, 11, 19, tzinfo=timezone.utc), fight.END]:
-        assert fight.coverage(now, lambda url: pytest.fail(url))["state"] == "expired"
+class TestScorecards(TestCase):
+    def test_cbs_only_takes_full_pairs_and_never_uses_totals(self):
+        def row(cells):
+            return '<tr>' + ''.join(f'<td>{c}</td>' for c in cells) + '</tr>'
+        table = '<table>' + row(["Round", *range(1, 13), "Total"]) + row(
+            ["Fury", 10, 8, 11] + ["<br>"] * 9 + [18]) + row(
+            ["Joshua", 9, 10, 9] + [""] * 9 + [19]) + '</table>'
+        self.assertEqual(fight.cbs_report(table), [{"number": 1, "score": [9, 10]}, {"number": 2, "score": [10, 8]}])
+        self.assertIsNone(fight.cbs_report(table.replace("Fury", "Wilder")))
+        self.assertEqual(fight.cbs_report(table.replace("Joshua</td><td>9</td>", "Joshua</td><td></td>")), [])
 
+    def test_cbs_ignores_undercard_and_bad_numbers(self):
+        def page(*titles):
+            return '<script type="application/ld+json">' + json.dumps(
+                {"@type": "LiveBlogPosting", "headline": "Tyson Fury vs. Anthony Joshua",
+                 "liveBlogUpdate": [{"headline": title} for title in titles]}) + "</script>"
+        match = page("Martin Bakole vs. Deontay Wilder -- Round 1: 10-9 Wilder",
+                     "Tyson Fury vs. Anthony Joshua -- Round 1: 10-9 Fury",
+                     "Anthony Joshua vs. Tyson Fury -- Round 2: 10-8 Joshua (19-18)",
+                     "Fury vs. Joshua -- Round 13: 10-9 Fury")
+        self.assertEqual(fight.cbs_report(match), [{"number": 1, "score": [9, 10]}, {"number": 2, "score": [10, 8]}])
+        self.assertIsNone(fight.cbs_report(page("Wilder vs. Bakole -- Round 1: 10-9 Wilder")))
 
-def test_no_false_live_from_undercard_prediction_and_empty_rounds():
-    pages = {fight.CBS: blog("Wilder vs. Bakole -- Round 6: 10-9 Wilder",
-                             "Result: Moses Jolly def. Igor Adiel via unanimous decision"),
-             fight.MMA: article(url=fight.MMA, articleBody="Round 1:\nRound 2:\nRound 12:"),
-             fight.NETFLIX: "Fury vs. Joshua<br>CURRENTLY LIVE ON NETFLIX: Deontay Wilder vs. Martin Bakole"}
-    data = fight.coverage(NOW, pages.get)
-    assert data["state"] == "waiting" and not data["rounds"] and not data["result"]
-
-
-def test_scores_require_matching_pair_and_never_take_totals_or_undercard():
-    def row(cells):
-        return '<tr>' + ''.join(f'<td>{c}</td>' for c in cells) + '</tr>'
-    table = '<table>' + row(["Round", *range(1, 13), "Total"]) + row(
-        ["Fury", 10, 8, 11] + ["<br>"] * 9 + [18]) + row(
-        ["Joshua", 9, 10, 9] + [""] * 9 + [19]) + '</table>'
-    assert fight.scorecard(table) == {1: (9, 10), 2: (10, 8)}
-    assert not fight.scorecard(table.replace('Fury', 'Wilder'))
-    assert fight.parse_cbs(blog("Anthony Joshua vs. Tyson Fury -- Round 2: 10-8 Joshua (19-18)",
-                               "Fury vs. Joshua -- Round 13: 10-9 Fury"))[0] == {2: (10, 8)}
-
-
-def test_secondary_coverage_never_invents_points():
-    mma = article(url=fight.MMA, articleBody="Round 1: Joshua opens up with a jab. Fury steps back.\nRound 2:")
-    data = fight.coverage(NOW, lambda url: mma if url == fight.MMA else "")
-    assert data["rounds"] == [{"number": 1, "joshua": None, "fury": None, "source": "mma"}]
-    assert not data["scorecard_available"]
-    assert fight.parse_netflix("CURRENTLY LIVE ON NETFLIX: <i>Tyson Fury</i> vs. Anthony Joshua")[0]
-
-
-def test_shared_cache_outage_final_and_no_assumed_winner():
-    calls = []
-    def fetch(url):
-        calls.append(url)
-        return blog("Tyson Fury vs. Anthony Joshua -- Round 1: 10-9 Fury") if url == fight.CBS else ""
-    first = fight.coverage(NOW, fetch)
-    assert first["state"] == "reported" and first["rounds"][0]["joshua"] == 9
-    assert fight.coverage(NOW, fetch) == first and len(calls) == 3
-    fight._cache["until"] = 0
-    data = fight.coverage(NOW, lambda url: "")
-    assert data["state"] == "unavailable" and data["rounds"] == first["rounds"]
-    assert not data["result"]
-    fight._cache["until"] = 0
-    final = fight.coverage(NOW, lambda url: "Anthony Joshua defeated Tyson Fury by TKO" if url == fight.NETFLIX else "")
-    assert final["result"] == {"winner": "Joshua", "method": "tko"}
-    assert final["result_source"] == "netflix"
-    fight._cache["until"] = 0
-    assert fight.coverage(NOW, lambda url: "")["state"] == "final"
+    def test_best_card_does_not_mix_journalists_or_lose_published_scores(self):
+        cbs = [{"number": 1, "score": [9, 10]}]
+        alternative = [{"number": 1, "score": [10, 9]}, {"number": 2, "score": [10, 8]}]
+        self.assertEqual(fight.best_card(cbs, [], alternative, {}), ("The Guardian", alternative, False))
+        self.assertEqual(fight.best_card(cbs, alternative[:1], [], {}), ("CBS Sports", cbs, False))
+        self.assertEqual(fight.best_card(None, [{"number": 1}], [],
+            {"source": "CBS Sports", "rounds": cbs}), ("CBS Sports", cbs, True))
