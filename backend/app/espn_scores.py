@@ -155,6 +155,18 @@ def normalize_official_nba(data, requested):
                 return f'{t["teamCity"]} {t["teamName"]}'
             def logo(t):
                 return f'https://cdn.nba.com/logos/nba/{t["teamId"]}/global/L/logo.svg'
+            def team_details(team):
+                current = _number(game.get("period")) or 0
+                periods = {}
+                for entry in team.get("periods") or []:
+                    if not isinstance(entry, dict):
+                        continue
+                    period = _number(entry.get("period"))
+                    points = _number(entry.get("score"))
+                    if state != "pre" and period is not None and 1 <= period <= current and points is not None and 0 <= points <= 300:
+                        periods[period] = points
+                return {"periods": [{"period": p, "points": v} for p, v in sorted(periods.items())],
+                        "scorer": None}
             rows.append({"id": "nba-official-" + str(game["gameId"]), "league": "NBA",
                          "date": start.isoformat(), "home": name(h), "away": name(a),
                          "home_logo": logo(h), "away_logo": logo(a),
@@ -163,7 +175,8 @@ def normalize_official_nba(data, requested):
                          "status": (game.get("gameStatusText") or "").strip(),
                          "period": game.get("period"), "clock": display_clock,
                          "state": state, "completed": state == "post",
-                         "provider": "NBA", "source": "nba_official"})
+                         "provider": "NBA", "source": "nba_official",
+                         "nba": {"home": team_details(h), "away": team_details(a)}})
         except (KeyError, TypeError, ValueError, AttributeError):
             continue
     return rows
