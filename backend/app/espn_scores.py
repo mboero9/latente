@@ -148,7 +148,10 @@ def us_scoreboard(sport, day=None):
 
     from .sports_read_model import snapshot_scoreboard
     primary = snapshot_scoreboard(sport, date_key)
-    if primary and not primary.get("stale"):
+    fresh_primary = bool(primary and not primary.get("stale"))
+    # An incomplete NBA snapshot must not suppress live games missing from it.
+    supplement_nba = fresh_primary and sport == "nba" and primary.get("partial")
+    if fresh_primary and not supplement_nba:
         return primary
 
     def produce():
@@ -199,6 +202,31 @@ def us_scoreboard(sport, day=None):
                 "message":None if ordered else
                   "ESPN no entregó encuentros verificables en los días consultados."}
     result = _cached(("scoreboard_fast_v5",sport,date_key),30 if sport == "nba" else 600,produce)
+    if supplement_nba:
+        # Keep API-Sports authoritative for games it covers. Add only distinct
+        # ESPN fixtures; IDs belong to different provider namespaces.
+        games = list(primary.get("games") or [])
+        def fixture_key(game):
+            teams = tuple(sorted(" ".join(str(game.get(side) or "").casefold().split())
+                                 for side in ("home", "away")))
+            try:
+                kickoff = datetime.fromisoformat(str(game.get("date")).replace("Z", "+00:00"))
+                match_day = kickoff.astimezone(timezone.utc).date().isoformat()
+            except (ValueError, TypeError):
+                match_day = str(game.get("date") or "")[:10]
+            return teams, match_day
+        keys = {fixture_key(game) for game in games}
+        for game in result.get("games") or []:
+            key = fixture_key(game)
+            if key not in keys:
+                games.append({**game, "source": "espn", "provider": "ESPN",
+                              "updated_at": result.get("updated_at")})
+                keys.add(key)
+        if len(games) > len(primary.get("games") or []):
+            return {**primary, "games": sorted(games, key=lambda g: g.get("date") or ""),
+                    "provider": "API-Sports + ESPN",
+                    "message": "API-Sports con contingencia ESPN para encuentros faltantes."}
+        return primary
     return primary if primary and not result.get("available") else result
 
 
