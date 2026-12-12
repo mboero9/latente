@@ -793,6 +793,17 @@ def audit_coverage(country: str = Query("Argentina", max_length=60),
             note="Cobertura real importada; cero no significa que el proveedor no cubra ese dato.")}
 
 
+@app.get("/api/combat/joshua-fury")
+async def joshua_fury_status():
+    from .joshua_fury import scoreboard
+    data = await scoreboard()
+    return {"data": data, "meta": {
+        **meta([], source="joshua_fury_cardiff"),
+        "provider": "Netflix Tudum / MMA Fighting / The Guardian",
+        "updated_at": data.get("checked_at"),
+    }}
+
+
 @app.get("/api/combat/featured")
 def featured_combat_status():
     from .featured_ufc import featured_ufc

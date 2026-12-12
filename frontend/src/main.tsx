@@ -48,6 +48,7 @@ import { ArgentinaAnnual } from "./argentina-annual";
 
 import { BocaChampionHome } from "./boca-champion";
 import { WeekendPublications } from "./weekend-publications";
+import { JoshuaFury } from "./joshua-fury";
 import { F1LiveTiming } from "./f1-live-timing";
 import "./f1-race-home.css";
 
@@ -2241,6 +2242,8 @@ function App() {
           </div>
         </aside>
         <main id="main" tabIndex={-1}>
+          {mode !== "demo" && (!view || (view === "sport" && rawId === "boxing")) &&
+            <JoshuaFury language={language}/>}
           {!view && <F1LiveTiming compact homePlacement="mobile"/>}
           {!view && <MobileHomeShortcuts/>}
           {/* Desktop: Betsson on the left; timezone and subscription on the right. */}
