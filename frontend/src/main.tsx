@@ -2242,7 +2242,7 @@ function App() {
           </div>
         </aside>
         <main id="main" tabIndex={-1}>
-          {mode !== "demo" && (!view || (view === "sport" && rawId === "boxing")) &&
+          {mode !== "demo" && view === "sport" && rawId === "boxing" &&
             <JoshuaFury language={language}/>}
           {!view && <F1LiveTiming compact homePlacement="mobile"/>}
           {!view && <MobileHomeShortcuts/>}
