@@ -17,7 +17,7 @@ class TestNBAPartialScoreboard(TestCase):
         fallback = {"available": True, "games": [duplicate, missing]}
         with patch("app.sports_read_model.snapshot_scoreboard", return_value=primary), \
              patch("app.espn_scores._cached", return_value=fallback):
-            result = us_scoreboard("nba", day)
+            result = us_scoreboard("nba")
         self.assertEqual([g["id"] for g in result["games"]], ["api-1", "espn-2"])
         self.assertEqual(result["games"][0]["home_score"], 100)
         self.assertEqual(result["games"][1]["source"], "espn")
