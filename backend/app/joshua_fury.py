@@ -103,7 +103,7 @@ def broadcast(html):
     for tag, line in rows:
         if tag not in ("p", "li", "h2", "h3", "h4"):
             continue
-        if "CURRENTLY LIVE ON NETFLIX" in line.upper():
+        if re.search(r"\b(?:CURRENTLY (?:LIVE|ONGOING)|LIVE NOW|NOW LIVE|IN PROGRESS)\b", line, re.I):
             if "Wilder" in line and "Bakole" in line:
                 info["stage"] = "co_main"
             elif "Fury" in line and "Joshua" in line:
@@ -122,7 +122,7 @@ def broadcast(html):
                     result["method"] = method
                     break
             return result
-        if re.search(r"^(?:Tyson )?Fury (?:and|vs\.?) (?:Anthony )?Joshua (?:fought to|ended in) a .*?\bdraw\b", line, re.I):
+        if re.search(r"^(?:Tyson )?Fury (?:and|vs\.?) (?:Anthony )?Joshua (?:fought to|ended in) a (?:\w+ )?draw\b", line, re.I):
             return {"stage": "final", "winner": "Empate"}
     return info
 
@@ -160,12 +160,14 @@ async def scoreboard():
         rounds, info = report(blog), broadcast(card)
         other = guardian_report(alternate)
         source = "MMA Fighting"
-        if other and len(other) > len(rounds or []):
+        if other and (len(other) > len(rounds or []) or (
+                len(other) == len(rounds or []) and not all(r.get("score") for r in rounds))):
             rounds, source = other, "The Guardian"
         prior = _last.get("rounds", [])
-        stale = rounds is None or len(rounds) < len(prior)
-        confirmed = prior if stale else rounds
-        if stale:
+        missing = rounds is None or len(rounds) < len(prior)
+        stale = missing and (bool(prior) or info.get("stage") not in ("co_main", "main"))
+        confirmed = prior if missing else rounds
+        if missing:
             source = _last.get("source", source)
         if _last.get("stage") == "final" and info.get("stage") != "final":
             info = {k: _last[k] for k in ("stage", "winner", "method") if k in _last}

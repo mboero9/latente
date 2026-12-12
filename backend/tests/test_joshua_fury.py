@@ -1,4 +1,7 @@
-from unittest import TestCase
+from unittest import IsolatedAsyncioTestCase, TestCase
+from unittest.mock import AsyncMock, patch
+
+from app import joshua_fury as fight
 from app.joshua_fury import broadcast, guardian_report, report
 
 TITLE = "<h1>Tyson Fury vs. Anthony Joshua live round-by-round</h1>"
@@ -28,9 +31,36 @@ class TestCardiff(TestCase):
 
     def test_broadcast_does_not_confuse_preliminaries_and_result(self):
         text = TITLE + "<li>CURRENTLY LIVE ON NETFLIX: Deontay Wilder vs. Martin Bakole</li>"
+        self.assertEqual(broadcast(text.replace("LIVE ON NETFLIX", "ONGOING")), {"stage": "co_main"})
+        self.assertEqual(broadcast(TITLE + "<p>Tyson Fury and Anthony Joshua fought to a draw.</p>"),
+                         {"stage": "final", "winner": "Empate"})
         self.assertEqual(broadcast(text + "<p>Moses Jolly defeated Igor Macedo by decision</p>"),
                          {"stage": "co_main"})
         self.assertEqual(broadcast(TITLE + "<li>CURRENTLY LIVE ON NETFLIX: Tyson Fury vs. Anthony Joshua</li>"),
                          {"stage": "main"})
         self.assertEqual(broadcast(TITLE + "<p>Anthony Joshua defeated Tyson Fury by unanimous decision.</p>"),
                          {"stage": "final", "winner": "Joshua", "method": "decisión unánime"})
+
+
+class TestRoundUpdates(IsolatedAsyncioTestCase):
+    async def test_outage_keeps_last_report_and_does_not_invent_a_round(self):
+        async def fake(client, url):
+            return (TITLE + "<h2>Round 1:</h2><p>Fury and Joshua in the ring.</p>"
+                    if url == fight.REPORT else "")
+
+        with (patch.object(fight.httpx, "AsyncClient"), patch.object(fight, "datetime") as clock, patch.object(fight, "_last", {}),
+              patch.object(fight, "_expires", 0), patch.object(fight, "_download", AsyncMock(side_effect=fake)) as get):
+            clock.now.return_value = fight.START
+            first = await fight.scoreboard()
+            self.assertEqual(first["rounds"], [{"number": 1}])
+            self.assertEqual(first, await fight.scoreboard())
+            self.assertEqual(get.await_count, 3)
+            fight._expires = 0
+            get.side_effect = None
+            get.return_value = ""
+            later = await fight.scoreboard()
+            self.assertTrue(later["stale"])
+            self.assertEqual(later["rounds"], first["rounds"])
+            clock.now.return_value = fight.END
+            self.assertEqual((await fight.scoreboard())["stage"], "closed")
+            self.assertEqual(get.await_count, 6)
