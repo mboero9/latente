@@ -166,11 +166,13 @@ def match_payload(s, rows):
         )
     }
     from .aggregate_scores import aggregate_scores
+    from .fixture_venue_corrections import verified_venue_fields
     aggregates = aggregate_scores(s, rows, settings.mode)
     now = utcnow()
     return [
         {
             **public(r),
+            **verified_venue_fields(r),
             "aggregate": aggregates.get(r.id),
             "score_provider": "ESPN" if isinstance(r.score, dict) and isinstance(r.score.get("_latente_backup"), dict) else "API-Football",
             "home": teams[r.home_id],
