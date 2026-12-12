@@ -24,7 +24,7 @@ class TestCardiff(TestCase):
                                         {"number": 2, "score": [10, 8]}, {"number": 3}])
 
     def test_alternate_card_does_not_pick_up_an_undercard(self):
-        text = TITLE + "<h2>Round 1</h2><p>Guardian’s unofficial score: Wilder 9-10 Bakole</p>"
+        text = TITLE + "<p><strong>Round 1</strong></p><p>Guardian’s unofficial score: Wilder 9-10 Bakole</p>"
         self.assertEqual(guardian_report(text), [])
         self.assertEqual(guardian_report(text.replace("Wilder", "Fury").replace("Bakole", "Joshua")),
                          [{"number": 1, "score": [10, 9]}])

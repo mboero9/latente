@@ -83,9 +83,12 @@ def guardian_report(html):
     # in the score, as well as the round number in a heading.
     current, rounds = None, {}
     for tag, line in _event_rows(html):
-        if tag.startswith("h"):
+        if tag.startswith("h") or (tag == "p" and line.lower().startswith("round ")):
             heading = re.fullmatch(r"Round\s+([1-9]|1[0-2])\s*[:.]?", line, re.I)
-            current = int(heading[1]) if heading else None
+            if heading:
+                current = int(heading[1])
+            elif tag.startswith("h"):
+                current = None
         elif current and tag == "p":
             match = re.search(r"Guardian.s unofficial score:\s*(Fury|Joshua)\s+"
                               r"(10|[6-9])\s*[-–—]\s*(10|[6-9])\s+(Fury|Joshua)\b", line, re.I)
