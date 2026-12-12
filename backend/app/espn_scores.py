@@ -150,7 +150,7 @@ def us_scoreboard(sport, day=None):
     primary = snapshot_scoreboard(sport, date_key)
     fresh_primary = bool(primary and not primary.get("stale"))
     # An incomplete NBA snapshot must not suppress live games missing from it.
-    supplement_nba = fresh_primary and sport == "nba" and primary.get("partial")
+    supplement_nba = fresh_primary and sport == "nba" and day is None and primary.get("partial")
     if fresh_primary and not supplement_nba:
         return primary
 
@@ -203,6 +203,8 @@ def us_scoreboard(sport, day=None):
                   "ESPN no entregó encuentros verificables en los días consultados."}
     result = _cached(("scoreboard_fast_v5",sport,date_key),30 if sport == "nba" else 600,produce)
     if supplement_nba:
+        if result.get("stale"):
+            return primary
         # Keep API-Sports authoritative for games it covers. Add only distinct
         # ESPN fixtures; IDs belong to different provider namespaces.
         games = list(primary.get("games") or [])
