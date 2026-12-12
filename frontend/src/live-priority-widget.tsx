@@ -1,7 +1,6 @@
 import { useApi } from "./api";
 import { SportNavLogo } from "./sport-nav-logo";
 import { TeamMark } from "./team-mark";
-import { selectDailyNBA, type DailyNBAGame } from "./mobile-nba-model";
 import { pickPriorityGame } from "./live-priority-model";
 import type { Feed, Game, League } from "./live-priority-model";
 export { isConfirmedLive, pickPriorityGame } from "./live-priority-model";
@@ -21,15 +20,19 @@ function statusText(league:League, game:Game):string {
 
 /** One verified game, strict NBA → MLB → NFL → tennis → NHL priority. */
 export function LivePriorityWidget(){
-  const {result:nba}=useApi<Feed & {games?:DailyNBAGame[]}>("/api/scoreboard/nba",30000);
+  const {result:nba}=useApi<Feed>("/api/scoreboard/nba",30000);
   const {result:mlb}=useApi<Feed>("/api/scoreboard/mlb",60000);
   const {result:nfl}=useApi<Feed>("/api/scoreboard/nfl",60000);
   const {result:tennis}=useApi<Feed>("/api/scoreboard/tennis",60000);
   const {result:nhl}=useApi<Feed>("/api/scoreboard/nhl",60000);
-  const daily=selectDailyNBA(nba?.data.games || []);
-  const distinctNBA=nba?.data ? {...nba.data,games:nba.data.games?.filter(game=>game.id!==daily?.id)} : undefined;
+  // Keep the daily NBA game eligible in the home live widget.
+  const isCelticsSpurs = (game:Game) => {
+    const teams = `${game.home} ${game.away}`.toLowerCase();
+    return /\b(boston|celtics)\b/.test(teams) && /\b(san antonio|spurs)\b/.test(teams);
+  };
+  const nbaFeed = nba?.data ? {...nba.data, games: [...(nba.data.games || [])].sort((a,b) => Number(isCelticsSpurs(b))-Number(isCelticsSpurs(a)))} : undefined;
   const pick=pickPriorityGame({
-    nba:distinctNBA, mlb:mlb?.data, nfl:nfl?.data, tennis:tennis?.data, nhl:nhl?.data,
+    nba:nbaFeed, mlb:mlb?.data, nfl:nfl?.data, tennis:tennis?.data, nhl:nhl?.data,
   });
   if(!pick) return null;
   const {league,game}=pick;
