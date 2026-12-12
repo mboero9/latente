@@ -1,0 +1,159 @@
+@font-face {
+  font-family: BarlowFight;
+  src: url("/fonts/boxing/barlow-fight.woff") format("woff");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+.jf-card {
+  container: fight / inline-size;
+  --jf-sky: #62ceff;
+  --jf-ice: #c8dbed;
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  overflow: hidden;
+  margin: 0 0 18px;
+  border-radius: 17px;
+  background: linear-gradient(112deg, #02070d 40%, #0b1929 82%, #102237);
+  color: #f7fbff;
+  box-shadow: 0 6px 18px #041c341a;
+  font-variant-numeric: tabular-nums;
+}
+.jf-poster {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(210px, 21cqw, 276px);
+}
+.jf-poster img, .jf-poster::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+  z-index: -2;
+}
+.jf-poster::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, transparent 87%, #040b13 100%),
+    linear-gradient(transparent 48%, #03081235 61%, #050b14d9 100%);
+}
+.jf-poster h2 {
+  position: absolute;
+  bottom: 7%;
+  width: 100%;
+  display: flex;
+  gap: .19em;
+  align-items: center;
+  justify-content: center;
+  font: italic 700 clamp(41px, 6.15cqw, 80px)/1 BarlowFight, Impact, sans-serif;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  filter: drop-shadow(0 2px 0 #55616f) drop-shadow(0 4px 3px #000);
+}
+.jf-poster h2 span {
+  background: linear-gradient(#fff 23%, #c3cfdc 51%, #f3faff 56%, #a4b0bf 90%);
+  color: transparent;
+  background-clip: text;
+  padding: 0 .05em .04em;
+}
+.jf-poster h2 em {
+  font-size: .62em;
+  color: #ff883c;
+}
+.jf-board {
+  padding: clamp(16px, 1.9cqw, 27px) clamp(18px, 2.7cqw, 38px) clamp(16px, 1.9cqw, 27px) clamp(12px, 2.1cqw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: clamp(10px, 1.15cqw, 16px);
+}
+.jf-top, .jf-status, .jf-foot, .jf-city small, .jf-tv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.jf-city span {
+  color: var(--jf-sky);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .115em;
+  font-size: clamp(10px, 1cqw, 13px);
+}
+.jf-city small {
+  color: var(--jf-ice);
+  font-size: 13px;
+  justify-content: flex-start;
+  gap: 4px;
+  margin-top: 4px;
+}
+.jf-tv {
+  background: #03070da8;
+  border: 1px solid #fff3;
+  color: white;
+  border-radius: 10px;
+  gap: 10px;
+  padding: 7px 12px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.jf-tv small { display: block; font-size: 11px; color: var(--jf-ice); font-weight: 500; margin: 0 0 2px; }
+.jf-tv:hover { background: #151f30; color: white; border-color: #ffffff80; }
+.jf-status strong { font-size: clamp(21px, 2.5cqw, 32px); letter-spacing: -.035em; line-height: 1.1; }
+.jf-status span {
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  padding: 5px 9px;
+  border-radius: 6px;
+  color: #ffb574;
+  background: #ef732127;
+}
+.jf-status span[data-state="confirmed"] { color: #ffe6dd; background: #9c2f13; }
+.jf-status span[data-state="done"] { color: #8cf3d4; background: #1e635878; }
+.jf-status span[data-state="delay"] { background: #ffffff14; color: var(--jf-ice); }
+.jf-track { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(3px, .45cqw, 8px); }
+.jf-track button {
+  display: grid;
+  place-items: center;
+  font-size: clamp(13px, 1.3cqw, 16px);
+  font-weight: 750;
+  border-radius: 6px;
+  min-width: 0;
+  min-height: clamp(32px, 3.4cqw, 44px);
+  padding: 0;
+  border: 1px solid #3197c7;
+  color: #c5efff;
+  background: #183e56;
+}
+.jf-track button:disabled { color: #b8c7d8; background: #ffffff0c; border-color: #ffffff26; opacity: 1; }
+.jf-track button[aria-pressed="true"], .jf-track button:enabled:hover { background: var(--jf-sky); color: #03162a; }
+.jf-foot { color: var(--jf-ice); font-size: clamp(12px, 1.1cqw, 14px); flex-wrap: wrap; }
+.jf-foot b { color: var(--jf-sky); margin-right: 3px; }
+.jf-foot a { color: var(--jf-sky); font-weight: 650; }
+.jf-foot a:hover { color: white; text-decoration: underline; }
+.jf-note { color: var(--jf-ice); font-size: 11px; margin-top: -6px; }
+@container fight (max-width: 730px) {
+  .jf-poster, .jf-board { grid-column: 1 / -1; }
+  .jf-poster { min-height: 0; height: min(49cqw, 245px); }
+  .jf-poster h2 { font-size: min(13.1cqw, 74px); bottom: 7%; }
+  .jf-poster::after { background: linear-gradient(transparent 45%, #03081257 70%, #07111e 100%); }
+  .jf-board { background: linear-gradient(#07111e, #0d2034); padding: 6px 14px 15px; }
+  .jf-tv { font-size: 14px; padding: 6px 9px; gap: 7px; }
+  .jf-city small { font-size: 12px; }
+  .jf-status strong { font-size: 22px; }
+  .jf-track button { min-height: 34px; border-radius: 5px; }
+}
+@container fight (max-width: 350px) {
+  .jf-track { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+  .jf-board { padding-inline: 11px; }
+  .jf-city span { letter-spacing: .055em; }
+  .jf-foot { font-size: 11px; }
+}
