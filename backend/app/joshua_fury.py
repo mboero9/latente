@@ -1,12 +1,16 @@
 """Cardiff 11/12/26. Only publish structured facts from the event pages."""
 import asyncio
 import re
+import json
+from html import unescape
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from time import monotonic
 
 import httpx
 
+CBS = ("https://www.cbssports.com/boxing/news/tyson-fury-vs-anthony-joshua-"
+       "live-updates-results-undercard-scorecard/live/")
 REPORT = "https://www.mmafighting.com/boxing/525571/tyson-fury-vs-anthony-joshua-live-round-by-round-updates"
 GUARDIAN = "https://www.theguardian.com/sport/live/2026/dec/11/tyson-fury-v-anthony-joshua-heavyweight-boxing-updates-live"
 BROADCAST = "https://www.netflix.com/tudum/features/tyson-fury-anthony-joshua-full-fight-card-results-winners"
@@ -76,6 +80,61 @@ def _sequence(rounds):
             break
         confirmed.append(rounds[i])
     return confirmed
+
+
+def plain(raw):
+    return " ".join(unescape(re.sub(r"<[^>]*>", " ", raw)).split())
+
+
+def articles(doc):
+    for raw in re.findall(r'<script\b[^>]*application/ld\+json[^>]*>(.*?)</script>', doc, re.I | re.S):
+        try:
+            obj = json.loads(raw)
+        except (ValueError, RecursionError):
+            continue
+        if isinstance(obj, dict) and all(name in str(obj.get("headline")) for name in ("Fury", "Joshua")):
+            yield obj
+
+
+def scorecard(doc):
+    # Match the exact header and both rows. Do not infer points from totals.
+    scores = {}
+    for table in re.findall(r"<table\b[^>]*>(.*?)</table>", doc, re.S | re.I):
+        rows = [[plain(cell) for cell in re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row, re.S | re.I)]
+                for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", table, re.S | re.I)]
+        if not rows or rows[0][:13] != ["Round", *map(str, range(1, 13))]:
+            continue
+        by_name = {row[0].split()[-1]: row[1:13] for row in rows[1:] if len(row) >= 13 and row[0]}
+        if not {"Joshua", "Fury"} <= by_name.keys():
+            continue
+        for n, pair in enumerate(zip(by_name["Joshua"], by_name["Fury"]), 1):
+            if all(re.fullmatch(r"[1-9]|10", s) for s in pair):
+                scores[n] = tuple(map(int, pair))
+        return scores
+
+
+def cbs_report(doc):
+    """Keep the CBS card in Joshua/Fury order. Ignore the other bouts in the same live blog."""
+    scores = scorecard(doc)
+    for article in articles(doc):
+        if article.get("@type") != "LiveBlogPosting":
+            continue
+        for post in article.get("liveBlogUpdate") or []:
+            if not isinstance(post, dict):
+                continue
+            title = plain(str(post.get("headline", "")))
+            if not re.search(r"\b(?:Fury vs\.? (?:Anthony )?Joshua|Joshua vs\.? (?:Tyson )?Fury)\b", title, re.I):
+                continue
+            match = re.search(r"\bRound (1[0-2]|[1-9])\s*[:–-]\s*10\s*[-–]\s*([6-9])"
+                              r"\s+(?:Anthony |Tyson )?(Joshua|Fury)\b", title, re.I)
+            if match:
+                if scores is None:
+                    scores = {}
+                n, pts = int(match[1]), int(match[2])
+                scores.setdefault(n, (10, pts) if match[3].lower() == "joshua" else (pts, 10))
+    if scores is None:
+        return None
+    return _sequence({n: {"number": n, "score": list(pair)} for n, pair in scores.items()})
 
 
 def guardian_report(html):
@@ -149,6 +208,20 @@ _expires = 0.0
 _last = {}
 
 
+def best_card(cbs, mma, guardian, previous):
+    # Never combine two reporters' points. Prefer a complete card in a tie.
+    candidates = [("CBS Sports", cbs), ("MMA Fighting", mma), ("The Guardian", guardian or None)]
+    source, rounds = max(candidates, key=lambda item: (
+        item[1] is not None, len(item[1] or []), sum("score" in r for r in item[1] or [])))
+    prior = previous.get("rounds", [])
+    missing = rounds is None or len(rounds) < len(prior)
+    if not missing and len(prior) == len(rounds):
+        missing = sum("score" in r for r in prior) > sum("score" in r for r in rounds)
+    if missing:
+        return previous.get("source", "MMA Fighting"), prior, True
+    return source, rounds, False
+
+
 async def scoreboard():
     global _last, _expires
     now = datetime.now(timezone.utc)
@@ -157,21 +230,15 @@ async def scoreboard():
     async with _lock:
         if _expires > monotonic():
             return _last
-        async with httpx.AsyncClient(timeout=4, headers={"User-Agent": "Latente/1.0 (+https://latente.ar/)"}) as client:
-            blog, card, alternate = await asyncio.gather(
-                _download(client, REPORT), _download(client, BROADCAST), _download(client, GUARDIAN))
-        rounds, info = report(blog), broadcast(card)
-        other = guardian_report(alternate)
-        source = "MMA Fighting"
-        if other and (len(other) > len(rounds or []) or (
-                len(other) == len(rounds or []) and not all(r.get("score") for r in rounds))):
-            rounds, source = other, "The Guardian"
-        prior = _last.get("rounds", [])
-        missing = rounds is None or len(rounds) < len(prior)
-        stale = missing and (bool(prior) or info.get("stage") not in ("co_main", "main"))
-        confirmed = prior if missing else rounds
-        if missing:
-            source = _last.get("source", source)
+        async with httpx.AsyncClient(timeout=4, headers={
+                "User-Agent": "Latente/1.0 (+https://latente.ar/)", "Accept-Encoding": "gzip",
+                "Accept-Language": "en-US"}) as client:
+            blog, card, alternate, cbs = await asyncio.gather(
+                _download(client, REPORT), _download(client, BROADCAST), _download(client, GUARDIAN),
+                _download(client, CBS))
+        info = broadcast(card)
+        source, confirmed, missing = best_card(cbs_report(cbs), report(blog), guardian_report(alternate), _last)
+        stale = missing and (bool(confirmed) or info.get("stage") not in ("co_main", "main"))
         if _last.get("stage") == "final" and info.get("stage") != "final":
             info = {k: _last[k] for k in ("stage", "winner", "method") if k in _last}
         if confirmed and info.get("stage") != "final":

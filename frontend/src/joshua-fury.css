@@ -157,3 +157,7 @@
   .jf-city span { letter-spacing: .055em; }
   .jf-foot { font-size: 11px; }
 }
+.jf-note b { display: inline-block; margin-inline-start: .4em; color: #fff; }
+@container fight (max-width: 390px) {
+  .jf-note b { display: block; margin: 3px 0 0; }
+}

@@ -1,3 +1,4 @@
+import json
 from unittest import IsolatedAsyncioTestCase, TestCase
 from unittest.mock import AsyncMock, patch
 
@@ -54,7 +55,7 @@ class TestRoundUpdates(IsolatedAsyncioTestCase):
             first = await fight.scoreboard()
             self.assertEqual(first["rounds"], [{"number": 1}])
             self.assertEqual(first, await fight.scoreboard())
-            self.assertEqual(get.await_count, 3)
+            self.assertEqual(get.await_count, 4)
             fight._expires = 0
             get.side_effect = None
             get.return_value = ""
@@ -63,4 +64,35 @@ class TestRoundUpdates(IsolatedAsyncioTestCase):
             self.assertEqual(later["rounds"], first["rounds"])
             clock.now.return_value = fight.END
             self.assertEqual((await fight.scoreboard())["stage"], "closed")
-            self.assertEqual(get.await_count, 6)
+            self.assertEqual(get.await_count, 8)
+
+class TestScorecards(TestCase):
+    def test_cbs_only_takes_full_pairs_and_never_uses_totals(self):
+        def row(cells):
+            return '<tr>' + ''.join(f'<td>{c}</td>' for c in cells) + '</tr>'
+        table = '<table>' + row(["Round", *range(1, 13), "Total"]) + row(
+            ["Fury", 10, 8, 11] + ["<br>"] * 9 + [18]) + row(
+            ["Joshua", 9, 10, 9] + [""] * 9 + [19]) + '</table>'
+        self.assertEqual(fight.cbs_report(table), [{"number": 1, "score": [9, 10]}, {"number": 2, "score": [10, 8]}])
+        self.assertIsNone(fight.cbs_report(table.replace("Fury", "Wilder")))
+        self.assertEqual(fight.cbs_report(table.replace("Joshua</td><td>9</td>", "Joshua</td><td></td>")), [])
+
+    def test_cbs_ignores_undercard_and_bad_numbers(self):
+        def page(*titles):
+            return '<script type="application/ld+json">' + json.dumps(
+                {"@type": "LiveBlogPosting", "headline": "Tyson Fury vs. Anthony Joshua",
+                 "liveBlogUpdate": [{"headline": title} for title in titles]}) + "</script>"
+        match = page("Martin Bakole vs. Deontay Wilder -- Round 1: 10-9 Wilder",
+                     "Tyson Fury vs. Anthony Joshua -- Round 1: 10-9 Fury",
+                     "Anthony Joshua vs. Tyson Fury -- Round 2: 10-8 Joshua (19-18)",
+                     "Fury vs. Joshua -- Round 13: 10-9 Fury")
+        self.assertEqual(fight.cbs_report(match), [{"number": 1, "score": [9, 10]}, {"number": 2, "score": [10, 8]}])
+        self.assertIsNone(fight.cbs_report(page("Wilder vs. Bakole -- Round 1: 10-9 Wilder")))
+
+    def test_best_card_does_not_mix_journalists_or_lose_published_scores(self):
+        cbs = [{"number": 1, "score": [9, 10]}]
+        alternative = [{"number": 1, "score": [10, 9]}, {"number": 2, "score": [10, 8]}]
+        self.assertEqual(fight.best_card(cbs, [], alternative, {}), ("The Guardian", alternative, False))
+        self.assertEqual(fight.best_card(cbs, alternative[:1], [], {}), ("CBS Sports", cbs, False))
+        self.assertEqual(fight.best_card(None, [{"number": 1}], [],
+            {"source": "CBS Sports", "rounds": cbs}), ("CBS Sports", cbs, True))

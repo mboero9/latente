@@ -799,7 +799,7 @@ async def joshua_fury_status():
     data = await scoreboard()
     return {"data": data, "meta": {
         **meta([], source="joshua_fury_cardiff"),
-        "provider": "Netflix Tudum / MMA Fighting / The Guardian",
+        "provider": "Netflix Tudum / CBS Sports / MMA Fighting / The Guardian",
         "updated_at": data.get("checked_at"),
     }}
 

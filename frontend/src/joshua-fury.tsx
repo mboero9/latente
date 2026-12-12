@@ -1,6 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { useApi } from "./api";
 import type { Language } from "./i18n";
+import { runningTotal, type Round } from "./joshua-fury-model";
 import "./joshua-fury.css";
 
 const start = Date.parse("2026-12-11T20:00:00-03:00");
@@ -9,11 +10,12 @@ const report = "https://www.mmafighting.com/boxing/525571/tyson-fury-vs-anthony-
 const alternate = "https://www.theguardian.com/sport/live/2026/dec/11/tyson-fury-v-anthony-joshua-heavyweight-boxing-updates-live";
 const results = "https://www.netflix.com/tudum/features/tyson-fury-anthony-joshua-full-fight-card-results-winners";
 
-type Round = { number: number; score?: [number, number] };
+const cbs = "https://www.cbssports.com/boxing/news/tyson-fury-vs-anthony-joshua-live-updates-results-undercard-scorecard/live/";
+
 type Fight = {
   stage: "unknown" | "card" | "co_main" | "main" | "rounds" | "final" | "closed";
   checked_at?: string;
-  source: "MMA Fighting" | "The Guardian";
+  source: "MMA Fighting" | "The Guardian" | "CBS Sports";
   rounds: Round[];
   stale?: boolean;
   winner?: string;
@@ -41,7 +43,8 @@ export function JoshuaFury({ language }: { language: Language }) {
   const checked = Date.parse(fight?.checked_at || "");
   const delay = !final && (error || fight?.stale || (fight && (!Number.isFinite(checked) || now - checked > 90000)));
   const source = fight?.source || "MMA Fighting";
-  const journal = source === "The Guardian" ? alternate : report;
+  const journal = source === "CBS Sports" ? cbs : source === "The Guardian" ? alternate : report;
+  const total = entry && runningTotal(list, entry.number);
   const outcome = fight?.winner === "Empate" ? t("Empate", "Draw", "Empate")
     : t("Ganó ", "Winner · ", "Vitória de ") + fight?.winner;
   const stage = final ? t("Final", "Final", "Final") : delay ? t("En espera", "Pending", "Aguardando")
@@ -92,7 +95,10 @@ export function JoshuaFury({ language }: { language: Language }) {
           {final && !selected ? <a href={results} target="_blank" rel="noopener noreferrer">Netflix Tudum ↗</a>
             : <a href={journal} target="_blank" rel="noopener noreferrer">{source} ↗</a>}
         </div>
-        {entry?.score && (!final || selected) && <small class="jf-note">{t("Tarjeta no oficial", "Unofficial scorecard", "Placar não oficial")}</small>}
+        {entry?.score && (!final || selected) && <small class="jf-note">
+          {t("Tarjeta no oficial", "Unofficial scorecard", "Placar não oficial")}
+          {total && entry.number > 1 && <b> {t("Acumulado", "Total", "Parcial")} R{entry.number} · Joshua {total[0]} – {total[1]} Fury</b>}
+        </small>}
         {delay && last && <small class="jf-note">{update}</small>}
       </div>
     </section>
