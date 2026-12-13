@@ -1,4 +1,5 @@
 import { useState } from "preact/hooks";
+import { lazy, Suspense } from "preact/compat";
 import { NBAHistory } from "./nba-hub";
 import { F1Champions } from "./f1-champions";
 import { USChampionHistory } from "./us-sport-features";
@@ -6,6 +7,8 @@ import { ExtendedChampions } from "./extended-sports";
 import { USPlayoffBracket } from "./us-playoff-bracket";
 import { MotoGPHistory } from "./motogp";
 import { basketballWorldCups, rugbyWorldCups, type WorldCupArchive } from "./history-world-cups";
+
+const BoxingHistory = lazy(() => import("./boxing-history").then(module => ({ default: module.BoxingHistory })));
 
 type Category = "men" | "women";
 type RecordRow = readonly (string | number)[];
@@ -162,8 +165,10 @@ export function HistoricalSportContent({ sport }: { sport: string }) {
     case "mlb": return <><ExtendedChampions sport={sport} /><USPlayoffBracket sport={sport} /></>;
     case "tennis": return <TennisHistory />;
     case "rugby": return <WorldCupHistory archive={rugbyWorldCups} />;
+    case "boxing": return <Suspense fallback={<p role="status">Cargando histórico…</p>}><BoxingHistory /></Suspense>;
     case "mma": return <UFCHistory />;
     case "motogp": return <MotoGPHistory />;
     default: return null;
   }
 }
+

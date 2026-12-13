@@ -8,6 +8,7 @@ import { INDIVIDUAL_EN, INDIVIDUAL_PT } from "./i18n-individual-sports.ts";
 import { WATCH_SOURCES_EN, WATCH_SOURCES_PT } from "./i18n-watch-sources.ts";
 import { UI_COMPLETIONS_EN, UI_COMPLETIONS_PT } from "./i18n-editorial-completions.ts";
 import { UI_AUDIT_EN, UI_AUDIT_PT } from "./i18n-ui-audit.ts";
+import { BOXING_HISTORY_EN, BOXING_HISTORY_PT } from "./i18n-boxing-history.ts";
 export type Language = "es" | "en" | "pt";
 const dictionary: Record<string, string> = {
   "Cuota de consultas agotada": "Daily API request quota exhausted",
@@ -151,10 +152,11 @@ const dictionary: Record<string, string> = {
   ...WATCH_SOURCES_EN,
   ...UI_COMPLETIONS_EN,
   ...UI_AUDIT_EN,
+  ...BOXING_HISTORY_EN,
 };
 // Keep Spanish as source of truth so switching languages never translates an
 // already-translated DOM string (which used to break on EN → ES → EN).
-const portugueseCatalogue: Record<string,string> = { ...PT_BR, ...SPORTS_PT, ...INDIVIDUAL_PT, ...WATCH_SOURCES_PT, ...UI_COMPLETIONS_PT, ...UI_AUDIT_PT };
+const portugueseCatalogue: Record<string,string> = { ...PT_BR, ...SPORTS_PT, ...INDIVIDUAL_PT, ...WATCH_SOURCES_PT, ...UI_COMPLETIONS_PT, ...UI_AUDIT_PT, ...BOXING_HISTORY_PT };
 const originals = new WeakMap<Text, { original: string; translated: string }>();
 const attributeOriginals = new WeakMap<Element, Map<string,{original:string;translated:string}>>();
 const rules: Record<Exclude<Language,"es">, Array<[RegExp,string]>> = {
@@ -388,4 +390,5 @@ export function observeLanguage(language: Language) {
   observer.observe(root, options);
   return () => observer.disconnect();
 }
+
 

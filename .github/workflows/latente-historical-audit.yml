@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'frontend/src/historical-verified-events.json'
+      - 'frontend/src/boxing-champions.json'
+      - 'frontend/src/boxing-history-data.json'
       - 'scripts/audit-latente-history.py'
       - '.github/workflows/latente-historical-audit.yml'
   schedule:
@@ -67,3 +69,4 @@ jobs:
           )
           subprocess.run(["gh","issue","create","--title",title,"--body",body],check=True)
           PY
+

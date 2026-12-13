@@ -32,6 +32,7 @@ const historicalSports = [
   { slug: "tennis", label: "Tenis", icon: "🎾" },
   { slug: "mlb", label: "MLB", icon: "⚾" },
   { slug: "rugby", label: "Rugby mundial", icon: "🏉" },
+  { slug: "boxing", label: "Boxeo", icon: "🥊" },
   { slug: "mma", label: "UFC", icon: "🥋" },
   { slug: "motogp", label: "MotoGP", icon: "🏍️" },
 ] as const;
@@ -158,3 +159,4 @@ function FootballHistory() {
     <p class="updated"><a href="/creditos-imagenes.html" target="_blank" rel="noopener noreferrer">Créditos de imágenes ↗</a> · <a href="/creditos-historicos.html" target="_blank" rel="noopener noreferrer">Escudos y retratos de copas ↗</a></p>
   </div>;
 }
+

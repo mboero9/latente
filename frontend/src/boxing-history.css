@@ -1,0 +1,75 @@
+@layer components {
+  .boxing-history { min-width: 0; }
+  .boxing-history-hero {
+    padding: clamp(18px, 3vw, 30px);
+    border: 1px solid #b48d4b66;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #361b1e, #132433 65%);
+    color: #f5f7fb;
+  }
+  .boxing-history-hero .eyebrow { color: #e4bf7d; }
+  .boxing-history-hero h2 { margin: 10px 0; font-size: clamp(1.6rem, 3vw, 2.3rem); }
+  .boxing-history-hero p { color: #d5dce5; margin: 8px 0 18px; }
+  .boxing-history-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; color: #e4bf7d; font-size: .83rem; }
+  .boxing-category-picker { margin: 20px 0; }
+  .boxing-argentine-spotlight h3 { margin: 18px 0 12px; }
+  .boxing-legend-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .boxing-legend {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+    padding: 15px; min-width: 0; color: var(--text); background: var(--surface);
+    border: 1px solid #66b9e277; border-top: 3px solid #75bce3; border-radius: 12px;
+    text-align: left; cursor: pointer; line-height: 1.4;
+  }
+  .boxing-legend strong { font-size: 1rem; overflow-wrap: anywhere; }
+  .boxing-legend span { color: var(--muted); font-size: .84rem; }
+  .boxing-legend small { font-size: .79rem; }
+  .boxing-legend:hover { border-color: #75bce3; background: var(--soft); }
+  .boxing-history button:focus-visible, .boxing-history input:focus-visible,
+  .boxing-history select:focus-visible, .boxing-history a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+  .boxing-section-picker { margin: 24px 0 16px; flex-wrap: wrap; }
+  .boxing-history-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 16px 0 24px; }
+  .boxing-history-filters label { display: flex; flex: 1 1 150px; flex-direction: column; gap: 6px; min-width: 0; font-size: .83rem; font-weight: 650; }
+  .boxing-history-filters .boxing-search { flex: 2 1 220px; }
+  .boxing-history-filters input, .boxing-history-filters select {
+    width: 100%; min-width: 0; min-height: 44px; padding: 10px;
+    font: inherit; font-weight: 400; border: 1px solid var(--line);
+    border-radius: 8px; color: var(--text); background: var(--surface);
+  }
+  .boxing-clear { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; color: var(--text); background: var(--soft); cursor: pointer; }
+  .boxing-history-note { max-width: 90ch; color: var(--muted); font-size: .87rem; line-height: 1.65; }
+  .boxing-results-count { font-size: .82rem; color: var(--muted); }
+  .boxing-history .boxing-current-table th, .boxing-history .boxing-current-table td { min-width: 125px; vertical-align: top; }
+  .boxing-current-table th small, .boxing-belt-holder small { display: block; margin-top: 5px; font-weight: 400; font-size: .7rem; line-height: 1.5; color: var(--muted); }
+  .boxing-belt-holder + .boxing-belt-holder { margin-top: 12px; padding-top: 9px; border-top: 1px dashed var(--line); }
+  .boxing-belt-holder a { color: var(--text); text-decoration: none; }
+  .boxing-belt-holder a:hover { text-decoration: underline; }
+  .boxing-unconfirmed { font-size: .78rem; color: var(--muted); }
+  .boxing-history .boxing-archive-table th { min-width: 145px; }
+  .boxing-archive-table td { white-space: nowrap; }
+  .boxing-argentine-row { background: #75bce312; }
+  .boxing-argentine-row th { border-left: 3px solid #75bce3; }
+  .boxing-history-sources { margin-top: 26px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); }
+  .boxing-history-sources p { font-size: .84rem; line-height: 1.6; color: var(--muted); }
+  .boxing-source-links { display: flex; flex-wrap: wrap; gap: 12px 20px; font-size: .85rem; }
+}
+@layer responsive {
+  @media (max-width: 760px) {
+    .boxing-legend-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .boxing-history .boxing-current-table { border: 0; background: transparent; overflow: visible; }
+    .boxing-current-table table, .boxing-current-table tbody { display: block; }
+    .boxing-current-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .boxing-current-table tbody { display: grid; gap: 12px; }
+    .boxing-current-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+    .boxing-history .boxing-current-table th[scope="row"] { grid-column: 1 / -1; min-width: 0; padding: 13px; background: var(--soft); }
+    .boxing-history .boxing-current-table td { min-width: 0; padding: 13px; overflow-wrap: anywhere; border-bottom: 0; }
+    .boxing-current-table td::before { content: attr(data-body); display: block; margin-bottom: 8px; font-size: .73rem; font-weight: 800; color: var(--muted); letter-spacing: .04em; }
+    .boxing-current-table th small { display: inline; margin-left: 9px; }
+  }
+  @media (max-width: 420px) {
+    .boxing-history-filters { gap: 10px; }
+    .boxing-history-filters label { flex-basis: calc(50% - 5px); }
+    .boxing-history-filters .boxing-search { flex-basis: 100%; }
+    .boxing-legend { padding: 11px; }
+    .boxing-legend strong { font-size: .9rem; }
+  }
+}
