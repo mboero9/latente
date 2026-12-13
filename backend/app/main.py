@@ -58,6 +58,9 @@ from .activity_news import router as activity_news_router
 app.include_router(activity_news_router)
 from .subscriptions import router as subscription_router
 app.include_router(subscription_router)
+# Public MCP server for AI assistants: read-only tools over the same data.
+from .mcp_server import router as mcp_router
+app.include_router(mcp_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=list(dict.fromkeys((*settings.origins, "https://latente.ar", "https://www.latente.ar"))),
