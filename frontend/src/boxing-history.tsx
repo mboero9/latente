@@ -111,16 +111,16 @@ export function BoxingHistory() {
     </div>
 
     <div class="boxing-history-filters">
-      <label><span>Peso</span><select value={division} onChange={event => setDivision(event.currentTarget.value)}>
+      <label><span id="boxing-weight-label">Peso</span><select aria-labelledby="boxing-weight-label" value={division} onChange={event => setDivision(event.currentTarget.value)}>
         <option value="">Todos los pesos</option>
         {divisions.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
       </select></label>
-      <label><span>Organismo</span><select value={body}
+      <label><span id="boxing-body-label">Organismo</span><select aria-labelledby="boxing-body-label" value={body}
         onChange={event => setBody(event.currentTarget.value as BoxingBody | "")}>
         <option value="">Todos los organismos</option>
         {BOXING_BODIES.map(item => <option key={item} value={item}>{item}</option>)}
       </select></label>
-      <label class="boxing-search"><span>Buscar boxeador</span><input type="search" value={query}
+      <label class="boxing-search"><span id="boxing-search-label">Buscar boxeador</span><input aria-labelledby="boxing-search-label" type="search" value={query}
         placeholder={section === "latest" ? "Nombre o peso" : "Nombre, país o peso"} onInput={event => setQuery(event.currentTarget.value)} /></label>
       {(query || division || body) && <button class="boxing-clear" type="button" onClick={clearFilters}>Limpiar filtros</button>}
     </div>
