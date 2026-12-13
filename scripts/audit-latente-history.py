@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "frontend/src/historical-verified-events.json"
+BOXING_SNAPSHOT = ROOT / "frontend/src/boxing-champions.json"
 KNOWN_ACTIVE_BASELINES = {
     "Cristiano Ronaldo": (981, "2026-10-12"),
     "Lionel Messi": (936, "2026-10-17"),
@@ -31,6 +32,8 @@ ARCHIVE_FILES = [
     "frontend/src/league-honours.ts",
     "frontend/src/historical-sports.tsx",
     "frontend/src/history-world-cups.ts",
+    "frontend/src/boxing-champions.json",
+    "frontend/src/boxing-history-data.json",
     "frontend/src/historical-goal-involvements.tsx",
     "backend/app/f1_archive.py",
     "backend/app/us_champions.py",
@@ -103,6 +106,21 @@ def audit(today: dt.date):
         if age >= 7:
             issues.append(f"Active goals snapshot needs review: {name}, {current[name]} as of {last} ({age} days old)")
 
+    # Source review dates, rather than Git commit dates, govern current belts.
+    # This uses the existing daily review issue; it never invents a successor.
+    boxing_status = {"status": "missing"}
+    try:
+        boxing = json.loads(BOXING_SNAPSHOT.read_text(encoding="utf-8"))
+        checked = dt.date.fromisoformat(boxing["checkedAt"])
+        age = (today - checked).days
+        due = age > 7 or age < 0
+        boxing_status = {"checked_at": checked.isoformat(), "age_days": age,
+                         "status": "review_due" if due else "within_review_window"}
+        if due:
+            issues.append(f"Boxing world champions need official-source review: {checked} ({age} days old)")
+    except (OSError, ValueError, KeyError, TypeError):
+        issues.append("Boxing world champions snapshot missing or invalid")
+
     archive_status = []
     for path in ARCHIVE_FILES:
         if not (ROOT / path).is_file():
@@ -132,6 +150,7 @@ def audit(today: dt.date):
         "players": {name: {"total": total, "as_of": as_of[name]} for name, total in current.items()},
         "source": SPL_INDEX,
         "archive_inventory": archive_status,
+        "boxing_champions": boxing_status,
         "archive_note": "Git dates are code changes, not source freshness. Single-final football cup updates are read from persisted API-Sports fixtures; other static archives still need dedicated verified adapters.",
         "latest_official_spl_headline": spl_count,
         "requires_review": bool(issues),
@@ -155,3 +174,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

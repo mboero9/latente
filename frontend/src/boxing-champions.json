@@ -1,0 +1,1395 @@
+{
+  "checkedAt": "2026-12-12",
+  "champions": [
+    {
+      "division": "heavyweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "Murat Gassiev",
+      "status": "champion",
+      "title": "Regular",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "cruiserweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "David Benavidez",
+      "status": "champion",
+      "title": "Súper",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "light-heavyweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "Dmitry Bivol",
+      "status": "champion",
+      "title": "Súper",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "light-heavyweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "David Benavidez",
+      "status": "champion",
+      "title": "Regular",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-middleweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "Jaime Munguia",
+      "status": "champion",
+      "title": "Regular",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "middleweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "Erislandy Lara",
+      "status": "champion",
+      "title": "Regular",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-welterweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "Jaron Ennis",
+      "status": "champion",
+      "title": "Regular",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "welterweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "Teofimo Lopez",
+      "status": "champion",
+      "title": "Súper",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "welterweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "Jack Catterall",
+      "status": "champion",
+      "title": "Regular",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-lightweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "Gary Antuanne Russell",
+      "status": "champion",
+      "title": "Regular",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "lightweight",
+      "category": "men",
+      "body": "AMB",
+      "name": null,
+      "status": "vacant",
+      "title": "Regular",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-featherweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "Anthony Cacace",
+      "status": "champion",
+      "title": "Súper",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-featherweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "Elnur Samedov",
+      "status": "champion",
+      "title": "Regular",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-bantamweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "Naoya Inoue",
+      "status": "champion",
+      "title": "Súper",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "bantamweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "Jesse Rodriguez",
+      "status": "champion",
+      "title": "Súper",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "bantamweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "Riku Masuda",
+      "status": "champion",
+      "title": "Regular",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-flyweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "David Jimenez",
+      "status": "champion",
+      "title": "Regular",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "flyweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "Ricardo Rafael Sandoval",
+      "status": "champion",
+      "title": "Regular",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "light-flyweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "Daiya Kira",
+      "status": "champion",
+      "title": "Regular",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "minimumweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "Oscar Collazo",
+      "status": "champion",
+      "title": "Súper",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "minimumweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "Takeshi Ishii",
+      "status": "champion",
+      "title": "Regular",
+      "source": "https://www.wbaboxing.com/current-wba-champions",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "heavyweight",
+      "category": "men",
+      "body": "AMB",
+      "name": "Anthony Joshua",
+      "status": "champion",
+      "title": "Súper",
+      "source": "https://www.wbaboxing.com/wba-fights-master-scores",
+      "asOf": "2026-12-11"
+    },
+    {
+      "division": "heavyweight",
+      "category": "men",
+      "body": "CMB",
+      "name": "Agit Kabayel",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/male/heavyweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "bridgerweight",
+      "category": "men",
+      "body": "CMB",
+      "name": "Ryad Merhy",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/male/bridgerweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "cruiserweight",
+      "category": "men",
+      "body": "CMB",
+      "name": "David Benavidez",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/male/cruiserweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "light-heavyweight",
+      "category": "men",
+      "body": "CMB",
+      "name": "Willy Hutchinson",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/male/light-heavyweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-middleweight",
+      "category": "men",
+      "body": "CMB",
+      "name": "Saul Alvarez",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/male/super-middleweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "middleweight",
+      "category": "men",
+      "body": "CMB",
+      "name": "Carlos Adames",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/male/middleweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-welterweight",
+      "category": "men",
+      "body": "CMB",
+      "name": "Sebastian Fundora",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/male/super-welterweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "welterweight",
+      "category": "men",
+      "body": "CMB",
+      "name": "Ryan Garcia",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/male/welterweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-lightweight",
+      "category": "men",
+      "body": "CMB",
+      "name": "Dalton Smith",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/male/super-lightweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "lightweight",
+      "category": "men",
+      "body": "CMB",
+      "name": "William Zepeda",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/male/lightweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-featherweight",
+      "category": "men",
+      "body": "CMB",
+      "name": "O’Shaquie Foster",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/male/super-featherweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "featherweight",
+      "category": "men",
+      "body": "CMB",
+      "name": "Bruce Carrington",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/male/featherweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-bantamweight",
+      "category": "men",
+      "body": "CMB",
+      "name": "Naoya Inoue",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/male/super-bantamweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "bantamweight",
+      "category": "men",
+      "body": "CMB",
+      "name": "Takuma Inoue",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/male/bantamweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-flyweight",
+      "category": "men",
+      "body": "CMB",
+      "name": "Ricardo Malajika",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/male/super-flyweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "flyweight",
+      "category": "men",
+      "body": "CMB",
+      "name": "Sergio Alfonso Mendoza Cordova",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/male/flyweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "light-flyweight",
+      "category": "men",
+      "body": "CMB",
+      "name": "Shokichi Iwata",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/male/light-flyweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "minimumweight",
+      "category": "men",
+      "body": "CMB",
+      "name": "Siyakholwa Kuse",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/male/strawweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "heavyweight",
+      "category": "women",
+      "body": "CMB",
+      "name": "Claressa Shields",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/female/heavyweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-middleweight",
+      "category": "women",
+      "body": "CMB",
+      "name": "Franchon Crews",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/female/super-middleweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "middleweight",
+      "category": "women",
+      "body": "CMB",
+      "name": "Claressa Shields",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/female/middleweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "welterweight",
+      "category": "women",
+      "body": "CMB",
+      "name": "Lauren Price",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/female/welterweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-lightweight",
+      "category": "women",
+      "body": "CMB",
+      "name": "Stephanie Pineiro Aquino",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/female/super-lightweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "lightweight",
+      "category": "women",
+      "body": "CMB",
+      "name": "Caroline Dubois",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/female/lightweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-featherweight",
+      "category": "women",
+      "body": "CMB",
+      "name": "Bernice Ferreira",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/female/super-featherweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "featherweight",
+      "category": "women",
+      "body": "CMB",
+      "name": "Tiara Brown",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/female/featherweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-bantamweight",
+      "category": "women",
+      "body": "CMB",
+      "name": "Skye Nicolson",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/female/super-bantamweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "bantamweight",
+      "category": "women",
+      "body": "CMB",
+      "name": "Dina Thorslund",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/female/bantamweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-flyweight",
+      "category": "women",
+      "body": "CMB",
+      "name": "Adelaida Ruiz",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/female/super-flyweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "flyweight",
+      "category": "women",
+      "body": "CMB",
+      "name": "Gabriela Fundora",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/female/flyweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "light-flyweight",
+      "category": "women",
+      "body": "CMB",
+      "name": "Lourdes Juárez",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/female/light-flyweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "minimumweight",
+      "category": "women",
+      "body": "CMB",
+      "name": "Yokasta Valle",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/female/strawweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "atomweight",
+      "category": "women",
+      "body": "CMB",
+      "name": "Camila Zamorano",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wbcboxing.com/en/ratings/female/atomweight/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "heavyweight",
+      "category": "men",
+      "body": "FIB",
+      "name": "Filip Hrgovic",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "cruiserweight",
+      "category": "men",
+      "body": "FIB",
+      "name": null,
+      "status": "vacant",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "light-heavyweight",
+      "category": "men",
+      "body": "FIB",
+      "name": "Dmitrii Bivol",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-middleweight",
+      "category": "men",
+      "body": "FIB",
+      "name": "Osleys Iglesias",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "middleweight",
+      "category": "men",
+      "body": "FIB",
+      "name": "Aaron McKenna",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-welterweight",
+      "category": "men",
+      "body": "FIB",
+      "name": "Josh Kelly",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "welterweight",
+      "category": "men",
+      "body": "FIB",
+      "name": "Liam Paro",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-lightweight",
+      "category": "men",
+      "body": "FIB",
+      "name": null,
+      "status": "vacant",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "lightweight",
+      "category": "men",
+      "body": "FIB",
+      "name": "Andy Cruz",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-featherweight",
+      "category": "men",
+      "body": "FIB",
+      "name": "O’Shaquie Foster",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "featherweight",
+      "category": "men",
+      "body": "FIB",
+      "name": "Angelo Leo",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-bantamweight",
+      "category": "men",
+      "body": "FIB",
+      "name": "Naoya Inoue",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "bantamweight",
+      "category": "men",
+      "body": "FIB",
+      "name": "Jose Salas Reyes",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-flyweight",
+      "category": "men",
+      "body": "FIB",
+      "name": "Andrew Moloney",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "flyweight",
+      "category": "men",
+      "body": "FIB",
+      "name": "Masamichi Yabuki",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "light-flyweight",
+      "category": "men",
+      "body": "FIB",
+      "name": "Thanongsak Simsri",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "minimumweight",
+      "category": "men",
+      "body": "FIB",
+      "name": "Pedro Taduran",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "heavyweight",
+      "category": "women",
+      "body": "FIB",
+      "name": null,
+      "status": "vacant",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "cruiserweight",
+      "category": "women",
+      "body": "FIB",
+      "name": null,
+      "status": "vacant",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "light-heavyweight",
+      "category": "women",
+      "body": "FIB",
+      "name": "Sarah Scheurich",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-middleweight",
+      "category": "women",
+      "body": "FIB",
+      "name": "Lani Daniels",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "middleweight",
+      "category": "women",
+      "body": "FIB",
+      "name": "Tamm Thibeault",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-welterweight",
+      "category": "women",
+      "body": "FIB",
+      "name": "Oshae Jones",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "welterweight",
+      "category": "women",
+      "body": "FIB",
+      "name": "Lauren Price",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-lightweight",
+      "category": "women",
+      "body": "FIB",
+      "name": null,
+      "status": "vacant",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "lightweight",
+      "category": "women",
+      "body": "FIB",
+      "name": "Alycia Baumgardner",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-featherweight",
+      "category": "women",
+      "body": "FIB",
+      "name": null,
+      "status": "vacant",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "featherweight",
+      "category": "women",
+      "body": "FIB",
+      "name": "Nina Meinke",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-bantamweight",
+      "category": "women",
+      "body": "FIB",
+      "name": "Ramla Ali",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "bantamweight",
+      "category": "women",
+      "body": "FIB",
+      "name": "Dina Thorslund",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-flyweight",
+      "category": "women",
+      "body": "FIB",
+      "name": "Irma Garcia",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "flyweight",
+      "category": "women",
+      "body": "FIB",
+      "name": "Gabriela Fundora",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "light-flyweight",
+      "category": "women",
+      "body": "FIB",
+      "name": "Estefany Alegria Osorio",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "minimumweight",
+      "category": "women",
+      "body": "FIB",
+      "name": "Kim Clavel",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "atomweight",
+      "category": "women",
+      "body": "FIB",
+      "name": "Isabel Rivero",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.ibf-usba-boxing.com/champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "heavyweight",
+      "category": "men",
+      "body": "OMB",
+      "name": "Daniel Dubois",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/male-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "cruiserweight",
+      "category": "men",
+      "body": "OMB",
+      "name": "David Benavidez",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/male-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "light-heavyweight",
+      "category": "men",
+      "body": "OMB",
+      "name": "Dmitry Bivol",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/male-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-middleweight",
+      "category": "men",
+      "body": "OMB",
+      "name": null,
+      "status": "vacant",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/male-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "middleweight",
+      "category": "men",
+      "body": "OMB",
+      "name": null,
+      "status": "vacant",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/male-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-welterweight",
+      "category": "men",
+      "body": "OMB",
+      "name": "Jaron Ennis",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/male-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "welterweight",
+      "category": "men",
+      "body": "OMB",
+      "name": "Devin Haney",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/male-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-lightweight",
+      "category": "men",
+      "body": "OMB",
+      "name": "Shakur Stevenson",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/male-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "lightweight",
+      "category": "men",
+      "body": "OMB",
+      "name": "Abdullah Mason",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/male-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-featherweight",
+      "category": "men",
+      "body": "OMB",
+      "name": "O’Shaquie Foster",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/male-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "featherweight",
+      "category": "men",
+      "body": "OMB",
+      "name": "Rafael Espinoza",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/male-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-bantamweight",
+      "category": "men",
+      "body": "OMB",
+      "name": "Naoya Inoue",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/male-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "bantamweight",
+      "category": "men",
+      "body": "OMB",
+      "name": "Christian Medina",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/male-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-flyweight",
+      "category": "men",
+      "body": "OMB",
+      "name": "Kenshiro Teraji",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/male-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "flyweight",
+      "category": "men",
+      "body": "OMB",
+      "name": "Anthony Olascuaga",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/male-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "light-flyweight",
+      "category": "men",
+      "body": "OMB",
+      "name": "René Santiago",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/male-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "minimumweight",
+      "category": "men",
+      "body": "OMB",
+      "name": "Ryusei Matsumoto",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/male-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "heavyweight",
+      "category": "women",
+      "body": "OMB",
+      "name": "Claressa Shields",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/female-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-middleweight",
+      "category": "women",
+      "body": "OMB",
+      "name": "Lani Daniels",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/female-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "middleweight",
+      "category": "women",
+      "body": "OMB",
+      "name": "Tamm Thibeault",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/female-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-welterweight",
+      "category": "women",
+      "body": "OMB",
+      "name": "Chantelle Cameron",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/female-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-lightweight",
+      "category": "women",
+      "body": "OMB",
+      "name": "Stephanie Piñeiro",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/female-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "lightweight",
+      "category": "women",
+      "body": "OMB",
+      "name": "Caroline Dubois",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/female-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-featherweight",
+      "category": "women",
+      "body": "OMB",
+      "name": "Alycia Baumgardner",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/female-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "featherweight",
+      "category": "women",
+      "body": "OMB",
+      "name": "Amanda Serrano",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/female-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-bantamweight",
+      "category": "women",
+      "body": "OMB",
+      "name": "Ramla Ali",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/female-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "bantamweight",
+      "category": "women",
+      "body": "OMB",
+      "name": "Dina Thorslund",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/female-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "super-flyweight",
+      "category": "women",
+      "body": "OMB",
+      "name": "Mizuki Hiruta",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/female-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "flyweight",
+      "category": "women",
+      "body": "OMB",
+      "name": "Gabriela Fundora",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/female-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "light-flyweight",
+      "category": "women",
+      "body": "OMB",
+      "name": "Estefany Alegria",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/female-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "minimumweight",
+      "category": "women",
+      "body": "OMB",
+      "name": "Sarah Bormann",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/female-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "atomweight",
+      "category": "women",
+      "body": "OMB",
+      "name": "Gabriela Timar",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://wboboxing.com/female-champions/",
+      "asOf": "2026-12-12"
+    },
+    {
+      "division": "heavyweight",
+      "category": "women",
+      "body": "AMB",
+      "name": null,
+      "status": "vacant",
+      "title": "Mundial",
+      "source": "https://www.wbaboxing.com/wba-female-ranking",
+      "asOf": "2026-11-30"
+    },
+    {
+      "division": "light-heavyweight",
+      "category": "women",
+      "body": "AMB",
+      "name": null,
+      "status": "vacant",
+      "title": "Mundial",
+      "source": "https://www.wbaboxing.com/wba-female-ranking",
+      "asOf": "2026-11-30"
+    },
+    {
+      "division": "super-middleweight",
+      "category": "women",
+      "body": "AMB",
+      "name": "Franchon Crews-Dezurn",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.wbaboxing.com/wba-female-ranking",
+      "asOf": "2026-11-30"
+    },
+    {
+      "division": "middleweight",
+      "category": "women",
+      "body": "AMB",
+      "name": "Claressa Shields",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.wbaboxing.com/wba-female-ranking",
+      "asOf": "2026-11-30"
+    },
+    {
+      "division": "super-welterweight",
+      "category": "women",
+      "body": "AMB",
+      "name": "Chantelle Cameron",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.wbaboxing.com/wba-female-ranking",
+      "asOf": "2026-11-30"
+    },
+    {
+      "division": "welterweight",
+      "category": "women",
+      "body": "AMB",
+      "name": "Lauren Price",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.wbaboxing.com/wba-female-ranking",
+      "asOf": "2026-11-30"
+    },
+    {
+      "division": "super-lightweight",
+      "category": "women",
+      "body": "AMB",
+      "name": "Stephanie Piñeiro Aquino",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.wbaboxing.com/wba-fights-master-scores",
+      "asOf": "2026-12-05"
+    },
+    {
+      "division": "lightweight",
+      "category": "women",
+      "body": "AMB",
+      "name": "Stephanie Han",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.wbaboxing.com/wba-female-ranking",
+      "asOf": "2026-11-30"
+    },
+    {
+      "division": "super-featherweight",
+      "category": "women",
+      "body": "AMB",
+      "name": "Leila Beaudoin",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.wbaboxing.com/wba-female-ranking",
+      "asOf": "2026-11-30"
+    },
+    {
+      "division": "featherweight",
+      "category": "women",
+      "body": "AMB",
+      "name": "Amanda Serrano",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.wbaboxing.com/wba-female-ranking",
+      "asOf": "2026-11-30"
+    },
+    {
+      "division": "super-bantamweight",
+      "category": "women",
+      "body": "AMB",
+      "name": "Melissa Mortensen",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.wbaboxing.com/wba-female-ranking",
+      "asOf": "2026-11-30"
+    },
+    {
+      "division": "bantamweight",
+      "category": "women",
+      "body": "AMB",
+      "name": "Dina Thorslund",
+      "status": "champion",
+      "title": "Súper",
+      "source": "https://www.wbaboxing.com/wba-female-ranking",
+      "asOf": "2026-11-30"
+    },
+    {
+      "division": "super-flyweight",
+      "category": "women",
+      "body": "AMB",
+      "name": "Irma Garcia",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.wbaboxing.com/wba-female-ranking",
+      "asOf": "2026-11-30"
+    },
+    {
+      "division": "flyweight",
+      "category": "women",
+      "body": "AMB",
+      "name": "Gabriela Fundora",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.wbaboxing.com/wba-female-ranking",
+      "asOf": "2026-11-30"
+    },
+    {
+      "division": "light-flyweight",
+      "category": "women",
+      "body": "AMB",
+      "name": "Estefany Alegria Osorio",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.wbaboxing.com/wba-female-ranking",
+      "asOf": "2026-11-30"
+    },
+    {
+      "division": "minimumweight",
+      "category": "women",
+      "body": "AMB",
+      "name": "Sarah Bormann",
+      "status": "champion",
+      "title": "Mundial",
+      "source": "https://www.wbaboxing.com/wba-female-ranking",
+      "asOf": "2026-11-30"
+    },
+    {
+      "division": "atomweight",
+      "category": "women",
+      "body": "AMB",
+      "name": "Isabel Rivero",
+      "status": "champion",
+      "title": "Súper",
+      "source": "https://www.wbaboxing.com/wba-female-ranking",
+      "asOf": "2026-11-30"
+    }
+  ]
+}
