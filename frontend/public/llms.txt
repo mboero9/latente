@@ -11,6 +11,11 @@ Live results require JavaScript and may be delayed. Static guides explain rules 
 - [Today's matches](https://latente.ar/partidos-hoy/): Match agenda; live updates require JavaScript.
 - [Football competition guides](https://latente.ar/guias-de-futbol.html): Explanations and links to competition coverage.
 
+## MCP server for AI assistants
+- Endpoint: https://latente.ar/mcp (Streamable HTTP, stateless JSON, no sign-in; read-only tools).
+- Tools: search_competitions, matches, match_details, standings, top_scorers, search_teams, team_matches, other_sports_scores, relegation_averages, sports_news.
+- Add it as a custom connector in Claude, or as a custom MCP app in ChatGPT, with the endpoint above.
+
 ## Football guides
 - [Argentine football](https://latente.ar/guias/futbol-argentino.html)
 - [Copa Argentina](https://latente.ar/guias/copa-argentina.html)
