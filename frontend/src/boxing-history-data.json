@@ -436,9 +436,9 @@
     "country": "Estados Unidos",
     "division": "heavyweight",
     "category": "men",
-    "firstTitle": 1970,
-    "recognition": "AMB / CMB",
-    "source": "https://en.wikipedia.org/wiki/List_of_world_heavyweight_boxing_champions"
+    "firstTitle": 1968,
+    "recognition": "Mundial (NYSAC)",
+    "source": "https://boxrec.com/wiki/index.php/Joe_Frazier"
   },
   {
     "name": "George Foreman",
@@ -580,7 +580,7 @@
     "country": "Estados Unidos",
     "division": "light-heavyweight",
     "category": "men",
-    "firstTitle": 1996,
+    "firstTitle": 1997,
     "recognition": "CMB",
     "source": "https://en.wikipedia.org/wiki/List_of_world_light-heavyweight_boxing_champions"
   },
@@ -1041,7 +1041,7 @@
     "category": "women",
     "firstTitle": 2011,
     "recognition": "CMB",
-    "source": "https://boxrec.com/wiki/index.php/Érica_Farías"
+    "source": "https://www.womenboxing.com/biog/efarias.htm"
   },
   {
     "name": "Mónica Acosta",
