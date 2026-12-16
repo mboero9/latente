@@ -6,29 +6,26 @@ const ads = readFileSync(new URL("../src/ads.tsx", import.meta.url), "utf8");
 const main = readFileSync(new URL("../src/main.tsx", import.meta.url), "utf8");
 const styles = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
 
-test("official mobile and desktop campaigns retain their independent tracking codes", () => {
-  assert.match(ads, /c\.bannerflow\.net\/a\/6687b6185c0c75372b08a43f/);
-  assert.match(ads, /media=208343&campaign=1/);
-  assert.match(ads, /c\.bannerflow\.net\/a\/6a35541c1a5b863d11126646/);
-  assert.match(ads, /media=210836&campaign=1/);
-  assert.match(ads, /betssonCreatives\[variant\]/);
-  assert.match(ads, /matchMedia\("\(max-width: 800px\)"\)/);
-  assert.match(ads, /IntersectionObserver/);
+const sponsors = readFileSync(new URL("../src/sponsor-banners.tsx", import.meta.url), "utf8");
+const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+
+test("the retired campaign has no loader, tracking, links or styles", () => {
+  for (const source of [main, ads, styles, sponsors, html]) {
+    assert.doesNotMatch(source, /betsson|bannerflow|\.bet\.ar\b|Jugá responsablemente/i);
+  }
 });
 
-test("banner is shared by Home and sports/league routes, not individual matches", () => {
-  assert.match(main, /view !== "bet" && view !== "match" && <BetssonResponsiveBanner \/>/);
-  assert.equal((main.match(/<BetssonResponsiveBanner \/>/g) || []).length, 2);
-  assert.match(main, /!view \? \([\s\S]*?<BetssonResponsiveBanner \/>/);
-  assert.match(main, /view !== "" && view !== "bet" && view !== "match"/);
-  assert.doesNotMatch(main, /<BetssonMobileHomeBanner/);
+test("home and sports pages use the sponsor carousel directly, excluding match pages", () => {
+  assert.match(main, /import \{ SponsorBanners \} from "\.\/sponsor-banners"/);
+  assert.match(main, /class="latente-home-top-row">\s*<SponsorBanners \/>/);
+  assert.match(main, /view !== "" && view !== "bet" && view !== "match" && <SponsorBanners \/>/);
+  assert.equal((main.match(/<SponsorBanners \/>/g) || []).length, 2);
+  assert.match(styles, /\.latente-home-top-row > \.sponsor-banners/);
 });
 
-test("raised ad surface has no white border or duplicate +18 top label", () => {
-  const banner = ads.split("export function BetssonResponsiveBanner()", 2)[1];
-  assert.ok(banner);
-  assert.doesNotMatch(banner, /Publicidad · \+18/);
-  assert.match(banner, /Jugá responsablemente\. Solo mayores de 18 años\./);
-  assert.match(styles, /\.latente-ad--betsson\s*\{[\s\S]*?border: 0;/);
-  assert.match(styles, /box-shadow:/);
+test("sponsor links go directly to the two existing advertisers", () => {
+  assert.match(sponsors, /https:\/\/estudiohasandallago\.com\.ar\//);
+  assert.match(sponsors, /https:\/\/appes\.lat\//);
+  assert.match(sponsors, /rel="noopener noreferrer sponsored"/);
+  assert.doesNotMatch(sponsors, /createElement\(["']script["']\)|<iframe/);
 });

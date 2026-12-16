@@ -5590,94 +5590,6 @@ footer .footer-developer { order: 5; }
 .focus-placeholder{min-height:365px;padding:20px}
 @media(max-width:800px){.mobile-home-focus{min-height:365px}.mobile-home-focus .focus-card{min-height:365px}}
 
-/* Let the page background show around the Betsson artwork. */
-@layer components {
-  .latente-ad--betsson {
-    position: relative;
-    isolation: isolate;
-    width: 100%;
-    min-width: 0;
-    margin: 15px 0 25px;
-    padding: 10px 12px 8px;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    overflow: hidden;
-  }
-  .latente-ad__betsson-unit {
-    width: 100%;
-    min-width: 0;
-    min-height: 90px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .latente-ad--betsson .latente-ad__betsson-unit iframe,
-  .latente-ad--betsson .latente-ad__betsson-unit img {
-    max-width: 100%;
-  }
-  .latente-ad__betsson-note {
-    display: block;
-    margin-top: 7px;
-    text-align: center;
-    font-size: .67rem;
-    line-height: 1.35;
-    color: var(--muted);
-  }
-}
-@layer responsive {
-  @media (max-width: 800px) {
-    .latente-ad--betsson {
-      padding: 8px 8px 7px;
-      margin: 12px 0 22px;
-    }
-    .latente-ad__betsson-unit { min-height: 96px; }
-  }
-}
-
-/* Betsson uses the exact Bannerflow script supplied by the site owner.
-   Allow its generated artwork to size naturally; do not crop it inside a
-   fixed-height iframe or reserve a giant empty rectangle if blocked. */
-@layer components {
-  .latente-ad--betsson {
-    width: 100%;
-    margin: 12px 0 18px;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    overflow: visible;
-  }
-  .latente-ad--betsson .latente-ad__betsson-unit {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    width: 100%;
-    min-width: 0;
-    min-height: 0;
-    height: auto;
-    overflow: visible;
-  }
-  .latente-ad--betsson .latente-ad__betsson-unit img,
-  .latente-ad--betsson .latente-ad__betsson-unit iframe,
-  .latente-ad--betsson .latente-ad__betsson-unit video {
-    max-width: 100%;
-  }
-  .latente-ad--betsson .latente-ad__betsson-note {
-    margin-top: 5px;
-    text-align: center;
-  }
-}
-@layer responsive {
-  @media (max-width: 800px) {
-    .latente-ad--betsson {
-      padding: 0;
-      margin: 10px 0 17px;
-    }
-  }
-}
-
 /* Finished spotlight retains verified goal/card timeline on mobile and desktop. */
 @layer components {
   .focus-card .focus-incidents-unavailable {
@@ -5702,9 +5614,9 @@ footer .footer-developer { order: 5; }
 }
 
 
-/* Home top row: Betsson remains left; clock and subscription remain right.
-   No empty ad inventory is reserved or loaded. */
+/* Sponsor carousel and home controls */
 @layer components {
+  .sponsor-banners { margin: 12px auto 18px; }
   .latente-home-top-row {
     display: flex;
     align-items: center;
@@ -5714,15 +5626,9 @@ footer .footer-developer { order: 5; }
     min-width: 0;
     margin: 6px 0 10px;
   }
-  .latente-home-top-row > .latente-ad--betsson {
-    flex: 0 1 700px;
-    width: auto;
-    min-width: 0;
-    max-width: min(100%, 700px);
+  .latente-home-top-row > .sponsor-banners {
+    flex: 0 1 872px;
     margin: 0;
-  }
-  .latente-home-top-row > .latente-ad--betsson .latente-ad__betsson-unit {
-    justify-content: flex-start;
   }
   .latente-home-top-row > .utility-controls {
     flex: 0 0 auto;
@@ -5748,7 +5654,7 @@ footer .footer-developer { order: 5; }
       align-items: stretch;
       gap: 9px;
     }
-    .latente-home-top-row > .latente-ad--betsson {
+    .latente-home-top-row > .sponsor-banners {
       flex: none;
       width: 100%;
       max-width: 100%;
@@ -5759,66 +5665,6 @@ footer .footer-developer { order: 5; }
       margin-left: 0;
       justify-content: flex-end;
     }
-  }
-}
-
-
-/* First-party editorial alternative when Bannerflow cannot display an ad.
-   Do not mask/retry blocked network scripts or imitate a paid placement. */
-@layer components {
-  .latente-ad--betsson-fallback {
-    padding: 0;
-    margin: 0;
-    min-width: 0;
-  }
-  .latente-betsson-fallback {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    max-width: 700px;
-    min-width: 0;
-    min-height: 85px;
-    padding: 12px 16px;
-    text-decoration: none;
-    color: var(--text);
-    background: linear-gradient(110deg, var(--surface), var(--soft));
-    border: 1px solid var(--line);
-    border-radius: 15px;
-    box-shadow: 0 5px 14px rgba(6, 55, 91, .10);
-  }
-  .latente-betsson-fallback:hover,
-  .latente-betsson-fallback:focus-visible {
-    border-color: var(--green);
-    box-shadow: 0 7px 17px rgba(6, 55, 91, .16);
-  }
-  .latente-betsson-fallback__icon { font-size: 1.65rem; flex: 0 0 auto; }
-  .latente-betsson-fallback__content {
-    display: flex;
-    flex: 1 1 auto;
-    flex-direction: column;
-    min-width: 0;
-    gap: 4px;
-  }
-  .latente-betsson-fallback__content strong { font-size: .89rem; line-height: 1.25; }
-  .latente-betsson-fallback__content small { font-size: .71rem; color: var(--muted); line-height: 1.4; }
-  .latente-betsson-fallback__link {
-    flex: 0 0 auto;
-    color: var(--green);
-    font-size: .75rem;
-    font-weight: 800;
-    white-space: nowrap;
-  }
-}
-@layer responsive {
-  @media (max-width: 800px) {
-    .latente-betsson-fallback { padding: 10px 12px; min-height: 72px; gap: 8px; }
-    .latente-betsson-fallback__content strong { font-size: .8rem; }
-    .latente-betsson-fallback__content small { font-size: .67rem; }
-    .latente-betsson-fallback__link { font-size: .7rem; }
-  }
-  @media (max-width: 360px) {
-    .latente-betsson-fallback__link { display: none; }
   }
 }
 
@@ -5998,57 +5844,5 @@ footer .footer-developer { order: 5; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hnh-promo__number { transition: none; }
-  }
-}
-
-
-/* APPES replaces only the editorial fallback when Bannerflow is blocked.
-   Original animated SVG is exactly 872 × 121 px; never crop it. */
-@layer components {
-  .latente-betsson-fallback.appes-fallback-banner {
-    display: block;
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 872px;
-    min-height: 0;
-    padding: 0;
-    gap: 0;
-    aspect-ratio: 872 / 121;
-    overflow: hidden;
-    border: 0;
-    border-radius: 13px;
-    background: #100c23;
-    line-height: 0;
-  }
-  .latente-betsson-fallback.appes-fallback-banner img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-width: 100%;
-    aspect-ratio: 872 / 121;
-    object-fit: contain;
-  }
-  .latente-home-top-row > .latente-ad--betsson-fallback {
-    flex-basis: 872px;
-    max-width: min(100%, 872px);
-  }
-  .latente-betsson-fallback.appes-fallback-banner:hover,
-  .latente-betsson-fallback.appes-fallback-banner:focus-visible {
-    box-shadow: 0 7px 17px rgba(17, 12, 41, .22);
-    outline-offset: 2px;
-  }
-}
-@layer responsive {
-  @media (max-width: 800px) {
-    .latente-betsson-fallback.appes-fallback-banner {
-      padding: 0;
-      min-height: 0;
-      gap: 0;
-    }
-    .latente-home-top-row > .latente-ad--betsson-fallback {
-      flex: none;
-      width: 100%;
-      max-width: 100%;
-    }
   }
 }

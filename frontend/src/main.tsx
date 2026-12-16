@@ -66,7 +66,8 @@ const SPORT_NAV_ORDER: string[] = [
   "nba", "f1", "nfl", "mlb", "nhl", "hockey", "rugby", "mma", "boxing",
   "wnba", "basketball", "tennis", "motogp", "golf", "badminton", "cricket",
 ];
-import { AdPlacement, BetssonResponsiveBanner, AdsterraDisplayBanner } from "./ads";
+import { AdPlacement, AdsterraDisplayBanner } from "./ads";
+import { SponsorBanners } from "./sponsor-banners";
 import { HeardNotHurtPromo } from "./heard-not-hurt-promo";
 const WorldScorersPage = lazy(() => import("./world-scorers").then(m => ({ default: m.WorldScorersPage })));
 const WorldScorersSection = lazy(() => import("./world-scorers").then(m => ({ default: m.WorldScorersSection })));
@@ -2246,17 +2247,17 @@ function App() {
             <JoshuaFury language={language}/>}
           {!view && <F1LiveTiming compact homePlacement="mobile"/>}
           {!view && <MobileHomeShortcuts/>}
-          {/* Desktop: Betsson on the left; timezone and subscription on the right. */}
+          {/* Desktop: sponsors on the left; timezone and subscription on the right. */}
           {!view ? (
             <div class="latente-home-top-row">
-              <BetssonResponsiveBanner />
+              <SponsorBanners />
               {topControls}
             </div>
           ) : (
             <div class="utility-bar">{topControls}</div>
           )}
-          {/* Keep the same Betsson placement on sport and league pages. */}
-          {view !== "" && view !== "bet" && view !== "match" && <BetssonResponsiveBanner />}
+          {/* Keep the same sponsor placement on sport and league pages. */}
+          {view !== "" && view !== "bet" && view !== "match" && <SponsorBanners />}
           {!view && <OrganicDiscovery language={language} />}
           {view === "league" && id === 11 && <BocaChampionHome />}
           {mode !== "demo" && (!view || (view === "league" && id === 13) || (view === "sport" && rawId === "rugby")) &&
