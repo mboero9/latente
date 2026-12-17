@@ -9,7 +9,7 @@ from .provider import aware
 LEAGUES = {"nba": "NBA", "nhl": "NHL", "nfl": "NFL", "mlb": "MLB"}
 TZ = ZoneInfo("America/Argentina/Buenos_Aires")
 FINAL = {"ft", "aot", "ap", "finished", "final", "ended", "after over time",
-         "after extra time", "after penalties", "game finished"}
+         "after extra time", "after penalties", "game finished", "after overtime", "final/ot"}
 LIVE = {"live", "in progress", "q1", "q2", "q3", "q4", "ot", "ht", "bt"}
 
 
@@ -65,6 +65,13 @@ def _snapshot_scoreboard(sport, day=None, *, before=1, after=1, family=None):
                     "provider": "API-Sports", "completed": complete,
                     "state": "post" if complete else "in" if state in LIVE else "pre",
                     "updated_at": stamp.isoformat()}
+                if sport == "nba" and not complete:
+                    from .nba_live import nba_status
+                    phase, period = nba_status(state)
+                    if phase:
+                        games[ident]["state"] = phase
+                    if period:
+                        games[ident]["period"] = period
                 stamps.append(stamp)
                 ttl = 86400 if complete or at > now else 7200
                 expired.append((now - stamp).total_seconds() > ttl)

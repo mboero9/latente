@@ -149,9 +149,8 @@ def us_scoreboard(sport, day=None):
     from .sports_read_model import snapshot_scoreboard
     primary = snapshot_scoreboard(sport, date_key)
     fresh_primary = bool(primary and not primary.get("stale"))
-    # An incomplete NBA snapshot must not suppress live games missing from it.
-    supplement_nba = fresh_primary and sport == "nba" and day is None and primary.get("partial")
-    if fresh_primary and not supplement_nba:
+    # Even a complete schedule can contain stale quarter scores.
+    if fresh_primary and not (sport == "nba" and day is None):
         return primary
 
     def produce():
@@ -193,42 +192,26 @@ def us_scoreboard(sport, day=None):
         # Do NOT make the potentially lengthy /upcoming crawl inside this
         # request. The browser merges the two independent cached API feeds,
         # so a slow historical query cannot suppress today's NFL scores.
+        if sport == "nba" and day is None:
+            from .nba_live import league_games
+            official = league_games(datetime.now(timezone.utc))
+        else:
+            official = []
         ordered=sorted(by_id.values(),key=lambda row:row.get("date") or "")
-        return {"available":bool(ordered),"games":ordered,"sport":sport,
+        return {"available":bool(ordered or official),"games":ordered,"sport":sport,
+                **({"official": official} if official else {}),
                 "from":(requested-timedelta(days=14)).isoformat(),
                 "to":(requested+timedelta(days=28)).isoformat(),
                 "updated_at":datetime.now(timezone.utc).isoformat(),
                 "provider":"ESPN","partial":failures>0,
                 "message":None if ordered else
                   "ESPN no entregó encuentros verificables en los días consultados."}
-    result = _cached(("scoreboard_fast_v5",sport,date_key),30 if sport == "nba" else 600,produce)
-    if supplement_nba:
-        if result.get("stale"):
-            return primary
-        # Keep API-Sports authoritative for games it covers. Add only distinct
-        # ESPN fixtures; IDs belong to different provider namespaces.
-        games = list(primary.get("games") or [])
-        def fixture_key(game):
-            teams = tuple(sorted(" ".join(str(game.get(side) or "").casefold().split())
-                                 for side in ("home", "away")))
-            try:
-                kickoff = datetime.fromisoformat(str(game.get("date")).replace("Z", "+00:00"))
-                match_day = kickoff.astimezone(timezone.utc).date().isoformat()
-            except (ValueError, TypeError):
-                match_day = str(game.get("date") or "")[:10]
-            return teams, match_day
-        keys = {fixture_key(game) for game in games}
-        for game in result.get("games") or []:
-            key = fixture_key(game)
-            if key not in keys:
-                games.append({**game, "source": "espn", "provider": "ESPN",
-                              "updated_at": result.get("updated_at")})
-                keys.add(key)
-        if len(games) > len(primary.get("games") or []):
-            return {**primary, "games": sorted(games, key=lambda g: g.get("date") or ""),
-                    "provider": "API-Sports + ESPN",
-                    "message": "API-Sports con contingencia ESPN para encuentros faltantes."}
-        return primary
+    result = _cached(("scoreboard_fast_v6",sport,date_key,day is None),30 if sport == "nba" else 600,produce)
+    if sport == "nba" and day is None:
+        from .nba_live import reconcile
+        backup = dict(result)
+        official = backup.pop("official", [])
+        return reconcile(primary, backup, official, datetime.now(timezone.utc))
     return primary if primary and not result.get("available") else result
 
 

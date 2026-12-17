@@ -40,9 +40,21 @@ export function classifySportMatch(game:Game,now=new Date()):Period{
   if(!Number.isNaN(kickoff.getTime())&&kickoff<now)return "past";
   return "future";
 }
+function nbaKey(g:Game){
+  const name=(s:string)=>(s||"").trim().toLowerCase().replace(/\s+/g," ").replace(/^la clippers$/,"los angeles clippers");
+  return [argentinaDay(g.date), ...[name(g.home),name(g.away)].sort()].join("|");
+}
+function nbaLabel(game:Game){
+  if(game.completed||game.state==="post")return "FINALIZADO";
+  if(LIVE.has((game.state||"").toLowerCase()))return "● EN VIVO";
+  if(/postponed|cancelled|canceled|suspended/i.test(game.status))return game.status.toUpperCase();
+  if(Date.parse(game.date)<=Date.now()||game.state==="delayed"||
+    (game.home_score??0)>0||(game.away_score??0)>0)return "ACTUALIZACIÓN DEMORADA";
+  return "PRÓXIMAMENTE";
+}
 function SportGame({game,sport}:{game:Game;sport:string}){
   const isNba=sport==="nba";
-  const isLive=LIVE.has((game.state||"").toLowerCase());
+  const isLive=!game.completed&&LIVE.has((game.state||"").toLowerCase());
   const hasStats=isNba&&(isLive||game.completed);
   const detailsUrl=isNba&&NBA_EVENT_ID.test(game.id)?`#/sport/nba/game-${game.id}`:null;
   const status=isNba?nbaGameStatus(game,isLive):game.status||"Sin confirmar";
@@ -52,7 +64,7 @@ function SportGame({game,sport}:{game:Game;sport:string}){
     <div class="sport-game-meta">
       <small class="sport-game-league">{game.league}</small>
       <small>{argentinaTime(game.date)}{status&&<> · {status}</>}</small>
-      {isNba&&<strong class="nba-score-state">{isLive?"● EN VIVO":game.completed?"FINALIZADO":"PRÓXIMAMENTE"}</strong>}
+      {isNba&&<strong class="nba-score-state">{nbaLabel(game)}</strong>}
     </div>
     <div class="sport-game-teams">
       <strong class="sport-team">
@@ -100,26 +112,29 @@ export function ScoreboardPanel({sport,standings}:{sport:string;standings?:Compo
       `/api/us/${sport}/upcoming`,sport==="nba"?120000:600000);
   const combined=new Map<string,Game>();
   for(const g of [...(calendar?.data?.games||[]),...(calendar?.data?.recent||[])])
-    if(g.id&&g.date) combined.set(g.id,g);
+    if(g.id&&g.date) combined.set(isNba?nbaKey(g):g.id,g);
   for(const g of result?.data?.games||[]){
     if(!g.id||!g.date)continue;
-    const existing=combined.get(g.id);
+    const key=isNba?nbaKey(g):g.id;
+    const existing=combined.get(key);
     const current=LIVE.has((g.state||"").toLowerCase());
     const previouslyLive=LIVE.has((existing?.state||"").toLowerCase());
     if(!existing||g.completed||(isNba?!existing.completed:
       current||(!existing.completed&&!previouslyLive)))
-      combined.set(g.id,g);
+      combined.set(key,g);
   }
   const games=[...combined.values()];
   const now=new Date();
+  const pending=games.filter(g=>isNba&&nbaLabel(g)==="ACTUALIZACIÓN DEMORADA");
+  const confirmed=games.filter(g=>!pending.includes(g));
   const sections={
-    live:games.filter(g=>classifySportMatch(g,now)==="live")
+    live:confirmed.filter(g=>classifySportMatch(g,now)==="live")
       .sort((a,b)=>a.date.localeCompare(b.date)),
-    today:games.filter(g=>classifySportMatch(g,now)==="today")
+    today:confirmed.filter(g=>classifySportMatch(g,now)==="today")
       .sort((a,b)=>a.date.localeCompare(b.date)),
-    future:games.filter(g=>classifySportMatch(g,now)==="future")
+    future:confirmed.filter(g=>classifySportMatch(g,now)==="future")
       .sort((a,b)=>a.date.localeCompare(b.date)),
-    past:games.filter(g=>classifySportMatch(g,now)==="past")
+    past:confirmed.filter(g=>classifySportMatch(g,now)==="past")
       .sort((a,b)=>b.date.localeCompare(a.date)),
   };
   return <section class={`sport-fixtures-panel${isNba?" nba-fixtures-panel":""}`} id={isNba?"nba-results":undefined} aria-label="Partidos de la liga">
@@ -135,6 +150,8 @@ export function ScoreboardPanel({sport,standings}:{sport:string;standings?:Compo
         <GameGroup title="NBA EN VIVO AHORA" sport={sport} highlight
           games={sections.live} initial={8}
           empty="No hay partidos en vivo confirmados en este momento."/>
+        {pending.length>0&&<GameGroup title="NBA · A confirmar" sport={sport}
+          games={pending} initial={5} empty=""/>}
         <GameGroup title="Últimos resultados NBA" sport={sport}
           games={sections.past} initial={5}
           empty="Todavía no hay resultados finales verificados en las fechas consultadas."/>
