@@ -80,7 +80,10 @@ def reconcile(primary, backup, official, now):
             if not start or not item.get("home") or not item.get("away"):
                 continue
             game = dict(item)
-            game.setdefault("provider", feed.get("provider", "ESPN"))
+            game.setdefault("provider", feed.get("provider") or (
+                "API-Sports" if feed is primary else "ESPN"))
+            if game["provider"] == "ESPN":
+                game.setdefault("source", "espn")
             game.setdefault("updated_at", feed.get("updated_at"))
             stamp = instant(game["updated_at"])
             if game.get("state") == "in" and not game.get("completed") and (
