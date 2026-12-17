@@ -162,7 +162,7 @@ function GameStrip({ title, games, caption }: {
 
 /** Cached ESPN data and PostgreSQL snapshots only; no API-Sports request per visitor. */
 export function MultisportHome() {
-  const { result:nba } = useApi<ScoreFeed>("/api/scoreboard/nba", 180000);
+  const { result:nba } = useApi<ScoreFeed>("/api/scoreboard/nba", 30000);
   const { result:wnba } = useApi<ScoreFeed>("/api/scoreboard/wnba", 180000);
   const { result:nfl } = useApi<ScoreFeed>("/api/scoreboard/nfl", 180000);
   const { result:nhl } = useApi<ScoreFeed>("/api/scoreboard/nhl", 180000);
@@ -196,7 +196,10 @@ export function MultisportHome() {
     a.sport.rank - b.sport.rank || a.date.localeCompare(b.date);
   const liveRugby = all.filter(game=>game.live && game.sport.slug==="rugby").sort(byRank);
   const live = all.filter(game=>game.live && game.sport.slug!=="rugby").sort(byRank).slice(0,24);
-  const todayGames = all.filter(game=>!game.live && dayAR(new Date(game.date))===today)
+  const delayedNBA = all.filter(g=>g.sport.slug==="nba"&&!g.live&&!g.finished&&
+    Date.parse(g.date)<=now.getTime()&&now.getTime()-Date.parse(g.date)<6*3600000)
+    .map(g=>({...g,status:"Actualización demorada"}));
+  const todayGames = all.filter(game=>!game.live && !(game.sport.slug==="nba"&&!game.finished&&Date.parse(game.date)<=now.getTime()) && dayAR(new Date(game.date))===today)
     .sort((a,b)=>Number(!a.finished)-Number(!b.finished) || byRank(a,b)).slice(0,24);
   const upcoming = all.filter(game=>!game.live && !game.finished &&
       new Date(game.date).getTime() > now.getTime() &&
@@ -250,6 +253,7 @@ export function MultisportHome() {
         </article>)}
       </div>
     </section>}
+    {delayedNBA.length>0&&<GameStrip title="NBA · A confirmar" games={delayedNBA}/>}
     <GameStrip title="Últimos resultados" games={recent}/>
     {!all.length && <p class="multi-home-empty">Los resultados aparecerán cuando las fuentes
       publiquen datos confirmados. Mientras tanto, podés entrar a cada deporte.</p>}
