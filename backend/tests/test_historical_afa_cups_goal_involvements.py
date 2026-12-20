@@ -8,9 +8,13 @@ def test_argentina_league_excludes_amateur_and_includes_ten_scorers():
     argentina=data.split(" argentina:{",1)[1].split("\n england:{",1)[0]
     assert "Campeonatos de liga desde 1931" in argentina
     assert "sin amateurismo ni copas nacionales" in argentina
-    assert '{name:"River Plate",count:37}' in argentina
-    assert '{name:"Boca Juniors",count:29}' in argentina
+    assert '{name:"River Plate",count:38}' in argentina
+    assert '{name:"Boca Juniors",count:30}' in argentina
     assert '{name:"Racing Club",count:9}' in argentina
+    catalog=src("frontend/src/league-honours.ts")
+    for row in ('edition:"Clausura 2026",winner:"River Plate"', 'edition:"Liga anual 2026",winner:"Boca Juniors"', 'edition:"2026",winner:"Flamengo"'):
+        assert row in data and row in catalog
+    assert "info.recent[0].winner" in data
     for player in ("Ángel Labruna","Arsenio Erico","Herminio Masantonio",
                    "Manuel Pelegrina","Martín Palermo","José Sanfilippo",
                    "Bernabé Ferreyra","Ricardo Infante","Oscar Más",
@@ -50,8 +54,10 @@ def test_cups_are_separate_and_closed_editions_are_counted_once():
 def test_ga_is_separated_by_methodology_and_has_source_links():
     ga=src("frontend/src/historical-goal-involvements.tsx")
     assert 'type Tab="career"|"premier"' in ga
-    assert "goals:936,assists:427" in ga
-    assert "goals:985,assists:261" in ga
+    shared=src("frontend/src/football-legends-data.ts")
+    assert "CURRENT_STATS.messi" in ga and "CURRENT_STATS.cristiano" in ga
+    assert "messi:{goals:937,assists:428" in shared
+    assert "cristiano:{goals:991,assists:262" in shared
     assert "goals:260,assists:64" in ga
     assert "goals:208,assists:103" in ga
     assert "goles y asistencias solamente en Premier League desde 1992/93" in ga

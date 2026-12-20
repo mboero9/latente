@@ -17,9 +17,10 @@ export type LeagueHonours = {
 };
 const CATALOG:Record<number,LeagueHonours> = {
   253:{trophy:"MLS Cup · campeones de playoffs",
-    detail:"Campeón de la MLS Cup, no líder de conferencia ni ganador del Supporters’ Shield. Temporada 2026 aún sin finalizar.",
-    source:"https://es.mlssoccer.com/noticias/clubes-que-ganaron-la-mls-cup-en-los-ultimos-5-anos",
+    detail:"Campeón de la MLS Cup, no líder de conferencia ni ganador del Supporters’ Shield.",
+    source:"https://www.mlssoccer.com/news/champions-vancouver-whitecaps-bring-home-mls-cup-2026-title",
     champions:[
+      {edition:"2026",winner:"Vancouver Whitecaps FC"},
       {edition:"2025",winner:"Inter Miami CF"},
       {edition:"2024",winner:"LA Galaxy"},
       {edition:"2023",winner:"Columbus Crew"},
@@ -48,6 +49,8 @@ const CATALOG:Record<number,LeagueHonours> = {
     detail:"Distingue ligas, Apertura y Clausura: no confundir el líder de la tabla anual con un ganador de playoff.",
     source:"https://www.afa.com.ar/clubdejugadores/pages/campeones-de-primera-division",
     champions:[
+      {edition:"Clausura 2026",winner:"River Plate"},
+      {edition:"Liga anual 2026",winner:"Boca Juniors"},
       {edition:"Apertura 2026",winner:"Belgrano (Córdoba)"},
       {edition:"Clausura 2025",winner:"Estudiantes de La Plata"},
       {edition:"Apertura 2025",winner:"Platense"},
@@ -99,9 +102,10 @@ const CATALOG:Record<number,LeagueHonours> = {
       {edition:"2021/22",winner:"Bayern Múnich"},
     ]},
   71:{trophy:"Brasileirão Série A · campeones",
-    detail:"Campeones del campeonato brasileño de liga; 2026 continúa en disputa.",
-    source:"https://www.cbf.com.br/futebol-brasileiro/noticias/detalhes/jogosdehoje-campeonato-brasileiro-serie-b/cbf-celebra-uma-das-edicoes-mais-equilibradas-do-brasileirao",
+    detail:"Campeones del campeonato brasileño de liga hasta 2026.",
+    source:"https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/campeonato-brasileiro-serie-a/flamengo-levanta-a-taca-do-brasileirao-2026-diante-de-705-mil-pessoas-no-maracana",
     champions:[
+      {edition:"2026",winner:"Flamengo"},
       {edition:"2025",winner:"Flamengo"},
       {edition:"2024",winner:"Botafogo"},
       {edition:"2023",winner:"Palmeiras"},
