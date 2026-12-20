@@ -17,8 +17,8 @@ const CLUBS: ClubTitle[] = [
     detail:"12 Champions CAF, 4 Recopas CAF, 1 Confederación CAF, 8 Supercopas CAF y 1 Afro-Asiática."},
   {name:"AC Milan",country:"Italia",flag:"🇮🇹",confed:14,world:4,
     detail:"7 Copas de Europa, 2 Recopas y 5 Supercopas UEFA; 4 mundiales/intercontinentales."},
-  {name:"Boca Juniors",country:"Argentina",flag:"🇦🇷",confed:15,world:3,
-    detail:"6 Libertadores y otras 9 copas CONMEBOL; 3 Intercontinentales."},
+  {name:"Boca Juniors",country:"Argentina",flag:"🇦🇷",confed:16,world:3,
+    detail:"6 Libertadores, 3 Sudamericanas y otras 7 copas continentales; 3 Intercontinentales."},
   {name:"Independiente",country:"Argentina",flag:"🇦🇷",confed:16,world:2,
     detail:"7 Libertadores y otras 9 copas regionales/intercontinentales; 2 Intercontinentales."},
   {name:"FC Barcelona",country:"España",flag:"🇪🇸",confed:14,world:3,
@@ -88,7 +88,7 @@ export function ClubHonours() {
     <section class="historical-honours-section" id="copas-clubes">
       <div class="view-heading"><div><span class="eyebrow">PALMARÉS MUNDIAL · CLUBES</span>
         <h2>Clubes con más títulos internacionales</h2></div></div>
-      <p class="coverage-notice">Corte histórico: octubre de 2026. Solo títulos internacionales oficiales de primer equipo masculino: copas de confederación, supercopas internacionales y títulos mundiales/intercontinentales. No incluye ligas ni copas nacionales, amistosos, ni Copa de Ferias/Copa Latina. No existe un único registro mundial con criterios totalmente uniformes; es una selección documentada, no una clasificación oficial de FIFA.</p>
+      <p class="coverage-notice">Boca incluye la <a href="https://www.afa.com.ar/es/posts/boca-se-corono-campeon-de-la-conmebol-sudamericana">Sudamericana 2026</a>. Otros clubes al cierre de octubre de 2026. Solo títulos internacionales oficiales de primer equipo masculino: copas de confederación, supercopas internacionales y títulos mundiales/intercontinentales. No incluye ligas ni copas nacionales, amistosos, ni Copa de Ferias/Copa Latina. No existe un único registro mundial con criterios totalmente uniformes; es una selección documentada, no una clasificación oficial de FIFA.</p>
       <div class="panel table-scroll" tabIndex={0} role="region" aria-label="Ranking internacional de clubes">
         <table><thead><tr><th>#</th><th>Club</th><th>Copas continentales</th><th>Mundiales / intercontinentales</th><th>Otras int.</th><th>Total</th></tr></thead>
           <tbody>{sortedClubs.map((club,i)=><tr key={club.name}>

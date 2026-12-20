@@ -1,3 +1,4 @@
+import {CAREER_CUTOFF,CURRENT_STATS} from "./football-legends-data";
 /** Official all-time assists are *competition-scoped*. No globally uniform
  * career assist archive exists across eras, leagues and statistical providers.
  * Sources accessed 18 Oct 2026: UEFA and Premier League official rankings.
@@ -14,12 +15,12 @@ const RECORDS:Record<AssistTab,RecordSet>={
  world:{
   label:"Carrera mundial · compilación histórica",
   scope:"Más asistencias en clubes y selecciones · partidos oficiales",
-  period:"Corte orientativo: 15/10/2026 · jugadores con al menos 300 asistencias documentadas",
+  period:"Messi al "+CAREER_CUTOFF+" · resto al 15/10/2026 · jugadores con al menos 300 asistencias documentadas",
   official:false,
   methodology:"Compilación retrospectiva de partidos oficiales, con criterios cercanos a Opta. Las asistencias de épocas anteriores a su registro sistemático se reconstruyen y no existe un ranking oficial homologado por FIFA. No es exhaustivo ni una actualización en vivo.",
   source:"https://en.wikipedia.org/wiki/Assist_(association_football)#Players_with_most_assists_in_all_competitions_(all-time)",
   data:[
-    {name:"Lionel Messi",assists:427,country:"Argentina"},
+    {name:"Lionel Messi",assists:CURRENT_STATS.messi.assists,country:"Argentina"},
     {name:"Ferenc Puskás",assists:374,country:"Hungría"},
     {name:"Pelé",assists:366,country:"Brasil"},
     {name:"Johan Cruyff",assists:358,country:"Países Bajos"},
@@ -107,7 +108,7 @@ export function HistoricalAssists(){
        aria-pressed={tab==="premier"} onClick={()=>setTab("premier")}><span class="assist-tab-label">Premier League</span></button>
    </div>
    <h3 class="historical-assists-heading">{board.scope}</h3>
-   <p class="historical-assists-period">{board.period}</p>
+   <p class="historical-assists-period">{board.period}{tab==="world" && <a href="https://messivsronaldo17.com/assists"> · Fuente de Messi ↗</a>}</p>
    <p class="historical-assists-methodology">{board.methodology}</p>
    <div class="panel table-scroll historical-assists-desktop" role="region" tabIndex={0}
      aria-label={board.scope}>

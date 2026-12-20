@@ -1,6 +1,6 @@
 /** One dated career-goal ledger for the world ranking and legends comparison. */
 export type CareerGoals = {
-  name:string; goals:number; asOf:string; source:string; afterCutoff?:boolean;
+  name:string; goals:number; asOf:string; source:string; evaluatedOn?:string; afterCutoff?:boolean;
 };
 export type VerifiedCareerEvent = {
   event_id:string; player:string; date:string; goals:number;
@@ -33,7 +33,7 @@ export function verifiedCareerGoals(
   today=new Date().toISOString().slice(0,10),
 ):Record<string,CareerGoals> {
   const records=Object.fromEntries(Object.entries(ACTIVE_CAREER_BASELINES)
-    .map(([name,baseline])=>[name,{...baseline}]));
+    .map(([name,baseline])=>[name,{...baseline,evaluatedOn:today}]));
   const seen=new Set<string>();
   for (const event of [...events].sort((a,b)=>a.date.localeCompare(b.date)
       || a.verified_total-b.verified_total)) {

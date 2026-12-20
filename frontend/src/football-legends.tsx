@@ -6,7 +6,7 @@ import { IdentityImage } from "./identity-image";
 import { PLAYERS_IMAGES } from "./media-catalog";
 import {LEGEND_GOALS} from "./football-legends-goals";
 import {
- LEGEND_SOURCES,LEGEND_SNAPSHOT,legendsWithCareerGoals,
+ LEGEND_SOURCES,LEGEND_SNAPSHOT,CAREER_CUTOFF,legendsWithCareerGoals,
  goalContributions,goalContributionsPerGame,goalsPerGame,
  continentalCompetition,continentalTitles,continentalEditionCount,
  continentalGoals,continentalYears,
@@ -127,7 +127,7 @@ function LegendsSummary({compact}:{compact:boolean}) {
   </div>}
   {!compact&&<><p class="coverage-notice">* Los goles de Messi y Cristiano se actualizan
     con nuevos registros verificados; la fecha y fuente están enlazadas en cada ficha.
-    Las demás cifras de carrera conservan el corte {LEGEND_SNAPSHOT.split("-").reverse().join("/")}.
+    Partidos y asistencias de Messi y Ronaldo al {CAREER_CUTOFF}. Las demás cifras conservan el corte {LEGEND_SNAPSHOT.split("-").reverse().join("/")}.
     Los promedios combinados quedan pendientes cuando los goles y los partidos o asistencias
     tienen cortes distintos. Para
     Pelé y Maradona se usa un recuento histórico distinto, por lo que las

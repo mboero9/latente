@@ -40,6 +40,66 @@
       "official_source": "https://www.intermiamicf.com/news/match-recap-inter-miami-cf-secures-1-2-comeback-victory-on-the-road-over-new-england-revolution",
       "verified_total": 937,
       "verified_at": "2026-11-02"
+    },
+    {
+      "event_id": "al-nassr-2026-11-20-cristiano-986",
+      "player": "Cristiano Ronaldo",
+      "date": "2026-11-20",
+      "competition": "Saudi Pro League",
+      "opponent": "Al Ahli",
+      "club": "Al Nassr",
+      "goals": 1,
+      "official_source": "https://www.cr7counter.com/es/goals/team/al-nassr#986",
+      "verified_total": 986,
+      "verified_at": "2026-12-20"
+    },
+    {
+      "event_id": "al-nassr-2026-11-24-cristiano-987",
+      "player": "Cristiano Ronaldo",
+      "date": "2026-11-24",
+      "competition": "AFC Champions League Elite",
+      "opponent": "Al Sadd",
+      "club": "Al Nassr",
+      "goals": 1,
+      "official_source": "https://www.cr7counter.com/es/goals/team/al-nassr#987",
+      "verified_total": 987,
+      "verified_at": "2026-12-20"
+    },
+    {
+      "event_id": "al-nassr-2026-12-04-cristiano-988",
+      "player": "Cristiano Ronaldo",
+      "date": "2026-12-04",
+      "competition": "Saudi Pro League",
+      "opponent": "Al Qadsiah",
+      "club": "Al Nassr",
+      "goals": 1,
+      "official_source": "https://www.cr7counter.com/es/goals/team/al-nassr#988",
+      "verified_total": 988,
+      "verified_at": "2026-12-20"
+    },
+    {
+      "event_id": "al-nassr-2026-12-12-cristiano-989",
+      "player": "Cristiano Ronaldo",
+      "date": "2026-12-12",
+      "competition": "Saudi Pro League",
+      "opponent": "Al Shabab",
+      "club": "Al Nassr",
+      "goals": 1,
+      "official_source": "https://www.cr7counter.com/es/goals/team/al-nassr#989",
+      "verified_total": 989,
+      "verified_at": "2026-12-20"
+    },
+    {
+      "event_id": "al-nassr-2026-12-16-cristiano-991",
+      "player": "Cristiano Ronaldo",
+      "date": "2026-12-16",
+      "competition": "Saudi Pro League",
+      "opponent": "Al Fayha",
+      "club": "Al Nassr",
+      "goals": 2,
+      "official_source": "https://ballondor.com/es/news/posts/cristiano-ronaldo-mas-cerca-de-los-1000-goles-cuantos-le-faltan-y-cuando-podria-lograrlo",
+      "verified_total": 991,
+      "verified_at": "2026-12-20"
     }
   ]
 }

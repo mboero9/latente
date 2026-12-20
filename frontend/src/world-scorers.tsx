@@ -1,5 +1,5 @@
 import { uiLocale } from "./ui-locale";
-/** Historical snapshots dated individually, with sourced Messi update 17 Oct 2026.
+/** Historical snapshots dated individually.
  * All other retired players retain the IFFHS March 2023 historical cutoff.
  * Career goals include competitive senior clubs and senior international matches;
  * excludes club friendlies, youth matches, and shootout penalties.
@@ -68,7 +68,7 @@ export function WorldScorersTeaser() {
   return <section class="panel world-scorers-teaser">
     <span class="eyebrow">ARCHIVO DEL FÚTBOL</span>
     <h2>Goleadores históricos del mundo</h2>
-    <p class="updated">Messi: al menos {liveRows.find(p=>p.name==="Lionel Messi")?.goals} goles (corte 17/10/2026 o dato posterior verificado); Ronaldo: {liveRows.find(p=>p.name==="Cristiano Ronaldo")?.goals} goles al {liveRows.find(p=>p.name==="Cristiano Ronaldo")?.asOf}. Otros registros: IFFHS.</p>
+    <p class="updated">Messi: {liveRows.find(p=>p.name==="Lionel Messi")?.goals} goles al {liveRows.find(p=>p.name==="Lionel Messi")?.asOf}; Ronaldo: {liveRows.find(p=>p.name==="Cristiano Ronaldo")?.goals} goles al {liveRows.find(p=>p.name==="Cristiano Ronaldo")?.asOf}. Otros registros: IFFHS.</p>
     {liveRows.slice(0,2).map((p,i)=><div class="world-scorer-line" key={p.name}>
       <span>{i+1}.</span><ReferenceBadge name={p.name} playerId={p.playerId} country={p.country} />
       <strong><span data-no-translate>{p.name}</span></strong><span class="world-scorer-count">{p.goals}</span>
@@ -85,7 +85,7 @@ export function WorldScorersSection() {
   return <section class="world-scorers-section" id="goleadores-historicos">
 
     <div class="view-heading"><div><span class="eyebrow">ARCHIVO DEPORTIVO · GOLES Y COPAS</span><h2>Goleadores históricos del mundo</h2></div></div>
-    <p class="coverage-notice">Goles oficiales de carrera, clubes y selección mayor. Ronaldo tiene corte al <strong>{ronaldo?.asOf||"12/10/2026"}</strong>; Messi, al menos 936 goles confirmados al <strong>17 de octubre de 2026</strong>, más goles MLS posteriores verificados cuando estén importados; para los demás jugadores retirados se conserva el registro IFFHS histórico del 31 de marzo de 2023. Las cifras son una fotografía fechada, no un marcador en vivo, y pueden variar por el criterio estadístico. Clubes mostrados: los actuales de Messi y Ronaldo; los de los demás jugadores son de referencia histórica.</p>
+    <p class="coverage-notice">Goles oficiales de carrera, clubes y selección mayor. Ronaldo tiene corte al <strong>{ronaldo?.asOf||"12/10/2026"}</strong>; Messi, al <strong>{liveRows.find(p=>p.name==="Lionel Messi")?.asOf}</strong>; para los demás jugadores retirados se conserva el registro IFFHS histórico del 31 de marzo de 2023. Las cifras son una fotografía fechada, no un marcador en vivo, y pueden variar por el criterio estadístico. Clubes mostrados: los actuales de Messi y Ronaldo; los de los demás jugadores son de referencia histórica.</p>
     <div class="panel table-scroll">
       <table class="scorers-table"><thead><tr><th>#</th><th>Jugador</th><th>País</th><th>Club mostrado</th><th>Goles oficiales</th><th>Actualizado</th></tr></thead>
       <tbody>{liveRows.map((p,i)=><tr key={p.name}>
