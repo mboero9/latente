@@ -144,6 +144,7 @@ export function HistoricalLeagueArchive(){
        <strong>{c.winner}</strong>
      </div>)}</div>
    </div>
+   {country==="argentina" && <ArgentinaHonours/>}
    <div class="historic-national-cols">
      <div class="historic-national-board panel">
        <h3>🏆 Más títulos de liga</h3>
@@ -172,4 +173,84 @@ export function HistoricalLeagueArchive(){
    </div>
    <p class="coverage-notice">{info.note} Son fotografías históricas fechadas, no cifras en vivo. Cada torneo usa su propia definición estadística.</p>
  </section>;
+}
+
+// AFA's four registers in order: amateur and professional leagues, then cups.
+// Keep the independent all-competitions ranking separate from these subtotals.
+const afaRegister: [string,number,number,number,number][] = [
+  ["River Plate", 1, 38, 1, 16],
+  ["Boca Juniors", 6, 30, 6, 12],
+  ["Racing Club", 9, 9, 9, 6],
+  ["Independiente", 2, 14, 6, 3],
+  ["Alumni", 10, 0, 8, 0],
+  ["San Lorenzo", 3, 12, 0, 2],
+  ["Estudiantes de La Plata", 1, 6, 0, 7],
+  ["Vélez Sarsfield", 0, 11, 0, 3],
+  ["Huracán", 4, 1, 3, 5],
+  ["Rosario Central", 0, 5, 5, 3],
+  ["Newell's Old Boys", 0, 6, 2, 1],
+  ["Lomas Athletic", 5, 0, 0, 0],
+  ["Belgrano Athletic", 3, 0, 2, 0],
+  ["Lanús", 0, 2, 0, 3],
+  ["Porteño", 2, 0, 2, 0],
+  ["Club Atlético San Isidro", 0, 0, 4, 0],
+  ["Quilmes", 1, 1, 1, 0],
+  ["Argentinos Juniors", 0, 3, 0, 0],
+  ["Arsenal", 0, 1, 0, 2],
+  ["Rosario Athletic", 0, 0, 3, 0],
+  ["Gimnasia y Esgrima La Plata", 1, 0, 0, 1],
+  ["Estudiantil Porteño", 2, 0, 0, 0],
+  ["Sportivo Barracas", 1, 0, 1, 0],
+  ["Ferro Carril Oeste", 0, 2, 0, 0],
+  ["Banfield", 0, 1, 1, 0],
+  ["Saint Andrew's", 1, 0, 0, 0],
+  ["Lomas Academy", 1, 0, 0, 0],
+  ["Dock Sud", 1, 0, 0, 0],
+  ["Chacarita Juniors", 0, 1, 0, 0],
+  ["Platense", 0, 1, 0, 0],
+  ["Belgrano (Córdoba)", 0, 1, 0, 0],
+  ["Estudiantes de Buenos Aires", 0, 0, 1, 0],
+  ["Tiro Federal de Rosario", 0, 0, 1, 0],
+  ["Sportivo Balcarce", 0, 0, 1, 0],
+  ["Nueva Chicago", 0, 0, 1, 0],
+  ["Central Córdoba (R)", 0, 0, 0, 1],
+  ["San Martín de Tucumán", 0, 0, 0, 1],
+  ["Atlanta", 0, 0, 0, 1],
+  ["Atlético Tucumán", 0, 0, 0, 1],
+  ["Tigre", 0, 0, 0, 1],
+  ["Colón", 0, 0, 0, 1],
+  ["Patronato", 0, 0, 0, 1],
+  ["Central Córdoba (Santiago del Estero)", 0, 0, 0, 1],
+  ["Talleres (Córdoba)", 0, 0, 0, 1],
+  ["Independiente Rivadavia de Mendoza", 0, 0, 0, 1],
+];
+const overall: Record<string,number> = {
+  "Boca Juniors":77,"River Plate":74,"Independiente":45,"Racing Club":41,
+  "San Lorenzo":22,"Alumni":22,"Vélez Sarsfield":19,"Estudiantes de La Plata":19,
+  "Rosario Central":13,"Huracán":13,"Newell's Old Boys":9,"Lanús":9,
+  "Belgrano Athletic":6,"Arsenal":5,"Argentinos Juniors":5,"Lomas Athletic":5,
+  "Club Atlético San Isidro":5,"Porteño":4,"Quilmes":3,"Rosario Athletic":3,
+  "Belgrano (Córdoba)":1
+};
+function ArgentinaHonours(){
+  const [all,setAll]=useState(false);
+  return <section class="historic-national-board panel" id="palmares-argentina">
+    <h3>Palmarés argentino · 20/12/2026</h3>
+    <p><strong>Trofeo de Campeones 2026 · River Plate 4–0 Belgrano</strong> · 19 de diciembre · Finalizado</p>
+    <p>Copa Argentina 2026 · Boca Juniors &nbsp;·&nbsp; Supercopa Argentina 2026 · Estudiantes de La Plata</p>
+    <p>Supercopa Internacional 2025 · Rosario Central</p>
+    <div style={{overflowX:"auto"}}>
+      <table style={{width:"100%",fontSize:"0.88rem",textAlign:"right",borderSpacing:"6px"}}>
+        <thead><tr><th style={{textAlign:"left"}}>Club</th><th>Ligas</th><th>Copas</th><th>Nacional</th><th>General</th></tr></thead>
+        <tbody>{afaRegister.slice(0,all?afaRegister.length:8).map(([name,a,b,c,d])=>
+          <tr key={name}><th scope="row" style={{textAlign:"left"}}><span data-no-translate>{name}</span></th>
+          <td>{a+b}</td><td>{c+d}</td><td><strong>{a+b+c+d}</strong></td><td>{overall[name]??"—"}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <button type="button" aria-expanded={all} onClick={()=>setAll(!all)}>{all?"Ver primeros 8":"Ver los "+afaRegister.length+" clubes"}</button>
+    <p class="coverage-notice">Orden por títulos nacionales de Primera, incluidas ambas eras. Alumni incluye English High School. El total general incluye torneos internacionales según el recuento de C5N. El guion indica que la fuente no informa el total.</p>
+    <a href="https://www.afa.com.ar/11584/pages/campeones-de-primera-division">Registro AFA ↗</a>{" · "}
+    <a href="https://www.afa.com.ar/es/posts/river-vencio-4-0-a-belgrano-y-se-consagro-con-el-titulo-del-trofeo-de-campeones-2026">Final ↗</a>{" · "}
+    <a href="https://www.c5n.com/deportes/como-quedo-la-tabla-titulos-total-del-futbol-argentino-luego-del-campeonato-river-n257443">Totales generales ↗</a>
+  </section>;
 }

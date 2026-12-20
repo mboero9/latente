@@ -41,7 +41,24 @@ def membership(s, source, league, season, team_id):
     )
 
 
+def reconcile_afa_final(s):
+    """AFA report, 19 Dec 2026. Only apply to the exact verified pairing."""
+    row = s.get(Fixture, ("api", 1657303), populate_existing=True)
+    if not row or (row.league_id, row.home_id, row.away_id) != (517, 435, 440):
+        return
+    if row.kickoff.date().isoformat() != "2026-12-19":
+        return
+    score = dict(row.score or {})
+    score["fulltime"] = {"home": 4, "away": 0}
+    score["_afa_report"] = "https://www.afa.com.ar/es/posts/river-vencio-4-0-a-belgrano-y-se-consagro-con-el-titulo-del-trofeo-de-campeones-2026"
+    expected = (2026, "FT", 90, 4, 0, score)
+    if (row.season, row.status, row.elapsed, row.home_goals, row.away_goals, row.score) != expected:
+        row.season, row.status, row.elapsed, row.home_goals, row.away_goals, row.score = expected
+        row.updated_at = utcnow()
+
+
 def save_fixtures(s, rows, allowed, source="api"):
+    check_final = False
     for raw in rows:
         league, f, teams = raw["league"], raw["fixture"], raw["teams"]
         if (allowed is not None and league["id"] not in allowed) or not s.get(League, (source, league["id"])):
@@ -52,6 +69,8 @@ def save_fixtures(s, rows, allowed, source="api"):
         for side in ("home", "away"):
             team(s, teams[side], source)
             membership(s, source, league["id"], league["season"], teams[side]["id"])
+        if source == "api" and f["id"] == 1657303:
+            check_final = True
         goals = raw.get("goals") or {}
         status = f["status"]
         upsert(
@@ -78,6 +97,8 @@ def save_fixtures(s, rows, allowed, source="api"):
             ),
         )
 
+    if check_final:
+        reconcile_afa_final(s)
 
 def save_teams(s, rows, league, season, source="api"):
     for row in rows:

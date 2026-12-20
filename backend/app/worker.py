@@ -1001,6 +1001,8 @@ def _run(once, max_seconds, watchdog):
                 log.info("Nuevo worker asumio el liderazgo de sincronizacion")
         with session_scope() as s:
             if settings.mode == "api":
+                from .ingest import reconcile_afa_final
+                reconcile_afa_final(s)
                 ensure_job(s, "catalog", "catalog", {})
                 ensure_job(s, "live", "live", {}, utcnow() + timedelta(seconds=60))
                 ensure_job(s, "espn", "espn", {})
@@ -1200,4 +1202,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
