@@ -7,7 +7,7 @@ import httpx
 
 from app.config import settings
 from app.db import session_scope
-from app.models import ApiUsage, Fixture, utcnow
+from app.models import ApiUsage, Fixture, League, Team, utcnow
 import app.espn_football_fallback as espn
 import app.worker as worker
 
@@ -69,6 +69,11 @@ def test_after_midnight_alternates_with_previous_day_only_for_pending_matches(mo
     # 01:30 en Buenos Aires = 04:30 UTC.
     now = datetime(2026, 12, 20, 4, 30, tzinfo=timezone.utc)
     assert worker.constrained_feed_day(now).isoformat() == "2026-12-20"
+    with session_scope() as db:
+        db.add(League(source="api", id=517, name="Trofeo de Campeones", country="Argentina",
+                      kind="Cup", season=2026, seasons=[2026]))
+        db.add_all([Team(source="api", id=1, name="River Plate", country="Argentina"),
+                    Team(source="api", id=2, name="Belgrano Cordoba", country="Argentina")])
     with session_scope() as db:
         db.add(Fixture(
             source="api", id=991, league_id=517, season=2026,
