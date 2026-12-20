@@ -229,12 +229,20 @@ export function goalContributions(legend:Legend):number|null {
 }
 
 /** Career goals share the ranking ledger; other metrics retain their own cutoff. */
+// Same provider and cutoff for goals, appearances and assists.
+export const CAREER_CUTOFF="20/12/2026";
+export const CURRENT_STATS={
+ messi:{goals:937,assists:428,matches:1187},
+ cristiano:{goals:991,assists:262,matches:1350}
+};
 export function legendsWithCareerGoals(goals:Record<string,CareerGoals>):Legend[] {
  return LEGENDS.map(player=>{
    const current=goals[player.name];
-   return current?{...player,goals:current.goals,goalsSource:current.source,
+   const stats=player.id==="messi"||player.id==="cristiano"?CURRENT_STATS[player.id]:undefined;
+   const aligned=stats && current && (current.evaluatedOn||"")>="2026-12-20" && current.goals===stats.goals && !current.afterCutoff;
+   return current?{...player,...(aligned?stats:{}),goals:current.goals,goalsSource:current.source,
      goalsAsOf:current.asOf,goalsAfterCutoff:current.afterCutoff,
-     goalsChangedSinceSnapshot:current.goals!==player.goals}:player;
+     goalsChangedSinceSnapshot:!aligned && current.goals!==player.goals}:player;
  });
 }
 export function goalContributionsPerGame(legend:Legend):number|null {

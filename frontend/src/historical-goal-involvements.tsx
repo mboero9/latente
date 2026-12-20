@@ -1,3 +1,4 @@
+import {CAREER_CUTOFF,CURRENT_STATS} from "./football-legends-data";
 /** Goal involvements: explicitly scoped, frozen records with source-specific assist rules. */
 import {useState} from "preact/hooks";
 import {HistoricPlayerPortrait} from "./historic-media";
@@ -5,8 +6,8 @@ import {HistoricFlag} from "./historic-flags";
 type Item={name:string;country:string;goals:number;assists:number;cutoff?:string};
 type Tab="career"|"premier";
 const WORLD:Item[]=[
- {name:"Lionel Messi",country:"Argentina",goals:936,assists:427,cutoff:"29/10/2026"},
- {name:"Cristiano Ronaldo",country:"Portugal",goals:985,assists:261,cutoff:"29/10/2026"},
+ {name:"Lionel Messi",country:"Argentina",...CURRENT_STATS.messi,cutoff:CAREER_CUTOFF},
+ {name:"Cristiano Ronaldo",country:"Portugal",...CURRENT_STATS.cristiano,cutoff:CAREER_CUTOFF},
  {name:"Pelé",country:"Brasil",goals:762,assists:366,cutoff:"goles IFFHS 2023 · asist. reconstruidas"},
  {name:"Ferenc Puskás",country:"Hungría",goals:724,assists:374,cutoff:"goles IFFHS 2023 · asist. reconstruidas"},
 ];
@@ -40,7 +41,7 @@ export function HistoricalGoalInvolvements(){
     onClick={()=>setTab("premier")}>Premier League · oficial</button>
   </div>
   <p class="coverage-notice">{tab==="career"?
-    "Comparativa ilustrativa de cuatro figuras documentadas, no top mundial homologado. Messi/Ronaldo: recuento de goles y asistencias al 29/10/2026, con un mismo criterio de partidos. Pelé y Puskás: goles históricos IFFHS y asistencias reconstruidas de épocas sin registro sistemático; las cifras de distintas épocas no son directamente equivalentes.":
+    "Comparativa ilustrativa de cuatro figuras documentadas, no top mundial homologado. Messi/Ronaldo: recuento de goles y asistencias al "+CAREER_CUTOFF+", con un mismo criterio de partidos. Pelé y Puskás: goles históricos IFFHS y asistencias reconstruidas de épocas sin registro sistemático; las cifras de distintas épocas no son directamente equivalentes.":
     "Suma de goles y asistencias solamente en Premier League desde 1992/93. Clasificación de referentes históricos retirados, no un ranking exhaustivo de todos los futbolistas activos."}</p>
   <div class="panel table-scroll" role="region" tabIndex={0} aria-label="Tabla de goles y asistencias">
    <table><thead><tr><th>#</th><th>Jugador</th><th>Goles</th><th>Asistencias</th>

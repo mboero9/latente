@@ -11,11 +11,11 @@ const BOARDS:Record<ScopeKey,Scope>={
  "national-men":{
   title:"Goleadores de selecciones mayores · masculino",
   subtitle:"Solo goles con selecciones absolutas, no clubes",
-  asOf:"24/09/2026 · corte UEFA",source:"https://es.uefa.com/european-qualifiers/news/026a-12975421dfa5-533eb97c2921-1000--cristiano-ronaldo-maximo-goleador-internacional-de-la-his/",
-  methodology:"Tabla de UEFA con fecha de corte. Los jugadores activos pueden haber sumado tantos después.",
+  asOf:"UEFA 24/09/2026 · Messi actualizado por AFA",source:"https://es.uefa.com/european-qualifiers/news/026a-12975421dfa5-533eb97c2921-1000--cristiano-ronaldo-maximo-goleador-internacional-de-la-his/",
+  methodology:"Tabla de UEFA con el cierre de Messi en AFA (126 goles en 207 partidos). Los jugadores activos pueden haber sumado tantos después.",
   rows:[
    {name:"Cristiano Ronaldo",country:"Portugal",goals:146},
-   {name:"Lionel Messi",country:"Argentina",goals:125},
+   {name:"Lionel Messi",country:"Argentina",goals:126},
    {name:"Ali Daei",country:"Irán",goals:108},
    {name:"Sunil Chhetri",country:"India",goals:95},
    {name:"Romelu Lukaku",country:"Bélgica",goals:93},
@@ -113,6 +113,7 @@ export function InternationalHistoricGoals(){
    </div>
   </div>
   <p class="coverage-notice">{data.methodology}</p>
+  {tab==="national-men" && <a class="historic-official-link" href="https://www.afa.com.ar/es/posts/messi-207-partidos-126-goles-y-una-historia-para-siempre-con-la-seleccion">AFA · Messi ↗</a>}
   <a class="historic-official-link" href={data.source} target="_blank"
     rel="noopener noreferrer">Consultar registro y fecha de la fuente ↗</a>
  </section>;

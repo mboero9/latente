@@ -1,5 +1,5 @@
 /** Historical national league records with explicitly different starting eras.
- * Curated and dated 18/10/2026; data is not scraped or recomputed on visitors.
+ * Dated per competition; data is not scraped or recomputed on visitors.
  * Always cite source/cutoff and distinguish league scoring from career totals.
  */
 import {useState} from "preact/hooks";
@@ -11,14 +11,14 @@ type Country="argentina"|"england"|"spain"|"italy"|"france"|"brazil";
 type Archive={
  country:string; flag:string; competition:string;scope:string;cutoff:string;
  clubs:Club[];scorers:Scorer[];titlesSource:string;goalsSource:string;
- note:string;lastChamp?:string;recent:{edition:string;winner:string}[];
+ note:string;recent:{edition:string;winner:string}[];
 };
 const ARCHIVES:Record<Country,Archive>={
  argentina:{
   country:"Argentina",flag:"🇦🇷",competition:"Primera División · fútbol profesional",
   scope:"Campeonatos de liga desde 1931 (sin amateurismo ni copas nacionales)",
-  cutoff:"18/10/2026",
-  clubs:[{name:"River Plate",count:37},{name:"Boca Juniors",count:29},
+  cutoff:"Títulos al 20/12/2026 · goleadores al 18/10/2026",
+  clubs:[{name:"River Plate",count:38},{name:"Boca Juniors",count:30},
     {name:"Independiente",count:14},{name:"San Lorenzo",count:12},
     {name:"Vélez Sarsfield",count:11},{name:"Racing Club",count:9},
     {name:"Estudiantes de La Plata",count:6},{name:"Newell's Old Boys",count:6}],
@@ -31,8 +31,7 @@ const ARCHIVES:Record<Country,Archive>={
   titlesSource:"https://www.afa.com.ar/5847/pages/campeones-de-primera-division",
   goalsSource:"https://cihf.com.ar/maximos-goleadores-del-futbol-argentino-erico-o-labruna/",
   note:"Goles de la era profesional según revisión CIHF, con alcance de Primera División profesional (desde 1931), sin amateurismo ni copas. CIHF revisó los goles de Labruna (295) y Erico (293); los demás son recopilaciones históricas sujetas a variaciones entre fuentes. No existe un recuento histórico homogéneo de asistencias AFA; no se calculan G+A retroactivos.",
-  lastChamp:"Apertura 2026 · Belgrano (Córdoba)",
-  recent:[{edition:"Apertura 2026",winner:"Belgrano (Córdoba)"},{edition:"Clausura 2025",winner:"Estudiantes de La Plata"},{edition:"Apertura 2025",winner:"Platense"}],
+  recent:[{edition:"Clausura 2026",winner:"River Plate"},{edition:"Liga anual 2026",winner:"Boca Juniors"},{edition:"Apertura 2026",winner:"Belgrano (Córdoba)"},{edition:"Clausura 2025",winner:"Estudiantes de La Plata"},{edition:"Apertura 2025",winner:"Platense"}],
  },
  england:{
   country:"Inglaterra",flag:"🏴",competition:"Premier League",
@@ -47,7 +46,6 @@ const ARCHIVES:Record<Country,Archive>={
   titlesSource:"https://www.premierleague.com/en/news/4288492",
   goalsSource:"https://www.premierleague.com/en/stats/all-time",
   note:"La Premier League empezó en 1992; el palmarés previo de la máxima división inglesa no forma parte de este ranking. Cifras de goles del archivo PL 2025/26.",
-  lastChamp:"Temporada 2025/26 · Arsenal",
   recent:[{edition:"2025/26",winner:"Arsenal"},{edition:"2024/25",winner:"Liverpool"},{edition:"2023/24",winner:"Manchester City"}],
  },
  spain:{
@@ -63,7 +61,6 @@ const ARCHIVES:Record<Country,Archive>={
   titlesSource:"https://as.com/futbol/primera/palmares-de-laliga-campeon-ano-a-ano-cuantas-tienen-real-madrid-y-barca-y-quien-ha-ganado-mas-en-espana-f202605-n/",
   goalsSource:"https://www.laliga.com/en-GB/laliga-easports/historical",
   note:"474 son los goles de Messi exclusivamente en LaLiga, no sus goles oficiales de carrera (que se consultan en el ranking mundial).",
-  lastChamp:"Temporada 2025/26 · Barcelona",
   recent:[{edition:"2025/26",winner:"Barcelona"},{edition:"2024/25",winner:"Barcelona"},{edition:"2023/24",winner:"Real Madrid"}],
  },
  italy:{
@@ -79,7 +76,6 @@ const ARCHIVES:Record<Country,Archive>={
   titlesSource:"https://www.inter.it/en/club/palmares/serie-a",
   goalsSource:"https://img.legaseriea.it/vimages/658467ee/Insights%20Giornata%2017%20Serie%20A%20TIM%202023-24%20%281%29.pdf",
   note:"Los títulos abarcan el campeonato italiano de primera desde 1898; la tabla de goleadores utiliza la era Serie A de grupo único. No son el mismo período.",
-  lastChamp:"Temporada 2025/26 · Inter",
   recent:[{edition:"2025/26",winner:"Inter"},{edition:"2024/25",winner:"Napoli"},{edition:"2023/24",winner:"Inter"}],
  },
  france:{
@@ -96,24 +92,22 @@ const ARCHIVES:Record<Country,Archive>={
   titlesSource:"https://ligue1.com/fr/articles/l1_article_289-",
   goalsSource:"https://ligue1.com/en/articles/l1_article_2588-",
   note:"Ligue 1 reconoce el 14.º título del PSG en 2025/26. Los goles corresponden a la liga nacional, no a copas ni partidos internacionales.",
-  lastChamp:"Temporada 2025/26 · Paris Saint-Germain",
   recent:[{edition:"2025/26",winner:"Paris Saint-Germain"},{edition:"2024/25",winner:"Paris Saint-Germain"},{edition:"2023/24",winner:"Paris Saint-Germain"}],
  },
  brazil:{
   country:"Brasil",flag:"🇧🇷",competition:"Campeonato Brasileiro · Série A",
   scope:"Títulos brasileños reconocidos, incluidos formatos pre-1971; goleadores según recuento histórico de CBF",
-  cutoff:"Títulos hasta 2025 · goleadores a agosto de 2026",
-  clubs:[{name:"Palmeiras",count:12},{name:"Flamengo",count:9},
+  cutoff:"Títulos al 20/12/2026 · goleadores a agosto de 2026",
+  clubs:[{name:"Palmeiras",count:12},{name:"Flamengo",count:10},
     {name:"Santos",count:8},{name:"Corinthians",count:7},
     {name:"São Paulo",count:6}],
   scorers:[{name:"Roberto Dinamite",goals:190},{name:"Fred",goals:158},
     {name:"Romário",goals:154},{name:"Edmundo",goals:153},
     {name:"Zico",goals:135}],
-  titlesSource:"https://ge.globo.com/google/amp/futebol/times/flamengo/noticia/2025/12/03/todos-os-campeoes-brasileiros-com-titulo-do-flamengo-em-2025-veja-como-ficou-o-ranking.ghtml",
+  titlesSource:"https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/campeonato-brasileiro-serie-a/flamengo-levanta-a-taca-do-brasileirao-2026-diante-de-705-mil-pessoas-no-maracana",
   goalsSource:"https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-a/a/gabigol-sobe-para-a-8-posicao-na-artilharia-historia-do-brasileirao",
-  note:"El 2026 está en desarrollo y no se presenta un campeón anticipado. CBF incluye el historial unificado del Brasileirão; las cifras pueden diferir de la era de puntos corridos desde 2003.",
-  lastChamp:"Brasileirão 2025 · Flamengo",
-  recent:[{edition:"2025",winner:"Flamengo"},{edition:"2024",winner:"Botafogo"},{edition:"2023",winner:"Palmeiras"}],
+  note:"CBF incluye el historial unificado del Brasileirão; las cifras pueden diferir de la era de puntos corridos desde 2003.",
+  recent:[{edition:"2026",winner:"Flamengo"},{edition:"2025",winner:"Flamengo"},{edition:"2024",winner:"Botafogo"},{edition:"2023",winner:"Palmeiras"}],
  }
 };
 const OPTIONS:{key:Country;name:string;flag:string}[]=[
@@ -140,7 +134,7 @@ export function HistoricalLeagueArchive(){
      <h3><HistoricFlag country={info.country} compact/>{info.competition}</h3>
      <p>{info.scope}</p>
      <small>Actualización: {info.cutoff}</small>
-     {info.lastChamp && <span class="historic-last-champ">Último campeón cerrado: {info.lastChamp}</span>}
+     {info.recent[0] && <span class="historic-last-champ">Último campeón: {info.recent[0].edition} · {info.recent[0].winner}</span>}
    </div>
    <div class="historic-recent-champions" aria-label="Campeones de últimas ediciones concluidas">
      <h3>Últimos campeones del torneo</h3>
@@ -161,6 +155,7 @@ export function HistoricalLeagueArchive(){
            <span class="historic-national-number">{club.count}<small>títulos</small></span>
          </div>)}</div>
        <a href={info.titlesSource} target="_blank" rel="noopener noreferrer">Fuente de campeonatos ↗</a>
+       {country==="argentina" && <p><a href="https://www.afa.com.ar/es/posts/river-se-corono-campeon-del-torneo-clausura">Clausura 2026 ↗</a> · <a href="https://www.afa.com.ar/es/posts/boca-se-corono-campeon-de-la-liga-2026">Tabla anual 2026 ↗</a></p>}
      </div>
      <div class="historic-national-board panel">
        <h3>⚽ Máximos goleadores de liga</h3>

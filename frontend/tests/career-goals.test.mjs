@@ -120,3 +120,13 @@ test("Messi 1 November MLS winner is recorded once and shared by historical and 
   assert.equal(goalsPerGame(legends.find(p=>p.id==="messi")),null);
   assert.equal(goalContributions(legends.find(p=>p.id==="messi")),null);
 });
+
+test("December career snapshots agree with deduplicated match goals",()=>{
+ const totals=verifiedCareerGoals([...ledger,...ledger],"2026-12-20");
+ const players=legendsWithCareerGoals(totals);
+ for(const [id,goals,ga] of [["messi",937,1365],["cristiano",991,1253]]){
+   const player=players.find(p=>p.id===id);
+   assert.equal(player.goals,goals);
+   assert.equal(goalContributions(player),ga);
+ }
+});
