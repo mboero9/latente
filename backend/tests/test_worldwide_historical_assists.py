@@ -15,7 +15,7 @@ def test_world_assists_default_and_distinct_scope_switcher():
     assert 'onClick={()=>setTab("national")}' in s
     assert 'onClick={()=>setTab("champions")}' in s
     assert 'onClick={()=>setTab("premier")}' in s
-    assert 'Lionel Messi",assists:427' in s
+    assert 'Lionel Messi",assists:CURRENT_STATS.messi.assists' in s
     assert 'Ferenc Puskás",assists:374' in s
     assert 'Pelé",assists:366' in s
     assert 'Johan Cruyff",assists:358' in s

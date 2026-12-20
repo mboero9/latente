@@ -12,7 +12,7 @@ def file(p):return (ROOT/p).read_text(encoding="utf-8")
 def test_international_scoring_official_sources_and_coverage():
     page=file("frontend/src/historical-international.tsx")
     assert 'Cristiano Ronaldo",country:"Portugal",goals:146' in page
-    assert 'Lionel Messi",country:"Argentina",goals:125' in page
+    assert 'Lionel Messi",country:"Argentina",goals:126' in page
     assert 'Christine Sinclair",country:"Canadá",goals:190' in page
     assert 'Kylian Mbappé",country:"Francia",goals:22' in page
     assert 'Alberto Spencer",country:"Ecuador",goals:54' in page
