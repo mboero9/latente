@@ -79,6 +79,7 @@ PUBLIC_API_CACHE_SECONDS = {
     "/api/status": 30,
     "/api/fixtures": 5,
     "/api/fixtures/focus": 5,
+    "/api/live/sports": 15,
     "/api/rugby/nations-championship/featured": 10,
     "/api/rugby/nations-championship/fixtures": 15,
     "/api/rugby/nations-championship/match": 10,
@@ -1699,6 +1700,14 @@ def sport_postmatch_highlights(sport: str, event_id: str):
     video=verified_snapshot(sport,event_id)
     return {"data":video,"meta":meta([],coverage=bool(video),
             source="youtube_verified_postmatch")}
+
+
+@app.get("/api/live/sports")
+async def live_sports_supplement():
+    from .live_sports import SOURCE, live_sports
+    feeds = await live_sports()
+    return {"data": feeds, "meta": {**meta([], coverage=any(f["available"] for f in feeds.values())),
+                                    "provider": SOURCE}}
 
 
 @app.get("/api/scoreboard/{sport}")

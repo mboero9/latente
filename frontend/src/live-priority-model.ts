@@ -1,39 +1,74 @@
 export type Game = {
-  id:string; date:string; home:string; away:string;
+  id:string; date?:string; home:string; away:string;
   home_logo?:string|null; away_logo?:string|null;
   home_score:number|null; away_score:number|null;
   state?:string; status?:string; status_detail?:string;
   period?:number|null; clock?:string|null; completed?:boolean;
+  delayed?:boolean; updated_at?:string; observed_at?:string;
+  provider?:string; league?:string; live?:boolean;
 };
 export type Feed={games?:Game[]; available?:boolean; stale?:boolean; updated_at?:string};
-export type League="nba"|"mlb"|"nfl"|"tennis"|"nhl";
-export const PRIORITY_LEAGUES: {slug:League;name:string;symbol:string}[]=[
+export type RugbyDashboard=Omit<Feed,"games"> & {live?:Game[]};
+export const PRIORITY_LEAGUES=[
   {slug:"nba",name:"NBA",symbol:"🏀"},
+  {slug:"rugby",name:"Rugby",symbol:"🏉"},
   {slug:"mlb",name:"MLB",symbol:"⚾"},
   {slug:"nfl",name:"NFL",symbol:"🏈"},
-  {slug:"tennis",name:"Tenis ATP",symbol:"🎾"},
+  {slug:"tennis",name:"Tenis",symbol:"🎾"},
   {slug:"nhl",name:"NHL",symbol:"🏒"},
-];
+  {slug:"hockey",name:"Hockey césped",symbol:"🏑"},
+  {slug:"boxing",name:"Boxeo",symbol:"🥊"},
+] as const;
+export type League=typeof PRIORITY_LEAGUES[number]["slug"];
+export type Feeds=Partial<Record<League,Feed|undefined>>;
+export type Pick={league:typeof PRIORITY_LEAGUES[number];game:Game;key:string};
 const LIVE_STATE=new Set(["in","live","playing"]);
+const MINUTE=60_000;
 
-export function isConfirmedLive(game:Game, now=new Date()):boolean {
-  const kickoff=new Date(game.date).getTime();
-  const age=now.getTime()-kickoff;
-  // Explicit provider state, a recent start and at most five minutes of skew.
-  // A scheduled game or a historical in-progress flag must not become LIVE.
-  return !!game.home && !!game.away && !game.completed &&
-    LIVE_STATE.has((game.state||"").toLowerCase()) &&
-    Number.isFinite(kickoff) && age>=-5*60*1000 && age<12*60*60*1000;
+export function rugbyFeed(data?:RugbyDashboard):Feed|undefined {
+  if(!data) return undefined;
+  return {available:data.available,stale:data.stale,
+    games:(data.live || []).filter(g=>g.live===true).map(g=>({...g,state:"in"}))};
 }
 
-export function pickPriorityGame(
-  feeds: Partial<Record<League,Feed|undefined>>, now=new Date(),
-): {league:typeof PRIORITY_LEAGUES[number];game:Game}|null {
+export function isConfirmedLive(game:Game, now=new Date(), updatedAt?:string):boolean {
+  if(!game.home?.trim() || !game.away?.trim() || game.completed || game.delayed ||
+      game.live===false || !LIVE_STATE.has((game.state||"").toLowerCase())) return false;
+  const age=(time:string)=>now.getTime()-Date.parse(time);
+  const fresh=(time:string,minutes:number)=>age(time)>=-5*MINUTE && age(time)<=minutes*MINUTE;
+  const stamp=game.updated_at || updatedAt;
+  if(stamp && !fresh(stamp,15)) return false;
+  // A live-only observation is not a fabricated kickoff time.
+  if(game.observed_at) return fresh(game.observed_at,3);
+  if(!game.date) return false;
+  const elapsed=age(game.date);
+  return elapsed>=-5*MINUTE && elapsed<12*60*MINUTE;
+}
+
+function confirmed(feed:Feed|undefined,now:Date):Game[] {
+  if(!feed || feed.stale || feed.available===false) return [];
+  return (feed.games || []).filter(g=>isConfirmedLive(g,now,feed.updated_at));
+}
+
+/** First show one game per sport. Then cycle through the remaining games.
+ * Use one provider per sport to avoid duplicates with different IDs/names.
+ */
+export function liveGames(feeds:Feeds, now=new Date(), backup:Feeds={}):Pick[] {
+  const rounds:Pick[][]=[];
   for(const league of PRIORITY_LEAGUES) {
-    const feed=feeds[league.slug];
-    if(feed?.stale || feed?.available===false) continue;
-    const game=(feed?.games||[]).find(item=>isConfirmedLive(item,now));
-    if(game) return {league,game};
+    const primary=confirmed(feeds[league.slug],now);
+    const games=primary.length ? primary : confirmed(backup[league.slug],now);
+    const seen=new Set<string>();
+    for(const game of games) {
+      const key=league.slug+":"+(game.id || game.home+"|"+game.away);
+      if(seen.has(key)) continue;
+      (rounds[seen.size]??=[]).push({league,game,key});
+      seen.add(key);
+    }
   }
-  return null;
+  return rounds.flat();
+}
+
+export function pickPriorityGame(feeds:Feeds, now=new Date()):Pick|null {
+  return liveGames(feeds,now)[0] || null;
 }
