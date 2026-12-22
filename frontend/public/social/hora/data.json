@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "date_arg": "2026-12-21",
+  "date_arg": "2026-12-22",
   "timezone": "America/Argentina/Buenos_Aires",
-  "source_checked_at": "2026-12-22T01:21:08.958957+00:00",
+  "source_checked_at": "2026-12-22T08:47:35.958585+00:00",
   "order": [
     "futbol",
     "nba",
@@ -30,62 +30,62 @@
     {
       "kind": "noticias",
       "sport": "futbol",
-      "id": "news:c94d6d13cc70becb9c47f3",
-      "title": "Alysson outshines Estevao as Villa's £10m Brazilian find impresses again",
+      "id": "news:cfd231023552c127ae28da",
+      "title": "Neymar extends contract with Santos",
       "detail": "Titular atribuido. Leer la noticia en su fuente.",
       "competition": "FÚTBOL",
       "source": "BBC Sport",
-      "source_url": "https://www.bbc.co.uk/sport/football/articles/ck0jjpj3d238o?at_medium=RSS&at_campaign=rss",
-      "published_at": "2026-12-22T00:07:19+00:00",
-      "date": "2026-12-21",
+      "source_url": "https://www.bbc.co.uk/sport/football/articles/c3vggw4rvwz7o?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-12-22T08:34:53+00:00",
+      "date": "2026-12-22",
       "verified": true,
-      "summary": "A young, talented Brazilian winger was expected to make the headlines when Chelsea took on Aston Villa - and that's what happened, but not in the way many at Stamfor",
-      "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c086/live/f83a0630-fd96-11f1-bffd-33d8b8a4049a.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
-      "caption": "# FÚTBOL | Alysson outshines Estevao as Villa's £10m Brazilian find impresses again | FÚTBOL | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/football/articles/ck0jjpj3d238o?at_medium=RSS&at_campaign=rss | https://latente.ar",
-      "image": "/social/hora/img/7cec63496f98b90791dfd9-97990e97439b.jpg",
-      "fingerprint": "97990e97439bd5c516ff3645db70b6497686c246b14656056e2526ba410afc7c",
-      "image_sha256": "ff193c9b934f6019a077ae154a5f3b980d41c1d95f672e535554e838b233ffad"
+      "summary": "Neymar ends speculation about his future by signing a new contract until December 2027 with Brazilian club Santos.",
+      "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e72b/live/895b7c70-fddd-11f1-b2ba-512104b4ad08.jpg",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
+      "caption": "# FÚTBOL | Neymar extends contract with Santos | FÚTBOL | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/football/articles/c3vggw4rvwz7o?at_medium=RSS&at_campaign=rss | https://latente.ar",
+      "image": "/social/hora/img/41db6bafe915c5bd7a6ca3-b0e24eef5ac7.jpg",
+      "fingerprint": "b0e24eef5ac7edb69df0becded7b80e3aaa11c5a11ae26de460dba374041fb2e",
+      "image_sha256": "c5a8d9fe46ec470aaec55299b32d48c76df77ef418129c9eab4b34c62660636e"
     },
     {
       "kind": "noticias",
       "sport": "futbol",
-      "id": "news:b5ddf60dbb4ce93283dd28",
-      "title": "El guiño inesperado de Vinicius a Boca por la histórica camiseta que usó Tevez",
+      "id": "news:895c1268677b89638e5a7b",
+      "title": "Rangers rule out Raskin sale in January - gossip",
       "detail": "Titular atribuido. Leer la noticia en su fuente.",
       "competition": "FÚTBOL",
-      "source": "Olé",
-      "source_url": "https://www.ole.com.ar/boca-juniors/carlostevez-rioferdinand-bombonera-diegomaradona-viniciusjr-manchesterunited-realmadrid-boca-copalibertadores-superclasico-river-instagram_0_DWjpv3hqsZ.html",
-      "published_at": "2026-12-22T00:02:18+00:00",
-      "date": "2026-12-21",
+      "source": "BBC Sport",
+      "source_url": "https://www.bbc.co.uk/sport/football/articles/cv0llwzn5542o?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-12-22T08:04:15+00:00",
+      "date": "2026-12-22",
       "verified": true,
-      "summary": "La despedida del Apache en la Bombonera trascendió las fronteras del fútbol argentino y una de las imágenes más emotivas de la noche llegó hasta el Real Madrid.",
-      "source_image": "https://www.ole.com.ar/images/2026/12/10/u4_yyG8W0_1200x630__1.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
-      "caption": "# FÚTBOL | El guiño inesperado de Vinicius a Boca por la histórica camiseta que usó Tevez | FÚTBOL | Titular atribuido. Leer la noticia en su fuente. | Fuente: Olé | https://www.ole.com.ar/boca-juniors/carlostevez-rioferdinand-bombonera-diegomaradona-viniciusjr-manchesterunited-realmadrid-boca-copalibertadores-superclasico-river-instagram_0_DWjpv3hqsZ.html | https://latente.ar",
-      "image": "/social/hora/img/a7f3fe2942c3bf7997e142-d6d63544db15.jpg",
-      "fingerprint": "d6d63544db15a52212184d43771f0297f5f7664ce11542bb9f358a42a4f8d3f8",
-      "image_sha256": "0455a2337434a5ecd4398fc5bf897774a7aeb7a0e7856de36108882a84ea78cc"
+      "summary": "Rangers to keep star who was close to summer exit as former Aberdeen boss prepares to return to management...",
+      "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7cdf/live/017aad20-fdde-11f1-b462-6bbda1ac84cb.png",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
+      "caption": "# FÚTBOL | Rangers rule out Raskin sale in January - gossip | FÚTBOL | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/football/articles/cv0llwzn5542o?at_medium=RSS&at_campaign=rss | https://latente.ar",
+      "image": "/social/hora/img/d2d6ca6196184b3d0b0b4b-85bc7f537b81.jpg",
+      "fingerprint": "85bc7f537b81ad96e36cb837c793d52a40ea6371fbf113ccd65c5e8165291ec5",
+      "image_sha256": "e667600900722a3f2f0176f44d43e74b31d5f8aa03abc0013594b49030ecd9be"
     },
     {
       "kind": "noticias",
       "sport": "futbol",
-      "id": "news:de2d099d0de68f7545374c",
-      "title": "One rushed and one overturned - Aston Villa's red card chaos",
+      "id": "news:5f138e7ba73aad85dae43a",
+      "title": "Top for Christmas but will 2027 deliver for Boro?",
       "detail": "Titular atribuido. Leer la noticia en su fuente.",
       "competition": "FÚTBOL",
       "source": "BBC Sport",
-      "source_url": "https://www.bbc.co.uk/sport/football/articles/cx7vv5vzr7reo?at_medium=RSS&at_campaign=rss",
-      "published_at": "2026-12-22T00:06:14+00:00",
-      "date": "2026-12-21",
+      "source_url": "https://www.bbc.co.uk/sport/football/articles/cv622rew623do?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-12-22T08:33:12+00:00",
+      "date": "2026-12-22",
       "verified": true,
-      "summary": "They had one red card overturned - but were Aston Villa still unlucky to finish Monday's 2-0 win at Chelsea with 10 men?",
-      "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/fb2f/live/cde848b0-fd96-11f1-857b-116d6e26972c.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
-      "caption": "# FÚTBOL | One rushed and one overturned - Aston Villa's red card chaos | FÚTBOL | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/football/articles/cx7vv5vzr7reo?at_medium=RSS&at_campaign=rss | https://latente.ar",
-      "image": "/social/hora/img/c0c9a1847500d3a56122a8-63a55a78440a.jpg",
-      "fingerprint": "63a55a78440ad762357d54e9b21990ba915d74d48fc9296f8d32ebf7f80d0d6e",
-      "image_sha256": "98dc2783b1ab35c84d85060a6ba5078f6dd844b5bf9adf9b6a40164cd2999331"
+      "summary": "Middlesbrough can enjoy Christmas at the top of the Championship, but will they get the Premier League present they crave?",
+      "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/21e0/live/27f6a460-fd37-11f1-bbf3-2f61110603a9.jpg",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
+      "caption": "# FÚTBOL | Top for Christmas but will 2027 deliver for Boro? | FÚTBOL | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/football/articles/cv622rew623do?at_medium=RSS&at_campaign=rss | https://latente.ar",
+      "image": "/social/hora/img/354d9295bdbc4a2834625c-b8489281d166.jpg",
+      "fingerprint": "b8489281d166616cb9237a71843d318b4fa64be55c0b08396993c89f31450f88",
+      "image_sha256": "7f77c1c3fada54603bdef0b108566a36194fbf0e46bc87f57e927b5774b85a27"
     },
     {
       "kind": "noticias",
@@ -101,7 +101,7 @@
       "verified": true,
       "summary": "Gloucester fly-half Ross Byrne joins French side Castres on loan for the remainder of the season.",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c074/live/81a334f0-fd6f-11f1-877b-65256a03e0ed.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# RUGBY | Byrne joins Castres on loan for rest of season | RUGBY | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/rugby-union/articles/c68jjlz8vme4o?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/06dd83b7001efe33930400-c8e3af37209f.jpg",
       "fingerprint": "c8e3af37209f590178b8b1c720a3f13a7449013d3b0080dcca265de0823ec037",
@@ -121,7 +121,7 @@
       "verified": true,
       "summary": "Newcastle Red Bulls head coach Dan McFarland says he is \"excited\" about the plans to upgrade Kingston Park.",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/df29/live/1df7cf60-fd65-11f1-9a65-0bf1ce1069b4.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# RUGBY | McFarland 'excited' by Kingston Park renovation | RUGBY | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/rugby-union/articles/cjn55rddwx72o?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/9d004f9653447bfbdada9b-b9d6c3d34b69.jpg",
       "fingerprint": "b9d6c3d34b69416346fc981710cea7b70c7c08bf7f1c709d4ec1d2c1e3f1179a",
@@ -141,7 +141,7 @@
       "verified": true,
       "summary": "Edinburgh fly-half Ross Thompson joins Munster on a six-week loan.",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f1bc/live/57648b40-fd64-11f1-9a65-0bf1ce1069b4.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# RUGBY | Munster sign fly-half Thompson on short-term deal | RUGBY | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/articles/cqy776z2dzy0o?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/d8a5ee1f1a395f33e25bf9-d969ec599516.jpg",
       "fingerprint": "d969ec59951639df032777583c778880db782afca1ccbe6a533df7f69920aa17",
@@ -161,7 +161,7 @@
       "verified": true,
       "summary": "The Billie Jean King Cup Finals will move to the United States from 2027 in a multi-year deal, World Tennis announces.",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6b3a/live/400bbab0-fd44-11f1-846a-eb263a05727a.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# TENIS | US to host Billie Jean King Cup Finals from 2027 | TENIS | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/tennis/articles/c6877g28vw4qo?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/bd428ef66502da7f81c23f-93c891154df3.jpg",
       "fingerprint": "93c891154df3f622c1c3e6e33c081f05d27950df12b67fc993245c950d60df2e",
@@ -181,7 +181,7 @@
       "verified": true,
       "summary": "The All England Club wants to build 38 new tennis courts and an 8,000-seat stadium in Wimbledon.",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4cf8/live/ce0e6320-6633-11f0-af20-030418be2ca5.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# TENIS | Wimbledon expansion plans survive legal challenge | TENIS | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/news/articles/c5744lry7g0po?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/388c714ee413e868f8a75d-ec281f46f3f0.jpg",
       "fingerprint": "ec281f46f3f06371f4886f38684ece15bd7eb05a5e7143581e7128058fe94864",
@@ -201,7 +201,7 @@
       "verified": true,
       "summary": "Watch the best plays from week 15 in the NFL, including a one-handed catch from Tetairoa McMillan and some excellent hurdling from RJ Harvey.",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4b1a/live/96840240-fd2f-11f1-857b-116d6e26972c.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# NFL | Hurdles and one-handed catches in NFL plays of the week | NFL | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/american-football/videos/crx22x1pkp9jo?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/2dfc5c83b7025a75069a1c-357dcca81005.jpg",
       "fingerprint": "357dcca81005a8ca332b812adf5cb3c92134978872b3f875013455cc8086f34e",
@@ -211,21 +211,21 @@
       "kind": "noticias",
       "sport": "nfl",
       "id": "news:601e78846dc58a41e30832",
-      "title": "Panthers and Jags clinch division titles - NFL week 15",
+      "title": "Patriots fight back for late win at Chiefs - NFL week 15",
       "detail": "Titular atribuido. Leer la noticia en su fuente.",
       "competition": "NFL",
       "source": "BBC Sport",
       "source_url": "https://www.bbc.co.uk/sport/american-football/articles/c5wyy7v14dyxo?at_medium=RSS&at_campaign=rss",
-      "published_at": "2026-12-21T06:41:26+00:00",
-      "date": "2026-12-21",
+      "published_at": "2026-12-22T08:34:53+00:00",
+      "date": "2026-12-22",
       "verified": true,
-      "summary": "Four NFL teams have now earned a shot at Super Bowl glory after more twists and turns in the play-off race on Sunday.",
-      "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/cbd7/live/67bac990-fd33-11f1-83aa-1be806eb3ef7.png",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
-      "caption": "# NFL | Panthers and Jags clinch division titles - NFL week 15 | NFL | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/american-football/articles/c5wyy7v14dyxo?at_medium=RSS&at_campaign=rss | https://latente.ar",
-      "image": "/social/hora/img/a9da4f331e5dd9baca002f-1e47960d390a.jpg",
-      "fingerprint": "1e47960d390ab8ac764dd3a5624abc6dec04d3da7a8e48a45f1b18c733423ad1",
-      "image_sha256": "76728feb6396f54e781a1615a34a32e470578e454d0517fb1cdfa6d1730e6742"
+      "summary": "Four NFL teams have now earned a spot in the NFL play-offs but New England's win on Monday keeps the Denver Broncos waiting at least one more week.",
+      "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/21a9/live/93941ac0-fdde-11f1-b2ba-512104b4ad08.jpg",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
+      "caption": "# NFL | Patriots fight back for late win at Chiefs - NFL week 15 | NFL | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/american-football/articles/c5wyy7v14dyxo?at_medium=RSS&at_campaign=rss | https://latente.ar",
+      "image": "/social/hora/img/a9da4f331e5dd9baca002f-9cd420d9ddca.jpg",
+      "fingerprint": "9cd420d9ddca704630467338cbbd52cf4a9e26b804b0419ba148faf3d4d075f5",
+      "image_sha256": "efdd85e2c4a947289e70db1d24b51d7e3a9a975af670de294025f0e75983e469"
     },
     {
       "kind": "noticias",
@@ -241,7 +241,7 @@
       "verified": true,
       "summary": "Fueled by rookie sensations Cole Hutson and Ryan Leonard, Washington's youth movement is leading the charge towards a surprising playoff push as the team evolves bey",
       "source_image": "https://deweb-519a7.b-cdn.net/post-images/f662329c-98c0-4b26-9775-26aa7cfc78d2.jpeg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# NHL | 'It's Almost A New Era Out Here': High-Flying Capitals No Longer Relying On Ovechkin For Success | NHL | Titular atribuido. Leer la noticia en su fuente. | Fuente: The Hockey News | https://thehockeynews.com/news/latest-news/its-almost-a-new-era-out-here-high-flying-capitals-no-longer-relying-on-ovechkin-for-success | https://latente.ar",
       "image": "/social/hora/img/f483b392b15f42f37a1013-e0393e8b3bea.jpg",
       "fingerprint": "e0393e8b3bea814f51d704686d8e3f4bc8372ac7fa5d2ce15d602dc30f24f5c2",
@@ -261,7 +261,7 @@
       "verified": true,
       "summary": "Hockey fans have responded to the New York Rangers' statement on the officiating in their latest matchup against the New York Islanders.",
       "source_image": "https://deweb-519a7.b-cdn.net/post-images/1be05d6c-db9a-49f7-8965-d69d388e40ab.jpeg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# NHL | 'This Is Embarassing': Social Media Reacts To New York Rangers' Statement On Officiating | NHL | Titular atribuido. Leer la noticia en su fuente. | Fuente: The Hockey News | https://thehockeynews.com/news/latest-news/this-is-embarassing-social-media-reacts-to-new-york-rangers-statement-on-officiating | https://latente.ar",
       "image": "/social/hora/img/9d3864b9d140bd6c8bb562-dc1d564bb704.jpg",
       "fingerprint": "dc1d564bb704e37042dedabae0c373741f7beb4182c9705dab95d9aeb1077414",
@@ -281,7 +281,7 @@
       "verified": true,
       "summary": "After being benched for the entire third period against the Washington Capitals, Toronto Maple Leafs forward William Nylander finished with the least amount of ice t",
       "source_image": "https://deweb-519a7.b-cdn.net/post-images/8719b132-540f-4538-a0b7-080911623b7b.jpeg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# NHL | Maple Leafs' Jim Hiller Cites 'Egregious' Error By William Nylander As Reason For Benching | NHL | Titular atribuido. Leer la noticia en su fuente. | Fuente: The Hockey News | https://thehockeynews.com/news/latest-news/maple-leafs-jim-hiller-cites-egregious-error-by-william-nylander-as-reason-for-benching | https://latente.ar",
       "image": "/social/hora/img/1a7f1fde9dcb9e6c3afb2a-e9a685c9e16b.jpg",
       "fingerprint": "e9a685c9e16b912fb08a1dd43ed1b7e6240d44ded90cd81740ebd338fe2a19c9",
@@ -301,7 +301,7 @@
       "verified": true,
       "summary": "Si se pregunta a la mayoría de los pilotos de Fórmula 1 qué les motiva a seguir en la parrilla, la respuesta suele girar en torno a la velocidad pura o a la conquist",
       "source_image": "https://cdn-1.motorsport.com/images/amp/0mXyJk56/s6/isack-hadjar-red-bull-racing-3.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# FÓRMULA 1 | Cómo Rafa Nadal ayudó a Isack Hadjar a entender su mentalidad competitiva en la F1 | FÓRMULA 1 | Titular atribuido. Leer la noticia en su fuente. | Fuente: Motorsport.com ES | https://es.motorsport.com/f1/news/como-rafa-nadal-inspira-mentalidad-hadjar-formula1/10884043/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=es | https://latente.ar",
       "image": "/social/hora/img/1d491421b7d6b60c56c222-ceec0aed4749.jpg",
       "fingerprint": "ceec0aed474999fc2f6c09349caf7863421a1c7e643fc32da719665ebd69473a",
@@ -310,62 +310,62 @@
     {
       "kind": "noticias",
       "sport": "f1",
-      "id": "news:5091d2d382c01688f6d83e",
-      "title": "Ferrari, sin prisa por la elección del sustituto de Vasseur: no se descarta esperar a enero",
+      "id": "news:2460004009e4a264663f6d",
+      "title": "Irvine desmiente uno de los grandes mitos de Schumacher: \"Son gilipolleces\"",
       "detail": "Titular atribuido. Leer la noticia en su fuente.",
       "competition": "FÓRMULA 1",
       "source": "Motorsport.com ES",
-      "source_url": "https://es.motorsport.com/f1/news/ferrari-sin-prisa-eleccion-sustituto-vasseur-enero/10884278/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=es",
-      "published_at": "2026-12-21T18:41:04+00:00",
-      "date": "2026-12-21",
+      "source_url": "https://es.motorsport.com/f1/news/irvine-desmonta-mito-schumacher/10884085/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=es",
+      "published_at": "2026-12-22T07:59:16+00:00",
+      "date": "2026-12-22",
       "verified": true,
-      "summary": "La reunión no se ha celebrado; por ahora, solo ha habido una llamada telefónica y nada más. John Elkann, presidente de Ferrari, no se reunió este pasado domingo con ",
-      "source_image": "https://cdn-1.motorsport.com/images/amp/YP74kXG2/s6/pranzo-di-natale-scuderia-ferr.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
-      "caption": "# FÓRMULA 1 | Ferrari, sin prisa por la elección del sustituto de Vasseur: no se descarta esperar a enero | FÓRMULA 1 | Titular atribuido. Leer la noticia en su fuente. | Fuente: Motorsport.com ES | https://es.motorsport.com/f1/news/ferrari-sin-prisa-eleccion-sustituto-vasseur-enero/10884278/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=es | https://latente.ar",
-      "image": "/social/hora/img/21f5438113f3c5c8a54f52-35e44e6f2059.jpg",
-      "fingerprint": "35e44e6f2059d45d9870a853e2b538883d600490e7726bb7e3b09f0c0c319dbf",
-      "image_sha256": "13e716d02948ad898e5aef4a4b9b9758de896ada01cbc56f89989e958c35b1c7"
+      "summary": "Eddie Irvine ha rechazado la extendida creencia de que la ética de trabajo de Michael Schumacher era lo que le diferenciaba del resto, e insiste en que el éxito de s",
+      "source_image": "https://cdn-1.motorsport.com/images/amp/6VRQoRN6/s6/michael-schumacher-eddie-irvin-3.jpg",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
+      "caption": "# FÓRMULA 1 | Irvine desmiente uno de los grandes mitos de Schumacher: \"Son gilipolleces\" | FÓRMULA 1 | Titular atribuido. Leer la noticia en su fuente. | Fuente: Motorsport.com ES | https://es.motorsport.com/f1/news/irvine-desmonta-mito-schumacher/10884085/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=es | https://latente.ar",
+      "image": "/social/hora/img/2737fa5d184078bbcbd9f0-a39154210659.jpg",
+      "fingerprint": "a39154210659291938cc401995fa4c5247ea4aa8f52f432dd1b147a1b9c1a90c",
+      "image_sha256": "9ed52c8a741ed2cae6709922aaa90f3b1a867c0acfb8eba7350bba0f2b988fda"
     },
     {
       "kind": "noticias",
       "sport": "f1",
-      "id": "news:da62b99812ae69a89cf1db",
-      "title": "Kimi Antonelli, recibido por el Papa León XIV y por Giorgia Meloni",
+      "id": "news:1f1b2fbf76e2e23d5efe3a",
+      "title": "¿Por qué los pilotos de F1 entrenan tanto el cuello?",
       "detail": "Titular atribuido. Leer la noticia en su fuente.",
       "competition": "FÓRMULA 1",
       "source": "Motorsport.com ES",
-      "source_url": "https://es.motorsport.com/f1/news/kimi-antonelli-recibido-por-el-papa-leon-xiv-y-por-giorgia-meloni/10884277/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=es",
-      "published_at": "2026-12-21T16:56:33+00:00",
-      "date": "2026-12-21",
+      "source_url": "https://es.motorsport.com/f1/news/por-que-pilotos-entrenar-cuello/10558719/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=es",
+      "published_at": "2026-12-22T07:08:40+00:00",
+      "date": "2026-12-22",
       "verified": true,
-      "summary": "La jornada de este lunes ha supuesto un día intenso en Roma para Andrea Kimi Antonelli. El campeón del mundo de Fórmula 1 ya asistió el domingo, en el Senado de Ital",
-      "source_image": "https://cdn-1.motorsport.com/images/amp/0R7BkLA2/s6/andrea-kimi-antonelli-con-papa.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
-      "caption": "# FÓRMULA 1 | Kimi Antonelli, recibido por el Papa León XIV y por Giorgia Meloni | FÓRMULA 1 | Titular atribuido. Leer la noticia en su fuente. | Fuente: Motorsport.com ES | https://es.motorsport.com/f1/news/kimi-antonelli-recibido-por-el-papa-leon-xiv-y-por-giorgia-meloni/10884277/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=es | https://latente.ar",
-      "image": "/social/hora/img/a0ef7de55f5cc7168511d5-4df31972f862.jpg",
-      "fingerprint": "4df31972f8626bd7043b40376e929c438d4c80ebea7a7bcd423647735b8d5489",
-      "image_sha256": "e83dcd8f04e73e2a17708c955714c4939803525a26b66e2c93e00cd0b129c73b"
+      "summary": "Los pilotos entrenan muy duro todas las partes de su cuerpo para resistir las casi dos horas de máxima exigencia que se necesita en una carrera de Fórmula 1. Es lógi",
+      "source_image": "https://cdn-1.motorsport.com/images/amp/2wBdBjq0/s6/fernando-alonso-entrena-con-su.jpg",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
+      "caption": "# FÓRMULA 1 | ¿Por qué los pilotos de F1 entrenan tanto el cuello? | FÓRMULA 1 | Titular atribuido. Leer la noticia en su fuente. | Fuente: Motorsport.com ES | https://es.motorsport.com/f1/news/por-que-pilotos-entrenar-cuello/10558719/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-F1&utm_term=News&utm_content=es | https://latente.ar",
+      "image": "/social/hora/img/2226d0bc524b0a31342308-cfbc8bbafeb7.jpg",
+      "fingerprint": "cfbc8bbafeb74b1e038d06d1448cffcb8b1b47fe9fe58101691d83984ecc6a8a",
+      "image_sha256": "cbacf6dfdee893a9a870697d6f755ec650e05aa8a5d721e44715a3cf02eae39b"
     },
     {
       "kind": "noticias",
       "sport": "cricket",
-      "id": "news:42830b6201c29a767e081b",
-      "title": "'People expected us to get smashed' - Atkinson on 'huge' win",
+      "id": "news:77b107a54658167666a5eb",
+      "title": "Catchin' Sachin - predicting when Root might break run-scoring record",
       "detail": "Titular atribuido. Leer la noticia en su fuente.",
       "competition": "CRICKET",
       "source": "BBC Sport",
-      "source_url": "https://www.bbc.co.uk/sport/cricket/articles/c39wwjej42jjo?at_medium=RSS&at_campaign=rss",
-      "published_at": "2026-12-21T12:00:06+00:00",
-      "date": "2026-12-21",
+      "source_url": "https://www.bbc.co.uk/sport/cricket/articles/ckg55843j572o?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-12-22T07:53:04+00:00",
+      "date": "2026-12-22",
       "verified": true,
-      "summary": "Gus Atkinson says England's win in the first Test against South Africa is \"huge\" after some had expected the tourists to get \"smashed\" in Johannesburg.",
-      "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/0418/live/f1c66c50-fd2b-11f1-92be-130b135e015a.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
-      "caption": "# CRICKET | 'People expected us to get smashed' - Atkinson on 'huge' win | CRICKET | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/cricket/articles/c39wwjej42jjo?at_medium=RSS&at_campaign=rss | https://latente.ar",
-      "image": "/social/hora/img/761f7c439d262cd2c0374d-1d3779450046.jpg",
-      "fingerprint": "1d37794500462b2546424fd67dd5609f10d7001b29794047f1bf2f130f44f6e2",
-      "image_sha256": "8a3b92591474d6e7be24f1f82aca4ce73b2bdff5dd4a4b515e7d0dc0922130dd"
+      "summary": "With Joe Root taking another step closer to reaching Sachin Tendulkar's tally, BBC Sport looks into when the England captain could break the Test run-scoring record.",
+      "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b152/live/bbb81120-fd41-11f1-857b-116d6e26972c.png",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
+      "caption": "# CRICKET | Catchin' Sachin - predicting when Root might break run-scoring record | CRICKET | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/cricket/articles/ckg55843j572o?at_medium=RSS&at_campaign=rss | https://latente.ar",
+      "image": "/social/hora/img/71f7bc738f5974593c1f75-28c791b0a383.jpg",
+      "fingerprint": "28c791b0a3830a8a5a4fffa594d53f0d0991225349b3bf78f864fd85ccbdc8d0",
+      "image_sha256": "bfe3676f2d6e454128ee219b50c152061c9d21bf81338a36e8542878f0db7e23"
     },
     {
       "kind": "noticias",
@@ -381,7 +381,7 @@
       "verified": true,
       "summary": "Kolkata Knight Riders name ex-England skipper Ben Stokes as their captain for the 2027 Indian Premier League.",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/801b/live/1e0edbd0-fd4f-11f1-846a-eb263a05727a.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# CRICKET | Stokes named Kolkata Knight Riders captain | CRICKET | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/cricket/articles/c6p99rexd8kvo?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/1d7326929d6d3a3d33f7ec-787e41bfabd8.jpg",
       "fingerprint": "787e41bfabd868ab0732b866baa1dd6c67f8bfd328d539d1ccacac4d4fcc6ba3",
@@ -401,7 +401,7 @@
       "verified": true,
       "summary": "Reaction and analysis as New Zealand claim only their 4th Test Match win in Australia.",
       "source_image": "https://ichef.bbci.co.uk/images/ic/240x135/p0pvg6td.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# CRICKET | Test Match Special Podcast | CRICKET | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sounds/play/p0pvg6sh?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/f08aff78e4c1cb908c6274-80e7e3a77472.jpg",
       "fingerprint": "80e7e3a774726748d4fdec1a1beda9af36928ce846f52dd5a64cc5ab0aea6cd7",
@@ -421,7 +421,7 @@
       "verified": true,
       "summary": "After Anthony Joshua beat Tyson Fury, BBC Sport takes a look at what the future of British boxing holds in 2027.",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4d52/live/3c4ff190-fd4c-11f1-846a-eb263a05727a.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# BOXEO | After Fury-Joshua, British boxing heads into new era | BOXEO | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/boxing/articles/c6eq4qvzqej9o?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/dbaf506d18d5ef4d66badc-aed3c98bc4cd.jpg",
       "fingerprint": "aed3c98bc4cde5b728008e951017e6347428376fe0d4999c848c2c006e961b12",
@@ -441,7 +441,7 @@
       "verified": true,
       "summary": "Former two-weight world champion Carl Frampton believes Anthony Cacace is one win away from being known as Ireland's greatest ever men's boxer.",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ffbd/live/0e07c840-fc6a-11f1-833b-81c7d06cc3f7.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# BOXEO | Cacace could be Ireland's greatest - Frampton | BOXEO | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/boxing/articles/cqn77lrm0evno?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/196d6ccaf1dc56c1b8ff51-1c6ff2da3d53.jpg",
       "fingerprint": "1c6ff2da3d5318ba72c6baf49d8a0a3e85c26907cce6000d943a287957309585",
@@ -461,7 +461,7 @@
       "verified": true,
       "summary": "Alistair Overeem has spent 27 years in MMA and kickboxing but will make his professional boxing debut aged 46 against Errol Zimmerman on Thursday.",
       "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e3d5/live/98028e30-e410-11f1-b37c-b3a71d7200af.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# MMA | Overeem's new challenge after 27 years in MMA & kickboxing | MMA | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/boxing/articles/c30rkq4qnxp7o?at_medium=RSS&at_campaign=rss | https://latente.ar",
       "image": "/social/hora/img/1a202dfdac5e17c3a19992-4fb52da92845.jpg",
       "fingerprint": "4fb52da928453adf5c84b45707caa4cdf19969989a6278a07785bf164d12f966",
@@ -469,23 +469,23 @@
     },
     {
       "kind": "noticias",
-      "sport": "motogp",
-      "id": "news:9852c087c3dd41342db4ef",
-      "title": "Cifras de asistencia a las carreras de MotoGP 2026: ¡España resiste!",
+      "sport": "mma",
+      "id": "news:a187e6c3731e42a8d8df63",
+      "title": "The UFC fighter who also works as a paramedic",
       "detail": "Titular atribuido. Leer la noticia en su fuente.",
-      "competition": "MOTOGP",
-      "source": "Motorsport.com ES",
-      "source_url": "https://es.motorsport.com/motogp/news/cifras-asistencia-carreras-motogp-2026/10882905/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-MOTOGP&utm_term=News&utm_content=es",
-      "published_at": "2026-12-20T17:47:14+00:00",
-      "date": "2026-12-20",
+      "competition": "MMA",
+      "source": "BBC Sport",
+      "source_url": "https://www.bbc.co.uk/sport/mixed-martial-arts/articles/c6zxv1z9zekno?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-12-22T08:13:35+00:00",
+      "date": "2026-12-22",
       "verified": true,
-      "summary": "Los 22 fines de semana de carreras de la temporada 2026 de MotoGP reunieron en total a algo más de 3,6 millones de espectadores en los circuitos. No fueron, sin emba",
-      "source_image": "https://cdn-1.motorsport.com/images/amp/2wlE47eY/s6/marc-marquez-ducati-team.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
-      "caption": "# MOTOGP | Cifras de asistencia a las carreras de MotoGP 2026: ¡España resiste! | MOTOGP | Titular atribuido. Leer la noticia en su fuente. | Fuente: Motorsport.com ES | https://es.motorsport.com/motogp/news/cifras-asistencia-carreras-motogp-2026/10882905/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-MOTOGP&utm_term=News&utm_content=es | https://latente.ar",
-      "image": "/social/hora/img/9d63b6de1e58a4a579d2b6-24c7c5bb48b1.jpg",
-      "fingerprint": "24c7c5bb48b1f104d456a702b8eb68ac1bb6a2cade3562c52c1f8e0bff2870f3",
-      "image_sha256": "acfb9986c760693c3d121e756fec09318e68337fb6d37683ddd5111688524914"
+      "summary": "UFC fighter Melissa Croden balances life in the Octagon with saving lives as a paramedic.",
+      "source_image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/380f/live/c9125640-fd4c-11f1-846a-eb263a05727a.jpg",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
+      "caption": "# MMA | The UFC fighter who also works as a paramedic | MMA | Titular atribuido. Leer la noticia en su fuente. | Fuente: BBC Sport | https://www.bbc.co.uk/sport/mixed-martial-arts/articles/c6zxv1z9zekno?at_medium=RSS&at_campaign=rss | https://latente.ar",
+      "image": "/social/hora/img/d31afa80340d9f95509363-a01ab260c901.jpg",
+      "fingerprint": "a01ab260c901241248108104a658e5bbd710a05382b008be0aaa4bd211d9b790",
+      "image_sha256": "817ad422367f8471321ff3b75eed3a80fcd8ba9c2510e411c40b07185e6c498e"
     },
     {
       "kind": "noticias",
@@ -501,7 +501,7 @@
       "verified": true,
       "summary": "El mundo del motor ha evolucionado mucho desde aquellos tiempos en los que los equipos dependían de cronómetros para medir los tiempos por vuelta. MotoGP se ha vuelt",
       "source_image": "https://cdn-1.motorsport.com/images/amp/6DGgwaKY/s6/ducati-lenovo-workshop-2.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# MOTOGP | Dentro del cerebro de Ducati: así son las salas de ingeniería donde se toman las decisiones en MotoGP | MOTOGP | Titular atribuido. Leer la noticia en su fuente. | Fuente: Motorsport.com ES | https://es.motorsport.com/motogp/news/dentro-cerebro-ducati-decisiones-motogp/10884008/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-MOTOGP&utm_term=News&utm_content=es | https://latente.ar",
       "image": "/social/hora/img/7e0eb43c786ae2317449f8-98753d51d6a3.jpg",
       "fingerprint": "98753d51d6a30afd02105511f7a24a2044d216bbce70cbeb5de763673a3023c3",
@@ -521,7 +521,7 @@
       "verified": true,
       "summary": "A lo largo de la historia del motociclismo, desde que MotoGP entró en una nueva era allá por la temporada 2002, los pilotos españoles se han sucedido en una de las m",
       "source_image": "https://cdn-1.motorsport.com/images/amp/0RrE9mE0/s6/winner-jorge-lorenzo-ducati-te.jpg",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# MOTOGP | Todos los pilotos españoles que han competido con Ducati en MotoGP | MOTOGP | Titular atribuido. Leer la noticia en su fuente. | Fuente: Motorsport.com ES | https://es.motorsport.com/motogp/news/todos-pilotos-espanoles-historia-ducati/10532096/?utm_source=RSS&utm_medium=referral&utm_campaign=RSS-MOTOGP&utm_term=News&utm_content=es | https://latente.ar",
       "image": "/social/hora/img/a548a130a10b3c53d41f7d-a2f4bf11dfae.jpg",
       "fingerprint": "a2f4bf11dfaeec10fca84e0aef7e81e85a926239865be0bd2976892eb7c08e57",
@@ -541,7 +541,7 @@
       "verified": true,
       "summary": "Molly Ferguson reflected on the best night of her life after being drafted by the Lions",
       "source_image": "https://resources.afl.com.au/photo-resources/2026/12/15/b0ba8549-679c-4213-b385-6643b16487b8/VehL60yj.jpg?width=1000",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# FÚTBOL AUSTRALIANO | 'This is for me': New Lion reflects on 'crazy' draft experience | FÚTBOL AUSTRALIANO | Titular atribuido. Leer la noticia en su fuente. | Fuente: ESPN | https://www.afl.com.au/aflw/news/1647806/this-is-for-me-new-brisbane-lion-molly-ferguson-reflects-on-crazy-draft-experience | https://latente.ar",
       "image": "/social/hora/img/e1315b9f96816878e228bc-8ab8cc95d123.jpg",
       "fingerprint": "8ab8cc95d1234c3d0eead3ba9b29200f54521bc6c8345922cbf081e8a41e77a9",
@@ -561,7 +561,7 @@
       "verified": true,
       "summary": "The first version of the 'Warne Dawgs', months out from the start of the season, is here",
       "source_image": "https://resources.afl.com.au/photo-resources/2026/12/17/863e5f4f-595a-4516-b71f-9432a7074a21/WarnieTeam.jpg?width=1000",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# FÚTBOL AUSTRALIANO | Value options, must-have rookies: Warnie's early Fantasy team reveal | FÚTBOL AUSTRALIANO | Titular atribuido. Leer la noticia en su fuente. | Fuente: ESPN | https://www.afl.com.au/news/1647823/value-options-must-have-rookies-warnies-early-fantasy-team-reveal | https://latente.ar",
       "image": "/social/hora/img/21e4bc67c0dcc923674ff3-d4abdf3945e1.jpg",
       "fingerprint": "d4abdf3945e1d5452aa7275094861e91e050d811fe347a45372e46e1dbcbcbb6",
@@ -581,77 +581,11 @@
       "verified": true,
       "summary": "The AFL Daily team take a deep dive into your club's year and look ahead to the 2027 campaign",
       "source_image": "https://resources.afl.com.au/photo-resources/2026/11/30/376efed2-17dd-4117-902a-d612ac6eefb0/Daily-YIR.jpg?width=1000",
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
+      "last_verified_at": "2026-12-22T08:47:27.207014+00:00",
       "caption": "# FÚTBOL AUSTRALIANO | Your club's year in review and what to expect in 2027 | FÚTBOL AUSTRALIANO | Titular atribuido. Leer la noticia en su fuente. | Fuente: ESPN | https://www.afl.com.au/news/1646216/listen-to-afl-daily-your-clubs-year-in-review-the-highs-lows-and-what-to-expect-in-2027 | https://latente.ar",
       "image": "/social/hora/img/d43fbe15dca0f146cd69ec-a191aad1b36d.jpg",
       "fingerprint": "a191aad1b36dfb7c356cc09370011a1282bd0f16e245d78245f2d5c3a0fe11d6",
       "image_sha256": "9a7711624006705ac55e0ffec242925dbda9ffab4c60ec79dd19c6208447d720"
-    },
-    {
-      "kind": "partidos",
-      "sport": "futbol",
-      "id": "game:futbol:1570494",
-      "title": "Athletic Club vs. Real Betis",
-      "detail": "Inicio: 17:00 (ARG)",
-      "competition": "La Liga",
-      "source": "Latente / API-Football",
-      "source_url": "https://latente.ar/partidos-hoy/",
-      "date": "2026-12-21",
-      "time_arg": "17:00",
-      "home": "Athletic Club",
-      "away": "Real Betis",
-      "status": "PROGRAMADO / EN JUEGO",
-      "score": "",
-      "verified": true,
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
-      "caption": "# FÚTBOL | Athletic Club vs. Real Betis | La Liga | Inicio: 17:00 (ARG) | Fuente: Latente / API-Football | https://latente.ar/partidos-hoy/ | https://latente.ar",
-      "image": "/social/hora/img/629deef555520cff95bc36-f6ecf9a38788.jpg",
-      "fingerprint": "f6ecf9a38788af77e01537a7c8f2dce0b87907ff6718a4129def7ca98bb7333c",
-      "image_sha256": "e08adf736ebdaaca6dbcc2762f62888fed6e57e560ee4f9af3f46d7c51f5b646"
-    },
-    {
-      "kind": "partidos",
-      "sport": "futbol",
-      "id": "game:futbol:1557521",
-      "title": "Chelsea vs. Aston Villa",
-      "detail": "Inicio: 17:00 (ARG)",
-      "competition": "Premier League",
-      "source": "Latente / API-Football",
-      "source_url": "https://latente.ar/partidos-hoy/",
-      "date": "2026-12-21",
-      "time_arg": "17:00",
-      "home": "Chelsea",
-      "away": "Aston Villa",
-      "status": "PROGRAMADO / EN JUEGO",
-      "score": "",
-      "verified": true,
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
-      "caption": "# FÚTBOL | Chelsea vs. Aston Villa | Premier League | Inicio: 17:00 (ARG) | Fuente: Latente / API-Football | https://latente.ar/partidos-hoy/ | https://latente.ar",
-      "image": "/social/hora/img/957f8356918842a4c9edf0-672d163301c2.jpg",
-      "fingerprint": "672d163301c22da44adecbdd1b800beee5fc498f605936b8af0a92f4199fbfbc",
-      "image_sha256": "d77bf726ad11a93a000b475609a98cbce405bfea8f66fb53fafcc349739ba6e3"
-    },
-    {
-      "kind": "partidos",
-      "sport": "nba",
-      "id": "game:nba:apisports-basketball-519926",
-      "title": "Los Angeles Clippers vs. Indiana Pacers",
-      "detail": "Final: 124 – 132",
-      "competition": "NBA",
-      "source": "API-Sports / Latente",
-      "source_url": "https://latente.ar/#/sport/nba",
-      "date": "2026-12-21",
-      "time_arg": "00:00",
-      "home": "Los Angeles Clippers",
-      "away": "Indiana Pacers",
-      "status": "FINAL",
-      "score": "124 – 132",
-      "verified": true,
-      "last_verified_at": "2026-12-22T01:20:58.537037+00:00",
-      "caption": "# NBA | Los Angeles Clippers vs. Indiana Pacers | NBA | Final: 124 – 132 | Fuente: API-Sports / Latente | https://latente.ar/#/sport/nba | https://latente.ar",
-      "image": "/social/hora/img/a401d5a4a886a7685b36d7-e751b6bb54c6.jpg",
-      "fingerprint": "e751b6bb54c6a32d42fcfaf25710428c942e944b081ce19f4280d75dc94a595b",
-      "image_sha256": "029e15f0f4ce2356eff6b57db2be245715e41a9b818f5792597753c2a51a3edf"
     }
   ],
   "source_errors": [],
@@ -660,71 +594,11 @@
       "ok": true,
       "items": 3
     },
-    "news:nfl": {
-      "ok": true,
-      "items": 2
-    },
-    "news:mlb": {
-      "ok": true,
-      "items": 0
-    },
     "news:rugby": {
       "ok": true,
       "items": 3
     },
-    "news:nba": {
-      "ok": true,
-      "items": 0
-    },
-    "news:tenis": {
-      "ok": true,
-      "items": 2
-    },
-    "news:futbol": {
-      "ok": true,
-      "items": 3
-    },
-    "news:cricket": {
-      "ok": true,
-      "items": 3
-    },
-    "news:basketball": {
-      "ok": true,
-      "items": 0
-    },
-    "news:golf": {
-      "ok": true,
-      "items": 0
-    },
-    "news:wnba": {
-      "ok": true,
-      "items": 0
-    },
-    "news:boxing": {
-      "ok": true,
-      "items": 2
-    },
-    "news:hockey": {
-      "ok": true,
-      "items": 0
-    },
-    "news:mma": {
-      "ok": true,
-      "items": 1
-    },
-    "news:volleyball": {
-      "ok": true,
-      "items": 0
-    },
-    "news:badminton": {
-      "ok": true,
-      "items": 0
-    },
-    "news:motogp": {
-      "ok": true,
-      "items": 3
-    },
-    "news:poker": {
+    "news:mlb": {
       "ok": true,
       "items": 0
     },
@@ -732,19 +606,71 @@
       "ok": true,
       "items": 3
     },
-    "news:afl": {
+    "news:tenis": {
+      "ok": true,
+      "items": 2
+    },
+    "news:nba": {
+      "ok": true,
+      "items": 0
+    },
+    "news:nfl": {
+      "ok": true,
+      "items": 2
+    },
+    "news:cricket": {
       "ok": true,
       "items": 3
+    },
+    "news:golf": {
+      "ok": true,
+      "items": 0
+    },
+    "news:hockey": {
+      "ok": true,
+      "items": 0
+    },
+    "news:wnba": {
+      "ok": true,
+      "items": 0
+    },
+    "news:mma": {
+      "ok": true,
+      "items": 2
+    },
+    "news:boxing": {
+      "ok": true,
+      "items": 2
+    },
+    "news:badminton": {
+      "ok": true,
+      "items": 0
+    },
+    "news:motogp": {
+      "ok": true,
+      "items": 2
+    },
+    "news:volleyball": {
+      "ok": true,
+      "items": 0
     },
     "news:handball": {
       "ok": true,
       "items": 0
     },
-    "matches:nba": {
+    "news:poker": {
       "ok": true,
-      "items": 1
+      "items": 0
     },
-    "matches:nhl": {
+    "news:afl": {
+      "ok": true,
+      "items": 3
+    },
+    "news:futbol": {
+      "ok": true,
+      "items": 3
+    },
+    "news:basketball": {
       "ok": true,
       "items": 0
     },
@@ -756,14 +682,22 @@
       "ok": true,
       "items": 0
     },
+    "matches:nhl": {
+      "ok": true,
+      "items": 0
+    },
     "matches:futbol": {
       "ok": true,
-      "items": 2
+      "items": 0
+    },
+    "matches:nba": {
+      "ok": true,
+      "items": 0
     },
     "matches:rugby": {
       "ok": true,
       "items": 0
     }
   },
-  "generated_at": "2026-12-22T01:21:08.958957+00:00"
+  "generated_at": "2026-12-22T08:47:35.958585+00:00"
 }
