@@ -1,0 +1,159 @@
+{
+  "idioma": "es",
+  "slug": "julian-santero-campeon-turismo-carretera-2026-bmw",
+  "deporte": "motor",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Turismo Carretera",
+  "titulo": "Julián Santero es el campeón del TC: remontó en La Plata y le dio a BMW su primer título",
+  "bajada": "El mendocino entró a la Copa de Oro a último momento, largó octavo en la carrera final y le alcanzó con el segundo puesto.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T15:45:00-03:00",
+  "foto": {
+    "commons": "Gran Premio Coronación 2026 Domingo, Carrera - 43.jpg",
+    "ancho": 3384,
+    "alto": 1903,
+    "autor": "Just a Man",
+    "licencia": "CC BY 4.0",
+    "alt": "Un Mercedes negro y un BMW verde de Turismo Carretera pelean la punta, con público detrás del alambrado",
+    "epigrafe": "Fritzler, con Mercedes, y Santero, con BMW, en la definición de La Plata, el 6 de diciembre de 2026."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "Turismo Carretera",
+    "color": "#2f8f3f",
+    "icono": "motor",
+    "titular": [
+      "Santero,",
+      "campeón 2026"
+    ],
+    "dato": "Puntos en la Copa de Oro",
+    "columnas": [
+      {
+        "valor": 207.5,
+        "rotulo": "207,50",
+        "nombre": "Santero",
+        "color": "#2f8f3f"
+      },
+      {
+        "valor": 193,
+        "rotulo": "193",
+        "nombre": "Canapino",
+        "color": "#c8323c"
+      },
+      {
+        "valor": 191.5,
+        "rotulo": "191,50",
+        "nombre": "Fritzler",
+        "color": "#6b7f90"
+      }
+    ],
+    "alt": "Ilustración 3D: tres columnas con los puntos de la Copa de Oro: Santero 207,50, Canapino 193 y Fritzler 191,50"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Julián Santero es el campeón 2026 del Turismo Carretera. El mendocino, de 33 años, lo definió el 6 de diciembre en La Plata con el BMW M4 del Ambrogio Racing: largó octavo, remontó hasta el segundo lugar y le alcanzó."
+    },
+    {
+      "tipo": "p",
+      "texto": "La carrera la ganó Otto Fritzler, con Mercedes. La clave estuvo en la vuelta 20 de las 25, cuando Agustín Canapino se despistó con su Chevrolet. Terminó cuarto, detrás de Matías Rossi, y se quedó sin el título."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Así terminó la Copa de Oro",
+      "bajada": "Puntos",
+      "filas": [
+        {
+          "nombre": "Julián Santero (BMW)",
+          "valor": 207.5,
+          "rotulo": "207,50",
+          "destacado": true
+        },
+        {
+          "nombre": "Agustín Canapino (Chevrolet)",
+          "valor": 193,
+          "rotulo": "193"
+        },
+        {
+          "nombre": "Otto Fritzler (Mercedes)",
+          "valor": 191.5,
+          "rotulo": "191,50"
+        },
+        {
+          "nombre": "Matías Rossi",
+          "valor": 179.25,
+          "rotulo": "179,25"
+        },
+        {
+          "nombre": "Jonatan Castellano",
+          "valor": 161,
+          "rotulo": "161"
+        },
+        {
+          "nombre": "Marcos Landa",
+          "valor": 146.5,
+          "rotulo": "146,50"
+        }
+      ],
+      "datos": "La Capital y Campeones"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un título con varias primeras veces"
+    },
+    {
+      "tipo": "p",
+      "texto": "Santero ya había sido campeón en 2024, con Ford. Ganarlo con dos marcas distintas es algo que solo habían hecho Oscar Castellano y Juan María Traverso."
+    },
+    {
+      "tipo": "p",
+      "texto": "Para BMW es el primero en el TC, y pasa a ser la quinta marca con un título en la categoría. También es la primera vez que gana uno de los “tres de último minuto”, los pilotos que se suman a la Copa de Oro a último momento."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "El campeón",
+      "items": [
+        {
+          "valor": "2",
+          "texto": "títulos: 2024 y 2026"
+        },
+        {
+          "valor": "2",
+          "texto": "marcas: Ford y BMW"
+        },
+        {
+          "valor": "8º",
+          "texto": "en la largada de la final"
+        }
+      ],
+      "datos": "Campeones"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Automovilismo en Latente",
+      "url": "/#/sport/f1"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "La Capital",
+      "titulo": "Santero celebró su segundo título, el primero para BMW en el TC",
+      "url": "https://www.lacapitalmdp.com/santero-celebro-su-segundo-titulo-el-primero-para-bmw-en-el-tc/"
+    },
+    {
+      "medio": "Campeones",
+      "titulo": "Julián Santero remontó con el BMW M4 y es el campeón 2026 del Turismo Carretera",
+      "url": "https://campeones.com.ar/julian-santero-remonto-con-el-bmw-m4-y-es-el-campeon-2026-del-turismo-carretera/"
+    },
+    {
+      "medio": "Campeones",
+      "titulo": "TC: Julián Santero, como el Pincho y el Flaco",
+      "url": "https://campeones.com.ar/tc-julian-santero-como-el-pincho-y-el-flaco/"
+    }
+  ]
+}

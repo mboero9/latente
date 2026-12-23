@@ -1,0 +1,136 @@
+{
+  "idioma": "es",
+  "slug": "premios-fih-2026-cairo-domene-cosentino-diaz-cuatro-argentinos",
+  "deporte": "hockey",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Premios FIH 2026",
+  "titulo": "Cairó y Domene, los mejores del mundo: cuatro argentinos ganaron los premios del hockey",
+  "bajada": "Cristina Cosentino fue elegida la mejor arquera y Zoe Díaz, la revelación. Fue el año del tercer Mundial de Las Leonas.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T15:53:00-03:00",
+  "foto": {
+    "commons": "Argentina-Netherlands at the 2026 Men’s FIH Hockey World Cup.jpg",
+    "ancho": 4096,
+    "alto": 3072,
+    "autor": "Macabe5387",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Partido de hockey entre Argentina y Países Bajos en una cancha azul, con las tribunas llenas",
+    "epigrafe": "Los Leones contra Países Bajos en el Mundial 2026, en el estadio Wagener de Amstelveen."
+  },
+  "portada": {
+    "escena": "cesped",
+    "kicker": "Premios FIH 2026",
+    "color": "#1f77bd",
+    "icono": "hockey",
+    "titular": [
+      "Cuatro premios",
+      "argentinos"
+    ],
+    "dato": "Cairó, Domene, Cosentino y Díaz",
+    "trofeo": true,
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: un trofeo dorado genérico sobre una cancha azul de césped sintético, con tribunas celestes y blancas"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La Federación Internacional de Hockey repartió sus premios del año y la Argentina se llevó cuatro. Sofía Cairó fue elegida la mejor jugadora del mundo y Tomás Domene, el mejor jugador."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los otros dos también son para Las Leonas: Cristina Cosentino ganó el de mejor arquera y Zoe Díaz, el de la revelación, que se entrega a una jugadora sub-23."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los cuatro premiados",
+      "columnas": [
+        "Premio",
+        "Ganador"
+      ],
+      "destacadas": [
+        0,
+        1
+      ],
+      "filas": [
+        [
+          "Mejor jugadora",
+          "Sofía Cairó"
+        ],
+        [
+          "Mejor jugador",
+          "Tomás Domene"
+        ],
+        [
+          "Mejor arquera",
+          "Cristina Cosentino"
+        ],
+        [
+          "Revelación femenina",
+          "Zoe Díaz"
+        ]
+      ],
+      "datos": "La Capital y Conclusión"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un 2026 que se explica en agosto"
+    },
+    {
+      "tipo": "p",
+      "texto": "Los premios coronan lo que pasó en el Mundial. Las Leonas ganaron el tercero de su historia después de empatar 1-1 la final y quedarse con los shoot-outs por 3-1. Los Leones subieron al podio con el bronce."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "El hockey argentino en 2026",
+      "items": [
+        {
+          "valor": "3º",
+          "texto": "título mundial de Las Leonas"
+        },
+        {
+          "valor": "Bronce",
+          "texto": "de Los Leones en el Mundial"
+        },
+        {
+          "valor": "4",
+          "texto": "premios de la FIH"
+        }
+      ],
+      "datos": "ESPN y La Capital"
+    },
+    {
+      "tipo": "p",
+      "texto": "Cairó sumó un reconocimiento más el 21 de diciembre, cuando recibió el Olimpia de Plata de hockey. Las Leonas, mientras tanto, siguieron en el mismo nivel: arrancaron la Pro League con cuatro triunfos en cuatro partidos."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Hockey en Latente",
+      "url": "/#/sport/hockey"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "La Capital",
+      "titulo": "Histórico: cuatro argentinos ganaron los premios de la FIH",
+      "url": "https://www.lacapitalmdp.com/historico-cuatro-argentinos-ganaron-los-premios-de-la-fih/"
+    },
+    {
+      "medio": "Conclusión",
+      "titulo": "Los premios de la FIH para el hockey argentino",
+      "url": "https://www.conclusion.com.ar/?p=1465996"
+    },
+    {
+      "medio": "ESPN",
+      "titulo": "Las Leonas: Pro League 2026-27, campeonas del mundo y premios FIH",
+      "url": "https://www.espn.com.ar/hockey-sobre-cesped/nota/_/id/17665991/las-leonas-hockey-fih-pro-league-2026-27-campeonas-mundial-juegos-suramericanos-premios-fih"
+    }
+  ]
+}

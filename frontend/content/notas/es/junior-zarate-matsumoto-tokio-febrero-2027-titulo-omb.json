@@ -1,0 +1,124 @@
+{
+  "idioma": "es",
+  "slug": "junior-zarate-matsumoto-tokio-febrero-2027-titulo-omb",
+  "deporte": "boxing",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Título mínimo de la OMB",
+  "titulo": "Junior Zárate va a Tokio por un título mundial: pelea el 14 de febrero con Ryusei Matsumoto",
+  "bajada": "El formoseño, de 37 años, es séptimo en el ranking de la OMB. Enfrente va a tener a un zurdo invicto que hace su primera defensa.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T15:52:00-03:00",
+  "foto": {
+    "commons": "Ryogoku Kokugikan (9637036104).jpg",
+    "ancho": 3648,
+    "alto": 2736,
+    "autor": "Guilhem Vellut",
+    "licencia": "CC BY 2.0",
+    "alt": "Fachada del Ryogoku Kokugikan de Tokio, con su gran techo verde y una escalinata adelante",
+    "epigrafe": "El Ryogoku Kokugikan de Tokio, la casa del sumo, recibe la velada. Foto de agosto de 2013."
+  },
+  "portada": {
+    "escena": "ring",
+    "kicker": "Boxeo · Tokio",
+    "color": "#a1262f",
+    "icono": "boxeo",
+    "titular": [
+      "Zárate, por",
+      "el mundial"
+    ],
+    "dato": "14 de febrero de 2027, en Japón",
+    "trofeo": true,
+    "hinchada": [
+      "#c8323c",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: un trofeo dorado genérico en el centro de un ring de boxeo con tribunas rojas y blancas"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La Argentina termina el año sin campeones mundiales de boxeo, pero ya tiene un candidato con fecha. Junior Zárate pelea el domingo 14 de febrero en Japón por el título mínimo de la Organización Mundial de Boxeo."
+    },
+    {
+      "tipo": "p",
+      "texto": "El rival es Ryusei Matsumoto, un zurdo japonés de 28 años que nunca perdió. Consiguió el cinturón en septiembre, cuando venció al mexicano Russell Acosta, y esta va a ser su primera defensa. Fightnews aclara que lo ganó en calidad de interino."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Mano a mano",
+      "columnas": [
+        "",
+        "Zárate",
+        "Matsumoto"
+      ],
+      "filas": [
+        [
+          "Edad",
+          "37",
+          "28"
+        ],
+        [
+          "Récord",
+          "28-6",
+          "9-0"
+        ],
+        [
+          "Nocauts",
+          "10",
+          "4"
+        ]
+      ],
+      "datos": "ESPN y Fightnews"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Una segunda oportunidad"
+    },
+    {
+      "tipo": "p",
+      "texto": "Zárate nació en Formosa y vive en Florencio Varela. Tiene 37 años, 34 peleas y ocupa el séptimo puesto del ranking de la OMB en las 105 libras, que son 47,6 kilos."
+    },
+    {
+      "tipo": "p",
+      "texto": "No es su primera pelea grande en Asia. En diciembre de 2025 viajó a Bangkok y perdió por puntos con el tailandés Niyomtrong por el título minimosca del Consejo Mundial."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Una noche con varios cinturones"
+    },
+    {
+      "tipo": "p",
+      "texto": "La velada es en el Ryogoku Kokugikan de Tokio, el estadio donde se hacen los grandes torneos de sumo. Fightnews pone al frente de la cartelera a Junto Nakatani, que va por el título interino supergallo del Consejo."
+    },
+    {
+      "tipo": "p",
+      "texto": "Matsumoto llega invicto y pelea en su país. A favor de Zárate está el recorrido: tiene 25 peleas más que el campeón."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Boxeo en Latente",
+      "url": "/#/sport/boxing"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "ESPN",
+      "titulo": "Junior Zárate y una chance mundialista",
+      "url": "https://www.espn.com.ar/boxeo/nota/_/id/17665150/junior-zarate-una-chance-mundialista-japon-febrero-2027"
+    },
+    {
+      "medio": "Fightnews",
+      "titulo": "Matsumoto defeats Acosta, wins interim WBO 105lb belt",
+      "url": "https://fightnews.com/matsumoto-defeats-acosta-wins-interim-wbo-105lb-belt/197161"
+    },
+    {
+      "medio": "Fightnews",
+      "titulo": "Nakatani, Cardenas to collide for vacant interim WBC 122lb belt",
+      "url": "https://fightnews.com/japan-update-part-three-nakatani-cardenas-to-collide-for-vacant-interim-wbc-122lb-belt/202780"
+    }
+  ]
+}

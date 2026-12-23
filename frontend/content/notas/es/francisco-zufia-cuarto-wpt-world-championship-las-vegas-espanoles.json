@@ -1,0 +1,128 @@
+{
+  "idioma": "es",
+  "slug": "francisco-zufia-cuarto-wpt-world-championship-las-vegas-espanoles",
+  "deporte": "poker",
+  "paises": [
+    "ES"
+  ],
+  "competicion": "WPT World Championship",
+  "titulo": "Francisco Zufía, cuarto entre 1.710 en Las Vegas: el mejor resultado de su carrera",
+  "bajada": "El español llegó a la mesa final del WPT World Championship. Otros dos compatriotas ganaron torneos en la misma serie.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T15:46:00-03:00",
+  "foto": {
+    "commons": "Two poker cards and poker chips 20170611.jpg",
+    "ancho": 4592,
+    "alto": 3448,
+    "autor": "Santeri Viinamäki",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Una mano levanta dos cartas de póker sobre un paño, con fichas azules, rojas y negras detrás",
+    "epigrafe": "Dos cartas y un montón de fichas de póker. Foto de archivo de junio de 2017."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "Póker · Las Vegas",
+    "color": "#7a2f8f",
+    "icono": "poker",
+    "titular": [
+      "Tres españoles",
+      "en Las Vegas"
+    ],
+    "dato": "Entradas de cada torneo",
+    "columnas": [
+      {
+        "valor": 1710,
+        "rotulo": "1.710",
+        "nombre": "Zufía, 4º",
+        "color": "#c99a2e"
+      },
+      {
+        "valor": 1584,
+        "rotulo": "1.584",
+        "nombre": "Fernández, 1º",
+        "color": "#c8323c"
+      },
+      {
+        "valor": 706,
+        "rotulo": "706",
+        "nombre": "López, 1º",
+        "color": "#6b7f90"
+      }
+    ],
+    "alt": "Ilustración 3D: tres columnas con las entradas de los torneos de Zufía (1.710), Fernández (1.584) y López (706)"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Francisco Zufía firmó en diciembre el mejor resultado de su carrera. El jugador español terminó cuarto en el WPT World Championship, el torneo principal de la serie que se jugó del 13 al 20 de diciembre en el Wynn de Las Vegas."
+    },
+    {
+      "tipo": "p",
+      "texto": "Hubo 1.710 entradas. El título fue para Chenxiang Miao, y Zufía se llevó un premio de más de 840 mil dólares. Hasta ese día, según PokerNews, sus ganancias registradas en torneos en vivo eran de poco más de 70 mil."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Tres españoles, tres torneos",
+      "bajada": "Cantidad de entradas",
+      "filas": [
+        {
+          "nombre": "Francisco Zufía, 4º",
+          "valor": 1710,
+          "rotulo": "1.710",
+          "destacado": true
+        },
+        {
+          "nombre": "Javi Fernández, 1º",
+          "valor": 1584,
+          "rotulo": "1.584"
+        },
+        {
+          "nombre": "Ignacio López, 1º",
+          "valor": 706,
+          "rotulo": "706"
+        }
+      ],
+      "datos": "PokerNews España"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un doblete en la misma semana"
+    },
+    {
+      "tipo": "p",
+      "texto": "Zufía no estuvo solo. Javi Fernández ganó otro torneo de la serie, con 1.584 entradas, e Ignacio López de Maturana se quedó con uno de 706."
+    },
+    {
+      "tipo": "p",
+      "texto": "Para el póker español fue un cierre de año inusual. Diez días antes, Nacho Morón había ganado en Bahamas su primer brazalete de las World Series of Poker."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los premios grandes tienen su contracara: en un torneo así cobra solo una parte de los inscriptos, y el resto pierde lo que puso."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Póker en Latente",
+      "url": "/#/poker"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "PokerNews España",
+      "titulo": "Francisco Zufía firma un cuarto puesto en el WPT World Championship",
+      "url": "https://es.pokernews.com/noticias/2026/12/francisco-zufia-firma-un-cuarto-puesto-de-845-000-en-el-wpt-54617.htm"
+    },
+    {
+      "medio": "PokerNews España",
+      "titulo": "Javi Fernández e Ignacio López firman un doblete español",
+      "url": "https://es.pokernews.com/noticias/2026/12/javi-fernandez-e-ignacio-lopez-firman-un-doblete-espanol-54591.htm"
+    },
+    {
+      "medio": "Wynn Poker",
+      "titulo": "Resultado del WPT World Championship",
+      "url": "https://www.instagram.com/p/DhA9yWDxhkS/"
+    }
+  ]
+}

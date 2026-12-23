@@ -1,0 +1,148 @@
+{
+  "idioma": "es",
+  "slug": "copa-islas-malvinas-seis-equipos-cuatro-lugares-liga-nacional",
+  "deporte": "basketball",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Liga Nacional de Básquet",
+  "titulo": "Copa Islas Malvinas: seis equipos pelean por cuatro lugares en la Liga Nacional",
+  "bajada": "Entran los mejores de la primera rueda. Instituto y Peñarol tienen el mejor porcentaje, y Quimsa perdió la punta en dos partidos.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T16:00:00-03:00",
+  "foto": {
+    "commons": "Boca Juniors vs Quimsa, 2023-12-09 (LNB) 04.jpg",
+    "ancho": 4080,
+    "alto": 3060,
+    "autor": "Dubstar",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Partido de básquet entre Boca y Quimsa, con hinchas en primer plano y banderas azules y amarillas",
+    "epigrafe": "Boca y Quimsa por la Liga Nacional en el estadio Luis Conde, el 9 de diciembre de 2023."
+  },
+  "portada": {
+    "escena": "basquet",
+    "kicker": "Liga Nacional",
+    "color": "#d9772b",
+    "icono": "basquet",
+    "titular": [
+      "Seis equipos,",
+      "cuatro lugares"
+    ],
+    "dato": "La carrera por la Copa Islas Malvinas",
+    "pelota": "grande",
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: una pelota de básquet en primer plano sobre el parqué, con tribunas celestes y blancas"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La Liga Nacional todavía no llegó a la mitad y ya hay una pelea que se define en pocas fechas. Los cuatro mejores de la primera rueda, que dura 17 partidos, juegan la Copa Islas Malvinas. Con chances quedan seis."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Porcentaje de victorias",
+      "bajada": "Al cierre del 22 de diciembre",
+      "filas": [
+        {
+          "nombre": "Instituto (10-2)",
+          "valor": 83.3,
+          "rotulo": "83,3 %",
+          "destacado": true
+        },
+        {
+          "nombre": "Peñarol (9-2)",
+          "valor": 81.8,
+          "rotulo": "81,8 %",
+          "destacado": true
+        },
+        {
+          "nombre": "Gimnasia CR (12-3)",
+          "valor": 80,
+          "rotulo": "80 %",
+          "destacado": true
+        },
+        {
+          "nombre": "Quimsa (11-4)",
+          "valor": 73.3,
+          "rotulo": "73,3 %",
+          "destacado": true
+        },
+        {
+          "nombre": "Atenas (9-5)",
+          "valor": 64.3,
+          "rotulo": "64,3 %"
+        },
+        {
+          "nombre": "Independiente (O) (6-5)",
+          "valor": 54.5,
+          "rotulo": "54,5 %"
+        }
+      ],
+      "datos": "Pick and Roll y La Capital"
+    },
+    {
+      "tipo": "h2",
+      "texto": "La semana que complicó a Quimsa"
+    },
+    {
+      "tipo": "p",
+      "texto": "Quimsa era el puntero hasta el viernes 18, cuando perdió 98-86 en Oberá. El lunes siguiente cayó en su cancha: Gimnasia de Comodoro Rivadavia le ganó 81-72 en Santiago del Estero, con 19 puntos de Toretta y otros 19 de Cisneros."
+    },
+    {
+      "tipo": "p",
+      "texto": "Con ese resultado, a Gimnasia le alcanza un triunfo más para asegurarse un lugar. Tiene dos intentos: San Martín y Regatas, los dos de Corrientes."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Los partidos que faltan mirar"
+    },
+    {
+      "tipo": "p",
+      "texto": "Peñarol cerró bien el año. Venció 85-76 a Argentino de Junín y lleva apenas dos derrotas. Independiente de Oliva, que viene de más atrás, le ganó 75-73 a Platense y sigue con vida."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "Dos cruces directos",
+      "hitos": [
+        {
+          "fecha": "27 de diciembre",
+          "titulo": "Independiente (O) - Atenas"
+        },
+        {
+          "fecha": "16 de enero",
+          "titulo": "Atenas - Peñarol",
+          "destacado": true
+        }
+      ],
+      "datos": "Pick and Roll"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Básquet en Latente",
+      "url": "/#/sport/basketball"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Pick and Roll",
+      "titulo": "La Copa Islas Malvinas busca a sus clasificados",
+      "url": "https://pickandroll.com.ar/la-copa-islas-malvinas-busca-a-sus-clasificados/"
+    },
+    {
+      "medio": "Pick and Roll",
+      "titulo": "Gimnasia ganó en Santiago y superó a Quimsa en la tabla",
+      "url": "https://pickandroll.com.ar/gimnasia-gano-en-santiago-y-supero-a-quimsa-en-la-tabla/"
+    },
+    {
+      "medio": "La Capital",
+      "titulo": "Nuevo triunfo de un Peñarol que continúa cotizando en alza",
+      "url": "https://www.lacapitalmdp.com/nuevo-triunfo-de-un-penarol-que-continua-cotizando-en-alza/"
+    }
+  ]
+}

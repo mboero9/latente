@@ -1,0 +1,147 @@
+{
+  "idioma": "es",
+  "slug": "pumas-2027-rugby-championship-mundial-australia-horarios-argentina",
+  "deporte": "rugby",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Los Pumas 2027",
+  "titulo": "Los Pumas en 2027: Australia en julio, los All Blacks en casa y el Mundial en octubre",
+  "bajada": "El debut en la Copa del Mundo es contra Canadá, el lunes 4 de octubre a las 5:45. Rivales, sedes y horarios argentinos de la primera ronda.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T16:03:00-03:00",
+  "foto": {
+    "commons": "All Blacks vs Argentina - 10 August 2024 (3).jpg",
+    "ancho": 4000,
+    "alto": 1800,
+    "autor": "JaumeBG",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Jugadores de Los Pumas festejan en el campo de juego, con el estadio iluminado de fondo",
+    "epigrafe": "Los Pumas festejan el triunfo ante los All Blacks en Nueva Zelanda, el 10 de agosto de 2024."
+  },
+  "portada": {
+    "escena": "rugby",
+    "kicker": "Los Pumas 2027",
+    "color": "#2f7fbd",
+    "icono": "rugby",
+    "titular": [
+      "El año del",
+      "Mundial"
+    ],
+    "dato": "Debut contra Canadá, el 4 de octubre",
+    "pelota": "grande",
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: una pelota de rugby en primer plano en una cancha con tribunas celestes y blancas"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Los Pumas ya tienen casi todo su 2027 en el almanaque. El año termina con el Mundial de Australia, y antes hay un Rugby Championship que también empieza en ese país."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los dos primeros partidos son contra los Wallabies. El sábado 10 de julio juegan en Sídney y el sábado 17 en Townsville. También van a recibir dos veces a los All Blacks en Argentina, con fecha y sede por confirmar, y a jugar con Sudáfrica, ida y vuelta."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El Mundial, con el despertador puesto"
+    },
+    {
+      "tipo": "p",
+      "texto": "La Copa del Mundo empieza el 1 de octubre. Por la diferencia horaria, los tres partidos de la primera ronda caen de madrugada o casi a medianoche en Argentina."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "La primera ronda de Los Pumas",
+      "bajada": "Hora de Argentina",
+      "columnas": [
+        "Rival",
+        "Día",
+        "Hora",
+        "Sede"
+      ],
+      "filas": [
+        [
+          "Canadá",
+          "Lun 4/10",
+          "5:45",
+          "Brisbane"
+        ],
+        [
+          "España",
+          "Dom 10/10",
+          "1:15",
+          "Melbourne"
+        ],
+        [
+          "Fiyi",
+          "Vie 15/10",
+          "23:45",
+          "Adelaida"
+        ]
+      ],
+      "datos": "El Litoral y La Gaceta"
+    },
+    {
+      "tipo": "p",
+      "texto": "La final es el sábado 13 de noviembre en el Accor Stadium de Sídney."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "El año de Los Pumas",
+      "hitos": [
+        {
+          "fecha": "10 de julio",
+          "titulo": "Australia, en Sídney"
+        },
+        {
+          "fecha": "17 de julio",
+          "titulo": "Australia, en Townsville"
+        },
+        {
+          "fecha": "A confirmar",
+          "titulo": "Dos partidos con los All Blacks",
+          "texto": "En Argentina"
+        },
+        {
+          "fecha": "4 de octubre",
+          "titulo": "Debut mundialista",
+          "texto": "Contra Canadá, en Brisbane",
+          "destacado": true
+        },
+        {
+          "fecha": "13 de noviembre",
+          "titulo": "Final del Mundial"
+        }
+      ],
+      "datos": "El Litoral y La Gaceta"
+    },
+    {
+      "tipo": "p",
+      "texto": "El Rugby Championship estrena calendario: desde ahora se juega en los años impares, así que en 2027 le toca justo antes del Mundial."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Rugby en Latente",
+      "url": "/#/sport/rugby"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "El Litoral",
+      "titulo": "Los Pumas y el Mundial de rugby 2027",
+      "url": "https://www.ellitoral.com/deportes/pumas-rugby-mundial-2027_0_9N1bomAKkt.html"
+    },
+    {
+      "medio": "La Gaceta",
+      "titulo": "Los Pumas ya tienen fixture confirmado para el Mundial de rugby 2027",
+      "url": "https://www.lagaceta.com.ar/nota/1122849/deportes/pumas-ya-tienen-fixture-confirmado-para-mundial-rugby-2027-dias-horarios-sedes.html"
+    }
+  ]
+}

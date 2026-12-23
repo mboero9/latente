@@ -1,0 +1,160 @@
+{
+  "idioma": "es",
+  "slug": "boca-2027-cinco-competencias-pretemporada-recopa-palmeiras",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Boca Juniors 2027",
+  "titulo": "Boca vuelve el 2 de enero y le esperan cinco competencias, con Palmeiras en febrero",
+  "bajada": "Arruabarrena arranca la pretemporada en Ezeiza. Atenas de Río Cuarto es el primer rival en la Copa Argentina, donde Boca defiende el título.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T16:04:00-03:00",
+  "foto": {
+    "commons": "Platea de La Bombonera.jpg",
+    "ancho": 5184,
+    "alto": 3456,
+    "autor": "Lucila Guede",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Plateas y palcos de la Bombonera llenos de hinchas de Boca, vistos desde la tribuna de enfrente",
+    "epigrafe": "Las plateas de la Bombonera, el 25 de septiembre de 2022."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Boca 2027",
+    "color": "#0a4da2",
+    "icono": "copa",
+    "titular": [
+      "Boca 2027,",
+      "cinco frentes"
+    ],
+    "dato": "La pretemporada arranca el sábado 2 de enero",
+    "trofeo": true,
+    "hinchada": [
+      "#0a3f8f",
+      "#f7c600"
+    ],
+    "alt": "Ilustración 3D: un trofeo dorado genérico en una cancha de fútbol con tribunas azules y amarillas"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Las vacaciones de Boca terminan el sábado 2 de enero. Ese día el plantel de Rodolfo Arruabarrena se presenta en Ezeiza para empezar la pretemporada de un año cargado: cinco competencias entre enero y diciembre."
+    },
+    {
+      "tipo": "p",
+      "texto": "Son la Liga Profesional, la Copa Argentina, la Recopa Sudamericana, la Recopa de Campeones y la Libertadores. Antes de que empiece, el club busca refuerzos para cuatro puestos."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "El comienzo de Boca en 2027",
+      "hitos": [
+        {
+          "fecha": "2 de enero",
+          "titulo": "Vuelta al trabajo",
+          "texto": "Pretemporada en Ezeiza"
+        },
+        {
+          "fecha": "20 de enero",
+          "titulo": "Empieza la Copa Argentina",
+          "texto": "Rival de Boca: Atenas de Río Cuarto"
+        },
+        {
+          "fecha": "Fin de semana del 24",
+          "titulo": "Debut en el Apertura",
+          "texto": "Contra Estudiantes, de visitante"
+        },
+        {
+          "fecha": "Febrero",
+          "titulo": "Recopa Sudamericana",
+          "texto": "Contra Palmeiras",
+          "destacado": true
+        }
+      ],
+      "datos": "Diario Panorama, El Gráfico y La Capital"
+    },
+    {
+      "tipo": "p",
+      "texto": "El fixture de la Liga ayuda un poco. No hay fechas programadas entre semana, así que las copas tienen su lugar, y el superclásico en la Bombonera recién llega en la décima fecha."
+    },
+    {
+      "tipo": "h2",
+      "texto": "La Recopa, el primer título en juego"
+    },
+    {
+      "tipo": "p",
+      "texto": "Palmeiras ganó la Libertadores 2026 y Boca, la Sudamericana. Por eso se cruzan en febrero por la Recopa, que enfrenta a los campeones de los dos torneos. Es la primera final del año y llega con apenas un mes de trabajo encima."
+    },
+    {
+      "tipo": "h2",
+      "texto": "La Copa Argentina arranca en enero"
+    },
+    {
+      "tipo": "p",
+      "texto": "La edición número 15 tiene 64 equipos y 63 partidos, todos en cancha neutral. Boca entra como campeón vigente. Los otros grandes también conocen a su primer rival, y ninguno juega en Primera."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Primeros cruces de los grandes en la Copa Argentina",
+      "columnas": [
+        "Equipo",
+        "Rival"
+      ],
+      "destacadas": [
+        0
+      ],
+      "filas": [
+        [
+          "Boca",
+          "Atenas de Río Cuarto"
+        ],
+        [
+          "River",
+          "Sol de América de Formosa"
+        ],
+        [
+          "Racing",
+          "Cipolletti"
+        ],
+        [
+          "Independiente",
+          "Defensores de Belgrano (VR)"
+        ],
+        [
+          "San Lorenzo",
+          "Kimberley de Mar del Plata"
+        ]
+      ],
+      "datos": "La Capital"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Boca en Latente",
+      "url": "/#/team/451"
+    },
+    {
+      "texto": "Copa Libertadores en Latente",
+      "url": "/#/league/13"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Diario Panorama",
+      "titulo": "Boca 2027: cuándo comienza la pretemporada y el primer partido oficial",
+      "url": "https://www.diariopanorama.com/noticia/576324/boca-2027-cuando-comienza-pretemporada-primer-partido-oficial-posibles-refuerzos-para-arruabarrena"
+    },
+    {
+      "medio": "El Gráfico",
+      "titulo": "Boca y un 2027 repleto de compromisos",
+      "url": "https://elgrafico.com.ar/articulo/primera-division/104365/boca-y-un-2027-repleto-de-compromisos-cuando-volvera-a-jugar"
+    },
+    {
+      "medio": "La Capital",
+      "titulo": "Los cruces de la Copa Argentina 2027",
+      "url": "https://www.lacapitalmdp.com/kimberley-jugara-ante-san-lorenzo-por-la-copa-argentina-alvarado-tigre-y-aldosivi-almirante-brown/"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "idioma": "es",
+  "slug": "nfl-madrid-2027-bernabeu-tercer-partido-bengals-falcons",
+  "deporte": "nfl",
+  "paises": [
+    "ES",
+    "AR"
+  ],
+  "competicion": "NFL en Madrid",
+  "titulo": "La NFL vuelve al Bernabéu en 2027: será el tercer año seguido con un partido en Madrid",
+  "bajada": "El de este año reunió a 78.660 personas y lo ganaron los Bengals. El rival y la fecha del próximo todavía no se anunciaron.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T15:56:00-03:00",
+  "foto": {
+    "commons": "2026 NFL Madrid Game 2.jpg",
+    "ancho": 8160,
+    "alto": 6120,
+    "autor": "Badefa",
+    "licencia": "CC0",
+    "alt": "Estadio Santiago Bernabéu con el campo marcado para fútbol americano y las gradas llenas",
+    "epigrafe": "El Bernabéu durante el partido entre Atlanta y Cincinnati, el 8 de noviembre de 2026."
+  },
+  "portada": {
+    "escena": "nfl",
+    "kicker": "NFL · Madrid",
+    "color": "#e0651f",
+    "icono": "nfl",
+    "titular": [
+      "Madrid,",
+      "tercer año"
+    ],
+    "dato": "Así terminó el partido de 2026 en el Bernabéu",
+    "camisetas": [
+      {
+        "patron": "liso",
+        "colores": [
+          "#e0651f",
+          "#111820",
+          "#ffffff"
+        ],
+        "vivo": "#111820",
+        "numero": "26",
+        "tipo": "nfl"
+      },
+      {
+        "patron": "liso",
+        "colores": [
+          "#1c2126",
+          "#c8323c",
+          "#ffffff"
+        ],
+        "vivo": "#c8323c",
+        "numero": "27",
+        "tipo": "nfl"
+      }
+    ],
+    "marcador": [
+      {
+        "nombre": "CIN",
+        "puntos": 34,
+        "color": "#e0651f"
+      },
+      {
+        "nombre": "ATL",
+        "puntos": 17,
+        "color": "#a71930"
+      }
+    ],
+    "hinchada": [
+      "#e0651f",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: dos camisetas genéricas de fútbol americano, naranja y negra, con el marcador CIN 34 - ATL 17"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Madrid ya no es una prueba para la NFL. La liga tiene un acuerdo de varios años con la ciudad y va a volver al Santiago Bernabéu en 2027, por tercera temporada consecutiva. Faltan dos datos: quiénes juegan y cuándo."
+    },
+    {
+      "tipo": "p",
+      "texto": "El antecedente inmediato es del 8 de noviembre. Los Cincinnati Bengals le ganaron 34-17 a los Atlanta Falcons ante 78.660 personas."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "marcador",
+      "titulo": "NFL Madrid Game 2026",
+      "equipos": [
+        {
+          "nombre": "Bengals",
+          "color": "#e0651f",
+          "parciales": [
+            7,
+            17,
+            7,
+            3
+          ],
+          "puntos": 34,
+          "gano": true
+        },
+        {
+          "nombre": "Falcons",
+          "color": "#a71930",
+          "parciales": [
+            10,
+            0,
+            7,
+            0
+          ],
+          "puntos": 17
+        }
+      ],
+      "parciales": [
+        "1C",
+        "2C",
+        "3C",
+        "4C"
+      ],
+      "total": "Final",
+      "datos": "NFL.com"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un partido que se dio vuelta en el segundo cuarto"
+    },
+    {
+      "tipo": "p",
+      "texto": "Atlanta terminó arriba el primer cuarto, 10-7. En el segundo, Cincinnati metió 17 puntos seguidos y no volvió a estar en desventaja."
+    },
+    {
+      "tipo": "p",
+      "texto": "El mariscal Joe Burrow completó 24 de sus 29 pases, para 271 yardas y tres touchdowns. Ja'Marr Chase recibió diez y sumó 155 yardas, más de la mitad de lo que produjo el equipo por aire."
+    },
+    {
+      "tipo": "p",
+      "texto": "El Bernabéu jugó con el techo cerrado y el partido contó para la temporada regular, igual que el de 2025 entre Miami y Washington. Para la liga es una sede probada: dos visitas y, con la de 2027, una tradición de otoño en España."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "La NFL en el Bernabéu",
+      "hitos": [
+        {
+          "fecha": "16 de noviembre de 2025",
+          "titulo": "Dolphins - Commanders",
+          "texto": "El primer partido de temporada regular en España"
+        },
+        {
+          "fecha": "8 de noviembre de 2026",
+          "titulo": "Bengals 34 - 17 Falcons"
+        },
+        {
+          "fecha": "2027",
+          "titulo": "Equipos y fecha por anunciar",
+          "destacado": true
+        }
+      ],
+      "datos": "NFL.com"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NFL en Latente",
+      "url": "/#/sport/nfl"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NFL.com",
+      "titulo": "La NFL vuelve a Madrid",
+      "url": "https://www.nfl.com/mundo/noticias/la-nfl-vuelve-a-madrid"
+    },
+    {
+      "medio": "NFL.com",
+      "titulo": "Bengals at Falcons, Week 9",
+      "url": "https://www.nfl.com/games/bengals-at-falcons-2026-reg-9"
+    },
+    {
+      "medio": "Cincinnati Bengals",
+      "titulo": "Bengals 2026 schedule",
+      "url": "https://www.bengals.com/schedule/"
+    }
+  ]
+}

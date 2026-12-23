@@ -1,0 +1,152 @@
+{
+  "idioma": "es",
+  "slug": "kevin-vallejos-tercero-ranking-pluma-ufc-argentino",
+  "deporte": "mma",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "UFC · Peso pluma",
+  "titulo": "Kevin Vallejos cierra 2026 tercero en el ranking pluma de la UFC, algo inédito para un argentino",
+  "bajada": "El peleador de Batán, de 24 años, le ganó a un excampeón y quedó a dos nombres del título que tiene Alexander Volkanovski.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T16:01:00-03:00",
+  "foto": {
+    "commons": "UFC Fight Night Fiziev vs. Torres brand activation event in Baku Boulevard (15598).jpg",
+    "ancho": 4000,
+    "alto": 1800,
+    "autor": "Aykhan Zayedzadeh",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Público alrededor de un puesto rojo y negro de la UFC en un paseo arbolado",
+    "epigrafe": "Actividad para los fanáticos antes de una velada de la UFC en Bakú, el 24 de junio de 2026."
+  },
+  "portada": {
+    "escena": "ring",
+    "kicker": "UFC · Peso pluma",
+    "color": "#a1262f",
+    "icono": "mma",
+    "titular": [
+      "Vallejos,",
+      "número 3"
+    ],
+    "dato": "Cinco peleas y cinco triunfos en la UFC",
+    "columnas": [
+      {
+        "valor": 3,
+        "rotulo": "3",
+        "nombre": "Nocauts",
+        "color": "#c8323c"
+      },
+      {
+        "valor": 2,
+        "rotulo": "2",
+        "nombre": "Decisiones",
+        "color": "#74acdf"
+      }
+    ],
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: dos columnas con los triunfos de Kevin Vallejos en la UFC: 3 por nocaut y 2 por decisión"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Kevin Vallejos termina el año a dos nombres de la pelea más grande de su vida. El peleador de Batán, en las afueras de Mar del Plata, es tercero en el ranking pluma de la UFC. Arriba tiene a Movsar Evloev y a Diego Lopes. El campeón es Alexander Volkanovski."
+    },
+    {
+      "tipo": "p",
+      "texto": "El salto llegó en Catar, donde venció por decisión unánime a Aljamain Sterling, un excampeón de 37 años. Según La Capital, ningún argentino le había ganado antes a un excampeón de la UFC, y tampoco había uno entre los tres primeros de una categoría masculina."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Sus cinco triunfos en la UFC",
+      "columnas": [
+        "Rival",
+        "Cómo ganó"
+      ],
+      "destacadas": [
+        4
+      ],
+      "filas": [
+        [
+          "Seung Woo Choi",
+          "Nocaut"
+        ],
+        [
+          "Danny Silva",
+          "Decisión"
+        ],
+        [
+          "Giga Chikadze",
+          "Nocaut"
+        ],
+        [
+          "Josh Emmett",
+          "Nocaut"
+        ],
+        [
+          "Aljamain Sterling",
+          "Decisión unánime"
+        ]
+      ],
+      "datos": "La Capital y ESPN"
+    },
+    {
+      "tipo": "h2",
+      "texto": "24 años y 20 peleas"
+    },
+    {
+      "tipo": "p",
+      "texto": "Vallejos tiene 24 años y ya suma 20 peleas profesionales. En la UFC no perdió: cinco presentaciones, cinco victorias y tres nocauts. El 21 de diciembre se llevó el Olimpia de Plata de su disciplina."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "Vallejos en números",
+      "items": [
+        {
+          "valor": "3º",
+          "texto": "en el ranking pluma"
+        },
+        {
+          "valor": "5-0",
+          "texto": "en la UFC"
+        },
+        {
+          "valor": "24",
+          "texto": "años"
+        }
+      ],
+      "datos": "La Capital"
+    },
+    {
+      "tipo": "p",
+      "texto": "No es el único nombre argentino arriba. Ailín Pérez es segunda en el ranking del peso gallo femenino, así que el país puede tener dos retadores en 2027."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "MMA en Latente",
+      "url": "/#/sport/mma"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "La Capital",
+      "titulo": "Kevin Vallejos ya es el N° 3 del ranking de los plumas",
+      "url": "https://www.lacapitalmdp.com/kevin-vallejos-ya-es-el-n-3-del-ranking-de-los-plumas/"
+    },
+    {
+      "medio": "La Capital",
+      "titulo": "Paredes ganó el Olimpia de Oro; Levaggi y Vallejos, el de Plata",
+      "url": "https://www.lacapitalmdp.com/paredes-gano-el-olimpia-de-oro-levaggi-y-vallejos-el-de-plata/"
+    },
+    {
+      "medio": "Récord",
+      "titulo": "Las 10 peleas que queremos ver en UFC durante 2027",
+      "url": "https://www.record.com.mx/historia/las-10-peleas-que-queremos-ver-en-ufc-durante-2027-y-que-podrian-sacudir-el-octagono-2026121617335878844"
+    }
+  ]
+}
