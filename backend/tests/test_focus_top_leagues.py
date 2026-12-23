@@ -225,6 +225,7 @@ def test_backend_and_frontend_share_the_permanent_focus_competition_order():
     order = tuple(map(int, re.findall(r"\d+", client[1])))
     assert order == backend
     assert order[:12] == (128, 2, 3, 39, 140, 135, 78, 61, 848, 94, 88, 45)
-    assert order.index(5) < order.index(16) < order.index(253) < order.index(129)
+    # Pedido editorial del 22/12/2026: Argentina y Europa, Sudamérica, selecciones, MLS y resto.
+    assert order.index(129) < order.index(13) < order.index(5) < order.index(253) < order.index(16)
     assert all(order.index(140) < order.index(i) for i in (130, 129, 131, 132, 133, 134))
 
