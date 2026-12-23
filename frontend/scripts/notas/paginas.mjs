@@ -74,7 +74,7 @@ ${cuerpo}
 
 // Si Wikimedia no responde, noticias.js muestra la ilustración propia que va en data-respaldo.
 const imagen = (n, foto, { medidas, carga }) => foto
-  ? `<img src="${esc(foto.src)}"${foto.srcset ? ` srcset="${esc(foto.srcset)}" sizes="${medidas}"` : ""} width="${foto.ancho}" height="${foto.alto}" alt="${esc(foto.alt)}" data-respaldo="${imagenNota(n)}" data-alt="${esc(n.portada.alt)}"${carga}/>`
+  ? `<img${foto.retrato ? ' class="retrato"' : ""} src="${esc(foto.src)}"${foto.srcset ? ` srcset="${esc(foto.srcset)}" sizes="${medidas}"` : ""} width="${foto.ancho}" height="${foto.alto}" alt="${esc(foto.alt)}" data-respaldo="${imagenNota(n)}" data-alt="${esc(n.portada.alt)}"${carga}/>`
   : `<img src="${imagenNota(n)}" width="1280" height="720" alt="${esc(n.portada.alt)}"${carga}/>`;
 const enlace = (url, t) => (url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>` : esc(t));
 
@@ -153,7 +153,7 @@ ${hojas > 1 ? `<nav class="hojas" aria-label="${esc(t.hoja)}">${i > 1 ? `<a clas
   });
 }
 
-const resumenFoto = (n) => { const f = fotoNota(n); return f ? { foto: { src: f.src, srcset: f.srcset, alt: f.alt, credito: f.credito } } : {}; };
+const resumenFoto = (n) => { const f = fotoNota(n); return f ? { foto: { src: f.src, srcset: f.srcset, alt: f.alt, credito: f.credito, ...(f.retrato ? { retrato: true } : {}) } } : {}; };
 
 /** Lo que consume la zona de noticias de la aplicación. */
 export const resumen = (idioma, notas) => ({ idioma, notas: notas.filter((n) => n.idioma === idioma).slice(0, 60).map((n) => ({ titulo: n.titulo, bajada: n.bajada, deporte: n.deporte, nombre_deporte: nombreDeporte(n.deporte, idioma), paises: n.paises, url: urlNota(n), imagen: imagenNota(n), alt: n.portada.alt, ...resumenFoto(n), publicado: n.publicado, autor: AUTOR })) });

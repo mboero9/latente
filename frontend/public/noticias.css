@@ -108,6 +108,8 @@ main{max-width:1180px;margin:0 auto;padding:34px 20px 56px}
 .nota>header .firma{font-size:.95rem}
 .portada{margin:24px 0 30px}
 .portada img{width:100%;height:auto;min-height:min(50vw,400px);max-height:620px;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+/* Fotos verticales: el recorte se queda con la cara, no con el centro. */
+.portada img.retrato,.tarjeta img.retrato{object-position:50% 4%}
 .portada figcaption{margin-top:8px;color:var(--muted);font-size:.82rem;line-height:1.5}
 .portada figcaption a{color:inherit}
 .cuerpo{font-size:1.09rem;line-height:1.75}

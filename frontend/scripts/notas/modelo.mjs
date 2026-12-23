@@ -89,7 +89,7 @@ export function fotoNota(n) {
   if (!f) return null;
   const t = IDIOMAS[n.idioma].t;
   const licencia = f.licencia === "Public domain" ? t.dominio : f.licencia === "permiso" ? t.permiso : f.licencia;
-  const comun = { alt: f.alt, epigrafe: f.epigrafe, autor: f.autor, licencia, urlLicencia: urlLicencia(f.licencia), credito: `${t.foto}: ${f.autor} / ${licencia}` };
+  const comun = { retrato: f.alto > f.ancho, alt: f.alt, epigrafe: f.epigrafe, autor: f.autor, licencia, urlLicencia: urlLicencia(f.licencia), credito: `${t.foto}: ${f.autor} / ${licencia}` };
   if (f.archivo) return { ...comun, src: `/images/notas/fotos/${f.archivo}`, srcset: "", ancho: f.ancho, alto: f.alto, pagina: f.enlace || "", sitio: "" };
   const nombre = f.commons.replace(/ /g, "_"), h = createHash("md5").update(nombre).digest("hex");
   const mini = (w) => `https://thumb.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h.slice(0, 2)}/${enUrl(nombre)}/${w}px-${enUrl(nombre)}`;
@@ -142,7 +142,7 @@ export function validar(n, { archivo = "", imagenes = true, ahora = Date.now() }
     pedir(!!q.commons !== !!q.archivo, "foto: lleva commons (nombre del archivo en Wikimedia Commons) o archivo (foto propia), no los dos");
     pedir(q.autor?.length >= 2 && !/[<>]/.test(q.autor), "foto: falta el autor");
     pedir(q.alt?.length >= 20 && q.epigrafe?.length >= 20 && q.epigrafe.length <= 200, "foto: alt y epigrafe, de 20 caracteres o más");
-    pedir(q.ancho >= 1000 && q.alto > 0 && q.ancho / q.alto >= 0.7 && q.ancho / q.alto <= 3.2, "foto: de 1000 píxeles de ancho o más, ni muy angosta ni muy alargada, con ancho y alto del original");
+    pedir(q.ancho >= 1000 && q.alto > 0 && q.ancho / q.alto >= 0.66 && q.ancho / q.alto <= 3.2, "foto: de 1000 píxeles de ancho o más, ni muy angosta ni muy alargada, con ancho y alto del original");
     if (q.commons) {
       pedir(/\.jpe?g$/i.test(q.commons) && q.commons.length <= 200 && !/^File:|[/?#]/.test(q.commons), "foto: commons es el nombre del archivo .jpg, sin «File:»");
       pedir(licenciaLibre(q.licencia), "foto: licencia CC0, Public domain, CC BY o CC BY-SA con su versión, como figura en Commons");

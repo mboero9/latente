@@ -137,11 +137,22 @@ Con `foto`, la nota y sus tarjetas muestran la foto real con autor y licencia. L
 Reglas:
 
 1. Solo fotos de Wikimedia Commons con esas licencias, propias o con permiso escrito. Nunca de Google Imágenes, otros medios, agencias, Instagram ni capturas de TV, aunque se cite la fuente. No sirven las licencias NC ni ND.
-2. En las notas automáticas la foto es del equipo, la sede o el torneo de la noticia: la cancha en día de partido, el auto o la moto de ese equipo, una edición anterior del mismo torneo. Las que tienen como tema a una persona (jugadores, técnicos, dirigentes, público en primer plano) las elige y las carga Martín.
+2. En las notas automáticas la foto es del equipo, la sede o el torneo de la noticia: la cancha en día de partido, el auto o la moto de ese equipo, una edición anterior del mismo torneo. Las que tienen como tema a una persona las elige Martín. Ya eligió las del catálogo del sitio: ver [Fotos que ya tiene Latente](#fotos-que-ya-tiene-latente). No se buscan otras de personas.
 3. Un objeto suelto (pelota, guantes, raqueta) es el último recurso: primero buscar por el nombre del equipo, del estadio y del torneo. Entre las notas del mismo día, variar: que no sean todas tribunas.
 4. Tiene que ser del lugar, del equipo o de la competencia de la que habla la nota. El epígrafe dice de cuándo es, para que nadie la tome por una foto del hecho.
 5. No se edita ni se le agrega texto. Hay que abrirla y mirarla antes de usarla, y evitar las que tienen un escudo o una publicidad como tema principal.
 6. Si no hay una buena, la nota va sin `foto`. Se puede repetir una ya usada en otra nota del mismo lugar, con el mismo autor y licencia, pero no en dos notas del mismo día.
+
+#### Fotos que ya tiene Latente
+
+Es lo primero que se mira. En `frontend/public/images/media-sources.json`, los elementos con `"kind": "players"` son los retratos que el sitio usa en sus rankings, con autor (`credit`), licencia (`license`) y página del original (`imagePage`). Si la nota trata sobre uno de esos jugadores y la foto coincide con la historia (la misma camiseta, una fecha cercana), va esa:
+
+- `commons`: el nombre del archivo que figura en `imagePage`, con espacios. `autor` y `licencia`: los de `credit` y `license`.
+- Solo con licencia CC0, Public domain, CC BY o CC BY-SA. No sirven «Fair use», las de archivos de clubes ni GODL.
+- Los retratos guardados en el sitio miden menos de 200 píxeles: la nota muestra el original, y por eso hay que sacar `ancho` y `alto` de sus datos en Commons.
+- No se usan en publicidad ni en contenido patrocinado: la licencia no cubre la imagen de la persona para eso.
+
+No sirven las fotos de la sección de noticias anterior, que eran de los medios enlazados (ESPN, BBC, Olé, Motorsport), ni las de la galería de la AFA, salvo que haya un permiso escrito.
 
 Cómo buscarla, desde el navegador (la terminal de las sesiones no llega a Wikimedia):
 

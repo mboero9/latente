@@ -22,6 +22,7 @@
 .latente-nota-firma em{color:#0a9cf0;font-style:normal}
 .latente-nota-imagen{position:relative;display:block;margin-top:auto;overflow:hidden;border-radius:4px;background:var(--soft)}
 .latente-nota-imagen img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.latente-nota-imagen img.retrato{object-position:50% 4%}
 .latente-notas :is(.es-principal,.es-ancha) .latente-nota-imagen img{aspect-ratio:16/9}
 .latente-nota-imagen small{position:absolute;right:0;bottom:0;left:0;padding:16px 8px 4px;background:linear-gradient(#001a3200,#001a32c7);color:#fff;font-size:.6rem;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
 @media(hover:hover){.latente-notas .latente-nota:hover h3{color:var(--green)}}
