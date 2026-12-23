@@ -211,4 +211,4 @@ p.cabezal-marca{width:300px;margin-bottom:10px}
   .hojas{grid-template-columns:1fr 1fr}.hojas>:nth-child(2){grid-column:1/-1;grid-row:1;justify-self:center}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(max-width:520px){.edicion{gap:2px 10px;font-size:.8rem;white-space:nowrap}.clima{gap:4px}.clima img{width:24px;height:24px}.clima strong{font-size:.9rem}.filtros a{flex-basis:80px}}
+@media(max-width:520px){.edicion{justify-content:space-between;gap:2px 10px;font-size:.8rem;white-space:nowrap}.clima{gap:4px}.clima img{width:24px;height:24px}.clima strong{font-size:.9rem}.filtros a{flex-basis:80px}}
