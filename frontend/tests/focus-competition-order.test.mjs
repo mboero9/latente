@@ -22,11 +22,13 @@ const fixture = (id, overrides = {}) => ({
   status: "1H", elapsed: 20, home_goals: 0, away_goals: 0, stale: false,
   ...overrides,
 });
-const requestedOrder = [128, 2, 3, 39, 140, 135, 78, 61, 848, 94, 88, 45, 13, 11, 5, 16, 253, 262, 71, 130, 129, 131, 132, 133, 134];
+// Pedido editorial del 22/12/2026: fútbol argentino y europeo, luego Sudamérica,
+// selecciones, MLS y el resto.
+const requestedOrder = [128, 2, 3, 39, 140, 135, 78, 61, 848, 94, 88, 45, 130, 129, 131, 132, 133, 134, 13, 11, 71, 5, 253, 16, 262];
 const miami = fixture(253, { home: { id: 9568, name: "Inter Miami" } });
 const national = fixture(5, { home: { id: 26, name: "Argentina" } });
 
-test("Primera A, Europe, CONMEBOL, CONCACAF and lower divisions keep their order in every live phase", () => {
+test("Argentina and Europe, then South America, national teams, MLS and the rest keep their order in every live phase", () => {
   for (const status of ["1H", "HT", "2H", "ET", "BT", "P", "LIVE"]) {
     for (let index = 0; index < requestedOrder.length; index++) {
       const games = requestedOrder.slice(index).map(id => fixture(id, { status }));
@@ -101,11 +103,43 @@ test("Barcelona in Primera A of Spain beats Argentine lower divisions, not Argen
   assert.equal(selectSpotlight([...lower,barca]).id,barca.id);
   assert.equal(selectSpotlight([...lower,barca,fixture(128)]).id,128);
   assert.equal(selectSpotlight([fixture(129),miami,barca]).id,barca.id);
-  assert.equal(selectSpotlight([fixture(129),miami,fixture(16)]).id,16);
+  assert.equal(selectSpotlight([fixture(129),miami,fixture(16)]).id,129);
   assert.equal(selectSpotlight([miami,national]).id,national.id);
   for (const name of ["Primera Nacional","Copa Argentina"]) {
     const alternate = fixture(90000,{league:{id:90000,name,country:"Argentina"}});
     assert.equal(selectSpotlight([alternate,barca]).id,barca.id);
   }
   assert.equal(selectSpotlight([fixture(128,{status:"NS"}),barca]).id,barca.id);
+});
+
+test("En foco never stays empty while any upcoming game is loaded", () => {
+  const upcoming = (id, league, overrides = {}) => fixture(id, {
+    league_id: league.id, league, status: "NS", elapsed: null, home_goals: null, away_goals: null,
+    kickoff: new Date(now + 10 * 3600_000).toISOString(), ...overrides,
+  });
+  const iran = { id: 291, name: "Azadegan League", country: "Iran" };
+  assert.equal(selectSpotlight([upcoming(1, iran)]).id, 1);
+  // Fuera de la lista: Argentina, Europa, Sudamérica, selecciones, EE. UU. y resto.
+  const order = [
+    { id: 90001, name: "Torneo Federal Regional", country: "Argentina" },
+    { id: 90002, name: "Superliga", country: "Denmark" },
+    { id: 90003, name: "Division Profesional", country: "Bolivia" },
+    { id: 90004, name: "Friendlies", country: "World" },
+    { id: 90005, name: "USL Championship", country: "USA" },
+    iran,
+  ].map((league, index) => upcoming(100 + index, league));
+  for (let index = 0; index < order.length; index++) {
+    assert.equal(selectSpotlight(order.slice(index).reverse()).id, order[index].id, order[index].league.name);
+  }
+  const youth = upcoming(200, { id: 90010, name: "U19 League", country: "Turkey" });
+  assert.equal(selectSpotlight([youth]).id, youth.id);
+  assert.equal(selectSpotlight([youth, upcoming(201, iran)]).id, 201);
+  assert.equal(selectSpotlight([upcoming(202, iran), fixture(203, { league_id: 291, league: iran })]).id, 203);
+  assert.equal(selectSpotlight([upcoming(204, iran, { kickoff: new Date(now - 3 * 3600_000).toISOString() })]), undefined);
+  assert.equal(selectSpotlight([]), undefined);
+});
+
+test("the desktop home shows a placeholder with the agenda link instead of an empty En foco", () => {
+  assert.match(main, /\{!league && !spotlight && !loading && <div class="focus-placeholder panel" role="status">/);
+  assert.match(main, /href="\/partidos-hoy\/">Ver los partidos de hoy/);
 });

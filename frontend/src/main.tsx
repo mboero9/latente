@@ -527,15 +527,18 @@ const TOP_LEAGUES: Record<number, number> = {
 // Clubes de mayor convocatoria por país. Se comparan nombres completos o alias
 // explícitos: "Estudiantes Río Cuarto" no equivale a "Estudiantes (LP)".
 // Orden permanente de En foco, independiente del orden de la barra lateral.
-// Primera A argentina; luego grandes ligas y copas europeas, CONMEBOL,
-// CONCACAF y otras competiciones. El ascenso argentino queda más abajo.
+// Pedido editorial del 22/12/2026: fútbol argentino y europeo primero
+// (Primera A, grandes ligas y copas europeas, resto del fútbol argentino y
+// otras ligas europeas); luego Sudamérica, selecciones, MLS y el resto.
 // Los bonos de clubes solo desempatan dentro de la misma competición.
 const FOCUS_LEAGUE_ORDER = [
   128, 2, 3, 39, 140, 135, 78, 61, 848, 94, 88, 45,
-  13, 11, 5, 16, 253, 262, 71,
-  1, 4, 6, 9, 10, 29, 30, 31, 32, 33, 34,
-  179, 144, 203, 239, 265, 268, 242, 281, 250,
-  130, 129, 131, 132, 133, 134, 72,
+  130, 129, 131, 132, 133, 134,
+  179, 144, 203,
+  13, 11, 71, 72, 239, 265, 268, 242, 281, 250,
+  1, 9, 4, 34, 32, 5, 10, 6, 29, 30, 31, 33,
+  253,
+  16, 262,
 ];
 const FOCUS_LEAGUE_RANK = new Map(
   FOCUS_LEAGUE_ORDER.map((id, index) => [id, index]),
@@ -757,6 +760,37 @@ const isSpainEnglandNationsFocus = (m: Match, now: number): boolean => {
   return ["NS", "TBD", ...LIVE].includes(m.status);
 };
 
+// Competiciones fuera de la lista: nunca superan a una conocida, pero entre
+// ellas se respeta el mismo orden por región (Argentina, Europa, Sudamérica,
+// selecciones, Estados Unidos y resto), así En foco nunca queda vacío.
+const EUROPE_FOCUS_COUNTRIES = new Set([
+  "england", "spain", "italy", "germany", "france", "portugal", "netherlands",
+  "belgium", "scotland", "turkey", "greece", "austria", "switzerland", "denmark",
+  "sweden", "norway", "poland", "czech republic", "croatia", "serbia", "ukraine",
+  "russia", "romania", "hungary", "wales", "ireland", "northern ireland",
+  "slovakia", "slovenia", "bulgaria", "cyprus", "israel", "finland", "iceland",
+  "bosnia", "albania", "belarus", "georgia", "armenia", "azerbaijan",
+  "kazakhstan", "luxembourg", "malta", "moldova", "montenegro",
+  "north macedonia", "estonia", "latvia", "lithuania", "faroe islands",
+  "andorra", "san marino", "gibraltar", "kosovo", "liechtenstein",
+]);
+const SOUTH_AMERICA_FOCUS_COUNTRIES = new Set([
+  "brazil", "uruguay", "chile", "colombia", "paraguay", "peru", "ecuador",
+  "bolivia", "venezuela",
+]);
+function focusRegionRank(m: Match): number {
+  const name = normalizeForFocus(m.league.name);
+  const country = normalizeForFocus(m.league.country || "");
+  if (country === "argentina") return 0;
+  if (EUROPE_FOCUS_COUNTRIES.has(country) || /^uefa\b/.test(name)) return 1;
+  if (SOUTH_AMERICA_FOCUS_COUNTRIES.has(country) ||
+      /^conmebol\b|libertadores|sudamericana|recopa/.test(name)) return 2;
+  if (country === "world" && !/club/.test(name) &&
+      /world cup|copa america|euro championship|nations league|friendlies|qualification|olympic/.test(name)) return 3;
+  if (country === "usa") return 4;
+  return 5;
+}
+
 // Respaldo por nombre para feeds con otro ID: los nombres genéricos también
 // exigen el país correcto para no confundir, por ejemplo, las distintas Serie A.
 function focusLeagueRank(m: Match): number {
@@ -768,6 +802,7 @@ function focusLeagueRank(m: Match): number {
     [128, country === "argentina" && /liga profesional|primera division|apertura|clausura/.test(name)],
     [130, country === "argentina" && /copa argentina/.test(name)],
     [129, country === "argentina" && /primera nacional|primera b nacional/.test(name)],
+    [130, country === "argentina" && /trofeo de campeones|supercopa argentina/.test(name)],
     [2, /^uefa champions league\b/.test(name)],
     [3, /^uefa europa league\b/.test(name)],
     [39, country === "england" && /premier league/.test(name)],
@@ -782,7 +817,8 @@ function focusLeagueRank(m: Match): number {
     [262, country === "mexico" && /liga mx/.test(name)],
   ];
   const canonical = aliases.find(([, matches]) => matches)?.[0];
-  return FOCUS_LEAGUE_RANK.get(canonical ?? m.league_id) ?? FOCUS_LEAGUE_RANK.size;
+  return FOCUS_LEAGUE_RANK.get(canonical ?? m.league_id) ??
+    FOCUS_LEAGUE_RANK.size + focusRegionRank(m);
 }
 const byEditorialPriority = (a: Match, b: Match): number =>
   focusLeagueRank(a) - focusLeagueRank(b) ||
@@ -796,24 +832,31 @@ function selectSpotlight(matches: Match[], _prioritizeArgentina = false): Match 
   // Las finales CONMEBOL tienen preferencia sobre el resto de su bloque,
   // pero nunca desplazan a Primera A ni a las grandes competiciones europeas.
   const continentalFinal = seniorLive.filter(m => isContinentalFinalFocus(m, now));
-  const firstContinentalRank = FOCUS_LEAGUE_RANK.get(13)!;
-  if (continentalFinal.length && !seniorLive.some(m => focusLeagueRank(m) < firstContinentalRank))
+  const continentalFinalCeiling = FOCUS_LEAGUE_RANK.get(130)!;
+  if (continentalFinal.length && !seniorLive.some(m => focusLeagueRank(m) < continentalFinalCeiling))
     return continentalFinal.sort(byEditorialPriority)[0];
   // Un programado nunca desplaza a un partido con juego confirmado.
   if (seniorLive.length || live.length)
     return (seniorLive.length ? seniorLive : live).sort(byEditorialPriority)[0];
   const preview = matches.filter(m => isContinentalFinalFocus(m, now));
   if (preview.length) return preview.sort(byEditorialPriority)[0];
-  const selection = matches.filter(m =>
-    !isDevelopmentLeague(m.league.name) && !m.resolution?.completed &&
+  const isUpcoming = (m: Match) => !m.resolution?.completed &&
     ["NS", "TBD"].includes(m.status) &&
     Number.isFinite(new Date(m.kickoff).getTime()) &&
     (new Date(m.kickoff).getTime() >= now - 5 * 60000 ||
       (isArgentineMarquee(m) && new Date(m.kickoff).getTime() >= now - 3 * 3600000)) &&
-    new Date(m.kickoff).getTime() <= now + 36 * 3600000 &&
+    new Date(m.kickoff).getTime() <= now + 36 * 3600000;
+  const selection = matches.filter(m =>
+    !isDevelopmentLeague(m.league.name) && isUpcoming(m) &&
     (focusLeagueRank(m) < FOCUS_LEAGUE_RANK.size || focusPriority(m) >= 900)
   );
-  return selection.sort(byEditorialPriority)[0];
+  if (selection.length) return selection.sort(byEditorialPriority)[0];
+  // En foco nunca queda vacío: sin partidos destacados, el próximo partido de
+  // cualquier competición mayor con el mismo orden por región; y si solo hay
+  // juveniles o reservas, el próximo de esos.
+  const anySenior = matches.filter(m => !isDevelopmentLeague(m.league.name) && isUpcoming(m));
+  if (anySenior.length) return anySenior.sort(byEditorialPriority)[0];
+  return matches.filter(isUpcoming).sort(byEditorialPriority)[0];
 }
 
 function Focus({ match: m, tz, incidents }: {
@@ -1089,7 +1132,7 @@ function FixturesView({
         <section class="main-column">
           {/* F1 encabeza la portada durante cada sesión; En foco conserva su lugar al finalizar. */}
           {!league && <div class="mobile-home-focus">
-            {spotlight ? <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} /> : <div class="focus-placeholder panel" role="status"><strong>En foco</strong><p>{loading ? "Buscando los partidos destacados…" : "No hay partidos destacados en este momento."}</p></div>}
+            {spotlight ? <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} /> : <div class="focus-placeholder panel" role="status"><strong>En foco</strong><p>{loading ? "Buscando los partidos destacados…" : "No hay partidos en vivo ni próximos cargados en este momento."}</p>{!loading && <a class="panel-link" href="/partidos-hoy/">Ver los partidos de hoy ↗</a>}</div>}
           </div>}
           {league ? (
             <LeagueHeader league={league} view="league" />
@@ -1225,6 +1268,7 @@ function FixturesView({
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
           {!league && <F1LiveTiming compact homePlacement="desktop"/>}
           {league?.id !== 253 && spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}
+          {!league && !spotlight && !loading && <div class="focus-placeholder panel" role="status"><strong>En foco</strong><p>No hay partidos en vivo ni próximos cargados en este momento.</p><a class="panel-link" href="/partidos-hoy/">Ver los partidos de hoy ↗</a></div>}
           {!league && <Suspense fallback={null}><LatenteNews compact vertical /></Suspense>}
           {!league && <HeardNotHurtPromo />}
           {!league && <AdsterraDisplayBanner viewport="desktop" />}

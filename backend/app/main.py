@@ -432,12 +432,16 @@ def fixtures(
 # Más vistos/relevantes editorialmente: el ID lo asigna API-Football.
 # El orden del feed se usa solo para recuperar candidatos; la selección final
 # considera clubes conocidos, estado y competición desde el frontend.
+# Pedido editorial del 22/12/2026: fútbol argentino y europeo, luego
+# Sudamérica, selecciones, MLS y el resto (igual que frontend/src/main.tsx).
 FOCUS_LEAGUE_ORDER = (
     128, 2, 3, 39, 140, 135, 78, 61, 848, 94, 88, 45,
-    13, 11, 5, 16, 253, 262, 71,
-    1, 4, 6, 9, 10, 29, 30, 31, 32, 33, 34,
-    179, 144, 203, 239, 265, 268, 242, 281, 250,
-    130, 129, 131, 132, 133, 134, 72,
+    130, 129, 131, 132, 133, 134,
+    179, 144, 203,
+    13, 11, 71, 72, 239, 265, 268, 242, 281, 250,
+    1, 9, 4, 34, 32, 5, 10, 6, 29, 30, 31, 33,
+    253,
+    16, 262,
 )
 
 
