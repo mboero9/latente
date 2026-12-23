@@ -1,0 +1,112 @@
+{
+  "idioma": "es",
+  "slug": "rahm-dubai-enero-2027-pga-tour-sin-regreso",
+  "deporte": "golf",
+  "paises": [
+    "ES"
+  ],
+  "competicion": "DP World Tour",
+  "titulo": "Rahm arranca 2027 en Dubái mientras el PGA Tour le mantiene la puerta cerrada",
+  "bajada": "El español dejó LIV Golf y ganó en Abu Dhabi, pero el circuito estadounidense no piensa por ahora en un plan para acortarle la sanción.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:41:00-03:00",
+  "foto": {
+    "commons": "Golf ball near hole.jpg",
+    "ancho": 3264,
+    "alto": 1836,
+    "autor": "Photos2Use",
+    "licencia": "CC0",
+    "alt": "Pelota de golf blanca a pocos centímetros del hoyo, vista desde arriba sobre el green",
+    "epigrafe": "Una pelota de golf cerca del hoyo. Foto de archivo."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "DP World Tour",
+    "color": "#1c7a4a",
+    "icono": "golf",
+    "titular": [
+      "Rahm empieza",
+      "en Dubái"
+    ],
+    "dato": "Del 21 al 24 de enero, en el Emirates Golf Club",
+    "trofeo": true,
+    "alt": "Ilustración 3D: un trofeo dorado genérico sobre una superficie lisa y clara"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Jon Rahm ya sabe dónde empieza su 2027: en el Dubai Desert Classic, del 21 al 24 de enero. Lo que no sabe es cuándo va a poder jugar de nuevo en el PGA Tour."
+    },
+    {
+      "tipo": "p",
+      "texto": "El vasco dejó LIV Golf y quiere volver al circuito estadounidense. La regla dice que quien jugó la liga saudí tiene que esperar un año desde su último torneo ahí, y el PGA Tour no planea hacer una excepción. Su director, Brian Rolapp, lo resumió en noviembre: por ahora “no hay planes” de abrir otra vía de regreso."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "La espera de Rahm",
+      "hitos": [
+        {
+          "fecha": "8 de noviembre de 2026",
+          "titulo": "Gana en Abu Dhabi",
+          "texto": "Con 23 bajo par, dos golpes sobre Tyrrell Hatton"
+        },
+        {
+          "fecha": "21 al 24 de enero de 2027",
+          "titulo": "Dubai Desert Classic",
+          "destacado": true
+        },
+        {
+          "fecha": "Principios de 2027",
+          "titulo": "Novedades del PGA Tour",
+          "texto": "Rolapp dijo que daría más información"
+        },
+        {
+          "fecha": "Agosto de 2027",
+          "titulo": "Se cumpliría el año de sanción"
+        }
+      ],
+      "datos": "IUSPORT, Crónica Vasca y AhoraMismo"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Mientras tanto, gana"
+    },
+    {
+      "tipo": "p",
+      "texto": "El golf no parece ser el problema. En Abu Dhabi sumó su sexto título en la Rolex Series, la serie de torneos grandes del circuito europeo, y nadie tiene más. También fue segundo en el PGA Championship."
+    },
+    {
+      "tipo": "p",
+      "texto": "Un medio irlandés especializado calcula que su vuelta al PGA Tour puede irse hasta 2028. Es una proyección, no una decisión. En 2027, además, hay Ryder Cup, y tenerlo en forma le importa a toda Europa."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Golf en Latente",
+      "url": "/#/sport/golf"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "AhoraMismo",
+      "titulo": "Jon Rahm y el PGA Tour: su regreso podría esperar hasta 2028",
+      "url": "https://ahoramismo.com/deportes/golf/jon-rahm-y-el-pga-tour-su-regreso-podria-esperar-hasta-2028/"
+    },
+    {
+      "medio": "IUSPORT",
+      "titulo": "El PGA Tour descarta por ahora facilitar el regreso de Jon Rahm y mantiene un año de sanción",
+      "url": "https://iusport.com/art/152400/el-pga-tour-descarta-por-ahora-facilitar-el-regreso-de-jon-rahm-y-mantiene-un-ano-de-sancion"
+    },
+    {
+      "medio": "Crónica Vasca",
+      "titulo": "Rahm espera el veredicto del PGA Tour",
+      "url": "https://cronicavasca.elespanol.com/deportes/20261208/rahm-veredicto-pga-tour-costarle-millones-sancion/1003742818446_0.html"
+    },
+    {
+      "medio": "MyGolfWay",
+      "titulo": "Jon Rahm conquista el Abu Dhabi Aldar Championship 2026",
+      "url": "https://mygolfway.com/jon-rahm-conquista-el-abu-dhabi-aldar-championship-2026/"
+    }
+  ]
+}

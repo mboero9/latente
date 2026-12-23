@@ -16,7 +16,7 @@ const TEXTS: Record<Language, { region: string; latest: string; all: string; by:
   en: { region: "United States, Canada and UK", latest: "Latente stories", all: "See all", by: "By", more: "More stories", less: "Show less", bySport: "By sport", every: "All", loading: "Loading stories…", error: "Stories are not available right now.", retry: "Try again", locale: "en-US" },
   pt: { region: "Brasil e Portugal", latest: "Notícias do Latente", all: "Ver todas", by: "Por", more: "Mais notícias", less: "Mostrar menos", bySport: "Por esporte", every: "Todos", loading: "Carregando notícias…", error: "As notícias não estão disponíveis no momento.", retry: "Tentar de novo", locale: "pt-BR" },
 };
-const ALIASES: Record<string, string> = { tennis: "tenis", soccer: "futbol", football: "futbol" };
+const ALIASES: Record<string, string> = { tennis: "tenis", soccer: "futbol", football: "futbol", ufc: "mma" };
 
 const toLanguage = (value: string | null): Language => value?.startsWith("en") ? "en" : value?.startsWith("pt") ? "pt" : "es";
 /** Sigue el selector de idioma del encabezado, que actualiza <html lang>. */
@@ -72,10 +72,10 @@ export function LatenteNotas({ sport, fallback }: { sport?: string; fallback?: C
   const categories = scope === "all" ? [...new Set(inScope.map(note => note.deporte))] : [];
   const items = category === "all" ? inScope : inScope.filter(note => note.deporte === category);
   const date = (value: string) => new Date(value).toLocaleDateString(t.locale, { timeZone: "America/Argentina/Buenos_Aires", day: "numeric", month: "short", year: "numeric" });
-  const latest = inScope[0], shown = items.slice(0, more ? 15 : VISIBLES);
+  const latest = inScope[0], shown = items.slice(0, more ? 24 : VISIBLES);
   return <section class="latente-news latente-notas panel latente-news--vertical" aria-label={t.latest}>
     <header class="latente-news-header latente-notas-cabezal" data-no-translate>
-      <h2><a href={NEWS_PATH[language]}>Latente <span>News</span></a></h2>
+      <h2><a href={NEWS_PATH[language]}>{["claro", "oscuro"].map(theme => <img key={theme} class={`logo-${theme}`} src={`/images/brand/latente-news-${theme}-1120.webp`} srcset={`/images/brand/latente-news-${theme}-560.webp 560w, /images/brand/latente-news-${theme}-1120.webp 1120w`} sizes="(max-width:600px) 90vw, 400px" width="1120" height="152" alt="Latente News" loading="lazy" />)}</a></h2>
       <div class="latente-news-heading-row"><span class="latente-notas-region">{scope === "all" ? t.region : latest?.nombre_deporte || t.region}{latest && <> · {date(latest.publicado)}</>}</span>
         <a href={NEWS_PATH[language]}>{t.all} <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12 12 4M4 4h8v8"/></svg></span></a></div>
     </header>

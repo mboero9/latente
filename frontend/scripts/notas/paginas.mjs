@@ -127,6 +127,9 @@ ${mas.length ? `<section class="mas"><h2>${esc(t.mas)}</h2><div class="fila fila
   return marco({ idioma: n.idioma, ruta, titulo: `${n.titulo} | Latente`, descripcion: n.bajada, imagen: imagenNota(n), alt: n.portada.alt, tipo: "article", datos, cuerpo, clase: "pagina-nota", extra: `<meta property="article:published_time" content="${n.publicado}"/>\n<meta name="author" content="${esc(AUTOR)}"/>\n` });
 }
 
+// Logo 3D de la sección (tools/notas/marca.mjs): una versión para cada tema; la que no corresponde queda oculta y no se descarga.
+const LOGO = ["claro", "oscuro"].map((tema) => `<img class="logo-${tema}" src="/images/brand/latente-news-${tema}-1120.webp" srcset="/images/brand/latente-news-${tema}-560.webp 560w, /images/brand/latente-news-${tema}-1120.webp 1120w" sizes="(max-width:640px) 88vw, 560px" width="1120" height="152" alt="${MARCA}" loading="lazy"/>`).join("");
+
 /** Listado de un idioma, completo o de un deporte, dividido en páginas. Devuelve [ruta, html, última fecha]. */
 export function paginasListado(idioma, notas, deporte) {
   const c = IDIOMAS[idioma], t = c.t, todas = notas.filter((n) => n.idioma === idioma), propias = deporte ? todas.filter((n) => n.deporte === deporte) : todas;
@@ -137,7 +140,7 @@ export function paginasListado(idioma, notas, deporte) {
     const i = k + 1, lote = propias.slice(k * POR_PAGINA, i * POR_PAGINA), ruta = dir(i);
     const filtros = `<nav class="filtros" aria-label="${esc(t.filtrar)}"><a href="${c.base}"${deporte ? "" : ' aria-current="true"'}>${icono("todos")}${esc(t.todas)}</a>${usados.map((d) => `<a href="${c.base}${rutaDeporte(d, idioma)}/"${d === deporte ? ' aria-current="true"' : ""}>${icono(DEPORTES[d][0])}${esc(nombreDeporte(d, idioma))}</a>`).join("")}</nav>`;
     const dia = lote[0] && new Intl.DateTimeFormat(c.formato, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: c.zona }).format(new Date(lote[0].publicado));
-    const cuerpo = `<header class="cabezal">${deporte ? `<p class="cabezal-marca"><a href="${c.base}">Latente <span>News</span></a></p><h1>${esc(nombreDeporte(deporte, idioma))}</h1>` : `<h1 class="cabezal-marca">Latente <span>News</span></h1><p class="lema">${esc(t.bajada)}</p>`}<p class="edicion"><span>${esc(t.region)}</span>${dia ? `<span>${esc(t.edicion)} ${esc(dia)}</span>` : ""}</p></header>
+    const cuerpo = `<header class="cabezal">${deporte ? `<p class="cabezal-marca"><a href="${c.base}">${LOGO}</a></p><h1>${esc(nombreDeporte(deporte, idioma))}</h1>` : `<h1 class="cabezal-marca">${LOGO}</h1><p class="lema">${esc(t.bajada)}</p>`}<p class="edicion"><span>${esc(t.region)}</span>${dia ? `<span>${esc(t.edicion)} ${esc(dia)}</span>` : ""}</p></header>
 ${usados.length ? filtros : ""}
 ${lote.length ? `<div class="diario">${diario(lote, { guia: i === 1 })}</div>` : `<p class="vacio">${esc(t.vacio)}</p>`}
 ${hojas > 1 ? `<nav class="hojas" aria-label="${esc(t.hoja)}">${i > 1 ? `<a class="boton" rel="prev" href="${dir(i - 1)}">${esc(t.siguientes)}</a>` : "<span></span>"}<span>${esc(t.hoja)} ${i} / ${hojas}</span>${i < hojas ? `<a class="boton" rel="next" href="${dir(i + 1)}">${esc(t.anteriores)}</a>` : "<span></span>"}</nav>` : ""}`;

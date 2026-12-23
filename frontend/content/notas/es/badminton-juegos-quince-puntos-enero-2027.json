@@ -1,0 +1,137 @@
+{
+  "idioma": "es",
+  "slug": "badminton-juegos-quince-puntos-enero-2027",
+  "deporte": "badminton",
+  "paises": [
+    "ES"
+  ],
+  "competicion": "Federación Mundial de Bádminton",
+  "titulo": "El bádminton cambia sus reglas el 4 de enero: los juegos pasan de 21 a 15 puntos",
+  "bajada": "La federación mundial busca partidos más cortos y parejos. España estrena el sistema en su primera temporada completa sin Carolina Marín.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:38:00-03:00",
+  "foto": {
+    "commons": "Rachetă de badminton şi fluturaş.jpg",
+    "ancho": 3648,
+    "alto": 2432,
+    "autor": "Vladimir Maftei",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Raqueta de bádminton sobre un piso rojizo, con una pluma blanca apoyada en el encordado",
+    "epigrafe": "Una raqueta y una pluma de bádminton. Foto de archivo."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "Bádminton 2027",
+    "color": "#0f766e",
+    "icono": "badminton",
+    "titular": [
+      "De 21",
+      "a 15 puntos"
+    ],
+    "dato": "El cambio rige desde el 4 de enero",
+    "columnas": [
+      {
+        "valor": 21,
+        "rotulo": "21",
+        "nombre": "Hasta 2026",
+        "color": "#6b7f90"
+      },
+      {
+        "valor": 15,
+        "rotulo": "15",
+        "nombre": "Desde 2027",
+        "color": "#0f9a8e"
+      }
+    ],
+    "alt": "Ilustración 3D: dos columnas con los puntos por juego: 21 hasta 2026 y 15 desde 2027"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Quedan pocos días de bádminton tal como lo conocemos. Desde el lunes 4 de enero de 2027 los juegos se van a ganar a 15 puntos y no a 21. Lo demás se mantiene: los partidos siguen siendo al mejor de tres juegos."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "El cambio, en corto",
+      "items": [
+        {
+          "valor": "15",
+          "texto": "puntos por juego, en lugar de 21"
+        },
+        {
+          "valor": "3",
+          "texto": "juegos como máximo, igual que antes"
+        },
+        {
+          "valor": "4/1",
+          "texto": "entrada en vigor"
+        }
+      ],
+      "datos": "Infobae y IUSPORT, con datos de EFE"
+    },
+    {
+      "tipo": "p",
+      "texto": "La medida se votó en abril, en la asamblea anual de la federación mundial, en Horsens, Dinamarca. Hacían falta dos tercios de los votos y sobraron."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "proporcion",
+      "titulo": "La votación",
+      "partes": [
+        {
+          "nombre": "A favor",
+          "valor": 198,
+          "rotulo": "198",
+          "color": "#0f9a8e"
+        },
+        {
+          "nombre": "En contra",
+          "valor": 43,
+          "rotulo": "43",
+          "color": "#6b7f90"
+        }
+      ],
+      "datos": "Infobae y IUSPORT, con datos de EFE"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué buscan"
+    },
+    {
+      "tipo": "p",
+      "texto": "La idea es que los partidos sean más cortos y que los puntos calientes lleguen antes. La federación también habla de cuidar a los jugadores, que tienen un calendario cargado, y de ofrecer una duración más previsible a la televisión."
+    },
+    {
+      "tipo": "h2",
+      "texto": "España, en otra etapa"
+    },
+    {
+      "tipo": "p",
+      "texto": "El cambio agarra al bádminton español en plena transición. Carolina Marín se retiró en marzo por las lesiones de rodilla, y en abril tuvo su homenaje en el Europeo de Huelva, en el pabellón que lleva su nombre. Todos sus títulos los ganó con juegos a 21. Los que vienen detrás van a tener que construir los suyos con otra cuenta."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Bádminton en Latente",
+      "url": "/#/sport/badminton"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Infobae",
+      "titulo": "El bádminton aprueba oficialmente pasar de juegos de 21 puntos a juegos de 15 puntos",
+      "url": "https://www.infobae.com/espana/agencias/2026/04/25/el-badminton-aprueba-oficialmente-pasar-de-juegos-de-21-puntos-a-juegos-de-15-puntos/"
+    },
+    {
+      "medio": "IUSPORT",
+      "titulo": "El bádminton aprueba oficialmente pasar de juegos de 21 puntos a juegos de 15 puntos",
+      "url": "https://iusport.com/art/147418/el-badminton-aprueba-oficialmente-pasar-de-juegos-de-21-puntos-a-juegos-de-15-puntos"
+    },
+    {
+      "medio": "Canal Sur",
+      "titulo": "Comienza el Campeonato de Europa de bádminton que servirá de homenaje a Carolina Marín",
+      "url": "https://canalsur.es/noticias/andalucia/huelva/comienza-el-campeonato-de-europa-de-badminton-que-servira-de-homenaje-a-carolina-marin/2261737.html"
+    }
+  ]
+}

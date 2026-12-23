@@ -1,0 +1,156 @@
+{
+  "idioma": "es",
+  "slug": "euroliga-valencia-mejor-espanol-real-madrid-noveno",
+  "deporte": "basketball",
+  "paises": [
+    "ES"
+  ],
+  "competicion": "Euroliga",
+  "titulo": "Valencia es el mejor español de la Euroliga y al Real Madrid lo frena lo que pasa fuera de casa",
+  "bajada": "El equipo blanco va noveno con 10-9: ganó siete de nueve en Madrid y solo tres de diez como visitante. Barcelona y Baskonia están fuera de los puestos de play-in.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:43:00-03:00",
+  "foto": {
+    "commons": "Basketball ring.jpg",
+    "ancho": 4928,
+    "alto": 3264,
+    "autor": "Samson Ssemakadde",
+    "licencia": "CC0",
+    "alt": "Aro y tablero de básquet dentro de un gimnasio con techo de madera, ventanas redondas y butacas amarillas",
+    "epigrafe": "El tablero de un gimnasio techado, con las gradas al fondo. Foto de archivo."
+  },
+  "portada": {
+    "escena": "basquet",
+    "kicker": "Euroliga 2026-27",
+    "color": "#d4601a",
+    "icono": "basquet",
+    "titular": [
+      "Los españoles",
+      "en Europa"
+    ],
+    "dato": "Victorias al 23 de diciembre",
+    "columnas": [
+      {
+        "valor": 12,
+        "rotulo": "12",
+        "nombre": "Valencia",
+        "color": "#e8762d"
+      },
+      {
+        "valor": 10,
+        "rotulo": "10",
+        "nombre": "Real Madrid",
+        "color": "#5b4b8a"
+      },
+      {
+        "valor": 9,
+        "rotulo": "9",
+        "nombre": "Barcelona",
+        "color": "#a50044"
+      },
+      {
+        "valor": 6,
+        "rotulo": "6",
+        "nombre": "Baskonia",
+        "color": "#1d3f72"
+      }
+    ],
+    "alt": "Ilustración 3D: cuatro columnas con las victorias de los españoles en la Euroliga: Valencia 12, Real Madrid 10, Barcelona 9 y Baskonia 6"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La Euroliga pasó la mitad de la fase regular y el mejor español no es ninguno de los dos de siempre. Valencia llegó a esta semana cuarto, con 12 victorias y 6 derrotas, en zona de playoffs directos."
+    },
+    {
+      "tipo": "p",
+      "texto": "Real Madrid está noveno, con 10-9. Entraría al play-in, la repesca que juegan los equipos que terminan entre el séptimo y el décimo lugar."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los cuatro españoles",
+      "columnas": [
+        "Puesto",
+        "Equipo",
+        "G-P",
+        "En casa",
+        "Fuera"
+      ],
+      "encabezado": 1,
+      "destacadas": [
+        1
+      ],
+      "filas": [
+        [
+          "4",
+          "Valencia",
+          "12-6",
+          "6-4",
+          "6-2"
+        ],
+        [
+          "9",
+          "Real Madrid",
+          "10-9",
+          "7-2",
+          "3-7"
+        ],
+        [
+          "13",
+          "Barcelona",
+          "9-10",
+          "3-6",
+          "6-4"
+        ],
+        [
+          "16",
+          "Baskonia",
+          "6-12",
+          "5-5",
+          "1-7"
+        ]
+      ],
+      "datos": "Solobasket, antes de los partidos del 23 de diciembre"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Dos Madrid distintos"
+    },
+    {
+      "tipo": "p",
+      "texto": "La explicación del noveno puesto está en los viajes. En su cancha el Madrid es de los que menos pierden. Afuera ganó tres de diez. Y en la Liga Endesa no le pasa: ahí marcha invicto, con nueve triunfos en nueve partidos."
+    },
+    {
+      "tipo": "p",
+      "texto": "Al Barcelona le ocurre lo contrario. Ganó más de visitante que en el Palau, donde perdió seis de nueve, y llegó a la semana con cuatro derrotas en sus últimos cinco partidos."
+    },
+    {
+      "tipo": "p",
+      "texto": "Arriba de todos sigue Olympiacos, con 15-4. El próximo examen del Madrid es en casa: el martes 29 a las 21 recibe a Dubai, uno de los equipos que tiene por encima en la tabla."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Básquet en Latente",
+      "url": "/#/sport/basketball"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Solobasket",
+      "titulo": "Clasificación de la Euroliga 2026-27",
+      "url": "https://www.solobasket.com/euroliga/clasificacion"
+    },
+    {
+      "medio": "Gigantes del Basket",
+      "titulo": "Calendario de la Euroliga 2026-27: partidos, horarios y jornadas",
+      "url": "https://www.gigantes.com/euroliga/calendario-euroliga-2026-27-partidos-horarios-jornadas/"
+    },
+    {
+      "medio": "Real Madrid",
+      "titulo": "Clasificación del primer equipo en la Euroliga",
+      "url": "https://www.realmadrid.com/es-ES/baloncesto/primer-equipo/clasificacion/euroliga"
+    }
+  ]
+}

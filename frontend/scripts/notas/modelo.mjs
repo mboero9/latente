@@ -59,11 +59,11 @@ export const IDIOMAS = {
 
 // Mismos códigos de deporte que usa la aplicación. [icono, es, en, pt] y su dirección en cada idioma.
 export const DEPORTES = {
-  futbol: ["futbol", "Fútbol", "Football", "Futebol"], rugby: ["rugby", "Rugby", "Rugby", "Rúgbi"], nba: ["basquet", "NBA", "NBA", "NBA"],
+  futbol: ["futbol", "Fútbol", "Football", "Futebol"], mls: ["futbol", "MLS", "MLS", "MLS"], rugby: ["rugby", "Rugby", "Rugby", "Rúgbi"], nba: ["basquet", "NBA", "NBA", "NBA"],
   f1: ["f1", "Fórmula 1", "Formula 1", "Fórmula 1"], tenis: ["tenis", "Tenis", "Tennis", "Tênis"], nfl: ["nfl", "NFL", "NFL", "NFL"],
-  nhl: ["nhl", "Hockey sobre hielo", "Ice hockey", "Hóquei no gelo"], mlb: ["beisbol", "MLB", "MLB", "MLB"], wnba: ["basquet", "WNBA", "WNBA", "WNBA"],
-  basketball: ["basquet", "Básquet", "Basketball", "Basquete"], hockey: ["hockey", "Hockey", "Field hockey", "Hóquei"], boxing: ["boxeo", "Boxeo", "Boxing", "Boxe"],
-  mma: ["boxeo", "MMA", "MMA", "MMA"], motogp: ["motor", "MotoGP", "MotoGP", "MotoGP"], motor: ["motor", "Automovilismo", "Motorsport", "Automobilismo"],
+  nhl: ["nhl", "NHL · Hockey", "Ice hockey", "Hóquei no gelo"], mlb: ["beisbol", "MLB", "MLB", "MLB"], wnba: ["basquet", "WNBA", "WNBA", "WNBA"],
+  basketball: ["basquet", "Básquet", "Basketball", "Basquete"], hockey: ["hockey", "Hockey césped", "Field hockey", "Hóquei sobre grama"], boxing: ["boxeo", "Boxeo", "Boxing", "Boxe"],
+  mma: ["mma", "MMA · UFC", "MMA · UFC", "MMA · UFC"], poker: ["poker", "Póker", "Poker", "Pôquer"], badminton: ["badminton", "Bádminton", "Badminton", "Badminton"], motogp: ["motor", "MotoGP", "MotoGP", "MotoGP"], motor: ["motor", "Automovilismo", "Motorsport", "Automobilismo"],
   golf: ["golf", "Golf", "Golf", "Golfe"], cricket: ["cricket", "Cricket", "Cricket", "Críquete"], volleyball: ["voley", "Vóley", "Volleyball", "Vôlei"],
   handball: ["voley", "Handball", "Handball", "Handebol"], otros: ["estrella", "Más deportes", "More sports", "Mais esportes"],
 };

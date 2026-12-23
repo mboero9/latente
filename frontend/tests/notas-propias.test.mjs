@@ -67,7 +67,7 @@ test("Latente News se arma como la portada de un diario, sin notas sueltas ni re
   const muchas = Array.from({ length: 11 }, (_, i) => ({ ...base, slug: `${base.slug}-${i}` })), html = diario(muchas);
   assert.equal(html.match(/<article class="tarjeta principal">/g).length, 1);
   assert.equal(new Set([...html.matchAll(/<article class="tarjeta[^>]*><a href="([^"]+)"/g)].map((m) => m[1])).size, 11);
-  for (const l of Object.keys(IDIOMAS)) assert.match(paginasListado(l, notas)[0].html, /<h1 class="cabezal-marca">Latente <span>News<\/span><\/h1>/);
+  for (const l of Object.keys(IDIOMAS)) assert.match(paginasListado(l, notas)[0].html, /<h1 class="cabezal-marca"><img class="logo-claro" src="\/images\/brand\/latente-news-claro-1120\.webp"[^>]*alt="Latente News"/);
 });
 
 test("el resumen para la aplicación no mezcla idiomas ni enlaza a otros sitios", () => {
@@ -127,4 +127,15 @@ test("se rechaza una foto sin autor, sin licencia libre o que no viene de Common
   assert.match(probar({ ...propia, licencia: "permiso" }), /permiso/);
   assert.equal(probar({ ...propia, licencia: "permiso", permiso: "Prensa del club, por correo, 23/12/2026" }), "");
   assert.equal(fotoNota({ ...base, foto: { ...foto, commons: "La Bombonera 2.jpg" } }).src, "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/La_Bombonera_2.jpg/960px-La_Bombonera_2.jpg");
+});
+
+test("las actividades del menú tienen filtro propio, ícono y al menos una nota en español", () => {
+  for (const d of ["futbol", "nba", "mls", "f1", "nfl", "mlb", "nhl", "hockey", "rugby", "poker", "mma", "boxing", "wnba", "basketball", "tenis", "motogp", "golf", "badminton", "cricket"]) {
+    assert.ok(DEPORTES[d] && ICONOS[DEPORTES[d][0]], `falta ${d}`);
+    assert.ok(notas.some((n) => n.idioma === "es" && n.deporte === d), `sin notas en español: ${d}`);
+  }
+});
+
+test("el logo de Latente News está en los dos temas y en los dos tamaños", () => {
+  for (const tema of ["claro", "oscuro"]) for (const w of [560, 1120]) assert.ok(existsSync(new URL(`../public/images/brand/latente-news-${tema}-${w}.webp`, import.meta.url)));
 });

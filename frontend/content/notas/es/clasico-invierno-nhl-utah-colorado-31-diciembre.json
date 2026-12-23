@@ -1,0 +1,136 @@
+{
+  "idioma": "es",
+  "slug": "clasico-invierno-nhl-utah-colorado-31-diciembre",
+  "deporte": "nhl",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "NHL",
+  "titulo": "El Clásico de Invierno de la NHL se juega el 31 de diciembre y estrena sede: Salt Lake City",
+  "bajada": "Utah recibe a Colorado al aire libre, en un estadio de fútbol americano. Empieza a las 20 de Argentina y a la medianoche de España.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:36:00-03:00",
+  "foto": {
+    "commons": "Ice hockey puck on ice 20180112.jpg",
+    "ancho": 4592,
+    "alto": 3448,
+    "autor": "Santeri Viinamäki",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Disco de hockey negro sobre una pista de hielo al aire libre, de noche, con un arco al fondo",
+    "epigrafe": "Un disco de hockey en una pista al aire libre, en enero de 2018. Foto de archivo."
+  },
+  "portada": {
+    "escena": "hielo",
+    "kicker": "NHL · Clásico de Invierno",
+    "color": "#2d6f9e",
+    "icono": "nhl",
+    "titular": [
+      "Hockey",
+      "al aire libre"
+    ],
+    "dato": "31 de diciembre, 20 h de Argentina",
+    "palo": "#0a5fa8",
+    "hinchada": [
+      "#6cace4",
+      "#8a1538"
+    ],
+    "alt": "Ilustración 3D: un palo de hockey azul y un disco negro sobre una pista de hielo con un arco rojo al fondo"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La NHL cierra el año a la intemperie. El jueves 31 de diciembre, Utah Mammoth recibe a Colorado Avalanche en el estadio Rice-Eccles, de Salt Lake City, donde normalmente se juega al fútbol americano universitario."
+    },
+    {
+      "tipo": "p",
+      "texto": "Es el Clásico de Invierno, el partido al aire libre que la liga organiza desde 2008. Se llama Clásico de Invierno 2027 por el año al que le da la bienvenida, aunque se juega un día antes."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "Para agendar",
+      "items": [
+        {
+          "valor": "20:00",
+          "texto": "del 31 de diciembre en Argentina"
+        },
+        {
+          "valor": "00:00",
+          "texto": "del 1 de enero en España"
+        },
+        {
+          "valor": "16:00",
+          "texto": "en Salt Lake City"
+        }
+      ],
+      "datos": "NHL Schedule y Ticketmaster"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Dos estrenos"
+    },
+    {
+      "tipo": "p",
+      "texto": "Utah nunca jugó un partido de temporada regular al aire libre. Cuando salga al hielo, los 32 equipos de la liga van a tener al menos uno en su historia. Colorado ya va por el cuarto, aunque es su primer Clásico de Invierno."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los tres partidos al aire libre de la temporada",
+      "columnas": [
+        "Fecha",
+        "Partido",
+        "Ciudad"
+      ],
+      "destacadas": [
+        1
+      ],
+      "filas": [
+        [
+          "25/10",
+          "Winnipeg - Montreal",
+          "Winnipeg"
+        ],
+        [
+          "31/12",
+          "Utah - Colorado",
+          "Salt Lake City"
+        ],
+        [
+          "20/2",
+          "Dallas - Vegas",
+          "Arlington"
+        ]
+      ],
+      "datos": "NHL Schedule"
+    },
+    {
+      "tipo": "p",
+      "texto": "No es una exhibición: el resultado suma en la tabla como cualquier otro. Y hay un detalle que manda sobre todos los demás, el clima. Por eso la liga dejó el 1 de enero como fecha de reserva."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NHL en Latente",
+      "url": "/#/sport/nhl"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NHL Schedule",
+      "titulo": "2026-27 NHL Outdoor Games: Heritage Classic, Winter Classic and Stadium Series",
+      "url": "https://www.nhlschedule.net/blog/nhl-outdoor-games-2026-27"
+    },
+    {
+      "medio": "Ticketmaster",
+      "titulo": "NHL Winter Classic",
+      "url": "https://www.ticketmaster.com/nhl-winter-classic-tickets/artist/1517613"
+    },
+    {
+      "medio": "FreshCalendars",
+      "titulo": "NHL Winter Classic 2027: Avalanche vs. Mammoth in Salt Lake City",
+      "url": "https://freshcalendars.com/news/nhl-winter-classic-2027-date-time-avalanche-mammoth-salt-lake-city/"
+    }
+  ]
+}

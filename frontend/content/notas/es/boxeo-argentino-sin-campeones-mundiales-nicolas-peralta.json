@@ -1,0 +1,107 @@
+{
+  "idioma": "es",
+  "slug": "boxeo-argentino-sin-campeones-mundiales-nicolas-peralta",
+  "deporte": "boxing",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Boxeo argentino",
+  "titulo": "Argentina termina el año sin campeones del mundo por primera vez en 25 años y mira a un pibe de 18",
+  "bajada": "La racha empezó en 2001 con Pablo Chacón. Nicolás Peralta, oro mundial Sub-19, fue elegido el mejor boxeador argentino de 2026.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:44:00-03:00",
+  "foto": {
+    "commons": "Black boxing gloves.jpg",
+    "ancho": 2700,
+    "alto": 1650,
+    "autor": "Airman 1st Class Kerelin Molina",
+    "licencia": "Public domain",
+    "alt": "Par de guantes de boxeo de cuero negro, gastados, con los cordones sueltos",
+    "epigrafe": "Un par de guantes de boxeo de cuero. Foto de archivo de agosto de 2009."
+  },
+  "portada": {
+    "escena": "ring",
+    "kicker": "Boxeo argentino",
+    "color": "#a1262f",
+    "icono": "boxeo",
+    "titular": [
+      "25 años",
+      "después"
+    ],
+    "dato": "El país cierra 2026 sin campeones mundiales",
+    "trofeo": true,
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: un trofeo dorado genérico en el centro de un ring de boxeo con cuerdas y tribunas celestes y blancas"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El boxeo argentino cierra 2026 con un dato que no se daba desde principios de siglo: no tiene ningún campeón mundial. La seguidilla de diciembres con al menos un cinturón se cortó después de 25 años."
+    },
+    {
+      "tipo": "p",
+      "texto": "Había empezado el 6 de junio de 2001 en Budapest. Aquella noche Pablo Chacón noqueó en el sexto asalto al húngaro Istvan Kovacs y le sacó el título."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "De Chacón a Peralta",
+      "hitos": [
+        {
+          "fecha": "6 de junio de 2001",
+          "titulo": "Pablo Chacón gana en Budapest",
+          "texto": "Ahí empieza la racha"
+        },
+        {
+          "fecha": "Diciembre de 2026",
+          "titulo": "Ningún argentino con título mundial",
+          "destacado": true
+        },
+        {
+          "fecha": "19 de diciembre de 2026",
+          "titulo": "Peralta, el mejor del año",
+          "texto": "En los Premios Losauro"
+        }
+      ],
+      "datos": "ESPN, El Destape y ReconquistaHoy"
+    },
+    {
+      "tipo": "h2",
+      "texto": "La esperanza viene de Reconquista"
+    },
+    {
+      "tipo": "p",
+      "texto": "La buena noticia está en el amateurismo. Edgardo Nicolás Peralta tiene 18 años, es de Reconquista, en el norte de Santa Fe, y este año fue campeón mundial Sub-19 en 60 kilos. En la final, en Budva, Montenegro, le ganó al irlandés Kalib Walshe con las cinco tarjetas a favor, todas 30 a 27."
+    },
+    {
+      "tipo": "p",
+      "texto": "El sábado pasado lo distinguieron como el mejor boxeador argentino de 2026 en los Premios Losauro. Es un premio y también un síntoma: hoy el futuro ilusiona más que el presente."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Boxeo en Latente",
+      "url": "/#/sport/boxing"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "ESPN",
+      "titulo": "Argentina, sin campeones mundiales de boxeo",
+      "url": "https://www.espn.com.ar/boxeo/nota/_/id/17439024/argentina-sin-campeones-mundiales-de-boxeo"
+    },
+    {
+      "medio": "ReconquistaHoy",
+      "titulo": "Nicolás Peralta fue elegido el mejor del año",
+      "url": "https://www.reconquistahoy.com/94761-de-reconquista-a-lo-mas-alto-del-boxeo-argentino-nicolas-peralta-fue-elegido-el-mejor-del-ano-por-el-periodista-osvaldo-principi"
+    },
+    {
+      "medio": "Radio 3 Cadena Patagonia",
+      "titulo": "El boxeo argentino celebra un nuevo campeón mundial juvenil",
+      "url": "https://radio3cadenapatagonia.com.ar/el-boxeo-argentino-celebra-un-nuevo-campeon-mundial-juvenil/"
+    }
+  ]
+}

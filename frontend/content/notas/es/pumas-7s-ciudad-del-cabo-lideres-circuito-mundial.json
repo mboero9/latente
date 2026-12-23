@@ -1,0 +1,157 @@
+{
+  "idioma": "es",
+  "slug": "pumas-7s-ciudad-del-cabo-lideres-circuito-mundial",
+  "deporte": "rugby",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Circuito Mundial de Seven",
+  "titulo": "Los Pumas 7s ganaron en Ciudad del Cabo y terminan el año como líderes del Circuito Mundial",
+  "bajada": "Vencieron 24 a 17 a Sudáfrica, el mismo rival que los había goleado en la zona. La próxima parada es Singapur, a fines de enero.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:45:00-03:00",
+  "foto": {
+    "commons": "Gilbert Rugby Union ball 01.jpg",
+    "ancho": 4000,
+    "alto": 3000,
+    "autor": "SpesBona",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Pelota de rugby blanca y azul sobre el pasto, con su sombra marcada al costado",
+    "epigrafe": "Una pelota de rugby sobre el pasto. Foto de archivo."
+  },
+  "portada": {
+    "escena": "rugby",
+    "kicker": "Circuito Mundial de Seven",
+    "color": "#1b6fb3",
+    "icono": "rugby",
+    "titular": [
+      "Pumas 7s,",
+      "los líderes"
+    ],
+    "dato": "38 puntos después de dos etapas",
+    "camisetas": [
+      {
+        "patron": "aros",
+        "colores": [
+          "#74acdf",
+          "#ffffff",
+          "#0b1a2b"
+        ],
+        "vivo": "#ffffff",
+        "numero": "7"
+      }
+    ],
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: camiseta a rayas horizontales celestes y blancas con el número 7, junto a una pelota de rugby"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Los Pumas 7s cerraron 2026 arriba de todo. El 6 de diciembre ganaron el Seven de Ciudad del Cabo, 24 a 17 sobre Sudáfrica en la final, y quedaron primeros en el Circuito Mundial con 38 puntos."
+    },
+    {
+      "tipo": "p",
+      "texto": "El título tuvo revancha incluida. En la fase de grupos los sudafricanos les habían ganado 33 a 7. Una semana antes, en Dubái, Argentina había perdido la final con Fiji."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "La tabla después de dos etapas",
+      "bajada": "Puntos en el Circuito Mundial 2026-27",
+      "filas": [
+        {
+          "nombre": "Argentina",
+          "valor": 38,
+          "destacado": true
+        },
+        {
+          "nombre": "Sudáfrica",
+          "valor": 34
+        },
+        {
+          "nombre": "Fiji",
+          "valor": 34
+        },
+        {
+          "nombre": "Francia",
+          "valor": 30
+        },
+        {
+          "nombre": "Nueva Zelanda",
+          "valor": 24
+        },
+        {
+          "nombre": "Australia",
+          "valor": 18
+        },
+        {
+          "nombre": "España",
+          "valor": 16
+        },
+        {
+          "nombre": "Estados Unidos",
+          "valor": 14
+        }
+      ],
+      "datos": "La Nación y la Unión Argentina de Rugby"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Lo que está en juego"
+    },
+    {
+      "tipo": "p",
+      "texto": "Esta temporada vale más que un trofeo. Los cuatro primeros del tramo final, que se juega en Hong Kong, Valladolid y Burdeos, se clasifican a los Juegos Olímpicos de Los Ángeles 2028. A ese tramo se llega después de seis torneos."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "Las etapas que faltan antes del tramo final",
+      "hitos": [
+        {
+          "fecha": "30 y 31 de enero",
+          "titulo": "Singapur",
+          "destacado": true
+        },
+        {
+          "fecha": "6 y 7 de febrero",
+          "titulo": "Perth"
+        },
+        {
+          "fecha": "6 y 7 de marzo",
+          "titulo": "Vancouver"
+        },
+        {
+          "fecha": "13 y 14 de marzo",
+          "titulo": "Nueva York"
+        }
+      ],
+      "datos": "La Nación"
+    },
+    {
+      "tipo": "p",
+      "texto": "Es la decimotercera etapa que gana el seleccionado argentino en la historia del circuito, y la segunda en Ciudad del Cabo. El plantel que levantó la copa mezcla nombres con años de selección, como Marcos Moneta, Luciano González y Santiago Álvarez, con otros que recién empiezan."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Rugby en Latente",
+      "url": "/#/sport/rugby"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "La Nación",
+      "titulo": "Así quedó la tabla de posiciones del Circuito Mundial, tras el título de los Pumas 7s en Ciudad del Cabo",
+      "url": "https://www.lanacion.com.ar/deportes/rugby/asi-quedo-la-tabla-de-posiciones-del-circuito-mundial-tras-el-titulo-de-los-los-pumas-7s-en-ciudad-nid06122026/"
+    },
+    {
+      "medio": "Hoy Día Córdoba",
+      "titulo": "Los Pumas 7s jugaron una final sin fisuras y ganaron el Seven de Ciudad del Cabo",
+      "url": "https://hoydia.com.ar/deportes/rugby/los-pumas-7s-jugaron-una-final-sin-fisuras-y-ganaron-el-seven-de-ciudad-del-cabo/"
+    }
+  ]
+}

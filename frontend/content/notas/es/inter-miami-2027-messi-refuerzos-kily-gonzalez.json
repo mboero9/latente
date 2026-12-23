@@ -1,0 +1,141 @@
+{
+  "idioma": "es",
+  "slug": "inter-miami-2027-messi-refuerzos-kily-gonzalez",
+  "deporte": "mls",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "MLS",
+  "titulo": "Inter Miami arma el equipo de 2027: 27 jugadores asegurados y cinco en duda, con Suárez a la cabeza",
+  "bajada": "El plantel de Lionel Messi viene de quedar afuera en la primera ronda. El Kily González pidió un central, un lateral izquierdo y gente para el ataque.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:50:00-03:00",
+  "foto": {
+    "commons": "Soccer ball (20174935849).jpg",
+    "ancho": 6000,
+    "alto": 4000,
+    "autor": "J Dimas",
+    "licencia": "CC BY 2.0",
+    "alt": "Pelota de fútbol blanca, negra y naranja sobre el césped, con edificios altos desenfocados al fondo",
+    "epigrafe": "Una pelota en un parque, con los edificios de una ciudad al fondo. Foto de archivo, no es de un partido de la MLS."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "MLS 2027",
+    "color": "#c2457a",
+    "icono": "futbol",
+    "titular": [
+      "Inter Miami",
+      "2027"
+    ],
+    "dato": "27 jugadores asegurados y cinco en duda",
+    "camisetas": [
+      {
+        "patron": "liso",
+        "colores": [
+          "#f4a9c4",
+          "#111820",
+          "#111820"
+        ],
+        "vivo": "#111820",
+        "numero": "10"
+      }
+    ],
+    "hinchada": [
+      "#f4a9c4",
+      "#111820"
+    ],
+    "alt": "Ilustración 3D: camiseta rosa lisa con el número 10 en negro junto a una pelota, en una cancha de fútbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El Inter Miami ya sabe con quiénes cuenta para 2027. Tiene 21 jugadores con contrato garantizado y ejerció la opción por otros seis. Lo que falta resolver son cinco nombres con los que todavía negocia, y uno pesa más que el resto: Luis Suárez."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los otros cuatro son David Ayala, Micael, Sergio Reguilón y Matías Galarza, que está a préstamo de River."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "proporcion",
+      "titulo": "El plantel, hoy",
+      "partes": [
+        {
+          "nombre": "Contrato garantizado",
+          "valor": 21,
+          "rotulo": "21",
+          "color": "#c2457a"
+        },
+        {
+          "nombre": "Opción ejercida",
+          "valor": 6,
+          "rotulo": "6",
+          "color": "#0879b8"
+        },
+        {
+          "nombre": "En negociación",
+          "valor": 5,
+          "rotulo": "5",
+          "color": "#6b7f90"
+        }
+      ],
+      "datos": "beIN Sports y Unánimo Deportes"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Lo que pidió el técnico"
+    },
+    {
+      "tipo": "p",
+      "texto": "Cristian “Kily” González quiere tres cosas del mercado: un marcador central, un lateral izquierdo y variantes para el ataque. El pedido tiene lógica cuando se mira la temporada. El equipo hizo 80 goles y sumó 60 puntos, segundo en la Conferencia Este, pero Columbus Crew lo sacó en la primera ronda de los playoffs."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "El 2026 del Inter Miami",
+      "items": [
+        {
+          "valor": "60",
+          "texto": "puntos, segundo en el Este"
+        },
+        {
+          "valor": "80",
+          "texto": "goles en la temporada regular"
+        },
+        {
+          "valor": "3",
+          "texto": "premios MVP seguidos para Messi"
+        }
+      ],
+      "datos": "beIN Sports"
+    },
+    {
+      "tipo": "p",
+      "texto": "Messi terminó el año con su tercer premio seguido al mejor jugador de la liga. El desafío de 2027 es que ese nivel alcance para algo más que los premios: el equipo tiene el ataque, y ahora busca cómo sostenerlo atrás."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "MLS en Latente",
+      "url": "/#/league/253"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "beIN Sports",
+      "titulo": "El Inter Miami comienza a prepararse para 2027",
+      "url": "https://www.beinsports.com/es-us/football/mls/articles/el-inter-miami-comienza-a-prepararse-para-2027-2026-12-16"
+    },
+    {
+      "medio": "Unánimo Deportes",
+      "titulo": "Los cinco jugadores que negocian su continuidad con Inter Miami",
+      "url": "https://unanimodeportes.com/deportes/futbol/mls/inter-miami/los-cinco-jugadores-que-negocian-su-continuidad-con-inter-miami/"
+    },
+    {
+      "medio": "Deportes TVC",
+      "titulo": "Inter Miami: fichajes y rumores para 2027",
+      "url": "https://www.deportestvc.com/futbol-internacional/inter-miami-fichajes-y-rumores-2027-altas-bajas-renovaciones-2026-12-18"
+    }
+  ]
+}
