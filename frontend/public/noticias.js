@@ -11,6 +11,15 @@
       w.location.href = idioma.options[idioma.selectedIndex].getAttribute("data-ruta");
     });
   }
+  // Si una foto externa no carga, queda la ilustración propia de la nota.
+  var respaldar = function (img) {
+    var propia = img.getAttribute("data-respaldo"); if (!propia) return;
+    img.removeAttribute("data-respaldo"); img.removeAttribute("srcset"); img.removeAttribute("sizes");
+    img.alt = img.getAttribute("data-alt") || ""; img.width = 1280; img.height = 720; img.src = propia;
+    img.parentNode.classList.add("con-respaldo");
+  };
+  d.addEventListener("error", function (e) { if (e.target && e.target.tagName === "IMG") respaldar(e.target); }, true);
+  d.querySelectorAll("img[data-respaldo]").forEach(function (img) { if (img.complete && img.currentSrc && !img.naturalWidth) respaldar(img); });
   // En el celular, la sección actual queda a la vista dentro del menú desplazable.
   var menu = d.querySelector(".menu"), activa = menu && menu.querySelector(".activa");
   if (activa && menu.scrollWidth > menu.clientWidth) menu.scrollLeft = activa.offsetLeft - menu.offsetLeft - menu.clientWidth + activa.offsetWidth + 16;

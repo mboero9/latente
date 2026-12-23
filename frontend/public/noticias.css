@@ -42,7 +42,10 @@ main{max-width:1180px;margin:0 auto;padding:34px 20px 56px}
 .tarjeta{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:box-shadow .2s ease,border-color .2s ease}
 .tarjeta:hover{box-shadow:var(--sombra);border-color:#9fd0ec}
 .tarjeta a{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none;border-radius:16px}
+.tarjeta .imagen{position:relative;display:block;overflow:hidden}
 .tarjeta img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.tarjeta .credito{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 6px;background:linear-gradient(#001a3200,#001a32c7);color:#fff;font-size:.72rem;line-height:1.35;overflow-wrap:anywhere}
+.con-respaldo .credito,.portada:not(.con-respaldo) .sin-foto{display:none}
 .tarjeta a>div{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
 .rubro{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 8px;color:var(--azul);font-size:.86rem;font-weight:750;line-height:1.3}
 .rubro span{color:var(--muted);font-weight:500}
@@ -71,8 +74,9 @@ main{max-width:1180px;margin:0 auto;padding:34px 20px 56px}
 .nota .bajada{margin:0 0 16px;color:var(--muted);font-size:clamp(1.08rem,2.2vw,1.25rem);line-height:1.5}
 .nota>header .firma{font-size:.95rem}
 .portada{margin:24px 0 30px}
-.portada img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
-.portada figcaption{margin-top:8px;color:var(--muted);font-size:.82rem}
+.portada img{width:100%;height:auto;min-height:min(50vw,400px);object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+.portada figcaption{margin-top:8px;color:var(--muted);font-size:.82rem;line-height:1.5}
+.portada figcaption a{color:inherit}
 .cuerpo{font-size:1.09rem;line-height:1.75}
 .cuerpo>p{margin:0 0 1.25em;max-width:68ch}
 .cuerpo>h2{margin:1.7em 0 .6em;font-size:1.42rem;line-height:1.25;letter-spacing:-.022em;color:var(--fuerte)}

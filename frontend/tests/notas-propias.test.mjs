@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, readFileSync } from "node:fs";
-import { DEPORTES, IDIOMAS, IMAGENES, POR_PAGINA, leerNotas, rutaDeporte, urlNota, validar } from "../scripts/notas/modelo.mjs";
+import { DEPORTES, IDIOMAS, IMAGENES, POR_PAGINA, fotoNota, leerNotas, rutaDeporte, urlNota, validar } from "../scripts/notas/modelo.mjs";
 import { paginaNota, paginasListado, resumen } from "../scripts/notas/paginas.mjs";
 import { ICONOS } from "../scripts/notas/iconos.mjs";
 import { grafica } from "../scripts/notas/graficas.mjs";
@@ -39,8 +39,9 @@ test("la página de una nota lleva firma, fuentes, portada propia y dirección c
     assert.match(html, /Martín Boero/);
     assert.ok(html.includes(`<link rel="canonical" href="https://latente.ar${urlNota(n)}"/>`));
     for (const f of n.fuentes) assert.ok(html.includes(f.url.replace(/&/g, "&amp;")), f.url);
-    // La única imagen de cada nota es la portada dibujada por Latente (más las de otras notas y la marca).
-    for (const [, src] of html.matchAll(/<img src="([^"]+)"/g)) assert.match(src, /^\/images\/(?:notas|brand)\//);
+    // Solo se usan la ilustración propia, la marca y fotos de Wikimedia Commons; nunca imágenes de otros medios.
+    for (const [, src] of html.matchAll(/<img src="([^"]+)"/g)) assert.match(src, /^(?:\/images\/(?:notas|brand)\/|https:\/\/thumb\.wikimedia\.org\/wikipedia\/commons\/thumb\/)/);
+    assert.ok(html.includes(`content="https://latente.ar/images/notas/${n.idioma}/${n.slug}.jpg"`), "al compartir se usa la portada propia");
     assert.doesNotMatch(html, / style="/);
     assert.equal(html.match(/<h1>/g).length, 1);
   }
@@ -83,4 +84,35 @@ test("la aplicación usa el idioma del sitio y conserva la zona anterior solo co
   assert.match(zona, /if \(sport && fallback/);
   assert.doesNotMatch(zona, /source_url|target="_blank"/);
   assert.ok(existsSync(IMAGENES));
+});
+
+test("cada foto lleva autor, licencia enlazada, página de origen y la ilustración propia como respaldo", () => {
+  const conFoto = notas.filter((n) => n.foto);
+  assert.ok(conFoto.length > 0);
+  for (const n of conFoto) {
+    const f = fotoNota(n), html = paginaNota(n, notas), figura = html.match(/<figure class="portada">[\s\S]*?<\/figure>/)[0];
+    assert.ok(figura.includes(n.foto.autor.replace(/&/g, "&amp;")) && figura.includes(f.licencia), n.slug);
+    if (f.pagina) assert.ok(figura.includes(`href="${f.pagina}"`));
+    if (f.urlLicencia) assert.ok(figura.includes(`href="${f.urlLicencia}"`));
+    assert.ok(figura.includes(`data-respaldo="/images/notas/${n.idioma}/${n.slug}.jpg"`));
+    assert.ok(paginasListado(n.idioma, notas)[0].html.includes(f.credito.replace(/&/g, "&amp;")), "crédito en la tarjeta");
+    assert.equal(resumen(n.idioma, notas).notas.find((x) => x.titulo === n.titulo).foto.credito, f.credito);
+  }
+});
+
+test("se rechaza una foto sin autor, sin licencia libre o que no viene de Commons ni de Martín", () => {
+  const foto = { commons: "Estadio de prueba.jpg", ancho: 4000, alto: 3000, autor: "Ana Pérez", licencia: "CC BY-SA 4.0", alt: "Un estadio de fútbol vacío", epigrafe: "El estadio, en mayo de 2024." };
+  const probar = (cambios) => con({ foto: { ...foto, ...cambios } }).join();
+  assert.equal(probar({}), "");
+  assert.match(probar({ autor: "" }), /autor/);
+  for (const licencia of ["", "CC BY-NC 4.0", "CC BY-ND 4.0", "© Getty Images", "permiso"]) assert.match(probar({ licencia }), /licencia/);
+  assert.match(probar({ commons: "https://otromedio.com/foto.jpg" }), /commons/);
+  assert.match(probar({ commons: undefined }), /commons/);
+  assert.match(probar({ alto: 6000 }), /apaisada/);
+  const propia = { commons: undefined, archivo: "foto-de-prueba.jpg" };
+  assert.match(probar(propia), /enlace al original/);
+  assert.equal(probar({ ...propia, enlace: "https://commons.wikimedia.org/wiki/File:X.jpg" }), "");
+  assert.match(probar({ ...propia, licencia: "permiso" }), /permiso/);
+  assert.equal(probar({ ...propia, licencia: "permiso", permiso: "Prensa del club, por correo, 23/12/2026" }), "");
+  assert.equal(fotoNota({ ...base, foto: { ...foto, commons: "La Bombonera 2.jpg" } }).src, "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/La_Bombonera_2.jpg/960px-La_Bombonera_2.jpg");
 });

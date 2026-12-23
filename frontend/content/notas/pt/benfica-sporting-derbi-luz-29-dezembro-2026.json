@@ -10,6 +10,15 @@
   "bajada": "O jogo reúne o segundo e o terceiro colocados da Liga Portugal. O FC Porto, líder invicto, acompanha de cima com 43 pontos.",
   "autor": "Martín Boero",
   "publicado": "2026-12-23T12:03:00-03:00",
+  "foto": {
+    "commons": "Estádio da Luz em dia de jogo.jpg",
+    "ancho": 3600,
+    "alto": 1200,
+    "autor": "Filipe Fortes",
+    "licencia": "CC BY-SA 2.0",
+    "alt": "Vista panorâmica do Estádio da Luz cheio, à noite, durante um jogo do Benfica",
+    "epigrafe": "O Estádio da Luz em um jogo entre Benfica e Vitória de Guimarães, em agosto de 2007."
+  },
   "portada": {
     "escena": "futbol",
     "kicker": "Liga Portugal · 29/12",
