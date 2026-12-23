@@ -67,6 +67,20 @@ git pull --rebase origin main && git push origin HEAD:main
 
 Railway despliega solo con el push a `main`. El armado del sitio falla, y no publica nada, si una nota no cumple las reglas de `modelo.mjs`.
 
+## Instagram
+
+Cada nota en español sale también como carrusel en `_latente.ar`, en el mismo momento en que se publica en el sitio.
+
+```bash
+node tools/notas/instagram.mjs frontend/content/notas/es/mi-nota.json   # deja todo en /tmp/instagram/mi-nota/
+```
+
+- `1.jpg`: la portada en vertical (1080 × 1350). `2.jpg` a `4.jpg`: una placa por gráfica de la nota, hasta tres. Se miran antes de publicar.
+- `alt.json`: la descripción de cada imagen, en el mismo orden.
+- `texto.txt`: el posteo, con la firma «latente. news» y las fuentes. Antes de publicar se le suma un gancho en la primera línea y una pregunta al final de los párrafos; no puede pasar de 2200 caracteres.
+
+La foto real de la nota no va en Instagram: ahí no hay forma de enlazar la licencia. Las imágenes no se suben al repo.
+
 ## Formato
 
 ```jsonc

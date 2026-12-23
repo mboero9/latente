@@ -1,0 +1,177 @@
+{
+  "idioma": "es",
+  "slug": "messi-2026-41-goles-adios-seleccion-mvp-mls",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Messi",
+  "titulo": "Messi cerró 2026 con 41 goles, en el año en que le dijo adiós a la Selección",
+  "bajada": "El domingo contó en la Bombonera que extraña a la Selección, pero que era el momento de irse. Así se reparten los goles de su último año con las dos camisetas.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T17:35:00-03:00",
+  "foto": {
+    "commons": "Monumental stadium.jpg",
+    "ancho": 4096,
+    "alto": 2304,
+    "autor": "Dibumartinez23",
+    "licencia": "CC0",
+    "alt": "Estadio Monumental lleno en un partido nocturno, visto desde la tribuna detrás de uno de los arcos",
+    "epigrafe": "El Monumental, donde Messi jugó su último partido con la Selección, en un River-Táchira del 30 de mayo de 2024."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Messi 2026",
+    "color": "#1f6fb5",
+    "icono": "futbol",
+    "titular": [
+      "41 goles",
+      "y un adiós"
+    ],
+    "dato": "30 con Inter Miami y 11 con la Selección",
+    "camisetas": [
+      {
+        "patron": "rayas",
+        "colores": [
+          "#ffffff",
+          "#6db7e4",
+          "#111820"
+        ],
+        "vivo": "#111820",
+        "numero": "10"
+      }
+    ],
+    "hinchada": [
+      "#6db7e4",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: camiseta de rayas celestes y blancas con el número 10 junto a una pelota, en una cancha de fútbol con tribunas celestes y blancas"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Lionel Messi hizo 41 goles en 50 partidos en 2026, el último año en que jugó para la Selección. El domingo, en la Bombonera, antes de la despedida de Carlos Tevez, le preguntaron por esa decisión. Dijo que extraña al equipo, que era el momento y que está tranquilo."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los números muestran que no se fue por falta de gol. Metió 30 en 38 partidos con Inter Miami y 11 en 12 con Argentina, casi uno por partido."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Los 41 goles de Messi en 2026",
+      "bajada": "En azul, los de la Selección. Otras copas: Leagues Cup 2, Concacaf 1 y Campeones Cup 1",
+      "filas": [
+        {
+          "nombre": "MLS",
+          "valor": 26
+        },
+        {
+          "nombre": "Mundial",
+          "valor": 8,
+          "destacado": true
+        },
+        {
+          "nombre": "Otras copas",
+          "valor": 4
+        },
+        {
+          "nombre": "Amistosos",
+          "valor": 3,
+          "destacado": true
+        }
+      ],
+      "datos": "442 y 365Scores"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un Mundial hasta el final y la despedida en casa"
+    },
+    {
+      "tipo": "p",
+      "texto": "Ocho de los once goles con la Selección fueron en el Mundial. Argentina llegó a la final del 19 de julio y la perdió 1-0 con España en el alargue: Ferran Torres la definió a los 106 minutos."
+    },
+    {
+      "tipo": "p",
+      "texto": "El último partido fue el 6 de octubre en el Monumental, un 3-0 a Benín. Messi dio los pases de los goles de Nicolás Otamendi y Nico Paz e hizo el tercero, de penal. Terminó con 208 partidos y 126 goles, los dos récords de la Selección."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "Cinco meses de Messi: del Mundial a la Bombonera",
+      "hitos": [
+        {
+          "fecha": "19 de julio",
+          "titulo": "Final del Mundial",
+          "texto": "España 1, Argentina 0, en el alargue"
+        },
+        {
+          "fecha": "6 de octubre",
+          "titulo": "Despedida en el Monumental",
+          "texto": "3-0 a Benín, con un gol y dos asistencias",
+          "destacado": true
+        },
+        {
+          "fecha": "15 de diciembre",
+          "titulo": "MVP de la MLS",
+          "texto": "Tercer año seguido"
+        },
+        {
+          "fecha": "20 de diciembre",
+          "titulo": "La Bombonera",
+          "texto": "Habla de la Selección antes de la despedida de Tevez"
+        }
+      ],
+      "datos": "El Gráfico, Claro Sports, 365Scores y El Liberal"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Tres premios seguidos en la MLS"
+    },
+    {
+      "tipo": "p",
+      "texto": "La semana pasada lo eligieron el mejor jugador de la liga por tercer año consecutivo, algo que nadie había logrado. Se llevó el 79% de los votos, según 365Scores. En esas tres temporadas regulares hizo 75 goles en 78 partidos: 20 en 2024, 29 en 2025 y 26 en 2026."
+    },
+    {
+      "tipo": "p",
+      "texto": "En los playoffs no pudo convertir, e Inter Miami quedó afuera en la primera ronda. Por ahí pasa 2027. Sin Selección en el calendario, todo lo que le queda por jugar es con el club."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Selección argentina en Latente",
+      "url": "/#/team/26"
+    },
+    {
+      "texto": "MLS en Latente",
+      "url": "/#/league/253"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "El Liberal",
+      "titulo": "La confesión de Messi sobre la Selección",
+      "url": "https://www.elliberal.com.ar/nota/101740/2026/12/la-confesion-de-messi-sobre-la-seleccion--los-voy-a-extranar-para-siempre"
+    },
+    {
+      "medio": "442",
+      "titulo": "Lionel Messi inoxidable: la despedida, los números, récords y títulos que marcaron su 2026",
+      "url": "https://442.perfil.com/noticias/futbol/lionel-messi-inoxidable-la-despedida-los-numeros-records-y-titulos-que-marcaron-su-2026.phtml"
+    },
+    {
+      "medio": "365Scores",
+      "titulo": "Lionel Messi, MVP de la MLS 2026: estadísticas",
+      "url": "https://www.365scores.com/es/news/lionel-messi-mvp-mls-2026-estadisticas/"
+    },
+    {
+      "medio": "Claro Sports",
+      "titulo": "Argentina vs. Benín: goles y resultado de la despedida de Messi",
+      "url": "https://www.clarosports.com/futbol/argentina-vs-benin-en-vivo-minuto-a-minuto-goles-y-resultado-de-la-despedida-de-messi-hoy-6-de-octubre/"
+    },
+    {
+      "medio": "El Gráfico",
+      "titulo": "Argentina cayó de pie: España es el campeón del mundo",
+      "url": "https://elgrafico.com.ar/articulo/mundial-2026/101518/argentina-cayo-de-pie-espania-es-el-campeon-del-mundo"
+    }
+  ]
+}
