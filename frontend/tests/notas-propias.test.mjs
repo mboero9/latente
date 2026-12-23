@@ -122,7 +122,7 @@ test("se rechaza una foto sin autor, sin licencia libre o que no viene de Common
   for (const licencia of ["", "CC BY-NC 4.0", "CC BY-ND 4.0", "© Getty Images", "permiso"]) assert.match(probar({ licencia }), /licencia/);
   assert.match(probar({ commons: "https://otromedio.com/foto.jpg" }), /commons/);
   assert.match(probar({ commons: undefined }), /commons/);
-  assert.match(probar({ alto: 6000 }), /angosta/);
+  assert.match(probar({ alto: 8000 }), /angosta/);
   const propia = { commons: undefined, archivo: "foto-de-prueba.jpg" };
   assert.match(probar(propia), /enlace al original/);
   assert.equal(probar({ ...propia, enlace: "https://commons.wikimedia.org/wiki/File:X.jpg" }), "");
