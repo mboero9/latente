@@ -15,8 +15,8 @@ main:focus{outline:none}
 
 .cabecera{background:var(--surface);border-bottom:1px solid var(--line)}
 .cabecera-interior{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:26px}
-/* El logo de la portada y, al lado, «news»: las dos imágenes comparten alto y línea de base. */
-.marcas{--alto:48px;display:flex;flex:none;margin-left:calc(var(--alto)*-.2)}
+/* El logo de la portada, al mismo tamaño que en la aplicación, y al lado «news»: las dos imágenes comparten alto y línea de base. */
+.marcas{--alto:clamp(48px,4.667vw,70px);display:flex;flex:none;margin-left:calc(var(--alto)*-.2)}
 .marcas a{border-radius:10px}
 .marcas img{width:auto;height:var(--alto)}
 .marca{position:relative}
@@ -186,10 +186,10 @@ main{max-width:1180px;margin:0 auto;padding:34px 20px 56px}
 .g-leyenda li{display:flex;align-items:center;gap:10px}
 .g-leyenda strong{margin-left:auto;color:var(--fuerte);font-variant-numeric:tabular-nums}
 
-@media(max-width:920px){.fila-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:920px){.fila-4{grid-template-columns:repeat(2,minmax(0,1fr))}.cabecera-interior{gap:12px}.menu a{padding-inline:10px}}
 @media(max-width:760px){
   .cabecera-interior{flex-wrap:wrap;gap:8px 12px;padding:10px 16px}
-  .marcas{--alto:42px;margin-right:auto}
+  .marcas{--alto:clamp(40px,13.4vw,54px);margin-right:auto}
   .menu{order:3;flex-basis:100%;margin:0 -16px;padding:0 16px 2px}
   main{padding:24px 16px 44px}
   .fila-guia{grid-template-columns:minmax(0,1fr)}
