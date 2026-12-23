@@ -18,11 +18,26 @@
     img.alt = img.getAttribute("data-alt") || ""; img.width = 1280; img.height = 720; img.src = propia;
     img.parentNode.classList.add("con-respaldo");
   };
-  d.addEventListener("error", function (e) { if (e.target && e.target.tagName === "IMG") respaldar(e.target); }, true);
+  // Si un logo de deporte no carga, queda el emoji.
+  var sinLogo = function (img) { if (img.parentNode && img.parentNode.classList.contains("logo")) img.parentNode.classList.add("sin-logo"); };
+  d.addEventListener("error", function (e) { if (e.target && e.target.tagName === "IMG") { respaldar(e.target); sinLogo(e.target); } }, true);
+  d.querySelectorAll(".logo img").forEach(function (img) { if (img.complete && img.currentSrc && !img.naturalWidth) sinLogo(img); });
   d.querySelectorAll("img[data-respaldo]").forEach(function (img) { if (img.complete && img.currentSrc && !img.naturalWidth) respaldar(img); });
   // En el celular, la sección actual queda a la vista dentro del menú desplazable.
   var menu = d.querySelector(".menu"), activa = menu && menu.querySelector(".activa");
   if (activa && menu.scrollWidth > menu.clientWidth) menu.scrollLeft = activa.offsetLeft - menu.offsetLeft - menu.clientWidth + activa.offsetWidth + 16;
+  // Fecha de hoy y clima de la ciudad que corresponde a la zona horaria del navegador.
+  var fecha = d.querySelector(".edicion time"), clima = d.querySelector(".clima");
+  if (fecha) try { fecha.textContent = new Date().toLocaleDateString(fecha.getAttribute("data-formato"), { day: "numeric", month: "long", year: "numeric" }); } catch (_) { /* queda la fecha de la edición */ }
+  if (clima && w.fetch) {
+    var zona = ""; try { zona = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) { /* ciudad del idioma */ }
+    w.fetch("/api/clima?idioma=" + clima.getAttribute("data-idioma") + "&zona=" + encodeURIComponent(zona)).then(function (r) { if (!r.ok) throw new Error("sin clima"); return r.json(); }).then(function (r) {
+      var c = r.data, img = new Image(28, 28), grados = d.createElement("strong");
+      img.src = "/images/clima/" + c.icono + ".svg"; img.alt = c.condicion; img.title = c.condicion;
+      grados.textContent = c.temperatura + " " + c.unidad;
+      clima.append(c.ciudad, img, grados); clima.hidden = false;
+    }).catch(function () { /* sin dato, no se muestra nada */ });
+  }
   if (tema) tema.addEventListener("click", function () {
     var nuevo = d.documentElement.dataset.theme === "dark" ? "light" : "dark";
     d.documentElement.dataset.theme = nuevo; guardar("latente-theme", nuevo);
