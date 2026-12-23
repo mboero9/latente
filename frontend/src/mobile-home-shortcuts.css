@@ -7,13 +7,11 @@
 .mobile-athlete-link small{display:block;font-size:.57rem;line-height:1.5;color:var(--muted)}
 .mobile-athlete-link>span:last-child{font-size:.8rem;color:var(--green)}
 .mobile-athlete-mark{flex:none;width:42px;height:42px;display:grid;place-content:center;border-radius:10px;overflow:hidden}
-.colapinto-43{position:relative;background:linear-gradient(145deg,#074e76,#052338);color:#8be5ff;font:italic 900 1.55rem/1 system-ui;border-bottom:3px solid #f29bc4}
-.colapinto-43 span{position:absolute;right:3px;bottom:1px;font:700 .45rem/1 system-ui;color:#fff}
 .messi-10{background:#b7e2f5;color:#073650;font:bold 1.4rem system-ui}
 .messi-10 img{width:42px;height:42px;object-fit:cover;object-position:50% 15%}
 .mobile-athlete-link:focus-visible{outline:3px solid #009edb;outline-offset:3px}
 }
-@media(max-width:360px){.mobile-athlete-link{gap:6px;padding:8px 6px}.mobile-athlete-mark{width:34px;height:38px}.mobile-athlete-link small{font-size:.53rem}.mobile-athlete-link>span:last-child{display:none}}
+@media(max-width:360px){.mobile-athlete-link{gap:6px;padding:8px 6px}.mobile-athlete-mark{width:34px;height:38px}.mobile-athlete-link small{font-size:.53rem}.mobile-messi>span:last-child{display:none}}
 
 @media (max-width: 650px) {
   .mobile-athlete-link {
@@ -23,23 +21,6 @@
     box-shadow: inset 0 1px #fff, 0 3px 0 #c0dbe9, 0 6px 10px -6px #1b547a66;
     color: var(--text);
     text-decoration: none;
-  }
-  .mobile-colapinto .colapinto-43 {
-    box-shadow: inset 0 1px #ffffff35, inset 0 -7px 10px #041d2b38, 0 2px 4px #0b35513b;
-  }
-  .mobile-colapinto .colapinto-stats {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .colapinto-stats img {
-    flex: none;
-    width: 30px;
-    height: 11px;
-    padding: 2px 3px;
-    border-radius: 3px;
-    background: #fff;
-    object-fit: contain;
   }
   .mobile-messi .messi-10 {
     position: relative;
@@ -136,12 +117,16 @@
   .mobile-messi-teams { gap: 1px; }
 }
 
-/* Colapinto shortcut: larger 43 tile with Alpine crest below and content nudged right. */
-@media(max-width:650px){
-.mobile-colapinto{gap:11px;padding-left:10px}
-.mobile-colapinto .colapinto-43{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:54px;height:62px;min-width:54px;padding:4px 3px;box-sizing:border-box;overflow:hidden}
-.mobile-colapinto .colapinto-43 strong{font:italic 900 1.9rem/1 system-ui;color:#8be5ff}
-.mobile-colapinto .colapinto-43 img{display:block;width:43px;height:21px;object-fit:contain;filter:drop-shadow(0 1px 2px #0007)}
-.mobile-colapinto>span:nth-child(2){padding-left:3px}
+/* Acceso a latente. news: logo a lo ancho y texto debajo, del mismo tamaño que la tarjeta de Messi. */
+@media (max-width: 650px) {
+  .mobile-news { flex-direction: column; justify-content: center; gap: 8px; min-height: 74px; box-sizing: border-box; text-align: center; }
+  .mobile-athlete-link.mobile-news > .mobile-news-logo { flex: none; width: 100%; max-width: 190px; }
+  .mobile-news-logo img { display: block; width: 100%; height: auto; }
+  .mobile-news-logo .logo-oscuro,
+  :root[data-theme="dark"] .mobile-news-logo .logo-claro { display: none; }
+  :root[data-theme="dark"] .mobile-news-logo .logo-oscuro { display: block; }
+  .mobile-athlete-link.mobile-news > strong { flex: none; width: 100%; font-size: .74rem; line-height: 1.2; text-align: center; }
 }
-@media(max-width:360px){.mobile-colapinto{gap:6px;padding-left:6px}.mobile-colapinto .colapinto-43{width:46px;min-width:46px;height:56px}.mobile-colapinto .colapinto-43 strong{font-size:1.65rem}.mobile-colapinto .colapinto-43 img{width:38px;height:18px}}
+@media (max-width: 360px) {
+  .mobile-athlete-link.mobile-news > strong { font-size: .68rem; }
+}

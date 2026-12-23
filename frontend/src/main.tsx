@@ -2294,7 +2294,7 @@ function App() {
           {mode !== "demo" && view === "sport" && rawId === "boxing" &&
             <JoshuaFury language={language}/>}
           {!view && <F1LiveTiming compact homePlacement="mobile"/>}
-          {!view && <MobileHomeShortcuts/>}
+          {!view && <MobileHomeShortcuts language={language}/>}
           {/* Desktop: sponsors on the left; timezone and subscription on the right. */}
           {!view ? (
             <div class="latente-home-top-row">

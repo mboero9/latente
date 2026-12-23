@@ -13,7 +13,7 @@ test("homepage promotes one active session per viewport and restores ordinary co
   assert.match(main, /<LivePriorityWidget \/>/);
   assert.doesNotMatch(main, /<F1RaceMobileSpotlight/);
   assert.equal((main.match(/<F1LiveTiming /g)||[]).length,2);
-  assert.ok(main.indexOf('<F1LiveTiming compact homePlacement="mobile"/>')<main.indexOf('<MobileHomeShortcuts/>'));
+  assert.ok(main.indexOf('<F1LiveTiming compact homePlacement="mobile"/>')<main.indexOf('<MobileHomeShortcuts '));
   assert.match(css, /max-width:1100px/);
   assert.match(css, /\.f1-home-session--mobile\{display:none;/);
   assert.match(css, /\.f1-home-session--mobile\{display:block;/);

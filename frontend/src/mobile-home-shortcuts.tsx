@@ -1,14 +1,24 @@
 import { useState } from "preact/hooks";
+import type { Language } from "./i18n";
 import "./mobile-home-shortcuts.css";
 
+const NEWS: Record<Language, { path: string; text: string }> = {
+  es: { path: "/noticias/", text: "Últimas noticias deportivas" },
+  en: { path: "/en/news/", text: "Latest sports news" },
+  pt: { path: "/pt/noticias/", text: "Últimas notícias esportivas" },
+};
+
 /** Compact visual entry points, above the Home content on phones only. */
-export function MobileHomeShortcuts() {
+export function MobileHomeShortcuts({ language }: { language: Language }) {
+  const news=NEWS[language];
   const [photoFailed,setPhotoFailed]=useState(false);
   const [afaLogoFailed,setAfaLogoFailed]=useState(false);
-  return <nav class="mobile-home-shortcuts" aria-label="Estadísticas de Colapinto y Messi">
-    <a class="mobile-athlete-link mobile-colapinto" href="#/sport/f1/estadisticas">
-      <span class="mobile-athlete-mark colapinto-43" aria-hidden="true"><strong>43</strong><img src="/logos/f1/alpine.png" alt="" width="34" height="17" loading="lazy" decoding="async" /></span>
-      <span><strong>Colapinto</strong><small class="colapinto-stats"><img src="/sports/formula-one-logo.svg" alt="Fórmula 1" width="24" height="6" />Stats</small></span><span aria-hidden="true">↗</span>
+  return <nav class="mobile-home-shortcuts" aria-label="Noticias y Messi">
+    <a class="mobile-athlete-link mobile-news" href={news.path} aria-label={`latente. news: ${news.text}`} data-no-translate>
+      <span class="mobile-news-logo" aria-hidden="true">
+        {["claro", "oscuro"].map(theme => <img key={theme} class={`logo-${theme}`} src={`/images/brand/latente-news-cursiva-${theme}-560.webp`} width="560" height="102" alt="" decoding="async" />)}
+      </span>
+      <strong>{news.text}</strong>
     </a>
     <a class="mobile-athlete-link mobile-messi" href="#/legends" aria-label="Messi: stats y récords. Barcelona, Paris Saint-Germain, Inter Miami y selección argentina">
       <span class="mobile-athlete-mark messi-10" aria-hidden="true">
