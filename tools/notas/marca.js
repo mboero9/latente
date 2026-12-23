@@ -58,4 +58,12 @@ window.dibujar = (tema, { em = 158, aire = 30 } = {}) => {
   g.putImageData(d, 0, 0); g.drawImage(n.lienzo, LOGO.w + aire, LOGO.base - LOGO.y - n.base, n.ancho, n.alto);
   return { ancho: c.width, alto: c.height, png: c.toDataURL("image/png").split(",")[1] };
 };
+
+// «news» sola para la barra de arriba. El lienzo tiene el alto y la línea de base de latente-logo-420.webp (420 × 140), así alcanza con
+// mostrar las dos imágenes a la misma altura para que queden alineadas. El borde es más grueso porque se ve muy chica.
+window.dibujarBarra = ({ em = 42, escala = 6, borde = .07 } = {}) => {
+  const n = news(em * escala, { junto: -.03, borde, caida: .05 }), c = document.createElement("canvas");
+  c.width = n.ancho; c.height = 140 * escala; c.getContext("2d").drawImage(n.lienzo, 0, 110 * escala - n.base, n.ancho, n.alto);
+  return { ancho: c.width, alto: c.height, png: c.toDataURL("image/png").split(",")[1] };
+};
 window.LISTO = true;

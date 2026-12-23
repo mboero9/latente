@@ -15,9 +15,14 @@ main:focus{outline:none}
 
 .cabecera{background:var(--surface);border-bottom:1px solid var(--line)}
 .cabecera-interior{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:26px}
-.marca{flex:none;border-radius:10px}
-.marca img{width:132px;height:auto}
-:root[data-theme="dark"] .marca{background:#eef8ff;padding:3px 9px}
+/* El logo de la portada y, al lado, «news»: las dos imágenes comparten alto y línea de base. */
+.marcas{--alto:48px;display:flex;flex:none;margin-left:calc(var(--alto)*-.2)}
+.marcas a{border-radius:10px}
+.marcas img{width:auto;height:var(--alto)}
+.marca{position:relative}
+.marca-news{margin-left:calc(var(--alto)*-.1)}
+/* En oscuro «nte» pasa a blanco, igual que en la barra de la aplicación. */
+:root[data-theme="dark"] .marca::after{content:"";position:absolute;inset:0;background:#fff;-webkit-mask:url("/images/brand/latente-logo-420.webp") center/100% 100% no-repeat;mask:url("/images/brand/latente-logo-420.webp") center/100% 100% no-repeat;clip-path:inset(0 10.9% 0 63.9%);pointer-events:none}
 .menu{display:flex;gap:4px;min-width:0;flex:1;overflow-x:auto;scrollbar-width:none}
 .menu::-webkit-scrollbar{display:none}
 .menu a{flex:none;padding:8px 13px;border-radius:999px;color:var(--text);font-size:.92rem;font-weight:650;text-decoration:none}
@@ -30,17 +35,11 @@ main:focus{outline:none}
 
 main{max-width:1180px;margin:0 auto;padding:34px 20px 56px}
 /* Portada de diario */
-.pagina-listado main{padding-top:22px}
+.pagina-listado main{padding-top:6px}
 .pagina-listado main,.mas{--aire:clamp(16px,2.2vw,28px)}
-.cabezal{text-align:center;margin:0 0 14px}
-.cabezal-marca{margin:6px auto 0;width:min(100%,560px);line-height:1}
-.cabezal-marca a{display:block}
-.cabezal-marca img{width:100%;height:auto}
-.logo-oscuro,:root[data-theme="dark"] .logo-claro{display:none}
-:root[data-theme="dark"] .logo-oscuro{display:block}
-p.cabezal-marca{width:300px;margin-bottom:10px}
-.cabezal h1:not(.cabezal-marca){margin:4px 0 0;font-size:clamp(2.1rem,5.4vw,3.2rem);line-height:1.08;letter-spacing:-.045em;color:var(--fuerte)}
-.edicion{display:flex;align-items:center;justify-content:space-between;gap:2px 16px;min-height:50px;margin:14px 0 0;padding:6px 2px;border-top:2px solid var(--fuerte);border-bottom:1px solid var(--line);color:var(--muted);font-size:.95rem;font-weight:600;line-height:1.3;text-align:left}
+.cabezal{margin:0 0 14px}
+.titulo-deporte{margin:6px 0 16px;font-size:clamp(1.8rem,4.6vw,2.6rem);line-height:1.1;letter-spacing:-.04em;color:var(--fuerte)}
+.edicion{display:flex;align-items:center;justify-content:space-between;gap:2px 16px;min-height:50px;margin:0;padding:6px 2px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.95rem;font-weight:600;line-height:1.3;text-align:left}
 .clima{display:flex;align-items:center;gap:7px;text-align:right}
 .clima[hidden]{display:none}
 .clima img{width:28px;height:28px}
@@ -190,7 +189,7 @@ p.cabezal-marca{width:300px;margin-bottom:10px}
 @media(max-width:920px){.fila-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
   .cabecera-interior{flex-wrap:wrap;gap:8px 12px;padding:10px 16px}
-  .marca{margin-right:auto}.marca img{width:116px}
+  .marcas{--alto:42px;margin-right:auto}
   .menu{order:3;flex-basis:100%;margin:0 -16px;padding:0 16px 2px}
   main{padding:24px 16px 44px}
   .fila-guia{grid-template-columns:minmax(0,1fr)}
@@ -212,3 +211,4 @@ p.cabezal-marca{width:300px;margin-bottom:10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:520px){.edicion{justify-content:space-between;gap:2px 10px;font-size:.8rem;white-space:nowrap}.clima{gap:4px}.clima img{width:24px;height:24px}.clima strong{font-size:.9rem}.filtros a{flex-basis:80px}}
+@media(max-width:359px){.edicion{gap:2px 6px;font-size:.7rem}.clima img{width:20px;height:20px}.clima strong{font-size:.8rem}}

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// node tools/notas/marca.mjs [carpeta]  → latente-news-claro.png y latente-news-oscuro.png (fondo transparente)
+// node tools/notas/marca.mjs [carpeta]  → latente-news-claro.png, latente-news-oscuro.png y latente-news-barra.png (fondo transparente)
 import { createServer } from "node:http";
 import { createReadStream, existsSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, normalize, resolve } from "node:path";
@@ -19,8 +19,8 @@ try {
 
   await pag.goto(`http://127.0.0.1:${servidor.address().port}/marca.html`);
   await pag.waitForFunction(() => window.LISTO === true, null, { timeout: 15000 });
-  for (const tema of ["claro", "oscuro"]) {
-    const { png, ...medidas } = await pag.evaluate((t) => window.dibujar(t), tema);
-    writeFileSync(join(destino, `latente-news-${tema}.png`), Buffer.from(png, "base64")); console.log(tema, JSON.stringify(medidas));
+  for (const pieza of ["claro", "oscuro", "barra"]) {
+    const { png, ...medidas } = await pag.evaluate((p) => (p === "barra" ? window.dibujarBarra() : window.dibujar(p)), pieza);
+    writeFileSync(join(destino, `latente-news-${pieza}.png`), Buffer.from(png, "base64")); console.log(pieza, JSON.stringify(medidas));
   }
 } finally { await nav.close(); servidor.close(); }
