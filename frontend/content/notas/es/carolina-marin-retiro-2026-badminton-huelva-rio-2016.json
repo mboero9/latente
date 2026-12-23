@@ -1,0 +1,120 @@
+{
+  "idioma": "es",
+  "slug": "carolina-marin-retiro-2026-badminton-huelva-rio-2016",
+  "deporte": "badminton",
+  "paises": [
+    "ES"
+  ],
+  "competicion": "Carolina Marín",
+  "titulo": "El año en que se retiró Carolina Marín, la única campeona olímpica de bádminton que no es asiática",
+  "bajada": "Anunció su adiós en marzo, a los 32 años, después de tres lesiones graves de rodilla. Huelva la despidió durante el Europeo.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T15:48:00-03:00",
+  "foto": {
+    "commons": "Palacio deportes Huelva.JPG",
+    "ancho": 2560,
+    "alto": 1920,
+    "autor": "Calapito",
+    "licencia": "Public domain",
+    "alt": "Fachada del Palacio de Deportes de Huelva, con grandes ventanales y el nombre en la parte superior",
+    "epigrafe": "El Palacio de Deportes de Huelva, sede del Europeo de 2026. Foto de noviembre de 2007."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "Bádminton",
+    "color": "#c8323c",
+    "icono": "badminton",
+    "titular": [
+      "Gracias,",
+      "Carolina"
+    ],
+    "dato": "Oro en Río 2016, retiro en marzo de 2026",
+    "trofeo": true,
+    "alt": "Ilustración 3D: un trofeo dorado genérico sobre un fondo rojo de estudio"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "2026 fue el año en que el bádminton español se quedó sin Carolina Marín. La jugadora de Huelva anunció el retiro el 26 de marzo, a los 32 años. La rodilla no la dejó volver: había sufrido tres lesiones graves."
+    },
+    {
+      "tipo": "p",
+      "texto": "Se va con un logro que nadie igualó. En Río 2016 ganó el oro en individuales, y sigue siendo la única campeona olímpica de esa prueba que no nació en Asia."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "Carolina Marín",
+      "items": [
+        {
+          "valor": "Oro",
+          "texto": "en Río 2016"
+        },
+        {
+          "valor": "1",
+          "texto": "única campeona olímpica no asiática"
+        },
+        {
+          "valor": "32",
+          "texto": "años al retirarse"
+        }
+      ],
+      "datos": "El Español y AP"
+    },
+    {
+      "tipo": "h2",
+      "texto": "La despedida que no pudo jugar"
+    },
+    {
+      "tipo": "p",
+      "texto": "El calendario le había preparado un final en casa. El Campeonato de Europa se jugó en Huelva del 6 al 12 de abril, en su ciudad. Marín no llegó a competir, pero el último día la homenajearon en la pista."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "Su último año",
+      "hitos": [
+        {
+          "fecha": "26 de marzo de 2026",
+          "titulo": "Anuncia el retiro"
+        },
+        {
+          "fecha": "6 de abril",
+          "titulo": "Empieza el Europeo en Huelva"
+        },
+        {
+          "fecha": "12 de abril",
+          "titulo": "Homenaje ante su gente",
+          "destacado": true
+        }
+      ],
+      "datos": "El Español y AP"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Lo que deja"
+    },
+    {
+      "tipo": "p",
+      "texto": "Un oro olímpico en un deporte que dominan China, Indonesia, Corea y Japón es una vara altísima para la que venga. Y el que siga va a jugar con otras reglas: desde enero de 2027 los juegos pasan de 21 a 15 puntos."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Bádminton en Latente",
+      "url": "/#/sport/badminton"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "El Español",
+      "titulo": "Carolina Marín anuncia su retirada del bádminton",
+      "url": "https://www.elespanol.com/deportes/otros-deportes/20260326/carolina-marin-anuncia-retirada-badminton-viaje-maravilloso/1003744184767_0.html"
+    },
+    {
+      "medio": "AP, en AOL",
+      "titulo": "Olympic and world badminton champion Carolina Marín announces retirement",
+      "url": "https://www.aol.com/articles/olympic-world-badminton-champion-carolina-144157316.html"
+    }
+  ]
+}

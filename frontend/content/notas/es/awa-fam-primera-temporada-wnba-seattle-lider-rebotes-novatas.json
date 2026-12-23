@@ -1,0 +1,143 @@
+{
+  "idioma": "es",
+  "slug": "awa-fam-primera-temporada-wnba-seattle-lider-rebotes-novatas",
+  "deporte": "wnba",
+  "paises": [
+    "ES"
+  ],
+  "competicion": "WNBA · Seattle Storm",
+  "titulo": "Awa Fam cierra un 2026 redondo: líder en rebotes entre las novatas y bronce en el Mundial",
+  "bajada": "La pívot española fue número tres del draft, se hizo un lugar en Seattle y terminó en el quinteto ideal del Mundial.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T15:51:00-03:00",
+  "foto": {
+    "commons": "Climate Pledge Arena View from Section 103.jpg",
+    "ancho": 2048,
+    "alto": 1542,
+    "autor": "Gold Broth",
+    "licencia": "CC BY 4.0",
+    "alt": "Partido de básquet femenino en el estadio de Seattle, visto desde la tribuna baja",
+    "epigrafe": "Seattle Storm contra Chicago Sky en el Climate Pledge Arena, el 16 de agosto de 2026."
+  },
+  "portada": {
+    "escena": "basquet",
+    "kicker": "WNBA · Seattle Storm",
+    "color": "#2f8f5b",
+    "icono": "basquet",
+    "titular": [
+      "El año de",
+      "Awa Fam"
+    ],
+    "dato": "5,7 rebotes por partido, líder entre las novatas",
+    "camisetas": [
+      {
+        "patron": "liso",
+        "colores": [
+          "#1f6b45",
+          "#f2c230",
+          "#ffffff"
+        ],
+        "vivo": "#f2c230",
+        "numero": "3",
+        "tipo": "basquet"
+      }
+    ],
+    "hinchada": [
+      "#1f6b45",
+      "#f2c230"
+    ],
+    "alt": "Ilustración 3D: camiseta de básquet genérica verde y amarilla con el número 3 junto a una pelota, sobre un parqué"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Awa Fam empezó 2026 en Valencia y lo termina como una de las novatas más destacadas de la WNBA. Seattle la eligió tercera en el draft, y la pívot española respondió con algo que no se enseña de un año para el otro: rebotes."
+    },
+    {
+      "tipo": "p",
+      "texto": "Según los datos que publicó el equipo en agosto, promediaba 5,7 por partido, más que cualquier otra debutante. De esos, casi dos eran en ataque."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "Fam en su primera temporada",
+      "bajada": "Promedios por partido, a agosto de 2026",
+      "items": [
+        {
+          "valor": "5,7",
+          "texto": "rebotes, líder entre las novatas"
+        },
+        {
+          "valor": "1,9",
+          "texto": "rebotes ofensivos"
+        },
+        {
+          "valor": "0,9",
+          "texto": "tapones"
+        }
+      ],
+      "datos": "Seattle Storm"
+    },
+    {
+      "tipo": "h2",
+      "texto": "De Seattle al podio"
+    },
+    {
+      "tipo": "p",
+      "texto": "El año siguió con la selección. España ganó la medalla de bronce en el Mundial y Fam entró en el quinteto ideal del torneo."
+    },
+    {
+      "tipo": "p",
+      "texto": "No fue la única española del draft. También salieron elegidas Iyana Martín y Marta Suárez, que fue la número 16 y juega en Golden State."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "El 2026 de Awa Fam",
+      "hitos": [
+        {
+          "fecha": "Draft",
+          "titulo": "Número 3",
+          "texto": "La elige Seattle Storm"
+        },
+        {
+          "fecha": "Temporada",
+          "titulo": "Líder en rebotes entre las novatas"
+        },
+        {
+          "fecha": "Mundial",
+          "titulo": "Bronce y quinteto ideal",
+          "destacado": true
+        }
+      ],
+      "datos": "Valencia Basket, Seattle Storm y Artículo14"
+    },
+    {
+      "tipo": "p",
+      "texto": "Fuera de la cancha también movió fichas: Artículo14 cuenta que es accionista de Project B, una liga nueva de básquet."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "WNBA en Latente",
+      "url": "/#/sport/wnba"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Seattle Storm",
+      "titulo": "Awa Fam named to Spanish FIBA World Cup roster",
+      "url": "https://storm.wnba.com/news/awa-fam-named-to-spanish-fiba-world-cup-roster"
+    },
+    {
+      "medio": "Artículo14",
+      "titulo": "Awa Fam, la estrella que quiere conquistar también el negocio del deporte",
+      "url": "https://www.articulo14.es/deportes/awa-fam-la-estrella-que-quiere-conquistar-tambien-el-negocio-del-deporte-20261121.html"
+    },
+    {
+      "medio": "Valencia Basket",
+      "titulo": "Special thanks to Awa Fam",
+      "url": "https://www.valenciabasket.com/en/special-thanks-to-awa-fam"
+    }
+  ]
+}

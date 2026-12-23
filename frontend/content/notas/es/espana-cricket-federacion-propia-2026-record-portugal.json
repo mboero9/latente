@@ -1,0 +1,140 @@
+{
+  "idioma": "es",
+  "slug": "espana-cricket-federacion-propia-2026-record-portugal",
+  "deporte": "cricket",
+  "paises": [
+    "ES"
+  ],
+  "competicion": "Cricket en España",
+  "titulo": "El cricket español cierra 2026 con federación propia y una final que dolió",
+  "bajada": "El Consejo Superior de Deportes reconoció al deporte. En agosto, Portugal le cortó el camino al Mundial T20 de 2028.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T15:47:00-03:00",
+  "foto": {
+    "commons": "Cricket in Kerava IMG 8908 C.JPG",
+    "ancho": 3390,
+    "alto": 2260,
+    "autor": "Anneli Salo",
+    "licencia": "CC BY-SA 3.0",
+    "alt": "Partido de cricket en un campo de césped rodeado de árboles, con jugadores vestidos de blanco",
+    "epigrafe": "Cricket en Kerava, Finlandia, la ciudad donde España jugó la final. Foto de junio de 2011."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "Cricket · España",
+    "color": "#c8323c",
+    "icono": "cricket",
+    "titular": [
+      "Federación",
+      "propia"
+    ],
+    "dato": "Y 22 partidos seguidos sin perder",
+    "columnas": [
+      {
+        "valor": 22,
+        "rotulo": "22",
+        "nombre": "Sin perder",
+        "color": "#c99a2e"
+      },
+      {
+        "valor": 1,
+        "rotulo": "1",
+        "nombre": "Final perdida",
+        "color": "#6b7f90"
+      }
+    ],
+    "alt": "Ilustración 3D: dos columnas, una de 22 partidos sin perder y otra de una final perdida"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "España ya tiene una federación de cricket. El Consejo Superior de Deportes reconoció la disciplina este año, y el deporte pasó a tener su propia estructura, con la mirada puesta en Los Ángeles 2028, donde el cricket vuelve a ser olímpico."
+    },
+    {
+      "tipo": "p",
+      "texto": "El reconocimiento llegó con un equipo que venía haciendo ruido. La selección masculina llegó a encadenar 22 partidos internacionales sin perder, un récord."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "El cricket español",
+      "items": [
+        {
+          "valor": "22",
+          "texto": "partidos sin perder, récord"
+        },
+        {
+          "valor": "57",
+          "texto": "carreras de diferencia en la final con Portugal"
+        },
+        {
+          "valor": "2028",
+          "texto": "el cricket vuelve a los Juegos"
+        }
+      ],
+      "datos": "Emerging Cricket, Vozpópuli e ICC"
+    },
+    {
+      "tipo": "h2",
+      "texto": "La tarde de Kerava"
+    },
+    {
+      "tipo": "p",
+      "texto": "El golpe fue el 21 de agosto, en Finlandia. España jugó la final de uno de los clasificatorios europeos para el Mundial T20 de 2028 y perdió con Portugal por 57 carreras."
+    },
+    {
+      "tipo": "p",
+      "texto": "Solo avanzaba el campeón. Portugal sigue en la próxima etapa, que se juega en 2027, y España se quedó afuera del Mundial."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "El camino al Mundial 2028",
+      "hitos": [
+        {
+          "fecha": "21 de agosto de 2026",
+          "titulo": "Final en Kerava",
+          "texto": "Portugal le gana a España",
+          "destacado": true
+        },
+        {
+          "fecha": "2027",
+          "titulo": "Clasificatorio europeo",
+          "texto": "Con Portugal, sin España"
+        },
+        {
+          "fecha": "2028",
+          "titulo": "Mundial T20"
+        }
+      ],
+      "datos": "ICC"
+    },
+    {
+      "tipo": "p",
+      "texto": "Con el Mundial descartado, lo que queda por delante es más de base que de resultados: hacer crecer un deporte que recién ahora tiene casa propia."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Cricket en Latente",
+      "url": "/#/sport/cricket"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Vozpópuli",
+      "titulo": "Nace la Federación Española de Cricket con el aval del CSD",
+      "url": "https://www.vozpopuli.com/deportes/nace-la-federacion-espanola-de-cricket-con-el-aval-del-csd-y-con-la-mirada-puesta-en-los-angeles-2028.html"
+    },
+    {
+      "medio": "Emerging Cricket",
+      "titulo": "Spain's National Sports Council recognises cricket as an official sport",
+      "url": "https://emergingcricket.com/news/spains-national-sports-council-recognises-cricket-as-an-official-sport/"
+    },
+    {
+      "medio": "ICC",
+      "titulo": "Portugal qualify for Men's T20 World Cup Europe Qualifier",
+      "url": "https://www.icc-cricket.com/news/portugal-qualify-for-men-s-t20-world-cup-europe-qualifier"
+    }
+  ]
+}

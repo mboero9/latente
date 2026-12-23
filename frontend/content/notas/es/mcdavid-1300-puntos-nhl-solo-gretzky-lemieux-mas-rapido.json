@@ -1,0 +1,144 @@
+{
+  "idioma": "es",
+  "slug": "mcdavid-1300-puntos-nhl-solo-gretzky-lemieux-mas-rapido",
+  "deporte": "nhl",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "NHL 2026-27",
+  "titulo": "McDavid llegó a 1.300 puntos en la NHL: solo Gretzky y Lemieux lo hicieron más rápido",
+  "bajada": "El capitán de Edmonton lo consiguió con un gol en tiempo extra. Necesitó 832 partidos, y los últimos 100 puntos los hizo en 48.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T15:54:00-03:00",
+  "foto": {
+    "commons": "Philadelphia Flyers vs. Edmonton Oilers December 6, 2017.jpg",
+    "ancho": 3264,
+    "alto": 2448,
+    "autor": "Rowanswiki",
+    "licencia": "CC0",
+    "alt": "Pista de hielo de Edmonton durante un partido, con el estadio lleno y la pantalla central encendida",
+    "epigrafe": "Rogers Place, la cancha de los Oilers, en un partido contra Filadelfia el 6 de diciembre de 2017."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "NHL · Edmonton Oilers",
+    "color": "#e0651f",
+    "icono": "nhl",
+    "titular": [
+      "1.300 puntos,",
+      "832 partidos"
+    ],
+    "dato": "Partidos que necesitó cada uno para llegar",
+    "columnas": [
+      {
+        "valor": 539,
+        "rotulo": "539",
+        "nombre": "Gretzky",
+        "color": "#6b7f90"
+      },
+      {
+        "valor": 633,
+        "rotulo": "633",
+        "nombre": "Lemieux",
+        "color": "#6b7f90"
+      },
+      {
+        "valor": 832,
+        "rotulo": "832",
+        "nombre": "McDavid",
+        "color": "#e0651f"
+      }
+    ],
+    "alt": "Ilustración 3D: tres columnas con los partidos para llegar a 1.300 puntos: Gretzky 539, Lemieux 633 y McDavid 832"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Connor McDavid tiene 1.300 puntos en la NHL. Llegó el sábado 19 de diciembre, y de la mejor manera: con el gol que le dio a los Edmonton Oilers el 3-2 sobre Utah a los 47 segundos del tiempo extra."
+    },
+    {
+      "tipo": "p",
+      "texto": "En el hockey sobre hielo, cada gol y cada asistencia suman un punto. McDavid juntó los suyos en 832 partidos, con 434 goles y 866 asistencias. En toda la historia de la liga, solo Wayne Gretzky y Mario Lemieux necesitaron menos."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Partidos para llegar a 1.300 puntos",
+      "bajada": "Menos es mejor",
+      "filas": [
+        {
+          "nombre": "Wayne Gretzky",
+          "valor": 539,
+          "rotulo": "539"
+        },
+        {
+          "nombre": "Mario Lemieux",
+          "valor": 633,
+          "rotulo": "633"
+        },
+        {
+          "nombre": "Connor McDavid",
+          "valor": 832,
+          "rotulo": "832",
+          "destacado": true
+        }
+      ],
+      "datos": "theScore"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cada vez más rápido"
+    },
+    {
+      "tipo": "p",
+      "texto": "El último tramo fue el más corto de su carrera. De los 1.200 a los 1.300 puntos tardó 48 partidos, menos que en cualquier otra centena."
+    },
+    {
+      "tipo": "p",
+      "texto": "Con ese gol llegó a 80 puntos en 38 partidos de esta temporada, más que nadie en la liga. Desde 1995-96, cuando lo lograron Lemieux y Jaromir Jagr, ningún jugador había llegado a 80 antes del partido 40."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "McDavid en 2026-27",
+      "items": [
+        {
+          "valor": "80",
+          "texto": "puntos en 38 partidos"
+        },
+        {
+          "valor": "14",
+          "texto": "partidos seguidos sumando"
+        },
+        {
+          "valor": "26-8-4",
+          "texto": "el récord de Edmonton"
+        }
+      ],
+      "datos": "theScore y NHL.com"
+    },
+    {
+      "tipo": "p",
+      "texto": "Los Oilers acompañan. Después de ese triunfo quedaron primeros en la Conferencia Oeste, con nueve victorias en los últimos diez partidos."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NHL en Latente",
+      "url": "/#/sport/nhl"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NHL.com",
+      "titulo": "McDavid hace historia y Laferriere exhibe su poder ofensivo",
+      "url": "https://www.nhl.com/es/news/connor-mcdavid-alcanza-los-1-300-puntos-en-la-jornada-sabatina-de-la-nhl"
+    },
+    {
+      "medio": "theScore",
+      "titulo": "McDavid becomes 3rd fastest player to 1,300 points with OT winner",
+      "url": "https://www.thescore.com/nhl/news/3688504/mc-david-becomes-3-rd-fastest-player-to-1-300-points-with-ot-winner"
+    }
+  ]
+}

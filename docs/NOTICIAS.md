@@ -121,8 +121,8 @@ Con `foto`, la nota y sus tarjetas muestran la foto real con autor y licencia. L
 Reglas:
 
 1. Solo fotos de Wikimedia Commons con esas licencias, propias o con permiso escrito. Nunca de Google Imágenes, otros medios, agencias, Instagram ni capturas de TV, aunque se cite la fuente. No sirven las licencias NC ni ND.
-2. En las notas automáticas la foto es del lugar o del objeto: estadio, cancha, circuito, autos, pelota, trofeo. Las que tienen como tema a una persona (jugadores, técnicos, dirigentes, público en primer plano) las elige y las carga Martín.
-3. Variar: no más de un estadio por idioma y por día. Antes de elegir uno, buscar el trofeo, la pelota, el auto o la moto, la ciudad, el barrio, la calle del recorrido o un objeto del deporte.
+2. En las notas automáticas la foto es del equipo, la sede o el torneo de la noticia: la cancha en día de partido, el auto o la moto de ese equipo, una edición anterior del mismo torneo. Las que tienen como tema a una persona (jugadores, técnicos, dirigentes, público en primer plano) las elige y las carga Martín.
+3. Un objeto suelto (pelota, guantes, raqueta) es el último recurso: primero buscar por el nombre del equipo, del estadio y del torneo. Entre las notas del mismo día, variar: que no sean todas tribunas.
 4. Tiene que ser del lugar, del equipo o de la competencia de la que habla la nota. El epígrafe dice de cuándo es, para que nadie la tome por una foto del hecho.
 5. No se edita ni se le agrega texto. Hay que abrirla y mirarla antes de usarla, y evitar las que tienen un escudo o una publicidad como tema principal.
 6. Si no hay una buena, la nota va sin `foto`. Se puede repetir una ya usada en otra nota del mismo lugar, con el mismo autor y licencia, pero no en dos notas del mismo día.
@@ -131,6 +131,7 @@ Cómo buscarla, desde el navegador (la terminal de las sesiones no llega a Wikim
 
 - Buscar: `https://commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&srlimit=30&srprop=&srsort=create_timestamp_desc&format=json&srsearch=intitle:"Old Trafford" filemime:jpeg filew:>1600`
 - Datos: `https://commons.wikimedia.org/w/api.php?action=query&titles=File:NOMBRE.jpg&prop=imageinfo&iiprop=extmetadata|size&iiextmetadatafilter=LicenseShortName|Artist|Attribution|DateTimeOriginal|ImageDescription|Restrictions&format=json`. Si `Attribution` tiene texto, ese es el autor.
+- Ver varias juntas en miniatura: `https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&useskin=minerva&search=pageid:111|222|333` con los `pageid` de la búsqueda, esperar cinco segundos y sacar una captura.
 - Mirarla: `https://commons.wikimedia.org/wiki/Special:FilePath/NOMBRE.jpg?width=960`. Esperar unos 12 segundos entre una foto y otra; si responde «Too many requests», esperar un minuto.
 
 Cargar una foto a mano (Martín): editar el JSON de la nota y poner `foto`. Si es de Commons, con los datos de arriba. Si es propia o con permiso, subir el `.jpg` a `frontend/public/images/notas/fotos/` y usar `"archivo": "nombre-de-la-foto.jpg"` en lugar de `commons`, con sus medidas exactas y una de estas dos opciones:

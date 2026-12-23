@@ -1,0 +1,133 @@
+{
+  "idioma": "es",
+  "slug": "salon-de-la-fama-2027-felix-hernandez-seis-venezolanos",
+  "deporte": "mlb",
+  "paises": [
+    "VE",
+    "CO"
+  ],
+  "competicion": "Salón de la Fama de Cooperstown",
+  "titulo": "Salón de la Fama 2027: Félix Hernández encabeza a los seis venezolanos en la boleta",
+  "bajada": "“El Rey” pasó del 20 al 46 por ciento de los votos en un año. Para Omar Vizquel es la última oportunidad por esta vía.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T15:55:00-03:00",
+  "foto": {
+    "commons": "Baseball Hall of Fame 2022-11-23.jpg",
+    "ancho": 4096,
+    "alto": 2304,
+    "autor": "Catsup31",
+    "licencia": "CC0",
+    "alt": "Entrada de ladrillo del Salón de la Fama del Béisbol en Cooperstown, con el nombre sobre las puertas",
+    "epigrafe": "La entrada del Salón de la Fama del Béisbol en Cooperstown, Nueva York, en noviembre de 2022."
+  },
+  "portada": {
+    "escena": "beisbol",
+    "kicker": "Salón de la Fama",
+    "color": "#0f5a8c",
+    "icono": "beisbol",
+    "titular": [
+      "El salto",
+      "de “El Rey”"
+    ],
+    "dato": "Porcentaje de votos de Félix Hernández",
+    "columnas": [
+      {
+        "valor": 20.6,
+        "rotulo": "20,6 %",
+        "nombre": "2025",
+        "color": "#6b7f90"
+      },
+      {
+        "valor": 46.1,
+        "rotulo": "46,1 %",
+        "nombre": "2026",
+        "color": "#0c7c78"
+      },
+      {
+        "valor": 75,
+        "rotulo": "75 %",
+        "nombre": "Hace falta",
+        "color": "#c99a2e"
+      }
+    ],
+    "alt": "Ilustración 3D: tres columnas con el voto a Félix Hernández: 20,6 % en 2025, 46,1 % en 2026 y el 75 % necesario"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Venezuela tiene seis nombres entre los 27 candidatos al Salón de la Fama del Béisbol de 2027. El que mejor llega es Félix Hernández, y no solo por lo que hizo en la lomita: ningún compatriota de la lista está tan cerca del número que hace falta."
+    },
+    {
+      "tipo": "p",
+      "texto": "Para entrar se necesita el 75 por ciento de los votos de los periodistas. “El Rey” tuvo 20,6 en su primera vez y subió a 46,1 en la última votación, cuando lo eligieron 196 de 425."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Votos de los venezolanos en 2026",
+      "bajada": "Porcentaje. Hace falta el 75 %",
+      "filas": [
+        {
+          "nombre": "Félix Hernández",
+          "valor": 46.1,
+          "rotulo": "46,1 %",
+          "destacado": true
+        },
+        {
+          "nombre": "Bobby Abreu",
+          "valor": 30.8,
+          "rotulo": "30,8 %"
+        },
+        {
+          "nombre": "Omar Vizquel",
+          "valor": 18.4,
+          "rotulo": "18,4 %"
+        }
+      ],
+      "datos": "El Diario y El Nuevo Día"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Vizquel, en la última"
+    },
+    {
+      "tipo": "p",
+      "texto": "Un jugador puede estar diez años en la boleta. Para Omar Vizquel este es el décimo, y con 18,4 por ciento la chance es muy baja. Si no llega, su nombre deja de votarse por esta vía."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Los que debutan"
+    },
+    {
+      "tipo": "p",
+      "texto": "Francisco Rodríguez sigue en carrera, y hay dos venezolanos que aparecen por primera vez: Pablo Sandoval y Asdrúbal Cabrera. Entre los nuevos de este año el nombre más fuerte es el del receptor Buster Posey."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los elegidos entran al Salón el 25 de julio, en la ceremonia de Cooperstown."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "MLB en Latente",
+      "url": "/#/sport/mlb"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "El Diario",
+      "titulo": "Los venezolanos candidatos al Salón de la Fama 2027",
+      "url": "https://eldiario.com/2026/11/16/venezolanos-salon-fama-2027/"
+    },
+    {
+      "medio": "El Nuevo Día",
+      "titulo": "Buster Posey encabeza a los nuevos candidatos al Salón de la Fama",
+      "url": "https://www.elnuevodia.com/deportes/beisbol/notas/buster-posey-encabeza-a-los-nuevos-candidatos-al-salon-de-la-fama/"
+    },
+    {
+      "medio": "La Prensa",
+      "titulo": "Candidatos al Salón de la Fama de MLB 2027",
+      "url": "https://www.laprensani.com/2026/11/16/deportes/3812922-candidatos-salon-fama-mlb-2027"
+    }
+  ]
+}

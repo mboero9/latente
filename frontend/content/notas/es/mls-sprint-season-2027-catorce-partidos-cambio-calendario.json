@@ -1,0 +1,138 @@
+{
+  "idioma": "es",
+  "slug": "mls-sprint-season-2027-catorce-partidos-cambio-calendario",
+  "deporte": "mls",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "MLS 2027",
+  "titulo": "La MLS juega un torneo de 14 partidos en 2027 antes de pasarse al calendario europeo",
+  "bajada": "La Sprint Season va del 19 de febrero al 8 de mayo. Inter Miami abre el campeonato, y en julio la liga estrena calendario.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T15:58:00-03:00",
+  "foto": {
+    "commons": "Nu Stadium (1).jpg",
+    "ancho": 4032,
+    "alto": 3024,
+    "autor": "Cuban Boy",
+    "licencia": "CC0",
+    "alt": "Interior del Nu Stadium de Miami con las tribunas llenas y el césped iluminado por el sol",
+    "epigrafe": "El Nu Stadium, la cancha del Inter Miami, el 4 de abril de 2026."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "MLS · Sprint Season",
+    "color": "#c2457a",
+    "icono": "calendario",
+    "titular": [
+      "14 partidos",
+      "y a playoffs"
+    ],
+    "dato": "Del 19 de febrero al 8 de mayo de 2027",
+    "pelota": "grande",
+    "hinchada": [
+      "#f4a9c4",
+      "#111820"
+    ],
+    "alt": "Ilustración 3D: una pelota de fútbol en primer plano sobre el césped, con tribunas rosas y negras"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La Major League Soccer va a tener dos campeonatos distintos en 2027. El primero es corto y se juega una sola vez: la Sprint Season, con 14 partidos por equipo, del 19 de febrero al 8 de mayo."
+    },
+    {
+      "tipo": "p",
+      "texto": "Es un puente. En julio la liga cambia de calendario y pasa a jugar como en Europa, con temporadas que empiezan en un año y terminan en el siguiente. La 2027-28 va de julio a mayo."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "La Sprint Season, en números",
+      "items": [
+        {
+          "valor": "30",
+          "texto": "equipos"
+        },
+        {
+          "valor": "14",
+          "texto": "partidos: siete de local y siete de visitante"
+        },
+        {
+          "valor": "16",
+          "texto": "clasificados a los playoffs"
+        },
+        {
+          "valor": "5",
+          "texto": "cupos a la Concacaf 2028"
+        }
+      ],
+      "datos": "CBS Sports y MLS"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cómo se juega"
+    },
+    {
+      "tipo": "p",
+      "texto": "Cada equipo enfrenta solo a rivales de su conferencia. Los ocho mejores del Este y los ocho del Oeste pasan a los playoffs, que son a partido único. Con tan pocas fechas, dos derrotas seguidas pesan mucho más que en un torneo largo."
+    },
+    {
+      "tipo": "p",
+      "texto": "El partido inaugural es Inter Miami contra FC Cincinnati, el viernes 19 de febrero."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "El calendario nuevo",
+      "hitos": [
+        {
+          "fecha": "19 de febrero de 2027",
+          "titulo": "Arranca la Sprint Season",
+          "texto": "Inter Miami - FC Cincinnati",
+          "destacado": true
+        },
+        {
+          "fecha": "8 de mayo",
+          "titulo": "Termina la fase regular"
+        },
+        {
+          "fecha": "Julio",
+          "titulo": "Empieza la temporada 2027-28"
+        },
+        {
+          "fecha": "Mayo de 2028",
+          "titulo": "Termina la primera temporada con el calendario nuevo"
+        }
+      ],
+      "datos": "MLS y Claro Sports"
+    },
+    {
+      "tipo": "p",
+      "texto": "Hay algo más en juego que el título: el torneo reparte cinco lugares para la Concacaf Champions Cup de 2028."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "MLS en Latente",
+      "url": "/#/league/253"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "MLS",
+      "titulo": "Sprint Season de la MLS 2027: inicia el camino hacia la nueva era",
+      "url": "https://www.mlssoccer.com/news/sprint-season-de-la-mls-2027-inicia-el-camino-hacia-la-nueva-era-de-la-major-league-soccer"
+    },
+    {
+      "medio": "CBS Sports",
+      "titulo": "MLS reveals 2027 Sprint Season schedule",
+      "url": "https://www.cbssports.com/soccer/news/mls-reveals-2027-sprint-season-schedule/"
+    },
+    {
+      "medio": "Claro Sports",
+      "titulo": "MLS revela el calendario de la Sprint Season 2027",
+      "url": "https://www.clarosports.com/us/mls-revela-el-calendario-de-la-sprint-season-2027-solo-14-partidos-y-cada-punto-vale-oro/"
+    }
+  ]
+}

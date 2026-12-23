@@ -1,0 +1,174 @@
+{
+  "idioma": "es",
+  "slug": "liga-profesional-2027-fixture-sin-zonas-boca-river-fecha-diez",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Liga Profesional 2027",
+  "titulo": "Liga Profesional 2027: se terminan las zonas y el Boca-River se juega en la fecha 10",
+  "bajada": "Los 30 equipos van a jugar todos contra todos, repartidos entre el Apertura y el Clausura. Cuándo es cada clásico y cómo se define el campeón.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T16:05:00-03:00",
+  "foto": {
+    "commons": "Superclasico - River Plate vs Boca Juniors - Nov. 16, 2010 (5196598538).jpg",
+    "ancho": 4000,
+    "alto": 3000,
+    "autor": "Adam Straney",
+    "licencia": "CC BY 2.0",
+    "alt": "Tribunas del Monumental repletas durante un River-Boca, con banderas y papeles en el aire",
+    "epigrafe": "Un superclásico en el Monumental, el 16 de noviembre de 2010."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Liga Profesional 2027",
+    "color": "#1f6fb5",
+    "icono": "calendario",
+    "titular": [
+      "Boca-River,",
+      "en la fecha 10"
+    ],
+    "dato": "Primero en la Bombonera, después en el Monumental",
+    "camisetas": [
+      {
+        "patron": "banda",
+        "colores": [
+          "#0a3f8f",
+          "#f7c600",
+          "#ffffff"
+        ],
+        "vivo": "#f7c600"
+      },
+      {
+        "patron": "diagonal",
+        "colores": [
+          "#ffffff",
+          "#d5202e",
+          "#111820"
+        ],
+        "vivo": "#d5202e"
+      }
+    ],
+    "hinchada": [
+      "#0a3f8f",
+      "#d5202e"
+    ],
+    "alt": "Ilustración 3D: una camiseta azul con banda amarilla y una blanca con franja roja en diagonal, en una cancha de fútbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La Liga Profesional sorteó el calendario de 2027 y el cambio más grande está en el formato: se terminan las zonas. Los 30 equipos se van a cruzar todos contra todos a lo largo del año, y cada uno va a jugar un partido extra con su clásico."
+    },
+    {
+      "tipo": "p",
+      "texto": "Son 30 fechas en total, 15 para el Apertura y 15 para el Clausura. El primero va del fin de semana del 24 de enero al 6 de junio. El segundo, del 4 de julio al 12 de diciembre. La Liga no puso fechas entre semana ni durante las ventanas FIFA."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Los clásicos, fecha por fecha"
+    },
+    {
+      "tipo": "p",
+      "texto": "El Boca-River quedó en la décima. En el Apertura se juega en la Bombonera, y en esa misma fecha del Clausura la revancha es en el Monumental."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Cuándo se juegan los clásicos del Apertura",
+      "columnas": [
+        "Partido",
+        "Fecha"
+      ],
+      "destacadas": [
+        5
+      ],
+      "filas": [
+        [
+          "Gimnasia (Mza.) - Independiente Rivadavia",
+          "3"
+        ],
+        [
+          "Newell's - Rosario Central",
+          "4"
+        ],
+        [
+          "Lanús - Banfield",
+          "6"
+        ],
+        [
+          "Gimnasia - Estudiantes",
+          "7"
+        ],
+        [
+          "Belgrano - Talleres",
+          "9"
+        ],
+        [
+          "Boca - River",
+          "10"
+        ],
+        [
+          "San Lorenzo - Huracán",
+          "11"
+        ],
+        [
+          "Racing - Independiente",
+          "12"
+        ],
+        [
+          "Argentinos - Platense",
+          "14"
+        ]
+      ],
+      "datos": "La Capital y El Gráfico"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cómo se define"
+    },
+    {
+      "tipo": "p",
+      "texto": "Los 16 mejores de cada torneo pasan a octavos, con el primero contra el 16º, el segundo contra el 15º y así. Octavos y cuartos se juegan en la cancha del que terminó más arriba. Las semifinales y la final van en estadio neutral."
+    },
+    {
+      "tipo": "p",
+      "texto": "Aparte de los dos campeones de torneo hay un tercer título en juego: el de campeón de Liga, que es para el que más puntos sume en la tabla anual."
+    },
+    {
+      "tipo": "p",
+      "texto": "La primera fecha ya trae partidos para marcar. Boca visita a Estudiantes, River recibe a Gimnasia La Plata, Lanús juega con San Lorenzo y Talleres con Instituto, en un cruce cordobés."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Liga Profesional en Latente",
+      "url": "/#/league/128"
+    },
+    {
+      "texto": "Boca en Latente",
+      "url": "/#/team/451"
+    },
+    {
+      "texto": "River en Latente",
+      "url": "/#/team/435"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "La Capital",
+      "titulo": "La Liga Profesional sorteó el fixture para 2027: formato y fechas de los clásicos",
+      "url": "https://www.lacapitalmdp.com/la-liga-profesional-sorteo-el-fixture-para-2027-formato-y-fechas-de-los-clasicos/"
+    },
+    {
+      "medio": "El Gráfico",
+      "titulo": "La Liga Profesional definió el calendario 2027",
+      "url": "https://www.elgrafico.com.ar/articulo/1038/104416/la-liga-profesional-definio-el-calendario-2027-cuando-arrancan-el-apertura-y-el-clausura-y-que-pasara-con-la-recopa"
+    },
+    {
+      "medio": "442",
+      "titulo": "Liga Profesional: definió el calendario 2027",
+      "url": "https://442.perfil.com/noticias/futbol/liga-profesional-definio-el-calendario-2027-fechas-del-apertura-clausura-y-copa-argentina.phtml"
+    }
+  ]
+}

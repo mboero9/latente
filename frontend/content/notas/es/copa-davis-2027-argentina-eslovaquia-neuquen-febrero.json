@@ -1,0 +1,135 @@
+{
+  "idioma": "es",
+  "slug": "copa-davis-2027-argentina-eslovaquia-neuquen-febrero",
+  "deporte": "tenis",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Copa Davis 2027",
+  "titulo": "Copa Davis: Argentina recibe a Eslovaquia en febrero y vuelve a jugar en Neuquén",
+  "bajada": "La serie es sobre polvo de ladrillo y bajo techo. Buenos Aires quedó descartada porque esa semana empieza el Argentina Open.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T15:50:00-03:00",
+  "foto": {
+    "commons": "PXL 20250214 194701103.PANO.jpg",
+    "ancho": 3189,
+    "alto": 1607,
+    "autor": "OMAR.ERRE",
+    "licencia": "CC0",
+    "alt": "Panorámica de una cancha central de polvo de ladrillo con las tribunas llenas de público",
+    "epigrafe": "La cancha central Guillermo Vilas del Buenos Aires Lawn Tennis Club, en febrero de 2025."
+  },
+  "portada": {
+    "escena": "tenis",
+    "superficie": "polvo",
+    "kicker": "Copa Davis 2027",
+    "color": "#b5562c",
+    "icono": "tenis",
+    "titular": [
+      "Eslovaquia,",
+      "en Neuquén"
+    ],
+    "dato": "Primer fin de semana de febrero, bajo techo",
+    "raqueta": "#74acdf",
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: una raqueta celeste y una pelota sobre una cancha de polvo de ladrillo, con tribunas celestes y blancas"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Neuquén se gana el papel de casa de la Copa Davis. El equipo de Javier Frana va a jugar ahí la primera serie de 2027, contra Eslovaquia, cinco meses después de haber recibido a Turquía en el estadio Ruca Che."
+    },
+    {
+      "tipo": "p",
+      "texto": "La serie se juega el primer fin de semana de febrero, el 5 y 6 o el 6 y 7, sobre polvo de ladrillo y bajo techo."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "La serie",
+      "items": [
+        {
+          "valor": "5 al 7/2",
+          "texto": "dos días a definir"
+        },
+        {
+          "valor": "Polvo",
+          "texto": "de ladrillo, bajo techo"
+        },
+        {
+          "valor": "Frana",
+          "texto": "capitán argentino"
+        }
+      ],
+      "datos": "La Capital y Cadena 3"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Por qué no es en Buenos Aires"
+    },
+    {
+      "tipo": "p",
+      "texto": "El Buenos Aires Lawn Tennis Club, que es la sede habitual, está ocupado. El Argentina Open va del 6 al 14 de febrero y usa las mismas canchas en la misma semana."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Lo que viene si gana"
+    },
+    {
+      "tipo": "p",
+      "texto": "El que pase juega la segunda ronda del 17 al 19 de septiembre. Los rivales posibles son Bélgica y Mónaco."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "El camino de Argentina",
+      "hitos": [
+        {
+          "fecha": "Septiembre de 2026",
+          "titulo": "Turquía, en Neuquén"
+        },
+        {
+          "fecha": "Febrero de 2027",
+          "titulo": "Eslovaquia, en Neuquén",
+          "destacado": true
+        },
+        {
+          "fecha": "17 al 19 de septiembre",
+          "titulo": "Segunda ronda",
+          "texto": "Bélgica o Mónaco, si gana"
+        }
+      ],
+      "datos": "La Capital y Diario Uno"
+    },
+    {
+      "tipo": "p",
+      "texto": "La serie cae una semana después del Abierto de Australia, donde Argentina tiene diez jugadores en el cuadro principal masculino."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Tenis en Latente",
+      "url": "/#/sport/tennis"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "La Capital",
+      "titulo": "Argentina volverá a jugar por la Copa Davis en Neuquén",
+      "url": "https://lacapitalmdp.com/argentina-volvera-a-jugar-por-la-copa-davis-en-neuquen"
+    },
+    {
+      "medio": "Cadena 3",
+      "titulo": "Copa Davis: Argentina jugará como local ante Eslovaquia en 2027",
+      "url": "https://www.cadena3.com/noticia/tenis/copa-davis-argentina-jugara-como-local-ante-eslovaquia-en-2027_617624"
+    },
+    {
+      "medio": "Diario Uno",
+      "titulo": "Argentina debutará en la Copa Davis 2027 como local",
+      "url": "https://www.diariouno.com.ar/argentina-debutara-la-copa-davis-2027-como-local-rival-fecha-y-probable-sede-la-serie-n1621001"
+    }
+  ]
+}

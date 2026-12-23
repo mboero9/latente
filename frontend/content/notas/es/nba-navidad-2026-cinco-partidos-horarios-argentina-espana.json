@@ -1,0 +1,149 @@
+{
+  "idioma": "es",
+  "slug": "nba-navidad-2026-cinco-partidos-horarios-argentina-espana",
+  "deporte": "nba",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "NBA · Navidad 2026",
+  "titulo": "NBA en Navidad: los cinco partidos del viernes, con horarios de Argentina y España",
+  "bajada": "Knicks y Spurs repiten la final, LeBron James vuelve a Los Ángeles con otra camiseta y hay dos españoles en la cartelera.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T15:59:00-03:00",
+  "foto": {
+    "commons": "Crypto.com Arena interior - Lakers 2022.jpg",
+    "ancho": 2945,
+    "alto": 2106,
+    "autor": "Troutfarm27",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Estadio de los Lakers visto desde la tribuna alta, con el parqué iluminado y el público alrededor",
+    "epigrafe": "La Crypto.com Arena de Los Ángeles antes de un partido de los Lakers, el 11 de noviembre de 2022."
+  },
+  "portada": {
+    "escena": "basquet",
+    "kicker": "NBA · 25 de diciembre",
+    "color": "#1d5fa8",
+    "icono": "basquet",
+    "titular": [
+      "Cinco partidos",
+      "de Navidad"
+    ],
+    "dato": "Desde las 14:00 en Argentina y las 18:00 en España",
+    "camisetas": [
+      {
+        "patron": "liso",
+        "colores": [
+          "#1c2126",
+          "#c8ced3",
+          "#ffffff"
+        ],
+        "vivo": "#c8ced3",
+        "numero": "25",
+        "tipo": "basquet"
+      },
+      {
+        "patron": "liso",
+        "colores": [
+          "#1d5fa8",
+          "#f58426",
+          "#ffffff"
+        ],
+        "vivo": "#f58426",
+        "numero": "12",
+        "tipo": "basquet"
+      }
+    ],
+    "hinchada": [
+      "#c8323c",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: dos camisetas de básquet genéricas, una negra con el número 25 y una azul con el 12, sobre un parqué"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La NBA juega cinco partidos el viernes 25 de diciembre, uno detrás del otro, durante casi trece horas. El primero es el más fuerte: los Knicks, campeones vigentes, reciben a los Spurs en la repetición de la última final."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los horarios del viernes 25",
+      "bajada": "Los dos últimos caen el sábado 26 en España; el de Golden State, también en Argentina",
+      "columnas": [
+        "Partido",
+        "Argentina",
+        "España"
+      ],
+      "destacadas": [
+        0
+      ],
+      "filas": [
+        [
+          "Spurs - Knicks",
+          "14:00",
+          "18:00"
+        ],
+        [
+          "Heat - Celtics",
+          "16:30",
+          "20:30"
+        ],
+        [
+          "76ers - Lakers",
+          "19:00",
+          "23:00"
+        ],
+        [
+          "Thunder - Timberwolves",
+          "22:00",
+          "02:00"
+        ],
+        [
+          "Nuggets - Warriors",
+          "00:30",
+          "04:30"
+        ]
+      ],
+      "datos": "NBA.com y ABC"
+    },
+    {
+      "tipo": "h2",
+      "texto": "LeBron, visitante en Los Ángeles"
+    },
+    {
+      "tipo": "p",
+      "texto": "El tercer turno tiene su propia historia. LeBron James vuelve a la cancha de los Lakers, pero ahora como jugador de los 76ers. También cambia de camiseta otro nombre fuerte de la jornada: Giannis Antetokounmpo juega con Miami, que visita a Boston."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Dos españoles en la cartelera"
+    },
+    {
+      "tipo": "p",
+      "texto": "En ese mismo partido está Hugo González, con los Celtics. Más tarde es el turno de Aday Mara, que está en el plantel de Oklahoma City y visita a Minnesota."
+    },
+    {
+      "tipo": "p",
+      "texto": "Para el que quiera elegir uno solo desde Argentina, los tres primeros van en horario de tarde. En España pasa lo mismo hasta las 23:00: después hay que trasnochar."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NBA en Latente",
+      "url": "/#/sport/nba"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NBA.com",
+      "titulo": "NBA on Christmas Day: 2026-27 schedule",
+      "url": "https://www.nba.com/news/nba-on-christmas-day-schedule-2026-27"
+    },
+    {
+      "medio": "ABC",
+      "titulo": "NBA Christmas Day 2026",
+      "url": "https://abc.com/news/e7e8542d-9eb1-4bc7-8ada-b76a4bca6076/category/1138628"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "idioma": "es",
+  "slug": "motogp-vuelve-buenos-aires-abril-2027-asfalto-galvez",
+  "deporte": "motogp",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "GP de la Ciudad de Buenos Aires",
+  "titulo": "El MotoGP vuelve a Buenos Aires en abril: el Gálvez ya tiene la primera capa de asfalto",
+  "bajada": "La carrera es del 9 al 11 de abril de 2027 y es la cuarta del año. Faltan dos capas más, que se colocan en enero y febrero.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T16:02:00-03:00",
+  "foto": {
+    "commons": "Obras renovación Autódromo Galvez Buenos Aires.jpg",
+    "ancho": 1600,
+    "alto": 1200,
+    "autor": "Gobierno de la Ciudad Autónoma de Buenos Aires",
+    "licencia": "CC BY 2.5 ar",
+    "alt": "Vista aérea de las obras en el Autódromo Gálvez, con el trazado de tierra y máquinas trabajando",
+    "epigrafe": "Las obras en el Autódromo Oscar y Juan Gálvez, en enero de 2026."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "MotoGP · Buenos Aires",
+    "color": "#c4392b",
+    "icono": "motor",
+    "titular": [
+      "Tres capas",
+      "de asfalto"
+    ],
+    "dato": "Espesor de cada una, en centímetros",
+    "columnas": [
+      {
+        "valor": 8,
+        "rotulo": "8 cm",
+        "nombre": "Lista",
+        "color": "#c4392b"
+      },
+      {
+        "valor": 5,
+        "rotulo": "5 cm",
+        "nombre": "Enero",
+        "color": "#6b7f90"
+      },
+      {
+        "valor": 4,
+        "rotulo": "4 cm",
+        "nombre": "Febrero",
+        "color": "#6b7f90"
+      }
+    ],
+    "alt": "Ilustración 3D: tres columnas con el espesor de las capas de asfalto del Gálvez: 8, 5 y 4 centímetros"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El Gran Premio de la Ciudad de Buenos Aires tiene fecha, del 9 al 11 de abril de 2027, y ahora también tiene pista. El Autódromo Oscar y Juan Gálvez completó la primera etapa del asfaltado: 20 mil toneladas de material y una capa de ocho centímetros."
+    },
+    {
+      "tipo": "p",
+      "texto": "Quedan dos. La segunda, de cinco centímetros, va en enero. La última, de cuatro, en febrero, el mes en que tiene que terminar la obra."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "El nuevo Gálvez",
+      "items": [
+        {
+          "valor": "4,3 km",
+          "texto": "de trazado"
+        },
+        {
+          "valor": "14",
+          "texto": "curvas"
+        },
+        {
+          "valor": "32",
+          "texto": "boxes"
+        },
+        {
+          "valor": "29",
+          "texto": "tribunas"
+        }
+      ],
+      "datos": "Campeones y Speedweek"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Una vuelta después de 28 años"
+    },
+    {
+      "tipo": "p",
+      "texto": "La categoría no corre en la ciudad desde hace 28 años. Las últimas visitas al país fueron en Termas de Río Hondo. El sitio Speedweek calcula el costo de la obra en 100 millones de dólares."
+    },
+    {
+      "tipo": "p",
+      "texto": "Buenos Aires es la cuarta carrera del año y llega una semana después de Brasil. Dos semanas más tarde, las motos están en Austin."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "El comienzo de la temporada 2027",
+      "hitos": [
+        {
+          "fecha": "5 al 7 de marzo",
+          "titulo": "Tailandia"
+        },
+        {
+          "fecha": "12 al 14 de marzo",
+          "titulo": "Qatar"
+        },
+        {
+          "fecha": "2 al 4 de abril",
+          "titulo": "Brasil"
+        },
+        {
+          "fecha": "9 al 11 de abril",
+          "titulo": "Buenos Aires",
+          "destacado": true
+        },
+        {
+          "fecha": "23 al 25 de abril",
+          "titulo": "Austin, Estados Unidos"
+        }
+      ],
+      "datos": "Campeones y Speedweek"
+    },
+    {
+      "tipo": "p",
+      "texto": "El campeonato termina el 28 de noviembre en Valencia. Además de la vuelta de Buenos Aires hay un debut: Adelaida, en Australia, recibe al MotoGP por primera vez."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "MotoGP en Latente",
+      "url": "/#/sport/motogp"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Campeones",
+      "titulo": "Se completó la primera etapa de asfaltado en el circuito internacional del Gálvez",
+      "url": "https://campeones.com.ar/se-completo-la-primera-etapa-de-asfaltado-en-el-circuito-internacional-del-galvez/"
+    },
+    {
+      "medio": "Speedweek",
+      "titulo": "Argentina GP in Buenos Aires: inspection by rising star Perrone",
+      "url": "https://www.speedweek.com/en/a/motogp/argentina-gp-in-buenos-aires-inspection-by-rising-star-perrone"
+    },
+    {
+      "medio": "Speedweek",
+      "titulo": "MotoGP calendar 2027",
+      "url": "https://www.speedweek.com/en/o/moto-gp/motogp/calendar"
+    }
+  ]
+}

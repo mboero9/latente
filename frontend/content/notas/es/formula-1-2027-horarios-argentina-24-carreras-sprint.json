@@ -1,0 +1,229 @@
+{
+  "idioma": "es",
+  "slug": "formula-1-2027-horarios-argentina-24-carreras-sprint",
+  "deporte": "f1",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Fórmula 1 2027",
+  "titulo": "Fórmula 1 2027: a qué hora se corre cada una de las 24 carreras en Argentina",
+  "bajada": "La temporada empieza el 14 de marzo en Bahréin y tiene diez fines de semana con sprint. Vuelven Portugal y Turquía.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T15:57:00-03:00",
+  "foto": {
+    "commons": "Gasly Italian Grand Prix 2026.jpg",
+    "ancho": 5568,
+    "alto": 3712,
+    "autor": "Gzzz",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Un Alpine rosa y azul rodeado de mecánicos en la parrilla de largada de Monza",
+    "epigrafe": "Un Alpine en la parrilla del Gran Premio de Italia, el 6 de septiembre de 2026."
+  },
+  "portada": {
+    "escena": "pista",
+    "kicker": "Fórmula 1 2027",
+    "color": "#c8323c",
+    "icono": "calendario",
+    "titular": [
+      "24 carreras,",
+      "hora argentina"
+    ],
+    "dato": "Arranca el 14 de marzo a las 12:00, en Bahréin",
+    "auto": {
+      "colores": [
+        "#c9d1d8",
+        "#1b2a3a",
+        "#c8323c"
+      ],
+      "numero": "27"
+    },
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: un monoplaza genérico blanco con el número 27 en una recta, con tribunas celestes y blancas"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La Fórmula 1 publicó los horarios de 2027 y ya se puede armar el año. Son 24 carreras, desde el domingo 14 de marzo en Bahréin hasta el 12 de diciembre en Abu Dhabi, con Franco Colapinto y Pierre Gasly otra vez como dupla de Alpine."
+    },
+    {
+      "tipo": "p",
+      "texto": "En Argentina la mayoría se ve a la mañana. Para cuatro hay que madrugar o trasnochar: Australia, Japón, China y Las Vegas."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Horario de cada carrera",
+      "bajada": "Hora de Argentina. Con asterisco, los fines de semana con sprint",
+      "columnas": [
+        "Gran Premio",
+        "Día",
+        "Hora"
+      ],
+      "filas": [
+        [
+          "Bahréin *",
+          "14/3",
+          "12:00"
+        ],
+        [
+          "Arabia Saudita",
+          "21/3",
+          "15:00"
+        ],
+        [
+          "Australia *",
+          "4/4",
+          "02:00"
+        ],
+        [
+          "Japón *",
+          "11/4",
+          "03:00"
+        ],
+        [
+          "China",
+          "18/4",
+          "04:00"
+        ],
+        [
+          "Miami",
+          "2/5",
+          "17:00"
+        ],
+        [
+          "Canadá *",
+          "23/5",
+          "16:00"
+        ],
+        [
+          "Mónaco *",
+          "6/6",
+          "10:00"
+        ],
+        [
+          "Portugal",
+          "20/6",
+          "11:00"
+        ],
+        [
+          "Gran Bretaña *",
+          "4/7",
+          "11:00"
+        ],
+        [
+          "Austria",
+          "11/7",
+          "10:00"
+        ],
+        [
+          "Bélgica",
+          "25/7",
+          "10:00"
+        ],
+        [
+          "Hungría",
+          "1/8",
+          "10:00"
+        ],
+        [
+          "Italia *",
+          "5/9",
+          "10:00"
+        ],
+        [
+          "España (Madrid)",
+          "12/9",
+          "10:00"
+        ],
+        [
+          "Azerbaiyán",
+          "26/9",
+          "08:00"
+        ],
+        [
+          "Turquía",
+          "3/10",
+          "09:00"
+        ],
+        [
+          "Singapur",
+          "10/10",
+          "09:00"
+        ],
+        [
+          "Estados Unidos",
+          "24/10",
+          "17:00"
+        ],
+        [
+          "México",
+          "31/10",
+          "17:00"
+        ],
+        [
+          "San Pablo *",
+          "7/11",
+          "14:00"
+        ],
+        [
+          "Las Vegas",
+          "21/11",
+          "01:00"
+        ],
+        [
+          "Qatar *",
+          "5/12",
+          "13:00"
+        ],
+        [
+          "Abu Dhabi *",
+          "12/12",
+          "10:00"
+        ]
+      ],
+      "datos": "MDZ y Fórmula 1"
+    },
+    {
+      "tipo": "p",
+      "texto": "Un detalle para no perdérsela: Las Vegas se corre el sábado 20 de noviembre a la noche, y en Argentina ya es la madrugada del domingo."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Diez sprints y dos regresos"
+    },
+    {
+      "tipo": "p",
+      "texto": "Los fines de semana con carrera corta pasan a ser diez. En esos casos hay puntos en juego desde el sábado, así que conviene mirar dos días en lugar de uno."
+    },
+    {
+      "tipo": "p",
+      "texto": "El calendario también recupera dos circuitos: Portugal vuelve en junio y Turquía, en octubre. El parate más largo es el de agosto, entre Hungría e Italia, con cinco semanas entre una carrera y la otra."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Fórmula 1 en Latente",
+      "url": "/#/sport/f1"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "MDZ",
+      "titulo": "La Fórmula 1 dio a conocer los horarios de las 24 carreras de la temporada 2027",
+      "url": "https://www.mdzol.com/deportes/2026/12/9/atento-colapinto-la-formula-1-dio-a-conocer-los-horarios-de-las-24-carreras-de-la-temporada-2027-2001004.html"
+    },
+    {
+      "medio": "Fórmula 1",
+      "titulo": "2027 FIA Formula One World Championship race calendar",
+      "url": "https://www.formula1.com/en/racing/2027"
+    },
+    {
+      "medio": "442",
+      "titulo": "Fórmula 1: se confirmó el calendario 2027 con 24 carreras y 10 sprints",
+      "url": "https://442.perfil.com/noticias/automovilismo/formula-1-se-confirmo-el-calendario-2027-con-24-carreras-y-10-sprints.phtml"
+    }
+  ]
+}

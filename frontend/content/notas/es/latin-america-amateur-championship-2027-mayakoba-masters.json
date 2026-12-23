@@ -1,0 +1,126 @@
+{
+  "idioma": "es",
+  "slug": "latin-america-amateur-championship-2027-mayakoba-masters",
+  "deporte": "golf",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Latin America Amateur Championship",
+  "titulo": "El torneo que abre la puerta del Masters: el amateur latinoamericano, en enero en Mayakoba",
+  "bajada": "Son 108 jugadores y un premio enorme: el campeón entra a tres majors. El título lo tiene el argentino Mateo Pulcini.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T15:49:00-03:00",
+  "foto": {
+    "commons": "El Camaleon Mayakoba Golf Course.jpg",
+    "ancho": 4608,
+    "alto": 3456,
+    "autor": "LubomirSub",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Campo de golf El Camaleón, con el césped verde, bunkers de arena y vegetación tropical",
+    "epigrafe": "El Camaleón, en Mayakoba, visto desde la casa club en julio de 2017."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "Golf amateur",
+    "color": "#2f7d4f",
+    "icono": "golf",
+    "titular": [
+      "Un título,",
+      "tres majors"
+    ],
+    "dato": "Del 14 al 17 de enero, en Mayakoba",
+    "trofeo": true,
+    "alt": "Ilustración 3D: un trofeo dorado genérico sobre un fondo verde de estudio"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Hay un torneo de golf donde nadie cobra y todos quieren ganar. El Latin America Amateur Championship se juega del 14 al 17 de enero en El Camaleón, el campo de Mayakoba, en México, y le da a su campeón un lugar en tres de los cuatro majors."
+    },
+    {
+      "tipo": "p",
+      "texto": "Son el Masters, el U.S. Open y The Open. Para un amateur de la región no hay un atajo mejor."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "El torneo",
+      "items": [
+        {
+          "valor": "108",
+          "texto": "jugadores"
+        },
+        {
+          "valor": "4",
+          "texto": "rondas, del 14 al 17 de enero"
+        },
+        {
+          "valor": "3",
+          "texto": "majors para el campeón"
+        }
+      ],
+      "datos": "The R&A y USGA"
+    },
+    {
+      "tipo": "h2",
+      "texto": "El título es argentino"
+    },
+    {
+      "tipo": "p",
+      "texto": "El último en ganarlo fue Mateo Pulcini. En enero de 2026, en Lima, terminó igualado con el venezolano Virgilio Paz y lo venció en el segundo hoyo del desempate."
+    },
+    {
+      "tipo": "p",
+      "texto": "Es el tercer argentino campeón. Antes lo consiguieron Abel Gallegos y Mateo Fernández de Oliveira. Pulcini cerró el año con otro premio: el 21 de diciembre recibió el Olimpia de Plata de golf."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "Los campeones argentinos",
+      "hitos": [
+        {
+          "fecha": "2020",
+          "titulo": "Abel Gallegos"
+        },
+        {
+          "fecha": "2023",
+          "titulo": "Mateo Fernández de Oliveira"
+        },
+        {
+          "fecha": "2026",
+          "titulo": "Mateo Pulcini",
+          "texto": "En el segundo hoyo de desempate",
+          "destacado": true
+        }
+      ],
+      "datos": "The R&A"
+    },
+    {
+      "tipo": "p",
+      "texto": "México juega en casa y se nota en la lista: va a tener doce representantes."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Golf en Latente",
+      "url": "/#/sport/golf"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "The R&A",
+      "titulo": "Mateo Pulcini clinches dramatic victory at 2026 Latin America Amateur Championship",
+      "url": "https://www.randa.org/articles/mateo-pulcini-clinches-dramatic-victory-at-2026-latin-america-amateur-championship"
+    },
+    {
+      "medio": "USGA",
+      "titulo": "Mayakoba's El Camaleón course to host 2027 LAAC",
+      "url": "https://www.usga.org/content/usga/home-page/articles/2026/01/mayakoba-s-el-camaleon-course-to-host-2027-laac.html"
+    },
+    {
+      "medio": "La Crónica de Hoy",
+      "titulo": "Serán 12 mexicanos los que participarán en el LAAC 2027 en Mayakoba",
+      "url": "https://www.cronica.com.mx/deportes/2026/12/16/seran-12-mexicanos-los-que-participaran-en-el-laac-2027-en-mayakoba/"
+    }
+  ]
+}
