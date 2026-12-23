@@ -10,6 +10,15 @@
   "bajada": "El argentino corrió por primera vez una temporada completa en la Fórmula 1 y aportó casi cuatro de cada diez puntos de Alpine.",
   "autor": "Martín Boero",
   "publicado": "2026-12-23T12:00:00-03:00",
+  "foto": {
+    "commons": "FIA F1 Austria 2026 Alpine.jpg",
+    "ancho": 8191,
+    "alto": 5463,
+    "autor": "Lukas Raich",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Dos autos del equipo Alpine, rosas y azules, salen de una curva uno detrás del otro",
+    "epigrafe": "Los dos Alpine en el circuito de Austria, el 26 de junio de 2026."
+  },
   "portada": {
     "escena": "pista",
     "kicker": "Fórmula 1 · 2026",

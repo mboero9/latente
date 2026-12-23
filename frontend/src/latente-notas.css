@@ -1,6 +1,8 @@
 /* Notas propias dentro de la zona de noticias. El resto de los estilos viene de latente-news.css. */
 .latente-notas-region{display:block;margin:0 0 4px;color:var(--muted);font-size:.68rem;font-weight:650;line-height:1.4}
-.latente-notas .latente-nota>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.latente-notas .latente-nota-imagen{position:relative;display:block;overflow:hidden}
+.latente-notas .latente-nota-imagen img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.latente-notas .latente-nota-imagen small{position:absolute;right:0;bottom:0;left:0;padding:16px 10px 5px;background:linear-gradient(#001a3200,#001a32c7);color:#fff;font-size:.62rem;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
 .latente-notas .latente-news-copy>.latente-nota-firma{color:var(--muted);font-weight:650}
 .latente-notas .latente-news-copy small{color:var(--green);font-weight:750}
 .latente-notas .latente-news-no-data button{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--green);font-weight:750}

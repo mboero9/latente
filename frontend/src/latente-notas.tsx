@@ -6,7 +6,7 @@ import "./latente-notas.css";
 
 // Notas propias de Latente. El contenido vive en content/notas y se publica como páginas
 // estáticas; esta zona lee el resumen JSON del idioma elegido en el sitio.
-type Nota = { titulo: string; bajada: string; deporte: string; nombre_deporte: string; url: string; imagen: string; alt: string; publicado: string; autor: string };
+type Nota = { titulo: string; bajada: string; deporte: string; nombre_deporte: string; url: string; imagen: string; alt: string; foto?: { src: string; srcset: string; alt: string; credito: string }; publicado: string; autor: string };
 
 const NEWS_PATH: Record<Language, string> = { es: "/noticias/", en: "/en/news/", pt: "/pt/noticias/" };
 const TEXTS: Record<Language, { title: string; region: string; latest: string; all: string; edition: string; by: string; more: string; less: string; bySport: string; every: string; loading: string; error: string; retry: string; locale: string }> = {
@@ -29,6 +29,17 @@ function useSiteLanguage(): Language {
     return () => observer.disconnect();
   }, []);
   return language;
+}
+
+/** Foto real con su crédito; si no carga, la ilustración propia de la nota. */
+function NotaImagen({ note }: { note: Nota }) {
+  const [failed, setFailed] = useState(false);
+  const photo = failed ? undefined : note.foto;
+  return <span class="latente-nota-imagen">
+    {photo ? <img key="foto" src={photo.src} srcset={photo.srcset || undefined} sizes="(max-width:600px) 100vw, 380px" width="960" height="540" loading="lazy" decoding="async" alt={photo.alt} onError={() => setFailed(true)} />
+      : <img key="ilustracion" src={note.imagen} width="1280" height="720" loading="lazy" decoding="async" alt={note.alt} />}
+    {photo && <small>{photo.credito}</small>}
+  </span>;
 }
 
 export function LatenteNotas({ sport, fallback }: { sport?: string; fallback?: ComponentChildren }) {
@@ -73,7 +84,7 @@ export function LatenteNotas({ sport, fallback }: { sport?: string; fallback?: C
     {latest && <small class="latente-news-edition" data-no-translate>{t.edition}: {date(latest.publicado)} · {t.by} {latest.autor}</small>}
     {items.length ? <div class="latente-news-grid" data-no-translate>{(more ? items.slice(0, 9) : items.slice(0, 3)).map(note =>
       <a key={note.url} class="latente-news-card latente-nota" href={note.url}>
-        <img src={note.imagen} width="1280" height="720" loading="lazy" decoding="async" alt={note.alt} />
+        <NotaImagen note={note} />
         <div class="latente-news-copy">
           <small>{note.nombre_deporte} · {date(note.publicado)}</small>
           <h3>{note.titulo}</h3>

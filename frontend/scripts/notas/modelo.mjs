@@ -1,5 +1,6 @@
 // Modelo de las notas propias de Latente: idiomas, deportes, lectura y validación.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -18,7 +19,7 @@ export const IDIOMAS = {
       noticias: "Noticias", bajada: "Notas propias sobre el deporte argentino, español y sudamericano.", region: "Argentina, España y Sudamérica",
       descripcion: "Notas propias de Latente sobre el deporte argentino, español y sudamericano: fútbol, Fórmula 1, rugby, básquet, tenis y más, con gráficos y fuentes.",
       todas: "Todas", filtrar: "Filtrar por deporte", por: "Por", fuentes: "Fuentes", fuentesTexto: "Escribimos esta nota con información publicada por estos medios:",
-      mas: "Más notas", volver: "Todas las notas", seguir: "Seguilo en Latente", portada: "Ilustración: Latente", grafico: "Gráfico: Latente", datos: "Datos",
+      mas: "Más notas", volver: "Todas las notas", seguir: "Seguilo en Latente", portada: "Ilustración: Latente", foto: "Foto", dominio: "dominio público", permiso: "publicada con permiso", grafico: "Gráfico: Latente", datos: "Datos",
       anteriores: "Notas anteriores", siguientes: "Notas más nuevas", hoja: "Página", vacio: "Todavía no hay notas de este deporte.", hora: "hora argentina",
       partidos: "Partidos", ligas: "Ligas", ver: "Dónde ver", historico: "Histórico", saltar: "Saltar al contenido", tema: "Cambiar entre modo claro y oscuro", idioma: "Idioma", copiar: "Copiar enlace", copiado: "Enlace copiado", whatsapp: "Compartir por WhatsApp",
       sobre: "Sobre Latente", metodologia: "Fuentes y metodología", privacidad: "Privacidad", pie: "Sitio deportivo independiente.", inicio: "Partidos y resultados",
@@ -32,7 +33,7 @@ export const IDIOMAS = {
       noticias: "News", bajada: "Original stories on sport in the United States, Canada and the United Kingdom.", region: "United States, Canada and United Kingdom",
       descripcion: "Original Latente stories on US, Canadian and British sport: NFL, NBA, NHL, football, rugby and more, with charts and sources.",
       todas: "All", filtrar: "Filter by sport", por: "By", fuentes: "Sources", fuentesTexto: "This story was written from reporting published by:",
-      mas: "More stories", volver: "All stories", seguir: "Follow it on Latente", portada: "Illustration: Latente", grafico: "Chart: Latente", datos: "Data",
+      mas: "More stories", volver: "All stories", seguir: "Follow it on Latente", portada: "Illustration: Latente", foto: "Photo", dominio: "public domain", permiso: "used with permission", grafico: "Chart: Latente", datos: "Data",
       anteriores: "Older stories", siguientes: "Newer stories", hoja: "Page", vacio: "No stories on this sport yet.", hora: "ET",
       partidos: "Matches", ligas: "Leagues", ver: "Where to watch", historico: "History", saltar: "Skip to content", tema: "Switch between light and dark mode", idioma: "Language", copiar: "Copy link", copiado: "Link copied", whatsapp: "Share on WhatsApp",
       sobre: "About Latente", metodologia: "Sources and methodology", privacidad: "Privacy", pie: "Independent sports website.", inicio: "Matches and results",
@@ -46,7 +47,7 @@ export const IDIOMAS = {
       noticias: "Notícias", bajada: "Textos próprios sobre o esporte do Brasil e de Portugal.", region: "Brasil e Portugal",
       descripcion: "Textos próprios do Latente sobre o esporte do Brasil e de Portugal: futebol, tênis, Fórmula 1, vôlei e mais, com gráficos e fontes.",
       todas: "Todas", filtrar: "Filtrar por esporte", por: "Por", fuentes: "Fontes", fuentesTexto: "Escrevemos este texto com informações publicadas por estes veículos:",
-      mas: "Mais notícias", volver: "Todas as notícias", seguir: "Acompanhe no Latente", portada: "Ilustração: Latente", grafico: "Gráfico: Latente", datos: "Dados",
+      mas: "Mais notícias", volver: "Todas as notícias", seguir: "Acompanhe no Latente", portada: "Ilustração: Latente", foto: "Foto", dominio: "domínio público", permiso: "publicada com permissão", grafico: "Gráfico: Latente", datos: "Dados",
       anteriores: "Notícias anteriores", siguientes: "Notícias mais novas", hoja: "Página", vacio: "Ainda não há notícias deste esporte.", hora: "horário de Brasília",
       partidos: "Jogos", ligas: "Ligas", ver: "Onde assistir", historico: "Histórico", saltar: "Ir para o conteúdo", tema: "Alternar entre modo claro e escuro", idioma: "Idioma", copiar: "Copiar link", copiado: "Link copiado", whatsapp: "Compartilhar no WhatsApp",
       sobre: "Sobre o Latente", metodologia: "Fontes e metodologia", privacidad: "Privacidade", pie: "Site esportivo independente.", inicio: "Jogos e resultados",
@@ -70,6 +71,30 @@ export const nombreDeporte = (d, l) => DEPORTES[d][POSICION[l]];
 export const rutaDeporte = (d, l) => nombreDeporte(d, l).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
 export const urlNota = (n) => IDIOMAS[n.idioma].base + n.slug + "/";
 export const imagenNota = (n) => `/images/notas/${n.idioma}/${n.slug}.jpg`;
+
+// Fotos reales. Las de Wikimedia Commons se muestran desde su servidor, sin copiarlas ni editarlas; las
+// que aporta Martín se guardan en public/images/notas/fotos. Sin autor y licencia, la nota no se publica.
+const CC = /^CC (BY|BY-SA) (\d\.\d)(?: ([a-z]{2,3}))?$/;
+export const licenciaLibre = (l) => CC.test(l || "") || l === "CC0" || l === "Public domain";
+export const urlLicencia = (l) => {
+  if (l === "CC0") return "https://creativecommons.org/publicdomain/zero/1.0/";
+  const m = CC.exec(l || "");
+  return m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3] ? m[3] + "/" : ""}` : "";
+};
+const enUrl = (s) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+/** Datos para mostrar la foto de una nota, o null si lleva solo la ilustración. */
+export function fotoNota(n) {
+  const f = n.foto;
+  if (!f) return null;
+  const t = IDIOMAS[n.idioma].t;
+  const licencia = f.licencia === "Public domain" ? t.dominio : f.licencia === "permiso" ? t.permiso : f.licencia;
+  const comun = { alt: f.alt, epigrafe: f.epigrafe, autor: f.autor, licencia, urlLicencia: urlLicencia(f.licencia), credito: `${t.foto}: ${f.autor} / ${licencia}` };
+  if (f.archivo) return { ...comun, src: `/images/notas/fotos/${f.archivo}`, srcset: "", ancho: f.ancho, alto: f.alto, pagina: f.enlace || "", sitio: "" };
+  const nombre = f.commons.replace(/ /g, "_"), h = createHash("md5").update(nombre).digest("hex");
+  const mini = (w) => `https://thumb.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h.slice(0, 2)}/${enUrl(nombre)}/${w}px-${enUrl(nombre)}`;
+  const anchos = [500, 960, 1280].filter((w) => w < f.ancho), mayor = anchos.at(-1);
+  return { ...comun, src: mini(960), srcset: anchos.map((w) => `${mini(w)} ${w}w`).join(", "), ancho: mayor, alto: Math.round((mayor * f.alto) / f.ancho), pagina: `https://commons.wikimedia.org/wiki/File:${enUrl(nombre)}`, sitio: "Wikimedia Commons" };
+}
 
 export const GRAFICAS = {
   marcador: (g) => g.equipos?.length === 2 && g.equipos.every((e) => e.nombre && e.puntos != null && e.color),
@@ -111,6 +136,22 @@ export function validar(n, { archivo = "", imagenes = true, ahora = Date.now() }
   } catch { e.push("fuentes: hay una url inválida"); }
   const p = n.portada || {};
   pedir(p.escena && p.kicker && p.alt?.length >= 20 && Array.isArray(p.titular) && p.titular.length >= 1 && p.titular.length <= 3 && p.titular.every((l) => l.length <= 24), "portada: escena, kicker, alt y titular de una a tres líneas de hasta 24 caracteres");
+  if (n.foto) {
+    const q = n.foto;
+    pedir(!!q.commons !== !!q.archivo, "foto: lleva commons (nombre del archivo en Wikimedia Commons) o archivo (foto propia), no los dos");
+    pedir(q.autor?.length >= 2 && !/[<>]/.test(q.autor), "foto: falta el autor");
+    pedir(q.alt?.length >= 20 && q.epigrafe?.length >= 20 && q.epigrafe.length <= 200, "foto: alt y epigrafe, de 20 caracteres o más");
+    pedir(q.ancho >= 1000 && q.alto > 0 && q.ancho / q.alto >= 1.2 && q.ancho / q.alto <= 3.2, "foto: tiene que ser apaisada, de 1000 píxeles de ancho o más, con ancho y alto del original");
+    if (q.commons) {
+      pedir(/\.jpe?g$/i.test(q.commons) && q.commons.length <= 200 && !/^File:|[/?#]/.test(q.commons), "foto: commons es el nombre del archivo .jpg, sin «File:»");
+      pedir(licenciaLibre(q.licencia), "foto: licencia CC0, Public domain, CC BY o CC BY-SA con su versión, como figura en Commons");
+    } else if (q.archivo) {
+      pedir(/^[a-z0-9-]+\.jpg$/.test(q.archivo), "foto: archivo en minúsculas, sin tildes ni espacios y terminado en .jpg");
+      pedir(q.licencia === "permiso" ? q.permiso?.length >= 10 : licenciaLibre(q.licencia) && /^https:/.test(q.enlace || ""), "foto: licencia libre con el enlace al original, o licencia \"permiso\" con quién lo dio y cuándo en permiso");
+      const ruta = join(IMAGENES, "fotos", q.archivo);
+      if (imagenes) pedir(existsSync(ruta) && String(medidasJpeg(readFileSync(ruta))) === String([q.ancho, q.alto]), `foto: falta public/images/notas/fotos/${q.archivo} o sus medidas no coinciden`);
+    }
+  }
   for (const x of n.enlaces || []) pedir(x.texto && /^\/(?!\/)/.test(x.url || ""), "enlaces: solo direcciones internas de latente.ar que empiecen con /");
   if (imagenes) {
     const ruta = join(IMAGENES, n.idioma, n.slug + ".jpg");

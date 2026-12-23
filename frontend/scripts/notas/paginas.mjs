@@ -1,7 +1,13 @@
-import { AUTOR, DEPORTES, IDIOMAS, ORIGEN, POR_PAGINA, imagenNota, nombreDeporte, rutaDeporte, urlNota } from "./modelo.mjs";
+import { AUTOR, DEPORTES, IDIOMAS, ORIGEN, POR_PAGINA, RAIZ, fotoNota, imagenNota, nombreDeporte, rutaDeporte, urlNota } from "./modelo.mjs";
 import { ICONOS } from "./iconos.mjs";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { esc, grafica } from "./graficas.mjs";
 
+// La versión cambia con el contenido, para que nadie vea páginas nuevas con estilos viejos guardados.
+const conVersion = (a) => `/${a}?v=${createHash("md5").update(readFileSync(join(RAIZ, "public", a))).digest("hex").slice(0, 8)}`;
+const ESTILOS = conVersion("noticias.css"), CODIGO = conVersion("noticias.js");
 export const icono = (n) => `<svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[n]}</svg>`;
 const texto = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
 const json = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
@@ -38,7 +44,7 @@ ${alternativas ? Object.entries(alternativas).map(([l, r]) => `<link rel="altern
 ${imagen ? '<meta property="og:image:width" content="1280"/>\n<meta property="og:image:height" content="720"/>\n' : ""}<meta name="twitter:card" content="${imagen ? "summary_large_image" : "summary"}"/>
 ${extra}<script type="application/ld+json">${json(datos)}</script>
 <script src="/theme.js"></script>
-<link rel="stylesheet" href="/noticias.css"/>
+<link rel="stylesheet" href="${ESTILOS}"/>
 <script src="/consent.js"></script>
 <link rel="stylesheet" href="/consent.css"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WGKG57N8FD"></script>
@@ -46,7 +52,7 @@ ${extra}<script type="application/ld+json">${json(datos)}</script>
 <meta name="google-adsense-account" content="ca-pub-9760821039036895"/>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9760821039036895" crossorigin="anonymous"></script>
 <script src="/share-tools.js" defer></script>
-<script src="/noticias.js" defer></script>
+<script src="${CODIGO}" defer></script>
 </head>
 <body class="${clase}">
 <a class="saltar" href="#contenido">${esc(t.saltar)}</a>
@@ -63,20 +69,28 @@ ${cuerpo}
 `;
 }
 
+// Si Wikimedia no responde, noticias.js muestra la ilustración propia que va en data-respaldo.
+const imagen = (n, foto, { medidas, carga }) => foto
+  ? `<img src="${esc(foto.src)}"${foto.srcset ? ` srcset="${esc(foto.srcset)}" sizes="${medidas}"` : ""} width="${foto.ancho}" height="${foto.alto}" alt="${esc(foto.alt)}" data-respaldo="${imagenNota(n)}" data-alt="${esc(n.portada.alt)}"${carga}/>`
+  : `<img src="${imagenNota(n)}" width="1280" height="720" alt="${esc(n.portada.alt)}"${carga}/>`;
+const enlace = (url, t) => (url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>` : esc(t));
+
 function tarjeta(n, { principal = false, nivel = 2 } = {}) {
-  return `<article class="tarjeta${principal ? " principal" : ""}"><a href="${urlNota(n)}"><img src="${imagenNota(n)}" width="1280" height="720" alt="${esc(n.portada.alt)}"${principal ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"/><div><p class="rubro">${icono(DEPORTES[n.deporte][0])}${esc(nombreDeporte(n.deporte, n.idioma))}<span>${esc(paises(n))}</span></p><h${nivel}>${esc(n.titulo)}</h${nivel}><p class="resumen">${esc(n.bajada)}</p><p class="firma">${esc(IDIOMAS[n.idioma].t.por)} ${esc(AUTOR)} · <time datetime="${n.publicado}">${esc(fecha(n, false))}</time></p></div></a></article>`;
+  const foto = fotoNota(n);
+  return `<article class="tarjeta${principal ? " principal" : ""}"><a href="${urlNota(n)}"><span class="imagen">${imagen(n, foto, { medidas: principal ? "(max-width:760px) 100vw, 720px" : "(max-width:600px) 100vw, (max-width:920px) 50vw, 380px", carga: `${principal ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"` })}${foto ? `<small class="credito">${esc(foto.credito)}</small>` : ""}</span><div><p class="rubro">${icono(DEPORTES[n.deporte][0])}${esc(nombreDeporte(n.deporte, n.idioma))}<span>${esc(paises(n))}</span></p><h${nivel}>${esc(n.titulo)}</h${nivel}><p class="resumen">${esc(n.bajada)}</p><p class="firma">${esc(IDIOMAS[n.idioma].t.por)} ${esc(AUTOR)} · <time datetime="${n.publicado}">${esc(fecha(n, false))}</time></p></div></a></article>`;
 }
 
 export function paginaNota(n, notas) {
   const c = IDIOMAS[n.idioma], t = c.t, ruta = urlNota(n), url = ORIGEN + ruta, dep = nombreDeporte(n.deporte, n.idioma), rDep = c.base + rutaDeporte(n.deporte, n.idioma) + "/";
+  const foto = fotoNota(n);
   const otras = notas.filter((x) => x.idioma === n.idioma && x.slug !== n.slug);
   const mas = [...otras.filter((x) => x.deporte === n.deporte).slice(0, 2), ...otras].filter((x, i, a) => a.indexOf(x) === i).slice(0, 3);
-  const datos = [{ "@context": "https://schema.org", "@type": "NewsArticle", headline: n.titulo, description: n.bajada, inLanguage: c.html, datePublished: n.publicado, dateModified: n.actualizado || n.publicado, articleSection: dep, mainEntityOfPage: url, url, image: [ORIGEN + imagenNota(n)], author: { "@type": "Person", name: AUTOR }, publisher: { "@type": "Organization", name: "Latente", url: ORIGEN + "/", logo: { "@type": "ImageObject", url: ORIGEN + "/latente-logo-3d.png" } }, citation: n.fuentes.map((f) => f.url), isAccessibleForFree: true },
+  const datos = [{ "@context": "https://schema.org", "@type": "NewsArticle", headline: n.titulo, description: n.bajada, inLanguage: c.html, datePublished: n.publicado, dateModified: n.actualizado || n.publicado, articleSection: dep, mainEntityOfPage: url, url, image: [...(foto ? [{ "@type": "ImageObject", url: foto.src.startsWith("/") ? ORIGEN + foto.src : foto.src, caption: foto.epigrafe, creditText: foto.credito, creator: { "@type": "Person", name: foto.autor }, ...(foto.urlLicencia && { license: foto.urlLicencia }), ...(foto.pagina && { acquireLicensePage: foto.pagina }) }] : []), ORIGEN + imagenNota(n)], author: { "@type": "Person", name: AUTOR }, publisher: { "@type": "Organization", name: "Latente", url: ORIGEN + "/", logo: { "@type": "ImageObject", url: ORIGEN + "/latente-logo-3d.png" } }, citation: n.fuentes.map((f) => f.url), isAccessibleForFree: true },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [[t.noticias, c.base], [dep, rDep], [n.titulo, ruta]].map(([name, r], i) => ({ "@type": "ListItem", position: i + 1, name, item: ORIGEN + r })) }];
   const cuerpo = `<article class="nota">
 <nav class="migas" aria-label="${esc(t.noticias)}"><a href="${c.base}">${esc(t.noticias)}</a><span aria-hidden="true">›</span><a href="${rDep}">${esc(dep)}</a></nav>
 <header><p class="rubro">${icono(DEPORTES[n.deporte][0])}${esc(n.competicion || dep)}<span>${esc(paises(n))}</span></p><h1>${esc(n.titulo)}</h1><p class="bajada">${esc(n.bajada)}</p><p class="firma"><strong>${esc(t.por)} ${esc(AUTOR)}</strong> · <time datetime="${n.publicado}">${esc(fecha(n))}</time></p></header>
-<figure class="portada"><img src="${imagenNota(n)}" width="1280" height="720" alt="${esc(n.portada.alt)}" fetchpriority="high"/><figcaption>${esc(t.portada)}</figcaption></figure>
+<figure class="portada">${imagen(n, foto, { medidas: "(max-width:840px) 100vw, 800px", carga: ' fetchpriority="high"' })}<figcaption>${foto ? `<span class="credito">${esc(foto.epigrafe)} ${esc(t.foto)}: ${enlace(foto.pagina, foto.autor)}${foto.sitio ? ` / ${foto.sitio}` : ""}, ${enlace(foto.urlLicencia, foto.licencia)}.</span><span class="sin-foto">${esc(t.portada)}</span>` : esc(t.portada)}</figcaption></figure>
 <div class="cuerpo">
 ${n.cuerpo.map((b) => (b.tipo === "p" ? `<p>${texto(b.texto)}</p>` : b.tipo === "h2" ? `<h2>${esc(b.texto)}</h2>` : grafica(b, n.idioma))).join("\n")}
 </div>
@@ -107,5 +121,7 @@ ${hojas > 1 ? `<nav class="hojas" aria-label="${esc(t.hoja)}">${i > 1 ? `<a clas
   });
 }
 
+const resumenFoto = (n) => { const f = fotoNota(n); return f ? { foto: { src: f.src, srcset: f.srcset, alt: f.alt, credito: f.credito } } : {}; };
+
 /** Lo que consume la zona de noticias de la aplicación. */
-export const resumen = (idioma, notas) => ({ idioma, notas: notas.filter((n) => n.idioma === idioma).slice(0, 60).map((n) => ({ titulo: n.titulo, bajada: n.bajada, deporte: n.deporte, nombre_deporte: nombreDeporte(n.deporte, idioma), paises: n.paises, url: urlNota(n), imagen: imagenNota(n), alt: n.portada.alt, publicado: n.publicado, autor: AUTOR })) });
+export const resumen = (idioma, notas) => ({ idioma, notas: notas.filter((n) => n.idioma === idioma).slice(0, 60).map((n) => ({ titulo: n.titulo, bajada: n.bajada, deporte: n.deporte, nombre_deporte: nombreDeporte(n.deporte, idioma), paises: n.paises, url: urlNota(n), imagen: imagenNota(n), alt: n.portada.alt, ...resumenFoto(n), publicado: n.publicado, autor: AUTOR })) });

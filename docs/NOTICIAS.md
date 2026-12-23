@@ -13,7 +13,8 @@ La zona de noticias de la portada y el acceso «Noticias» del menú siguen el s
 ## Dónde está cada cosa
 
 - `frontend/content/notas/<es|en|pt>/<slug>.json`: una nota por archivo.
-- `frontend/public/images/notas/<idioma>/<slug>.jpg`: su portada, 1280×720.
+- `frontend/public/images/notas/<idioma>/<slug>.jpg`: su portada ilustrada, 1280×720.
+- `frontend/public/images/notas/fotos/`: fotos propias o con permiso que carga Martín. Las de Wikimedia Commons no se copian: se muestran desde su servidor.
 - `tools/notas/`: dibuja las portadas en 3D (Three.js en Chromium sin ventana).
 - `frontend/scripts/notas/`: reglas (`modelo.mjs`), gráficas (`graficas.mjs`), páginas (`paginas.mjs`) y armado (`construir.mjs`, corre al final de `npm run build`).
 
@@ -24,7 +25,7 @@ La zona de noticias de la portada y el acceso «Noticias» del menú siguen el s
 3. Firma: `Martín Boero`. No se inventan declaraciones, presencia en el lugar ni entrevistas propias.
 4. Los medios usados se citan en `fuentes`, con el enlace a la nota exacta. No se citan páginas que no se leyeron.
 5. Citas textuales: una por medio como máximo y de menos de 15 palabras.
-6. Gráficas y portadas siempre propias. Nada de fotos, imágenes de otros medios, escudos, logos oficiales ni dibujos que se les parezcan. Los equipos se reconocen por su nombre y los colores de la camiseta.
+6. Gráficas y portadas siempre propias. Nada de imágenes de otros medios, escudos, logos oficiales ni dibujos que se les parezcan. Los equipos se reconocen por su nombre y los colores de la camiseta. Las fotos reales siguen las reglas de [Foto](#foto).
 7. Un rumor se presenta como rumor. No se escriben notas sobre la vida privada, la salud o causas judiciales de personas salvo que sea el hecho deportivo del día y esté confirmado oficialmente.
 8. Cada idioma cubre solo sus países. Una nota no se traduce a los otros idiomas.
 9. Tono: claro y concreto, con frases completas. Español rioplatense; inglés estadounidense, o británico si el tema es del Reino Unido; portugués de Brasil.
@@ -56,7 +57,8 @@ Railway despliega solo con el push a `main`. El armado del sitio falla, y no pub
   "bajada": "Entre 50 y 230 caracteres",
   "autor": "Martín Boero",
   "publicado": "2026-12-23T12:06:00-03:00",
-  "portada": { },                         // ver abajo
+  "foto": { },                            // ver abajo; se omite si no hay una buena con licencia
+  "portada": { },                         // ver abajo; siempre va
   "cuerpo": [
     { "tipo": "p", "texto": "Entre 130 y 800 palabras en total. Admite **negrita**." },
     { "tipo": "h2", "texto": "Subtítulo" },
@@ -79,6 +81,40 @@ Railway despliega solo con el push a `main`. El armado del sitio falla, y no pub
 | `cronologia` | Pasos en el tiempo | `hitos: [{fecha, titulo, texto?, destacado?}]` |
 
 Los colores van como `#rrggbb`. La gráfica tiene que sostener lo que dice la nota, con números verificados; nunca se completa con valores estimados.
+
+### Foto
+
+Con `foto`, la nota y sus tarjetas muestran la foto real con autor y licencia. La portada ilustrada se sigue dibujando siempre: es la imagen al compartir el enlace y aparece sola si la foto no carga o si la nota no tiene foto.
+
+```jsonc
+{
+  "commons": "Estadio Alberto J. Armando field view.jpg", // nombre del archivo en Wikimedia Commons, sin «File:»
+  "ancho": 6466, "alto": 4311,             // medidas del original; apaisada y de 1000 píxeles de ancho o más
+  "autor": "Ministerio de Cultura de la Nación", // tal como figura en Commons
+  "licencia": "CC BY-SA 2.0",              // CC0, Public domain, CC BY o CC BY-SA, con su versión exacta
+  "alt": "Qué se ve, en el idioma de la nota",
+  "epigrafe": "Qué es y de cuándo es: «La Bombonera vista desde el campo de juego, en noviembre de 2022.»"
+}
+```
+
+Reglas:
+
+1. Solo fotos de Wikimedia Commons con esas licencias, propias o con permiso escrito. Nunca de Google Imágenes, otros medios, agencias, Instagram ni capturas de TV, aunque se cite la fuente. No sirven las licencias NC ni ND.
+2. En las notas automáticas la foto es del lugar o del objeto: estadio, cancha, circuito, autos, pelota, trofeo. Las que tienen como tema a una persona (jugadores, técnicos, dirigentes, público en primer plano) las elige y las carga Martín.
+3. Tiene que ser del lugar o del equipo del que habla la nota. El epígrafe dice de cuándo es, para que nadie la tome por una foto del hecho.
+4. No se edita ni se le agrega texto. Hay que abrirla y mirarla antes de usarla, y evitar las que tienen un escudo o una publicidad como tema principal.
+5. Si no hay una buena, la nota va sin `foto`. Se puede repetir una ya usada en otra nota del mismo lugar, con el mismo autor y licencia, pero no en dos notas del mismo día.
+
+Cómo buscarla, desde el navegador (la terminal de las sesiones no llega a Wikimedia):
+
+- Buscar: `https://commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&srlimit=30&srprop=&srsort=create_timestamp_desc&format=json&srsearch=intitle:"Old Trafford" filemime:jpeg filew:>1600`
+- Datos: `https://commons.wikimedia.org/w/api.php?action=query&titles=File:NOMBRE.jpg&prop=imageinfo&iiprop=extmetadata|size&iiextmetadatafilter=LicenseShortName|Artist|Attribution|DateTimeOriginal|ImageDescription|Restrictions&format=json`. Si `Attribution` tiene texto, ese es el autor.
+- Mirarla: `https://commons.wikimedia.org/wiki/Special:FilePath/NOMBRE.jpg?width=960`. Esperar unos 12 segundos entre una foto y otra; si responde «Too many requests», esperar un minuto.
+
+Cargar una foto a mano (Martín): editar el JSON de la nota y poner `foto`. Si es de Commons, con los datos de arriba. Si es propia o con permiso, subir el `.jpg` a `frontend/public/images/notas/fotos/` y usar `"archivo": "nombre-de-la-foto.jpg"` en lugar de `commons`, con sus medidas exactas y una de estas dos opciones:
+
+- `"licencia": "permiso"` y `"permiso": "quién lo dio, por qué medio y cuándo"` (queda en el repo, no se publica);
+- una licencia libre y `"enlace"` a la página del original.
 
 ### Portada
 
