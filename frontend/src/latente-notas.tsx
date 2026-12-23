@@ -75,7 +75,7 @@ export function LatenteNotas({ sport, fallback }: { sport?: string; fallback?: C
   const latest = inScope[0], shown = items.slice(0, more ? 24 : VISIBLES);
   return <section class="latente-news latente-notas panel latente-news--vertical" aria-label={t.latest}>
     <header class="latente-news-header latente-notas-cabezal" data-no-translate>
-      <h2><a href={NEWS_PATH[language]}>{["claro", "oscuro"].map(theme => <img key={theme} class={`logo-${theme}`} src={`/images/brand/latente-news-${theme}-1120.webp`} srcset={`/images/brand/latente-news-${theme}-560.webp 560w, /images/brand/latente-news-${theme}-1120.webp 1120w`} sizes="(max-width:600px) 90vw, 400px" width="1120" height="152" alt="Latente News" loading="lazy" />)}</a></h2>
+      <h2><a href={NEWS_PATH[language]}>{["claro", "oscuro"].map(theme => <img key={theme} class={`logo-${theme}`} src={`/images/brand/latente-news-logo-${theme}-1120.webp`} srcset={`/images/brand/latente-news-logo-${theme}-560.webp 560w, /images/brand/latente-news-logo-${theme}-1120.webp 1120w`} sizes="(max-width:600px) 90vw, 400px" width="1120" height="200" alt="Latente News" loading="lazy" />)}</a></h2>
       <div class="latente-news-heading-row"><span class="latente-notas-region">{scope === "all" ? t.region : latest?.nombre_deporte || t.region}{latest && <> · {date(latest.publicado)}</>}</span>
         <a href={NEWS_PATH[language]}>{t.all} <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12 12 4M4 4h8v8"/></svg></span></a></div>
     </header>

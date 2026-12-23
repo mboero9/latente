@@ -1,57 +1,61 @@
-// Logo "latente news." en 3D: letras infladas y brillantes como las del logo de Latente, "news" en cursiva y el punto celeste al final.
+// Logo de Latente News: el logo original de la portada, sin cambios, y al lado "news." más chica, con la misma letra inflada
+// y el mismo borde oscuro, en blanco sombreado y con el punto celeste.
 import * as THREE from "three";
 import { TTFLoader } from "three/addons/loaders/TTFLoader.js";
 import { Font } from "three/addons/loaders/FontLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-const leer = async (f) => new Font(new TTFLoader().parse(await (await fetch(`./node_modules/@fontsource/inter/files/${f}.woff`)).arrayBuffer()));
-const [recta, cursiva] = await Promise.all([leer("inter-latin-900-normal"), leer("inter-latin-900-italic")]);
-const TAM = 1, ALTO_X = 0.76;
-const TEMAS = {
-  claro: { late: ["#1fb4ff", "#0074dc", "#023a72"], nte: ["#16395a", "#052036", "#010b16"], news: ["#1fb4ff", "#0074dc", "#023a72"], punto: ["#5fd6ff", "#1aa4f4", "#03508d"] },
-  oscuro: { late: ["#3cc2ff", "#0a86e8", "#04467f"], nte: ["#e6f3fc", "#b4d0e4", "#3d6484"], news: ["#3cc2ff", "#0a86e8", "#04467f"], punto: ["#8be4ff", "#2fb4ff", "#075e9f"] },
-};
+const fuente = new Font(new TTFLoader().parse(await (await fetch("./node_modules/@fontsource/inter/files/inter-latin-900-normal.woff")).arrayBuffer()));
+const original = new Image(); original.src = "/logo-original.png"; await original.decode();
+// Medidas del original, en sus propios píxeles: recorte útil, línea de base y tramo que ocupa "nte".
+const LOGO = { x: 150, y: 130, w: 1772, h: 450, base: 536, nte: [1308, 1826] };
+const ALTO_X = 0.76, BORDE = "#04182b";
+const BLANCO = ["#ffffff", "#dfeaf3", "#8fa9bf"], CELESTE = ["#25c4ff", "#0d93f7", "#0563b4"];
 
 function pieza(geo, [arriba, abajo, costado], prof) {
   const p = geo.attributes.position, n = geo.attributes.normal, col = new Float32Array(p.count * 3), a = new THREE.Color(arriba), b = new THREE.Color(abajo), c = new THREE.Color(costado), t = new THREE.Color();
   for (let i = 0; i < p.count; i++) {
-    const y = THREE.MathUtils.clamp(p.getY(i) / ALTO_X, 0, 1), frente = THREE.MathUtils.smoothstep(p.getZ(i), prof * .82, prof);
-    t.copy(b).lerp(a, y ** 1.15); if (n.getZ(i) < .5) t.lerp(c, 1 - frente * .75);
+    t.copy(b).lerp(a, THREE.MathUtils.clamp(p.getY(i) / ALTO_X, 0, 1) ** .8);
+    const canto = 1 - Math.abs(n.getZ(i)); if (n.getY(i) < 0) t.lerp(c, Math.min(1, canto * -n.getY(i) * 1.3));
     t.toArray(col, i * 3);
   }
   geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
-  return new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .36, specularIntensity: .4, metalness: 0, clearcoat: .4, clearcoatRoughness: .12 }));
+  return new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .42, specularIntensity: .45, metalness: 0, clearcoat: .35, clearcoatRoughness: .2 }));
 }
 
-window.dibujar = async (tema, ancho, alto, { junto = -.052, prof = .2, giro = [-.17, -.3] } = {}) => {
-  const C = TEMAS[tema], grupo = new THREE.Group(), bisel = { bevelEnabled: true, bevelThickness: .05, bevelSize: .03, bevelOffset: -.012, bevelSegments: 10, curveSegments: 22, depth: prof };
-  let x = 0;
-  const poner = (texto, fuente, color) => { for (const letra of texto) {
-    const formas = fuente.generateShapes(letra, TAM), geo = new THREE.ExtrudeGeometry(formas, bisel); geo.computeBoundingBox();
-    const m = pieza(geo, color, prof + .05); m.position.x = x; grupo.add(m);
-    const g = fuente.data.glyphs[letra], esc = TAM / fuente.data.resolution; x += g.ha * esc + junto;
-  } };
-  poner("late", recta, C.late); poner("nte", recta, C.nte); x += .2;
-  poner("news", cursiva, C.news);
-  const r = .125, punto = new THREE.CylinderGeometry(r, r, prof, 72, 1); punto.rotateX(Math.PI / 2);
-  const forma = new THREE.Shape().absarc(0, 0, r, 0, Math.PI * 2), gp = new THREE.ExtrudeGeometry(forma, { ...bisel, curveSegments: 64 }); gp.translate(0, r, 0);
-  const pm = pieza(gp, C.punto, prof + .05); pm.position.x = x + r + .055; grupo.add(pm);
+// Devuelve "news." vista de frente en un lienzo transparente; `em` es el cuerpo de la letra en píxeles.
+function news(em, { junto = -.075, borde = .036, caida = .04 } = {}) {
+  const grupo = new THREE.Group(), prof = .12;
+  const frente = { bevelEnabled: true, bevelThickness: .075, bevelSize: .044, bevelOffset: -.044, bevelSegments: 14, curveSegments: 28, depth: prof };
+  const fondo = { ...frente, bevelSize: borde, bevelOffset: 0, bevelThickness: .01, depth: .02 }, oscuro = new THREE.MeshBasicMaterial({ color: BORDE });
+  const poner = (formas, x, color) => {
+    const m = pieza(new THREE.ExtrudeGeometry(formas, frente), color, prof); m.position.set(x, 0, .1); grupo.add(m);
+    // El borde oscuro rodea la letra y cae un poco hacia abajo: es la sombra que la despega de los fondos claros.
+    for (let k = 0; k <= 6; k++) { const s = new THREE.Mesh(new THREE.ExtrudeGeometry(formas, fondo), oscuro); s.position.set(x, -caida * k / 6, -.1 - k * .001); grupo.add(s); }
+  };
+  let x = borde;
+  for (const l of "news") { poner(fuente.generateShapes(l, 1), x, BLANCO); x += fuente.data.glyphs[l].ha / fuente.data.resolution + junto; }
+  const r = .158; x += r + .1; const circulo = new THREE.Shape().absarc(0, r, r, 0, Math.PI * 2); poner([circulo], x, CELESTE); x += r + borde;
+  const [arriba, abajo] = [ALTO_X + borde + .02, -borde - caida - .02], ancho = Math.ceil(x * em), alto = Math.ceil((arriba - abajo) * em);
+  const esc = new THREE.Scene(); esc.add(grupo);
+  const ren = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); ren.setPixelRatio(2); ren.setSize(ancho, alto); ren.setClearColor(0, 0);
+  ren.toneMapping = THREE.NoToneMapping; esc.environment = new THREE.PMREMGenerator(ren).fromScene(new RoomEnvironment(), .04).texture; esc.environmentIntensity = .18;
+  esc.add(new THREE.HemisphereLight("#ffffff", "#7f9fba", 2.1)); const luz = new THREE.DirectionalLight("#ffffff", 1.5); luz.position.set(-2, 6, 5); esc.add(luz);
+  const cam = new THREE.OrthographicCamera(0, x, arriba, abajo, -5, 5); ren.render(esc, cam);
+  return { lienzo: ren.domElement, ancho, alto, base: arriba * em };
+}
 
-  const caja = new THREE.Box3().setFromObject(grupo), centro = caja.getCenter(new THREE.Vector3());
-  grupo.children.forEach((m) => m.position.sub(centro));
-  const eje = new THREE.Group(); eje.add(grupo); eje.rotation.set(giro[0], giro[1], 0, "YXZ");
-  const esc = new THREE.Scene(); esc.add(eje);
-  const ren = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); ren.setPixelRatio(1); ren.setSize(ancho, alto); ren.setClearColor(0, 0);
-  ren.toneMapping = THREE.NoToneMapping; ren.outputColorSpace = THREE.SRGBColorSpace;
-  esc.environment = new THREE.PMREMGenerator(ren).fromScene(new RoomEnvironment(), .04).texture; esc.environmentIntensity = .16;
-  const luz = (c, i, x, y, z) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); esc.add(l); };
-  esc.add(new THREE.HemisphereLight("#ffffff", "#6b9ac0", 1.85)); luz("#ffffff", 2.1, -5, 7, 5); luz("#7fcfff", .8, 6, -3, 1);
-  const cam = new THREE.PerspectiveCamera(5, ancho / alto, .1, 200); cam.position.set(0, 0, 20);
-  // Se acerca hasta que el logo llena el ancho y se recentra en pantalla.
-  eje.updateMatrixWorld(true);
-  const marco = () => { cam.updateMatrixWorld(); let a = [9, 9, -9, -9]; const v = new THREE.Vector3(); eje.traverse((m) => { const p = m.geometry?.attributes.position; if (p) for (let i = 0; i < p.count; i += 3) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld).project(cam); a = [Math.min(a[0], v.x), Math.min(a[1], v.y), Math.max(a[2], v.x), Math.max(a[3], v.y)]; } }); return a; };
-  for (let k = 0; k < 6; k++) { const [x0, y0, x1, y1] = marco(), alto2 = Math.tan(THREE.MathUtils.degToRad(2.5)) * cam.position.z; cam.position.x += (x0 + x1) / 2 * alto2 * cam.aspect; cam.position.y += (y0 + y1) / 2 * alto2; cam.position.z *= Math.max((x1 - x0) / 2 / .985, (y1 - y0) / 2 / .97); cam.updateProjectionMatrix(); }
-  ren.render(esc, cam); document.body.replaceChildren(ren.domElement);
-  const [x0, y0, x1, y1] = marco(); return { ocupa: [(x1 - x0) / 2, (y1 - y0) / 2] };
+window.dibujar = (tema, { em = 158, aire = 30 } = {}) => {
+  const n = news(em), c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true });
+  c.width = LOGO.w + aire + n.ancho; c.height = LOGO.h; g.drawImage(original, -LOGO.x, -LOGO.y);
+  const d = g.getImageData(0, 0, LOGO.w, LOGO.h), p = d.data;
+  for (let i = 0; i < p.length; i += 4) {
+    if (p[i + 3] < 14) p[i + 3] = 0; // el original trae restos casi invisibles alrededor
+    const x = (i / 4) % LOGO.w + LOGO.x;
+    // En el tema oscuro "nte" pasa a blanco, igual que en la portada; se invierte la luz para conservar el relieve.
+    if (tema === "oscuro" && x >= LOGO.nte[0] && x < LOGO.nte[1]) { const l = .3 * p[i] + .59 * p[i + 1] + .11 * p[i + 2], v = Math.max(172, 284 - l * 1.1); p[i] = Math.min(255, v * .955); p[i + 1] = Math.min(255, v * .985); p[i + 2] = Math.min(255, v * 1.02); }
+  }
+  g.putImageData(d, 0, 0); g.drawImage(n.lienzo, LOGO.w + aire, LOGO.base - LOGO.y - n.base, n.ancho, n.alto);
+  return { ancho: c.width, alto: c.height, png: c.toDataURL("image/png").split(",")[1] };
 };
 window.LISTO = true;

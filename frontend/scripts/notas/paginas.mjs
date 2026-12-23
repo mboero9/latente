@@ -128,7 +128,7 @@ ${mas.length ? `<section class="mas"><h2>${esc(t.mas)}</h2><div class="fila fila
 }
 
 // Logo 3D de la sección (tools/notas/marca.mjs): una versión para cada tema; la que no corresponde queda oculta y no se descarga.
-const LOGO = ["claro", "oscuro"].map((tema) => `<img class="logo-${tema}" src="/images/brand/latente-news-${tema}-1120.webp" srcset="/images/brand/latente-news-${tema}-560.webp 560w, /images/brand/latente-news-${tema}-1120.webp 1120w" sizes="(max-width:640px) 88vw, 560px" width="1120" height="152" alt="${MARCA}" loading="lazy"/>`).join("");
+const LOGO = ["claro", "oscuro"].map((tema) => `<img class="logo-${tema}" src="/images/brand/latente-news-logo-${tema}-1120.webp" srcset="/images/brand/latente-news-logo-${tema}-560.webp 560w, /images/brand/latente-news-logo-${tema}-1120.webp 1120w" sizes="(max-width:640px) 88vw, 560px" width="1120" height="200" alt="${MARCA}" loading="lazy"/>`).join("");
 
 /** Listado de un idioma, completo o de un deporte, dividido en páginas. Devuelve [ruta, html, última fecha]. */
 export function paginasListado(idioma, notas, deporte) {
