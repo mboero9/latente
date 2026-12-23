@@ -1,0 +1,132 @@
+{
+  "idioma": "es",
+  "slug": "aday-mara-espanoles-nba-hugo-gonzalez-copa",
+  "deporte": "nba",
+  "paises": [
+    "ES"
+  ],
+  "competicion": "NBA",
+  "titulo": "Aday Mara se pone al frente de los cinco españoles de la NBA y Hugo González gana la Copa",
+  "bajada": "El pívot promedia 11,2 puntos en Oklahoma City en su primer año. González es el primer español campeón del torneo que Boston ganó en diciembre.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:47:00-03:00",
+  "foto": {
+    "commons": "2011-06-07 Basketball in hoop still shot.jpg",
+    "ancho": 3888,
+    "alto": 2592,
+    "autor": "Ildar Sagdejev",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Pelota de básquet entrando en un aro naranja con red blanca, con el cielo de fondo",
+    "epigrafe": "Una pelota entra en el aro de una cancha al aire libre, en junio de 2011. Foto de archivo."
+  },
+  "portada": {
+    "escena": "basquet",
+    "kicker": "Españoles en la NBA",
+    "color": "#0a6fb8",
+    "icono": "basquet",
+    "titular": [
+      "Aday Mara",
+      "se hace lugar"
+    ],
+    "dato": "11,2 puntos y 7,7 rebotes en su primer año",
+    "pintura": "#0a6fb8",
+    "camisetas": [
+      {
+        "patron": "liso",
+        "colores": [
+          "#0a7ac9",
+          "#ef6a32",
+          "#ffffff"
+        ],
+        "vivo": "#ef6a32",
+        "numero": "15",
+        "tipo": "basquet"
+      }
+    ],
+    "hinchada": [
+      "#0a7ac9",
+      "#ef6a32"
+    ],
+    "alt": "Ilustración 3D: camiseta de básquet azul con vivos naranjas y el número 15, sobre una cancha de parqué"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Cinco españoles juegan esta temporada en la NBA y el que más minutos tiene es un debutante. Aday Mara, elegido en el puesto 12 del último draft, promedia 11,2 puntos y 7,7 rebotes en casi 24 minutos con Oklahoma City, según las estadísticas de Solobasket."
+    },
+    {
+      "tipo": "p",
+      "texto": "Anoche volvió a mostrarlo, aunque su equipo perdió 127 a 117 contra Detroit: 16 puntos, 7 rebotes y 6 asistencias, con ocho de nueve en tiros de campo."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Puntos por partido de los cinco españoles",
+      "bajada": "Promedio en la temporada regular",
+      "filas": [
+        {
+          "nombre": "Aday Mara",
+          "valor": 11.2,
+          "rotulo": "11,2",
+          "destacado": true
+        },
+        {
+          "nombre": "Santi Aldama",
+          "valor": 7.3,
+          "rotulo": "7,3"
+        },
+        {
+          "nombre": "Sergio de Larrea",
+          "valor": 5.3,
+          "rotulo": "5,3"
+        },
+        {
+          "nombre": "Baba Miller",
+          "valor": 4.7,
+          "rotulo": "4,7"
+        },
+        {
+          "nombre": "Hugo González",
+          "valor": 4.2,
+          "rotulo": "4,2"
+        }
+      ],
+      "datos": "Solobasket, al 23 de diciembre"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Una copa para Hugo González"
+    },
+    {
+      "tipo": "p",
+      "texto": "El que ya tiene un trofeo es Hugo González. Boston le ganó la final de la Copa NBA a San Antonio por 94 a 84, el 12 de diciembre, y él se convirtió en el primer español que gana ese torneo. No sumó minutos en la final, pero es parte de la rotación del mejor equipo del Este, que marcha 21-8."
+    },
+    {
+      "tipo": "p",
+      "texto": "Santi Aldama jugó un gran partido la semana pasada en Filadelfia, con 23 puntos y 9 rebotes. Comparte equipo en Dallas con Sergio de Larrea, que apenas jugó cuatro partidos. Baba Miller busca su lugar en unos Clippers que ganaron cinco de 28."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NBA en Latente",
+      "url": "/#/sport/nba"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Solobasket",
+      "titulo": "Españoles en la NBA 2026-27",
+      "url": "https://www.solobasket.com/nba/espanoles-en-la-nba"
+    },
+    {
+      "medio": "Gigantes del Basket",
+      "titulo": "Copa NBA: resultados, clasificación y cuadro",
+      "url": "https://www.gigantes.com/nba/copa-nba-resultados-clasificacion-cuadro/"
+    },
+    {
+      "medio": "El Folio",
+      "titulo": "Resultados de la NBA del 19 de diciembre",
+      "url": "https://elfolio.es/resultados-nba-del-19-de-diciembre/"
+    }
+  ]
+}

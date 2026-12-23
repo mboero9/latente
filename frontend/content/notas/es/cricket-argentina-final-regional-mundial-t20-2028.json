@@ -1,0 +1,138 @@
+{
+  "idioma": "es",
+  "slug": "cricket-argentina-final-regional-mundial-t20-2028",
+  "deporte": "cricket",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Clasificatorio al Mundial T20 2028",
+  "titulo": "Argentina va por el Mundial T20 de cricket: la final americana ya tiene fecha y es en Islas Caimán",
+  "bajada": "Se juega del 21 al 31 de octubre de 2027 contra Islas Caimán, Bermudas y Bahamas. Pedro Barón, el máximo anotador del equipo, ganó el premio Jorge Newbery.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:37:00-03:00",
+  "foto": {
+    "commons": "Cricket ball and wicket at Takeley Cricket Club ground, Essex, England 02.jpg",
+    "ancho": 3000,
+    "alto": 2250,
+    "autor": "Acabashi",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Pelota roja de cricket sobre el césped junto a tres palos de madera y las piernas de un jugador de blanco",
+    "epigrafe": "Una pelota y los palos de cricket en un club de Essex, Inglaterra. Foto de archivo."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "Cricket · Mundial T20",
+    "color": "#1b6fb3",
+    "icono": "cricket",
+    "titular": [
+      "Argentina,",
+      "en la final"
+    ],
+    "dato": "Cómo le fue en el clasificatorio de marzo",
+    "columnas": [
+      {
+        "valor": 4,
+        "rotulo": "4",
+        "nombre": "Ganados",
+        "color": "#74acdf"
+      },
+      {
+        "valor": 2,
+        "rotulo": "2",
+        "nombre": "Perdidos",
+        "color": "#6b7f90"
+      }
+    ],
+    "alt": "Ilustración 3D: dos columnas con los partidos de Argentina en el clasificatorio: 4 ganados y 2 perdidos"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El seleccionado argentino de cricket ya tiene agendada la cita más importante de 2027. Del 21 al 31 de octubre va a jugar en Islas Caimán la final americana rumbo al Mundial T20 de 2028."
+    },
+    {
+      "tipo": "p",
+      "texto": "Son cuatro equipos: los locales, Bermudas, Bahamas y Argentina. El que termine primero pasa al clasificatorio global, la última puerta antes del Mundial."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Entró por una ampliación"
+    },
+    {
+      "tipo": "p",
+      "texto": "La clasificación tuvo su vuelta. En marzo, también en Islas Caimán, Argentina terminó segunda en su grupo: le ganó dos veces a México y dos a Surinam, y perdió los dos partidos con el local. En ese momento solo avanzaba el primero. Meses después, el organismo internacional cambió el sistema y les dio lugar también a los segundos."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "El clasificatorio de marzo",
+      "columnas": [
+        "Equipo",
+        "Ganados",
+        "Perdidos",
+        "Puntos"
+      ],
+      "destacadas": [
+        1
+      ],
+      "filas": [
+        [
+          "Islas Caimán",
+          "6",
+          "0",
+          "12"
+        ],
+        [
+          "Argentina",
+          "4",
+          "2",
+          "8"
+        ],
+        [
+          "Surinam",
+          "1",
+          "5",
+          "2"
+        ],
+        [
+          "México",
+          "1",
+          "5",
+          "2"
+        ]
+      ],
+      "datos": "ESPNcricinfo, vía Wikipedia"
+    },
+    {
+      "tipo": "p",
+      "texto": "La figura fue Pedro Barón. El capitán sumó 275 corridas, más que nadie en el torneo, y a comienzos de diciembre recibió el premio Jorge Newbery al mejor del año en cricket."
+    },
+    {
+      "tipo": "p",
+      "texto": "El deporte también se movió puertas adentro. El sábado pasado se jugaron las finales de los torneos T20 locales, y Belgrano Lions le ganó a Lomas la de primera división masculina por cinco wickets."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Cricket en Latente",
+      "url": "/#/sport/cricket"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Czarsportz Global",
+      "titulo": "Cayman Cricket to host 2028 ICC Men's T20 World Cup Americas Qualifier in October 2027",
+      "url": "https://czarsportzauto.com/2028-icc-mens-t20-world-cup-americas-qualifier/"
+    },
+    {
+      "medio": "Cricket Argentina",
+      "titulo": "Noticias y resultados",
+      "url": "https://www.cricketargentina.com/"
+    },
+    {
+      "medio": "Wikipedia",
+      "titulo": "2026 Men's T20 World Cup Americas Sub-regional Qualifier B",
+      "url": "https://en.wikipedia.org/wiki/2026_Men%27s_T20_World_Cup_Americas_Sub-regional_Qualifier_B"
+    }
+  ]
+}

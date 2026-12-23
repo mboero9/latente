@@ -1,0 +1,139 @@
+{
+  "idioma": "es",
+  "slug": "leonas-pro-league-cordoba-cuatro-triunfos-puntaje-ideal",
+  "deporte": "hockey",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "FIH Pro League",
+  "titulo": "Las Leonas cierran el año del título mundial con cuatro triunfos y un solo gol en contra",
+  "bajada": "Ganaron todo en la primera ventana de la Pro League, en Córdoba. Los Leones se llevaron nueve puntos de doce y despidieron a cuatro referentes.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:48:00-03:00",
+  "foto": {
+    "commons": "Hockey stick held in front of an outdoor hockey field.jpg",
+    "ancho": 3000,
+    "alto": 4000,
+    "autor": "JaredMcKenzie",
+    "licencia": "CC0",
+    "alt": "Una mano sostiene un palo de hockey amarillo y negro frente a una cancha de césped sintético",
+    "epigrafe": "Un palo de hockey frente a una cancha de sintético. Foto de archivo."
+  },
+  "portada": {
+    "escena": "cesped",
+    "kicker": "Pro League 2026/27",
+    "color": "#1f77bd",
+    "icono": "hockey",
+    "titular": [
+      "Las Leonas,",
+      "puntaje ideal"
+    ],
+    "dato": "Cuatro partidos, cuatro triunfos en Córdoba",
+    "palo": "#ffc52e",
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: un palo de hockey amarillo y una bocha blanca sobre una cancha azul de césped sintético"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Las Leonas llegaron a Córdoba con el título mundial recién ganado y no aflojaron. Jugaron cuatro partidos en cinco días contra China y Gran Bretaña, ganaron los cuatro y les hicieron un gol en total."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "La ventana de Córdoba",
+      "columnas": [
+        "Fecha",
+        "Rival",
+        "Resultado"
+      ],
+      "filas": [
+        [
+          "9/12",
+          "China",
+          "1-0"
+        ],
+        [
+          "10/12",
+          "Gran Bretaña",
+          "4-1"
+        ],
+        [
+          "12/12",
+          "China",
+          "3-0"
+        ],
+        [
+          "13/12",
+          "Gran Bretaña",
+          "1-0"
+        ]
+      ],
+      "datos": "Confederación Argentina de Hockey"
+    },
+    {
+      "tipo": "p",
+      "texto": "El último lo definió Zoe Díaz, con el único gol del partido, en el estadio Soledad García. Con ese triunfo, el equipo cerró la primera etapa de la Pro League con los doce puntos posibles."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Los Leones, invictos en los 60 minutos"
+    },
+    {
+      "tipo": "p",
+      "texto": "El seleccionado masculino, bronce en el Mundial, tampoco perdió en el tiempo reglamentario. Le ganó 3 a 2 a Gran Bretaña y 3 a 1 a Francia. En los otros dos partidos empató y fue a los shoot-outs: ganó uno y perdió el otro. Tomás Dómene hizo cinco goles."
+    },
+    {
+      "tipo": "p",
+      "texto": "El cierre fue también una despedida. Matías Rey, campeón olímpico en Río 2016, dejó la selección, y su camiseta 22 quedó retirada. También se fueron Agustín Bugallo, Santiago Tarazona y Lucas Martínez."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "Lo que viene en la Pro League",
+      "hitos": [
+        {
+          "fecha": "9 al 14 de febrero",
+          "titulo": "Las Leonas, de local",
+          "texto": "Contra India y Alemania, en una sede a confirmar",
+          "destacado": true
+        },
+        {
+          "fecha": "13 al 28 de febrero",
+          "titulo": "Los Leones, en India"
+        },
+        {
+          "fecha": "Junio",
+          "titulo": "Cierre en Bélgica y Países Bajos"
+        }
+      ],
+      "datos": "Confederación Argentina de Hockey"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Hockey en Latente",
+      "url": "/#/sport/hockey"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Confederación Argentina de Hockey",
+      "titulo": "Los Leones cerraron la ventana de Pro League 2026/27 en Córdoba",
+      "url": "https://www.cahockey.org.ar/noticia/los-leones-cerraron-la-ventana-de-pro-league-202627-en-c%C3%93rdoba%20/3979"
+    },
+    {
+      "medio": "Confederación Argentina de Hockey",
+      "titulo": "La FIH Pro League 2026/27 comenzará en Córdoba",
+      "url": "https://www.cahockey.org.ar/noticia/la-fih-pro-league-202627-comenzara-en-cordoba/3960"
+    },
+    {
+      "medio": "La Nación, en Yahoo",
+      "titulo": "Partidos de Las Leonas: cuándo juegan por la Pro League",
+      "url": "https://es-us.noticias.yahoo.com/deportes/partidos-leonas-cu%C3%A1ndo-juegan-pro-182052307.html"
+    }
+  ]
+}

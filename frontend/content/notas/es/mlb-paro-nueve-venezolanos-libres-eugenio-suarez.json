@@ -1,0 +1,123 @@
+{
+  "idioma": "es",
+  "slug": "mlb-paro-nueve-venezolanos-libres-eugenio-suarez",
+  "deporte": "mlb",
+  "paises": [
+    "VE"
+  ],
+  "competicion": "Grandes Ligas",
+  "titulo": "El paro de Grandes Ligas deja en espera a nueve venezolanos, con Eugenio Suárez como caso más fuerte",
+  "bajada": "No pueden firmar hasta que haya un nuevo convenio. Mientras tanto, la liga venezolana abrió un cupo especial para que jueguen en casa.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:40:00-03:00",
+  "foto": {
+    "commons": "Vintage Leather Baseball Glove.jpg",
+    "ancho": 4527,
+    "alto": 3622,
+    "autor": "Tessa Bury",
+    "licencia": "CC BY 4.0",
+    "alt": "Un hombre con camisa a rayas, sin que se le vea la cara, calza un guante de béisbol antiguo de cuero",
+    "epigrafe": "Un guante de béisbol de cuero, de los de antes. Foto de archivo."
+  },
+  "portada": {
+    "escena": "beisbol",
+    "kicker": "Grandes Ligas",
+    "color": "#0b3d6e",
+    "icono": "beisbol",
+    "titular": [
+      "Nueve",
+      "en espera"
+    ],
+    "dato": "Agentes libres venezolanos sin equipo por el paro",
+    "pelota": "grande",
+    "hinchada": [
+      "#f7c600",
+      "#0b3d91"
+    ],
+    "alt": "Ilustración 3D: una pelota de béisbol con costuras rojas en primer plano sobre el césped de un campo"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Con las Grandes Ligas en paro, nadie puede firmar contratos. Hay nueve agentes libres venezolanos en esa situación: tienen con quién hablar, pero no pueden cerrar nada hasta que los dueños y los jugadores acuerden un nuevo convenio."
+    },
+    {
+      "tipo": "p",
+      "texto": "El nombre más fuerte es Eugenio Suárez. Tiene 35 años y viene de pegar 26 jonrones en 125 juegos con Cincinnati."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Los que llegaron a tiempo"
+    },
+    {
+      "tipo": "p",
+      "texto": "Otros siete venezolanos firmaron antes de que se cerrara el mercado. El mejor contrato fue el de Luis Arráez, que se va a los Yankees."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Tres contratos cerrados antes del paro",
+      "columnas": [
+        "Jugador",
+        "Equipo",
+        "Contrato"
+      ],
+      "destacadas": [
+        0
+      ],
+      "filas": [
+        [
+          "Luis Arráez",
+          "Yankees",
+          "45 millones de dólares por 3 años"
+        ],
+        [
+          "Gleyber Torres",
+          "Filis",
+          "12 millones"
+        ],
+        [
+          "Ildemaro Vargas",
+          "Miami",
+          "3 millones"
+        ]
+      ],
+      "datos": "El Emergente"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un cupo para jugar en Venezuela"
+    },
+    {
+      "tipo": "p",
+      "texto": "La liga venezolana encontró una forma de aprovechar la espera. El 21 de diciembre aprobó la figura “MLB Free Agent”, que permite a sus ocho equipos sumar hasta cuatro jugadores más cada uno."
+    },
+    {
+      "tipo": "p",
+      "texto": "Son 32 lugares en total. Para los que esperan contrato es una manera de mantener el ritmo; para la afición, la chance de ver en vivo a peloteros que en otro diciembre estarían preparando la mudanza."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "MLB en Latente",
+      "url": "/#/sport/mlb"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Líder en Deportes",
+      "titulo": "Nueve venezolanos entre los agentes libres congelados",
+      "url": "https://www.liderendeportes.com/venezolanos-mlb/nueve-venezolanos-entre-agentes-libres-congelados/"
+    },
+    {
+      "medio": "El Emergente",
+      "titulo": "Luis Arráez encabeza la lista de siete agentes libres venezolanos que ya firmaron para 2027",
+      "url": "https://elemergente.com/2026/12/luis-arraez-encabeza-la-lista-de-7-agentes-libres-venezolanos-que-ya-firmaron-para-2027.html"
+    },
+    {
+      "medio": "Contrapunto",
+      "titulo": "La LMBP creó la figura MLB Free Agent",
+      "url": "https://contrapunto.com/deportes/beisbol/lmbp-creo-mlb-free-agent/"
+    }
+  ]
+}

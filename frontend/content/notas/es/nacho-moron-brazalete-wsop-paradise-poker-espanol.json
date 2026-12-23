@@ -1,0 +1,104 @@
+{
+  "idioma": "es",
+  "slug": "nacho-moron-brazalete-wsop-paradise-poker-espanol",
+  "deporte": "poker",
+  "paises": [
+    "ES"
+  ],
+  "competicion": "World Series of Poker",
+  "titulo": "Nacho Morón ganó en Bahamas su primer brazalete de las Series Mundiales de póker",
+  "bajada": "El español superó un torneo de 1.866 entradas. En Praga, José Espina llegó a la mesa final del circuito europeo y terminó quinto.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:35:00-03:00",
+  "foto": {
+    "commons": "Two poker cards and poker chips 20170611.jpg",
+    "ancho": 4592,
+    "alto": 3448,
+    "autor": "Santeri Viinamäki",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Una mano levanta dos cartas de póker sobre un paño, con fichas azules, rojas y negras detrás",
+    "epigrafe": "Dos cartas y un montón de fichas de póker. Foto de archivo de junio de 2017."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "Póker · WSOP Paradise",
+    "color": "#7a1f3d",
+    "icono": "poker",
+    "titular": [
+      "El brazalete",
+      "de Morón"
+    ],
+    "dato": "Superó un torneo de 1.866 entradas",
+    "trofeo": true,
+    "alt": "Ilustración 3D: un trofeo dorado genérico sobre una superficie lisa y clara"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Ignacio “Nacho” Morón tiene el premio que persigue todo jugador de torneos. El 10 de diciembre ganó en Bahamas su primer brazalete de las World Series of Poker, en la edición que la serie organiza en ese país."
+    },
+    {
+      "tipo": "p",
+      "texto": "Fue en el GGMillion$, un torneo con 1.866 entradas. Terminó primero y se llevó 2,7 millones de dólares."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Dos torneos, dos españoles arriba",
+      "bajada": "Cantidad de entradas",
+      "filas": [
+        {
+          "nombre": "GGMillion$, Bahamas",
+          "valor": 1866,
+          "rotulo": "1.866",
+          "destacado": true
+        },
+        {
+          "nombre": "EPT de Praga",
+          "valor": 1316,
+          "rotulo": "1.316"
+        }
+      ],
+      "datos": "VIP-Grinders y CódigoPoker"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Espina, quinto en Praga"
+    },
+    {
+      "tipo": "p",
+      "texto": "Casi al mismo tiempo, José Espina hacía lo suyo en Europa. Llegó a la mesa final del torneo principal del EPT de Praga, que tuvo 1.316 entradas, y terminó quinto. El título fue para el sueco Jonas Hagstrom."
+    },
+    {
+      "tipo": "p",
+      "texto": "El otro nombre de la serie de Bahamas fue el estadounidense Alex Foxen, que ganó el Super Main Event."
+    },
+    {
+      "tipo": "p",
+      "texto": "En el póker, el brazalete es lo más parecido a una medalla: lo recibe quien gana un torneo de las Series Mundiales y queda en su historial. Morón ya tiene el suyo."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Póker en Latente",
+      "url": "/#/poker"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "VIP-Grinders",
+      "titulo": "WSOP Paradise results",
+      "url": "https://www.vip-grinders.com/news/wsop-paradise-results/"
+    },
+    {
+      "medio": "PokerSkill",
+      "titulo": "WSOP Paradise 2026",
+      "url": "https://www.pokerskill.com/hand-breakdowns/events/wsop-paradise-2026/"
+    },
+    {
+      "medio": "CódigoPoker",
+      "titulo": "Jonas Hagstrom conquista el EPT",
+      "url": "https://codigopoker.com/noticias/torneos/ept/jonas-hagstrom-conquista-ept"
+    }
+  ]
+}

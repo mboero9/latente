@@ -1,0 +1,136 @@
+{
+  "idioma": "es",
+  "slug": "wnba-2027-cincuenta-partidos-record-espanolas",
+  "deporte": "wnba",
+  "paises": [
+    "ES"
+  ],
+  "competicion": "WNBA",
+  "titulo": "La WNBA de 2027 será la más larga de su historia: 50 partidos por equipo entre mayo y septiembre",
+  "bajada": "El calendario suma seis partidos por equipo y una mudanza de Connecticut a Houston. En 2026 jugaron siete españolas, la mayor cantidad hasta ahora.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:39:00-03:00",
+  "foto": {
+    "commons": "Basket of basketballs.jpg",
+    "ancho": 3468,
+    "alto": 4624,
+    "autor": "KeepActive Australia",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Canasto de alambre lleno de pelotas de básquet anaranjadas con líneas azules",
+    "epigrafe": "Un canasto con pelotas de básquet listas para un entrenamiento. Foto de archivo."
+  },
+  "portada": {
+    "escena": "basquet",
+    "kicker": "WNBA 2027",
+    "color": "#e2571e",
+    "icono": "basquet",
+    "titular": [
+      "50 partidos",
+      "por equipo"
+    ],
+    "dato": "Del 7 de mayo al 16 de septiembre",
+    "pelota": "grande",
+    "pintura": "#e2571e",
+    "hinchada": [
+      "#e2571e",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: una pelota de básquet en primer plano sobre el parqué, con el aro al fondo"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La WNBA nunca jugó tanto como lo va a hacer en 2027. El calendario que se conoció el 14 de diciembre tiene 50 partidos por equipo, seis más que este año, entre el 7 de mayo y el 16 de septiembre."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Partidos por equipo en la temporada regular",
+      "filas": [
+        {
+          "nombre": "Primer año de la liga",
+          "valor": 28
+        },
+        {
+          "nombre": "2026",
+          "valor": 44
+        },
+        {
+          "nombre": "2027",
+          "valor": 50,
+          "destacado": true
+        }
+      ],
+      "datos": "CBS Sports, Gigantes y La Jornada"
+    },
+    {
+      "tipo": "p",
+      "texto": "Serán 15 equipos. La Commissioner's Cup, el torneo que se juega dentro de la temporada, queda concentrada en 17 días de junio. Y hay una mudanza: Connecticut se va a Houston."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Más lugares, también para España"
+    },
+    {
+      "tipo": "p",
+      "texto": "Más partidos y más equipos son más puestos de trabajo, y a las españolas les viene bien. En 2026 fueron siete las que jugaron en la liga, un récord para el país."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "La liga que viene",
+      "hitos": [
+        {
+          "fecha": "2027",
+          "titulo": "50 partidos y 15 equipos",
+          "destacado": true
+        },
+        {
+          "fecha": "2028",
+          "titulo": "Se suma Cleveland"
+        },
+        {
+          "fecha": "2029",
+          "titulo": "Se suma Detroit"
+        },
+        {
+          "fecha": "2030",
+          "titulo": "Se suma Filadelfia"
+        }
+      ],
+      "datos": "Gigantes y CBS Sports"
+    },
+    {
+      "tipo": "p",
+      "texto": "La otra cara es el descanso. Son seis partidos más por equipo en un calendario que ya venía creciendo, y los planteles lo van a sentir."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "WNBA en Latente",
+      "url": "/#/sport/wnba"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Gigantes del Basket",
+      "titulo": "Calendario 2027 de la WNBA",
+      "url": "https://www.gigantes.com/wnba/calendario-2027-wnba-temporada/"
+    },
+    {
+      "medio": "CBS Sports",
+      "titulo": "2027 WNBA schedule released",
+      "url": "https://www.cbssports.com/wnba/news/2027-wnba-schedule-released-angel-reese-caitlin-clark-finals-rematch/"
+    },
+    {
+      "medio": "La Jornada",
+      "titulo": "La WNBA anuncia una temporada de 50 partidos por equipo",
+      "url": "https://www.jornada.com.mx/noticia/2026/06/17/deportes/wnba-anuncia-temporada-de-50-partidos-por-equipo-la-mas-larga-de-su-historia"
+    },
+    {
+      "medio": "Solobasket",
+      "titulo": "La WNBA se rinde al talento español",
+      "url": "https://www.solobasket.com/internacional/wnba-se-rinde-al-talento-espanol-record-historico-y-una-generacion-que-va-a-por-todas"
+    }
+  ]
+}

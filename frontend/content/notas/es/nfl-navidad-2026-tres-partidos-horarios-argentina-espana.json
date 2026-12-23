@@ -1,0 +1,113 @@
+{
+  "idioma": "es",
+  "slug": "nfl-navidad-2026-tres-partidos-horarios-argentina-espana",
+  "deporte": "nfl",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "NFL, semana 16",
+  "titulo": "Navidad con tres partidos de la NFL: a qué hora se ven en Argentina y en España",
+  "bajada": "Packers-Bears, Bills-Broncos y Rams-Seahawks llenan el viernes 25. La semana 16 arranca el jueves con Texans-Eagles.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:46:00-03:00",
+  "foto": {
+    "commons": "Stall & Dean football helmet and Wilson shoulder pads - 02 - Skagit County Historical Museum.jpg",
+    "ancho": 6000,
+    "alto": 4000,
+    "autor": "Joe Mabel",
+    "licencia": "CC BY-SA 3.0",
+    "alt": "Casco y hombreras antiguas de cuero de fútbol americano, con botines y una pelota ovalada, en una vitrina",
+    "epigrafe": "Casco y hombreras de cuero de los primeros tiempos del fútbol americano, en el Museo Histórico del Condado de Skagit, Estados Unidos."
+  },
+  "portada": {
+    "escena": "nfl",
+    "kicker": "NFL · Semana 16",
+    "color": "#0b3d6e",
+    "icono": "nfl",
+    "titular": [
+      "Navidad",
+      "con NFL"
+    ],
+    "dato": "Tres partidos el viernes 25 de diciembre",
+    "pelota": "grande",
+    "hinchada": [
+      "#c8323c",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: una pelota de fútbol americano en primer plano sobre el césped marcado, con el arco amarillo al fondo"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La NFL no para en las fiestas. El viernes 25 de diciembre hay tres partidos, uno atrás del otro, desde la tarde argentina hasta la madrugada española."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los tres partidos del 25",
+      "columnas": [
+        "Partido",
+        "Argentina",
+        "España"
+      ],
+      "filas": [
+        [
+          "Packers - Bears",
+          "15:00",
+          "19:00"
+        ],
+        [
+          "Bills - Broncos",
+          "18:30",
+          "22:30"
+        ],
+        [
+          "Rams - Seahawks",
+          "22:15",
+          "02:15 del sábado"
+        ]
+      ],
+      "datos": "Fox Deportes y Milenio"
+    },
+    {
+      "tipo": "p",
+      "texto": "El primero es un clásico: Green Bay visita a Chicago. Después, Buffalo juega en Denver. El que cierra la noche es Seattle, que defiende el título, contra los Rams y de local."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Dónde se transmiten"
+    },
+    {
+      "tipo": "p",
+      "texto": "Los dos primeros van por Netflix, que ya se quedó con la costumbre navideña de la liga. El tercero lo transmite FOX en Estados Unidos; en cada país conviene revisar la señal que tiene los derechos."
+    },
+    {
+      "tipo": "p",
+      "texto": "La semana 16 empieza un día antes, el jueves 24, con Houston contra Filadelfia, y sigue el fin de semana con el resto de la fecha. Ya son las últimas semanas antes de los playoffs, así que los tres partidos de Navidad valen por la fecha y también por la tabla."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NFL en Latente",
+      "url": "/#/sport/nfl"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Fox Deportes",
+      "titulo": "Semana 16 de la NFL 2026: partidos, horarios y dónde ver",
+      "url": "https://www.foxdeportes.com/nfl/nota/semana-16-de-la-nfl-2026-partidos-horarios-y-donde-ver"
+    },
+    {
+      "medio": "Milenio",
+      "titulo": "Partidos de la NFL que se jugarán en Navidad: horarios de la semana 16",
+      "url": "https://www.milenio.com/deportes/americano/partidos-nfl-que-se-jugaran-navidad-horarios-semana-16"
+    },
+    {
+      "medio": "RPC",
+      "titulo": "Los partidos de la semana 16 de la National Football League",
+      "url": "https://www.rpctv.com/futbol-americano-nfl/nfl-partidos-la-semana-16-la-national-football-league-n6102055"
+    }
+  ]
+}

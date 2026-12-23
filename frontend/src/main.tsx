@@ -1277,7 +1277,7 @@ function FixturesView({
           {!league && <AdsterraDisplayBanner viewport="desktop" />}
           {!league && <AdsterraDisplayBanner viewport="mobile" />}
           {league && <MiniTable league={league} />}
-          {league && <Suspense fallback={null}><LatenteNotas sport="futbol" fallback={<LatenteNews sport="futbol" compact vertical />} /></Suspense>}
+          {league && <Suspense fallback={null}><LatenteNotas sport={league.id === 253 ? "mls" : "futbol"} fallback={<LatenteNews sport="futbol" compact vertical />} /></Suspense>}
           {!league && <AdPlacement placement="side" />}
           {!league && <a class="f1-home-feature panel" href={link("/sport/f1")}
             aria-label="Abrir Fórmula 1, campeonato 2026 y campeones históricos">

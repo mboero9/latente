@@ -1,8 +1,10 @@
 /* Notas propias en la portada, con aire de diario: título, firma y foto. La caja y los filtros vienen de latente-news.css. */
 .latente-notas-cabezal{margin-bottom:10px}
-.latente-notas-cabezal h2{margin:0 0 10px;padding-bottom:10px;border-bottom:2px solid var(--text);font-size:clamp(2rem,12cqi,3.1rem);font-weight:850;line-height:1;letter-spacing:-.055em}
-.latente-notas-cabezal h2 a{color:var(--text);text-decoration:none}
-.latente-notas-cabezal h2 span{color:#00a3ee}
+.latente-notas-cabezal h2{margin:0 0 10px;padding-bottom:12px;border-bottom:2px solid var(--text);line-height:1}
+.latente-notas-cabezal h2 a{display:block;max-width:400px}
+.latente-notas-cabezal h2 img{display:block;width:100%;height:auto}
+.latente-notas-cabezal .logo-oscuro,:root[data-theme="dark"] .latente-notas-cabezal .logo-claro{display:none}
+:root[data-theme="dark"] .latente-notas-cabezal .logo-oscuro{display:block}
 .latente-notas-cabezal .latente-news-heading-row{align-items:center}
 .latente-notas-region{color:var(--muted);font-size:.7rem;font-weight:650;line-height:1.4}
 .latente-notas-diario{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin-top:4px}

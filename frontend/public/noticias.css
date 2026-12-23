@@ -33,10 +33,12 @@ main{max-width:1180px;margin:0 auto;padding:34px 20px 56px}
 .pagina-listado main{padding-top:22px}
 .pagina-listado main,.mas{--aire:clamp(16px,2.2vw,28px)}
 .cabezal{text-align:center;margin:0 0 14px}
-.cabezal-marca{margin:0;font-size:clamp(2.5rem,7.4vw,4.6rem);font-weight:850;line-height:1;letter-spacing:-.055em;color:var(--fuerte)}
-.cabezal-marca span{color:#00a3ee}
-.cabezal-marca a{color:inherit;text-decoration:none}
-p.cabezal-marca{font-size:1.5rem;letter-spacing:-.045em}
+.cabezal-marca{margin:6px auto 0;width:min(100%,560px);line-height:1}
+.cabezal-marca a{display:block}
+.cabezal-marca img{width:100%;height:auto}
+.logo-oscuro,:root[data-theme="dark"] .logo-claro{display:none}
+:root[data-theme="dark"] .logo-oscuro{display:block}
+p.cabezal-marca{width:230px;margin-bottom:12px}
 .cabezal h1:not(.cabezal-marca){margin:4px 0 0;font-size:clamp(2.1rem,5.4vw,3.2rem);line-height:1.08;letter-spacing:-.045em;color:var(--fuerte)}
 .lema{margin:8px 0 0;color:var(--muted);font-size:1.02rem}
 .edicion{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;margin:16px 0 0;padding:9px 2px;border-top:2px solid var(--fuerte);border-bottom:1px solid var(--line);color:var(--muted);font-size:.86rem;font-weight:600}
@@ -48,6 +50,7 @@ p.cabezal-marca{font-size:1.5rem;letter-spacing:-.045em}
 .diario{padding:var(--aire);background:var(--surface);border:1px solid var(--line);border-radius:14px}
 .fila{display:grid;gap:var(--aire);padding:var(--aire) 0;border-top:1px solid var(--line)}
 .diario>.fila:first-child{padding-top:0;border-top:0}.diario>.fila:last-child{padding-bottom:0}
+.fila-1 .tarjeta{width:min(100%,780px);margin-inline:auto}
 .fila-guia{grid-template-columns:minmax(0,2.08fr) minmax(0,1fr)}
 .fila-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .fila-3{grid-template-columns:repeat(3,minmax(0,1fr))}

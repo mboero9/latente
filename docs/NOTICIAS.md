@@ -10,6 +10,8 @@ Las notas se escriben en archivos JSON, se validan y se publican como páginas e
 
 La sección se llama **Latente News** en los tres idiomas y se arma como la portada de un diario: la nota más nueva va grande, con dos al costado, y las demás en filas de distinto ancho. El orden sale de `publicado`, así que la nota principal del día se publica última (uno o dos minutos después de las otras).
 
+El logo «latente news.» (en 3D, con «news» en cursiva y el punto celeste al final) está en `frontend/public/images/brand/latente-news-<claro|oscuro>-<560|1120>.webp`. Se dibuja con `node tools/notas/marca.mjs carpeta`; las dos versiones son para el tema claro y el oscuro.
+
 La zona de noticias de la portada y el acceso «Noticias» del menú siguen el selector de idioma del sitio. En la página de un deporte que todavía no tiene notas propias se conserva la zona anterior de titulares.
 
 ## Dónde está cada cosa
@@ -33,6 +35,21 @@ La zona de noticias de la portada y el acceso «Noticias» del menú siguen el s
 9. Tono: claro y concreto, con frases completas. Español rioplatense; inglés estadounidense, o británico si el tema es del Reino Unido; portugués de Brasil.
 10. Si se descubre un error después de publicar, se corrige el archivo y se agrega `"actualizado"` con la fecha y hora.
 
+## Cubrir todas las actividades
+
+El menú del sitio tiene fútbol, NBA, MLS, Fórmula 1, NFL, MLB, NHL, hockey césped, rugby, póker, MMA · UFC, boxeo, WNBA, básquet, tenis, MotoGP, golf, bádminton y cricket. Cada una tiene que tener notas en los tres idiomas, no solo fútbol.
+
+1. Antes de elegir los temas del día, ver qué le falta a cada idioma:
+
+   ```bash
+   for i in es en pt; do echo "== $i"; for d in futbol nba mls f1 nfl mlb nhl hockey rugby poker mma boxing wnba basketball tenis motogp golf badminton cricket; do echo "$(grep -l "\"deporte\": \"$d\"" frontend/content/notas/$i/*.json | xargs -r grep -h '"publicado"' | sort | tail -1 | cut -d'"' -f4) $d"; done | sort; done
+   ```
+
+2. En cada idioma, por lo menos la mitad de las notas del día va a las actividades que salen primero en esa lista: las que no tienen ninguna y las que hace más que no se actualizan.
+3. El ángulo es siempre el de los países de ese idioma: en español, un argentino, un español o un sudamericano; en inglés, Estados Unidos, Canadá o el Reino Unido; en portugués, Brasil o Portugal. Si es una competencia de afuera, sirve contar a qué hora se ve.
+4. Si una actividad no tiene ninguna noticia verificable en dos medios, se pasa a la siguiente. No se rellena.
+5. En póker no se promocionan salas, bonos ni apuestas: solo torneos y resultados.
+
 ## Publicar una nota
 
 ```bash
@@ -52,7 +69,7 @@ Railway despliega solo con el push a `main`. El armado del sitio falla, y no pub
 {
   "idioma": "es",
   "slug": "equipo-hecho-dato",            // minúsculas sin tildes, tres palabras o más; igual al nombre del archivo
-  "deporte": "futbol",                    // futbol, rugby, nba, f1, tenis, nfl, nhl, mlb, wnba, basketball, hockey, boxing, mma, motogp, motor, golf, cricket, volleyball, handball, otros
+  "deporte": "futbol",                    // futbol, mls, rugby, nba, f1, tenis, nfl, nhl, mlb, wnba, basketball, hockey (césped), boxing, mma, poker, badminton, motogp, motor, golf, cricket, volleyball, handball, otros
   "paises": ["AR"],                       // es: AR ES UY CL PY BO PE CO EC VE · en: US CA GB · pt: BR PT
   "competicion": "Liga Profesional",
   "titulo": "Entre 20 y 100 caracteres",

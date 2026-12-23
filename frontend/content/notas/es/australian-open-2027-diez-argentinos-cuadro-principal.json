@@ -1,0 +1,157 @@
+{
+  "idioma": "es",
+  "slug": "australian-open-2027-diez-argentinos-cuadro-principal",
+  "deporte": "tenis",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Abierto de Australia 2027",
+  "titulo": "Diez argentinos en el cuadro principal de Australia, con Cerúndolo y Etcheverry adelante",
+  "bajada": "El primer Grand Slam del año se juega del 17 al 31 de enero en Melbourne. Otros once van a buscar un lugar en la clasificación.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:49:00-03:00",
+  "foto": {
+    "commons": "Wilson 100 Tennis Ball on Concrete.jpg",
+    "ancho": 4272,
+    "alto": 2848,
+    "autor": "Noah Wulf",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Pelota de tenis clara apoyada sobre un piso de cemento, con plantas desenfocadas detrás",
+    "epigrafe": "Una pelota de tenis sobre cemento, la superficie dura más común. Foto de archivo."
+  },
+  "portada": {
+    "escena": "tenis",
+    "superficie": "dura",
+    "kicker": "Australia 2027",
+    "color": "#0b6db0",
+    "icono": "tenis",
+    "titular": [
+      "Diez argentinos",
+      "en Melbourne"
+    ],
+    "dato": "Del 17 al 31 de enero, en cancha dura",
+    "raqueta": "#74acdf",
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: una raqueta celeste y una pelota sobre una cancha de tenis azul de superficie dura"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Argentina va a tener diez hombres en el cuadro principal del Abierto de Australia, que se juega del 17 al 31 de enero. Entraron por ranking, sin pasar por la clasificación."
+    },
+    {
+      "tipo": "p",
+      "texto": "El mejor ubicado es Francisco Cerúndolo, 20º del mundo. Lo sigue Tomás Etcheverry, 29º. Entre los diez hay dos hermanos: Juan Manuel, el menor de los Cerúndolo, está 54º. Marco Trungelliti completa la lista de clasificados directos."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los nueve mejor ubicados",
+      "columnas": [
+        "Jugador",
+        "Ranking"
+      ],
+      "destacadas": [
+        0,
+        1
+      ],
+      "filas": [
+        [
+          "Francisco Cerúndolo",
+          "20"
+        ],
+        [
+          "Tomás Etcheverry",
+          "29"
+        ],
+        [
+          "Thiago Tirante",
+          "47"
+        ],
+        [
+          "Mariano Navone",
+          "49"
+        ],
+        [
+          "Sebastián Báez",
+          "53"
+        ],
+        [
+          "Juan Manuel Cerúndolo",
+          "54"
+        ],
+        [
+          "Camilo Ugo Carabelli",
+          "65"
+        ],
+        [
+          "Facundo Díaz Acosta",
+          "69"
+        ],
+        [
+          "Román Burruchaga",
+          "79"
+        ]
+      ],
+      "datos": "Infobae y La Nación"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Los que van por la clasificación"
+    },
+    {
+      "tipo": "p",
+      "texto": "Hay once más anotados en la qualy: siete hombres y cuatro mujeres. La que está más cerca de ahorrársela es Solana Sierra, que quedó a tres bajas de entrar directo al cuadro femenino."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "Argentina en Melbourne",
+      "items": [
+        {
+          "valor": "10",
+          "texto": "en el cuadro principal"
+        },
+        {
+          "valor": "11",
+          "texto": "en la clasificación"
+        },
+        {
+          "valor": "14/1",
+          "texto": "sorteo de los cuadros"
+        }
+      ],
+      "datos": "Infobae y LT10"
+    },
+    {
+      "tipo": "p",
+      "texto": "El sorteo es el jueves 14 de enero. Ahí se va a saber si a alguno le toca temprano Alexander Zverev, el número uno, o Carlos Alcaraz, que defiende el título."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Tenis en Latente",
+      "url": "/#/sport/tennis"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Infobae",
+      "titulo": "Australian Open 2027: qué tenistas argentinos jugarán el primer Grand Slam de la temporada",
+      "url": "https://www.infobae.com/deportes/tenis/2026/12/22/australian-open-2027-que-tenistas-argentinos-jugaran-el-primer-grand-slam-de-la-temporada/"
+    },
+    {
+      "medio": "La Nación",
+      "titulo": "Tenis: cuándo empieza el primer Grand Slam del año y qué argentinos jugarán el cuadro principal",
+      "url": "https://www.lanacion.com.ar/deportes/tenis/tenis-cuando-empieza-el-primer-grand-slam-del-ano-y-que-argentinos-jugaran-el-cuadro-principal-nid21122026/"
+    },
+    {
+      "medio": "LT10",
+      "titulo": "Los 11 argentinos que buscarán entrar al cuadro principal del Abierto de Australia",
+      "url": "https://www.lt10.com.ar/noticia/517155--los-11-argentinos-buscaran-entrar-al-cuadro-principal-del-abierto-de-australia"
+    }
+  ]
+}

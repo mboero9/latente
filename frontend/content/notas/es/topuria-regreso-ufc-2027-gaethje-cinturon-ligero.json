@@ -1,0 +1,112 @@
+{
+  "idioma": "es",
+  "slug": "topuria-regreso-ufc-2027-gaethje-cinturon-ligero",
+  "deporte": "mma",
+  "paises": [
+    "ES"
+  ],
+  "competicion": "UFC",
+  "titulo": "Topuria pone enero como meta para volver al contacto y a la UFC, en los primeros meses de 2027",
+  "bajada": "El español perdió el invicto y el cinturón ligero en junio contra Justin Gaethje. Todavía no tiene fecha ni rival oficiales.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:42:00-03:00",
+  "foto": {
+    "commons": "USMC-120109-M-3612M-001.jpg",
+    "ancho": 5616,
+    "alto": 3744,
+    "autor": "Cuerpo de Marines de EE. UU.",
+    "licencia": "Public domain",
+    "alt": "Guantes rojos, casco, vendas y manoplas de entrenamiento sobre una alfombra gris",
+    "epigrafe": "Guantes, casco, vendas y manoplas antes de un entrenamiento de boxeo, en enero de 2012. Foto de archivo."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "UFC · Peso ligero",
+    "color": "#8f1d2c",
+    "icono": "mma",
+    "titular": [
+      "Topuria",
+      "quiere volver"
+    ],
+    "dato": "Su récord después de la pelea con Gaethje",
+    "columnas": [
+      {
+        "valor": 17,
+        "rotulo": "17",
+        "nombre": "Victorias",
+        "color": "#c8323c"
+      },
+      {
+        "valor": 1,
+        "rotulo": "1",
+        "nombre": "Derrota",
+        "color": "#6b7f90"
+      }
+    ],
+    "alt": "Ilustración 3D: dos columnas con el récord de Ilia Topuria: 17 victorias y 1 derrota"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Ilia Topuria ya tiene un plan para volver, aunque le falta lo principal: una pelea. Apunta a retomar en enero los entrenamientos con contacto y a combatir en los primeros meses de 2027."
+    },
+    {
+      "tipo": "p",
+      "texto": "Viene de la única derrota de su carrera. El 14 de junio, en el evento UFC Freedom 250, Justin Gaethje le ganó por nocaut técnico al terminar el cuarto asalto y se quedó con el cinturón ligero. La pelea le dejó cuatro fracturas, según contaron Eurosport y MMA.es, y desde entonces el español está en recuperación."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "El camino de vuelta",
+      "hitos": [
+        {
+          "fecha": "14 de junio de 2026",
+          "titulo": "Pierde con Gaethje",
+          "texto": "Se queda sin el invicto y sin el título ligero"
+        },
+        {
+          "fecha": "Enero de 2027",
+          "titulo": "Entrenamientos con contacto",
+          "texto": "Es la meta que se puso",
+          "destacado": true
+        },
+        {
+          "fecha": "Principios de 2027",
+          "titulo": "Su próxima pelea",
+          "texto": "Sin fecha ni rival confirmados"
+        }
+      ],
+      "datos": "Eurosport y MMA.es"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Lo que se sabe del rival"
+    },
+    {
+      "tipo": "p",
+      "texto": "Oficialmente, nada. En las últimas semanas sonó el nombre del francés Salahdine Parnasse, pero es un rumor y la UFC no anunció ningún combate."
+    },
+    {
+      "tipo": "p",
+      "texto": "El récord de Topuria quedó en 17 victorias y una derrota. Fue campeón en dos categorías, así que nadie duda de su lugar entre los mejores. La duda es otra: si vuelve directo por el cinturón o si antes le piden una pelea más."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "MMA en Latente",
+      "url": "/#/sport/mma"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Eurosport",
+      "titulo": "Ilia Topuria: próxima pelea, fecha, horario y evento",
+      "url": "https://www.eurosport.es/mma/ufc/2026/ilia-topuria-proxima-pelea-ufc-fecha-horario-evento-television_sto23182360/story.shtml"
+    },
+    {
+      "medio": "MMA.es",
+      "titulo": "Ilia Topuria pone enero de 2027 como meta para volver al contacto",
+      "url": "https://www.mma.es/2026/11/29/ilia-topuria-pone-enero-de-2027-como-meta-para-volver-al-contacto/"
+    }
+  ]
+}
