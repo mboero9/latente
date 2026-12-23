@@ -1,16 +1,16 @@
-// Logo de Latente News: el logo original de la portada, sin cambios, y al lado "news." más chica, con la misma letra inflada
-// y el mismo borde oscuro, en blanco sombreado y con el punto celeste.
+// Logo de Latente News: el logo original de la portada, sin cambios, y al lado "news" más chica y en cursiva, con la misma letra inflada
+// y el mismo borde oscuro, en blanco sombreado.
 import * as THREE from "three";
 import { TTFLoader } from "three/addons/loaders/TTFLoader.js";
 import { Font } from "three/addons/loaders/FontLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-const fuente = new Font(new TTFLoader().parse(await (await fetch("./node_modules/@fontsource/inter/files/inter-latin-900-normal.woff")).arrayBuffer()));
+const fuente = new Font(new TTFLoader().parse(await (await fetch("./node_modules/@fontsource/inter/files/inter-latin-900-italic.woff")).arrayBuffer()));
 const original = new Image(); original.src = "/logo-original.png"; await original.decode();
 // Medidas del original, en sus propios píxeles: recorte útil, línea de base y tramo que ocupa "nte".
 const LOGO = { x: 150, y: 130, w: 1772, h: 450, base: 536, nte: [1308, 1826] };
 const ALTO_X = 0.76, BORDE = "#04182b";
-const BLANCO = ["#ffffff", "#dfeaf3", "#8fa9bf"], CELESTE = ["#25c4ff", "#0d93f7", "#0563b4"];
+const BLANCO = ["#ffffff", "#dfeaf3", "#8fa9bf"];
 
 function pieza(geo, [arriba, abajo, costado], prof) {
   const p = geo.attributes.position, n = geo.attributes.normal, col = new Float32Array(p.count * 3), a = new THREE.Color(arriba), b = new THREE.Color(abajo), c = new THREE.Color(costado), t = new THREE.Color();
@@ -23,19 +23,19 @@ function pieza(geo, [arriba, abajo, costado], prof) {
   return new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .42, specularIntensity: .45, metalness: 0, clearcoat: .35, clearcoatRoughness: .2 }));
 }
 
-// Devuelve "news." vista de frente en un lienzo transparente; `em` es el cuerpo de la letra en píxeles.
+// Devuelve "news" vista de frente en un lienzo transparente; `em` es el cuerpo de la letra en píxeles.
 function news(em, { junto = -.075, borde = .036, caida = .04 } = {}) {
   const grupo = new THREE.Group(), prof = .12;
   const frente = { bevelEnabled: true, bevelThickness: .075, bevelSize: .044, bevelOffset: -.044, bevelSegments: 14, curveSegments: 28, depth: prof };
   const fondo = { ...frente, bevelSize: borde, bevelOffset: 0, bevelThickness: .01, depth: .02 }, oscuro = new THREE.MeshBasicMaterial({ color: BORDE });
-  const poner = (formas, x, color) => {
-    const m = pieza(new THREE.ExtrudeGeometry(formas, frente), color, prof); m.position.set(x, 0, .1); grupo.add(m);
+  const poner = (formas, x) => {
+    const m = pieza(new THREE.ExtrudeGeometry(formas, frente), BLANCO, prof); m.position.set(x, 0, .1); grupo.add(m);
     // El borde oscuro rodea la letra y cae un poco hacia abajo: es la sombra que la despega de los fondos claros.
     for (let k = 0; k <= 6; k++) { const s = new THREE.Mesh(new THREE.ExtrudeGeometry(formas, fondo), oscuro); s.position.set(x, -caida * k / 6, -.1 - k * .001); grupo.add(s); }
   };
   let x = borde;
-  for (const l of "news") { poner(fuente.generateShapes(l, 1), x, BLANCO); x += fuente.data.glyphs[l].ha / fuente.data.resolution + junto; }
-  const r = .158; x += r + .1; const circulo = new THREE.Shape().absarc(0, r, r, 0, Math.PI * 2); poner([circulo], x, CELESTE); x += r + borde;
+  for (const l of "news") { poner(fuente.generateShapes(l, 1), x); x += fuente.data.glyphs[l].ha / fuente.data.resolution + junto; }
+  x += borde - junto;
   const [arriba, abajo] = [ALTO_X + borde + .02, -borde - caida - .02], ancho = Math.ceil(x * em), alto = Math.ceil((arriba - abajo) * em);
   const esc = new THREE.Scene(); esc.add(grupo);
   const ren = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); ren.setPixelRatio(2); ren.setSize(ancho, alto); ren.setClearColor(0, 0);

@@ -10,7 +10,7 @@ Las notas se escriben en archivos JSON, se validan y se publican como páginas e
 
 La sección se llama **Latente News** en los tres idiomas y se arma como la portada de un diario: la nota más nueva va grande, con dos al costado, y las demás en filas de distinto ancho. El orden sale de `publicado`, así que la nota principal del día se publica última (uno o dos minutos después de las otras).
 
-El logo de Latente News es el logo original de la portada (`frontend/public/latente-logo-3d.png`), sin cambios, con «news.» más chica al lado: la misma letra en 3D, blanca y sombreada, con el punto celeste. Está en `frontend/public/images/brand/latente-news-logo-<claro|oscuro>-<560|1120>.webp`. Se dibuja con `node tools/notas/marca.mjs carpeta` y después se recorta y se achica; las dos versiones son para el tema claro y el oscuro.
+El logo de Latente News es el logo original de la portada (`frontend/public/latente-logo-3d.png`), sin cambios, con «news» más chica al lado: la misma letra en 3D, en cursiva, blanca y sombreada, sin punto al final. Está en `frontend/public/images/brand/latente-news-cursiva-<claro|oscuro>-<560|1120>.webp`. Se dibuja con `node tools/notas/marca.mjs carpeta` y después se recorta y se achica (si cambia el dibujo, conviene cambiar también el nombre del archivo, porque los navegadores guardan las imágenes una hora); las dos versiones son para el tema claro y el oscuro.
 
 La zona de noticias de la portada y el acceso «Noticias» del menú siguen el selector de idioma del sitio. En la página de un deporte que todavía no tiene notas propias se conserva la zona anterior de titulares.
 

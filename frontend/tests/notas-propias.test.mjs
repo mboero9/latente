@@ -67,7 +67,7 @@ test("Latente News se arma como la portada de un diario, sin notas sueltas ni re
   const muchas = Array.from({ length: 11 }, (_, i) => ({ ...base, slug: `${base.slug}-${i}` })), html = diario(muchas);
   assert.equal(html.match(/<article class="tarjeta principal">/g).length, 1);
   assert.equal(new Set([...html.matchAll(/<article class="tarjeta[^>]*><a href="([^"]+)"/g)].map((m) => m[1])).size, 11);
-  for (const l of Object.keys(IDIOMAS)) assert.match(paginasListado(l, notas)[0].html, /<h1 class="cabezal-marca"><img class="logo-claro" src="\/images\/brand\/latente-news-logo-claro-1120\.webp"[^>]*alt="Latente News"/);
+  for (const l of Object.keys(IDIOMAS)) assert.match(paginasListado(l, notas)[0].html, /<h1 class="cabezal-marca"><img class="logo-claro" src="\/images\/brand\/latente-news-cursiva-claro-1120\.webp"[^>]*alt="Latente News"/);
 });
 
 test("el resumen para la aplicación no mezcla idiomas ni enlaza a otros sitios", () => {
@@ -137,5 +137,5 @@ test("las actividades del menú tienen filtro propio, ícono y al menos una nota
 });
 
 test("el logo de Latente News está en los dos temas y en los dos tamaños", () => {
-  for (const tema of ["claro", "oscuro"]) for (const w of [560, 1120]) assert.ok(existsSync(new URL(`../public/images/brand/latente-news-logo-${tema}-${w}.webp`, import.meta.url)));
+  for (const tema of ["claro", "oscuro"]) for (const w of [560, 1120]) assert.ok(existsSync(new URL(`../public/images/brand/latente-news-cursiva-${tema}-${w}.webp`, import.meta.url)));
 });
