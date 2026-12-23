@@ -1,0 +1,177 @@
+{
+  "idioma": "es",
+  "slug": "hincapie-renueva-arsenal-2032-camino-talleres",
+  "deporte": "futbol",
+  "paises": [
+    "EC",
+    "AR"
+  ],
+  "competicion": "Premier League",
+  "titulo": "Hincapié renovó con el Arsenal hasta 2032: el camino que arrancó en Talleres de Córdoba",
+  "bajada": "El defensor ecuatoriano sumó un año a su contrato con el líder de la Premier League. En 2020, Talleres había pagado un millón de dólares por la mitad de su pase.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T18:51:00-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Premier League",
+    "color": "#c8102e",
+    "icono": "futbol",
+    "titular": [
+      "Hincapié,",
+      "hasta 2032"
+    ],
+    "dato": "De Talleres al líder de la Premier",
+    "camisetas": [
+      {
+        "patron": "rayas",
+        "colores": [
+          "#12275a",
+          "#ffffff"
+        ],
+        "vivo": "#12275a"
+      },
+      {
+        "patron": "liso",
+        "colores": [
+          "#d3182b",
+          "#ffffff",
+          "#ffffff"
+        ],
+        "mangas": "#ffffff",
+        "vivo": "#ffffff",
+        "numero": "5"
+      }
+    ],
+    "hinchada": [
+      "#d3182b",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: una camiseta a rayas azules y blancas y otra roja con mangas blancas, con una pelota entre las dos, en una cancha de fútbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Piero Hincapié firmó este miércoles un contrato nuevo con el Arsenal. El acuerdo lo lleva hasta 2032, un año más que el anterior, y llega seis meses después de que el club inglés lo comprara en forma definitiva."
+    },
+    {
+      "tipo": "p",
+      "texto": "Tiene 24 años y ya jugó 54 partidos con esa camiseta. El domingo metió uno de los goles del 3 a 2 al Manchester United, el triunfo que deja al Arsenal como líder en Navidad, con seis puntos de ventaja."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "Hincapié en el Arsenal",
+      "items": [
+        {
+          "valor": "54",
+          "texto": "partidos jugados"
+        },
+        {
+          "valor": "2032",
+          "texto": "fin del contrato"
+        },
+        {
+          "valor": "24",
+          "texto": "años de edad"
+        },
+        {
+          "valor": "3",
+          "texto": "equipos desde que salió de Ecuador"
+        }
+      ],
+      "datos": "Primicias y dpa"
+    },
+    {
+      "tipo": "h2",
+      "texto": "De Córdoba a Londres"
+    },
+    {
+      "tipo": "p",
+      "texto": "Talleres lo fue a buscar a Independiente del Valle en agosto de 2020. Pagó un millón de dólares por el 50% de los derechos y lo disfrutó un año: en agosto de 2021 ya estaba en el Bayer Leverkusen."
+    },
+    {
+      "tipo": "p",
+      "texto": "En Alemania ganó la Bundesliga y la copa nacional en la temporada 2023-24. En septiembre de 2025 pasó a préstamo al Arsenal. En su primer año en Inglaterra fue campeón de la Premier League y jugó la final de la Champions, que su equipo perdió por penales con el PSG."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "El recorrido de Hincapié",
+      "hitos": [
+        {
+          "fecha": "Agosto de 2020",
+          "titulo": "Llega a Talleres",
+          "texto": "Un millón de dólares por la mitad del pase"
+        },
+        {
+          "fecha": "Agosto de 2021",
+          "titulo": "Se va al Leverkusen"
+        },
+        {
+          "fecha": "2024",
+          "titulo": "Gana la Bundesliga y la copa de Alemania"
+        },
+        {
+          "fecha": "Septiembre de 2025",
+          "titulo": "Préstamo al Arsenal",
+          "texto": "Termina la temporada campeón de la Premier"
+        },
+        {
+          "fecha": "23 de diciembre de 2026",
+          "titulo": "Renueva hasta 2032",
+          "destacado": true
+        }
+      ],
+      "datos": "Primicias, El Futbolero y Wikipedia"
+    },
+    {
+      "tipo": "h2",
+      "texto": "El líder cuida a los suyos"
+    },
+    {
+      "tipo": "p",
+      "texto": "La firma no es un caso aislado. Es el tercer jugador del Arsenal que renueva en 15 días, después de Declan Rice y Jurrien Timber, según la agencia dpa. En el último año y medio también lo hicieron Bukayo Saka, Gabriel, William Saliba y Myles Lewis-Skelly."
+    },
+    {
+      "tipo": "p",
+      "texto": "“Quiero ganar todo con esta camiseta”, dijo Hincapié en el anuncio del club. La próxima chance de sumar es el domingo 27, cuando el Arsenal visite al Crystal Palace a las 16:00 de Argentina, las 14:00 de Ecuador."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Arsenal en Latente",
+      "url": "/#/team/42"
+    },
+    {
+      "texto": "Tabla de la Premier League",
+      "url": "/#/table/39"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Primicias",
+      "titulo": "Oficial: Piero Hincapié renueva su contrato con el Arsenal hasta el 2032",
+      "url": "https://www.primicias.ec/deportes/futbol/piero-hincapie-renovacion-contrato-arsenal-premier-league-140120/"
+    },
+    {
+      "medio": "dpa",
+      "titulo": "Hincapie becomes latest Arsenal player to sign new contract",
+      "url": "https://sports.yahoo.com/soccer/articles/hincapie-becomes-latest-arsenal-player-123327404.html"
+    },
+    {
+      "medio": "El Futbolero",
+      "titulo": "Arsenal invertirá 52 millones para quedarse con Piero Hincapié",
+      "url": "https://www.elfutbolero.com.ec/piero-hincapie/arsenal-invertira-52-millones-para-quedarse-con-piero-hincapie-20260602.html"
+    },
+    {
+      "medio": "Olé",
+      "titulo": "De Talleres de Córdoba a figura en la Premier League: Piero Hincapié renovó con el Arsenal hasta 2032",
+      "url": "https://www.ole.com.ar/futbol-internacional/inglaterra/arsenal-premierleague-pierohincapie-mikelarteta-talleresdecordoba-bayerleverkusen-gunners_0_l3bHGkrktM.html"
+    },
+    {
+      "medio": "Wikipedia",
+      "titulo": "Piero Hincapié",
+      "url": "https://en.wikipedia.org/wiki/Piero_Hincapi%C3%A9"
+    }
+  ]
+}

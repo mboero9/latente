@@ -1,0 +1,143 @@
+{
+  "idioma": "en",
+  "slug": "mlb-lockout-three-weeks-no-date-salary-cap",
+  "deporte": "mlb",
+  "paises": [
+    "US"
+  ],
+  "competicion": "MLB",
+  "titulo": "Three weeks into MLB's lockout, the date of the next meeting is still blank",
+  "bajada": "Owners and players held their last session of 2026 without touching the salary cap. Camps are scheduled to open in less than seven weeks.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T18:49:00-03:00",
+  "portada": {
+    "escena": "beisbol",
+    "kicker": "MLB lockout",
+    "color": "#0b3d6e",
+    "icono": "beisbol",
+    "titular": [
+      "21 days,",
+      "no deal"
+    ],
+    "dato": "Talks are expected to resume in January",
+    "pelota": "grande",
+    "hinchada": [
+      "#0b3d6e",
+      "#c8323c"
+    ],
+    "alt": "3D illustration: a baseball with red stitching in the foreground on the grass of a ballpark, with blue and red stands"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Major League Baseball's lockout turned three weeks old on Wednesday, and nobody has set a date for the next meeting. Talks are expected to resume in January, after the holidays."
+    },
+    {
+      "tipo": "p",
+      "texto": "The last bargaining session of 2026 took place on December 17. The two sides went over non-economic subjects, including the rules on player transactions, and left the main one alone. Owners want a salary cap. Players do not."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "The lockout calendar",
+      "hitos": [
+        {
+          "fecha": "December 2",
+          "titulo": "Owners lock out the players"
+        },
+        {
+          "fecha": "December 17",
+          "titulo": "Last session of 2026",
+          "texto": "No talks on the salary cap"
+        },
+        {
+          "fecha": "January",
+          "titulo": "Talks resume",
+          "texto": "No date set yet",
+          "destacado": true
+        },
+        {
+          "fecha": "February 9",
+          "titulo": "Spring training workouts scheduled to begin"
+        },
+        {
+          "fecha": "March 24",
+          "titulo": "Opening Day"
+        }
+      ],
+      "datos": "AP, NBC News and Deseret News"
+    },
+    {
+      "tipo": "h2",
+      "texto": "What the owners are asking for"
+    },
+    {
+      "tipo": "p",
+      "texto": "The league's proposal includes a hard cap of $258.2 million per team in 2028 and a payroll floor of $180.2 million, according to the Associated Press. That is a gap of $78 million between the most and the least a club could spend."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "MLB's payroll proposal for 2028",
+      "bajada": "Millions of dollars per team",
+      "filas": [
+        {
+          "nombre": "Hard cap",
+          "valor": 258.2,
+          "rotulo": "$258.2M",
+          "destacado": true
+        },
+        {
+          "nombre": "Floor",
+          "valor": 180.2,
+          "rotulo": "$180.2M"
+        }
+      ],
+      "datos": "Associated Press"
+    },
+    {
+      "tipo": "p",
+      "texto": "The offer also has parts players would like, such as earlier free agency and a higher minimum salary. NBC News reported that all of it depends on the union accepting the cap, which it strongly opposes."
+    },
+    {
+      "tipo": "h2",
+      "texto": "What still moves"
+    },
+    {
+      "tipo": "p",
+      "texto": "Free agents cannot sign major league contracts during the lockout, but minor league deals are still possible. The Dodgers used that route for Heston Kjerstad, the No. 2 pick in the 2020 draft, and Abraham Toro, The Athletic reported on Wednesday."
+    },
+    {
+      "tipo": "p",
+      "texto": "The clock is not an emergency yet. From Wednesday there are 48 days until camps are due to open and 91 until Opening Day. January will show whether either side is willing to talk about the number that matters."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "MLB on Latente",
+      "url": "/#/sport/mlb"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "The Baltimore Banner / AP",
+      "titulo": "MLB lockout: No discussion of key proposal in last bargaining of 2026",
+      "url": "https://www.thebanner.com/sports/orioles-mlb/mlb-lockout-bargaining-session-2026-22R3GZPOOZD7JICCUWKC6ACOZE/"
+    },
+    {
+      "medio": "Deseret News",
+      "titulo": "MLB lockout talks end year with no salary cap deal",
+      "url": "https://www.deseret.com/sports/2026/12/18/mlb-lockout-talks-end-year-with-no-salary-cap-deal/"
+    },
+    {
+      "medio": "NBC News",
+      "titulo": "MLB, MLBPA continue non-economic discussions in final meeting of 2026",
+      "url": "https://sports.yahoo.com/mlb/articles/mlb-mlbpa-continue-non-economic-222711698.html"
+    },
+    {
+      "medio": "The Athletic",
+      "titulo": "Dodgers sign Heston Kjerstad, Abraham Toro to minor-league deals",
+      "url": "https://www.nytimes.com/athletic/7886212/2026/12/23/dodgers-sign-heston-kjerstad/"
+    }
+  ]
+}

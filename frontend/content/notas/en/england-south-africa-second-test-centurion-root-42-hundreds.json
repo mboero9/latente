@@ -1,0 +1,170 @@
+{
+  "idioma": "en",
+  "slug": "england-south-africa-second-test-centurion-root-42-hundreds",
+  "deporte": "cricket",
+  "paises": [
+    "GB"
+  ],
+  "competicion": "South Africa v England",
+  "titulo": "Root's 42nd Test hundred gives England a lead to defend in Centurion on Boxing Day",
+  "bajada": "England won the first Test in Johannesburg by 218 runs, with a day to spare. The second starts on Saturday at 8am UK time.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T18:51:00-03:00",
+  "portada": {
+    "escena": "estudio",
+    "kicker": "Test cricket",
+    "color": "#1d3f8f",
+    "icono": "cricket",
+    "titular": [
+      "Root moves",
+      "up to third"
+    ],
+    "dato": "Most Test hundreds of all time",
+    "columnas": [
+      {
+        "valor": 51,
+        "rotulo": "51",
+        "nombre": "Tendulkar",
+        "color": "#8aa4b8"
+      },
+      {
+        "valor": 45,
+        "rotulo": "45",
+        "nombre": "Kallis",
+        "color": "#8aa4b8"
+      },
+      {
+        "valor": 42,
+        "rotulo": "42",
+        "nombre": "Root",
+        "color": "#1d3f8f"
+      },
+      {
+        "valor": 41,
+        "rotulo": "41",
+        "nombre": "Ponting",
+        "color": "#8aa4b8"
+      }
+    ],
+    "alt": "3D illustration: four columns compare Test hundreds: Tendulkar 51, Kallis 45, Root 42 and Ponting 41"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "England will spend Christmas in South Africa with a lead to protect. They won the first Test at the Wanderers by 218 runs on Sunday, inside four days, and the second begins on Saturday at SuperSport Park in Centurion."
+    },
+    {
+      "tipo": "p",
+      "texto": "Joe Root settled it. The captain made an unbeaten 148 from 177 balls in the second innings and declared with South Africa needing 551 to win."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "The first Test, innings by innings",
+      "bajada": "The Wanderers, December 17-20",
+      "columnas": [
+        "Team",
+        "1st innings",
+        "2nd innings"
+      ],
+      "destacadas": [
+        0
+      ],
+      "filas": [
+        [
+          "England",
+          "372",
+          "328-8 dec"
+        ],
+        [
+          "South Africa",
+          "150",
+          "332"
+        ]
+      ],
+      "datos": "ESPN and World In Sport"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Only two names above him"
+    },
+    {
+      "tipo": "p",
+      "texto": "It was Root's 42nd Test century. It took him past Ricky Ponting and into third place on the all-time list, with only Sachin Tendulkar and Jacques Kallis ahead."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Most hundreds in Test cricket",
+      "filas": [
+        {
+          "nombre": "Sachin Tendulkar",
+          "valor": 51
+        },
+        {
+          "nombre": "Jacques Kallis",
+          "valor": 45
+        },
+        {
+          "nombre": "Joe Root",
+          "valor": 42,
+          "destacado": true
+        },
+        {
+          "nombre": "Ricky Ponting",
+          "valor": 41
+        }
+      ],
+      "datos": "World In Sport and Heyday, after the first Test"
+    },
+    {
+      "tipo": "h2",
+      "texto": "South Africa have been warned"
+    },
+    {
+      "tipo": "p",
+      "texto": "The home side were bowled out for 150 at the first attempt, but the chase was a different story. Marques Ackerman hit 124 and captain Temba Bavuma made 81 before Gus Atkinson, with four for 51, and Ollie Robinson, with three for 69, finished the job."
+    },
+    {
+      "tipo": "p",
+      "texto": "Bavuma says the “defeat has woken us up”, The Guardian reported on Wednesday. The arithmetic is simple: this is a three-match series, so South Africa have to win in Centurion to have any chance of taking it."
+    },
+    {
+      "tipo": "p",
+      "texto": "Play starts at 10am local time, 8am in the UK. The third and last Test begins in Cape Town on January 3."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Cricket on Latente",
+      "url": "/#/sport/cricket"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "ESPN",
+      "titulo": "South Africa vs England, 2nd Test",
+      "url": "https://www.espn.com/cricket/series/19430/game/1525672/south-africa-vs-england-2nd-test-icc-world-test-championship-2025-2027"
+    },
+    {
+      "medio": "World In Sport",
+      "titulo": "Joe Root's Century and Atkinson's Four Wickets Propel England to Series Lead",
+      "url": "https://worldinsport.com/england-beat-south-africa-by-218-runs-in-first-test/"
+    },
+    {
+      "medio": "Heyday",
+      "titulo": "England beat South Africa by 218 runs as Root passes Ponting",
+      "url": "https://heyday.news/articles/england-south-africa-first-test-win-218-runs-joe-root-ponting-9bbf2fff"
+    },
+    {
+      "medio": "Cricket Times",
+      "titulo": "SA vs ENG Test Series 2026-27: fixtures, squads and telecast",
+      "url": "https://crickettimes.com/2026/12/sa-vs-eng-test-series-2026-27-fixtures-squads-telecast-and-live-streaming-details/"
+    },
+    {
+      "medio": "The Guardian",
+      "titulo": "Ollie Robinson says England are a stronger team without Stokes in bowling lineup",
+      "url": "https://www.theguardian.com/sport/2026/dec/23/ollie-robinson-england-stronger-team-without-ben-stokes-cricket"
+    }
+  ]
+}

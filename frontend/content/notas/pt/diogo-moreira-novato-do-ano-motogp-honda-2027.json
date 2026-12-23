@@ -1,0 +1,147 @@
+{
+  "idioma": "pt",
+  "slug": "diogo-moreira-novato-do-ano-motogp-honda-2027",
+  "deporte": "motogp",
+  "paises": [
+    "BR"
+  ],
+  "competicion": "MotoGP",
+  "titulo": "Diogo Moreira, novato do ano da MotoGP, vai estrear pela equipe de fábrica da Honda",
+  "bajada": "O brasileiro de 22 anos já tinha sido o melhor estreante na Moto3 e na Moto2. No fim de janeiro, volta à pista com a moto do novo regulamento.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T18:49:00-03:00",
+  "portada": {
+    "escena": "estudio",
+    "kicker": "MotoGP 2027",
+    "color": "#c4392b",
+    "icono": "motor",
+    "titular": [
+      "Moreira",
+      "sobe de equipe"
+    ],
+    "dato": "Novato do ano em 2026, piloto de fábrica em 2027",
+    "trofeo": true,
+    "alt": "Ilustração 3D: um troféu dourado genérico num estúdio de luz clara"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Diogo Moreira fechou a primeira temporada na MotoGP com o prêmio de novato do ano e um lugar melhor para 2027. O brasileiro de 22 anos deixa a LCR e passa para a equipe oficial da Honda, onde vai dividir os boxes com o francês Fabio Quartararo."
+    },
+    {
+      "tipo": "p",
+      "texto": "O prêmio completa uma sequência rara. Moreira já tinha sido o melhor estreante da Moto3, em 2022, e da Moto2, em 2024. E, em 2025, foi campeão mundial da Moto2, o título que lhe abriu a porta da categoria principal."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "A escalada de Diogo Moreira",
+      "hitos": [
+        {
+          "fecha": "2022",
+          "titulo": "Novato do ano na Moto3"
+        },
+        {
+          "fecha": "2024",
+          "titulo": "Novato do ano na Moto2"
+        },
+        {
+          "fecha": "2025",
+          "titulo": "Campeão mundial da Moto2"
+        },
+        {
+          "fecha": "2026",
+          "titulo": "Novato do ano na MotoGP",
+          "texto": "Pela LCR Honda"
+        },
+        {
+          "fecha": "2027",
+          "titulo": "Equipe de fábrica da Honda",
+          "destacado": true
+        }
+      ],
+      "datos": "Moto.it, Wikipedia e Grande Prêmio"
+    },
+    {
+      "tipo": "h2",
+      "texto": "O sábado de Motegi"
+    },
+    {
+      "tipo": "p",
+      "texto": "O melhor resultado veio no Japão. Moreira cruzou a linha da corrida sprint em quarto e herdou o segundo lugar com as punições a dois pilotos que estavam à frente, segundo a Gazeta Esportiva."
+    },
+    {
+      "tipo": "p",
+      "texto": "Foi o primeiro pódio de um brasileiro na categoria principal em 19 anos. O último tinha sido o de Alexandre Barros, terceiro colocado no GP da Itália de 2007."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "O ano de Moreira em números",
+      "items": [
+        {
+          "valor": "2º",
+          "texto": "na sprint do Japão, seu melhor resultado"
+        },
+        {
+          "valor": "19",
+          "texto": "anos sem um brasileiro no pódio"
+        },
+        {
+          "valor": "15º",
+          "texto": "no campeonato, segundo o Grande Prêmio"
+        },
+        {
+          "valor": "22",
+          "texto": "anos de idade"
+        }
+      ],
+      "datos": "Grande Prêmio e Gazeta Esportiva"
+    },
+    {
+      "tipo": "p",
+      "texto": "Logo depois daquele pódio, ele contou que a meta traçada no começo do ano era “brigar pelo top 15”. Foi exatamente onde terminou."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Moto nova para todo mundo"
+    },
+    {
+      "tipo": "p",
+      "texto": "A troca de equipe coincide com a do regulamento. Em 2027, os motores da MotoGP passam de 1.000 para 850 cilindradas, e até os mais experientes vão precisar se adaptar. O primeiro teste é em Sepang, na Malásia, nos dias 29 e 30 de janeiro."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "MotoGP no Latente",
+      "url": "/#/sport/motogp"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Grande Prêmio",
+      "titulo": "Retrospectiva 2026: Moreira cumpre metas em estreia e conquista vaga por mérito na Honda",
+      "url": "https://grandepremio.com/br/motogp/retrospectiva-2026-moreira-cumpre-metas-em-estreia-e-conquista-vaga-por-merito-na-honda/"
+    },
+    {
+      "medio": "Gazeta Esportiva",
+      "titulo": "Diogo Moreira mantém pés no chão na MotoGP e diz que primeiro pódio “não foi real”",
+      "url": "https://www.gazetaesportiva.com/todas-as-noticias/diogo-moreira-destaca-podio-no-japao-e-sonha-com-titulo-na-motogp/"
+    },
+    {
+      "medio": "Moto.it",
+      "titulo": "Diogo Moreira è il Rookie dell'anno 2026",
+      "url": "https://www.moto.it/news/motogp-diogo-moreira-e-il-rookie-dell-anno-2026.html"
+    },
+    {
+      "medio": "Motoo",
+      "titulo": "MotoGP 2027: equipes e pilotos definidos",
+      "url": "https://www.motoo.com.br/motogp-2027-equipes-e-pilotos-definidos-veja-como-fica-no-novo-grid/"
+    },
+    {
+      "medio": "Wikipedia",
+      "titulo": "Diogo Moreira",
+      "url": "https://en.wikipedia.org/wiki/Diogo_Moreira"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "idioma": "pt",
+  "slug": "neemias-queta-perto-da-volta-celtics-copa-nba-natal",
+  "deporte": "nba",
+  "paises": [
+    "PT"
+  ],
+  "competicion": "Boston Celtics",
+  "titulo": "Neemias Queta está perto da volta aos Celtics, a tempo do jogo de Natal contra o Miami",
+  "bajada": "O pivô português machucou o joelho direito na semana em que comemorou a Copa NBA. No Natal, o Boston joga em casa às 19h30 de Lisboa.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T18:51:00-03:00",
+  "portada": {
+    "escena": "basquet",
+    "kicker": "Portugal na NBA",
+    "color": "#0b7a43",
+    "icono": "basquet",
+    "titular": [
+      "Queta perto",
+      "da volta"
+    ],
+    "dato": "10,7 pontos e 7,3 rebotes por jogo na temporada",
+    "pintura": "#0b7a43",
+    "camisetas": [
+      {
+        "patron": "liso",
+        "colores": [
+          "#0b7a43",
+          "#ffffff",
+          "#ffffff"
+        ],
+        "vivo": "#ffffff",
+        "numero": "88",
+        "tipo": "basquet"
+      }
+    ],
+    "hinchada": [
+      "#0b7a43",
+      "#ffffff"
+    ],
+    "alt": "Ilustração 3D: camisa de basquete verde com detalhes brancos e o número 88, ao lado de uma bola, numa quadra de madeira"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Neemias Queta deve voltar logo ao Boston Celtics. O pivô português sofreu uma contusão no joelho direito na sexta-feira, contra o Utah Jazz, e ficou fora no domingo, diante do Detroit Pistons. No boletim médico para o jogo com o Portland Trail Blazers, aparece como provável."
+    },
+    {
+      "tipo": "p",
+      "texto": "Essa partida começa à 0h30 desta quinta em Lisboa, 21h30 de quarta em Brasília. O técnico Joe Mazzulla já tinha baixado a preocupação: “não é nada de muito grave”, disse, segundo A Bola."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "A temporada de Queta",
+      "items": [
+        {
+          "valor": "10,7",
+          "texto": "pontos por jogo"
+        },
+        {
+          "valor": "7,3",
+          "texto": "rebotes por jogo"
+        },
+        {
+          "valor": "61,5%",
+          "texto": "de acerto nos arremessos"
+        },
+        {
+          "valor": "26 de 29",
+          "texto": "jogos disputados"
+        }
+      ],
+      "datos": "A Bola, até 21 de dezembro"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Titular na final"
+    },
+    {
+      "tipo": "p",
+      "texto": "A parada chegou poucos dias depois de um título. Os Celtics venceram o San Antonio Spurs por 94 a 84 e conquistaram a Copa NBA pela primeira vez. Queta começou como titular e terminou com 7 pontos, 5 rebotes e 3 assistências em 22 minutos."
+    },
+    {
+      "tipo": "p",
+      "texto": "Durante a mesma competição, ele teve a melhor noite da carreira nos rebotes: 22 contra o Atlanta Hawks, com 11 pontos. O Boston perdeu por um ponto."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "Duas semanas de Queta",
+      "hitos": [
+        {
+          "fecha": "12 de dezembro",
+          "titulo": "Campeão da Copa NBA",
+          "texto": "94 a 84 sobre os Spurs, de madrugada em Lisboa"
+        },
+        {
+          "fecha": "18 de dezembro",
+          "titulo": "Sai machucado contra o Utah"
+        },
+        {
+          "fecha": "20 de dezembro",
+          "titulo": "Desfalca o time contra o Detroit"
+        },
+        {
+          "fecha": "24 de dezembro",
+          "titulo": "Provável contra o Portland",
+          "texto": "À 0h30 de Lisboa"
+        },
+        {
+          "fecha": "25 de dezembro",
+          "titulo": "Jogo de Natal contra o Miami",
+          "texto": "Às 19h30 de Lisboa",
+          "destacado": true
+        }
+      ],
+      "datos": "A Bola, Dia de Jogo e Borracha Laranja"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Líder do Leste"
+    },
+    {
+      "tipo": "p",
+      "texto": "O time tem motivos para não apressar ninguém. O Boston lidera a Conferência Leste, com 21 vitórias e 8 derrotas, e venceu o Detroit por 118 a 115 mesmo sem o português."
+    },
+    {
+      "tipo": "p",
+      "texto": "Na sexta-feira, dia 25, recebe o Miami Heat. O jogo começa às 19h30 em Lisboa e às 16h30 em Brasília."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NBA no Latente",
+      "url": "/#/sport/nba"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "A Bola",
+      "titulo": "Treinador dos Celtics atualiza situação física de Neemias Queta",
+      "url": "https://www.abola.pt/noticias/treinador-dos-celtics-atualiza-situacao-fisica-de-neemias-queta-2026122109221190048"
+    },
+    {
+      "medio": "Dia de Jogo",
+      "titulo": "Queta treina e deve jogar com o Portland",
+      "url": "https://diadejogo.pt/noticias/queta-volta-aos-treinos-e-deve-jogar-com-portland-2026-12-23"
+    },
+    {
+      "medio": "NBA Portugal",
+      "titulo": "Neemias Queta listado como provável para o duelo com os Trail Blazers",
+      "url": "https://www.nbaportugal.com/neemias-queta-listado-como-provavel-para-o-duelo-com-os-trail-blazers/"
+    },
+    {
+      "medio": "Borracha Laranja",
+      "titulo": "Neemias Queta e os Boston Celtics conquistam NBA Cup",
+      "url": "https://www.borrachalaranja.com/p/neemias-queta-e-os-boston-celtics-a01"
+    },
+    {
+      "medio": "Record",
+      "titulo": "Neemias Queta soma 11 pontos e 22 ressaltos mas não evita nova derrota dos Boston Celtics",
+      "url": "https://www.record.pt/modalidades/basquetebol/nba/detalhe/boston-celtics-atlanta-hawks-em-direto"
+    }
+  ]
+}

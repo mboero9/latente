@@ -1,0 +1,177 @@
+{
+  "idioma": "pt",
+  "slug": "botafogo-paulo-pezzolano-tecnico-serie-b-2027",
+  "deporte": "futbol",
+  "paises": [
+    "BR"
+  ],
+  "competicion": "Botafogo",
+  "titulo": "Botafogo aposta em Pezzolano para sair da Série B: em 2022, ele subiu com o Cruzeiro",
+  "bajada": "O uruguaio de 43 anos assinou até dezembro de 2027, com mais um ano garantido em caso de acesso. O clube caiu em 17º, a um ponto da salvação.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T18:53:00-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Série B 2027",
+    "color": "#1b2733",
+    "icono": "futbol",
+    "titular": [
+      "Botafogo tem",
+      "novo técnico"
+    ],
+    "dato": "Paulo Pezzolano, campeão da Série B em 2022",
+    "camisetas": [
+      {
+        "patron": "rayas",
+        "colores": [
+          "#ffffff",
+          "#141414"
+        ],
+        "vivo": "#141414"
+      }
+    ],
+    "hinchada": [
+      "#20262c",
+      "#ffffff"
+    ],
+    "alt": "Ilustração 3D: camisa listrada em preto e branco e uma bola num campo de futebol, com arquibancadas pretas e brancas"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "O Botafogo já tem técnico para a Série B. O clube anunciou nesta quarta-feira o uruguaio Paulo Pezzolano, de 43 anos, com contrato até dezembro de 2027. Se o time voltar à Série A, o vínculo é renovado por mais uma temporada."
+    },
+    {
+      "tipo": "p",
+      "texto": "Ele ocupa o lugar de Tite, que saiu depois do rebaixamento, e traz no currículo exatamente o que o clube precisa. Em 2022, levou o Cruzeiro ao título da Série B e garantiu o acesso com sete rodadas de antecedência."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "O Cruzeiro de Pezzolano na Série B de 2022",
+      "items": [
+        {
+          "valor": "78",
+          "texto": "pontos em 38 jogos"
+        },
+        {
+          "valor": "23",
+          "texto": "vitórias"
+        },
+        {
+          "valor": "9",
+          "texto": "empates"
+        },
+        {
+          "valor": "6",
+          "texto": "derrotas"
+        }
+      ],
+      "datos": "Lance! e Sportbuzz"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Caiu por um ponto"
+    },
+    {
+      "tipo": "p",
+      "texto": "O Botafogo terminou o Brasileirão em 17º, com 43 pontos: 11 vitórias, 10 empates e 17 derrotas. Três times ficaram logo acima, todos com 44. É o quarto rebaixamento da história do clube."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "A linha do rebaixamento em 2026",
+      "bajada": "Só o 17º caiu",
+      "columnas": [
+        "Posição",
+        "Time",
+        "Pontos",
+        "Gols sofridos"
+      ],
+      "destacadas": [
+        3
+      ],
+      "encabezado": 1,
+      "filas": [
+        [
+          "14º",
+          "Vitória",
+          "44",
+          "60"
+        ],
+        [
+          "15º",
+          "Mirassol",
+          "44",
+          "50"
+        ],
+        [
+          "16º",
+          "Grêmio",
+          "44",
+          "50"
+        ],
+        [
+          "17º",
+          "Botafogo",
+          "43",
+          "64"
+        ]
+      ],
+      "datos": "API-Football e Antenados no Futebol"
+    },
+    {
+      "tipo": "p",
+      "texto": "A tabela também mostra por onde começar. O time sofreu 64 gols em 38 partidas, mais do que qualquer um dos três que se salvaram por pouco."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Um reencontro marcado"
+    },
+    {
+      "tipo": "p",
+      "texto": "Pezzolano conhece o outro lado dessa história. Ele começou 2026 no Internacional, foi demitido em setembro com o time em 18º e viu o clube gaúcho terminar rebaixado. Em 2027, os dois vão se encontrar na Série B, agora como adversários."
+    },
+    {
+      "tipo": "p",
+      "texto": "Subir de divisão também não é novidade para ele fora do Brasil. Na temporada 2023/24, recolocou o Real Valladolid na primeira divisão da Espanha."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Botafogo no Latente",
+      "url": "/#/team/120"
+    },
+    {
+      "texto": "Classificação do Brasileirão",
+      "url": "/#/table/71"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Lance!",
+      "titulo": "Botafogo anuncia Paulo Pezzolano como novo técnico para 2027",
+      "url": "https://www.lance.com.br/botafogo/botafogo-anuncia-paulo-pezzolano-como-novo-tecnico-para-2027.html"
+    },
+    {
+      "medio": "ESPN Brasil",
+      "titulo": "Botafogo anuncia a contratação de Pezzolano para a Série B",
+      "url": "https://www.espn.com.br/futebol/botafogo/artigo/_/id/17670866/botafogo-anuncia-contratacao-pezzolano-serie-b"
+    },
+    {
+      "medio": "Agência Brasil",
+      "titulo": "Botafogo anuncia Paulo Pezzolano como técnico na campanha da Série B",
+      "url": "https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/botafogo-anuncia-paulo-pezzolano-como-tecnico-na-campanha-da-serie-b"
+    },
+    {
+      "medio": "Sportbuzz",
+      "titulo": "Botafogo anuncia Paulo Pezzolano e aposta em técnico campeão da Série B",
+      "url": "https://sportbuzz.com.br/futebol/2026/12/23/botafogo-anuncia-paulo-pezzolano-e-aposta-em-tecnico-campeao-da-serie-b-para-voltar-a-elite/"
+    },
+    {
+      "medio": "Antenados no Futebol",
+      "titulo": "Botafogo encerra 2026 rebaixado e com 64 gols sofridos no Brasileirão",
+      "url": "https://www.antenadosnofutebol.com.br/botafogo/botafogo-2026-rebaixado-64-gols-sofridos-brasileirao"
+    }
+  ]
+}

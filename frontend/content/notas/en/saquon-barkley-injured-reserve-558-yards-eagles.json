@@ -1,0 +1,172 @@
+{
+  "idioma": "en",
+  "slug": "saquon-barkley-injured-reserve-558-yards-eagles",
+  "deporte": "nfl",
+  "paises": [
+    "US"
+  ],
+  "competicion": "NFL",
+  "titulo": "Barkley's season ends at 558 yards, two years after he ran for 2,005",
+  "bajada": "The Eagles placed their running back on injured reserve a day before hosting Houston. His nine NFL seasons, side by side, show how steep the drop is.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T18:53:00-03:00",
+  "portada": {
+    "escena": "nfl",
+    "kicker": "Philadelphia Eagles",
+    "color": "#0b5a4a",
+    "icono": "nfl",
+    "titular": [
+      "2,005 yards.",
+      "Then 558."
+    ],
+    "dato": "Saquon Barkley's three years with the Eagles",
+    "columnas": [
+      {
+        "valor": 2005,
+        "rotulo": "2,005",
+        "nombre": "2024",
+        "color": "#0b5a4a"
+      },
+      {
+        "valor": 1140,
+        "rotulo": "1,140",
+        "nombre": "2025",
+        "color": "#3f8a7a"
+      },
+      {
+        "valor": 558,
+        "rotulo": "558",
+        "nombre": "2026",
+        "color": "#9fb3c3"
+      }
+    ],
+    "hinchada": [
+      "#0b5a4a",
+      "#c3ccd2"
+    ],
+    "alt": "3D illustration: three columns on a football field show Barkley's rushing yards with the Eagles: 2,005 in 2024, 1,140 in 2025 and 558 in 2026"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Saquon Barkley will not play again this season. Philadelphia placed the running back on injured reserve on Wednesday with a neck injury, a day before its Christmas Eve game against Houston."
+    },
+    {
+      "tipo": "p",
+      "texto": "He finishes with 558 rushing yards and six touchdowns in 12 games. It is his lowest total since 2020, when an injury ended his year after two games, and the first time he has fallen short of 1,000 yards with the Eagles."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Barkley's rushing yards, season by season",
+      "bajada": "Giants through 2023, Eagles since 2024",
+      "filas": [
+        {
+          "nombre": "2018",
+          "valor": 1307,
+          "rotulo": "1,307"
+        },
+        {
+          "nombre": "2019",
+          "valor": 1003,
+          "rotulo": "1,003"
+        },
+        {
+          "nombre": "2020",
+          "valor": 34
+        },
+        {
+          "nombre": "2021",
+          "valor": 593
+        },
+        {
+          "nombre": "2022",
+          "valor": 1312,
+          "rotulo": "1,312"
+        },
+        {
+          "nombre": "2023",
+          "valor": 962
+        },
+        {
+          "nombre": "2024",
+          "valor": 2005,
+          "rotulo": "2,005"
+        },
+        {
+          "nombre": "2025",
+          "valor": 1140,
+          "rotulo": "1,140"
+        },
+        {
+          "nombre": "2026",
+          "valor": 558,
+          "destacado": true
+        }
+      ],
+      "datos": "QuarterbackStats, Wikipedia and The Athletic"
+    },
+    {
+      "tipo": "h2",
+      "texto": "The third stinger"
+    },
+    {
+      "tipo": "p",
+      "texto": "Barkley left last weekend's loss in Seattle with his third stinger of the season, according to CBS Sports. He met with specialists this week and the team shut him down, The Big Lead reported."
+    },
+    {
+      "tipo": "p",
+      "texto": "The fall is hard to miss. Two seasons ago he ran for 2,005 yards. Last year he had 1,140. This season he gained barely more than a quarter of his 2024 total."
+    },
+    {
+      "tipo": "h2",
+      "texto": "What the Eagles do now"
+    },
+    {
+      "tipo": "p",
+      "texto": "Tank Bigsby is in line to start on Thursday, with Will Shipley also out, The Philadelphia Inquirer reported. Tanner McKee will be the quarterback. Kickoff is at 8:15 p.m. ET, on Prime Video."
+    },
+    {
+      "tipo": "p",
+      "texto": "The result matters little: Philadelphia is 4-10 and Houston, at 5-9, is already eliminated, according to Last Word On Sports. The bigger question comes later. Barkley is due $16 million in 2027, with only $2.5 million guaranteed, per The Big Lead."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NFL on Latente",
+      "url": "/#/sport/nfl"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "The Athletic",
+      "titulo": "Eagles RB Saquon Barkley placed on injured reserve, ending his 2026 season",
+      "url": "https://www.nytimes.com/athletic/7886575/2026/12/23/saquon-barkley-neck-injured-reserve-eagles/"
+    },
+    {
+      "medio": "The Philadelphia Inquirer",
+      "titulo": "Eagles injury report: Dallas Goedert slated to return, Tank Bigsby in line to start",
+      "url": "https://www.inquirer.com/eagles/nfl-week-16-injury-report-texans-saquon-barkley-dallas-goedert-20261223.html"
+    },
+    {
+      "medio": "CBS Sports",
+      "titulo": "Eagles' Saquon Barkley: Moving to IR, out for season",
+      "url": "https://www.cbssports.com/fantasy/football/news/eagles-saquon-barkley-moving-to-ir-out-for-season/"
+    },
+    {
+      "medio": "The Big Lead",
+      "titulo": "Eagles' Saquon Barkley placed on IR, officially ending 2026 season",
+      "url": "https://thebiglead.com/saquon-barkley-philadelphia-eagles-injured-reserve-2026-season"
+    },
+    {
+      "medio": "QuarterbackStats",
+      "titulo": "Saquon Barkley Stats: Rushing, Receiving and Game Logs",
+      "url": "https://quarterbackstats.com/players/saquon-barkley--3929630/"
+    },
+    {
+      "medio": "Last Word On Sports",
+      "titulo": "Texans Vs Eagles In Week 16",
+      "url": "https://lastwordonsports.com/nfl/2026/12/23/texans-vs-eagles-16-christmas/"
+    }
+  ]
+}

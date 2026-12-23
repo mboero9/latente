@@ -1,0 +1,191 @@
+{
+  "idioma": "es",
+  "slug": "merentiel-boca-oferta-tigres-clausula-18-millones",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "UY"
+  ],
+  "competicion": "Boca",
+  "titulo": "Tigres de México quiere a Merentiel: la oferta, la cláusula y los goles que Boca puede perder",
+  "bajada": "La propuesta es por el 70% del pase, según informó Olé. El uruguayo tiene contrato hasta diciembre de 2027 y una cláusula de salida de 18 millones de dólares.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T18:53:00-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Mercado de pases",
+    "color": "#0a4da2",
+    "icono": "dinero",
+    "titular": [
+      "Oferta por",
+      "Merentiel"
+    ],
+    "dato": "Tigres quiere el 70% del pase",
+    "camisetas": [
+      {
+        "patron": "banda",
+        "colores": [
+          "#0a3f8f",
+          "#f7c600",
+          "#0a3f8f"
+        ],
+        "vivo": "#f7c600",
+        "numero": "16"
+      }
+    ],
+    "hinchada": [
+      "#0a3f8f",
+      "#f7c600"
+    ],
+    "alt": "Ilustración 3D: camiseta azul con franja amarilla y el número 16 junto a una pelota, en una cancha de fútbol con tribunas azules y amarillas"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Miguel Merentiel tiene una oferta para irse de Boca. Tigres de México hizo llegar esta semana una propuesta por el 70% del pase, según informó Olé este miércoles. No trascendió cuánta plata hay sobre la mesa."
+    },
+    {
+      "tipo": "p",
+      "texto": "En los papeles, el club está cubierto: el contrato vence en diciembre de 2027 y la cláusula de rescisión es de 18 millones de dólares. El tema es otro. El delantero uruguayo, de 30 años, quiere mejorar sus condiciones y esa charla no avanza."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Los goles de Merentiel en Boca, año por año",
+      "bajada": "Son 67 en 192 partidos",
+      "filas": [
+        {
+          "nombre": "2023",
+          "valor": 18
+        },
+        {
+          "nombre": "2024",
+          "valor": 17
+        },
+        {
+          "nombre": "2025",
+          "valor": 15
+        },
+        {
+          "nombre": "2026",
+          "valor": 17,
+          "destacado": true
+        }
+      ],
+      "datos": "La Nación, al 27 de noviembre de 2026"
+    },
+    {
+      "tipo": "p",
+      "texto": "Lo que está en juego se ve en el gráfico. Merentiel fue el goleador del equipo en 2023, 2025 y 2026. A fines de noviembre llevaba 67 goles en 192 partidos, según la cuenta de La Nación, y en ninguno de sus cuatro años bajó de los 15."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un reclamo de un año y medio"
+    },
+    {
+      "tipo": "p",
+      "texto": "Su representante, Marcelo Tejera, sostiene que hace un año y medio que le pide a Boca una mejora del contrato. Asegura que el jugador se quiere quedar, “pero quiere salvar su carrera”, y habla de interés de México y de Arabia Saudita."
+    },
+    {
+      "tipo": "p",
+      "texto": "Juan Román Riquelme respondió con el calendario en la mano. “Merentiel tiene contrato con nosotros hasta fin de año”, dijo, en referencia a 2027. El presidente también aclaró que el club está conforme con su rendimiento."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "Merentiel y Boca, paso a paso",
+      "hitos": [
+        {
+          "fecha": "Principios de 2023",
+          "titulo": "Llega a préstamo",
+          "texto": "Desde Palmeiras"
+        },
+        {
+          "fecha": "Noviembre de 2023",
+          "titulo": "Boca lo compra",
+          "texto": "Tres millones de dólares por el 70%"
+        },
+        {
+          "fecha": "Febrero de 2024",
+          "titulo": "Renueva hasta diciembre de 2027"
+        },
+        {
+          "fecha": "Diciembre de 2026",
+          "titulo": "Oferta de Tigres",
+          "texto": "También por el 70% del pase",
+          "destacado": true
+        }
+      ],
+      "datos": "La Nación, Goal y Diario Panorama"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Entre los extranjeros con más goles"
+    },
+    {
+      "tipo": "p",
+      "texto": "Boca pagó tres millones de dólares por ese 70% en noviembre de 2023. Desde entonces el uruguayo se metió en la historia: entre los extranjeros, solo tres hicieron más goles que él en el club, según La Nación. El que tiene más cerca es Paulo Valentim."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Extranjeros con más goles en Boca",
+      "filas": [
+        {
+          "nombre": "Benítez Cáceres",
+          "valor": 114
+        },
+        {
+          "nombre": "S. Martínez",
+          "valor": 86
+        },
+        {
+          "nombre": "P. Valentim",
+          "valor": 71
+        },
+        {
+          "nombre": "Merentiel",
+          "valor": 67,
+          "destacado": true
+        }
+      ],
+      "datos": "La Nación, al 27 de noviembre de 2026"
+    },
+    {
+      "tipo": "p",
+      "texto": "El plantel vuelve a entrenarse el 2 de enero. Hasta entonces la dirigencia tiene tres caminos: aceptar, negociar o esperar a que alguien pague la cláusula."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Boca en Latente",
+      "url": "/#/team/451"
+    },
+    {
+      "texto": "Liga Profesional",
+      "url": "/#/league/128"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Olé",
+      "titulo": "La oferta de México que recibió Boca por Merentiel",
+      "url": "https://www.ole.com.ar/boca-juniors/oferta-mexico-recibio-boca-merentiel_0_DtP32vMfaf.html"
+    },
+    {
+      "medio": "Diario Panorama",
+      "titulo": "Alerta en Boca: llegó una oferta desde México por Miguel Merentiel",
+      "url": "https://www.diariopanorama.com/noticia/577249/alerta-boca-llego-oferta-desde-mexico-miguel-merentiel-dirigencia-debera-tomar-decision"
+    },
+    {
+      "medio": "La Nación",
+      "titulo": "Miguel Merentiel, el goleador de Boca que va detrás de las grandes marcas del club",
+      "url": "https://www.lanacion.com.ar/deportes/futbol/boca-juniors/miguel-merentiel-el-goleador-de-boca-que-va-detras-de-las-grandes-marcas-del-club-y-suena-con-nid27112026/"
+    },
+    {
+      "medio": "Goal",
+      "titulo": "Los tremendos números de Miguel Merentiel en Boca",
+      "url": "https://www.goal.com/es/noticias/los-tremendos-numeros-de-miguel-merentiel-en-boca-partidos-goles-y-asistencias-de-la-bestia/blt17f13f3562a257ac"
+    }
+  ]
+}

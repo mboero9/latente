@@ -1,0 +1,183 @@
+{
+  "idioma": "es",
+  "slug": "alcaraz-six-kings-slam-2026-horarios-bajas-sinner",
+  "deporte": "tenis",
+  "paises": [
+    "ES"
+  ],
+  "competicion": "Six Kings Slam",
+  "titulo": "Alcaraz cierra el año en Riad: horarios del Six Kings Slam, que perdió a Sinner y a Fritz",
+  "bajada": "La exhibición va del domingo 27 al miércoles 30 de diciembre. El español entra directo en semifinales y el campeón se lleva seis millones de dólares.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T18:49:00-03:00",
+  "portada": {
+    "escena": "tenis",
+    "superficie": "dura",
+    "kicker": "Six Kings Slam",
+    "color": "#b3261e",
+    "icono": "tenis",
+    "titular": [
+      "Alcaraz",
+      "cierra en Riad"
+    ],
+    "dato": "Juega el lunes 28",
+    "raqueta": "#c62828",
+    "hinchada": [
+      "#c62828",
+      "#f7c600"
+    ],
+    "alt": "Ilustración 3D: una raqueta roja y una pelota sobre una cancha de tenis azul de superficie dura, con tribunas rojas y amarillas"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Carlos Alcaraz tiene un compromiso más antes de que termine 2026. El lunes 28 juega la semifinal del Six Kings Slam, la exhibición que reúne a seis tenistas en Riad, Arabia Saudita. Llega sin pasar por la primera ronda: él y Novak Djokovic esperan rival."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los otros cuatro salen a la cancha el domingo. Alexander Zverev se cruza con Casper Ruud, y el que gane va contra Alcaraz. Daniil Medvedev y Lorenzo Musetti definen quién enfrenta a Djokovic. El martes es de descanso y el miércoles 30 se juega la final."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "A qué hora se juega",
+      "bajada": "El segundo turno puede empezar más tarde",
+      "columnas": [
+        "Partido",
+        "Argentina",
+        "España"
+      ],
+      "destacadas": [
+        3
+      ],
+      "filas": [
+        [
+          "Dom 27 · Zverev - Ruud",
+          "11:30",
+          "15:30"
+        ],
+        [
+          "Dom 27 · Medvedev - Musetti",
+          "13:00",
+          "17:00"
+        ],
+        [
+          "Lun 28 · Semifinal de Djokovic",
+          "11:30",
+          "15:30"
+        ],
+        [
+          "Lun 28 · Semifinal de Alcaraz",
+          "13:00",
+          "17:00"
+        ],
+        [
+          "Mié 30 · Tercer puesto",
+          "11:30",
+          "15:30"
+        ]
+      ],
+      "datos": "La Web del Tenis y Canal Tenis"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Tres bajas y tres reemplazos"
+    },
+    {
+      "tipo": "p",
+      "texto": "El cuadro original se desarmó por las lesiones. No están Jannik Sinner, que ganó las dos ediciones anteriores, ni Taylor Fritz ni Alex de Miñaur. En sus lugares entraron Medvedev, Ruud y Musetti."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Quién sale y quién entra",
+      "columnas": [
+        "Baja",
+        "Reemplazo"
+      ],
+      "filas": [
+        [
+          "Jannik Sinner",
+          "Daniil Medvedev"
+        ],
+        [
+          "Taylor Fritz",
+          "Casper Ruud"
+        ],
+        [
+          "Alex de Miñaur",
+          "Lorenzo Musetti"
+        ]
+      ],
+      "datos": "La Web del Tenis y Tennis Now"
+    },
+    {
+      "tipo": "p",
+      "texto": "Para Alcaraz el dato no es menor. Llegó a las finales de 2024 y de 2025, y las dos las perdió contra Sinner: la primera en tres sets y la segunda por 6-2 y 6-4."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Mucha plata y ningún punto"
+    },
+    {
+      "tipo": "p",
+      "texto": "Cada jugador se asegura un millón y medio de dólares y el campeón llega a seis. Es casi la mitad de lo que el español cobró en todo el circuito este año: 13,18 millones, según el sitio Tennishead."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "El torneo en cuatro números",
+      "items": [
+        {
+          "valor": "6 M",
+          "texto": "de dólares para el campeón"
+        },
+        {
+          "valor": "1,5 M",
+          "texto": "de dólares por participar"
+        },
+        {
+          "valor": "0",
+          "texto": "puntos para el ranking"
+        },
+        {
+          "valor": "2",
+          "texto": "finales perdidas por Alcaraz"
+        }
+      ],
+      "datos": "Canal Tenis y Tennishead"
+    },
+    {
+      "tipo": "p",
+      "texto": "Como es una exhibición, el resultado no mueve el ranking de la ATP. Todos los partidos se ven por Netflix."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Partidos de tenis en Latente",
+      "url": "/#/sport/tennis"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "La Web del Tenis",
+      "titulo": "Six Kings Slam 2026: horarios y rival de Alcaraz",
+      "url": "https://www.lawebdeltenis.net/six-kings-slam-2026-alcaraz-horarios/"
+    },
+    {
+      "medio": "Canal Tenis",
+      "titulo": "Todo listo para el Six Kings Slam 2026: calendario, tenistas y orden de juego",
+      "url": "https://canaltenis.com/six-kings-slam-2026-calendario-tenistas-y-orden-de-juego/"
+    },
+    {
+      "medio": "Tennis Now",
+      "titulo": "Musetti and Ruud Replace Fritz and de Minaur in Six Kings Slam Field",
+      "url": "https://tennisnow.com/musetti-and-ruud-replace-fritz-and-de-minaur-in-six-kings-slam-field/"
+    },
+    {
+      "medio": "Tennishead",
+      "titulo": "The prize money Carlos Alcaraz could earn at the 2026 Six Kings Slam",
+      "url": "https://sports.yahoo.com/tennis/articles/prize-money-carlos-alcaraz-could-020000241.html"
+    }
+  ]
+}
