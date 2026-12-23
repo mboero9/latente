@@ -58,7 +58,8 @@ test("the competition order also applies when Inter Miami is absent", () => {
   assert.equal(selectSpotlight([moron, europe, argentina]).id, europe.id);
   assert.equal(selectSpotlight([europe, argentina]).id, europe.id);
   assert.equal(selectSpotlight([miami, argentina]).id, argentina.id);
-  assert.equal(selectSpotlight([miami, moron]).id, miami.id);
+  // Pedido editorial del 22/12/2026: el fútbol argentino va antes que la MLS.
+  assert.equal(selectSpotlight([miami, moron]).id, moron.id);
   assert.equal(selectSpotlight([miami]).id, miami.id);
   assert.equal(selectSpotlight([]), undefined);
 });
