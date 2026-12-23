@@ -1,0 +1,162 @@
+{
+  "idioma": "es",
+  "slug": "boca-premios-conmebol-2026-comparacion-palmeiras",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Copa Sudamericana",
+  "titulo": "Boca sumó US$ 16,28 millones en las copas de 2026, y más de la mitad llegó con el título",
+  "bajada": "La Conmebol publicó cuánto repartió en el año. Palmeiras, campeón de la Libertadores, se llevó más del doble que el campeón de la Sudamericana.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T12:06:00-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Premios Conmebol 2026",
+    "color": "#0a4da2",
+    "icono": "dinero",
+    "titular": [
+      "US$ 16,28",
+      "millones"
+    ],
+    "dato": "Lo que cobró Boca por las copas. Palmeiras, más del doble.",
+    "columnas": [
+      {
+        "valor": 16.28,
+        "rotulo": "16,28",
+        "nombre": "Boca",
+        "color": "#0a3f8f",
+        "camiseta": {
+          "patron": "banda",
+          "colores": [
+            "#0a3f8f",
+            "#f7c600"
+          ],
+          "vivo": "#f7c600"
+        }
+      },
+      {
+        "valor": 34.27,
+        "rotulo": "34,27",
+        "nombre": "Palmeiras",
+        "color": "#0b6b3a",
+        "camiseta": {
+          "patron": "liso",
+          "colores": [
+            "#0b6b3a",
+            "#ffffff"
+          ],
+          "vivo": "#ffffff"
+        }
+      }
+    ],
+    "hinchada": [
+      "#0a3f8f",
+      "#f7c600"
+    ],
+    "alt": "Ilustración 3D: dos columnas en un estadio comparan los 16,28 millones de dólares de Boca con los 34,27 millones de Palmeiras"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El año internacional de Boca ya tiene número final: 16.280.000 dólares. La cuenta junta lo que ganó en la Copa Libertadores, donde arrancó la temporada, y en la Sudamericana, que terminó levantando en Barranquilla después de vencer 2 a 0 a Atlético Mineiro."
+    },
+    {
+      "tipo": "p",
+      "texto": "El premio grande fue el del título. La Conmebol le paga 10 millones al campeón de la Sudamericana, así que unos 61 de cada 100 dólares que entraron por las copas dependieron de ganar ese partido."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "proporcion",
+      "titulo": "De dónde salieron los 16,28 millones de Boca",
+      "partes": [
+        {
+          "nombre": "Premio por ganar la Sudamericana",
+          "valor": 10,
+          "rotulo": "US$ 10 millones",
+          "color": "#0a3f8f"
+        },
+        {
+          "nombre": "Resto de la Sudamericana y la Libertadores",
+          "valor": 6.28,
+          "rotulo": "US$ 6,28 millones",
+          "color": "#f7c600"
+        }
+      ],
+      "datos": "Conmebol"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Palmeiras juega en otra escala"
+    },
+    {
+      "tipo": "p",
+      "texto": "La comparación con el campeón de la Libertadores muestra la distancia que hay entre los dos torneos. Palmeiras recibió 34.270.000 dólares: casi 18 millones más que Boca."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Lo que cobró cada campeón en 2026",
+      "bajada": "En millones de dólares",
+      "filas": [
+        {
+          "nombre": "Palmeiras",
+          "valor": 34.27,
+          "rotulo": "34,27",
+          "color": "#0b6b3a"
+        },
+        {
+          "nombre": "Boca",
+          "valor": 16.28,
+          "rotulo": "16,28",
+          "color": "#0a3f8f"
+        }
+      ],
+      "datos": "Conmebol"
+    },
+    {
+      "tipo": "p",
+      "texto": "En total, la confederación distribuyó 311.025.000 dólares entre los clubes que jugaron sus torneos este año. Once de cada 100 fueron para Palmeiras. A Boca le tocaron cinco."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los dos campeones se van a ver las caras en 2027 por la Recopa Sudamericana, y ahí el que gane vuelve a sumar."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Copa Sudamericana",
+      "url": "/#/league/11"
+    },
+    {
+      "texto": "Copa Libertadores",
+      "url": "/#/league/13"
+    },
+    {
+      "texto": "Boca Juniors",
+      "url": "/#/team/451"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Doble Amarilla",
+      "titulo": "Conmebol repartió más de US$ 311 millones en premios durante 2026",
+      "url": "https://www.dobleamarilla.com.ar/america/conmebol-repartio-mas-de-u-s-311-millones-en-premios-durante-2026--cuanto-recibieron-los-clubes-argentinos_a6b2b0ffaa5884fff3af2a149"
+    },
+    {
+      "medio": "ADNSUR",
+      "titulo": "La Conmebol repartió más de US$ 311 millones en premios en 2026",
+      "url": "https://www.adnsur.com.ar/deportes/la-conmebol-repartio-mas-de-u-s-311-millones-en-premios-en-2026--los-clubes-argentinos-recibieron-u-s-65-millones_a6b2b2b738c4c21c6b450da83"
+    },
+    {
+      "medio": "Misiones Online",
+      "titulo": "La Conmebol detalló cuánto recaudó Boca en 2026",
+      "url": "https://misionesonline.net/2026/12/23/copa-sudamericana-la-conmebol-detallo-cuanto-recaudo-boca-en-2026-us-16-280-000-entre-libertadores-y-sudamericana-menos-de-la-mitad-que-palmeiras/"
+    },
+    {
+      "medio": "Diario Panorama",
+      "titulo": "Cuánto dinero ganó Boca tras ser campeón de la Copa Sudamericana 2026",
+      "url": "https://www.diariopanorama.com/noticia/573764/fortuna-cuanto-dinero-gano-boca-tras-ser-campeon-copa-sudamericana-2026"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "idioma": "es",
+  "slug": "colapinto-temporada-2026-alpine-en-numeros",
+  "deporte": "f1",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Fórmula 1",
+  "titulo": "El año de Colapinto en números: 35 puntos, nueve carreras sumando y el puesto 12 del Mundial",
+  "bajada": "El argentino corrió por primera vez una temporada completa en la Fórmula 1 y aportó casi cuatro de cada diez puntos de Alpine.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T12:00:00-03:00",
+  "portada": {
+    "escena": "pista",
+    "kicker": "Fórmula 1 · 2026",
+    "color": "#0a63b0",
+    "icono": "f1",
+    "titular": [
+      "Colapinto,",
+      "35 puntos"
+    ],
+    "dato": "Su primera temporada completa, en números",
+    "auto": {
+      "colores": [
+        "#0b5fb4",
+        "#ff87bc",
+        "#ffffff"
+      ],
+      "numero": "43"
+    },
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: auto de Fórmula 1 genérico azul y rosa con el número 43, en una curva del circuito"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Franco Colapinto cerró 2026 con algo que no tenía: una temporada entera. Corrió los 23 Grandes Premios con Alpine, juntó 35 puntos y terminó 12° en un campeonato de 22 pilotos."
+    },
+    {
+      "tipo": "p",
+      "texto": "Sumó en nueve de esas 23 carreras. Sus mejores resultados fueron los sextos puestos de Canadá y Las Vegas, y tuvo tres abandonos."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "La temporada de Colapinto",
+      "items": [
+        {
+          "valor": "35",
+          "texto": "puntos"
+        },
+        {
+          "valor": "12°",
+          "texto": "en el Mundial de pilotos"
+        },
+        {
+          "valor": "9",
+          "texto": "carreras con puntos"
+        },
+        {
+          "valor": "6°",
+          "texto": "mejor resultado, dos veces"
+        }
+      ],
+      "datos": "Alpine y Fórmula 1"
+    },
+    {
+      "tipo": "h2",
+      "texto": "La vara de Gasly"
+    },
+    {
+      "tipo": "p",
+      "texto": "Puertas adentro, Pierre Gasly quedó arriba, con 54 puntos y el décimo lugar. Entre los dos hicieron los 89 que dejaron a Alpine sexto entre los equipos, y el argentino puso el 39% de esa cuenta."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "proporcion",
+      "titulo": "Quién hizo los 89 puntos de Alpine",
+      "partes": [
+        {
+          "nombre": "Pierre Gasly",
+          "valor": 54,
+          "rotulo": "54 puntos",
+          "color": "#0b5fb4"
+        },
+        {
+          "nombre": "Franco Colapinto",
+          "valor": 35,
+          "rotulo": "35 puntos",
+          "color": "#ff87bc"
+        }
+      ],
+      "datos": "Fórmula 1"
+    },
+    {
+      "tipo": "p",
+      "texto": "El cierre fue el 6 de diciembre en Abu Dhabi. Largó mal, tuvo que remontar y llegó 11°, a un lugar de sumar. Después de la carrera contó que con el equipo van a trabajar para entender mejor los neumáticos de cara a 2027."
+    },
+    {
+      "tipo": "p",
+      "texto": "Ahí está la cuenta pendiente: transformar en puntos los domingos en los que quedó cerca y achicar la diferencia con su compañero."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Fórmula 1 en Latente",
+      "url": "/#/sport/f1"
+    },
+    {
+      "texto": "Colapinto y la Fórmula 1",
+      "url": "/analisis/formula1-colapinto.html"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "BAE Negocios",
+      "titulo": "Alpine reconoció la temporada de Franco Colapinto",
+      "url": "https://www.baenegocios.com/deportes/alpine-reconocio-la-temporada-de-franco-colapinto-tras-su-primer-ano-completo-en-la-formula-1/"
+    },
+    {
+      "medio": "Ámbito",
+      "titulo": "Franco Colapinto cerró la temporada 2026 en Abu Dhabi",
+      "url": "https://www.ambito.com/deportes/franco-colapinto-cerro-la-temporada-2026-abu-dhabi-resultados-numeros-y-balance-su-ano-la-formula-1-alpine-n6353084"
+    },
+    {
+      "medio": "Parabrisas",
+      "titulo": "El balance de Franco Colapinto en Alpine",
+      "url": "https://parabrisas.perfil.com/noticias/formula-1/el-balance-de-franco-colapinto-en-alpine-sus-mejores-carreras-los-abandonos-y-su-posicion-final-en-2026.phtml"
+    },
+    {
+      "medio": "El Intransigente",
+      "titulo": "Colapinto aportó casi el 40% de los puntos de Alpine en 2026",
+      "url": "https://elintransigente.com/2026/12/08/colapinto-aporto-casi-40-puntos-alpine-2026-balance-frente-gasly/"
+    }
+  ]
+}

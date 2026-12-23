@@ -22,7 +22,7 @@ test("F1 live panel renders only real active classifications",()=>{
 test("Home keeps focus/news/history in the rail and promotes the active F1 session above the main content",()=>{
  const main=source("main.tsx");
  const rail=main.split('aria-label="Resumen de la jornada e históricos"',2)[1].split("</aside>",1)[0];
- const order=['<Focus match={spotlight}', '<LatenteNews compact vertical />', 'class="f1-home-feature panel"',
+ const order=['<Focus match={spotlight}', '<LatenteNotas />', 'class="f1-home-feature panel"',
    "<F1Champions compact/>","<CombatSportsPanel compact/>",'class="home-historics"',
    "<WorldScorersSection/>","<ClubHonours/>","<NationalHonours/>"];
  const positions=order.map(marker=>rail.indexOf(marker));

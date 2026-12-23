@@ -1,0 +1,151 @@
+{
+  "idioma": "en",
+  "slug": "manchester-united-bottom-premier-league-christmas-2026",
+  "deporte": "futbol",
+  "paises": [
+    "GB"
+  ],
+  "competicion": "Premier League",
+  "titulo": "Manchester United are bottom at Christmas for the first time since 1936: what the table says",
+  "bajada": "A 3-2 defeat at leaders Arsenal left United on 11 points from 16 games. Safety is two points away, and Nottingham Forest visit on Sunday.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T12:01:00-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Premier League",
+    "color": "#5b1a8b",
+    "icono": "futbol",
+    "titular": [
+      "United, last",
+      "at Christmas"
+    ],
+    "dato": "Points after 16 games",
+    "columnas": [
+      {
+        "valor": 37,
+        "rotulo": "37",
+        "nombre": "Arsenal",
+        "color": "#d8202f"
+      },
+      {
+        "valor": 31,
+        "rotulo": "31",
+        "nombre": "Man City",
+        "color": "#7cbde8"
+      },
+      {
+        "valor": 13,
+        "rotulo": "13",
+        "nombre": "17th",
+        "color": "#9fb3c3"
+      },
+      {
+        "valor": 11,
+        "rotulo": "11",
+        "nombre": "United",
+        "color": "#9d0f1a"
+      }
+    ],
+    "hinchada": [
+      "#d8202f",
+      "#ffffff"
+    ],
+    "alt": "3D illustration: four columns on a football pitch show Arsenal on 37 points, Manchester City on 31, 17th place on 13 and Manchester United on 11"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Manchester United will spend Christmas in last place. Sunday's 3-2 defeat at Arsenal left them 20th in the Premier League with 11 points, somewhere the club had not been on December 25 since 1936."
+    },
+    {
+      "tipo": "p",
+      "texto": "They were two goals down after half an hour, through Christos Tzolis and Piero Hincapié. Bruno Fernandes scored a penalty just before the break and added another later, but Mauricio Pochettino's team could not find an equaliser."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "The top, the safety line and the bottom",
+      "bajada": "Points after 16 games",
+      "filas": [
+        {
+          "nombre": "1. Arsenal",
+          "valor": 37
+        },
+        {
+          "nombre": "2. Man City",
+          "valor": 31
+        },
+        {
+          "nombre": "3. Brighton",
+          "valor": 30
+        },
+        {
+          "nombre": "17th place (safe)",
+          "valor": 13
+        },
+        {
+          "nombre": "19. Ipswich",
+          "valor": 12
+        },
+        {
+          "nombre": "20. Man United",
+          "valor": 11,
+          "destacado": true
+        }
+      ],
+      "datos": "Premier League, December 22, 2026"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Two points from safety, 26 from the top"
+    },
+    {
+      "tipo": "p",
+      "texto": "The gap to safety is small enough for one good weekend to close it. The wider picture is harder to fix: United have won two of their 16 league games and trail the leaders by 26 points. Fernandes said after the match that the club will not go down."
+    },
+    {
+      "tipo": "p",
+      "texto": "The next chance comes quickly. Nottingham Forest are at Old Trafford on Sunday, December 27, at 4:30 p.m. GMT. A day earlier Ipswich, one point better off, host Brentford."
+    },
+    {
+      "tipo": "p",
+      "texto": "At the other end, Arsenal go into the holidays six points clear of Manchester City. They travel to Crystal Palace on Sunday evening."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Premier League table",
+      "url": "/#/table/39"
+    },
+    {
+      "texto": "Manchester United",
+      "url": "/#/team/33"
+    },
+    {
+      "texto": "Premier League guide",
+      "url": "/en/premier-league.html"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "ESPN",
+      "titulo": "Man United bottom of Premier League at Christmas",
+      "url": "https://www.espn.com/soccer/story/_/id/50838438/manchester-united-premier-league-bottom-christmas"
+    },
+    {
+      "medio": "LBC",
+      "titulo": "Manchester United bottom at Christmas for first time in 90 years",
+      "url": "https://www.lbc.co.uk/article/manchester-united-bottom-christmas-arsenal-loss-3-2-5Hjdpj7_2/"
+    },
+    {
+      "medio": "ABC News (Australia)",
+      "titulo": "Manchester United bottom of English Premier League after 3-2 loss to Arsenal",
+      "url": "https://www.abc.net.au/news/2026-12-21/manchester-united-bottom-of-the-english-premier-league/107522522"
+    },
+    {
+      "medio": "101 Great Goals",
+      "titulo": "Premier League Boxing Day fixtures and standings",
+      "url": "https://www.101greatgoals.com/football/premier-league/boxing-day-fixtures-schedule-kick-off-times-where-to-watch-matches-live-tv-online-streams/"
+    }
+  ]
+}

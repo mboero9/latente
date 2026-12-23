@@ -229,6 +229,15 @@ http {
       etag off;
       if_modified_since off;
     }
+    # Own stories are static pages, one directory per language. A story that
+    # does not exist is a real 404, never the SPA shell with HTTP 200.
+    location ~ ^/(?:noticias|en/news|pt/noticias)(?:/|$) {
+      expires -1;
+      etag off;
+      if_modified_since off;
+      limit_req zone=latente_page_ratelimit burst=60 nodelay;
+      try_files $uri $uri/index.html =404;
+    }
     # Existing editorial HTML is served normally; nonexistent HTML must not
     # appear as a successful page or search/spam destination.
     location ~* \.html$ {

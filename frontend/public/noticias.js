@@ -1,0 +1,31 @@
+/* Idioma, tema y botones de compartir de las páginas de noticias. Todo se lee sin JavaScript. */
+(function (w, d) {
+  "use strict";
+  var guardar = function (k, v) { try { w.localStorage.setItem(k, v); } catch (_) { /* navegación privada */ } };
+  var idioma = d.querySelector(".idioma"), tema = d.querySelector(".tema"), caja = d.querySelector(".compartir");
+  // La aplicación y las noticias comparten la preferencia de idioma.
+  if (idioma) {
+    guardar("latente-language", idioma.value);
+    idioma.addEventListener("change", function () {
+      guardar("latente-language", idioma.value);
+      w.location.href = idioma.options[idioma.selectedIndex].getAttribute("data-ruta");
+    });
+  }
+  // En el celular, la sección actual queda a la vista dentro del menú desplazable.
+  var menu = d.querySelector(".menu"), activa = menu && menu.querySelector(".activa");
+  if (activa && menu.scrollWidth > menu.clientWidth) menu.scrollLeft = activa.offsetLeft - menu.offsetLeft - menu.clientWidth + activa.offsetWidth + 16;
+  if (tema) tema.addEventListener("click", function () {
+    var nuevo = d.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    d.documentElement.dataset.theme = nuevo; guardar("latente-theme", nuevo);
+  });
+  if (caja && w.LatenteShare) {
+    caja.hidden = false;
+    caja.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var metodo = b.getAttribute("data-metodo"), titulo = caja.getAttribute("data-titulo");
+      Promise.resolve(w.LatenteShare.share({ method: metodo, url: caja.getAttribute("data-ruta"), title: titulo, text: titulo, kind: "noticia" })).then(function () {
+        if (metodo === "copy") caja.querySelector("[role=status]").textContent = caja.getAttribute("data-listo");
+      }).catch(function () { /* la persona canceló */ });
+    });
+  }
+})(window, document);

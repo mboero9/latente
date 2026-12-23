@@ -4,7 +4,8 @@ import {readFileSync} from "node:fs";
 const widget=readFileSync(new URL("../src/latente-news.tsx",import.meta.url),"utf8");
 const main=readFileSync(new URL("../src/main.tsx",import.meta.url),"utf8");
 test("Noticias en Home, actividades y Poker",()=>{
- assert.match(main,/<LatenteNews compact/);
+ assert.match(main,/\{!league && <Suspense fallback=\{null\}><LatenteNotas \/><\/Suspense>\}/);
+ assert.doesNotMatch(main,/<LatenteNews compact vertical \/>/);
  assert.match(main,/<ActivityNewsLayout sport=\{rawId\}>/);
  assert.match(main,/<LatenteNews key=\{sport\} sport=\{sport\} compact vertical/);
  assert.match(main,/view === "poker"/);

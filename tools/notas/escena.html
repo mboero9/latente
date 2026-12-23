@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Portada Latente</title>
+<link rel="stylesheet" href="./node_modules/@fontsource/anton/400.css">
+<link rel="stylesheet" href="./node_modules/@fontsource/inter/600.css">
+<link rel="stylesheet" href="./node_modules/@fontsource/inter/800.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1280px;height:720px;overflow:hidden;background:#eef8ff}
+#portada{position:relative;width:1280px;height:720px;overflow:hidden;color:#001a32;font-family:Inter,sans-serif;
+  background:linear-gradient(180deg,#d3eafb 0%,#e9f5fe 42%,#f3faff 60%,#e3f1fd 100%)}
+#fondo,#piso,#frente{position:absolute;inset:0;width:1280px;height:720px}
+#fondo{inset:-14px;width:1308px;height:748px;filter:blur(4.5px)}
+#velo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,250,255,.97) 0%,rgba(244,250,255,.93) 30%,rgba(244,250,255,.66) 44%,rgba(244,250,255,0) 60%)}
+#texto{position:absolute;left:64px;top:0;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center;padding-top:34px}
+#logo{position:absolute;left:58px;top:40px;height:58px}
+#kicker{display:flex;align-items:center;gap:14px;font:800 25px/1.15 Inter;letter-spacing:3.4px;text-transform:uppercase;margin-bottom:10px}
+#kicker svg{width:40px;height:40px;flex:none}
+#titular{font-family:Anton,sans-serif;text-transform:uppercase;line-height:1.17;letter-spacing:.5px;white-space:nowrap}
+#titular span{display:block;width:max-content}
+#titular .cel{color:#008fd6}
+#dato{font:600 28px/1.32 Inter;color:#33536e;margin-top:14px;max-width:540px}
+.rot{position:absolute;transform:translate(-50%,-100%);text-align:center;white-space:nowrap;color:#001a32}
+.rot b{display:block;font:400 54px/1 Anton;letter-spacing:.5px;text-shadow:0 0 14px #fff,0 0 5px #fff}
+.rot.pie{transform:translate(-50%,0)}
+.rot.pie b{font:800 21px/1.1 Inter;letter-spacing:.4px;background:#ffffffee;border-radius:9px;padding:7px 12px;text-shadow:none;box-shadow:0 5px 16px #00335522}
+#marcador{position:absolute;right:46px;bottom:40px;display:flex;border-radius:16px;overflow:hidden;box-shadow:0 14px 38px #00335538;background:#fff}
+#marcador .eq{display:flex;align-items:center;gap:13px;padding:13px 20px;font:800 27px/1 Inter;color:#001a32}
+#marcador .eq i{width:13px;height:42px;border-radius:5px;display:block;box-shadow:inset 0 0 0 1px #0002}
+#marcador .g{display:grid;place-items:center;min-width:74px;padding:0 15px;background:#001a32;color:#fff;font:400 45px/1 Anton}
+#marcador .g+.g{border-left:2px solid #ffffff2e}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="portada">
+  <canvas id="fondo" width="1308" height="748"></canvas>
+  <canvas id="piso" width="2560" height="1440"></canvas>
+  <div id="velo"></div>
+  <canvas id="frente" width="2560" height="1440"></canvas>
+  <img id="logo" alt="" src="./logo.png">
+  <div id="texto"><div id="kicker"></div><div id="titular"></div><div id="dato"></div></div>
+  <div id="rotulos"></div>
+</div>
+<script type="module" src="./escena.js"></script>
+</body></html>

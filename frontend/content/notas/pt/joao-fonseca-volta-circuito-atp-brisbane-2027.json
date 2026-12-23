@@ -1,0 +1,109 @@
+{
+  "idioma": "pt",
+  "slug": "joao-fonseca-volta-circuito-atp-brisbane-2027",
+  "deporte": "tenis",
+  "paises": [
+    "BR"
+  ],
+  "competicion": "Tênis · ATP",
+  "titulo": "João Fonseca volta ao circuito em Brisbane, como 46º do mundo e sem competir desde setembro",
+  "bajada": "O brasileiro de 20 anos abre 2027 no ATP 250 australiano, já de olho no Australian Open. Lesões encurtaram a temporada de 2026.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T12:01:00-03:00",
+  "portada": {
+    "escena": "tenis",
+    "superficie": "dura",
+    "kicker": "Tênis · ATP",
+    "color": "#0a63b0",
+    "icono": "tenis",
+    "titular": [
+      "Fonseca volta",
+      "em Brisbane"
+    ],
+    "dato": "O brasileiro recomeça 2027 como 46º do mundo",
+    "raqueta": "#0f8a4b",
+    "hinchada": [
+      "#ffd23f",
+      "#1f9d55"
+    ],
+    "alt": "Ilustração 3D: raquete verde e bola de tênis numa quadra dura azul"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "João Fonseca já sabe onde recomeça. O carioca escolheu o ATP 250 de Brisbane, na Austrália, para abrir 2027 e voltar a um torneio depois de meses parado por problemas físicos."
+    },
+    {
+      "tipo": "p",
+      "texto": "A última competição oficial foi a Copa Davis, em setembro. No mês seguinte, ele avisou que não jogaria mais em 2026 para cuidar da recuperação."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "O caminho no ranking da ATP",
+      "hitos": [
+        {
+          "fecha": "Novembro de 2025",
+          "titulo": "24º lugar",
+          "texto": "A melhor posição da carreira."
+        },
+        {
+          "fecha": "Outubro de 2026",
+          "titulo": "40º lugar",
+          "texto": "Já fora das quadras."
+        },
+        {
+          "fecha": "Novembro de 2026",
+          "titulo": "46º lugar",
+          "texto": "A posição com que volta a competir.",
+          "destacado": true
+        }
+      ],
+      "datos": "ATP"
+    },
+    {
+      "tipo": "h2",
+      "texto": "O ano em que perdeu posições e ganhou tamanho"
+    },
+    {
+      "tipo": "p",
+      "texto": "A parada custou 22 lugares no ranking em 12 meses. Mas 2026 também teve resultados inéditos: as quartas de final de Roland Garros, sua melhor campanha num Grand Slam, e o título de duplas do Rio Open, ao lado de Marcelo Melo."
+    },
+    {
+      "tipo": "p",
+      "texto": "Brisbane serve de preparação para o Australian Open, que começa em 17 de janeiro. Para quem ficou tanto tempo sem ritmo, cada partida antes de Melbourne conta."
+    },
+    {
+      "tipo": "p",
+      "texto": "Há ainda um lado prático em ter saído do grupo dos 30 primeiros: Fonseca fica livre das obrigações de calendário que a ATP impõe aos mais bem colocados e pode montar a temporada no próprio ritmo."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Tênis no Latente",
+      "url": "/#/sport/tennis"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Jornal do Comércio",
+      "titulo": "João Fonseca define volta ao circuito e faz estreia no ATP de Brisbane",
+      "url": "https://www.jornaldocomercio.com/esportes/2026/12/1272913-joao-fonseca-define-volta-ao-circuito-de-tenis-em-2027-e-faz-estreia-no-atp-de-brisbane.html"
+    },
+    {
+      "medio": "SportBuzz",
+      "titulo": "João Fonseca conhece primeiro adversário de 2027 em data especial",
+      "url": "https://sportbuzz.com.br/tenis/2026/12/23/joao-fonseca-conhece-primeiro-adversario-de-2027-em-data-especial/"
+    },
+    {
+      "medio": "Metrópoles",
+      "titulo": "Sem disputar competições, João Fonseca despenca no ranking da ATP",
+      "url": "https://www.metropoles.com/esportes/tenis-sem-disputar-competicoes-joao-fonseca-despenca-no-ranking-da-atp"
+    },
+    {
+      "medio": "Diário do Grande ABC",
+      "titulo": "João Fonseca define volta ao circuito de tênis em 2027",
+      "url": "https://www.dgabc.com.br/Noticia/4372483/joao-fonseca-define-volta-ao-circuito-de-tenis-em-2027-e-faz-estreia-no-atp-de-brisbane"
+    }
+  ]
+}

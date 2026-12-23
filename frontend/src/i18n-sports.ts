@@ -138,6 +138,7 @@ const phrases: Record<string, [string, string]> = {
   // Main navigation: translate the full visible labels, including their icons/prefixes.
   "📺 Dónde ver": ["📺 Where to watch", "📺 Onde assistir"],
   "✦ HISTÓRICO": ["✦ HISTORY", "✦ HISTÓRICO"],
+  "Noticias": ["News", "Notícias"],
   "F1 · Posiciones, fotos y campeones históricos": ["F1 · Standings, photos and historical champions","F1 · Classificação, fotos e campeões históricos"],
   "Primera división destacada": ["Featured top division","Primeira divisão em destaque"],
   "LATENTE · AUTOMOVILISMO": ["LATENTE · MOTORSPORT","LATENTE · AUTOMOBILISMO"],
