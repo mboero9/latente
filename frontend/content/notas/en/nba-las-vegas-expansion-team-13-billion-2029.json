@@ -1,0 +1,147 @@
+{
+  "idioma": "en",
+  "slug": "nba-las-vegas-expansion-team-13-billion-2029",
+  "deporte": "nba",
+  "paises": [
+    "US"
+  ],
+  "competicion": "NBA",
+  "titulo": "Las Vegas gets its NBA team: what the $13 billion pays for, and why Seattle has to wait",
+  "bajada": "Owners voted unanimously on Tuesday. The new franchise starts in 2029-30, the league's first expansion since Charlotte.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:20:00-03:00",
+  "foto": {
+    "commons": "Welcome to Fabulous Las Vegas sign, Nevada - April 2026.jpg",
+    "ancho": 6744,
+    "alto": 5058,
+    "autor": "Christian David",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "The Welcome to Fabulous Las Vegas sign between two palm trees under a blue sky",
+    "epigrafe": "The Las Vegas welcome sign in April 2026. The city's NBA team is due to start in 2029-30."
+  },
+  "portada": {
+    "escena": "basquet",
+    "pintura": "#7a1f2b",
+    "kicker": "NBA expansion",
+    "color": "#b45309",
+    "icono": "basquet",
+    "titular": [
+      "Las Vegas,",
+      "team No. 31"
+    ],
+    "dato": "A $13 billion bid and a 2029-30 start",
+    "pelota": "grande",
+    "hinchada": [
+      "#f2b705",
+      "#7a1f2b"
+    ],
+    "alt": "3D illustration: a basketball on a hardwood court with a dark red paint area and gold and red stands"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "The NBA is going to Las Vegas. The league's board of governors voted unanimously on Tuesday to award an expansion team to a group led by Nancy Walton Laurie, a Walmart heiress, and her husband, Bill Laurie."
+    },
+    {
+      "tipo": "p",
+      "texto": "The bid was worth $13 billion. According to the Associated Press, $10.5 billion of that is the expansion fee, and the other $2.5 billion goes toward building an arena designed for basketball."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "proporcion",
+      "titulo": "Where the $13 billion goes",
+      "partes": [
+        {
+          "nombre": "Expansion fee",
+          "valor": 10.5,
+          "rotulo": "$10.5 billion",
+          "color": "#b45309"
+        },
+        {
+          "nombre": "New arena",
+          "valor": 2.5,
+          "rotulo": "$2.5 billion",
+          "color": "#f2b705"
+        }
+      ],
+      "datos": "Associated Press"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Seattle is next in line"
+    },
+    {
+      "tipo": "p",
+      "texto": "Seattle did not get its answer this week. The league put Las Vegas first because its arena will take longer to build, and a vote on Seattle is expected early in 2027. If it passes, both teams would tip off in the same season, 2029-30, and the NBA would grow from 30 clubs to 32."
+    },
+    {
+      "tipo": "p",
+      "texto": "That is a big step for a league that has not expanded in more than two decades. Charlotte was the last to join: it was awarded a team in December 2002 and began play as the Bobcats in 2004-05."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "The road to 32 teams",
+      "hitos": [
+        {
+          "fecha": "December 2002",
+          "titulo": "Charlotte is awarded a team"
+        },
+        {
+          "fecha": "March 2026",
+          "titulo": "The NBA narrows its search to Las Vegas and Seattle"
+        },
+        {
+          "fecha": "December 22, 2026",
+          "titulo": "Las Vegas is approved",
+          "destacado": true
+        },
+        {
+          "fecha": "Early 2027",
+          "titulo": "Expected vote on Seattle"
+        },
+        {
+          "fecha": "2029-30",
+          "titulo": "First season for the new franchise"
+        }
+      ],
+      "datos": "Associated Press"
+    },
+    {
+      "tipo": "p",
+      "texto": "The team still has no name. It does have a head start: Las Vegas has hosted the NBA's Summer League for years, so the city already knows what a July night with the league looks like."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NBA scores and standings",
+      "url": "/#/sport/nba"
+    },
+    {
+      "texto": "NBA guide",
+      "url": "/en/nba.html"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "AP via ABC7 New York",
+      "titulo": "NBA awards expansion franchise to Las Vegas, which will join for 2029-30 season",
+      "url": "https://abc7ny.com/story/nba-awards-expansion-franchise-las-vegas-will-join-2029-30-season/20188821/"
+    },
+    {
+      "medio": "theScore",
+      "titulo": "NBA unanimously votes to approve Las Vegas expansion team in 2029-30",
+      "url": "https://www.thescore.com/nba/news/3691202"
+    },
+    {
+      "medio": "Bleacher Report",
+      "titulo": "Las Vegas NBA Expansion Team Awarded to Nancy and Bill Laurie",
+      "url": "https://bleacherreport.com/articles/25548326-las-vegas-nba-expansion-team-approved-board-governors-details-revealed-amid-seattle-rumors"
+    },
+    {
+      "medio": "Yahoo Sports",
+      "titulo": "NBA approves Las Vegas expansion",
+      "url": "https://sports.yahoo.com/nba/articles/nba-approves-las-vegas-expansion-221256581.html"
+    }
+  ]
+}

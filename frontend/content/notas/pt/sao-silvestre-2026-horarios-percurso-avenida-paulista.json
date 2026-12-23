@@ -1,0 +1,138 @@
+{
+  "idioma": "pt",
+  "slug": "sao-silvestre-2026-horarios-percurso-avenida-paulista",
+  "deporte": "otros",
+  "paises": [
+    "BR"
+  ],
+  "competicion": "Corrida de São Silvestre",
+  "titulo": "São Silvestre 2026: 55 mil corredores, 15 km e a Paulista fechada na manhã de 31 de dezembro",
+  "bajada": "As inscrições estão esgotadas. A primeira largada da 101ª edição é às 7h25, com os cadeirantes.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:19:00-03:00",
+  "foto": {
+    "commons": "Vista aérea de la Avenida Paulista de São Paulo 10.jpg",
+    "ancho": 8064,
+    "alto": 4536,
+    "autor": "ProtoplasmaKid",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Avenida Paulista vista de cima, com carros, ciclovia vermelha e uma multidão na calçada do Masp",
+    "epigrafe": "A Avenida Paulista na altura do Masp, em novembro de 2025. A largada e a chegada são nessa avenida."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "Corrida de São Silvestre",
+    "color": "#0f766e",
+    "icono": "calendario",
+    "titular": [
+      "15 km para",
+      "fechar o ano"
+    ],
+    "dato": "101ª edição, em 31 de dezembro",
+    "trofeo": true,
+    "alt": "Ilustração 3D: um troféu dourado genérico num estúdio de luz clara"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "O ano do esporte brasileiro termina correndo. A 101ª São Silvestre sai da Avenida Paulista na manhã de quinta-feira, 31 de dezembro, e volta para o mesmo lugar depois de 15 quilômetros pelas ruas de São Paulo."
+    },
+    {
+      "tipo": "p",
+      "texto": "Quem não se inscreveu vai ter que torcer da calçada: as 55 mil vagas acabaram. É muita gente para uma avenida que, na mesma noite, ainda recebe a festa de réveillon."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "A prova em números",
+      "items": [
+        {
+          "valor": "101ª",
+          "texto": "edição"
+        },
+        {
+          "valor": "55 mil",
+          "texto": "vagas, todas preenchidas"
+        },
+        {
+          "valor": "15 km",
+          "texto": "com largada e chegada na Paulista"
+        }
+      ],
+      "datos": "organização da São Silvestre"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Quem larga e a que horas"
+    },
+    {
+      "tipo": "p",
+      "texto": "A programação é escalonada. Os cadeirantes abrem a prova às 7h25. Depois, segundo o regulamento citado pelo site OlympicEsporte, saem a elite feminina, a masculina e, por fim, o pelotão geral, em ondas."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Horários de largada",
+      "bajada": "Horário de Brasília",
+      "columnas": [
+        "Hora",
+        "Grupo"
+      ],
+      "destacadas": [
+        1,
+        2
+      ],
+      "filas": [
+        [
+          "7h25",
+          "Cadeirantes"
+        ],
+        [
+          "7h40",
+          "Elite feminina"
+        ],
+        [
+          "8h05",
+          "Elite masculina"
+        ],
+        [
+          "8h08",
+          "Pelotão geral"
+        ]
+      ],
+      "datos": "regulamento da prova, via OlympicEsporte"
+    },
+    {
+      "tipo": "p",
+      "texto": "O percurso passa por Pacaembu, Barra Funda e Centro, e guarda o pior para o fim: a subida da Avenida Brigadeiro Luís Antônio, já perto da chegada. Quem vai de carro precisa se programar: no ano passado, parte da Paulista fechou já na noite de 30 de dezembro. No metrô, a estação Consolação, a mais próxima da largada, fecha às 10h, e a Trianon-Masp, às 15h."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Mais esportes no Latente",
+      "url": "/pt/noticias/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "São Silvestre",
+      "titulo": "Site oficial da 101ª Corrida Internacional de São Silvestre",
+      "url": "https://www.saosilvestre.com.br/"
+    },
+    {
+      "medio": "OlympicEsporte",
+      "titulo": "São Silvestre 2026: horário da largada, percurso e onde assistir",
+      "url": "https://www.olympicesporte.com/olympic/sao-silvestre-2026-horario-largada-percurso-onde-assistir"
+    },
+    {
+      "medio": "A Cidade de São Paulo",
+      "titulo": "São Silvestre 2026: percurso, horários e bloqueios de ruas",
+      "url": "https://www.acidadedesaopaulo.com.br/eventos/sao-silvestre-2026-percurso-horarios-bloqueios-ruas/"
+    },
+    {
+      "medio": "Jornal de Barueri",
+      "titulo": "São Silvestre 2026: horários, percurso e inscrições",
+      "url": "https://jornaldebarueri.com.br/esportes/sao-silvestre-2026-101-edicao-horarios-largada-percurso-inscricoes"
+    }
+  ]
+}

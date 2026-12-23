@@ -1,0 +1,118 @@
+{
+  "idioma": "es",
+  "slug": "manu-gonzalez-trackhouse-motogp-2027-parrilla-completa",
+  "deporte": "motogp",
+  "paises": [
+    "ES"
+  ],
+  "competicion": "MotoGP",
+  "titulo": "Manu González sube a MotoGP y completa la parrilla de 2027 que desarmó el retiro de Márquez",
+  "bajada": "El campeón de Moto2 ocupa en Trackhouse la Aprilia de Raúl Fernández, que se va al equipo oficial de Ducati.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:17:00-03:00",
+  "foto": {
+    "commons": "Aprilia RS-GP 24.jpg",
+    "ancho": 2828,
+    "alto": 3765,
+    "autor": "802xr",
+    "licencia": "CC BY 4.0",
+    "alt": "Moto Aprilia RS-GP negra y roja en exhibición, vista de frente y de costado",
+    "epigrafe": "Una Aprilia RS-GP de MotoGP en exhibición, en noviembre de 2026. González va a correr con la versión de 2027."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "MotoGP 2027",
+    "color": "#0b2a5b",
+    "icono": "motor",
+    "titular": [
+      "Manu González,",
+      "a MotoGP"
+    ],
+    "dato": "El campeón de Moto2 corre con Trackhouse",
+    "trofeo": true,
+    "alt": "Ilustración 3D: un trofeo dorado genérico en un estudio de luz clara"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La última ficha de MotoGP ya tiene nombre. Trackhouse confirmó este miércoles a Manu González, campeón del mundo de Moto2, como piloto para 2027. Con él queda completa la parrilla."
+    },
+    {
+      "tipo": "p",
+      "texto": "El lugar se abrió por un efecto dominó. Marc Márquez anunció su retiro, Ducati fue a buscar a Raúl Fernández para reemplazarlo y Trackhouse, que se quedó sin Fernández, eligió al campeón de la categoría de abajo."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un ascenso que se hizo esperar"
+    },
+    {
+      "tipo": "p",
+      "texto": "González tiene 24 años, es de Madrid y viene subiendo un escalón por temporada: tercero en Moto2 en 2024, segundo en 2025 y campeón este año, con la definición en Valencia. Antes había pasado por el paddock de las Superbikes, donde ganó un título."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "El camino de Manu González",
+      "hitos": [
+        {
+          "fecha": "2019",
+          "titulo": "Campeón mundial de Supersport 300"
+        },
+        {
+          "fecha": "2024",
+          "titulo": "Tercero en Moto2"
+        },
+        {
+          "fecha": "2025",
+          "titulo": "Subcampeón de Moto2"
+        },
+        {
+          "fecha": "2026",
+          "titulo": "Campeón de Moto2",
+          "destacado": true
+        },
+        {
+          "fecha": "29 y 30 de enero de 2027",
+          "titulo": "Primera prueba con el equipo, en Sepang"
+        }
+      ],
+      "datos": "MotoGP"
+    },
+    {
+      "tipo": "p",
+      "texto": "Va a correr con el número 18 y con una Aprilia RS-GP de 2027. No es un detalle: el año que viene cambian las motos, que pasan a ser de 850 centímetros cúbicos, así que los experimentados también empiezan de cero."
+    },
+    {
+      "tipo": "p",
+      "texto": "Para un debutante puede ser el mejor momento. Nadie tiene todavía mucha ventaja sobre las máquinas nuevas."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "MotoGP en Latente",
+      "url": "/#/sport/motogp"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "MotoGP",
+      "titulo": "Trackhouse Racing confirma a Manu González para 2027",
+      "url": "https://www.motogp.com/es/news/2026/12/23/its-official-trackhouse-racing-confirms-manuel-gonzalez-for-2027/1272154"
+    },
+    {
+      "medio": "Motor.es",
+      "titulo": "Manu González ficha por Trackhouse para MotoGP 2027",
+      "url": "https://www.motor.es/noticias/manu-gonzalez-fichaje-oficial-trackhouse-motogp-2027-2026118491.html"
+    },
+    {
+      "medio": "COPE",
+      "titulo": "Manugas cierra el hueco dejado por Marc Márquez y completa la parrilla",
+      "url": "https://www.cope.es/programas/tiempo-de-juego/noticias/manugas-cierra-hueco-dejado-marc-marquez-completa-parrilla-motogp-20261223_3499500.html"
+    },
+    {
+      "medio": "Última Hora",
+      "titulo": "Manu González salta a MotoGP en 2027 con Aprilia",
+      "url": "https://www.ultimahora.es/deportes/motor/2026/12/23/2776133/manu-gonzalez-salta-motogp-2027-aprilia.html"
+    }
+  ]
+}

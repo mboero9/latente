@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { DEPORTES, IDIOMAS, IMAGENES, POR_PAGINA, fotoNota, leerNotas, rutaDeporte, urlNota, validar } from "../scripts/notas/modelo.mjs";
-import { paginaNota, paginasListado, resumen } from "../scripts/notas/paginas.mjs";
+import { diario, filas, paginaNota, paginasListado, resumen } from "../scripts/notas/paginas.mjs";
 import { ICONOS } from "../scripts/notas/iconos.mjs";
 import { grafica } from "../scripts/notas/graficas.mjs";
 
@@ -58,6 +58,18 @@ test("los listados filtran por deporte y se dividen en páginas sin perder notas
   assert.equal(f1.html.match(/<article class="tarjeta/g).length, notas.filter((n) => n.idioma === "es" && n.deporte === "f1").length);
 });
 
+test("Latente News se arma como la portada de un diario, sin notas sueltas ni repetidas", () => {
+  for (let n = 0; n <= 60; n++) {
+    const r = filas(n);
+    assert.equal(r.reduce((a, b) => a + b, 0), n);
+    assert.ok(r.every((k) => k >= 1 && k <= 4) && (n === 1 || !r.includes(1)), `${n}: ${r}`);
+  }
+  const muchas = Array.from({ length: 11 }, (_, i) => ({ ...base, slug: `${base.slug}-${i}` })), html = diario(muchas);
+  assert.equal(html.match(/<article class="tarjeta principal">/g).length, 1);
+  assert.equal(new Set([...html.matchAll(/<article class="tarjeta[^>]*><a href="([^"]+)"/g)].map((m) => m[1])).size, 11);
+  for (const l of Object.keys(IDIOMAS)) assert.match(paginasListado(l, notas)[0].html, /<h1 class="cabezal-marca">Latente <span>News<\/span><\/h1>/);
+});
+
 test("el resumen para la aplicación no mezcla idiomas ni enlaza a otros sitios", () => {
   for (const l of Object.keys(IDIOMAS)) for (const n of resumen(l, notas).notas) {
     assert.ok(n.url.startsWith(IDIOMAS[l].base)); assert.ok(n.imagen.startsWith(`/images/notas/${l}/`)); assert.equal(n.autor, "Martín Boero");
@@ -108,7 +120,7 @@ test("se rechaza una foto sin autor, sin licencia libre o que no viene de Common
   for (const licencia of ["", "CC BY-NC 4.0", "CC BY-ND 4.0", "© Getty Images", "permiso"]) assert.match(probar({ licencia }), /licencia/);
   assert.match(probar({ commons: "https://otromedio.com/foto.jpg" }), /commons/);
   assert.match(probar({ commons: undefined }), /commons/);
-  assert.match(probar({ alto: 6000 }), /apaisada/);
+  assert.match(probar({ alto: 6000 }), /angosta/);
   const propia = { commons: undefined, archivo: "foto-de-prueba.jpg" };
   assert.match(probar(propia), /enlace al original/);
   assert.equal(probar({ ...propia, enlace: "https://commons.wikimedia.org/wiki/File:X.jpg" }), "");

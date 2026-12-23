@@ -1,0 +1,147 @@
+{
+  "idioma": "es",
+  "slug": "tevez-despedida-bombonera-cuatro-goles-messi",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Despedida de Carlos Tevez",
+  "titulo": "Tevez se despidió en la Bombonera con cuatro goles: dos para cada equipo y Messi de compañero",
+  "bajada": "Jugó un tiempo con la camiseta de Boca y otro con la de sus amigos, que ganaron 7 a 5. Lionel Messi metió tres.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:20:00-03:00",
+  "foto": {
+    "commons": "Casa en Caminito, La Boca, Buenos Aires.jpg",
+    "ancho": 4160,
+    "alto": 3120,
+    "autor": "Sombra Inquieta",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Fachada de chapa pintada de amarillo, celeste, verde y rojo en Caminito, en el barrio de La Boca",
+    "epigrafe": "Una casa de Caminito, en La Boca, el barrio de Tevez como futbolista. La foto es de junio de 2019."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "La Bombonera",
+    "color": "#0a4da2",
+    "icono": "futbol",
+    "titular": [
+      "El adiós",
+      "de Tevez"
+    ],
+    "dato": "Cuatro goles, un tiempo con cada camiseta",
+    "camisetas": [
+      {
+        "patron": "banda",
+        "colores": [
+          "#0a3f8f",
+          "#f7c600",
+          "#f7c600"
+        ],
+        "vivo": "#f7c600",
+        "numero": "10"
+      }
+    ],
+    "hinchada": [
+      "#0a3f8f",
+      "#f7c600"
+    ],
+    "alt": "Ilustración 3D: camiseta azul con franja amarilla y el número 10 junto a una pelota, en una cancha de fútbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Carlos Tevez no jugaba un partido profesional desde 2021. El domingo 20 de diciembre volvió a la Bombonera por una noche, para su despedida, y se fue con cuatro goles."
+    },
+    {
+      "tipo": "p",
+      "texto": "El reparto fue parejo. En el primer tiempo se puso la camiseta de Boca y convirtió dos. En el segundo se cambió de lado, se sumó al equipo de sus amigos y metió otros dos, los que cerraron el 7 a 5."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "marcador",
+      "titulo": "Así terminó la despedida",
+      "equipos": [
+        {
+          "nombre": "Amigos de Tevez",
+          "color": "#1f2a37",
+          "puntos": 7,
+          "gano": true
+        },
+        {
+          "nombre": "Glorias de Boca",
+          "color": "#0a3f8f",
+          "puntos": 5
+        }
+      ],
+      "datos": "crónicas de Mendoza, Chaco y Buenos Aires"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Messi, el goleador invitado"
+    },
+    {
+      "tipo": "p",
+      "texto": "Lionel Messi abrió la cuenta y terminó con tres goles. Uno de ellos fue de cabeza, después de un centro de Sergio Agüero, algo que no se ve todos los días. Ryan Giggs y el Kily González hicieron los otros dos del equipo de los amigos."
+    },
+    {
+      "tipo": "p",
+      "texto": "Del lado de Boca, dirigido por Carlos Bianchi, también se dio el gusto Martín Palermo, de penal."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "La noche en números",
+      "items": [
+        {
+          "valor": "12",
+          "texto": "goles en total"
+        },
+        {
+          "valor": "4",
+          "texto": "de Tevez, dos con cada equipo"
+        },
+        {
+          "valor": "3",
+          "texto": "de Messi"
+        }
+      ],
+      "datos": "crónicas del partido"
+    },
+    {
+      "tipo": "p",
+      "texto": "No había puntos en juego ni hacía falta. La gente fue a ver una vez más al Apache en la cancha donde se hizo ídolo, y el partido le dio cuatro excusas para gritar."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Boca Juniors",
+      "url": "/#/team/451"
+    },
+    {
+      "texto": "Liga Profesional",
+      "url": "/#/league/128"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "MDZ",
+      "titulo": "Con Messi en cancha y el recuerdo de Maradona, Tevez tuvo una despedida a puro gol",
+      "url": "https://www.mdzol.com/deportes/2026/12/20/en-vivo-con-messi-figuras-mundiales-y-una-fiesta-inolvidable-carlos-tevez-se-despide-en-la-bombonera-2003458.html"
+    },
+    {
+      "medio": "DataChaco",
+      "titulo": "Tevez se despidió con cuatro goles en una Bombonera colmada de figuras",
+      "url": "https://www.datachaco.com/656145-tevez-se-despidio-con-cuatro-goles-en-una-bombonera-colmada-de-figuras"
+    },
+    {
+      "medio": "Indy",
+      "titulo": "Despedida de Tevez: resultado, goles y el triplete de Messi",
+      "url": "https://www.indy.com.ar/noticias/futbol-despedida-tevez-7-5-cuatro-goles-messi-triplete-bombonera-diciembre-2026"
+    },
+    {
+      "medio": "El Espectador",
+      "titulo": "Carlos Tévez tuvo su despedida soñada en La Bombonera",
+      "url": "https://www.elespectador.com/deportes/futbol-mundial/con-messi-y-leyendas-de-boca-juniors-carlos-tevez-tuvo-su-despedida-sonada-en-la-bombonera/"
+    }
+  ]
+}

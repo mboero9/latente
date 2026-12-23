@@ -1,0 +1,119 @@
+{
+  "idioma": "en",
+  "slug": "james-trotman-great-britain-davis-cup-captain-peru",
+  "deporte": "tenis",
+  "paises": [
+    "GB"
+  ],
+  "competicion": "Davis Cup",
+  "titulo": "James Trotman takes over Britain's Davis Cup team, and Peru in February is his first test",
+  "bajada": "The man who coached Jack Draper replaces Leon Smith, who left in November after leading the side since 2010.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:18:00-03:00",
+  "foto": {
+    "commons": "Davis Cup Praha ČRo 2012-11-28 detail.jpg",
+    "ancho": 4272,
+    "alto": 2848,
+    "autor": "Draceane",
+    "licencia": "CC BY-SA 3.0",
+    "alt": "The silver bowl of the Davis Cup on top of its wooden base covered in engraved plaques",
+    "epigrafe": "The Davis Cup trophy on display in Prague in November 2012."
+  },
+  "portada": {
+    "escena": "tenis",
+    "superficie": "dura",
+    "kicker": "Davis Cup",
+    "color": "#0b2a5b",
+    "icono": "tenis",
+    "titular": [
+      "Trotman",
+      "in charge"
+    ],
+    "dato": "Great Britain's 29th Davis Cup captain",
+    "raqueta": "#c8102e",
+    "hinchada": [
+      "#0b2a5b",
+      "#c8102e"
+    ],
+    "alt": "3D illustration: a red racket and a tennis ball on a blue hard court with navy and red stands"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Great Britain have gone for someone the players already know. James Trotman, 46, was named Davis Cup captain on Tuesday. He is the men's national coach at the Lawn Tennis Association and becomes the 29th person to hold the job."
+    },
+    {
+      "tipo": "p",
+      "texto": "He follows Leon Smith, who stepped down in November. Smith took over in 2010, when the team was in danger of dropping to the competition's lowest tier. Five years later they won the trophy, Britain's first since 1936."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "From Smith to Trotman",
+      "hitos": [
+        {
+          "fecha": "2010",
+          "titulo": "Leon Smith is appointed captain"
+        },
+        {
+          "fecha": "2015",
+          "titulo": "Britain win the Davis Cup",
+          "texto": "Their first title in 79 years"
+        },
+        {
+          "fecha": "November 2026",
+          "titulo": "Smith steps down"
+        },
+        {
+          "fecha": "December 22, 2026",
+          "titulo": "James Trotman is appointed",
+          "destacado": true
+        },
+        {
+          "fecha": "February 5-6, 2027",
+          "titulo": "First tie, at home to Peru"
+        }
+      ],
+      "datos": "BBC Sport and the LTA"
+    },
+    {
+      "tipo": "h2",
+      "texto": "The Draper connection"
+    },
+    {
+      "tipo": "p",
+      "texto": "Trotman's strongest card is his bond with Jack Draper, whom he coached for four years. Draper backed the choice and said he “will be an excellent captain”. Trotman also knows the team from the inside: he was Smith's head coach in recent years."
+    },
+    {
+      "tipo": "p",
+      "texto": "Andy Murray's name came up too. He decided this was not the moment, but the BBC expects him to be a strong contender in the future."
+    },
+    {
+      "tipo": "p",
+      "texto": "There is little time to settle in. The home qualifier against Peru is on February 5 and 6, just after the Australian Open, and Trotman will have to pick a team from players coming back from the other side of the world."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Tennis on Latente",
+      "url": "/#/sport/tennis"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "BBC Sport via Yahoo",
+      "titulo": "Trotman succeeds Smith as GB's Davis Cup captain",
+      "url": "https://sports.yahoo.com/tennis/articles/trotman-succeeds-smith-gbs-davis-140250915.html"
+    },
+    {
+      "medio": "Tennis TourTalk",
+      "titulo": "James Trotman announced as new Great Britain Davis Cup team captain",
+      "url": "https://tennistourtalk.com/139992/james-trotman-announced-as-new-lexus-great-britain-davis-cup-team-captain"
+    },
+    {
+      "medio": "Radio Jackie",
+      "titulo": "James Trotman has been appointed Great Britain's new Davis Cup tennis captain",
+      "url": "https://radiojackie.com/james-trotman-has-been-appointed-great-britains-new-davis-cup-tennis-captain-replacing-leon-smith-after-almost-17-years-in-charge"
+    }
+  ]
+}
