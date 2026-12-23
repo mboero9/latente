@@ -85,6 +85,9 @@ import { LivePriorityWidget } from "./live-priority-widget";
 const PokerPage = lazy(() => import("./poker-hub").then(m => ({ default: m.PokerPage })));
 const SportPage = lazy(() => import("./other-sports").then(m => ({ default: m.SportPage })));
 const LatenteNews = lazy(() => import("./latente-news").then(m => ({ default: m.LatenteNews })));
+// Notas propias: el sitio y las páginas /noticias/ comparten el idioma elegido.
+const LatenteNotas = lazy(() => import("./latente-notas").then(m => ({ default: m.LatenteNotas })));
+const NEWS_PATH: Record<Language, string> = { es: "/noticias/", en: "/en/news/", pt: "/pt/noticias/" };
 const NationsLiveHome = lazy(() => import("./nations-championship").then(m => ({ default: m.NationsLiveHome })));
 const HistoryPage = lazy(() => import("./other-sports").then(m => ({ default: m.HistoryPage })));
 const CupBracket = lazy(() => import("./cup-bracket").then(m => ({ default: m.CupBracket })));
@@ -1269,12 +1272,12 @@ function FixturesView({
           {!league && <F1LiveTiming compact homePlacement="desktop"/>}
           {league?.id !== 253 && spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}
           {!league && !spotlight && !loading && <div class="focus-placeholder panel" role="status"><strong>En foco</strong><p>No hay partidos en vivo ni próximos cargados en este momento.</p><a class="panel-link" href="/partidos-hoy/">Ver los partidos de hoy ↗</a></div>}
-          {!league && <Suspense fallback={null}><LatenteNews compact vertical /></Suspense>}
+          {!league && <Suspense fallback={null}><LatenteNotas /></Suspense>}
           {!league && <HeardNotHurtPromo />}
           {!league && <AdsterraDisplayBanner viewport="desktop" />}
           {!league && <AdsterraDisplayBanner viewport="mobile" />}
           {league && <MiniTable league={league} />}
-          {league && <Suspense fallback={null}><LatenteNews sport="futbol" compact vertical /></Suspense>}
+          {league && <Suspense fallback={null}><LatenteNotas sport="futbol" fallback={<LatenteNews sport="futbol" compact vertical />} /></Suspense>}
           {!league && <AdPlacement placement="side" />}
           {!league && <a class="f1-home-feature panel" href={link("/sport/f1")}
             aria-label="Abrir Fórmula 1, campeonato 2026 y campeones históricos">
@@ -1331,7 +1334,7 @@ function ActivityNewsLayout({sport,children}:{sport:string;children:ComponentChi
   return <div class="activity-news-layout">
     <div class="activity-news-main">{children}</div>
     <aside class="activity-news-rail" aria-label="Noticias Latente de la actividad">
-      <Suspense fallback={null}><LatenteNews key={sport} sport={sport} compact vertical /></Suspense>
+      <Suspense fallback={null}><LatenteNotas key={sport} sport={sport} fallback={<LatenteNews key={sport} sport={sport} compact vertical />} /></Suspense>
     </aside>
   </div>;
 }
@@ -2174,13 +2177,14 @@ function App() {
               ["/football/scorers", "Goleadores fútbol"],
               ["/tv", "📺 Dónde ver"],
               ["/world-scorers", "✦ HISTÓRICO"],
+              ["/news", "Noticias"],
               ...[...sports].sort((a,b) => SPORT_NAV_ORDER.indexOf(a.slug) -
                 SPORT_NAV_ORDER.indexOf(b.slug))
                 .filter(sport=>!["volleyball","handball"].includes(sport.slug))
                 .map(sport => [`/sport/${sport.slug}`, sport.name])
                 .flatMap(([path,label])=>path==="/sport/nba"
                   ? [[path,label],["/league/253","MLS"]]
-                  : path==="/sport/rugby" ? [[path,label],["/poker","♠ Póker"],["/news","📰 Noticias Latente"]] : [[path,label]]),
+                  : path==="/sport/rugby" ? [[path,label],["/poker","♠ Póker"]] : [[path,label]]),
             ].map(([path, label]) => {
               const navSport = path.startsWith("/sport/")
                 ? sports.find(sport => path === `/sport/${sport.slug}`)
@@ -2189,8 +2193,8 @@ function App() {
                 ? route === path
                 : ((view === "" && path === "/") || path.split("/")[1] === view);
               return <a key={path} class={(active ? "active " : "") +
-                  (path==="/world-scorers"?"nav-history-feature":"") + (path==="/tv"?" nav-watch-feature":"")}
-                aria-current={active ? "page" : undefined} href={path==="/news" ? "/social/hora/" : link(path)}
+                  (path==="/world-scorers"?"nav-history-feature":"") + (path==="/tv"?" nav-watch-feature":"")+(path==="/news"?" nav-news-feature":"")}
+                aria-current={active ? "page" : undefined} href={path==="/news" ? NEWS_PATH[language] : link(path)}
                 title={path==="/world-scorers" ? "Abrir histórico deportivo" : undefined}>
                   {navSport && <SportNavLogo slug={navSport.slug} fallback={navSport.emoji}/>}
                   {path==="/league/253" && <SportNavLogo slug="mls" fallback="⚽"/>}

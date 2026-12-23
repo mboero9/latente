@@ -1,0 +1,134 @@
+{
+  "idioma": "en",
+  "slug": "nba-christmas-day-2026-games-start-times",
+  "deporte": "nba",
+  "paises": [
+    "US"
+  ],
+  "competicion": "NBA",
+  "titulo": "NBA on Christmas Day: five games, all the start times and a Finals rematch to open",
+  "bajada": "The champion Knicks host the Spurs at noon ET on Friday. LeBron James is back in Los Angeles later in the day, this time as a visitor.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T12:03:00-03:00",
+  "portada": {
+    "escena": "basquet",
+    "pintura": "#0a4f94",
+    "kicker": "NBA · Christmas Day",
+    "color": "#c2410c",
+    "icono": "basquet",
+    "titular": [
+      "Five games,",
+      "one long day"
+    ],
+    "dato": "Friday, December 25, from noon ET",
+    "pelota": "grande",
+    "hinchada": [
+      "#f58426",
+      "#1d6fb8"
+    ],
+    "alt": "3D illustration: a basketball resting on a hardwood court in front of the hoop"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "The league has put its best card first. The defending champion New York Knicks host Victor Wembanyama and the San Antonio Spurs at Madison Square Garden at noon ET on Friday, a repeat of last season's NBA Finals."
+    },
+    {
+      "tipo": "p",
+      "texto": "Four more games follow, and the last one tips off at 10:30 p.m. on the East Coast. It is the 19th year in a row with five games on December 25, and every one of them is on ABC and ESPN in the United States."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Christmas Day schedule",
+      "bajada": "Visiting team first. The last two games start on Saturday in the UK",
+      "columnas": [
+        "Game",
+        "ET",
+        "PT",
+        "UK"
+      ],
+      "filas": [
+        [
+          "Spurs at Knicks",
+          "12:00 pm",
+          "9:00 am",
+          "5:00 pm"
+        ],
+        [
+          "Heat at Celtics",
+          "2:30 pm",
+          "11:30 am",
+          "7:30 pm"
+        ],
+        [
+          "76ers at Lakers",
+          "5:00 pm",
+          "2:00 pm",
+          "10:00 pm"
+        ],
+        [
+          "Thunder at Timberwolves",
+          "8:00 pm",
+          "5:00 pm",
+          "1:00 am"
+        ],
+        [
+          "Nuggets at Warriors",
+          "10:30 pm",
+          "7:30 pm",
+          "3:30 am"
+        ]
+      ],
+      "datos": "NBA"
+    },
+    {
+      "tipo": "h2",
+      "texto": "LeBron on the other bench"
+    },
+    {
+      "tipo": "p",
+      "texto": "The 5 p.m. game carries the most history. LeBron James, now a Philadelphia 76er, walks back into the Lakers' arena to face Luka Dončić and the team he used to lead."
+    },
+    {
+      "tipo": "p",
+      "texto": "Boston gets a reunion of a different kind: Giannis Antetokounmpo makes his first Christmas appearance in a Miami uniform, against Jayson Tatum. Oklahoma City and Minnesota take the prime-time slot, and Nikola Jokić's Nuggets close the night at Stephen Curry's Warriors."
+    },
+    {
+      "tipo": "p",
+      "texto": "For the Knicks it will be Christmas game number 59. Few dates on the regular-season calendar mean as much at the Garden."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NBA scores and standings",
+      "url": "/#/sport/nba"
+    },
+    {
+      "texto": "NBA guide",
+      "url": "/en/nba.html"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NBA.com",
+      "titulo": "NBA Finals rematch at MSG tips off 2026 NBA on Christmas Day action",
+      "url": "https://www.nba.com/news/nba-on-christmas-day-schedule-2026-27"
+    },
+    {
+      "medio": "ABC",
+      "titulo": "NBA Christmas Day 2026 game schedule",
+      "url": "https://abc.com/news/e7e8542d-9eb1-4bc7-8ada-b76a4bca6076/category/1138628"
+    },
+    {
+      "medio": "DAZN News",
+      "titulo": "NBA 2026-27 Christmas Day games: key match-ups",
+      "url": "https://www.dazn.com/en-US/news/basketball/nba-2026-27-christmas-day-games-previews-how-to-watch-san-antonio-spurs-new-york-knicks-philadelphia-76ers-boston-celtics/1nqhxrs0isqlw1j74xy2y9j1hl"
+    },
+    {
+      "medio": "Yahoo Sports",
+      "titulo": "2026 NBA Christmas Day schedule: game previews",
+      "url": "https://sports.yahoo.com/nba/articles/2026-nba-christmas-day-schedule-125239941.html"
+    }
+  ]
+}

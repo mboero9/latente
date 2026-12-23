@@ -5552,6 +5552,15 @@ footer .footer-developer { order: 5; }
 }
 
 
+/* Acceso a las notas propias, al lado de Histórico. */
+.header .nav-rail .top-nav-items > a.nav-news-feature{border:1px solid #9fd3f0;background:linear-gradient(145deg,#f3fbff,#cfeafb);color:#07588a;font-weight:850}
+.header .nav-rail .top-nav-items > a.nav-news-feature:hover{border-color:#0879b8;background:linear-gradient(145deg,#fff,#bfe3fa);color:#054a76}
+/* En notebooks y monitores medianos, Histórico y Noticias entran sin desplazar el menú. */
+@media (min-width:1201px) and (max-width:1700px){
+  .header .nav-rail .top-nav-items{gap:4px}
+  .header .nav-rail .top-nav-items > a{padding-inline:10px}
+}
+
 /* Mobile-only promotion of the original En foco card.
    Desktop markup, column layout and visual position are unchanged. */
 @layer components {

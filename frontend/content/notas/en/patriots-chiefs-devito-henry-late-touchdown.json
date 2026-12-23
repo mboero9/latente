@@ -1,0 +1,169 @@
+{
+  "idioma": "en",
+  "slug": "patriots-chiefs-devito-henry-late-touchdown",
+  "deporte": "nfl",
+  "paises": [
+    "US"
+  ],
+  "competicion": "NFL · Week 15",
+  "titulo": "Eight seconds left: how DeVito and Henry put the Patriots back in the playoff picture",
+  "bajada": "New England trailed by seven late in the fourth quarter at Arrowhead. A 23-20 win over the Chiefs moved them into the AFC's last playoff spot.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T12:05:00-03:00",
+  "portada": {
+    "escena": "nfl",
+    "kicker": "NFL · Week 15",
+    "color": "#0b2a5b",
+    "icono": "nfl",
+    "titular": [
+      "Eight seconds",
+      "to spare"
+    ],
+    "dato": "DeVito to Henry, and the Patriots are back in the race",
+    "camisetas": [
+      {
+        "tipo": "nfl",
+        "patron": "liso",
+        "colores": [
+          "#0b2a5b",
+          "#c8102e",
+          "#ffffff"
+        ],
+        "numero": "16",
+        "vivo": "#c8102e"
+      }
+    ],
+    "marcador": [
+      {
+        "nombre": "NE",
+        "puntos": 23,
+        "color": "#0b2a5b"
+      },
+      {
+        "nombre": "KC",
+        "puntos": 20,
+        "color": "#e31837"
+      }
+    ],
+    "hinchada": [
+      "#e31837",
+      "#f7c600"
+    ],
+    "alt": "3D illustration: a navy football jersey with the number 16 on a football field, with the final score New England 23, Kansas City 20"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "The Patriots had 90 seconds, 59 yards to cover and no room for a mistake. Tommy DeVito got them there, hitting Hunter Henry with a nine-yard touchdown pass with eight seconds on the clock to beat the Kansas City Chiefs 23-20 on Monday night."
+    },
+    {
+      "tipo": "p",
+      "texto": "The backup quarterback played through a rib injury and outperformed Patrick Mahomes. He completed 23 of 36 passes for 255 yards and two touchdowns, with no interceptions."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "marcador",
+      "titulo": "How the score moved",
+      "bajada": "Points on the board at each stage",
+      "parciales": [
+        "Halftime",
+        "End of 3rd"
+      ],
+      "total": "Final",
+      "equipos": [
+        {
+          "nombre": "Patriots",
+          "color": "#0b2a5b",
+          "parciales": [
+            13,
+            13
+          ],
+          "puntos": 23,
+          "gano": true
+        },
+        {
+          "nombre": "Chiefs",
+          "color": "#e31837",
+          "parciales": [
+            14,
+            20
+          ],
+          "puntos": 20
+        }
+      ],
+      "datos": "ESPN and NESN"
+    },
+    {
+      "tipo": "h2",
+      "texto": "The fourth down that opened the door"
+    },
+    {
+      "tipo": "p",
+      "texto": "Kansas City had a chance to run out the clock. On fourth-and-1, a pass meant for Travis Kelce fell incomplete, and New England took over at its own 41. The Chiefs did not score in the final quarter. The Patriots scored 10 points in the last three minutes."
+    },
+    {
+      "tipo": "p",
+      "texto": "The result redrew the bottom of the AFC bracket. New England is 8-6, level with Cleveland, but owns the tiebreaker and sits seventh. Kansas City can no longer catch Denver in the AFC West."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "Tommy DeVito against the Chiefs",
+      "items": [
+        {
+          "valor": "255",
+          "texto": "passing yards"
+        },
+        {
+          "valor": "23/36",
+          "texto": "completions"
+        },
+        {
+          "valor": "2",
+          "texto": "touchdown passes"
+        },
+        {
+          "valor": "0",
+          "texto": "interceptions"
+        }
+      ],
+      "datos": "ESPN"
+    },
+    {
+      "tipo": "p",
+      "texto": "Three games are left. The Patriots visit the Jets on Sunday at 1 p.m. ET, then close against the Broncos and the Dolphins."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NFL scores and standings",
+      "url": "/#/sport/nfl"
+    },
+    {
+      "texto": "NFL guide",
+      "url": "/en/nfl.html"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "ESPN",
+      "titulo": "Patriots shock Chiefs with late TD, improve playoff chances",
+      "url": "https://www.espn.com/nfl/story/_/id/50853122/chiefs-mahomes-walker-lose-devito-patriots-mnf"
+    },
+    {
+      "medio": "NESN",
+      "titulo": "Patriots vs. Chiefs: Patriots rally for road win",
+      "url": "https://nesn.com/new-england-patriots/news/patriots-vs-chiefs-score-updates-highlights-week-15-game/b19657b9a96b4993e3634d08"
+    },
+    {
+      "medio": "NBC Sports",
+      "titulo": "NFL playoff picture after Week 15",
+      "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/nfl-playoff-picture-2026-updated-afc-and-nfc-standings-bracket-tiebreakers-for-week-15"
+    },
+    {
+      "medio": "Yahoo Sports",
+      "titulo": "Patriots stun Chiefs with last-second touchdown",
+      "url": "https://sports.yahoo.com/nfl/articles/patriots-stun-chiefs-last-second-111825361.html"
+    }
+  ]
+}

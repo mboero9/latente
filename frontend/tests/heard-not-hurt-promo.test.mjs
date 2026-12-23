@@ -40,8 +40,8 @@ test("The shared rail keeps Noticias, the cause promo, and the advertising banne
  assert.ok(!mobile.includes('<HeardNotHurtPromo />'));
  const right=main.slice(main.indexOf('class={"right-column"'));
  assert.ok(right.indexOf('<Focus match={spotlight}')<right.indexOf('<HeardNotHurtPromo />'));
- assert.ok(right.indexOf('<LatenteNews compact vertical') < right.indexOf('<HeardNotHurtPromo />'));
+ assert.ok(right.indexOf('<LatenteNotas />') < right.indexOf('<HeardNotHurtPromo />'));
  assert.ok(right.indexOf('<HeardNotHurtPromo />') < right.indexOf('<AdsterraDisplayBanner viewport="desktop" />'));
- assert.ok(right.indexOf('<LatenteNews compact vertical')<right.indexOf('<AdsterraDisplayBanner viewport="desktop" />'));
+ assert.ok(right.indexOf('<LatenteNotas />')<right.indexOf('<AdsterraDisplayBanner viewport="desktop" />'));
  assert.match(css,/@media \(max-width: 800px\) \{\s*\.home-content-columns \.home-right-column > \.hnh-promo \{\s*display: flex/);
 });

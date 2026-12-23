@@ -119,6 +119,13 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8088/.well-known/oauth-protected-resource)" = "404"
           curl -fsSI http://localhost:8088/ | grep -qi 'strict-transport-security:'
           curl -fsS http://localhost:8088/robots.txt | grep -q 'Sitemap: https://latente.ar/sitemap.xml'
+          # Own stories: one static page per story, listed per language, real 404s.
+          for path in /noticias /noticias/ /en/news/ /pt/noticias/; do
+            curl -fsS "http://localhost:8088$path" | grep -q 'class="tarjeta'
+          done
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8088/noticias/nota-que-no-existe/)" = "404"
+          curl -fsS http://localhost:8088/notas/es.json | python -c 'import json,sys,urllib.request as u; n=json.load(sys.stdin)["notas"][0]; assert u.urlopen("http://localhost:8088"+n["url"]).status == 200 and u.urlopen("http://localhost:8088"+n["imagen"]).headers["Content-Type"] == "image/jpeg"'
+          curl -fsS http://localhost:8088/sitemap.xml | grep -q 'https://latente.ar/noticias/'
       - name: Verify uniform responses and image bursts
         run: python scripts/check_railway_http.py
       - name: Verify readiness during an API outage and recovery

@@ -1,0 +1,156 @@
+{
+  "idioma": "pt",
+  "slug": "benfica-sporting-derbi-luz-29-dezembro-2026",
+  "deporte": "futbol",
+  "paises": [
+    "PT"
+  ],
+  "competicion": "Liga Portugal",
+  "titulo": "Benfica x Sporting fecha o ano na Luz: o que o dérbi de 29 de dezembro vale na tabela",
+  "bajada": "O jogo reúne o segundo e o terceiro colocados da Liga Portugal. O FC Porto, líder invicto, acompanha de cima com 43 pontos.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T12:03:00-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Liga Portugal · 29/12",
+    "color": "#0b7a43",
+    "icono": "calendario",
+    "titular": [
+      "Dérbi",
+      "na Luz"
+    ],
+    "dato": "Benfica e Sporting, às 20h45 de Lisboa",
+    "camisetas": [
+      {
+        "patron": "liso",
+        "colores": [
+          "#d3182b",
+          "#ffffff"
+        ],
+        "vivo": "#ffffff"
+      },
+      {
+        "patron": "aros",
+        "colores": [
+          "#0a8045",
+          "#ffffff"
+        ],
+        "vivo": "#101010"
+      }
+    ],
+    "hinchada": [
+      "#d3182b",
+      "#0a8045"
+    ],
+    "alt": "Ilustração 3D: camisa vermelha e camisa listrada em verde e branco frente a frente, com uma bola, num estádio"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "O último grande jogo do ano em Portugal é na terça-feira, 29 de dezembro. Benfica e Sporting se enfrentam no Estádio da Luz às 20h45 de Lisboa, 17h45 em Brasília, pela 16ª jornada da Liga."
+    },
+    {
+      "tipo": "p",
+      "texto": "O Benfica chega com 40 pontos, sete a mais que o rival e três a menos que o FC Porto. Se vencer, mantém a pressão sobre o líder e abre dez de vantagem para o Sporting. Se perder, a distância entre os dois cai para quatro."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Os três primeiros da Liga Portugal",
+      "bajada": "Pontos depois de 15 jogos",
+      "filas": [
+        {
+          "nombre": "FC Porto",
+          "valor": 43,
+          "color": "#1c5fb0"
+        },
+        {
+          "nombre": "Benfica",
+          "valor": 40,
+          "color": "#d3182b"
+        },
+        {
+          "nombre": "Sporting",
+          "valor": 33,
+          "color": "#0a8045"
+        }
+      ],
+      "datos": "Liga Portugal"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Pavlidis contra Suárez"
+    },
+    {
+      "tipo": "p",
+      "texto": "O dérbi também opõe os dois principais artilheiros do campeonato. Vangelis Pavlidis tem 18 gols, o dobro dos nove de Luis Suárez."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Gols na Liga Portugal",
+      "filas": [
+        {
+          "nombre": "Pavlidis (Benfica)",
+          "valor": 18,
+          "color": "#d3182b"
+        },
+        {
+          "nombre": "Suárez (Sporting)",
+          "valor": 9,
+          "color": "#0a8045"
+        },
+        {
+          "nombre": "Borja Sainz (Porto)",
+          "valor": 8,
+          "color": "#1c5fb0"
+        }
+      ],
+      "datos": "Liga Portugal, em 22 de dezembro de 2026"
+    },
+    {
+      "tipo": "p",
+      "texto": "As duas equipes vêm de vitória: o Benfica fez 5 a 2 no Rio Ave e o Sporting bateu o Estoril por 3 a 1. A diferença está nos clássicos. Em novembro, o Sporting perdeu por 2 a 0 para o Porto no Dragão, e outra derrota agora deixaria o título bem mais longe."
+    },
+    {
+      "tipo": "p",
+      "texto": "Em Portugal, a transmissão será da BTV."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Tabela da Liga Portugal",
+      "url": "/#/table/94"
+    },
+    {
+      "texto": "Artilheiros",
+      "url": "/#/scorers/94"
+    },
+    {
+      "texto": "Guia da Liga Portugal",
+      "url": "/pt/liga-portugal.html"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Cá Notícias",
+      "titulo": "Benfica–Sporting a 29 de dezembro: o dérbi que fecha o ano na Luz",
+      "url": "https://canoticias.pt/benfica-sporting-antevisao-derbi-29-dezembro/"
+    },
+    {
+      "medio": "SpaceMoney",
+      "titulo": "Classificação do Campeonato Português: Porto lidera, Benfica cola",
+      "url": "https://www.spacemoney.com.br/esportes/classificacao-campeonato-portugues-22-12-2026"
+    },
+    {
+      "medio": "Observador",
+      "titulo": "Calendário e classificação da Liga Portugal 2026/27",
+      "url": "https://observador.pt/prognosticos/apostas-liga-portugal/"
+    },
+    {
+      "medio": "DAZN",
+      "titulo": "Como está a classificação da Liga Portugal?",
+      "url": "https://www.dazn.com/pt-PT/news/futebol/como-esta-a-classificacao-da-liga-portuguesa-quantos-pontos-tem-fc-porto-benfica-e-sporting/1f17agrrqmdxi1sl3jx0xafnf3"
+    }
+  ]
+}

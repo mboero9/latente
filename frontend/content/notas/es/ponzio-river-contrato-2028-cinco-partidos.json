@@ -1,0 +1,152 @@
+{
+  "idioma": "es",
+  "slug": "ponzio-river-contrato-2028-cinco-partidos",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Liga Profesional",
+  "titulo": "Ponzio, de interino a técnico de River hasta 2028: los cinco partidos que cambiaron su lugar",
+  "bajada": "Agarró el equipo a fines de agosto, en plena crisis. Ganó el Clausura y el Trofeo de Campeones, y ahora firmó hasta el 31 de diciembre de 2028.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T12:04:00-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "River Plate",
+    "color": "#c8102e",
+    "icono": "copa",
+    "titular": [
+      "Ponzio,",
+      "hasta 2028"
+    ],
+    "dato": "De interino a técnico, con dos títulos en el medio",
+    "camisetas": [
+      {
+        "patron": "diagonal",
+        "colores": [
+          "#ffffff",
+          "#d7182a",
+          "#111111"
+        ],
+        "vivo": "#d7182a",
+        "numero": "28"
+      }
+    ],
+    "hinchada": [
+      "#d7182a",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: camiseta blanca con banda roja y el número 28 junto a una pelota, en una cancha de fútbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Leonardo Ponzio llegó al banco de River el 27 de agosto para tapar un agujero: Eduardo Coudet acababa de irse después de una racha de malos resultados. Cuatro meses más tarde firmó un contrato nuevo, ya como entrenador con todas las letras, que dura hasta el 31 de diciembre de 2028."
+    },
+    {
+      "tipo": "p",
+      "texto": "El acuerdo se conoció el martes 22, con una foto junto al presidente Stefano Di Carlo. El anterior vencía en 2027. El club también presentó un cuerpo técnico renovado."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cinco partidos, dos copas"
+    },
+    {
+      "tipo": "p",
+      "texto": "La firma se explica por lo que pasó entre el 22 de noviembre y el 19 de diciembre. River entró a los playoffs del Clausura, dejó en el camino a Lanús, Instituto e Independiente, y le ganó la final a Rosario Central en los penales. Una semana después goleó a Belgrano y se quedó también con el Trofeo de Campeones."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "El camino de River a los dos títulos",
+      "columnas": [
+        "Fecha",
+        "Instancia",
+        "Rival",
+        "Resultado"
+      ],
+      "encabezado": 2,
+      "destacadas": [
+        3,
+        4
+      ],
+      "filas": [
+        [
+          "22/11",
+          "Octavos",
+          "Lanús",
+          "3-1"
+        ],
+        [
+          "28/11",
+          "Cuartos",
+          "Instituto",
+          "1-0"
+        ],
+        [
+          "6/12",
+          "Semifinal",
+          "Independiente",
+          "6-1"
+        ],
+        [
+          "12/12",
+          "Final del Clausura",
+          "Rosario Central",
+          "0-0 (4-2 pen.)"
+        ],
+        [
+          "19/12",
+          "Trofeo de Campeones",
+          "Belgrano",
+          "4-0"
+        ]
+      ],
+      "datos": "Latente, con resultados de API-Football"
+    },
+    {
+      "tipo": "p",
+      "texto": "El 6 a 1 a Independiente fue el partido más contundente. La final con Central, el más cerrado: 120 minutos sin goles y 4 a 2 en la tanda. En esa serie de cinco, River convirtió 14 goles y recibió dos."
+    },
+    {
+      "tipo": "p",
+      "texto": "Ponzio conoce la casa: como futbolista ganó 17 títulos con el club. Como entrenador ya tiene dos, y el año que viene le toca la prueba que más pesa en Núñez, la Copa Libertadores."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "River Plate",
+      "url": "/#/team/435"
+    },
+    {
+      "texto": "Liga Profesional",
+      "url": "/#/league/128"
+    },
+    {
+      "texto": "Copa Libertadores",
+      "url": "/#/league/13"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Noticias Argentinas",
+      "titulo": "River ratificó a Leonardo Ponzio como entrenador",
+      "url": "https://noticiasargentinas.com/deportes/river-ratifico-a-leonardo-ponzio-como-entrenador_a6b2ae1fbeb91485e96936f6f"
+    },
+    {
+      "medio": "minutouno",
+      "titulo": "Leonardo Ponzio renovó con River hasta 2028: los números del DT",
+      "url": "https://www.minutouno.com/deportes/leonardo-ponzio-renovo-river-2028-los-numeros-del-dt-n6358804"
+    },
+    {
+      "medio": "A24",
+      "titulo": "Leonardo Ponzio firmó su contrato con River hasta fines de 2028",
+      "url": "https://www.a24.com/deportes/es-oficial-leonardo-ponzio-firmo-su-contrato-river-fines-2028-y-presento-su-nuevo-cuerpo-tecnico-n1628705"
+    },
+    {
+      "medio": "TNT Sports",
+      "titulo": "Di Carlo ratificó a Ponzio como DT de River",
+      "url": "https://tntsports.com.ar/ligaprofesional/di-carlo-ratifico-ponzio-dt-river-hasta-cuando-firmo-nuevo-ct-20261222-0023.html"
+    }
+  ]
+}

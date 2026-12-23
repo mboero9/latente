@@ -11,6 +11,11 @@ Live results require JavaScript and may be delayed. Static guides explain rules 
 - [Today's matches](https://latente.ar/partidos-hoy/): Match agenda; live updates require JavaScript.
 - [Football competition guides](https://latente.ar/guias-de-futbol.html): Explanations and links to competition coverage.
 
+## Own stories
+- [Noticias](https://latente.ar/noticias/): Stories in Spanish on Argentine, Spanish and South American sport, signed by Martín Boero, with charts and sources.
+- [News](https://latente.ar/en/news/): Stories in English on US, Canadian and British sport.
+- [Notícias](https://latente.ar/pt/noticias/): Stories in Portuguese on Brazilian and Portuguese sport.
+
 ## MCP server for AI assistants
 - Endpoint: https://latente.ar/mcp (Streamable HTTP, stateless JSON, no sign-in; read-only tools).
 - Tools: search_competitions, matches, match_details, standings, top_scorers, search_teams, team_matches, other_sports_scores, relegation_averages, sports_news.

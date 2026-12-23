@@ -35,7 +35,7 @@ function SportNewsLogo({sport}:{sport:string}){
    <SportNavLogo slug={slug} fallback={emojis[sport]||"📰"}/>
  </span>;
 }
-function NewsFilters({categories,category,onSelect}:{categories:string[];category:string;onSelect:(sport:string)=>void}){
+export function NewsFilters({categories,category,onSelect,labels}:{categories:string[];category:string;onSelect:(sport:string)=>void;labels?:{heading:string;all:string;names:Record<string,string>}}){
  const rail=useRef<HTMLElement>(null);
  const [edges,setEdges]=useState({start:true,end:true});
  useEffect(()=>{
@@ -49,16 +49,16 @@ function NewsFilters({categories,category,onSelect}:{categories:string[];categor
    return()=>{observer.disconnect();node.removeEventListener("scroll",measure);};
  },[categories.join(",")]);
  const shift=(direction:number)=>rail.current?.scrollBy({left:direction*rail.current.clientWidth*.75,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
- return <div class="latente-news-filters">
-   <div class="latente-news-filter-heading"><span>Por actividad</span><div class="latente-news-filter-arrows">
+ return <div class="latente-news-filters" data-no-translate={labels?"":undefined}>
+   <div class="latente-news-filter-heading"><span>{labels?.heading||"Por actividad"}</span><div class="latente-news-filter-arrows">
      <button type="button" aria-label="Actividades anteriores en noticias" disabled={edges.start} onClick={()=>shift(-1)}>‹</button>
      <button type="button" aria-label="Más actividades en noticias" disabled={edges.end} onClick={()=>shift(1)}>›</button>
    </div></div>
    <nav ref={rail} class="latente-news-tabs" aria-label="Filtrar noticias">
      <button type="button" class={category==="all"?"active":""} aria-pressed={category==="all"} onClick={()=>onSelect("all")}>
-       <span class="latente-news-all-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>Todos</span>
+       <span class="latente-news-all-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>{labels?.all||"Todos"}</span>
      </button>
-     {categories.map(id=><button type="button" key={id} class={category===id?"active":""} aria-pressed={category===id} onClick={()=>onSelect(id)}><SportNewsLogo sport={id}/><span>{names[id]||id}</span></button>)}
+     {categories.map(id=><button type="button" key={id} class={category===id?"active":""} aria-pressed={category===id} onClick={()=>onSelect(id)}><SportNewsLogo sport={id}/><span>{labels?.names[id]||names[id]||id}</span></button>)}
    </nav>
  </div>;
 }

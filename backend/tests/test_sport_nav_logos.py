@@ -62,7 +62,7 @@ def test_header_keeps_routes_order_and_accessible_labels():
     assert '.flatMap(([path,label])=>path==="/sport/nba"' in main
     assert '"nba", "f1", "nfl", "mlb"' in main
     assert '"tennis", "motogp", "golf", "badminton"' in main
-    assert 'href={path==="/news" ? "/social/hora/" : link(path)}' in main
+    assert 'href={path==="/news" ? NEWS_PATH[language] : link(path)}' in main
     assert 'aria-current={active ? "page" : undefined}' in main
     assert 'SPORT_NAV_ORDER.indexOf(a.slug)' in main
     assert '.map(sport =>' in main

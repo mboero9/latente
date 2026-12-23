@@ -1,0 +1,131 @@
+{
+  "idioma": "pt",
+  "slug": "corinthians-adia-reapresentacao-salarios-atrasados",
+  "deporte": "futbol",
+  "paises": [
+    "BR"
+  ],
+  "competicion": "Futebol brasileiro",
+  "titulo": "Corinthians adia a volta do elenco para 2 de janeiro em meio a salários atrasados",
+  "bajada": "A reapresentação estava marcada para 26 de dezembro. O clube fala em descanso; a imprensa relata que os jogadores se recusaram a treinar sem receber.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T12:05:00-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Corinthians",
+    "color": "#1b2733",
+    "icono": "calendario",
+    "titular": [
+      "Volta só em",
+      "2 de janeiro"
+    ],
+    "dato": "Pré-temporada adiada em meio a salários atrasados",
+    "camisetas": [
+      {
+        "patron": "liso",
+        "colores": [
+          "#fbfbfb",
+          "#141414"
+        ],
+        "vivo": "#141414"
+      }
+    ],
+    "hinchada": [
+      "#20262c",
+      "#ffffff"
+    ],
+    "alt": "Ilustração 3D: camisa branca com detalhes pretos e uma bola parada num campo de futebol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "O Corinthians vai começar 2027 com uma semana de atraso. O elenco, que voltaria ao trabalho neste sábado, 26, agora só se apresenta em 2 de janeiro."
+    },
+    {
+      "tipo": "p",
+      "texto": "Há duas explicações para a mudança. A oficial é o desgaste físico e emocional de um fim de ano em que o time brigou contra o rebaixamento. A outra, publicada por veículos do Brasil e de Portugal, é que os atletas avisaram que não iniciariam a pré-temporada com salários e direitos de imagem em aberto."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "Do atraso ao adiamento",
+      "hitos": [
+        {
+          "fecha": "Início de dezembro",
+          "titulo": "Vence o prazo dos salários de novembro",
+          "texto": "O pagamento não é feito na data."
+        },
+        {
+          "fecha": "26 de dezembro",
+          "titulo": "Data original da reapresentação",
+          "texto": "O elenco não volta."
+        },
+        {
+          "fecha": "2 de janeiro",
+          "titulo": "Nova data para o início da pré-temporada",
+          "destacado": true
+        }
+      ],
+      "datos": "ABCD Jornal, A Bola e Terra"
+    },
+    {
+      "tipo": "h2",
+      "texto": "O tamanho do buraco"
+    },
+    {
+      "tipo": "p",
+      "texto": "O atraso é parte de um problema maior. Segundo o Estadão, o clube acumulou déficit de R$ 392,2 milhões entre janeiro e outubro de 2026, mais de três vezes o que o orçamento previa. Os direitos de imagem, de acordo com o mesmo jornal, seguem sem prazo para serem quitados."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Déficit do Corinthians em 2026",
+      "bajada": "Em milhões de reais, de janeiro a outubro",
+      "filas": [
+        {
+          "nombre": "Registrado",
+          "valor": 392.2,
+          "rotulo": "392,2",
+          "destacado": true
+        },
+        {
+          "nombre": "Previsto",
+          "valor": 118.5,
+          "rotulo": "118,5"
+        }
+      ],
+      "datos": "Estadão"
+    },
+    {
+      "tipo": "p",
+      "texto": "O caso já repercute fora do país: o diário espanhol As usou a palavra “rebelião” para descrever a situação. Em campo, a consequência imediata é uma preparação sete dias mais curta para o início da temporada."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Brasileirão Série A",
+      "url": "/#/league/71"
+    },
+    {
+      "texto": "Guia do Brasileirão",
+      "url": "/pt/brasileirao-serie-a.html"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "A Bola",
+      "titulo": "Motim no Corinthians: jogadores recusam-se a treinar devido a salários em atraso",
+      "url": "https://www.abola.pt/noticias/motim-no-corinthians-jogadores-recusam-se-a-treinar-devido-a-salarios-em-atraso-2026122310075916962"
+    },
+    {
+      "medio": "Terra / Estadão Conteúdo",
+      "titulo": "Jornal espanhol destaca crise no clube paulista",
+      "url": "https://www.terra.com.br/esportes/corinthians/rebeliao-no-corinthians-jornal-espanhol-destaca-crise-no-clube-paulista,703c569396c0c12d642c3b7778c3f9207eof52py.html"
+    },
+    {
+      "medio": "ABCD Jornal",
+      "titulo": "Corinthians acumula dois meses de salário em atraso",
+      "url": "https://abcdjornal.com.br/esporte/noticia/2026/12/07/corinthians-acumula-dois-meses-de-salario-em-atraso/"
+    }
+  ]
+}

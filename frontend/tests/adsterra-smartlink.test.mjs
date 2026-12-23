@@ -46,10 +46,10 @@ test("Exactly one responsive Adsterra banner after Noticias, never underneath En
  assert.equal((main.match(/<AdsterraDisplayBanner /g)||[]).length,2);
  const right=main.slice(main.indexOf('class={"right-column"'));
  assert.ok(right.indexOf('<Focus match={spotlight}') < right.indexOf('<HeardNotHurtPromo />'));
- assert.ok(right.indexOf('<LatenteNews compact vertical') < right.indexOf('<HeardNotHurtPromo />'));
+ assert.ok(right.indexOf('<LatenteNotas />') < right.indexOf('<HeardNotHurtPromo />'));
  assert.ok(right.indexOf('<HeardNotHurtPromo />') < right.indexOf('<AdsterraDisplayBanner viewport="desktop" />'));
- assert.ok(right.indexOf('<LatenteNews compact vertical') < right.indexOf('<AdsterraDisplayBanner viewport="desktop" />'));
- assert.ok(right.indexOf('<LatenteNews compact vertical') < right.indexOf('<AdsterraDisplayBanner viewport="mobile" />'));
+ assert.ok(right.indexOf('<LatenteNotas />') < right.indexOf('<AdsterraDisplayBanner viewport="desktop" />'));
+ assert.ok(right.indexOf('<LatenteNotas />') < right.indexOf('<AdsterraDisplayBanner viewport="mobile" />'));
  assert.match(ads,/window\.matchMedia\("\(max-width: 800px\)"\)/);
  assert.match(css,/\.home-right-column > \.latente-display-ad--mobile/);
  assert.doesNotMatch(main,/AdsterraSmartlinkCard/);

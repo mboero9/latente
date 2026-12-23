@@ -1,0 +1,161 @@
+{
+  "idioma": "es",
+  "slug": "barcelona-lider-laliga-paron-navidad-2026",
+  "deporte": "futbol",
+  "paises": [
+    "ES"
+  ],
+  "competicion": "LaLiga",
+  "titulo": "El Barcelona se va a las fiestas con 51 puntos de 54 y ocho de ventaja sobre el Real Madrid",
+  "bajada": "El equipo de Hansi Flick ganó 17 de sus 18 partidos de Liga y marcó 71 goles. El Madrid de Mourinho es el que menos lejos quedó.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T12:02:00-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "LaLiga 2026-27",
+    "color": "#b1163f",
+    "icono": "futbol",
+    "titular": [
+      "51 puntos",
+      "de 54"
+    ],
+    "dato": "El Barcelona cierra 2026 con ocho de ventaja",
+    "columnas": [
+      {
+        "valor": 51,
+        "rotulo": "51",
+        "nombre": "Barcelona",
+        "color": "#a50044"
+      },
+      {
+        "valor": 43,
+        "rotulo": "43",
+        "nombre": "Real Madrid",
+        "color": "#f4f6f8"
+      },
+      {
+        "valor": 38,
+        "rotulo": "38",
+        "nombre": "Atlético",
+        "color": "#d22f3c"
+      }
+    ],
+    "hinchada": [
+      "#a50044",
+      "#154a9a"
+    ],
+    "alt": "Ilustración 3D: tres columnas en un estadio con los puntos de Barcelona, 51, Real Madrid, 43, y Atlético de Madrid, 38"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "LaLiga baja la persiana hasta enero con un líder muy claro. El Barcelona despidió el año con un 3 a 0 sobre la Real Sociedad y llegó a 51 puntos, ocho más que el Real Madrid, que ganó por el mismo resultado en la cancha del Deportivo."
+    },
+    {
+      "tipo": "p",
+      "texto": "El número que mejor lo resume es el que falta. De los 54 puntos que disputó, el Barça dejó ir tres: ganó 17 partidos, perdió uno y no empató ninguno."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Los cuatro primeros de LaLiga",
+      "bajada": "Puntos al cierre de 2026. El Betis jugó un partido menos",
+      "filas": [
+        {
+          "nombre": "Barcelona",
+          "valor": 51,
+          "destacado": true
+        },
+        {
+          "nombre": "Real Madrid",
+          "valor": 43
+        },
+        {
+          "nombre": "Atlético",
+          "valor": 38
+        },
+        {
+          "nombre": "Betis",
+          "valor": 31
+        }
+      ],
+      "datos": "LaLiga, al 22 de diciembre de 2026"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Casi cuatro goles por partido"
+    },
+    {
+      "tipo": "p",
+      "texto": "El ataque explica buena parte de la ventaja. El Barcelona promedia 3,94 goles por partido, y Raphinha manda en la tabla de goleadores, con Kylian Mbappé como principal perseguidor."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "El Barcelona en 18 partidos",
+      "items": [
+        {
+          "valor": "71",
+          "texto": "goles a favor"
+        },
+        {
+          "valor": "18",
+          "texto": "goles en contra"
+        },
+        {
+          "valor": "17",
+          "texto": "victorias"
+        },
+        {
+          "valor": "1",
+          "texto": "derrota"
+        }
+      ],
+      "datos": "Latente, con API-Football"
+    },
+    {
+      "tipo": "p",
+      "texto": "Más atrás, el Atlético de Madrid es tercero con 38 puntos y el Betis completa la zona de Champions con 31. En la otra punta, el Málaga terminó el año último, con cinco puntos y sin conocer la victoria."
+    },
+    {
+      "tipo": "p",
+      "texto": "Queda más de la mitad del campeonato. Pero la cuenta del Madrid es incómoda: no le alcanza con ganar todo lo suyo, necesita que el Barcelona deje puntos, y eso hasta ahora pasó una sola vez."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Tabla de LaLiga",
+      "url": "/#/table/140"
+    },
+    {
+      "texto": "Goleadores",
+      "url": "/#/scorers/140"
+    },
+    {
+      "texto": "Barcelona",
+      "url": "/#/team/529"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "elDiario.es",
+      "titulo": "LaLiga echa el cierre en 2026: un Barcelona de récord y el Real Madrid a ocho puntos",
+      "url": "https://www.eldiario.es/spin/deportes/laliga-echa-cierre-2026-barcelona-record-real-madrid-ocho-puntos-pelea-descenso-abierta-pm_1_13752548.html"
+    },
+    {
+      "medio": "Récord",
+      "titulo": "¿Cuándo regresa LaLiga? Así se jugará la primera jornada de 2027",
+      "url": "https://www.record.com.mx/historia/cuando-regresa-laliga-asi-se-jugara-la-primera-jornada-del-futbol-espanol-en-2027-2026122117051020481"
+    },
+    {
+      "medio": "COPE",
+      "titulo": "El precedente más cercano de una Liga con el Real Madrid a ocho puntos en Navidad",
+      "url": "https://www.cope.es/programas/tiempo-de-juego/noticias/precedente-cercano-liga-real-madrid-paron-navideno-ocho-puntos-barca-20261221_3497825.html"
+    },
+    {
+      "medio": "La Grada",
+      "titulo": "Resultados y clasificación de la jornada 17",
+      "url": "https://lagrada.org/laliga-26-27-jornada-17-resultados-clasificacion-cronica-resumen-partidos-valencia-espanyol-domingo/"
+    }
+  ]
+}
