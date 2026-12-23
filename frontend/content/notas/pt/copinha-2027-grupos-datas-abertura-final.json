@@ -1,0 +1,131 @@
+{
+  "idioma": "pt",
+  "slug": "copinha-2027-grupos-datas-abertura-final",
+  "deporte": "futbol",
+  "paises": [
+    "BR"
+  ],
+  "competicion": "Copa São Paulo de Futebol Júnior",
+  "titulo": "Copinha 2027 começa em 2 de janeiro com 128 clubes: datas, sedes e os primeiros jogos",
+  "bajada": "São 255 partidas em 24 dias, espalhadas por 28 cidades paulistas. A final é no aniversário de São Paulo.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:18:00-03:00",
+  "foto": {
+    "commons": "Soccer ball on grass.jpg",
+    "ancho": 4032,
+    "alto": 3024,
+    "autor": "Speedrunz",
+    "licencia": "CC BY 4.0",
+    "alt": "Bola de futebol branca e preta sobre a grama",
+    "epigrafe": "Bola de futebol na grama. Foto de arquivo, de agosto de 2025."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Copinha 2027",
+    "color": "#15803d",
+    "icono": "futbol",
+    "titular": [
+      "128 clubes,",
+      "uma taça"
+    ],
+    "dato": "De 2 a 25 de janeiro, em São Paulo",
+    "pelota": "grande",
+    "hinchada": [
+      "#1f9d55",
+      "#ffd23f"
+    ],
+    "alt": "Ilustração 3D: uma bola de futebol grande no gramado de um estádio com arquibancadas verdes e amarelas"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Janeiro no Brasil é mês de Copinha. A 57ª Copa São Paulo de Futebol Júnior começa no sábado, 2 de janeiro, e vai até o dia 25, aniversário da capital paulista. É a principal vitrine da base no país."
+    },
+    {
+      "tipo": "p",
+      "texto": "O primeiro jogo é América-SP x Athletic-MG, às 12h45, em São José do Rio Preto. Dali em diante são 24 dias de futebol quase sem parar: 128 clubes, 32 grupos de quatro e 28 cidades-sede."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "O tamanho da Copinha",
+      "items": [
+        {
+          "valor": "128",
+          "texto": "clubes"
+        },
+        {
+          "valor": "255",
+          "texto": "partidas"
+        },
+        {
+          "valor": "28",
+          "texto": "cidades"
+        }
+      ],
+      "datos": "Federação Paulista de Futebol"
+    },
+    {
+      "tipo": "h2",
+      "texto": "O caminho até a taça"
+    },
+    {
+      "tipo": "p",
+      "texto": "Só a primeira fase tem 192 jogos e termina em 11 de janeiro. Depois vem o mata-mata, com decisões em sequência até a final. O Cruzeiro defende o título e joga em Santo André. O São Paulo, vice na última edição, começa em São Carlos."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "Datas principais",
+      "hitos": [
+        {
+          "fecha": "2 de janeiro, 12h45",
+          "titulo": "América-SP x Athletic-MG",
+          "texto": "Jogo de abertura, em São José do Rio Preto",
+          "destacado": true
+        },
+        {
+          "fecha": "2 a 11 de janeiro",
+          "titulo": "Primeira fase"
+        },
+        {
+          "fecha": "25 de janeiro",
+          "titulo": "Final"
+        }
+      ],
+      "datos": "Placar e BNews São Paulo"
+    },
+    {
+      "tipo": "p",
+      "texto": "Nem todos os grandes vão estar lá. Segundo o Portal da RMC, Flamengo e Athletico-PR ficaram fora por conflito de calendário. Para quem gosta de descobrir nomes antes de todo mundo, porém, sobra opção: são 128 elencos de base para acompanhar."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Brasileirão Série A",
+      "url": "/pt/brasileirao-serie-a.html"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Placar",
+      "titulo": "Copinha 2027: confira grupos da primeira fase",
+      "url": "https://placar.com.br/placar/copinha-2027-confira-grupos-da-primeira-fase/"
+    },
+    {
+      "medio": "BNews São Paulo",
+      "titulo": "Quando começa a Copinha 2027? Veja grupos, jogos e onde assistir",
+      "url": "https://www.bnewssaopaulo.com.br/noticias/esportes/quando-comeca-a-copinha-2027-veja-grupos-jogos-e-onde-assistir.html"
+    },
+    {
+      "medio": "Metrópoles",
+      "titulo": "Copa São Paulo de Futebol Júnior define grupos da edição 2027",
+      "url": "https://www.metropoles.com/esportes/copa-sao-paulo-de-futebol-junior-define-grupos-da-edicao-2027-confira"
+    },
+    {
+      "medio": "Portal da RMC",
+      "titulo": "Copinha 2027: FPF divulga grupos, sedes, datas da 57ª edição",
+      "url": "https://portaldarmc.com.br/2026/11/futebol/copinha-2027-grupos-sedes-regulamento-clubes/"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "idioma": "es",
+  "slug": "libertadores-2027-siete-equipos-argentinos-sorteo",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Copa Libertadores 2027",
+  "titulo": "Siete argentinos en la Libertadores 2027: cómo llegó cada uno y cuándo se sortean los grupos",
+  "bajada": "Seis ya están en la fase de grupos. Independiente Rivadavia tiene que ganarse el lugar en febrero y marzo.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:19:00-03:00",
+  "foto": {
+    "commons": "Exhibición de trofeo de Copa Libertadores en explanada de l - 20261120dicimouyar0002-3.jpg",
+    "ancho": 3000,
+    "alto": 2000,
+    "autor": "Sala de Medios, Intendencia de Montevideo",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Trofeo plateado de la Copa Libertadores en primer plano, con la figura de un futbolista en la punta",
+    "epigrafe": "El trofeo de la Libertadores, exhibido en Montevideo en noviembre de 2026."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Copa Libertadores 2027",
+    "color": "#0a63b0",
+    "icono": "copa",
+    "titular": [
+      "Siete",
+      "argentinos"
+    ],
+    "dato": "Los grupos se sortean el 17 de marzo",
+    "trofeo": true,
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: un trofeo dorado genérico sobre el césped de un estadio con tribunas celestes y blancas"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La próxima Copa Libertadores va a tener siete equipos argentinos. Boca, River, Belgrano, Platense, Rosario Central y Argentinos Juniors esperan en la fase de grupos. Independiente Rivadavia, el séptimo, arranca antes: juega la fase previa."
+    },
+    {
+      "tipo": "p",
+      "texto": "Cada uno sacó el pasaje por un camino distinto. Boca entró por ganar la Copa Sudamericana. River y Belgrano, por los títulos del Clausura y del Apertura. A Platense lo metió la Copa Argentina, y a los otros tres, la tabla anual."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los siete clasificados",
+      "columnas": [
+        "Equipo",
+        "Cómo entró",
+        "Dónde arranca"
+      ],
+      "destacadas": [
+        6
+      ],
+      "filas": [
+        [
+          "Boca",
+          "Campeón de la Sudamericana",
+          "Grupos"
+        ],
+        [
+          "River",
+          "Campeón del Clausura",
+          "Grupos"
+        ],
+        [
+          "Belgrano",
+          "Campeón del Apertura",
+          "Grupos"
+        ],
+        [
+          "Platense",
+          "Copa Argentina",
+          "Grupos"
+        ],
+        [
+          "Rosario Central",
+          "Tabla anual",
+          "Grupos"
+        ],
+        [
+          "Argentinos Juniors",
+          "Tabla anual",
+          "Grupos"
+        ],
+        [
+          "Ind. Rivadavia",
+          "Tabla anual",
+          "Fase previa"
+        ]
+      ],
+      "datos": "AFA y Bolavip"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Las fechas para anotar"
+    },
+    {
+      "tipo": "p",
+      "texto": "El sorteo de los grupos es el miércoles 17 de marzo. Van a ser 32 equipos en ocho zonas de cuatro, y River y Boca van a estar en el bombo 1."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "Del verano a la final",
+      "hitos": [
+        {
+          "fecha": "17 y 24 de febrero",
+          "titulo": "Independiente Rivadavia - The Strongest",
+          "texto": "Segunda fase previa"
+        },
+        {
+          "fecha": "3 y 10 de marzo",
+          "titulo": "Tercera fase previa",
+          "texto": "El último filtro antes de los grupos"
+        },
+        {
+          "fecha": "17 de marzo",
+          "titulo": "Sorteo de la fase de grupos",
+          "destacado": true
+        },
+        {
+          "fecha": "27 de noviembre",
+          "titulo": "Final a partido único"
+        }
+      ],
+      "datos": "AFA y La Nación"
+    },
+    {
+      "tipo": "p",
+      "texto": "Antes de eso juega la Lepra mendocina. Entra en la segunda fase contra The Strongest, de Bolivia, con partidos el 17 y el 24 de febrero. Si pasa, le queda una serie más en marzo. El margen es corto: un mal partido puede dejarla afuera antes de que el resto conozca a sus rivales."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Copa Libertadores",
+      "url": "/#/league/13"
+    },
+    {
+      "texto": "River Plate",
+      "url": "/#/team/435"
+    },
+    {
+      "texto": "Boca Juniors",
+      "url": "/#/team/451"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "AFA",
+      "titulo": "Sorteo de las fases previas de las Copas Libertadores y Sudamericana 2027",
+      "url": "https://www.afa.com.ar/es/posts/este-jueves-se-realizara-el-sorteo-de-las-fases-previas-de-las-copas-libertadores-y-sudamericana-2027"
+    },
+    {
+      "medio": "La Nación",
+      "titulo": "Copa Libertadores 2027: cuándo empieza y qué equipos argentinos la jugarán",
+      "url": "https://www.lanacion.com.ar/deportes/futbol/copa-libertadores-2027-cuando-empieza-y-que-equipos-argentinos-la-jugaran-nid22122026/"
+    },
+    {
+      "medio": "Bolavip",
+      "titulo": "Los 47 clasificados a la Copa Libertadores 2027",
+      "url": "https://bolavip.com/ar/copalibertadores/los-47-clasificados-a-la-copa-libertadores-2027-fase-previa-los-bombos-y-fechas-clave"
+    },
+    {
+      "medio": "365Scores",
+      "titulo": "Copa Libertadores 2027: los posibles rivales de los equipos argentinos",
+      "url": "https://www.365scores.com/es/news/copa-libertadores-rivales-equipos-argentinos/"
+    }
+  ]
+}

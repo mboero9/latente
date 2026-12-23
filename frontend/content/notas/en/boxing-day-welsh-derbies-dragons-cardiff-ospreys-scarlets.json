@@ -1,0 +1,127 @@
+{
+  "idioma": "en",
+  "slug": "boxing-day-welsh-derbies-dragons-cardiff-ospreys-scarlets",
+  "deporte": "rugby",
+  "paises": [
+    "GB"
+  ],
+  "competicion": "United Rugby Championship",
+  "titulo": "Boxing Day derbies in Wales: Dragons try to end a 12-year wait against Cardiff",
+  "bajada": "Newport and Swansea host the first two of four festive derbies in the United Rugby Championship. Kick-off times and what is at stake.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:17:00-03:00",
+  "foto": {
+    "commons": "2015 World Cup - Rugby ball at Cardiff Castle.jpg",
+    "ancho": 2590,
+    "alto": 1715,
+    "autor": "FruitMonkey",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "A giant rugby ball that appears to have smashed into the stone wall of Cardiff Castle",
+    "epigrafe": "The giant rugby ball at Cardiff Castle during the 2015 World Cup. Photo from September 2015."
+  },
+  "portada": {
+    "escena": "rugby",
+    "kicker": "URC · Boxing Day",
+    "color": "#b91c1c",
+    "icono": "rugby",
+    "titular": [
+      "Welsh derbies",
+      "on Boxing Day"
+    ],
+    "dato": "Newport at 3pm, Swansea at 5.30pm",
+    "pelota": "grande",
+    "hinchada": [
+      "#c8102e",
+      "#1f9d55"
+    ],
+    "alt": "3D illustration: a rugby ball on the grass of a stadium with red and green stands"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Welsh rugby has 26 December to itself in the United Rugby Championship. Dragons host Cardiff at Rodney Parade at 3pm, and Ospreys meet Scarlets at St Helen's in Swansea at 5.30pm. Both games are sold out, BBC Sport reports."
+    },
+    {
+      "tipo": "p",
+      "texto": "The Newport match carries the longest grudge. Dragons have not beaten Cardiff in the league for 12 years, and the last defeat is still fresh: 26-15 in the capital only a week before, according to the BBC."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "The four festive derbies",
+      "columnas": [
+        "Date",
+        "Match",
+        "Venue",
+        "Kick-off (GMT)"
+      ],
+      "encabezado": 1,
+      "destacadas": [
+        0,
+        1
+      ],
+      "filas": [
+        [
+          "26 Dec",
+          "Dragons v Cardiff",
+          "Rodney Parade",
+          "3pm"
+        ],
+        [
+          "26 Dec",
+          "Ospreys v Scarlets",
+          "St Helen's",
+          "5.30pm"
+        ],
+        [
+          "2 Jan",
+          "Scarlets v Dragons",
+          "Parc y Scarlets",
+          "3pm"
+        ],
+        [
+          "2 Jan",
+          "Cardiff v Ospreys",
+          "Cardiff Arms Park",
+          "5.30pm"
+        ]
+      ],
+      "datos": "URC fixtures, via Cardiff Rugby and BBC Sport"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Two sides with something to put right"
+    },
+    {
+      "tipo": "p",
+      "texto": "The Swansea derby brings together two teams that came home from Ireland with nothing. Ospreys lost to Ulster and Scarlets to Munster last weekend. Ospreys have reacted with 12 changes to the side, the BBC says; Scarlets have made four."
+    },
+    {
+      "tipo": "p",
+      "texto": "The four regions then swap partners on 2 January, so by the end of that weekend each of them will have played two derbies in eight days. For teams that are still working out how far this season can go, it is the best measure they will get."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Rugby on Latente",
+      "url": "/#/sport/rugby"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "BBC Sport",
+      "titulo": "How the Welsh teams line up for Boxing Day derbies",
+      "url": "https://www.bbc.co.uk/sport/rugby-union/articles/c8kgg0dn149ro"
+    },
+    {
+      "medio": "Cardiff Rugby",
+      "titulo": "2026/27 URC fixture list confirmed in landmark 150th season",
+      "url": "https://www.cardiffrugby.wales/news/2026-27-urc-fixture-list-confirmed-in-landmark-150th-season/"
+    },
+    {
+      "medio": "FloRugby via Yahoo Sports",
+      "titulo": "A rugby fan's watch guide to all the derby action this month",
+      "url": "https://sports.yahoo.com/general/articles/rugby-fans-watch-guide-derby-202159030.html"
+    }
+  ]
+}

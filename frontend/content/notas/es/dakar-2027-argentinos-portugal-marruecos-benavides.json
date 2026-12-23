@@ -1,0 +1,139 @@
+{
+  "idioma": "es",
+  "slug": "dakar-2027-argentinos-portugal-marruecos-benavides",
+  "deporte": "motor",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Rally Dakar 2027",
+  "titulo": "El Dakar vuelve a África con 20 argentinos: Luciano Benavides defiende el título en motos",
+  "bajada": "La carrera deja Arabia Saudita y se corre del 9 al 23 de enero entre Portugal y Marruecos. Kevin Benavides y Nicolás Cavigliasso pasan a la categoría mayor de autos.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:18:00-03:00",
+  "foto": {
+    "commons": "2022 Toyota Hilux Dakar.jpg",
+    "ancho": 3223,
+    "alto": 2427,
+    "autor": "Calreyn88",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Camioneta Toyota Hilux de carrera con ruedas grandes, preparada para el Rally Dakar, bajo una carpa",
+    "epigrafe": "Una Toyota Hilux del Dakar, en exhibición en junio de 2022. Cavigliasso y Kevin Benavides van a correr con ese modelo."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "Rally Dakar 2027",
+    "color": "#b45309",
+    "icono": "motor",
+    "titular": [
+      "20 argentinos",
+      "en el Dakar"
+    ],
+    "dato": "Del 9 al 23 de enero, en Portugal y Marruecos",
+    "columnas": [
+      {
+        "valor": 8,
+        "rotulo": "8",
+        "nombre": "Challenger",
+        "color": "#d97706"
+      },
+      {
+        "valor": 5,
+        "rotulo": "5",
+        "nombre": "Motos",
+        "color": "#0879b8"
+      },
+      {
+        "valor": 4,
+        "rotulo": "4",
+        "nombre": "Ultimate",
+        "color": "#0f766e"
+      },
+      {
+        "valor": 3,
+        "rotulo": "3",
+        "nombre": "SSV",
+        "color": "#8a5a2b"
+      }
+    ],
+    "alt": "Ilustración 3D: cuatro columnas con los argentinos por categoría: 8 en Challenger, 5 en motos, 4 en Ultimate y 3 en SSV"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El Dakar cambia de paisaje. La edición 49 iba a correrse otra vez en Arabia Saudita, pero se mudó: larga el 9 de enero en Portimão, en el sur de Portugal, y termina el 23 en Marrakech, Marruecos. Son 12 etapas más el prólogo."
+    },
+    {
+      "tipo": "p",
+      "texto": "La lista provisional de inscriptos tiene 393 vehículos y 719 participantes de 49 nacionalidades. Veinte son argentinos, repartidos en 15 vehículos."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Dónde corren los 20 argentinos",
+      "bajada": "Pilotos y navegantes por categoría",
+      "filas": [
+        {
+          "nombre": "Challenger",
+          "valor": 8
+        },
+        {
+          "nombre": "Motos",
+          "valor": 5
+        },
+        {
+          "nombre": "Ultimate",
+          "valor": 4
+        },
+        {
+          "nombre": "Side by side",
+          "valor": 3
+        }
+      ],
+      "datos": "lista de inscriptos publicada por La Nación"
+    },
+    {
+      "tipo": "h2",
+      "texto": "El campeón y los que cambian de categoría"
+    },
+    {
+      "tipo": "p",
+      "texto": "La carta más fuerte es Luciano Benavides, que llega como último ganador en motos. En esa categoría lo acompañan Juan Santiago Rostán, Diego Duplessis y dos debutantes, Baltazar Frezze Pissoni y Julián Sánchez Dabin."
+    },
+    {
+      "tipo": "p",
+      "texto": "La novedad está en Ultimate, la clase principal de autos. Kevin Benavides, hermano de Luciano y dos veces ganador en motos, corre con Lisandro Sisterna de navegante. Nicolás Cavigliasso y Valentina Pertegarini, que ganaron el Dakar 2025 en Challenger, dan el mismo salto. Las dos parejas van con una Toyota Hilux."
+    },
+    {
+      "tipo": "p",
+      "texto": "Para los Benavides es un Dakar raro: por primera vez uno defiende la corona en dos ruedas mientras el otro busca hacerse un lugar en cuatro."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Automovilismo en Latente",
+      "url": "/#/sport/f1"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "La Nación",
+      "titulo": "Rally Dakar 2027: cuándo empieza, dónde se corre y qué argentinos participarán",
+      "url": "https://www.lanacion.com.ar/deportes/rally-dakar-2027-cuando-empieza-donde-se-corre-y-que-argentinos-participaran-nid23122026/"
+    },
+    {
+      "medio": "Confederación Argentina de Deportes",
+      "titulo": "Dakar 2027: 20 argentinos afrontarán el regreso de la competencia a África",
+      "url": "https://cad.org.ar/dakar-2027-20-argentinos-afrontaran-el-regreso-de-la-competencia-a-africa/"
+    },
+    {
+      "medio": "Automundo",
+      "titulo": "Dakar 2027: 393 vehículos, 115 debutantes y 20 argentinos rumbo a África",
+      "url": "https://automundo.com.ar/dakar-2027-lista-inscriptos/"
+    },
+    {
+      "medio": "Carburando",
+      "titulo": "Todos los argentinos que estarán en el Dakar 2027",
+      "url": "https://www.carburando.com/internacional/todos-los-argentinos-que-estaran-en-el-dakar-2027-id201789"
+    }
+  ]
+}

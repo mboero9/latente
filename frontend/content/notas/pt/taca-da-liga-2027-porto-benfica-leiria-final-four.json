@@ -1,0 +1,134 @@
+{
+  "idioma": "pt",
+  "slug": "taca-da-liga-2027-porto-benfica-leiria-final-four",
+  "deporte": "futbol",
+  "paises": [
+    "PT"
+  ],
+  "competicion": "Taça da Liga",
+  "titulo": "FC Porto x Benfica abre 2027 em Leiria: a última final four da Taça da Liga neste formato",
+  "bajada": "O clássico é em 5 de janeiro. Sporting e Famalicão jogam no dia seguinte, e a decisão fica para o sábado, dia 9.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:20:00-03:00",
+  "foto": {
+    "commons": "2026-09-20 View of Castelo de Leiria from the East 01.jpg",
+    "ancho": 3542,
+    "alto": 2362,
+    "autor": "Alexkom000",
+    "licencia": "CC BY 4.0",
+    "alt": "Castelo medieval de pedra no alto de um morro coberto de árvores, sob céu azul",
+    "epigrafe": "O castelo de Leiria, cidade que recebe a final four pela sétima vez seguida. Foto de setembro de 2026."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Taça da Liga",
+    "color": "#1d4ed8",
+    "icono": "copa",
+    "titular": [
+      "Clássico",
+      "em Leiria"
+    ],
+    "dato": "FC Porto x Benfica, 5 de janeiro",
+    "trofeo": true,
+    "hinchada": [
+      "#1d4ed8",
+      "#d7182a"
+    ],
+    "alt": "Ilustração 3D: um troféu dourado genérico no gramado de um estádio com arquibancadas azuis e vermelhas"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "O futebol português começa 2027 com um clássico. FC Porto e Benfica se enfrentam na terça-feira, 5 de janeiro, às 20h15 de Lisboa (17h15 em Brasília), por uma vaga na final da Taça da Liga."
+    },
+    {
+      "tipo": "p",
+      "texto": "A outra semifinal é na quarta, no mesmo horário, entre Sporting e Famalicão. Os vencedores decidem o título no sábado, dia 9. Tudo acontece no Estádio Dr. Magalhães Pessoa, em Leiria, que recebe a fase final pela sétima vez seguida."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Os três jogos",
+      "bajada": "Horário de Lisboa; em Brasília, três horas a menos",
+      "columnas": [
+        "Data",
+        "Jogo",
+        "Fase",
+        "Hora"
+      ],
+      "encabezado": 1,
+      "destacadas": [
+        0
+      ],
+      "filas": [
+        [
+          "5/1",
+          "FC Porto x Benfica",
+          "Semifinal",
+          "20h15"
+        ],
+        [
+          "6/1",
+          "Sporting x Famalicão",
+          "Semifinal",
+          "20h15"
+        ],
+        [
+          "9/1",
+          "Final",
+          "Decisão",
+          "20h15"
+        ]
+      ],
+      "datos": "Liga Portugal"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Como cada um chegou"
+    },
+    {
+      "tipo": "p",
+      "texto": "O Famalicão é o convidado inesperado: eliminou o Braga nos pênaltis, por 3 a 1, depois de um empate em 2 a 2. O Sporting passou pelo Marítimo com um 2 a 1, e o FC Porto deixou pelo caminho o Académico de Viseu."
+    },
+    {
+      "tipo": "p",
+      "texto": "Esta é a 20ª edição do torneio e também a despedida do modelo atual, com oito clubes em mata-mata. A competição muda de formato na próxima temporada."
+    },
+    {
+      "tipo": "p",
+      "texto": "Para o Benfica, o calendário aperta: antes de viajar a Leiria, recebe o Sporting na Luz, em 29 de dezembro. Serão dois clássicos em uma semana, por competições diferentes."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Liga Portugal",
+      "url": "/#/table/94"
+    },
+    {
+      "texto": "Guia da Liga Portugal",
+      "url": "/pt/liga-portugal.html"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "O Jogo",
+      "titulo": "FC Porto-Benfica a abrir: os horários da final four da Taça da Liga",
+      "url": "https://www.ojogo.pt/futebol/artigo/fc-porto-benfica-a-abrir-os-horarios-da-final-four-da-taca-da-liga/18144124"
+    },
+    {
+      "medio": "SL Benfica",
+      "titulo": "Clássico da meia-final da Taça da Liga no dia 5 de janeiro",
+      "url": "https://www.slbenfica.pt/pt-pt/agora/noticias/2026/11/03/futebol-benfica-fc-porto-classico-taca-da-liga-5-janeiro-2027"
+    },
+    {
+      "medio": "Diário de Notícias",
+      "titulo": "Leiria recebe final-four da Taça da Liga pela sétima vez consecutiva",
+      "url": "https://www.dn.pt/11x11/leiria-recebe-final-four-da-taa-da-liga-pela-stima-vez-consecutiva"
+    },
+    {
+      "medio": "Bom Dia",
+      "titulo": "Conheça o calendário da fase final da Taça da Liga",
+      "url": "https://bomdia.eu/conheca-o-calendario-da-fase-final-da-taca-da-liga/"
+    }
+  ]
+}

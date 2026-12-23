@@ -1,0 +1,155 @@
+{
+  "idioma": "en",
+  "slug": "world-juniors-2027-canada-schedule-switzerland-boxing-day",
+  "deporte": "nhl",
+  "paises": [
+    "CA"
+  ],
+  "competicion": "World Juniors 2027",
+  "titulo": "World Juniors 2027: Canada opens at home on Boxing Day, chasing its first title since 2023",
+  "bajada": "Four group games in Edmonton, eight players back from last year and a perfect run of warm-ups. Here is the schedule.",
+  "autor": "Martín Boero",
+  "publicado": "2026-12-23T13:19:00-03:00",
+  "foto": {
+    "commons": "Ice hockey puck on ice 20180112.jpg",
+    "ancho": 4592,
+    "alto": 3448,
+    "autor": "Santeri Viinamäki",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "A black hockey puck resting on scratched ice, with a goal out of focus behind it",
+    "epigrafe": "A puck on an outdoor rink. File photo from January 2018."
+  },
+  "portada": {
+    "escena": "hielo",
+    "kicker": "World Juniors 2027",
+    "color": "#c8102e",
+    "icono": "nhl",
+    "titular": [
+      "Canada opens",
+      "at home"
+    ],
+    "dato": "Boxing Day in Edmonton, against Switzerland",
+    "palo": "#c8102e",
+    "hinchada": [
+      "#c8102e",
+      "#ffffff"
+    ],
+    "alt": "3D illustration: a red hockey stick and a black puck on the ice of an arena with red and white stands"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Canada starts the World Juniors where it wants to finish them: at Rogers Place in Edmonton. The hosts face Switzerland on Saturday, December 26, at 6 p.m. ET, in the first of four group games at the same rink and the same hour."
+    },
+    {
+      "tipo": "p",
+      "texto": "The tournament runs through January 5 and is shared with Red Deer, a couple of hours down the highway, which hosts the other group."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Canada's group games",
+      "bajada": "All at Rogers Place, Edmonton",
+      "columnas": [
+        "Date",
+        "Opponent",
+        "Time (ET)"
+      ],
+      "encabezado": 1,
+      "destacadas": [
+        0
+      ],
+      "filas": [
+        [
+          "Sat, Dec. 26",
+          "Switzerland",
+          "6 p.m."
+        ],
+        [
+          "Mon, Dec. 28",
+          "Latvia",
+          "6 p.m."
+        ],
+        [
+          "Tue, Dec. 29",
+          "Norway",
+          "6 p.m."
+        ],
+        [
+          "Thu, Dec. 31",
+          "Czechia",
+          "6 p.m."
+        ]
+      ],
+      "datos": "NHL.com and CBC Sports"
+    },
+    {
+      "tipo": "h2",
+      "texto": "A record 20 titles, but none lately"
+    },
+    {
+      "tipo": "p",
+      "texto": "No country has won more. Canada has 20 golds, but the last one came in 2023, and last year it finished third. Eight players from that team are back, among them goaltender Jack Ivankovic and forwards Caleb Desnoyers, Cole Reschny and Brady Martin."
+    },
+    {
+      "tipo": "p",
+      "texto": "Martin's return is the good news of the week. The Nashville prospect had been out injured, and on Tuesday he scored in the last tune-up, a 3-2 win over Sweden. He and Mathis Preston struck 14 seconds apart to turn the game around."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "Team Canada at a glance",
+      "items": [
+        {
+          "valor": "20",
+          "texto": "World Juniors titles, a record"
+        },
+        {
+          "valor": "13",
+          "texto": "first-round NHL draft picks"
+        },
+        {
+          "valor": "8",
+          "texto": "players back from 2026"
+        }
+      ],
+      "datos": "CBC Sports and Hockey Canada"
+    },
+    {
+      "tipo": "p",
+      "texto": "The group closes on New Year's Eve against Czechia. By then Canada should know whether it is playing for first place."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NHL scores and standings",
+      "url": "/#/sport/nhl"
+    },
+    {
+      "texto": "NHL guide",
+      "url": "/en/nhl.html"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Hockey Canada",
+      "titulo": "2026-27 National Junior Team",
+      "url": "https://www.hockeycanada.ca/en-ca/team-canada/men/junior/2026-27"
+    },
+    {
+      "medio": "CBC Sports",
+      "titulo": "What to know ahead of the 2027 world juniors",
+      "url": "https://www.cbc.ca/sports/hockey/the-buzzer-newsletter-canada-world-junior-hockey-preview-9.7472356"
+    },
+    {
+      "medio": "NHL.com",
+      "titulo": "2027 World Junior Championship schedule announced",
+      "url": "https://www.nhl.com/news/2027-world-junior-championship-schedule-announced"
+    },
+    {
+      "medio": "The Hockey News",
+      "titulo": "Brady Martin's return from injury gives Canada a World Junior boost",
+      "url": "https://thehockeynews.com/news/latest-news/looking-forward-to-boxing-day-brady-martins-return-from-injury-gives-canada-a-world-junior-boost"
+    }
+  ]
+}

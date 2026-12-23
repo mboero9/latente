@@ -8,6 +8,8 @@ Las notas se escriben en archivos JSON, se validan y se publican como páginas e
 | Inglés | `/en/news/` | Estados Unidos, Canadá y Reino Unido |
 | Portugués | `/pt/noticias/` | Brasil y Portugal |
 
+La sección se llama **Latente News** en los tres idiomas y se arma como la portada de un diario: la nota más nueva va grande, con dos al costado, y las demás en filas de distinto ancho. El orden sale de `publicado`, así que la nota principal del día se publica última (uno o dos minutos después de las otras).
+
 La zona de noticias de la portada y el acceso «Noticias» del menú siguen el selector de idioma del sitio. En la página de un deporte que todavía no tiene notas propias se conserva la zona anterior de titulares.
 
 ## Dónde está cada cosa
@@ -89,7 +91,7 @@ Con `foto`, la nota y sus tarjetas muestran la foto real con autor y licencia. L
 ```jsonc
 {
   "commons": "Estadio Alberto J. Armando field view.jpg", // nombre del archivo en Wikimedia Commons, sin «File:»
-  "ancho": 6466, "alto": 4311,             // medidas del original; apaisada y de 1000 píxeles de ancho o más
+  "ancho": 6466, "alto": 4311,             // medidas del original; 1000 píxeles de ancho o más, mejor apaisada
   "autor": "Ministerio de Cultura de la Nación", // tal como figura en Commons
   "licencia": "CC BY-SA 2.0",              // CC0, Public domain, CC BY o CC BY-SA, con su versión exacta
   "alt": "Qué se ve, en el idioma de la nota",
@@ -101,9 +103,10 @@ Reglas:
 
 1. Solo fotos de Wikimedia Commons con esas licencias, propias o con permiso escrito. Nunca de Google Imágenes, otros medios, agencias, Instagram ni capturas de TV, aunque se cite la fuente. No sirven las licencias NC ni ND.
 2. En las notas automáticas la foto es del lugar o del objeto: estadio, cancha, circuito, autos, pelota, trofeo. Las que tienen como tema a una persona (jugadores, técnicos, dirigentes, público en primer plano) las elige y las carga Martín.
-3. Tiene que ser del lugar o del equipo del que habla la nota. El epígrafe dice de cuándo es, para que nadie la tome por una foto del hecho.
-4. No se edita ni se le agrega texto. Hay que abrirla y mirarla antes de usarla, y evitar las que tienen un escudo o una publicidad como tema principal.
-5. Si no hay una buena, la nota va sin `foto`. Se puede repetir una ya usada en otra nota del mismo lugar, con el mismo autor y licencia, pero no en dos notas del mismo día.
+3. Variar: no más de un estadio por idioma y por día. Antes de elegir uno, buscar el trofeo, la pelota, el auto o la moto, la ciudad, el barrio, la calle del recorrido o un objeto del deporte.
+4. Tiene que ser del lugar, del equipo o de la competencia de la que habla la nota. El epígrafe dice de cuándo es, para que nadie la tome por una foto del hecho.
+5. No se edita ni se le agrega texto. Hay que abrirla y mirarla antes de usarla, y evitar las que tienen un escudo o una publicidad como tema principal.
+6. Si no hay una buena, la nota va sin `foto`. Se puede repetir una ya usada en otra nota del mismo lugar, con el mismo autor y licencia, pero no en dos notas del mismo día.
 
 Cómo buscarla, desde el navegador (la terminal de las sesiones no llega a Wikimedia):
 
