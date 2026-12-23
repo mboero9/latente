@@ -28,6 +28,22 @@ html,body{width:1280px;height:720px;overflow:hidden;background:#eef8ff}
 #marcador .eq i{width:13px;height:42px;border-radius:5px;display:block;box-shadow:inset 0 0 0 1px #0002}
 #marcador .g{display:grid;place-items:center;min-width:74px;padding:0 15px;background:#001a32;color:#fff;font:400 45px/1 Anton}
 #marcador .g+.g{border-left:2px solid #ffffff2e}
+/* Instagram, 1080 × 1350: el texto va arriba y el objeto, abajo. */
+.vertical,.vertical body,.vertical #portada{width:1080px;height:1350px}
+.vertical #piso,.vertical #frente{width:1080px;height:1350px}
+.vertical #fondo{width:1108px;height:1378px}
+.vertical #velo{background:linear-gradient(180deg,rgba(244,250,255,.98) 0%,rgba(244,250,255,.97) 42%,rgba(244,250,255,.88) 54%,rgba(244,250,255,0) 66%)}
+.vertical #logo{left:62px;top:58px;height:78px}
+.vertical #texto{left:66px;right:66px;top:186px;bottom:auto;width:auto;padding-top:0;display:block}
+.vertical #kicker{font-size:31px;letter-spacing:4px}
+.vertical #kicker svg{width:48px;height:48px}
+.vertical #dato{font-size:36px;max-width:900px;margin-top:18px}
+.vertical .rot b{font-size:74px}
+.vertical .rot.pie b{font-size:29px;padding:9px 16px}
+.vertical #marcador{right:auto;left:50%;bottom:118px;transform:translateX(-50%) scale(1.35)}
+#firma{display:none}
+.vertical #firma{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:0 62px;height:84px;background:#001a32;color:#fff;font:600 28px/1 Inter}
+#firma b{font-weight:800}#firma i{color:#28b4ff;font-style:normal}
 </style>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 </head><body>
@@ -39,6 +55,7 @@ html,body{width:1280px;height:720px;overflow:hidden;background:#eef8ff}
   <img id="logo" alt="" src="./logo.png">
   <div id="texto"><div id="kicker"></div><div id="titular"></div><div id="dato"></div></div>
   <div id="rotulos"></div>
+  <div id="firma"><span>Por <b>latente<i>.</i> news</b></span><span>latente.ar/noticias</span></div>
 </div>
 <script type="module" src="./escena.js"></script>
 </body></html>

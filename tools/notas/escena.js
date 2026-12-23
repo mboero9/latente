@@ -5,7 +5,11 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { ICONOS } from "/frontend/scripts/notas/iconos.mjs";
 
-const W = 1280, H = 720, V3 = THREE.Vector3;
+const V3 = THREE.Vector3;
+// Dos formatos: la portada del sitio (apaisada, con el texto a la izquierda) y la de Instagram (4:5, con el texto arriba).
+const VERTICAL = new URLSearchParams(location.search).get("formato") === "vertical", W = VERTICAL ? 1080 : 1280, H = VERTICAL ? 1350 : 720, E = 2;
+document.documentElement.classList.toggle("vertical", VERTICAL);
+for (const [id, w, h] of [["fondo", W + 28, H + 28], ["piso", W * E, H * E], ["frente", W * E, H * E]]) Object.assign(document.getElementById(id), { width: w, height: h });
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
 renderer.toneMapping = THREE.NeutralToneMapping;
@@ -360,12 +364,14 @@ window.dibujar = async function dibujar(s) {
   const cam = new THREE.PerspectiveCamera(29, W / H, .1, 200);
   const mira = s.auto ? [0, .55, 0] : [0, 1.02, 0];
   cam.position.set(s.auto ? -3.4 : 0, s.auto ? 1.75 : 1.62, s.auto ? 6.9 : 7.3); cam.lookAt(...mira);
-  cam.setViewOffset(W, H, -W * (s.auto ? .225 : .25), 0, W, H); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  if (VERTICAL) { cam.fov = s.auto ? 52 : 47; cam.setViewOffset(W, H, s.auto ? -W * .02 : 0, -H * .20, W, H); }
+  else cam.setViewOffset(W, H, -W * (s.auto ? .225 : .25), 0, W, H);
+  cam.updateProjectionMatrix(); cam.updateMatrixWorld();
 
   const rotulos = [], heroe = new THREE.Group(); e.add(heroe);
   if (s.auto) { const a = autoF1(s.auto); a.scale.setScalar(.80); a.rotation.y = -.10; a.position.set(-.28, 0, -.35); heroe.add(a); }
   if (s.columnas) {
-    const n = s.columnas.length, max = Math.max(...s.columnas.map((c) => c.valor)), hay = s.columnas.some((c) => c.camiseta), tope = hay ? 1.12 : 1.72, paso = Math.min(1.3, 3.02 / n), ancho = Math.min(.92, paso * .74);
+    const n = s.columnas.length, max = Math.max(...s.columnas.map((c) => c.valor)), hay = s.columnas.some((c) => c.camiseta), tope = hay ? (VERTICAL ? .98 : 1.12) : VERTICAL ? 1.42 : 1.72, paso = Math.min(1.3, 3.02 / n), ancho = Math.min(.92, paso * .74);
     s.columnas.forEach((c, i) => {
       const h = Math.max(.07, c.valor / max * tope), x = (i - (n - 1) / 2) * paso, g = new RoundedBoxGeometry(ancho, h, ancho * .8, 6, Math.min(.05, h * .3));
       const caja = malla(g, mat(c.color || "#0a8bd0", { roughness: .32, clearcoat: .9 }), [x, h / 2, 0], heroe); caja.rotation.y = .0;
@@ -391,17 +397,17 @@ window.dibujar = async function dibujar(s) {
   heroe.traverse((x) => x.layers.set(2));
   // Pasada 1: estadio y horizonte, que después se desenfocan. Pasada 2: el piso con las sombras. Pasada 3: los objetos, por encima del velo del texto.
   const fon = document.getElementById("fondo").getContext("2d"), fre = document.getElementById("frente").getContext("2d");
-  renderer.setSize(1308, 748, false); renderer.setClearColor(0, 0); cam.layers.set(1); renderer.render(e, cam); fon.clearRect(0, 0, 1308, 748); fon.drawImage(renderer.domElement, 0, 0);
+  renderer.setSize(W + 28, H + 28, false); renderer.setClearColor(0, 0); cam.layers.set(1); renderer.render(e, cam); fon.clearRect(0, 0, W + 28, H + 28); fon.drawImage(renderer.domElement, 0, 0);
   const pis = document.getElementById("piso").getContext("2d");
-  renderer.setSize(2560, 1440, false); cam.layers.set(0); cam.layers.enable(2); renderer.render(e, cam); pis.clearRect(0, 0, 2560, 1440); pis.drawImage(renderer.domElement, 0, 0);
-  cam.layers.set(2); renderer.render(e, cam); fre.clearRect(0, 0, 2560, 1440); fre.drawImage(renderer.domElement, 0, 0);
+  renderer.setSize(W * E, H * E, false); cam.layers.set(0); cam.layers.enable(2); renderer.render(e, cam); pis.clearRect(0, 0, W * E, H * E); pis.drawImage(renderer.domElement, 0, 0);
+  cam.layers.set(2); renderer.render(e, cam); fre.clearRect(0, 0, W * E, H * E); fre.drawImage(renderer.domElement, 0, 0);
 
   // Textos
   const color = s.color || "#0089cc";
   document.getElementById("kicker").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONOS[s.icono] || ICONOS.copa}</svg><span style="color:${color}">${escapar(s.kicker)}</span>`;
   const T = document.getElementById("titular"), lineas = s.titular;
   T.innerHTML = lineas.map((l, i) => `<span${i === lineas.length - 1 && lineas.length > 1 ? ' class="cel"' : ""}>${escapar(l)}</span>`).join("");
-  let cuerpo = lineas.length > 2 ? 104 : 142; T.style.fontSize = cuerpo + "px"; const ancho = 556;
+  let cuerpo = VERTICAL ? (lineas.length > 2 ? 132 : 176) : lineas.length > 2 ? 104 : 142; T.style.fontSize = cuerpo + "px"; const ancho = VERTICAL ? 948 : 556;
   while (cuerpo > 54 && Math.max(...[...T.children].map((x) => x.getBoundingClientRect().width)) > ancho) T.style.fontSize = (cuerpo -= 2) + "px";
   document.getElementById("kicker").style.marginBottom = /[ÁÉÍÓÚÑÃÕÂÊÔÇÀÜ]/i.test(lineas[0].normalize("NFC")) ? "26px" : "10px";
   document.getElementById("dato").textContent = s.dato || "";
