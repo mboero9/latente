@@ -1,7 +1,13 @@
-import { AUTOR, DEPORTES, IDIOMAS, ORIGEN, POR_PAGINA, fotoNota, imagenNota, nombreDeporte, rutaDeporte, urlNota } from "./modelo.mjs";
+import { AUTOR, DEPORTES, IDIOMAS, ORIGEN, POR_PAGINA, RAIZ, fotoNota, imagenNota, nombreDeporte, rutaDeporte, urlNota } from "./modelo.mjs";
 import { ICONOS } from "./iconos.mjs";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { esc, grafica } from "./graficas.mjs";
 
+// La versión cambia con el contenido, para que nadie vea páginas nuevas con estilos viejos guardados.
+const conVersion = (a) => `/${a}?v=${createHash("md5").update(readFileSync(join(RAIZ, "public", a))).digest("hex").slice(0, 8)}`;
+const ESTILOS = conVersion("noticias.css"), CODIGO = conVersion("noticias.js");
 export const icono = (n) => `<svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[n]}</svg>`;
 const texto = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
 const json = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
@@ -38,7 +44,7 @@ ${alternativas ? Object.entries(alternativas).map(([l, r]) => `<link rel="altern
 ${imagen ? '<meta property="og:image:width" content="1280"/>\n<meta property="og:image:height" content="720"/>\n' : ""}<meta name="twitter:card" content="${imagen ? "summary_large_image" : "summary"}"/>
 ${extra}<script type="application/ld+json">${json(datos)}</script>
 <script src="/theme.js"></script>
-<link rel="stylesheet" href="/noticias.css"/>
+<link rel="stylesheet" href="${ESTILOS}"/>
 <script src="/consent.js"></script>
 <link rel="stylesheet" href="/consent.css"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WGKG57N8FD"></script>
@@ -46,7 +52,7 @@ ${extra}<script type="application/ld+json">${json(datos)}</script>
 <meta name="google-adsense-account" content="ca-pub-9760821039036895"/>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9760821039036895" crossorigin="anonymous"></script>
 <script src="/share-tools.js" defer></script>
-<script src="/noticias.js" defer></script>
+<script src="${CODIGO}" defer></script>
 </head>
 <body class="${clase}">
 <a class="saltar" href="#contenido">${esc(t.saltar)}</a>
