@@ -60,7 +60,7 @@ ${extra}<script type="application/ld+json">${json(datos)}</script>
 <body class="${clase}">
 <a class="saltar" href="#contenido">${esc(t.saltar)}</a>
 <header class="cabecera"><div class="cabecera-interior">
-<a class="marca" href="/" aria-label="Latente"><img src="/images/brand/latente-logo-420.webp" width="150" height="50" alt="Latente"/></a>
+<div class="marcas"><a class="marca" href="/" aria-label="Latente"><img src="/images/brand/latente-logo-420.webp" width="150" height="50" alt="Latente"/></a><a class="marca-news" href="${c.base}" aria-label="${MARCA}"><img src="/images/brand/latente-news-barra.webp" width="57" height="50" alt="News"/></a></div>
 <nav class="menu" aria-label="Latente"><a href="/">${esc(t.partidos)}</a><a href="/#/leagues">${esc(t.ligas)}</a><a href="/#/tv">${esc(t.ver)}</a><a href="/#/world-scorers">${esc(t.historico)}</a><a href="${c.base}" class="activa"${ruta === c.base ? ' aria-current="page"' : ""}>${esc(t.noticias)}</a></nav>
 <div class="acciones"><select class="idioma" aria-label="${esc(t.idioma)}">${Object.entries(IDIOMAS).map(([l, x]) => `<option value="${l}" data-ruta="${x.base}"${l === idioma ? " selected" : ""}>${l.toUpperCase()}</option>`).join("")}</select><button type="button" class="tema" aria-label="${esc(t.tema)}"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg></button></div>
 </div></header>
@@ -130,9 +130,6 @@ ${mas.length ? `<section class="mas"><h2>${esc(t.mas)}</h2><div class="fila fila
   return marco({ idioma: n.idioma, ruta, titulo: `${n.titulo} | Latente`, descripcion: n.bajada, imagen: imagenNota(n), alt: n.portada.alt, tipo: "article", datos, cuerpo, clase: "pagina-nota", extra: `<meta property="article:published_time" content="${n.publicado}"/>\n<meta name="author" content="${esc(AUTOR)}"/>\n` });
 }
 
-// Logo 3D de la sección (tools/notas/marca.mjs): una versión para cada tema; la que no corresponde queda oculta y no se descarga.
-const LOGO = ["claro", "oscuro"].map((tema) => `<img class="logo-${tema}" src="/images/brand/latente-news-cursiva-${tema}-1120.webp" srcset="/images/brand/latente-news-cursiva-${tema}-560.webp 560w, /images/brand/latente-news-cursiva-${tema}-1120.webp 1120w" sizes="(max-width:640px) 88vw, 560px" width="1120" height="205" alt="${MARCA}" loading="lazy"/>`).join("");
-
 const logo = (d) => { const { src, forma, emoji } = logoDeporte(d); return `<span class="logo${src ? "" : " sin-logo"}${forma ? " " + forma : ""}" aria-hidden="true">${src ? `<img src="${esc(src)}" width="38" height="28" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>` : ""}<span>${emoji}</span></span>`; };
 
 /** Listado de un idioma, completo o de un deporte, dividido en páginas. Devuelve [ruta, html, última fecha]. */
@@ -146,8 +143,8 @@ export function paginasListado(idioma, notas, deporte) {
     const filtros = `<nav class="filtros" aria-label="${esc(t.filtrar)}"><a href="${c.base}"${deporte ? "" : ' aria-current="true"'}><span class="logo todos">${icono("todos")}</span>${esc(t.todas)}</a>${usados.map((d) => `<a href="${c.base}${rutaDeporte(d, idioma)}/"${d === deporte ? ' aria-current="true"' : ""}>${logo(d)}${esc(nombreDeporte(d, idioma))}</a>`).join("")}</nav>`;
     // La fecha sale de la nota más nueva; noticias.js la pone al día y completa el clima.
     const dia = new Intl.DateTimeFormat(c.formato, { day: "numeric", month: "long", year: "numeric", timeZone: c.zona }).format(new Date(todas[0]?.publicado || Date.now()));
-    const cuerpo = `<header class="cabezal">${deporte ? `<p class="cabezal-marca"><a href="${c.base}">${LOGO}</a></p><h1>${esc(nombreDeporte(deporte, idioma))}</h1>` : `<h1 class="cabezal-marca">${LOGO}</h1>`}<p class="edicion"><time data-formato="${c.formato}">${esc(dia)}</time><span class="clima" data-idioma="${idioma}" hidden></span></p></header>
-${usados.length ? filtros : ""}
+    const cuerpo = `<header class="cabezal">${deporte ? "" : `<h1 class="oculto">${MARCA}</h1>`}<p class="edicion"><time data-formato="${c.formato}">${esc(dia)}</time><span class="clima" data-idioma="${idioma}" hidden></span></p></header>
+${usados.length ? filtros : ""}${deporte ? `\n<h1 class="titulo-deporte">${esc(nombreDeporte(deporte, idioma))}</h1>` : ""}
 ${lote.length ? `<div class="diario">${diario(lote, { guia: i === 1 })}</div>` : `<p class="vacio">${esc(t.vacio)}</p>`}
 ${hojas > 1 ? `<nav class="hojas" aria-label="${esc(t.hoja)}">${i > 1 ? `<a class="boton" rel="prev" href="${dir(i - 1)}">${esc(t.siguientes)}</a>` : "<span></span>"}<span>${esc(t.hoja)} ${i} / ${hojas}</span>${i < hojas ? `<a class="boton" rel="next" href="${dir(i + 1)}">${esc(t.anteriores)}</a>` : "<span></span>"}</nav>` : ""}`;
     const datos = { "@context": "https://schema.org", "@type": "CollectionPage", name: nombre, url: ORIGEN + ruta, inLanguage: c.html, description: t.descripcion, isPartOf: { "@type": "WebSite", name: "Latente", url: ORIGEN + "/" }, mainEntity: { "@type": "ItemList", itemListElement: lote.map((n, j) => ({ "@type": "ListItem", position: j + 1, url: ORIGEN + urlNota(n) })) } };
