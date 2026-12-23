@@ -12,6 +12,8 @@ La sección se llama **Latente News** en los tres idiomas y se arma como la port
 
 El logo de Latente News es el logo original de la portada (`frontend/public/latente-logo-3d.png`), sin cambios, con «news» más chica al lado: la misma letra en 3D, en cursiva, blanca y sombreada, sin punto al final. Está en `frontend/public/images/brand/latente-news-cursiva-<claro|oscuro>-<560|1120>.webp`. Se dibuja con `node tools/notas/marca.mjs carpeta` y después se recorta y se achica (si cambia el dibujo, conviene cambiar también el nombre del archivo, porque los navegadores guardan las imágenes una hora); las dos versiones son para el tema claro y el oscuro.
 
+La cabecera lleva solo la fecha a la izquierda y el clima a la derecha, sin países. La fecha se pone al día en el navegador. El clima sale de `/api/clima` (`backend/app/clima.py`), con datos de MET Norway (CC BY 4.0, citados al pie; Martín aceptó sus condiciones el 23/12/2026): la ciudad se elige por la zona horaria del navegador, sin pedir la ubicación, y si no hay dato no se muestra nada. Los accesos a cada deporte usan los mismos logos que el menú de la aplicación (`frontend/scripts/notas/logos.mjs`).
+
 La zona de noticias de la portada y el acceso «Noticias» del menú siguen el selector de idioma del sitio. En la página de un deporte que todavía no tiene notas propias se conserva la zona anterior de titulares.
 
 ## Dónde está cada cosa
@@ -26,7 +28,7 @@ La zona de noticias de la portada y el acceso «Noticias» del menú siguen el s
 
 1. Cada nota se escribe con palabras propias, sobre un hecho actual. No se traduce ni se parafrasea oración por oración una nota ajena.
 2. Todo dato (cifras, fechas, horarios, nombres, resultados) tiene que coincidir en dos medios distintos o más. Lo que figura en uno solo se omite o se atribuye en el texto a ese medio. Si dos medios se contradicen, el dato no va.
-3. Firma: `Martín Boero`. No se inventan declaraciones, presencia en el lugar ni entrevistas propias.
+3. Firma: `latente. news` en todas las notas (campo `autor`). No se inventan declaraciones, presencia en el lugar ni entrevistas propias.
 4. Los medios usados se citan en `fuentes`, con el enlace a la nota exacta. No se citan páginas que no se leyeron.
 5. Citas textuales: una por medio como máximo y de menos de 15 palabras.
 6. Gráficas y portadas siempre propias. Nada de imágenes de otros medios, escudos, logos oficiales ni dibujos que se les parezcan. Los equipos se reconocen por su nombre y los colores de la camiseta. Las fotos reales siguen las reglas de [Foto](#foto).
@@ -74,7 +76,7 @@ Railway despliega solo con el push a `main`. El armado del sitio falla, y no pub
   "competicion": "Liga Profesional",
   "titulo": "Entre 20 y 100 caracteres",
   "bajada": "Entre 50 y 230 caracteres",
-  "autor": "Martín Boero",
+  "autor": "latente. news",
   "publicado": "2026-12-23T12:06:00-03:00",
   "foto": { },                            // ver abajo; se omite si no hay una buena con licencia
   "portada": { },                         // ver abajo; siempre va

@@ -1,5 +1,6 @@
 import { AUTOR, DEPORTES, IDIOMAS, MARCA, ORIGEN, POR_PAGINA, RAIZ, fotoNota, imagenNota, nombreDeporte, rutaDeporte, urlNota } from "./modelo.mjs";
 import { ICONOS } from "./iconos.mjs";
+import { logoDeporte } from "./logos.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -18,6 +19,8 @@ export const fecha = (n, larga = true) => {
   const hora = new Intl.DateTimeFormat(c.formato, { hour: "2-digit", minute: "2-digit", hourCycle: n.idioma === "en" ? "h12" : "h23", timeZone: c.zona }).format(d);
   return `${dia}, ${hora} (${c.t.hora})`;
 };
+/** «latente. news» con el punto celeste y la cursiva del logo. */
+const autor = `<strong class="autor">${AUTOR.replace(/^(\w+)(\.) (\w+)$/, "$1<b>$2</b> <i>$3</i>")}</strong>`;
 const paises = (n) => n.paises.map((p) => IDIOMAS[n.idioma].paises[p]).join(" · ");
 
 function marco({ idioma, ruta, titulo, descripcion, imagen, alt, tipo = "website", alternativas, datos, cuerpo, clase = "", robots = "index,follow,max-image-preview:large", extra = "" }) {
@@ -64,7 +67,7 @@ ${extra}<script type="application/ld+json">${json(datos)}</script>
 <main id="contenido" tabindex="-1">
 ${cuerpo}
 </main>
-<footer class="pie"><nav><a href="/">${esc(t.inicio)}</a><a href="${c.base}">${esc(t.noticias)}</a>${[t.sobre, t.metodologia, t.privacidad].map((x, i) => `<a href="${c.legales[i]}">${esc(x)}</a>`).join("")}</nav><p>© ${new Date().getUTCFullYear()} Latente. ${esc(t.pie)}</p></footer>
+<footer class="pie"><nav><a href="/">${esc(t.inicio)}</a><a href="${c.base}">${esc(t.noticias)}</a>${[t.sobre, t.metodologia, t.privacidad].map((x, i) => `<a href="${c.legales[i]}">${esc(x)}</a>`).join("")}</nav><p>© ${new Date().getUTCFullYear()} Latente. ${esc(t.pie)}</p><p class="credito-clima">${esc(t.clima)}: <a href="https://api.met.no/" rel="noopener noreferrer">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer">CC BY 4.0</a></p></footer>
 </body></html>
 `;
 }
@@ -78,7 +81,7 @@ const enlace = (url, t) => (url ? `<a href="${esc(url)}" target="_blank" rel="no
 // Pieza de portada de diario: título, firma y foto. La foto queda al pie para que se alineen las de una misma fila.
 function tarjeta(n, { principal = false, resumen: conResumen = principal, nivel = 2, medidas = "(max-width:600px) 50vw, 290px" } = {}) {
   const foto = fotoNota(n);
-  return `<article class="tarjeta${principal ? " principal" : ""}"><a href="${urlNota(n)}"><div><h${nivel}>${esc(n.titulo)}</h${nivel}>${conResumen ? `<p class="resumen">${esc(n.bajada)}</p>` : ""}<p class="firma">${esc(IDIOMAS[n.idioma].t.por)} <strong>${esc(AUTOR)}</strong><span>${esc(nombreDeporte(n.deporte, n.idioma))}</span></p></div><span class="imagen">${imagen(n, foto, { medidas: principal ? "(max-width:760px) 100vw, 740px" : medidas, carga: `${principal ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"` })}${foto ? `<small class="credito">${esc(foto.credito)}</small>` : ""}</span></a></article>`;
+  return `<article class="tarjeta${principal ? " principal" : ""}"><a href="${urlNota(n)}"><div><h${nivel}>${esc(n.titulo)}</h${nivel}>${conResumen ? `<p class="resumen">${esc(n.bajada)}</p>` : ""}<p class="firma">${esc(IDIOMAS[n.idioma].t.por)} ${autor}<span>${esc(nombreDeporte(n.deporte, n.idioma))}</span></p></div><span class="imagen">${imagen(n, foto, { medidas: principal ? "(max-width:760px) 100vw, 740px" : medidas, carga: `${principal ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"` })}${foto ? `<small class="credito">${esc(foto.credito)}</small>` : ""}</span></a></article>`;
 }
 
 /** Reparte n notas en filas de 4, 3, 2 y 3 columnas, sin dejar nunca una sola colgada al final. */
@@ -110,11 +113,11 @@ export function paginaNota(n, notas) {
   const foto = fotoNota(n);
   const otras = notas.filter((x) => x.idioma === n.idioma && x.slug !== n.slug);
   const mas = [...otras.filter((x) => x.deporte === n.deporte).slice(0, 2), ...otras].filter((x, i, a) => a.indexOf(x) === i).slice(0, 3);
-  const datos = [{ "@context": "https://schema.org", "@type": "NewsArticle", headline: n.titulo, description: n.bajada, inLanguage: c.html, datePublished: n.publicado, dateModified: n.actualizado || n.publicado, articleSection: dep, mainEntityOfPage: url, url, image: [...(foto ? [{ "@type": "ImageObject", url: foto.src.startsWith("/") ? ORIGEN + foto.src : foto.src, caption: foto.epigrafe, creditText: foto.credito, creator: { "@type": "Person", name: foto.autor }, ...(foto.urlLicencia && { license: foto.urlLicencia }), ...(foto.pagina && { acquireLicensePage: foto.pagina }) }] : []), ORIGEN + imagenNota(n)], author: { "@type": "Person", name: AUTOR }, publisher: { "@type": "Organization", name: "Latente", url: ORIGEN + "/", logo: { "@type": "ImageObject", url: ORIGEN + "/latente-logo-3d.png" } }, citation: n.fuentes.map((f) => f.url), isAccessibleForFree: true },
+  const datos = [{ "@context": "https://schema.org", "@type": "NewsArticle", headline: n.titulo, description: n.bajada, inLanguage: c.html, datePublished: n.publicado, dateModified: n.actualizado || n.publicado, articleSection: dep, mainEntityOfPage: url, url, image: [...(foto ? [{ "@type": "ImageObject", url: foto.src.startsWith("/") ? ORIGEN + foto.src : foto.src, caption: foto.epigrafe, creditText: foto.credito, creator: { "@type": "Person", name: foto.autor }, ...(foto.urlLicencia && { license: foto.urlLicencia }), ...(foto.pagina && { acquireLicensePage: foto.pagina }) }] : []), ORIGEN + imagenNota(n)], author: { "@type": "Organization", name: AUTOR, url: ORIGEN + c.base }, publisher: { "@type": "Organization", name: "Latente", url: ORIGEN + "/", logo: { "@type": "ImageObject", url: ORIGEN + "/latente-logo-3d.png" } }, citation: n.fuentes.map((f) => f.url), isAccessibleForFree: true },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [[MARCA, c.base], [dep, rDep], [n.titulo, ruta]].map(([name, r], i) => ({ "@type": "ListItem", position: i + 1, name, item: ORIGEN + r })) }];
   const cuerpo = `<article class="nota">
 <nav class="migas" aria-label="${esc(t.noticias)}"><a href="${c.base}">${MARCA}</a><span aria-hidden="true">›</span><a href="${rDep}">${esc(dep)}</a></nav>
-<header><p class="rubro">${icono(DEPORTES[n.deporte][0])}${esc(n.competicion || dep)}<span>${esc(paises(n))}</span></p><h1>${esc(n.titulo)}</h1><p class="bajada">${esc(n.bajada)}</p><p class="firma"><strong>${esc(t.por)} ${esc(AUTOR)}</strong> · <time datetime="${n.publicado}">${esc(fecha(n))}</time></p></header>
+<header><p class="rubro">${icono(DEPORTES[n.deporte][0])}${esc(n.competicion || dep)}<span>${esc(paises(n))}</span></p><h1>${esc(n.titulo)}</h1><p class="bajada">${esc(n.bajada)}</p><p class="firma">${esc(t.por)} ${autor} · <time datetime="${n.publicado}">${esc(fecha(n))}</time></p></header>
 <figure class="portada">${imagen(n, foto, { medidas: "(max-width:840px) 100vw, 800px", carga: ' fetchpriority="high"' })}<figcaption>${foto ? `<span class="credito">${esc(foto.epigrafe)} ${esc(t.foto)}: ${enlace(foto.pagina, foto.autor)}${foto.sitio ? ` / ${foto.sitio}` : ""}, ${enlace(foto.urlLicencia, foto.licencia)}.</span><span class="sin-foto">${esc(t.portada)}</span>` : esc(t.portada)}</figcaption></figure>
 <div class="cuerpo">
 ${n.cuerpo.map((b) => (b.tipo === "p" ? `<p>${texto(b.texto)}</p>` : b.tipo === "h2" ? `<h2>${esc(b.texto)}</h2>` : grafica(b, n.idioma))).join("\n")}
@@ -130,6 +133,8 @@ ${mas.length ? `<section class="mas"><h2>${esc(t.mas)}</h2><div class="fila fila
 // Logo 3D de la sección (tools/notas/marca.mjs): una versión para cada tema; la que no corresponde queda oculta y no se descarga.
 const LOGO = ["claro", "oscuro"].map((tema) => `<img class="logo-${tema}" src="/images/brand/latente-news-cursiva-${tema}-1120.webp" srcset="/images/brand/latente-news-cursiva-${tema}-560.webp 560w, /images/brand/latente-news-cursiva-${tema}-1120.webp 1120w" sizes="(max-width:640px) 88vw, 560px" width="1120" height="205" alt="${MARCA}" loading="lazy"/>`).join("");
 
+const logo = (d) => { const { src, forma, emoji } = logoDeporte(d); return `<span class="logo${src ? "" : " sin-logo"}${forma ? " " + forma : ""}" aria-hidden="true">${src ? `<img src="${esc(src)}" width="38" height="28" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>` : ""}<span>${emoji}</span></span>`; };
+
 /** Listado de un idioma, completo o de un deporte, dividido en páginas. Devuelve [ruta, html, última fecha]. */
 export function paginasListado(idioma, notas, deporte) {
   const c = IDIOMAS[idioma], t = c.t, todas = notas.filter((n) => n.idioma === idioma), propias = deporte ? todas.filter((n) => n.deporte === deporte) : todas;
@@ -138,9 +143,10 @@ export function paginasListado(idioma, notas, deporte) {
   const nombre = deporte ? `${t.noticias}: ${nombreDeporte(deporte, idioma)}` : t.noticias;
   return Array.from({ length: hojas }, (_, k) => {
     const i = k + 1, lote = propias.slice(k * POR_PAGINA, i * POR_PAGINA), ruta = dir(i);
-    const filtros = `<nav class="filtros" aria-label="${esc(t.filtrar)}"><a href="${c.base}"${deporte ? "" : ' aria-current="true"'}>${icono("todos")}${esc(t.todas)}</a>${usados.map((d) => `<a href="${c.base}${rutaDeporte(d, idioma)}/"${d === deporte ? ' aria-current="true"' : ""}>${icono(DEPORTES[d][0])}${esc(nombreDeporte(d, idioma))}</a>`).join("")}</nav>`;
-    const dia = lote[0] && new Intl.DateTimeFormat(c.formato, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: c.zona }).format(new Date(lote[0].publicado));
-    const cuerpo = `<header class="cabezal">${deporte ? `<p class="cabezal-marca"><a href="${c.base}">${LOGO}</a></p><h1>${esc(nombreDeporte(deporte, idioma))}</h1>` : `<h1 class="cabezal-marca">${LOGO}</h1><p class="lema">${esc(t.bajada)}</p>`}<p class="edicion"><span>${esc(t.region)}</span>${dia ? `<span>${esc(t.edicion)} ${esc(dia)}</span>` : ""}</p></header>
+    const filtros = `<nav class="filtros" aria-label="${esc(t.filtrar)}"><a href="${c.base}"${deporte ? "" : ' aria-current="true"'}><span class="logo todos">${icono("todos")}</span>${esc(t.todas)}</a>${usados.map((d) => `<a href="${c.base}${rutaDeporte(d, idioma)}/"${d === deporte ? ' aria-current="true"' : ""}>${logo(d)}${esc(nombreDeporte(d, idioma))}</a>`).join("")}</nav>`;
+    // La fecha sale de la nota más nueva; noticias.js la pone al día y completa el clima.
+    const dia = new Intl.DateTimeFormat(c.formato, { day: "numeric", month: "long", year: "numeric", timeZone: c.zona }).format(new Date(todas[0]?.publicado || Date.now()));
+    const cuerpo = `<header class="cabezal">${deporte ? `<p class="cabezal-marca"><a href="${c.base}">${LOGO}</a></p><h1>${esc(nombreDeporte(deporte, idioma))}</h1>` : `<h1 class="cabezal-marca">${LOGO}</h1>`}<p class="edicion"><time data-formato="${c.formato}">${esc(dia)}</time><span class="clima" data-idioma="${idioma}" hidden></span></p></header>
 ${usados.length ? filtros : ""}
 ${lote.length ? `<div class="diario">${diario(lote, { guia: i === 1 })}</div>` : `<p class="vacio">${esc(t.vacio)}</p>`}
 ${hojas > 1 ? `<nav class="hojas" aria-label="${esc(t.hoja)}">${i > 1 ? `<a class="boton" rel="prev" href="${dir(i - 1)}">${esc(t.siguientes)}</a>` : "<span></span>"}<span>${esc(t.hoja)} ${i} / ${hojas}</span>${i < hojas ? `<a class="boton" rel="next" href="${dir(i + 1)}">${esc(t.anteriores)}</a>` : "<span></span>"}</nav>` : ""}`;

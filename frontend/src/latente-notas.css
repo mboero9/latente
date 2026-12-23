@@ -6,7 +6,10 @@
 .latente-notas-cabezal .logo-oscuro,:root[data-theme="dark"] .latente-notas-cabezal .logo-claro{display:none}
 :root[data-theme="dark"] .latente-notas-cabezal .logo-oscuro{display:block}
 .latente-notas-cabezal .latente-news-heading-row{align-items:center}
-.latente-notas-region{color:var(--muted);font-size:.7rem;font-weight:650;line-height:1.4}
+.latente-notas-edicion{min-height:26px;color:var(--muted);font-size:.76rem;font-weight:650;line-height:1.3}
+.latente-notas-clima{display:flex;align-items:center;gap:5px;text-align:right}
+.latente-notas-clima img{width:24px;height:24px}
+.latente-notas-clima strong{color:var(--text);font-size:.86rem;white-space:nowrap}
 .latente-notas-diario{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin-top:4px}
 .latente-notas .latente-nota{display:flex;flex-direction:column;min-width:0;padding:14px 0;border-top:1px solid var(--line);color:var(--text);text-decoration:none}
 .latente-notas .latente-nota:is(.es-principal,.es-ancha){grid-column:1/-1}
@@ -16,6 +19,7 @@
 .latente-notas .latente-nota p{margin:7px 0 0;color:var(--muted);font-size:.86rem;line-height:1.48}
 .latente-nota-firma{margin:6px 0 10px;color:var(--muted);font-size:.68rem;line-height:1.4}
 .latente-nota-firma b{color:var(--text);font-weight:700}
+.latente-nota-firma em{color:#0a9cf0;font-style:normal}
 .latente-nota-imagen{position:relative;display:block;margin-top:auto;overflow:hidden;border-radius:4px;background:var(--soft)}
 .latente-nota-imagen img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 .latente-notas :is(.es-principal,.es-ancha) .latente-nota-imagen img{aspect-ratio:16/9}

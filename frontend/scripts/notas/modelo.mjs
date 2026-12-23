@@ -8,7 +8,7 @@ export const RAIZ = fileURLToPath(new URL("../../", import.meta.url));
 export const CONTENIDO = join(RAIZ, "content/notas");
 export const IMAGENES = join(RAIZ, "public/images/notas");
 export const ORIGEN = "https://latente.ar";
-export const AUTOR = "Martín Boero";
+export const AUTOR = "latente. news";
 export const POR_PAGINA = 24;
 export const MARCA = "Latente News";
 
@@ -17,7 +17,7 @@ export const IDIOMAS = {
     base: "/noticias/", pagina: "pagina", html: "es", og: "es_AR", zona: "America/Argentina/Buenos_Aires", formato: "es-AR",
     paises: { AR: "Argentina", ES: "España", UY: "Uruguay", CL: "Chile", PY: "Paraguay", BO: "Bolivia", PE: "Perú", CO: "Colombia", EC: "Ecuador", VE: "Venezuela" },
     t: {
-      noticias: "Noticias", edicion: "Edición del", bajada: "Notas propias sobre el deporte argentino, español y sudamericano.", region: "Argentina, España y Sudamérica",
+      noticias: "Noticias", clima: "Clima",
       descripcion: "Notas propias de Latente sobre el deporte argentino, español y sudamericano: fútbol, Fórmula 1, rugby, básquet, tenis y más, con gráficos y fuentes.",
       todas: "Todas", filtrar: "Filtrar por deporte", por: "Por", fuentes: "Fuentes", fuentesTexto: "Escribimos esta nota con información publicada por estos medios:",
       mas: "Más notas", volver: "Todas las notas", seguir: "Seguilo en Latente", portada: "Ilustración: Latente", foto: "Foto", dominio: "dominio público", permiso: "publicada con permiso", grafico: "Gráfico: Latente", datos: "Datos",
@@ -31,7 +31,7 @@ export const IDIOMAS = {
     base: "/en/news/", pagina: "page", html: "en", og: "en_US", zona: "America/New_York", formato: "en-US",
     paises: { US: "United States", CA: "Canada", GB: "United Kingdom" },
     t: {
-      noticias: "News", edicion: "Edition of", bajada: "Original stories on sport in the United States, Canada and the United Kingdom.", region: "United States, Canada and United Kingdom",
+      noticias: "News", clima: "Weather",
       descripcion: "Original Latente stories on US, Canadian and British sport: NFL, NBA, NHL, football, rugby and more, with charts and sources.",
       todas: "All", filtrar: "Filter by sport", por: "By", fuentes: "Sources", fuentesTexto: "This story was written from reporting published by:",
       mas: "More stories", volver: "All stories", seguir: "Follow it on Latente", portada: "Illustration: Latente", foto: "Photo", dominio: "public domain", permiso: "used with permission", grafico: "Chart: Latente", datos: "Data",
@@ -45,7 +45,7 @@ export const IDIOMAS = {
     base: "/pt/noticias/", pagina: "pagina", html: "pt-BR", og: "pt_BR", zona: "America/Sao_Paulo", formato: "pt-BR",
     paises: { BR: "Brasil", PT: "Portugal" },
     t: {
-      noticias: "Notícias", edicion: "Edição de", bajada: "Textos próprios sobre o esporte do Brasil e de Portugal.", region: "Brasil e Portugal",
+      noticias: "Notícias", clima: "Clima",
       descripcion: "Textos próprios do Latente sobre o esporte do Brasil e de Portugal: futebol, tênis, Fórmula 1, vôlei e mais, com gráficos e fontes.",
       todas: "Todas", filtrar: "Filtrar por esporte", por: "Por", fuentes: "Fontes", fuentesTexto: "Escrevemos este texto com informações publicadas por estes veículos:",
       mas: "Mais notícias", volver: "Todas as notícias", seguir: "Acompanhe no Latente", portada: "Ilustração: Latente", foto: "Foto", dominio: "domínio público", permiso: "publicada com permissão", grafico: "Gráfico: Latente", datos: "Dados",

@@ -12,7 +12,7 @@ Live results require JavaScript and may be delayed. Static guides explain rules 
 - [Football competition guides](https://latente.ar/guias-de-futbol.html): Explanations and links to competition coverage.
 
 ## Own stories
-- [Noticias](https://latente.ar/noticias/): Stories in Spanish on Argentine, Spanish and South American sport, signed by Martín Boero, with charts and sources.
+- [Noticias](https://latente.ar/noticias/): Stories in Spanish on Argentine, Spanish and South American sport, signed by latente. news, with charts and sources.
 - [News](https://latente.ar/en/news/): Stories in English on US, Canadian and British sport.
 - [Notícias](https://latente.ar/pt/noticias/): Stories in Portuguese on Brazilian and Portuguese sport.
 

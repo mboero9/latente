@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { DEPORTES, IDIOMAS, IMAGENES, POR_PAGINA, fotoNota, leerNotas, rutaDeporte, urlNota, validar } from "../scripts/notas/modelo.mjs";
+import { logoDeporte } from "../scripts/notas/logos.mjs";
 import { diario, filas, paginaNota, paginasListado, resumen } from "../scripts/notas/paginas.mjs";
 import { ICONOS } from "../scripts/notas/iconos.mjs";
 import { grafica } from "../scripts/notas/graficas.mjs";
@@ -36,7 +37,8 @@ test("se rechazan notas sin firma, sin dos medios, sin gráfica o con citas larg
 test("la página de una nota lleva firma, fuentes, portada propia y dirección canónica", () => {
   for (const n of notas) {
     const html = paginaNota(n, notas);
-    assert.match(html, /Martín Boero/);
+    assert.ok(html.includes('Por <strong class="autor">latente<b>.</b> <i>news</i></strong>') || html.includes('By <strong class="autor">latente<b>.</b> <i>news</i></strong>'));
+    assert.doesNotMatch(html, /Boero/);
     assert.ok(html.includes(`<link rel="canonical" href="https://latente.ar${urlNota(n)}"/>`));
     for (const f of n.fuentes) assert.ok(html.includes(f.url.replace(/&/g, "&amp;")), f.url);
     // Solo se usan la ilustración propia, la marca y fotos de Wikimedia Commons; nunca imágenes de otros medios.
@@ -72,7 +74,7 @@ test("Latente News se arma como la portada de un diario, sin notas sueltas ni re
 
 test("el resumen para la aplicación no mezcla idiomas ni enlaza a otros sitios", () => {
   for (const l of Object.keys(IDIOMAS)) for (const n of resumen(l, notas).notas) {
-    assert.ok(n.url.startsWith(IDIOMAS[l].base)); assert.ok(n.imagen.startsWith(`/images/notas/${l}/`)); assert.equal(n.autor, "Martín Boero");
+    assert.ok(n.url.startsWith(IDIOMAS[l].base)); assert.ok(n.imagen.startsWith(`/images/notas/${l}/`)); assert.equal(n.autor, "latente. news");
   }
 });
 
@@ -107,7 +109,7 @@ test("cada foto lleva autor, licencia enlazada, página de origen y la ilustraci
     if (f.pagina) assert.ok(figura.includes(`href="${f.pagina}"`));
     if (f.urlLicencia) assert.ok(figura.includes(`href="${f.urlLicencia}"`));
     assert.ok(figura.includes(`data-respaldo="/images/notas/${n.idioma}/${n.slug}.jpg"`));
-    assert.ok(paginasListado(n.idioma, notas)[0].html.includes(f.credito.replace(/&/g, "&amp;")), "crédito en la tarjeta");
+    assert.ok(paginasListado(n.idioma, notas).some((p) => p.html.includes(f.credito.replace(/&/g, "&amp;"))), "crédito en la tarjeta");
     assert.equal(resumen(n.idioma, notas).notas.find((x) => x.titulo === n.titulo).foto.credito, f.credito);
   }
 });
@@ -138,4 +140,25 @@ test("las actividades del menú tienen filtro propio, ícono y al menos una nota
 
 test("el logo de Latente News está en los dos temas y en los dos tamaños", () => {
   for (const tema of ["claro", "oscuro"]) for (const w of [560, 1120]) assert.ok(existsSync(new URL(`../public/images/brand/latente-news-cursiva-${tema}-${w}.webp`, import.meta.url)));
+});
+
+test("la cabecera lleva solo la fecha y el clima, sin países", () => {
+  for (const l of Object.keys(IDIOMAS)) {
+    const cabeza = paginasListado(l, notas)[0].html.match(/<header class="cabezal">[\s\S]*?<\/header>/)[0];
+    assert.match(cabeza, /<p class="edicion"><time data-formato="[a-zA-Z-]+">[^<]*2\d{3}<\/time><span class="clima" data-idioma="(?:es|en|pt)" hidden><\/span><\/p>/);
+    for (const pais of Object.values(IDIOMAS[l].paises)) assert.ok(!cabeza.includes(pais), pais);
+  }
+  assert.match(paginasListado("es", notas)[0].html, /MET Norway/);
+});
+
+test("los accesos a los deportes usan los logos del menú de la aplicación", () => {
+  const menu = readFileSync(new URL("../src/sport-nav-logo.tsx", import.meta.url), "utf8"), html = paginasListado("es", notas)[0].html;
+  for (const d of Object.keys(DEPORTES)) {
+    const { src, emoji } = logoDeporte(d);
+    assert.ok(emoji, d);
+    if (src.startsWith("https://commons")) assert.ok(menu.includes(`"${decodeURIComponent(src.split("FilePath/")[1])}"`), d);
+    else if (src && src !== "/sports/wbc.png") assert.ok(menu.includes(src), d);
+    if (src.startsWith("/sports/")) assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src);
+    if (src && notas.some((n) => n.idioma === "es" && n.deporte === d)) assert.ok(html.includes(`<img src="${src}"`), d);
+  }
 });
