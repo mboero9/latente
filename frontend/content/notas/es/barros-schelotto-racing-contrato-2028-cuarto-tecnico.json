@@ -1,0 +1,251 @@
+{
+  "idioma": "es",
+  "slug": "barros-schelotto-racing-contrato-2028-cuarto-tecnico",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Liga Profesional",
+  "titulo": "Barros Schelotto asumió en Racing hasta 2028: es la cuarta conducción del año",
+  "bajada": "Diego Milito lo presentó en el Cilindro y pidió disculpas por el 2026. El Mellizo arranca sin copas internacionales y con un debut en casa ante Godoy Cruz.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T21:42:00-03:00",
+  "foto": {
+    "archivo": "barros-schelotto-milito-presentacion-racing.jpg",
+    "ancho": 1200,
+    "alto": 680,
+    "autor": "latente. news",
+    "licencia": "permiso",
+    "permiso": "Foto propia: lo confirmó el dueño de Latente por chat el 23/12/2026",
+    "alt": "Guillermo Barros Schelotto y Diego Milito sostienen la camiseta de Racing en la sala de prensa del Cilindro",
+    "epigrafe": "Barros Schelotto y Milito en la presentación, el 23 de diciembre de 2026."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Racing Club",
+    "color": "#2f8fd0",
+    "icono": "futbol",
+    "titular": [
+      "El Mellizo,",
+      "a Racing"
+    ],
+    "dato": "Contrato hasta 2028 y un 2027 sin copas",
+    "camisetas": [
+      {
+        "patron": "rayas",
+        "colores": [
+          "#ffffff",
+          "#6cb4e4",
+          "#0b1f3a"
+        ],
+        "vivo": "#0b1f3a",
+        "numero": "27"
+      }
+    ],
+    "hinchada": [
+      "#6cb4e4",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: camiseta a rayas celestes y blancas con el número 27 junto a una pelota, en una cancha de fútbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Guillermo Barros Schelotto ya es el técnico de Racing. Firmó hasta diciembre de 2028 y este miércoles se mostró con la camiseta en el Cilindro, al lado del presidente Diego Milito. El contrato termina el mismo mes que el mandato del dirigente, así que los dos se juegan el mismo proyecto."
+    },
+    {
+      "tipo": "p",
+      "texto": "La presentación tuvo una parte incómoda. Antes de hablar del futuro, Milito calificó el año deportivo de «inadmisible para Racing», se hizo cargo como máximo responsable y les pidió perdón a los hinchas."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un banco que no paró de cambiar"
+    },
+    {
+      "tipo": "p",
+      "texto": "Los números explican el tono. Racing terminó 23.º en la tabla anual, se quedó afuera de los playoffs del Clausura y cortó una racha de 12 años seguidos en copas internacionales. Por el banco pasaron Gustavo Costas, Juan Pablo Vojvoda y la dupla interina de Sebastián Romero y Luciano Aued."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "El banco de Racing en 2026",
+      "datos": "ESPN, Radio Salta y Racing Club",
+      "hitos": [
+        {
+          "fecha": "Junio",
+          "titulo": "Se va Gustavo Costas"
+        },
+        {
+          "fecha": "22 de junio",
+          "titulo": "Llega Juan Pablo Vojvoda",
+          "texto": "Dirigió 13 partidos"
+        },
+        {
+          "fecha": "28 de septiembre",
+          "titulo": "Asumen Romero y Aued",
+          "texto": "Interinos, tras perder con Boca en la Copa Argentina"
+        },
+        {
+          "fecha": "23 de diciembre",
+          "titulo": "Firma Barros Schelotto",
+          "texto": "Contrato hasta diciembre de 2028",
+          "destacado": true
+        }
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué trae de Vélez"
+    },
+    {
+      "tipo": "p",
+      "texto": "El Mellizo viene de 20 meses en Liniers, donde ganó la Supercopa Internacional y la Supercopa Argentina. Con esas dos suma cinco títulos como entrenador: los otros son uno con Lanús y dos con Boca."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "proporcion",
+      "titulo": "Sus 74 partidos oficiales en Vélez",
+      "bajada": "Marzo de 2025 a diciembre de 2026",
+      "datos": "Ámbito y El Argentino",
+      "partes": [
+        {
+          "nombre": "Ganados",
+          "valor": 31,
+          "rotulo": "31",
+          "color": "#1f7fc4"
+        },
+        {
+          "nombre": "Empatados",
+          "valor": 25,
+          "rotulo": "25",
+          "color": "#8fb7d3"
+        },
+        {
+          "nombre": "Perdidos",
+          "valor": 18,
+          "rotulo": "18",
+          "color": "#33475b"
+        }
+      ]
+    },
+    {
+      "tipo": "p",
+      "texto": "Lo acompañan su hermano Gustavo, campeón con Racing en 2001, y Federico Insúa como ayudantes de campo. Según informó el club, se pone al frente del plantel el lunes en el predio de Ezeiza. Prometió un equipo que ataque y avisó que no quiere salir a comprar por comprar: primero va a mirar lo que hay. Milito, por su parte, admitió que Facundo Cambeses y Marcos Di Cesare podrían irse."
+    },
+    {
+      "tipo": "h2",
+      "texto": "River e Independiente, seguidos y en casa"
+    },
+    {
+      "tipo": "p",
+      "texto": "El Apertura empieza el fin de semana del 24 de enero, con Godoy Cruz en Avellaneda. El tramo más picante llega en abril, cuando Racing reciba a River y a Independiente en fechas consecutivas. Sin viajes por Sudamérica en el calendario, el campeonato local y la Copa Argentina serán el examen del nuevo ciclo."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Cinco fechas para marcar en el Apertura 2027",
+      "bajada": "Fin de semana de cada fecha; falta confirmar día y hora",
+      "datos": "Liga Profesional de Fútbol",
+      "columnas": [
+        "Fecha",
+        "Día",
+        "Rival",
+        "Cancha"
+      ],
+      "encabezado": 2,
+      "destacadas": [
+        3,
+        4
+      ],
+      "filas": [
+        [
+          "1",
+          "24/1",
+          "Godoy Cruz",
+          "Local"
+        ],
+        [
+          "2",
+          "31/1",
+          "Gimnasia LP",
+          "Visita"
+        ],
+        [
+          "3",
+          "7/2",
+          "Belgrano",
+          "Local"
+        ],
+        [
+          "11",
+          "11/4",
+          "River",
+          "Local"
+        ],
+        [
+          "12",
+          "18/4",
+          "Independiente",
+          "Local"
+        ]
+      ]
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Racing Club",
+      "url": "/#/team/436"
+    },
+    {
+      "texto": "Liga Profesional",
+      "url": "/#/league/128"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Racing Club",
+      "titulo": "Racing es un desafío grande que cualquier entrenador quisiera asumir",
+      "url": "https://www.racingclub.com.ar/primer-equipo/nota/2026/12/16127_racing-es-un-desafio-grande-que-cualquier-entrenador-quisiera-asumir/"
+    },
+    {
+      "medio": "La Nación",
+      "titulo": "Guillermo Barros Schelotto fue presentado como nuevo entrenador de Racing",
+      "url": "https://www.lanacion.com.ar/deportes/futbol/racing/guillermo-barros-schelotto-fue-presentado-como-nuevo-entrenador-de-racing-nid23122026/"
+    },
+    {
+      "medio": "El Argentino",
+      "titulo": "Racing: asumió Barros Schelotto y Milito se hizo cargo del año",
+      "url": "https://elargentino.com.ar/deportes/23/12/2026/racing-asumio-barros-schelotto-y-milito-se-hizo-cargo-del-ano/"
+    },
+    {
+      "medio": "Ámbito",
+      "titulo": "Guillermo Barros Schelotto inicia su ciclo en Racing: presentación oficial y primera práctica",
+      "url": "https://www.ambito.com/deportes/guillermo-barros-schelotto-inicia-su-ciclo-racing-presentacion-oficial-y-primera-practica-n6358968"
+    },
+    {
+      "medio": "442",
+      "titulo": "Los tres desafíos que marcarán el camino de Guillermo Barros Schelotto en Racing",
+      "url": "https://442.perfil.com/noticias/futbol/racing-presento-a-guillermo-barros-schelotto-los-tres-desafios-que-marcaran-el-camino-del-mellizo.phtml"
+    },
+    {
+      "medio": "Nuevo Diario",
+      "titulo": "Racing presentó a Guillermo Barros Schelotto y Milito advirtió por dos posibles salidas",
+      "url": "https://nuevodiarioweb.com.ar/deportes/info-santiago-estero-racing-presento-a-guillermo-barros-schelotto-y-milito-advirtio-por-dos-posibles-salidas.htm"
+    },
+    {
+      "medio": "ESPN",
+      "titulo": "Juan Pablo Vojvoda dejó de ser el técnico de Racing",
+      "url": "https://www.espn.cl/futbol/argentina/nota/_/id/17313776/racing-juan-pablo-vojvoda-dejo-de-ser-dt-reunion-dirigencia-salida"
+    },
+    {
+      "medio": "Radio Salta",
+      "titulo": "Juan Pablo Vojvoda dejó de ser el entrenador de Racing",
+      "url": "https://www.radiosalta.com.ar/nota/2026-9-28-21-3-0-juan-pablo-vojvoda-dejo-de-ser-el-entrenador-de-racing"
+    },
+    {
+      "medio": "Liga Profesional de Fútbol",
+      "titulo": "Se conoció el fixture 2027",
+      "url": "https://www.ligaprofesional.ar/notas/primera/2026/12/22/se-conocio-el-fixture-2027"
+    }
+  ]
+}
