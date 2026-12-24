@@ -115,6 +115,10 @@ main{max-width:1180px;margin:0 auto;padding:34px 20px 56px}
 .cuerpo{font-size:1.09rem;line-height:1.75}
 .cuerpo>p{margin:0 0 1.25em;max-width:68ch}
 .cuerpo>h2{margin:1.7em 0 .6em;font-size:1.42rem;line-height:1.25;letter-spacing:-.022em;color:var(--fuerte)}
+.video{margin:30px 0}
+.video iframe{display:block;width:100%;height:auto;min-height:200px;aspect-ratio:16/9;border:0;border-radius:16px;background:#0b1a2b}
+.video figcaption{margin-top:8px;color:var(--muted);font-size:.82rem;line-height:1.5}
+.video figcaption a{color:inherit}
 .seguir{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:34px 0;padding:18px 20px;background:var(--azul-soft);border-radius:14px}
 .seguir strong{margin-right:6px;color:var(--fuerte)}
 .seguir a{padding:7px 14px;border-radius:999px;background:var(--surface);font-weight:650;font-size:.93rem;text-decoration:none}

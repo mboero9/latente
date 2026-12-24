@@ -20,7 +20,7 @@ export const IDIOMAS = {
       noticias: "Noticias", clima: "Clima",
       descripcion: "Notas propias de Latente sobre el deporte argentino, español y sudamericano: fútbol, Fórmula 1, rugby, básquet, tenis y más, con gráficos y fuentes.",
       todas: "Todas", filtrar: "Filtrar por deporte", por: "Por", fuentes: "Fuentes", fuentesTexto: "Escribimos esta nota con información publicada por estos medios:",
-      mas: "Más notas", volver: "Todas las notas", seguir: "Seguilo en Latente", portada: "Ilustración: Latente", foto: "Foto", dominio: "dominio público", grafico: "Gráfico: Latente", datos: "Datos",
+      mas: "Más notas", volver: "Todas las notas", seguir: "Seguilo en Latente", portada: "Ilustración: Latente", foto: "Foto", video: "Video", verVideo: "Ver en YouTube", dominio: "dominio público", grafico: "Gráfico: Latente", datos: "Datos",
       anteriores: "Notas anteriores", siguientes: "Notas más nuevas", hoja: "Página", vacio: "Todavía no hay notas de este deporte.", hora: "hora argentina",
       partidos: "Partidos", ligas: "Ligas", ver: "Dónde ver", historico: "Histórico", saltar: "Saltar al contenido", tema: "Cambiar entre modo claro y oscuro", idioma: "Idioma", copiar: "Copiar enlace", copiado: "Enlace copiado", whatsapp: "Compartir por WhatsApp",
       sobre: "Sobre Latente", metodologia: "Fuentes y metodología", privacidad: "Privacidad", pie: "Sitio deportivo independiente.", inicio: "Partidos y resultados",
@@ -34,7 +34,7 @@ export const IDIOMAS = {
       noticias: "News", clima: "Weather",
       descripcion: "Original Latente stories on US, Canadian and British sport: NFL, NBA, NHL, football, rugby and more, with charts and sources.",
       todas: "All", filtrar: "Filter by sport", por: "By", fuentes: "Sources", fuentesTexto: "This story was written from reporting published by:",
-      mas: "More stories", volver: "All stories", seguir: "Follow it on Latente", portada: "Illustration: Latente", foto: "Photo", dominio: "public domain", grafico: "Chart: Latente", datos: "Data",
+      mas: "More stories", volver: "All stories", seguir: "Follow it on Latente", portada: "Illustration: Latente", foto: "Photo", video: "Video", verVideo: "Watch on YouTube", dominio: "public domain", grafico: "Chart: Latente", datos: "Data",
       anteriores: "Older stories", siguientes: "Newer stories", hoja: "Page", vacio: "No stories on this sport yet.", hora: "ET",
       partidos: "Matches", ligas: "Leagues", ver: "Where to watch", historico: "History", saltar: "Skip to content", tema: "Switch between light and dark mode", idioma: "Language", copiar: "Copy link", copiado: "Link copied", whatsapp: "Share on WhatsApp",
       sobre: "About Latente", metodologia: "Sources and methodology", privacidad: "Privacy", pie: "Independent sports website.", inicio: "Matches and results",
@@ -48,7 +48,7 @@ export const IDIOMAS = {
       noticias: "Notícias", clima: "Clima",
       descripcion: "Textos próprios do Latente sobre o esporte do Brasil e de Portugal: futebol, tênis, Fórmula 1, vôlei e mais, com gráficos e fontes.",
       todas: "Todas", filtrar: "Filtrar por esporte", por: "Por", fuentes: "Fontes", fuentesTexto: "Escrevemos este texto com informações publicadas por estes veículos:",
-      mas: "Mais notícias", volver: "Todas as notícias", seguir: "Acompanhe no Latente", portada: "Ilustração: Latente", foto: "Foto", dominio: "domínio público", grafico: "Gráfico: Latente", datos: "Dados",
+      mas: "Mais notícias", volver: "Todas as notícias", seguir: "Acompanhe no Latente", portada: "Ilustração: Latente", foto: "Foto", video: "Vídeo", verVideo: "Ver no YouTube", dominio: "domínio público", grafico: "Gráfico: Latente", datos: "Dados",
       anteriores: "Notícias anteriores", siguientes: "Notícias mais novas", hoja: "Página", vacio: "Ainda não há notícias deste esporte.", hora: "horário de Brasília",
       partidos: "Jogos", ligas: "Ligas", ver: "Onde assistir", historico: "Histórico", saltar: "Ir para o conteúdo", tema: "Alternar entre modo claro e escuro", idioma: "Idioma", copiar: "Copiar link", copiado: "Link copiado", whatsapp: "Compartilhar no WhatsApp",
       sobre: "Sobre o Latente", metodologia: "Fontes e metodologia", privacidad: "Privacidade", pie: "Site esportivo independente.", inicio: "Jogos e resultados",
@@ -108,6 +108,9 @@ export const GRAFICAS = {
   proporcion: (g) => g.partes?.length >= 2 && g.partes.every((p) => p.nombre && p.valor > 0 && p.rotulo),
 };
 
+/** Video insertado desde YouTube: siempre del canal que tiene los derechos, sin descargarlo ni taparlo. */
+export const videoOk = (v) => /^[\w-]{11}$/.test(v.youtube || "") && v.titulo?.length >= 10 && v.titulo.length <= 160 && v.canal?.length >= 2;
+
 const palabras = (s) => (String(s).match(/[\p{L}\p{N}]+/gu) || []).length;
 const dominio = (u) => { const p = new URL(u).hostname.replace(/^www\./, "").split("."); return p.slice(/^(com|co|org|net)$/.test(p.at(-2)) && p.length > 2 ? -3 : -2).join("."); };
 
@@ -127,7 +130,9 @@ export function validar(n, { archivo = "", imagenes = true, ahora = Date.now() }
   const parrafos = (n.cuerpo || []).filter((b) => b.tipo === "p"), graficas = (n.cuerpo || []).filter((b) => b.tipo === "grafica");
   const total = palabras(parrafos.map((p) => p.texto).join(" "));
   pedir(parrafos.length >= 3 && total >= 130 && total <= 800, `cuerpo: tres párrafos o más y entre 130 y 800 palabras (tiene ${total})`);
-  pedir((n.cuerpo || []).every((b) => ["p", "h2", "grafica"].includes(b.tipo)), "cuerpo: solo bloques p, h2 y grafica");
+  pedir((n.cuerpo || []).every((b) => ["p", "h2", "grafica", "video"].includes(b.tipo)), "cuerpo: solo bloques p, h2, grafica y video");
+  const videos = (n.cuerpo || []).filter((b) => b.tipo === "video");
+  pedir(videos.length <= 2 && videos.every(videoOk), "video: hasta dos por nota, con youtube (los 11 caracteres del enlace), titulo y canal");
   pedir(graficas.length >= 1, "cuerpo: falta al menos una gráfica propia");
   for (const g of graficas) pedir(GRAFICAS[g.clase]?.(g) && g.titulo && g.datos, `gráfica incompleta o desconocida: ${g.clase} (${g.titulo || "sin título"})`);
   const textos = JSON.stringify([n.titulo, n.bajada, n.cuerpo]);

@@ -134,6 +134,17 @@ test("se rechaza una foto sin autor, sin licencia libre o que no viene de Common
   assert.equal(fotoNota({ ...base, foto: { ...foto, commons: "La Bombonera 2.jpg" } }).src, "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/La_Bombonera_2.jpg/960px-La_Bombonera_2.jpg");
 });
 
+test("el video va insertado desde YouTube, sin reproducción automática y con el canal y el enlace a la vista", () => {
+  const bloque = { tipo: "video", youtube: "R8FOn4j7ntE", titulo: "Resumen del partido, por el canal de la liga.", canal: "NBA" }, probar = (cambios) => con({ cuerpo: [...base.cuerpo, { ...bloque, ...cambios }] }).join();
+  assert.equal(probar({}), "");
+  for (const mal of [{ youtube: "https://youtu.be/R8FOn4j7ntE" }, { youtube: "" }, { titulo: "Gol" }, { canal: "" }]) assert.match(probar(mal), /video:/);
+  assert.match(con({ cuerpo: [...base.cuerpo, bloque, bloque, bloque] }).join(), /hasta dos/);
+  const html = paginaNota({ ...base, cuerpo: [...base.cuerpo, { ...bloque, titulo: 'Resumen "oficial" <b>' }] }, notas), figura = html.match(/<figure class="video">[\s\S]*?<\/figure>/)[0];
+  assert.ok(figura.includes('src="https://www.youtube-nocookie.com/embed/R8FOn4j7ntE?rel=0&amp;playsinline=1"') && figura.includes('loading="lazy"'));
+  assert.ok(figura.includes("Video: NBA.") && figura.includes('href="https://www.youtube.com/watch?v=R8FOn4j7ntE"'));
+  assert.doesNotMatch(figura, /autoplay|<b>|title="Resumen "/);
+});
+
 test("las actividades del menú tienen filtro propio, ícono y al menos una nota en español", () => {
   for (const d of ["futbol", "nba", "mls", "f1", "nfl", "mlb", "nhl", "hockey", "rugby", "poker", "mma", "boxing", "wnba", "basketball", "tenis", "motogp", "golf", "badminton", "cricket"]) {
     assert.ok(DEPORTES[d] && ICONOS[DEPORTES[d][0]], `falta ${d}`);
