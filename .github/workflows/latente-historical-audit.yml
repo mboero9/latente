@@ -33,7 +33,7 @@ jobs:
         run: python3 scripts/audit-latente-history.py --output /tmp/historical-audit.json
 
       - name: Save audit report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: latente-historical-audit
           path: /tmp/historical-audit.json
