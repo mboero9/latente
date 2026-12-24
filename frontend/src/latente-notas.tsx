@@ -2,6 +2,7 @@ import { useEffect, useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import type { Language } from "./i18n";
 import { NewsFilters } from "./latente-news";
+import { useSiteLanguage } from "./site-language";
 import "./latente-notas.css";
 
 // Notas propias de Latente. El contenido vive en content/notas y se publica como páginas
@@ -17,21 +18,6 @@ const TEXTS: Record<Language, { latest: string; all: string; by: string; more: s
   pt: { latest: "Notícias do Latente", all: "Ver todas", by: "Por", more: "Mais notícias", less: "Mostrar menos", bySport: "Por esporte", every: "Todos", loading: "Carregando notícias…", error: "As notícias não estão disponíveis no momento.", retry: "Tentar de novo", locale: "pt-BR" },
 };
 const ALIASES: Record<string, string> = { tennis: "tenis", soccer: "futbol", football: "futbol", ufc: "mma" };
-
-const toLanguage = (value: string | null): Language => value?.startsWith("en") ? "en" : value?.startsWith("pt") ? "pt" : "es";
-/** Sigue el selector de idioma del encabezado, que actualiza <html lang>. */
-function useSiteLanguage(): Language {
-  const [language, setLanguage] = useState<Language>(() => {
-    try { return toLanguage(localStorage.getItem("latente-language")); } catch { return "es"; }
-  });
-  useEffect(() => {
-    const root = document.documentElement;
-    const observer = new MutationObserver(() => setLanguage(toLanguage(root.lang)));
-    observer.observe(root, { attributes: true, attributeFilter: ["lang"] });
-    return () => observer.disconnect();
-  }, []);
-  return language;
-}
 
 type Clima = { ciudad: string; temperatura: number; unidad: string; condicion: string; icono: string };
 /** Clima de la ciudad que corresponde a la zona horaria del navegador (/api/clima). Sin dato, no se muestra. */
