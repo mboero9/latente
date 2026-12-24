@@ -254,6 +254,17 @@ function raqueta(color = "#0a5fa8") {
   for (let i = -8; i <= 8; i++) { const x = i / 8.6 * .275, h = .355 * Math.sqrt(Math.max(0, 1 - (x / .279) ** 2)); p.push(x, 1.12 - h, 0, x, 1.12 + h, 0); const y = i / 8.6 * .355, w = .275 * Math.sqrt(Math.max(0, 1 - (y / .36) ** 2)); p.push(-w, 1.12 + y, 0, w, 1.12 + y, 0); }
   const q = new THREE.BufferGeometry(); q.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.add(new THREE.LineSegments(q, cu)); return g;
 }
+function pala(color = "#0a8bd0") {
+  const g = new THREE.Group(), f = new THREE.Shape(), goma = mat("#10202e", { roughness: .8, clearcoat: 0 });
+  f.moveTo(-.05, .56); f.bezierCurveTo(-.10, .70, -.35, .80, -.35, 1.10); f.bezierCurveTo(-.35, 1.36, -.19, 1.49, 0, 1.49); f.bezierCurveTo(.19, 1.49, .35, 1.36, .35, 1.10); f.bezierCurveTo(.35, .80, .10, .70, .05, .56); f.closePath();
+  for (const [y, xs] of [[1.36, [-.07, .07]], [1.26, [-.18, -.06, .06, .18]], [1.15, [-.22, -.11, 0, .11, .22]], [1.04, [-.22, -.11, 0, .11, .22]], [.93, [-.15, -.05, .05, .15]]]) for (const x of xs) { const h = new THREE.Path(); h.absarc(x, y, .021, 0, Math.PI * 2, true); f.holes.push(h); }
+  const cara = new THREE.ExtrudeGeometry(f, { depth: .05, bevelEnabled: true, bevelThickness: .012, bevelSize: .012, bevelSegments: 4, curveSegments: 40 }); cara.translate(0, 0, -.025);
+  malla(cara, mat(color, { roughness: .28, clearcoat: 1 }), null, g);
+  const canto = new THREE.CatmullRomCurve3(f.getPoints(60).map((p) => new V3(p.x * 1.035, 1.03 + (p.y - 1.03) * 1.03, 0))); malla(new THREE.TubeGeometry(canto, 220, .022, 10, false), mat("#f4f8fb", { clearcoat: 1 }), null, g);
+  malla(new THREE.CylinderGeometry(.034, .037, .50, 24), goma, [0, .34, 0], g); malla(new THREE.CylinderGeometry(.044, .044, .035, 24), goma, [0, .09, 0], g);
+  for (let y = .14; y < .56; y += .055) malla(new THREE.TorusGeometry(.037, .004, 6, 24), mat("#2b4256"), [0, y, 0], g).rotation.x = Math.PI / 2 + .25;
+  return g;
+}
 
 // ───────────────────────── canchas
 function suelo(esc, map, { m = 60, rug = .9, bump, reflejo = .25, cerca = 15, lejos = 30, tinte } = {}) {
@@ -331,6 +342,18 @@ const CANCHAS = {
     suelo(e, textura(lienzo(4096, 4096, (g, n) => { const u = n / 40; g.fillStyle = s[1]; g.fillRect(0, 0, n, n); g.translate(n / 2, n / 2); g.scale(u, u); g.fillStyle = s[0]; g.fillRect(-5.485, -16, 10.97, 23.77); g.strokeStyle = "#fff"; g.lineWidth = .07; g.strokeRect(-5.485, -16, 10.97, 23.77); g.strokeRect(-4.115, -16, 8.23, 23.77); g.strokeRect(-4.115, -10.5, 8.23, 12.8); g.beginPath(); g.moveTo(0, -10.5); g.lineTo(0, 2.3); g.stroke(); g.setTransform(1, 0, 0, 1, 0, 0); for (let i = 0; i < 260000; i++) { g.fillStyle = azar() > .5 ? "rgba(0,0,0,.055)" : "rgba(255,255,255,.06)"; g.fillRect(azar() * n, azar() * n, 2.4, 2.4); } })), { m: 40, rug: .85 }); tribunas(e, { ...o, radio: 17, alto: .8 });
     const r = new THREE.Group(); for (const x of [-6.4, 6.4]) malla(new THREE.CylinderGeometry(.06, .06, 1.07, 16), mat("#0a3558"), [x, .53, 0], r); malla(new THREE.BoxGeometry(12.8, .07, .03), mat("#fff"), [0, 1, 0], r); const p = []; redRect(p, -6.4, 6.4, 0, 1, 0, 0, .09); r.add(lineas3d(p, "#0a2a44", .55)); r.position.z = -4.1; e.add(fondo(r));
   },
+  padel(e, o) {
+    // Media cancha con la red adelante y las paredes de vidrio al fondo: 10 × 20 m, saque a 6,95 m de la red.
+    suelo(e, textura(lienzo(4096, 4096, (g, n) => { const u = n / 40; g.fillStyle = "#dfe9f1"; g.fillRect(0, 0, n, n); g.translate(n / 2, n / 2); g.scale(u, u); g.fillStyle = "#1a66b8"; g.fillRect(-5, -9.5, 10, 20); for (let i = 0; i < 60000; i++) { g.fillStyle = azar() > .5 ? "rgba(0,28,80,.13)" : "rgba(210,232,255,.10)"; g.fillRect(-5 + azar() * 10, -9.5 + azar() * 20, .018, .05); } g.strokeStyle = "#fff"; g.lineWidth = .07; for (const y of [-6.45, 7.45]) { g.beginPath(); g.moveTo(-5, y); g.lineTo(5, y); g.stroke(); } g.beginPath(); g.moveTo(0, -6.45); g.lineTo(0, 7.45); g.stroke(); })), { m: 40, rug: .92 });
+    tribunas(e, { ...o, radio: 15, alto: .85 });
+    const c = new THREE.Group(), acero = mat("#12344f", { roughness: .4 }), vidrio = new THREE.MeshPhysicalMaterial({ color: "#d8efff", roughness: .04, transparent: true, opacity: .20, side: THREE.DoubleSide }), malla3 = [];
+    for (let i = 0; i <= 5; i++) malla(new THREE.BoxGeometry(.07, i % 5 ? 3 : 4, .07), acero, [-5 + i * 2, i % 5 ? 1.5 : 2, -9.5], c);
+    for (const y of [3, 4]) malla(new THREE.BoxGeometry(10, .06, .06), acero, [0, y, -9.5], c); malla(new THREE.PlaneGeometry(10, 3), vidrio, [0, 1.5, -9.5], c); redRect(malla3, -5, 5, 3, 4, -9.5, -9.5, .12);
+    for (const x of [-5, 5]) { for (const [z, h] of [[-7.5, 3], [-5.5, 3], [-3.5, 3]]) malla(new THREE.BoxGeometry(.07, h, .07), acero, [x, h / 2, z], c); malla(new THREE.BoxGeometry(.06, .06, 6), acero, [x, 3, -6.5], c); malla(new THREE.PlaneGeometry(4, 3), vidrio, [x, 1.5, -7.5], c).rotation.y = Math.PI / 2; for (let z = -5.5; z <= -3.5; z += .12) malla3.push(x, 0, z, x, 3, z); for (let y = 0; y <= 3; y += .12) malla3.push(x, y, -5.5, x, y, -3.5); }
+    c.add(lineas3d(malla3, "#1d4a6e", .5));
+    malla(new THREE.BoxGeometry(10, .07, .03), mat("#fff"), [0, .9, -2.6], c); const p = []; redRect(p, -5, 5, 0, .9, -2.6, -2.6, .09); c.add(lineas3d(p, "#0a2a44", .55)); for (const x of [-5, 5]) malla(new THREE.CylinderGeometry(.05, .05, .95, 16), acero, [x, .47, -2.6], c);
+    e.add(fondo(c));
+  },
   hielo(e, o) {
     suelo(e, textura(lienzo(4096, 4096, (g, n) => { const u = n / 40; g.fillStyle = "#eef6fc"; g.fillRect(0, 0, n, n); g.translate(n / 2, n / 2); g.scale(u, u); g.fillStyle = "#c8323c"; g.fillRect(-20, -6.05, 40, .08); g.fillStyle = "#1d6fc0"; g.fillRect(-20, 4, 40, .32); g.strokeStyle = "#c8323c"; g.lineWidth = .06; for (const x of [-5.5, 7]) { g.beginPath(); g.arc(x, -.6, 3.2, 0, 7); g.stroke(); g.beginPath(); g.arc(x, -.6, .3, 0, 7); g.fillStyle = "#c8323c"; g.fill(); } g.fillStyle = "#bfe0f7"; g.beginPath(); g.arc(1.2, -6, 1.8, 0, Math.PI); g.fill(); g.lineWidth = .012; g.strokeStyle = "rgba(120,160,190,.30)"; for (let i = 0; i < 900; i++) { const x = azar() * 40 - 20, y = azar() * 40 - 20, a = azar() * 6; g.beginPath(); g.arc(x, y, .6 + azar() * 3, a, a + .5); g.stroke(); } })), { m: 40, rug: .12, reflejo: .7 }); tribunas(e, { ...o, radio: 17, alto: .85 });
     const v = new THREE.Mesh(new THREE.CylinderGeometry(12.6, 12.6, 1.1, 100, 1, true, Math.PI * .6, Math.PI * .8), new THREE.MeshStandardMaterial({ color: "#fbfdff", side: THREE.DoubleSide })); v.position.y = .55; e.add(fondo(v)); const z = new THREE.Mesh(new THREE.CylinderGeometry(12.55, 12.55, .2, 100, 1, true, Math.PI * .6, Math.PI * .8), new THREE.MeshStandardMaterial({ color: "#f3c623", side: THREE.DoubleSide })); z.position.y = .1; e.add(fondo(z));
@@ -345,7 +368,7 @@ const CANCHAS = {
   },
   estudio(e) { suelo(e, textura(lienzo(64, 64, (g) => { g.fillStyle = "#e6f3fd"; g.fillRect(0, 0, 64, 64); })), { rug: .5, reflejo: .4 }); },
 };
-const PELOTA = { futbol: pelotaFutbol, basquet: pelotaBasquet, tenis: pelotaTenis, beisbol: pelotaBeisbol, rugby: (r) => pelotaOvalada(r * 1.25, "rugby"), nfl: (r) => pelotaOvalada(r * 1.25, "nfl") };
+const PELOTA = { futbol: pelotaFutbol, basquet: pelotaBasquet, tenis: pelotaTenis, padel: pelotaTenis, beisbol: pelotaBeisbol, rugby: (r) => pelotaOvalada(r * 1.25, "rugby"), nfl: (r) => pelotaOvalada(r * 1.25, "nfl") };
 
 // ───────────────────────── composición
 function proyectar(p, cam) { const v = p.clone().project(cam); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; }
@@ -384,7 +407,7 @@ window.dibujar = async function dibujar(s) {
     s.camisetas.forEach((c, i) => { const k = camiseta(c); k.scale.setScalar(esc); k.position.set((i - (n - 1) / 2) * paso, n === 1 ? .2 : .46, n === 3 && i === 1 ? .25 : 0); k.rotation.y = n === 1 ? -.32 : (i - (n - 1) / 2) * -.42; heroe.add(k); });
   }
   if (s.trofeo) { const t = trofeo(); t.scale.setScalar(s.camisetas || s.columnas ? .8 : 1.5); t.position.set(s.camisetas || s.columnas ? 0 : 0, 0, s.camisetas || s.columnas ? .9 : 0); heroe.add(t); }
-  if (s.raqueta) { const r = raqueta(s.raqueta === true ? "#0a5fa8" : s.raqueta); r.scale.setScalar(1.5); r.rotation.set(-.12, -.35, -.22); r.position.set(-.45, .05, 0); heroe.add(r); }
+  if (s.raqueta) { const r = (cancha === "padel" ? pala : raqueta)(s.raqueta === true ? "#0a5fa8" : s.raqueta); r.scale.setScalar(1.5); r.rotation.set(-.12, -.35, -.22); r.position.set(-.45, .05, 0); heroe.add(r); }
   if (s.palo) { const color = s.palo === true ? "#0a5fa8" : s.palo, r = cancha === "hielo" ? paloHielo(color) : palo(1.9, color); r.scale.setScalar(1.05); r.rotation.set(0, cancha === "hielo" ? .25 : .5, cancha === "hielo" ? .42 : .16); r.position.set(cancha === "hielo" ? .15 : .2, .05, .2); heroe.add(r); }
   if (cancha === "hielo" && s.pelota !== false) { const d = malla(new THREE.CylinderGeometry(.2, .2, .12, 64), new THREE.MeshStandardMaterial({ color: "#0b0e11", roughness: .5, envMapIntensity: .15 }), s.palo ? [.62, .08, 1.1] : [-1.2, .08, 1.2], heroe); d.scale.setScalar(1.3); }
   else if (cancha === "cesped" && s.pelota !== false) { const b = bola(.14, esferica(128, () => [252, 253, 254])); b.position.set(-1.1, .14, 1.3); heroe.add(b); }

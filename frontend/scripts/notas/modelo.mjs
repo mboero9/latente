@@ -60,7 +60,7 @@ export const IDIOMAS = {
 // Mismos códigos de deporte que usa la aplicación. [icono, es, en, pt] y su dirección en cada idioma.
 export const DEPORTES = {
   futbol: ["futbol", "Fútbol", "Football", "Futebol"], mls: ["futbol", "MLS", "MLS", "MLS"], rugby: ["rugby", "Rugby", "Rugby", "Rúgbi"], nba: ["basquet", "NBA", "NBA", "NBA"],
-  f1: ["f1", "Fórmula 1", "Formula 1", "Fórmula 1"], tenis: ["tenis", "Tenis", "Tennis", "Tênis"], nfl: ["nfl", "NFL", "NFL", "NFL"],
+  f1: ["f1", "Fórmula 1", "Formula 1", "Fórmula 1"], tenis: ["tenis", "Tenis", "Tennis", "Tênis"], padel: ["padel", "Pádel", "Padel", "Padel"], nfl: ["nfl", "NFL", "NFL", "NFL"],
   nhl: ["nhl", "NHL · Hockey", "Ice hockey", "Hóquei no gelo"], mlb: ["beisbol", "MLB", "MLB", "MLB"], wnba: ["basquet", "WNBA", "WNBA", "WNBA"],
   basketball: ["basquet", "Básquet", "Basketball", "Basquete"], hockey: ["hockey", "Hockey césped", "Field hockey", "Hóquei sobre grama"], boxing: ["boxeo", "Boxeo", "Boxing", "Boxe"],
   mma: ["mma", "MMA · UFC", "MMA · UFC", "MMA · UFC"], poker: ["poker", "Póker", "Poker", "Pôquer"], badminton: ["badminton", "Bádminton", "Badminton", "Badminton"], motogp: ["motor", "MotoGP", "MotoGP", "MotoGP"], motor: ["motor", "Automovilismo", "Motorsport", "Automobilismo"],

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t"><title id="t">Pala y pelota de pádel</title>
+<g transform="rotate(38 32 32)"><path d="M28.6 44h6.800v14.500a3.4 3.4 0 0 1-6.8 0z" fill="#6f8ea6"/><path d="M28.6 49h6.800M28.6 53h6.8" stroke="#dbe9f3" stroke-width="1.4"/>
+<path d="M32 2c10.8 0 17.5 7.6 17.5 17.4 0 9.2-5.6 14.7-9.7 19.8-1.7 2.1-2.9 5.8-4.4 5.800h-6.800c-1.5 0-2.7-3.7-4.4-5.8-4.1-5.1-9.7-10.6-9.7-19.800C14.5 9.6 21.2 2 32 2z" fill="#0b6fb8"/>
+<path d="M32 5.500c8.7 0 14 6.1 14 13.9 0 7.7-4.7 12.6-8.7 17.5-1.1 1.3-2 2.6-2.8 2.600h-5c-.8 0-1.7-1.3-2.8-2.6-4-4.9-8.7-9.8-8.7-17.5 0-7.8 5.3-13.9 14-13.900z" fill="#19aef5"/>
+<g fill="#eef9ff"><circle cx="32" cy="11.5" r="2"/><circle cx="25" cy="14.5" r="2"/><circle cx="39" cy="14.5" r="2"/><circle cx="32" cy="18.5" r="2"/><circle cx="24.5" cy="21.5" r="2"/><circle cx="39.5" cy="21.5" r="2"/><circle cx="32" cy="25.5" r="2"/><circle cx="27.5" cy="29" r="2"/><circle cx="36.5" cy="29" r="2"/></g></g>
+<circle cx="51" cy="51" r="10" fill="#d9f13d" stroke="#8fa81c" stroke-width="1.5"/><path d="M43.5 45.500c5 1.5 7.5 6.5 6.5 14.500M52.5 41.500c-.5 5.5 2.5 9.5 8 10.5" fill="none" stroke="#fff" stroke-width="2"/></svg>

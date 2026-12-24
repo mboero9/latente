@@ -128,7 +128,7 @@ export function IndividualSportPage({slug}:{slug:IndividualSport}) {
     </label></div>
     <CompetitionRulesPanel sport={slug} format="knockout"/>
     <nav class="individual-related-sports" aria-label="Más deportes">
-      {[ ["f1","Fórmula 1"],["tennis","Tenis"],["golf","Golf"],["cricket","Cricket"],["volleyball","Vóley"] ].map(([id,name])=>
+      {[ ["f1","Fórmula 1"],["tennis","Tenis"],["padel","Pádel"],["golf","Golf"],["cricket","Cricket"],["volleyball","Vóley"] ].map(([id,name])=>
         <a href={`#/sport/${id}`} aria-current={id===slug?"page":undefined} key={id}>{name}</a>)}
     </nav>
     <div class="individual-event-highlights">

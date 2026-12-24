@@ -23,9 +23,9 @@ def test_header_reorders_without_changing_other_sports_catalog():
     slugs=[s.strip() for s in slugs]
     assert slugs[:2]==["nba","f1"]
     assert sorted(slugs)==sorted(["nba","f1","golf","tennis","cricket","nfl","rugby","mlb",
-                                  "nhl","hockey","wnba","basketball","motogp","badminton","mma","boxing"])
+                                  "nhl","hockey","wnba","basketball","motogp","badminton","mma","boxing","padel"])
     tennis=slugs.index("tennis")
-    assert slugs[tennis:tennis+4]==["tennis","motogp","golf","badminton"]
+    assert slugs[tennis:tennis+5]==["tennis","padel","motogp","golf","badminton"]
     nfl=slugs.index("nfl")
     assert slugs[nfl:nfl+2]==["nfl","mlb"]
     assert '.filter(sport => sport.slug !== "mlb")' not in opening

@@ -1,0 +1,165 @@
+{
+  "idioma": "pt",
+  "slug": "portugal-taca-intercontinental-padel-maio-2027",
+  "deporte": "padel",
+  "paises": [
+    "PT",
+    "BR"
+  ],
+  "competicion": "Taça Intercontinental FIP",
+  "titulo": "Portugal recebe em maio de 2027 a primeira Taça Intercontinental de padel",
+  "bajada": "O torneio entre Europa e Américas será disputado de 24 a 30 de maio, em formato comparado ao da Ryder Cup de golfe. A cidade ainda não foi anunciada.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T21:42:00-03:00",
+  "foto": {
+    "commons": "Campo azul de padel iluminado no Jardim Panorâmico, Funchal, Madeira - 2023-02-17 - DSC00508.jpg",
+    "ancho": 5184,
+    "alto": 3888,
+    "autor": "Paulo SP / Wikimedia",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Quadra de padel azul com paredes de vidro e refletores acesos, à noite",
+    "epigrafe": "Quadras de padel do Jardim Panorâmico, no Funchal, ilha da Madeira, em fevereiro de 2023."
+  },
+  "portada": {
+    "escena": "padel",
+    "kicker": "24 a 30 de maio de 2027",
+    "color": "#0a4a85",
+    "icono": "copa",
+    "titular": [
+      "Europa x Américas,",
+      "em Portugal"
+    ],
+    "dato": "Primeira Taça Intercontinental de padel",
+    "raqueta": "#0b7a43",
+    "hinchada": [
+      "#c8323c",
+      "#0b7a43"
+    ],
+    "alt": "Ilustração 3D: uma raquete de padel verde e uma bola em uma quadra azul com paredes de vidro, com arquibancadas em vermelho e verde"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Portugal vai estrear um torneio novo no calendário mundial do padel. A primeira **Taça Intercontinental** da Federação Internacional (FIP) será disputada no país **de 24 a 30 de maio de 2027** e colocará frente a frente equipes da Europa e das Américas."
+    },
+    {
+      "tipo": "p",
+      "texto": "A data saiu na terça-feira, junto com o calendário do Premier Padel. O modelo é comparado ao da Ryder Cup de golfe. Segundo a Federação Portuguesa de Padel, serão chamados os atletas mais bem colocados no ranking mundial."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "Onde o torneio se encaixa",
+      "hitos": [
+        {
+          "fecha": "10 a 16 de maio",
+          "titulo": "Buenos Aires P1"
+        },
+        {
+          "fecha": "24 a 30 de maio",
+          "titulo": "Taça Intercontinental",
+          "texto": "Portugal",
+          "destacado": true
+        },
+        {
+          "fecha": "31 de maio a 6 de junho",
+          "titulo": "Itália Major",
+          "texto": "Roma"
+        }
+      ],
+      "datos": "A Bola e Dia de Jogo"
+    },
+    {
+      "tipo": "h2",
+      "texto": "O que falta saber"
+    },
+    {
+      "tipo": "p",
+      "texto": "Ainda não foram divulgados a cidade, o número de jogadores nem o sistema de pontuação. As datas são apertadas: o torneio começa oito dias depois da final de Buenos Aires e termina na véspera do Major de Roma."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Quem pode estar lá"
+    },
+    {
+      "tipo": "p",
+      "texto": "Se o ranking for o critério, Sofia Araújo é o nome português mais forte. A lisboeta fechou 2026 em nono lugar e foi às semifinais das Finals de Barcelona. Do lado das Américas, o Brasil tem dois jogadores entre os 25 melhores do masculino: Lucas Bergamini e Lucas Campagnolo."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Portugal e Brasil no ranking mundial",
+      "columnas": [
+        "Atleta",
+        "País",
+        "Posição",
+        "Pontos"
+      ],
+      "filas": [
+        [
+          "Sofia Araújo",
+          "Portugal",
+          "9ª",
+          "5.680"
+        ],
+        [
+          "Lucas Bergamini",
+          "Brasil",
+          "17º",
+          "3.615"
+        ],
+        [
+          "Lucas Campagnolo",
+          "Brasil",
+          "24º",
+          "3.390"
+        ]
+      ],
+      "destacadas": [
+        0
+      ],
+      "datos": "Ranking FIP de 21 de dezembro de 2026"
+    },
+    {
+      "tipo": "p",
+      "texto": "O padel também vale medalha nos Jogos Europeus, em Istambul, de 21 a 27 de junho. E o Mundial de duplas volta ao Kuwait, de 1 a 7 de novembro."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Padel: torneios e ranking",
+      "url": "/#/sport/padel"
+    },
+    {
+      "texto": "Ranking mundial",
+      "url": "/#/sport/padel/ranking"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "A Bola",
+      "titulo": "Padel: Portugal acolhe primeira edição da Taça Intercontinental da FIP",
+      "url": "https://www.abola.pt/noticias/padel-portugal-acolhe-primeira-edicao-da-taca-intercontinental-da-fip-2026122212460478924"
+    },
+    {
+      "medio": "Dia de Jogo",
+      "titulo": "Padel: Portugal recebe Taça Intercontinental em maio",
+      "url": "https://diadejogo.pt/noticias/padel-portugal-recebe-taca-intercontinental-em-maio-2026-12-22"
+    },
+    {
+      "medio": "Federação Portuguesa de Padel",
+      "titulo": "Portugal recebe em 2027 a primeira Intercontinental Cup de Padel",
+      "url": "https://fppadel.pt/news/portugal-recebe-em-2027-a-primeira-intercontinental-cup-de-padel/"
+    },
+    {
+      "medio": "Padel Addict",
+      "titulo": "Así queda el ranking FIP y la Race 2026 tras las Premier Padel Finals",
+      "url": "https://www.padeladdict.com/ranking-fip/"
+    },
+    {
+      "medio": "Padel Score",
+      "titulo": "Ranking de pádel profesional",
+      "url": "https://www.padelscore.org/rankings"
+    }
+  ]
+}

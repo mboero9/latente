@@ -20,6 +20,7 @@ import { TeamMark } from "./team-mark";
 import { MotoGPPage } from "./motogp-page";
 import { CombatSportsPanel } from "./combat-sports";
 import { BadmintonPage } from "./badminton-page";
+import { PadelPage } from "./padel-hub";
 import { HockeyFieldPage } from "./hockey-field";
 import {leagueHonours,useUpdatedLeagueHonours} from "./league-honours";
 import { SportCountryExplorer, countryForGame, matchesCompetition,
@@ -56,7 +57,7 @@ export function SportPage({ slug, section, tz }: { slug: string; section: string
   const {result, loading, error, retry} = useApi<{
     matches: OtherGame[]; dates_checked: string[]; snapshot_count: number;
     period: {from:string;to:string};
-  }>(sport && !["rugby", "motogp", "badminton", "f1", "nba", "cricket", "mlb", "nhl", "nfl", "wnba", "tennis", "golf"].includes(slug) ? `/api/sports/${sport.slug}/overview` : null, 120000);
+  }>(sport && !["rugby", "motogp", "badminton", "padel", "f1", "nba", "cricket", "mlb", "nhl", "nfl", "wnba", "tennis", "golf"].includes(slug) ? `/api/sports/${sport.slug}/overview` : null, 120000);
   const all = result?.data.matches || [];
   // Only imported fixtures, scoped to the explicitly chosen country/league.
   // A federation link alone never becomes a fake schedule or league table.
@@ -122,6 +123,7 @@ export function SportPage({ slug, section, tz }: { slug: string; section: string
   if (slug === "motogp") return <MotoGPPage />;
   if (slug === "hockey") return <HockeyFieldPage />;
   if (slug === "badminton") return <BadmintonPage />;
+  if (slug === "padel") return <PadelPage key={section} section={section} />;
   if (slug === "tennis" || slug === "golf") return <IndividualSportPage key={slug} slug={slug}/>;
   if (slug === "rugby") return section === NATIONS_SLUG
     ? <NationsChampionshipPage tz={tz} /> : <RugbyHub tz={tz} />;
