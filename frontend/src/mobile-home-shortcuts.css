@@ -120,14 +120,14 @@
 /* Acceso a latente. news: logo arriba a la izquierda y texto debajo, alineado con el logo. */
 @media (max-width: 650px) {
   .mobile-athlete-link.mobile-news { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 6px; min-height: 74px; padding: 9px 10px; box-sizing: border-box; text-align: left; }
-  .mobile-athlete-link.mobile-news > .mobile-news-logo { flex: none; width: 66%; max-width: 116px; }
+  .mobile-athlete-link.mobile-news > .mobile-news-logo { flex: none; width: 86%; max-width: 152px; }
   .mobile-news-logo img { display: block; width: 100%; height: auto; }
   .mobile-news-logo .logo-oscuro,
   :root[data-theme="dark"] .mobile-news-logo .logo-claro { display: none; }
   :root[data-theme="dark"] .mobile-news-logo .logo-oscuro { display: block; }
-  .mobile-athlete-link.mobile-news > strong { flex: none; width: 100%; font-size: .88rem; line-height: 1.2; }
+  .mobile-athlete-link.mobile-news > strong { flex: none; width: 100%; font-size: .74rem; line-height: 1.2; }
 }
 @media (max-width: 360px) {
   .mobile-athlete-link.mobile-news { padding: 8px; }
-  .mobile-athlete-link.mobile-news > strong { font-size: .8rem; }
+  .mobile-athlete-link.mobile-news > strong { font-size: .68rem; }
 }
