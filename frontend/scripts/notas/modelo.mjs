@@ -73,8 +73,9 @@ export const rutaDeporte = (d, l) => nombreDeporte(d, l).normalize("NFD").replac
 export const urlNota = (n) => IDIOMAS[n.idioma].base + n.slug + "/";
 export const imagenNota = (n) => `/images/notas/${n.idioma}/${n.slug}.jpg`;
 
-// Fotos reales. Las de Wikimedia Commons se muestran desde su servidor, sin copiarlas ni editarlas; las
+// Fotos reales. Las de Wikimedia Commons, Pexels y Unsplash se muestran desde su servidor, sin copiarlas; las
 // que aporta Martín se guardan en public/images/notas/fotos. Sin autor y licencia, la nota no se publica.
+// Ninguna se repite entre notas: lo controla leerNotas().
 const CC = /^CC (BY|BY-SA) (\d\.\d)(?: ([a-z]{2,3}))?$/;
 export const licenciaLibre = (l) => CC.test(l || "") || l === "CC0" || l === "Public domain";
 export const urlLicencia = (l) => {
@@ -82,6 +83,14 @@ export const urlLicencia = (l) => {
   const m = CC.exec(l || "");
   return m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3] ? m[3] + "/" : ""}` : "";
 };
+// Bancos con licencia gratuita propia: uso comercial permitido y crédito opcional, que Latente pone igual.
+const BANCOS = {
+  pexels: { nombre: "Pexels", licencia: "https://www.pexels.com/license/", pagina: /^https:\/\/www\.pexels\.com\/photo\/(?:[a-z0-9-]*-)?(\d+)\/$/ },
+  unsplash: { nombre: "Unsplash", licencia: "https://unsplash.com/license", pagina: /^https:\/\/unsplash\.com\/photos\/[\w-]*[\w-]{11}$/ },
+};
+const bancoDe = (f) => Object.keys(BANCOS).find((b) => f[b]);
+/** Identifica la foto original, para que no aparezca en dos notas. */
+export const claveFoto = (f) => f.pexels ? "pexels " + (BANCOS.pexels.pagina.exec(f.pexels)?.[1] || f.pexels) : f.unsplash ? "unsplash " + f.unsplash : (f.commons || f.archivo || "").replace(/_/g, " ");
 const enUrl = (s) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
 /** Datos para mostrar la foto de una nota, o null si lleva solo la ilustración. */
 export function fotoNota(n) {
@@ -93,6 +102,13 @@ export function fotoNota(n) {
   const licencia = f.licencia === "Public domain" ? t.dominio : f.licencia === "permiso" ? "" : f.licencia;
   const comun = { retrato: f.alto > f.ancho, alt: f.alt, epigrafe: f.epigrafe, autor: f.autor, licencia, urlLicencia: urlLicencia(f.licencia), propia, credito: propia ? "" : `${t.foto}: ${[f.autor, licencia].filter(Boolean).join(" / ")}` };
   if (f.archivo) return { ...comun, src: `/images/notas/fotos/${f.archivo}`, srcset: "", ancho: f.ancho, alto: f.alto, pagina: f.enlace || "", sitio: "" };
+  const b = bancoDe(f);
+  if (b) {
+    const alto = (w) => Math.round((w * f.alto) / f.ancho), id = claveFoto(f).split(" ")[1];
+    const mini = b === "pexels" ? (w) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`
+      : (w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&q=75&w=${w}&h=${alto(w)}`;
+    return { ...comun, licencia: BANCOS[b].nombre, urlLicencia: BANCOS[b].licencia, credito: `${t.foto}: ${f.autor} / ${BANCOS[b].nombre}`, src: mini(960), srcset: [500, 960, 1280].map((w) => `${mini(w)} ${w}w`).join(", "), ancho: 1280, alto: alto(1280), pagina: b === "pexels" ? f.pexels : f.enlace, sitio: "" };
+  }
   const nombre = f.commons.replace(/ /g, "_"), h = createHash("md5").update(nombre).digest("hex");
   const mini = (w) => `https://thumb.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h.slice(0, 2)}/${enUrl(nombre)}/${w}px-${enUrl(nombre)}`;
   const anchos = [500, 960, 1280].filter((w) => w < f.ancho), mayor = anchos.at(-1);
@@ -146,13 +162,17 @@ export function validar(n, { archivo = "", imagenes = true, ahora = Date.now() }
   pedir(p.escena && p.kicker && p.alt?.length >= 20 && Array.isArray(p.titular) && p.titular.length >= 1 && p.titular.length <= 3 && p.titular.every((l) => l.length <= 24), "portada: escena, kicker, alt y titular de una a tres líneas de hasta 24 caracteres");
   if (n.foto) {
     const q = n.foto;
-    pedir(!!q.commons !== !!q.archivo, "foto: lleva commons (nombre del archivo en Wikimedia Commons) o archivo (foto propia), no los dos");
+    pedir([q.commons, q.pexels, q.unsplash, q.archivo].filter(Boolean).length === 1, "foto: lleva una sola de estas: commons (nombre del archivo en Wikimedia Commons), pexels (dirección de la página), unsplash (photo-…) o archivo (foto propia)");
     pedir(q.autor?.length >= 2 && !/[<>]/.test(q.autor), "foto: falta el autor");
     pedir(q.alt?.length >= 20 && q.epigrafe?.length >= 20 && q.epigrafe.length <= 200, "foto: alt y epigrafe, de 20 caracteres o más");
     pedir(q.ancho >= 1000 && q.alto > 0 && q.ancho / q.alto >= 0.66 && q.ancho / q.alto <= 3.2, "foto: de 1000 píxeles de ancho o más, ni muy angosta ni muy alargada, con ancho y alto del original");
     if (q.commons) {
       pedir(/\.jpe?g$/i.test(q.commons) && q.commons.length <= 200 && !/^File:|[/?#]/.test(q.commons), "foto: commons es el nombre del archivo .jpg, sin «File:»");
       pedir(licenciaLibre(q.licencia), "foto: licencia CC0, Public domain, CC BY o CC BY-SA con su versión, como figura en Commons");
+    } else if (bancoDe(q)) {
+      pedir(!q.licencia, "foto: las de Pexels y Unsplash no llevan licencia, la pone el sitio");
+      if (q.pexels) pedir(BANCOS.pexels.pagina.test(q.pexels), "foto: pexels es la dirección completa de la página de la foto, terminada en número y barra");
+      else pedir(/^photo-\d+-[0-9a-f]{12}$/.test(q.unsplash) && BANCOS.unsplash.pagina.test(q.enlace || ""), "foto: unsplash es el nombre de la imagen (photo-…) y enlace, la dirección de su página en unsplash.com/photos");
     } else if (q.archivo) {
       pedir(/^[a-z0-9-]+\.jpg$/.test(q.archivo), "foto: archivo en minúsculas, sin tildes ni espacios y terminado en .jpg");
       pedir(q.licencia === "permiso" ? q.permiso?.length >= 10 : licenciaLibre(q.licencia) && /^https:/.test(q.enlace || ""), "foto: licencia libre con el enlace al original, o licencia \"permiso\" con quién lo dio y cuándo en permiso");
@@ -181,7 +201,7 @@ export function medidasJpeg(b) {
 }
 
 export function leerNotas({ carpeta = CONTENIDO, imagenes = true, ahora } = {}) {
-  const notas = [], errores = [], vistos = new Set();
+  const notas = [], errores = [], vistos = new Set(), fotos = new Map();
   for (const l of Object.keys(IDIOMAS)) {
     const dir = join(carpeta, l);
     if (!existsSync(dir)) continue;
@@ -191,7 +211,12 @@ export function leerNotas({ carpeta = CONTENIDO, imagenes = true, ahora } = {}) 
       for (const x of validar(n, { archivo: `${l}/${a}`, imagenes, ahora })) errores.push(`${l}/${a}: ${x}`);
       if (n.portada && vistos.has(n.idioma + n.titulo)) errores.push(`${l}/${a}: título repetido`);
       vistos.add(n.idioma + n.titulo); notas.push(n);
+      if (n.foto) fotos.set(claveFoto(n.foto), [...(fotos.get(claveFoto(n.foto)) || []), n]);
     }
+  }
+  for (const [foto, usos] of fotos) {
+    const [primera, ...otras] = usos.sort((a, b) => Date.parse(a.publicado) - Date.parse(b.publicado));
+    for (const n of otras) errores.push(`${n.idioma}/${n.slug}.json: foto repetida, ya está en ${primera.idioma}/${primera.slug}.json (${foto})`);
   }
   notas.sort((a, b) => Date.parse(b.publicado) - Date.parse(a.publicado) || a.slug.localeCompare(b.slug));
   return { notas, errores };

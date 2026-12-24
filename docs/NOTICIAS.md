@@ -22,7 +22,7 @@ La zona de noticias de la portada y el acceso «Noticias» del menú siguen el s
 
 - `frontend/content/notas/<es|en|pt>/<slug>.json`: una nota por archivo.
 - `frontend/public/images/notas/<idioma>/<slug>.jpg`: su portada ilustrada, 1280×720.
-- `frontend/public/images/notas/fotos/`: fotos propias o con permiso que carga Martín. Las de Wikimedia Commons no se copian: se muestran desde su servidor.
+- `frontend/public/images/notas/fotos/`: fotos propias o con permiso que carga Martín. Las de Wikimedia Commons, Pexels y Unsplash no se copian: se muestran desde su servidor.
 - `tools/notas/`: dibuja las portadas en 3D (Three.js en Chromium sin ventana).
 - `frontend/scripts/notas/`: reglas (`modelo.mjs`), gráficas (`graficas.mjs`), páginas (`paginas.mjs`) y armado (`construir.mjs`, corre al final de `npm run build`).
 
@@ -144,14 +144,26 @@ Con `foto`, la nota y sus tarjetas muestran la foto real con autor y licencia. L
 }
 ```
 
+Las de Pexels y Unsplash cambian la primera parte y no llevan `licencia`, porque la pone el sitio:
+
+```jsonc
+{ "pexels": "https://www.pexels.com/photo/aerial-view-of-santiago-bernabeu-stadium-33845032/", "ancho": 4000, "alto": 2250, "autor": "Caio Cezar", "alt": "…", "epigrafe": "…" }
+{ "unsplash": "photo-1770029601736-22c1fcbeab54", // sale de la dirección de la imagen, images.unsplash.com/photo-…
+  "enlace": "https://unsplash.com/photos/race-car-in-pit-stop-with-crew-members-during-nighttime-SUH9PbfKeOo", // la página de la foto
+  "ancho": 1500, "alto": 1000,            // el recorte que se pide: 3 a 2, salvo que la foto sea vertical
+  "autor": "Josh Bacon", "alt": "…", "epigrafe": "…" }
+```
+
 Reglas:
 
-1. Solo fotos de Wikimedia Commons con esas licencias, propias o con permiso escrito. Nunca de Google Imágenes, otros medios, agencias, Instagram ni capturas de TV, aunque se cite la fuente. No sirven las licencias NC ni ND.
+1. Solo fotos de Wikimedia Commons con esas licencias, de Pexels o Unsplash con su licencia gratuita, propias o con permiso escrito. En Unsplash no sirven las que dicen «Unsplash+», que son pagas. Las de Flickr y Openverse sirven solo si la página dice CC0, CC BY o CC BY-SA: se suben como `archivo`, con `enlace` a la página. Nunca de Google Imágenes, otros medios, agencias, Instagram ni capturas de TV, aunque se cite la fuente. No sirven las licencias NC ni ND.
 2. En las notas automáticas la foto es del equipo, la sede o el torneo de la noticia: la cancha en día de partido, el auto o la moto de ese equipo, una edición anterior del mismo torneo. Las que tienen como tema a una persona las elige Martín. Ya eligió las del catálogo del sitio: ver [Fotos que ya tiene Latente](#fotos-que-ya-tiene-latente). No se buscan otras de personas.
 3. Un objeto suelto (pelota, guantes, raqueta) es el último recurso: primero buscar por el nombre del equipo, del estadio y del torneo. Entre las notas del mismo día, variar: que no sean todas tribunas.
 4. Tiene que ser del lugar, del equipo o de la competencia de la que habla la nota. El epígrafe dice de cuándo es, para que nadie la tome por una foto del hecho.
 5. No se edita ni se le agrega texto. Hay que abrirla y mirarla antes de usarla, y evitar las que tienen un escudo o una publicidad como tema principal.
-6. Si no hay una buena, la nota va sin `foto`. Se puede repetir una ya usada en otra nota del mismo lugar, con el mismo autor y licencia, pero no en dos notas del mismo día.
+6. **No se repite ninguna foto.** Cada una va en una sola nota, aunque sea de otro día, de otro idioma o del mismo lugar. `npm run notas:revisar` rechaza la repetida y dice en qué nota ya está.
+7. No alcanza con buscar en Wikimedia: si ahí no hay una nueva, se busca en Unsplash y en Pexels. Unsplash suele tener canchas y carreras con el lugar escrito en la página. Si tampoco hay una buena, la nota va sin `foto` y muestra la ilustración.
+8. En Pexels y Unsplash el título lo pone el sitio y a veces se equivoca: vale lo que escribió el fotógrafo en la descripción y el lugar. Si la página no dice de qué equipo o qué cancha es, el epígrafe empieza con «Foto de archivo:» y no los nombra. No se usan fotos en las que se reconozca a chicos.
 
 #### Fotos que ya tiene Latente
 
@@ -164,7 +176,9 @@ Es lo primero que se mira. En `frontend/public/images/media-sources.json`, los e
 
 No sirven las fotos de la sección de noticias anterior, que eran de los medios enlazados (ESPN, BBC, Olé, Motorsport), ni las de la galería de la AFA, salvo que haya un permiso escrito.
 
-Cómo buscarla, desde el navegador (la terminal de las sesiones no llega a Wikimedia):
+Cómo buscarla en Unsplash y Pexels: con el buscador web limitado a `unsplash.com` y `pexels.com`, en inglés, con el nombre del equipo, la cancha o el torneo. La página de la foto trae autor, lugar y fecha.
+
+Cómo buscarla en Wikimedia, desde el navegador (la terminal de las sesiones no llega):
 
 - Buscar: `https://commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&srlimit=30&srprop=&srsort=create_timestamp_desc&format=json&srsearch=intitle:"Old Trafford" filemime:jpeg filew:>1600`
 - Datos: `https://commons.wikimedia.org/w/api.php?action=query&titles=File:NOMBRE.jpg&prop=imageinfo&iiprop=extmetadata|size&iiextmetadatafilter=LicenseShortName|Artist|Attribution|DateTimeOriginal|ImageDescription|Restrictions&format=json`. Si `Attribution` tiene texto, ese es el autor.

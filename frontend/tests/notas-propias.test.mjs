@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readFileSync } from "node:fs";
-import { DEPORTES, IDIOMAS, IMAGENES, POR_PAGINA, fotoNota, leerNotas, rutaDeporte, urlNota, validar } from "../scripts/notas/modelo.mjs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { DEPORTES, IDIOMAS, IMAGENES, POR_PAGINA, claveFoto, fotoNota, leerNotas, rutaDeporte, urlNota, validar } from "../scripts/notas/modelo.mjs";
 import { logoDeporte } from "../scripts/notas/logos.mjs";
 import { diario, filas, paginaNota, paginasListado, resumen } from "../scripts/notas/paginas.mjs";
 import { ICONOS } from "../scripts/notas/iconos.mjs";
@@ -42,7 +44,7 @@ test("la página de una nota lleva firma, fuentes, portada propia y dirección c
     assert.ok(html.includes(`<link rel="canonical" href="https://latente.ar${urlNota(n)}"/>`));
     for (const f of n.fuentes) assert.ok(html.includes(f.url.replace(/&/g, "&amp;")), f.url);
     // Solo se usan la ilustración propia, la marca y fotos de Wikimedia Commons; nunca imágenes de otros medios.
-    for (const [, src] of html.matchAll(/<img src="([^"]+)"/g)) assert.match(src, /^(?:\/images\/(?:notas|brand)\/|https:\/\/thumb\.wikimedia\.org\/wikipedia\/commons\/thumb\/)/);
+    for (const [, src] of html.matchAll(/<img src="([^"]+)"/g)) assert.match(src, /^(?:\/images\/(?:notas|brand)\/|https:\/\/thumb\.wikimedia\.org\/wikipedia\/commons\/thumb\/|https:\/\/images\.pexels\.com\/photos\/\d+\/|https:\/\/images\.unsplash\.com\/photo-)/);
     assert.ok(html.includes(`content="https://latente.ar/images/notas/${n.idioma}/${n.slug}.jpg"`), "al compartir se usa la portada propia");
     assert.doesNotMatch(html, / style="/);
     assert.equal(html.match(/<h1>/g).length, 1);
@@ -120,7 +122,7 @@ test("cada foto ajena lleva autor, licencia enlazada y página de origen; la pro
   }
 });
 
-test("se rechaza una foto sin autor, sin licencia libre o que no viene de Commons ni de Martín", () => {
+test("se rechaza una foto sin autor, sin licencia libre o que no viene de Commons, Pexels, Unsplash ni de Martín", () => {
   const foto = { commons: "Estadio de prueba.jpg", ancho: 4000, alto: 3000, autor: "Ana Pérez", licencia: "CC BY-SA 4.0", alt: "Un estadio de fútbol vacío", epigrafe: "El estadio, en mayo de 2024." };
   const probar = (cambios) => con({ foto: { ...foto, ...cambios } }).join();
   assert.equal(probar({}), "");
@@ -137,6 +139,39 @@ test("se rechaza una foto sin autor, sin licencia libre o que no viene de Common
   assert.equal(fotoNota({ ...base, foto: { ...foto, ...propia, licencia: "permiso" } }).credito, "Foto: Ana Pérez");
   assert.equal(fotoNota({ ...base, foto: { ...foto, ...propia, licencia: "permiso", autor: "latente. news" } }).credito, "");
   assert.equal(fotoNota({ ...base, foto: { ...foto, commons: "La Bombonera 2.jpg" } }).src, "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/La_Bombonera_2.jpg/960px-La_Bombonera_2.jpg");
+});
+
+test("las fotos de Pexels y Unsplash se muestran desde su servidor, con autor y enlace a la página y a la licencia", () => {
+  const comun = { ancho: 3000, alto: 2000, autor: "Ana Pérez", alt: "Un estadio de fútbol vacío", epigrafe: "El estadio, en mayo de 2024." };
+  const pexels = { ...comun, pexels: "https://www.pexels.com/photo/estadio-vacio-18918176/" };
+  const unsplash = { ...comun, unsplash: "photo-1596209949480-ddb7d40878f3", enlace: "https://unsplash.com/photos/people-in-a-stadium-lS-EK2vCbiI" };
+  const probar = (foto, cambios = {}) => con({ foto: { ...foto, ...cambios } }).join();
+  for (const foto of [pexels, unsplash]) {
+    assert.equal(probar(foto), "");
+    assert.match(probar(foto, { autor: "" }), /autor/);
+    assert.match(probar(foto, { licencia: "CC0" }), /licencia/);
+    assert.match(probar(foto, { commons: "Otra foto.jpg" }), /una sola/);
+    const f = fotoNota({ ...base, foto }), figura = paginaNota({ ...base, foto }, notas).match(/<figure class="portada">[\s\S]*?<\/figure>/)[0];
+    assert.ok(figura.includes(`href="${f.pagina}"`) && figura.includes(`href="${f.urlLicencia}"`) && figura.includes("data-respaldo="));
+    assert.match(f.credito, /^Foto: Ana Pérez \/ (Pexels|Unsplash)$/);
+  }
+  assert.match(fotoNota({ ...base, foto: pexels }).src, /^https:\/\/images\.pexels\.com\/photos\/18918176\/pexels-photo-18918176\.jpeg\?/);
+  assert.match(fotoNota({ ...base, foto: unsplash }).src, /^https:\/\/images\.unsplash\.com\/photo-1596209949480-ddb7d40878f3\?.*w=960&h=640$/);
+  assert.match(probar(pexels, { pexels: "https://otrositio.com/photo/18918176/" }), /pexels/);
+  assert.match(probar(unsplash, { enlace: "https://otrositio.com/foto" }), /unsplash/);
+});
+
+test("ninguna foto se repite entre notas, tampoco entre idiomas", () => {
+  const claves = notas.filter((n) => n.foto).map((n) => claveFoto(n.foto));
+  assert.equal(new Set(claves).size, claves.length);
+  const carpeta = mkdtempSync(join(tmpdir(), "notas-")), foto = { pexels: "https://www.pexels.com/photo/estadio-vacio-18918176/", ancho: 3000, alto: 2000, autor: "Ana Pérez", alt: "Un estadio de fútbol vacío", epigrafe: "El estadio, en mayo de 2024." };
+  mkdirSync(join(carpeta, "es"));
+  const guardar = (slug, publicado, pexels) => writeFileSync(join(carpeta, "es", slug + ".json"), JSON.stringify({ ...base, slug, titulo: `${base.titulo.slice(0, 60)} ${slug.at(-1)}`, publicado, foto: { ...foto, pexels } }));
+  guardar("nota-de-prueba-a", "2026-12-24T10:00:00-03:00", foto.pexels);
+  guardar("nota-de-prueba-b", "2026-12-23T10:00:00-03:00", "https://www.pexels.com/photo/18918176/");
+  const { errores } = leerNotas({ carpeta, imagenes: false });
+  assert.equal(errores.length, 1);
+  assert.match(errores[0], /^es\/nota-de-prueba-a\.json: foto repetida, ya está en es\/nota-de-prueba-b\.json/);
 });
 
 test("el video va insertado desde YouTube, sin reproducción automática y con el canal y el enlace a la vista", () => {
