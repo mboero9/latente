@@ -66,7 +66,7 @@ test('A stale snapshot requests a weekly review instead of silently looking curr
 test('Golf follows Tennis and MLB sits beside NFL with every sport route available',()=>{
  const main=readSource('frontend/src/main.tsx');
  const order=main.match(/const SPORT_NAV_ORDER: string\[\] = \[([\s\S]*?)\];/)[1];
- assert.match(order,/"tennis", "motogp", "golf", "badminton", "cricket"/);
+ assert.match(order,/"tennis", "padel", "motogp", "golf", "badminton", "cricket"/);
  assert.match(order,/"nfl", "mlb"/);
  assert.ok(!main.includes('.filter(sport => sport.slug !== "mlb")'));
  const other=readSource('frontend/src/other-sports.tsx');

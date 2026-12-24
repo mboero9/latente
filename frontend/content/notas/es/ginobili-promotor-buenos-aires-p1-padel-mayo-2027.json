@@ -1,0 +1,181 @@
+{
+  "idioma": "es",
+  "slug": "ginobili-promotor-buenos-aires-p1-padel-mayo-2027",
+  "deporte": "padel",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Premier Padel 2027",
+  "titulo": "Manu Ginóbili se mete en el pádel: será promotor del Buenos Aires P1 desde 2027",
+  "bajada": "El torneo se juega del 10 al 16 de mayo en Parque Roca. Lo acompañan el empresario Gastón Remy y Martín Jaite, a cargo de la producción.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T21:43:00-03:00",
+  "foto": {
+    "commons": "Exhibición de padel en el obelisco - Premier Padel 2026 03.jpg",
+    "ancho": 1280,
+    "alto": 960,
+    "autor": "Gobierno de la Ciudad Autónoma de Buenos Aires",
+    "licencia": "CC BY 2.5 ar",
+    "alt": "Una cancha de pádel azul con paredes de vidrio armada al pie del Obelisco, con público alrededor",
+    "epigrafe": "La cancha de exhibición del Premier Padel junto al Obelisco, el 11 de mayo de 2026."
+  },
+  "portada": {
+    "escena": "padel",
+    "kicker": "Buenos Aires P1 2027",
+    "color": "#0a4a85",
+    "icono": "padel",
+    "titular": [
+      "Ginóbili, promotor",
+      "del Buenos Aires P1"
+    ],
+    "dato": "Del 10 al 16 de mayo, en Parque Roca",
+    "raqueta": "#74acdf",
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: una pala de pádel celeste y una pelota sobre una cancha azul con paredes de vidrio y tribunas celestes y blancas"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Emanuel Ginóbili suma un proyecto lejos del básquet. El cuatro veces campeón de la NBA será promotor del **Buenos Aires P1**, la fecha local del Premier Padel, con un acuerdo de varios años que empieza en 2027."
+    },
+    {
+      "tipo": "p",
+      "texto": "No llega solo. Lo acompaña Gastón Remy, empresario y bahiense como él. De la producción se ocupa Martín Jaite, ex número 10 del tenis mundial, con 27 años de trabajo en el Argentina Open."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "El torneo en 2027",
+      "items": [
+        {
+          "valor": "10 al 16/5",
+          "texto": "en Parque Roca"
+        },
+        {
+          "valor": "P1",
+          "texto": "la categoría que sigue a los Majors"
+        },
+        {
+          "valor": "1.000",
+          "texto": "puntos para cada campeón"
+        }
+      ],
+      "datos": "La Nueva, El Litoral y Padel Addict"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué dijo Ginóbili"
+    },
+    {
+      "tipo": "p",
+      "texto": "«Es impresionante ver cuánto ha crecido el pádel en todo el mundo», declaró al presentar el proyecto, según El Litoral. Todavía no se informó cuántos años dura el contrato ni cuánto dinero implica."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un torneo con peso argentino"
+    },
+    {
+      "tipo": "p",
+      "texto": "Seis argentinos terminaron 2026 entre los diez mejores de sus rankings. Agustín Tapia comparte el número uno con el español Arturo Coello y Delfina Brea quedó segunda, a 90 puntos de Gemma Triay."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los argentinos en el top 10",
+      "columnas": [
+        "Jugador",
+        "Puesto",
+        "Puntos"
+      ],
+      "filas": [
+        [
+          "Agustín Tapia",
+          "1",
+          "19.720"
+        ],
+        [
+          "Delfina Brea",
+          "2",
+          "14.740"
+        ],
+        [
+          "Federico Chingotto",
+          "3",
+          "12.580"
+        ],
+        [
+          "Leandro Augsburger",
+          "5",
+          "9.430"
+        ],
+        [
+          "Franco Stupaczuk",
+          "7",
+          "5.800"
+        ],
+        [
+          "Claudia Jensen",
+          "10",
+          "5.460"
+        ]
+      ],
+      "destacadas": [
+        0
+      ],
+      "datos": "Ranking FIP del 21 de diciembre de 2026"
+    },
+    {
+      "tipo": "p",
+      "texto": "Chingotto defiende el título. En mayo de este año, también en Parque Roca, él y Alejandro Galán le ganaron la final a Coello y Tapia por 6-2 y 6-1. Entre las mujeres festejaron Bea González y Paula Josemaría, 6-3 y 7-5 contra Triay y Brea."
+    },
+    {
+      "tipo": "p",
+      "texto": "La fecha porteña llega una semana después de la de Asunción, del 3 al 9 de mayo. La temporada empieza antes: el 15 de febrero, en Abu Dabi."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Pádel: torneos y ranking",
+      "url": "/#/sport/padel"
+    },
+    {
+      "texto": "Ranking mundial",
+      "url": "/#/sport/padel/ranking"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "La Nueva",
+      "titulo": "Pádel: los bahienses Manu Ginóbili y Gastón Remy potencian el Buenos Aires P1",
+      "url": "https://www.lanueva.com/nota/2026-12-23-8-2-0-padel-los-bahienses-manu-ginobili-y-gaston-remy-potencian-el-buenos-aires-p1"
+    },
+    {
+      "medio": "El Litoral",
+      "titulo": "Del básquet al pádel: el nuevo desafío de Manu Ginóbili en Buenos Aires",
+      "url": "https://www.ellitoral.com/deportes/manuginobili-premierpadel-buenosairesp1-padel-emanuelginobili-martinjaite-parqueroca-gastonremy_0_Fwq9xezpjf.html"
+    },
+    {
+      "medio": "Padel Addict",
+      "titulo": "Así queda el ranking FIP y la Race 2026 tras las Premier Padel Finals",
+      "url": "https://www.padeladdict.com/ranking-fip/"
+    },
+    {
+      "medio": "Padel Addict",
+      "titulo": "Bea y Paula, campeonas del Buenos Aires P1 2026",
+      "url": "https://www.padeladdict.com/bea-gonzalez-y-paula-josemaria-conquistan-el-buenos-aires-p1-2026-y-reavivan-la-lucha-por-el-numero-uno/"
+    },
+    {
+      "medio": "Red Bull",
+      "titulo": "Premier Padel Buenos Aires P1: crónica y resultados",
+      "url": "https://www.redbull.com/es-es/premier-padel-buenos-aires-p1-recap-highlights"
+    },
+    {
+      "medio": "World Padel Network",
+      "titulo": "The Premier Padel Calendar For 2027",
+      "url": "https://www.worldpadelnetwork.com/padel-news/premier-padel-calendar-2027/"
+    }
+  ]
+}

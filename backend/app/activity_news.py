@@ -68,7 +68,7 @@ SOURCE_RSS: dict[str, tuple[tuple[str, str, bool], ...]] = {
     "motogp": (("https://es.motorsport.com/rss/motogp/news/", "Motorsport.com ES", False),
         ("https://www.autosport.com/rss/motogp/news/", "Autosport", False), OLE),
     "hockey": (OLE,), "handball": (OLE,), "volleyball": (OLE,),
-    "badminton": (OLE,),
+    "badminton": (OLE,), "padel": (OLE,),
     "poker": (("https://www.pokernews.com/rss.php?subset=q1ZKVLJS0lLSUSpRsjLQUSotBnKLiouVagE=", "PokerNews", False), OLE),
     "afl": (("https://www.afl.com.au/rss", "AFL", False),),
 }
@@ -95,6 +95,7 @@ SPORT_WORDS: dict[str, re.Pattern[str]] = {
     "handball": re.compile(r"\b(handball|balonmano|ihf)\b", re.I),
     "volleyball": re.compile(r"\b(vóley|voley|voleibol|volleyball|fivb)\b", re.I),
     "badminton": re.compile(r"\b(bádminton|badminton|bwf)\b", re.I),
+    "padel": re.compile(r"\b(pádel|padel|chingotto|coello)\b", re.I),
     "poker": re.compile(r"\b(póker|poker|wsop|triton)\b", re.I),
     "afl": re.compile(r"\b(australian football|australian rules|afl)\b", re.I),
 }

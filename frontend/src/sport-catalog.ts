@@ -11,6 +11,7 @@ export const sports = [
   { slug: "f1", name: "Fórmula 1", emoji: "🏎️" },
   { slug: "motogp", name: "MotoGP", emoji: "🏍️" },
   { slug: "tennis", name: "Tenis", emoji: "🎾" },
+  { slug: "padel", name: "Pádel", emoji: "🎾" },
   { slug: "badminton", name: "Bádminton", emoji: "🏸" },
   { slug: "cricket", name: "Cricket", emoji: "🏏" },
   { slug: "golf", name: "Golf", emoji: "⛳" },

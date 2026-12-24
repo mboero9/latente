@@ -1,0 +1,173 @@
+{
+  "idioma": "en",
+  "slug": "premier-padel-2027-miami-march-london-august-dates",
+  "deporte": "padel",
+  "paises": [
+    "US",
+    "GB"
+  ],
+  "competicion": "Premier Padel 2027",
+  "titulo": "Premier Padel 2027: Miami gets its week in March and London returns in August",
+  "bajada": "The tour announced 24 events in 15 countries. Miami Beach is again the only U.S. stop, and London keeps the P1 it hosted for the first time this year.",
+  "autor": "latente. news",
+  "publicado": "2026-12-23T21:41:00-03:00",
+  "foto": {
+    "commons": "Miami Beach Convention Center main entrance.jpg",
+    "ancho": 1200,
+    "alto": 723,
+    "autor": "Alexf",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Glass front of the Miami Beach Convention Center with its name in metal letters above the doors",
+    "epigrafe": "The Miami Beach Convention Center, home of the Miami P1, in July 2019."
+  },
+  "portada": {
+    "escena": "padel",
+    "kicker": "Premier Padel 2027",
+    "color": "#0a4a85",
+    "icono": "calendario",
+    "titular": [
+      "Miami in March,",
+      "London in August"
+    ],
+    "dato": "24 events in 15 countries",
+    "raqueta": "#c8323c",
+    "hinchada": [
+      "#c8323c",
+      "#1d4f9e"
+    ],
+    "alt": "3D illustration: a red padel racket and a ball on a blue court with glass walls, in front of red and blue stands"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Padel fans in the United States and Britain can mark their calendars. Premier Padel published its 2027 schedule on December 22, with the **Miami P1 on March 22-28** and the **London P1 on August 2-8**."
+    },
+    {
+      "tipo": "p",
+      "texto": "The season has 24 events in 15 countries. It opens in Abu Dhabi on February 15 and closes with the Finals in Barcelona on December 6-12."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "Key dates in 2027",
+      "hitos": [
+        {
+          "fecha": "Feb. 15-21",
+          "titulo": "Abu Dhabi P1",
+          "texto": "Season opener"
+        },
+        {
+          "fecha": "March 22-28",
+          "titulo": "Miami P1",
+          "texto": "Miami Beach Convention Center",
+          "destacado": true
+        },
+        {
+          "fecha": "Aug. 2-8",
+          "titulo": "London P1",
+          "destacado": true
+        },
+        {
+          "fecha": "Dec. 6-12",
+          "titulo": "Premier Padel Finals",
+          "texto": "Barcelona"
+        }
+      ],
+      "datos": "World Padel Network and Padel Addict"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Miami: a third edition"
+    },
+    {
+      "tipo": "p",
+      "texto": "The tournament goes back to the Miami Beach Convention Center and remains the tour's only stop in the country. Organizers extended their partnership with USA Padel, the national governing body. A program called Road to Miami will give American players a way into the draws through wild cards, though the details are still to come."
+    },
+    {
+      "tipo": "h2",
+      "texto": "London: building on a strong debut"
+    },
+    {
+      "tipo": "p",
+      "texto": "Olympia staged Britain's first Premier Padel event in August and drew more than 20,000 fans over the week. Martina Calvo, 18, won the women's title with Claudia Fernández and became the youngest champion in the tour's history."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Who won in 2026",
+      "columnas": [
+        "Event",
+        "Champions"
+      ],
+      "filas": [
+        [
+          "Miami P1, men",
+          "Galán / Chingotto"
+        ],
+        [
+          "Miami P1, women",
+          "González / Josemaría"
+        ],
+        [
+          "London P1, men",
+          "Coello / Tapia"
+        ],
+        [
+          "London P1, women",
+          "Fernández / Calvo"
+        ]
+      ],
+      "datos": "Red Bull, Actu Padel and PádelReview"
+    },
+    {
+      "tipo": "p",
+      "texto": "Both events are P1s, the tier just below the Majors, and give each champion 1,000 ranking points. The four Majors are in Qatar, Italy, Paris and Mexico. Munich and Durban are new hosts, along with Abu Dhabi."
+    },
+    {
+      "tipo": "p",
+      "texto": "The women's race for No. 1 is tight: Gemma Triay finished the year 90 points ahead of Delfina Brea. Arturo Coello and Agustín Tapia share the top spot among the men."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Padel: tournaments and ranking",
+      "url": "/#/sport/padel"
+    },
+    {
+      "texto": "World ranking",
+      "url": "/#/sport/padel/ranking"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "World Padel Network",
+      "titulo": "The Premier Padel Calendar For 2027",
+      "url": "https://www.worldpadelnetwork.com/padel-news/premier-padel-calendar-2027/"
+    },
+    {
+      "medio": "Padel Addict",
+      "titulo": "Calendario Premier Padel 2027: fechas, torneos y nuevas sedes",
+      "url": "https://www.padeladdict.com/calendario-premier-padel-2027/"
+    },
+    {
+      "medio": "PádelReview",
+      "titulo": "Miami Premier Padel P1 confirms its 2027 dates: 22-28 March",
+      "url": "https://padelreview.es/en/premier-padel-en/miami-premier-padel-p1-2027-dates/"
+    },
+    {
+      "medio": "PadelSpain",
+      "titulo": "USA Padel y Miami Premier Padel P1 se unen para impulsar el pádel estadounidense",
+      "url": "https://www.padelspain.net/padel-profesional/836595/usa-padel-y-miami-premier-padel-p1-se-unen-para-impulsar-el-padel-estadounidense/"
+    },
+    {
+      "medio": "Actu Padel",
+      "titulo": "London Premier Padel P1: Calvo sets record, Coello-Tapia win",
+      "url": "https://actu-padel.com/en/london-p1-2026-results-review/"
+    },
+    {
+      "medio": "Red Bull",
+      "titulo": "Premier Padel London P1: Winners, scores and highlights",
+      "url": "https://www.redbull.com/au-en/premier-padel-london-p1-report"
+    }
+  ]
+}

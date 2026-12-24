@@ -51,6 +51,8 @@ export function SportNavLogo({slug,fallback}:{slug:string;fallback:string}) {
         loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>;
   // Clear rugby-ball silhouette designed for Latente; locally served, no external CDN.
   if(slug==="rugby")return <img class="sport-nav-logo sport-nav-logo--rugby" src="/sports/rugby-ball-latente.svg" alt="Pelota de rugby" width="28" height="24" loading="lazy" decoding="async"/>;
+  // Pala y pelota dibujadas para Latente: el logo de la FIP necesita su permiso escrito.
+  if(slug==="padel")return <img class="sport-nav-logo sport-nav-logo--padel" src="/sports/padel-latente.svg" alt="" title="Pádel" width="26" height="26" loading="lazy" decoding="async"/>;
   // The locally bundled, transparent WBC editorial badge never depends on a CDN.
   if(slug==="boxing")return failed
     ? <span class="sport-boxing-logo" aria-label="World Boxing Council">WBC</span>

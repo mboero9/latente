@@ -58,6 +58,7 @@ const SPORT_LINKS = [
   {slug:"nhl",title:"NHL",icon:"🏒"},
   {slug:"mlb",title:"MLB",icon:"⚾"},
   {slug:"tennis",title:"ATP · Tenis",icon:"🎾"},
+  {slug:"padel",title:"Pádel",icon:"🎾"},
   {slug:"motogp",title:"MotoGP",icon:"🏍️"},
   {slug:"rugby",title:"Rugby",icon:"🏉"},
   {slug:"ufc",title:"UFC · MMA",icon:"🥊"},

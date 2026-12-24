@@ -3,6 +3,7 @@
  */
 const phrases: Record<string, [string, string]> = {
   "Bádminton": ["Badminton", "Badminton"],
+  "Pádel": ["Padel", "Padel"],
   "Ranking mundial": ["World rankings", "Ranking mundial"],
   "Ranking mundial BWF": ["BWF world rankings", "Ranking mundial BWF"],
   "Calendario": ["Calendar", "Calendário"],

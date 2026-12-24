@@ -41,12 +41,12 @@ La zona de noticias de la portada y el acceso «Noticias» del menú siguen el s
 
 ## Cubrir todas las actividades
 
-El menú del sitio tiene fútbol, NBA, MLS, Fórmula 1, NFL, MLB, NHL, hockey césped, rugby, póker, MMA · UFC, boxeo, WNBA, básquet, tenis, MotoGP, golf, bádminton y cricket. Cada una tiene que tener notas en los tres idiomas, no solo fútbol.
+El menú del sitio tiene fútbol, NBA, MLS, Fórmula 1, NFL, MLB, NHL, hockey césped, rugby, póker, MMA · UFC, boxeo, WNBA, básquet, tenis, pádel, MotoGP, golf, bádminton y cricket. Cada una tiene que tener notas en los tres idiomas, no solo fútbol.
 
 1. Antes de elegir los temas del día, ver qué le falta a cada idioma:
 
    ```bash
-   for i in es en pt; do echo "== $i"; for d in futbol nba mls f1 nfl mlb nhl hockey rugby poker mma boxing wnba basketball tenis motogp golf badminton cricket; do echo "$(grep -l "\"deporte\": \"$d\"" frontend/content/notas/$i/*.json | xargs -r grep -h '"publicado"' | sort | tail -1 | cut -d'"' -f4) $d"; done | sort; done
+   for i in es en pt; do echo "== $i"; for d in futbol nba mls f1 nfl mlb nhl hockey rugby poker mma boxing wnba basketball tenis padel motogp golf badminton cricket; do echo "$(grep -l "\"deporte\": \"$d\"" frontend/content/notas/$i/*.json | xargs -r grep -h '"publicado"' | sort | tail -1 | cut -d'"' -f4) $d"; done | sort; done
    ```
 
 2. En cada idioma, por lo menos la mitad de las notas del día va a las actividades que salen primero en esa lista: las que no tienen ninguna y las que hace más que no se actualizan.
@@ -87,7 +87,7 @@ La foto real de la nota no va en Instagram: ahí no hay forma de enlazar la lice
 {
   "idioma": "es",
   "slug": "equipo-hecho-dato",            // minúsculas sin tildes, tres palabras o más; igual al nombre del archivo
-  "deporte": "futbol",                    // futbol, mls, rugby, nba, f1, tenis, nfl, nhl, mlb, wnba, basketball, hockey (césped), boxing, mma, poker, badminton, motogp, motor, golf, cricket, volleyball, handball, otros
+  "deporte": "futbol",                    // futbol, mls, rugby, nba, f1, tenis, padel, nfl, nhl, mlb, wnba, basketball, hockey (césped), boxing, mma, poker, badminton, motogp, motor, golf, cricket, volleyball, handball, otros
   "paises": ["AR"],                       // es: AR ES UY CL PY BO PE CO EC VE · en: US CA GB · pt: BR PT
   "competicion": "Liga Profesional",
   "titulo": "Entre 20 y 100 caracteres",
@@ -170,7 +170,7 @@ Cargar una foto a mano (Martín): editar el JSON de la nota y poner `foto`. Si e
 
 ```jsonc
 {
-  "escena": "futbol",                     // futbol, rugby, nfl, basquet, tenis, hielo, cesped (hockey), beisbol, ring, pista (autos), estudio (cualquier otro)
+  "escena": "futbol",                     // futbol, rugby, nfl, basquet, tenis, padel, hielo, cesped (hockey), beisbol, ring, pista (autos), estudio (cualquier otro)
   "kicker": "Copa Sudamericana",
   "color": "#0a4da2",
   "icono": "copa",                        // los de frontend/scripts/notas/iconos.mjs
@@ -188,6 +188,7 @@ Más un objeto principal, según la historia:
 - `auto`: Fórmula 1 genérico, con `escena: "pista"`. `{ "colores": ["#…", "#…", "#…"], "numero": "43" }`
 - `trofeo: true`, `raqueta: "#0f8a4b"`, `palo: "#0a5fa8"` (hockey) o `pelota: "grande"`.
 - `marcador`: `[{ "nombre": "NE", "puntos": 23, "color": "#0b2a5b" }, { … }]`, con nombres cortos.
+- En pádel (`escena: "padel"`), `raqueta` dibuja una pala con agujeros, sin cordaje.
 - En tenis, `superficie`: `dura`, `polvo` o `cesped`. En básquet, `pintura`: color de la zona pintada.
 
 Siempre hay que abrir la imagen generada antes de publicar: nada encimado ni cortado, tildes correctas y colores que correspondan al equipo.
