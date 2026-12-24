@@ -65,7 +65,7 @@ function startFlight(canvas: HTMLCanvasElement, front: HTMLCanvasElement, option
         plane = { x: here.x + Math.cos(course) * along + Math.sin(course) * up, y: here.y + Math.sin(course) * along - Math.cos(course) * up, angle: course - loopAngle * side };
       }
     } else {
-      const crossed = (from: number, to: number) => (from - w * .61) * (to - w * .61) <= 0;
+      const crossed = (from: number, to: number) => (from - w * .59) * (to - w * .59) <= 0;
       s += travel;
       const next = path.at(s);
       if (options.loop && side > 0 && crossed(here.x, next.x)) asked = true;
