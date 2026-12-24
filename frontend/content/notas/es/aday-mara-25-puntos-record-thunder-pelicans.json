@@ -47,6 +47,15 @@
     ],
     "alt": "Ilustración 3D: tres columnas con los puntos de Mara, McCain y Gilgeous-Alexander sobre una cancha de básquet"
   },
+  "foto": {
+    "unsplash": "photo-1765924705648-9a0731ac5202",
+    "enlace": "https://unsplash.com/photos/basketball-game-in-a-crowded-arena-at-night-stadium-9o4n4pI8kR8",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Tom Macret",
+    "alt": "Un partido de básquet en un estadio cubierto lleno de público",
+    "epigrafe": "Foto de archivo: un partido en el Barclays Center de Brooklyn, en Nueva York, publicada en diciembre de 2025."
+  },
   "cuerpo": [
     {
       "tipo": "p",

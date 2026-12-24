@@ -38,6 +38,15 @@
     ],
     "alt": "Ilustración 3D: camiseta a rayas celestes y blancas con el número 3 en una cancha de fútbol"
   },
+  "foto": {
+    "unsplash": "photo-1596209949480-ddb7d40878f3",
+    "enlace": "https://unsplash.com/photos/people-in-a-stadium-with-blue-and-white-curtains-lS-EK2vCbiI",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Cristian Tarzi",
+    "alt": "La hinchada de Racing en la tribuna, con telones celestes y blancos",
+    "epigrafe": "La hinchada de Racing en el Cilindro de Avellaneda, en una foto publicada en julio de 2020."
+  },
   "cuerpo": [
     {
       "tipo": "p",

@@ -49,6 +49,15 @@
     ],
     "alt": "Ilustración 3D: cuatro columnas con la cantidad de autos de cada clase en las 24 Horas de Daytona"
   },
+  "foto": {
+    "unsplash": "photo-1770029601736-22c1fcbeab54",
+    "enlace": "https://unsplash.com/photos/race-car-in-pit-stop-with-crew-members-during-nighttime-SUH9PbfKeOo",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Josh Bacon",
+    "alt": "Un auto de carrera en los boxes, de noche, rodeado por los mecánicos",
+    "epigrafe": "El Porsche 911 del equipo Manthey en los boxes de las 24 Horas de Daytona, en una foto publicada en febrero de 2026."
+  },
   "cuerpo": [
     {
       "tipo": "p",

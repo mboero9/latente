@@ -49,6 +49,14 @@
     ],
     "alt": "Ilustración 3D: dos camisetas azules con el número 8, una con franja amarilla y otra con detalles rojos, en una cancha de fútbol"
   },
+  "foto": {
+    "pexels": "https://www.pexels.com/photo/fans-of-club-atletico-boca-juniors-with-flags-and-banners-in-the-stands-of-the-stadium-18918176/",
+    "ancho": 2000,
+    "alto": 3000,
+    "autor": "Gonzalo Acuña",
+    "alt": "Hinchas de Boca con banderas en la tribuna",
+    "epigrafe": "Hinchas de Boca con sus banderas en la tribuna, en una foto publicada en octubre de 2023."
+  },
   "cuerpo": [
     {
       "tipo": "p",

@@ -49,6 +49,14 @@
     ],
     "alt": "Ilustración 3D: tres columnas con la cantidad de Pumas de Pampas, Tarucas y Dogos XV en una cancha de rugby"
   },
+  "foto": {
+    "pexels": "https://www.pexels.com/photo/rugby-team-playing-match-5532277/",
+    "ancho": 6000,
+    "alto": 4000,
+    "autor": "Clip It Comunicación",
+    "alt": "Jugadores de rugby disputan la pelota durante un partido",
+    "epigrafe": "Foto de archivo: un partido de rugby en Buenos Aires, en febrero de 2018."
+  },
   "cuerpo": [
     {
       "tipo": "p",

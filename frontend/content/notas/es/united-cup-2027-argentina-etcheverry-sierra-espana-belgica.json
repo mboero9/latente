@@ -29,6 +29,15 @@
     ],
     "alt": "Ilustración 3D: una raqueta celeste y una pelota en una cancha dura azul"
   },
+  "foto": {
+    "unsplash": "photo-1767437900523-ef9bfc60a541",
+    "enlace": "https://unsplash.com/photos/crowded-tennis-stadium-with-a-match-in-progress-Fg-p5nPnR0Q",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Fred Rivett",
+    "alt": "Un estadio de tenis lleno, con un partido en juego",
+    "epigrafe": "Foto de archivo: un partido de tenis en Melbourne, Australia, publicada en enero de 2026."
+  },
   "cuerpo": [
     {
       "tipo": "p",
