@@ -158,5 +158,8 @@ ${hojas > 1 ? `<nav class="hojas" aria-label="${esc(t.hoja)}">${i > 1 ? `<a clas
 
 const resumenFoto = (n) => { const f = fotoNota(n); return f ? { foto: { src: f.src, srcset: f.srcset, alt: f.alt, credito: f.credito, ...(f.retrato ? { retrato: true } : {}) } } : {}; };
 
+// Las 60 más nuevas y, además, las últimas seis de cada deporte: así ninguno se queda sin notas en su página.
+const vigentes = (notas) => { const van = {}; return notas.filter((n, i) => { van[n.deporte] = (van[n.deporte] || 0) + 1; return i < 60 || van[n.deporte] <= 6; }); };
+
 /** Lo que consume la zona de noticias de la aplicación. */
-export const resumen = (idioma, notas) => ({ idioma, notas: notas.filter((n) => n.idioma === idioma).slice(0, 60).map((n) => ({ titulo: n.titulo, bajada: n.bajada, deporte: n.deporte, nombre_deporte: nombreDeporte(n.deporte, idioma), paises: n.paises, url: urlNota(n), imagen: imagenNota(n), alt: n.portada.alt, ...resumenFoto(n), publicado: n.publicado, autor: AUTOR })) });
+export const resumen = (idioma, notas) => ({ idioma, notas: vigentes(notas.filter((n) => n.idioma === idioma)).map((n) => ({ titulo: n.titulo, bajada: n.bajada, deporte: n.deporte, nombre_deporte: nombreDeporte(n.deporte, idioma), paises: n.paises, url: urlNota(n), imagen: imagenNota(n), alt: n.portada.alt, ...resumenFoto(n), publicado: n.publicado, autor: AUTOR })) });

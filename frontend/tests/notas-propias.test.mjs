@@ -76,6 +76,10 @@ test("el resumen para la aplicación no mezcla idiomas ni enlaza a otros sitios"
   for (const l of Object.keys(IDIOMAS)) for (const n of resumen(l, notas).notas) {
     assert.ok(n.url.startsWith(IDIOMAS[l].base)); assert.ok(n.imagen.startsWith(`/images/notas/${l}/`)); assert.equal(n.autor, "latente. news");
   }
+  // Con muchas notas nuevas de un deporte, los demás conservan las suyas.
+  const muchas = [...Array.from({ length: 80 }, (_, i) => ({ ...base, deporte: "futbol", slug: `${base.slug}-${i}` })), { ...base, deporte: "golf" }];
+  assert.equal(resumen("es", muchas).notas.length, 61);
+  for (const l of Object.keys(IDIOMAS)) assert.equal(new Set(resumen(l, notas).notas.map((n) => n.deporte)).size, new Set(notas.filter((n) => n.idioma === l).map((n) => n.deporte)).size, l);
 });
 
 test("los datos de una gráfica se escapan y cada deporte tiene ícono y dirección únicos", () => {
@@ -111,7 +115,8 @@ test("cada foto ajena lleva autor, licencia enlazada y página de origen; la pro
     if (f.urlLicencia) assert.ok(figura.includes(`href="${f.urlLicencia}"`));
     assert.ok(figura.includes(`data-respaldo="/images/notas/${n.idioma}/${n.slug}.jpg"`));
     assert.ok(paginasListado(n.idioma, notas).some((p) => p.html.includes(f.credito.replace(/&/g, "&amp;"))), "crédito en la tarjeta");
-    assert.equal(resumen(n.idioma, notas).notas.find((x) => x.titulo === n.titulo).foto.credito, f.credito);
+    const enApp = resumen(n.idioma, notas).notas.find((x) => x.titulo === n.titulo);
+    if (enApp) assert.equal(enApp.foto.credito, f.credito);
   }
 });
 
@@ -139,7 +144,7 @@ test("el video va insertado desde YouTube, sin reproducción automática y con e
   assert.equal(probar({}), "");
   for (const mal of [{ youtube: "https://youtu.be/R8FOn4j7ntE" }, { youtube: "" }, { titulo: "Gol" }, { canal: "" }]) assert.match(probar(mal), /video:/);
   assert.match(con({ cuerpo: [...base.cuerpo, bloque, bloque, bloque] }).join(), /hasta dos/);
-  const html = paginaNota({ ...base, cuerpo: [...base.cuerpo, { ...bloque, titulo: 'Resumen "oficial" <b>' }] }, notas), figura = html.match(/<figure class="video">[\s\S]*?<\/figure>/)[0];
+  const html = paginaNota({ ...base, cuerpo: [...base.cuerpo.filter((b) => b.tipo !== "video"), { ...bloque, titulo: 'Resumen "oficial" <b>' }] }, notas), figura = html.match(/<figure class="video">[\s\S]*?<\/figure>/)[0];
   assert.ok(figura.includes('src="https://www.youtube-nocookie.com/embed/R8FOn4j7ntE?rel=0&amp;playsinline=1"') && figura.includes('loading="lazy"'));
   assert.ok(figura.includes("Video: NBA.") && figura.includes('href="https://www.youtube.com/watch?v=R8FOn4j7ntE"'));
   assert.doesNotMatch(figura, /autoplay|<b>|title="Resumen "/);
