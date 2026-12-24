@@ -20,7 +20,7 @@ export const IDIOMAS = {
       noticias: "Noticias", clima: "Clima",
       descripcion: "Notas propias de Latente sobre el deporte argentino, español y sudamericano: fútbol, Fórmula 1, rugby, básquet, tenis y más, con gráficos y fuentes.",
       todas: "Todas", filtrar: "Filtrar por deporte", por: "Por", fuentes: "Fuentes", fuentesTexto: "Escribimos esta nota con información publicada por estos medios:",
-      mas: "Más notas", volver: "Todas las notas", seguir: "Seguilo en Latente", portada: "Ilustración: Latente", foto: "Foto", dominio: "dominio público", permiso: "publicada con permiso", grafico: "Gráfico: Latente", datos: "Datos",
+      mas: "Más notas", volver: "Todas las notas", seguir: "Seguilo en Latente", portada: "Ilustración: Latente", foto: "Foto", dominio: "dominio público", grafico: "Gráfico: Latente", datos: "Datos",
       anteriores: "Notas anteriores", siguientes: "Notas más nuevas", hoja: "Página", vacio: "Todavía no hay notas de este deporte.", hora: "hora argentina",
       partidos: "Partidos", ligas: "Ligas", ver: "Dónde ver", historico: "Histórico", saltar: "Saltar al contenido", tema: "Cambiar entre modo claro y oscuro", idioma: "Idioma", copiar: "Copiar enlace", copiado: "Enlace copiado", whatsapp: "Compartir por WhatsApp",
       sobre: "Sobre Latente", metodologia: "Fuentes y metodología", privacidad: "Privacidad", pie: "Sitio deportivo independiente.", inicio: "Partidos y resultados",
@@ -34,7 +34,7 @@ export const IDIOMAS = {
       noticias: "News", clima: "Weather",
       descripcion: "Original Latente stories on US, Canadian and British sport: NFL, NBA, NHL, football, rugby and more, with charts and sources.",
       todas: "All", filtrar: "Filter by sport", por: "By", fuentes: "Sources", fuentesTexto: "This story was written from reporting published by:",
-      mas: "More stories", volver: "All stories", seguir: "Follow it on Latente", portada: "Illustration: Latente", foto: "Photo", dominio: "public domain", permiso: "used with permission", grafico: "Chart: Latente", datos: "Data",
+      mas: "More stories", volver: "All stories", seguir: "Follow it on Latente", portada: "Illustration: Latente", foto: "Photo", dominio: "public domain", grafico: "Chart: Latente", datos: "Data",
       anteriores: "Older stories", siguientes: "Newer stories", hoja: "Page", vacio: "No stories on this sport yet.", hora: "ET",
       partidos: "Matches", ligas: "Leagues", ver: "Where to watch", historico: "History", saltar: "Skip to content", tema: "Switch between light and dark mode", idioma: "Language", copiar: "Copy link", copiado: "Link copied", whatsapp: "Share on WhatsApp",
       sobre: "About Latente", metodologia: "Sources and methodology", privacidad: "Privacy", pie: "Independent sports website.", inicio: "Matches and results",
@@ -48,7 +48,7 @@ export const IDIOMAS = {
       noticias: "Notícias", clima: "Clima",
       descripcion: "Textos próprios do Latente sobre o esporte do Brasil e de Portugal: futebol, tênis, Fórmula 1, vôlei e mais, com gráficos e fontes.",
       todas: "Todas", filtrar: "Filtrar por esporte", por: "Por", fuentes: "Fontes", fuentesTexto: "Escrevemos este texto com informações publicadas por estes veículos:",
-      mas: "Mais notícias", volver: "Todas as notícias", seguir: "Acompanhe no Latente", portada: "Ilustração: Latente", foto: "Foto", dominio: "domínio público", permiso: "publicada com permissão", grafico: "Gráfico: Latente", datos: "Dados",
+      mas: "Mais notícias", volver: "Todas as notícias", seguir: "Acompanhe no Latente", portada: "Ilustração: Latente", foto: "Foto", dominio: "domínio público", grafico: "Gráfico: Latente", datos: "Dados",
       anteriores: "Notícias anteriores", siguientes: "Notícias mais novas", hoja: "Página", vacio: "Ainda não há notícias deste esporte.", hora: "horário de Brasília",
       partidos: "Jogos", ligas: "Ligas", ver: "Onde assistir", historico: "Histórico", saltar: "Ir para o conteúdo", tema: "Alternar entre modo claro e escuro", idioma: "Idioma", copiar: "Copiar link", copiado: "Link copiado", whatsapp: "Compartilhar no WhatsApp",
       sobre: "Sobre o Latente", metodologia: "Fontes e metodologia", privacidad: "Privacidade", pie: "Site esportivo independente.", inicio: "Jogos e resultados",
@@ -88,8 +88,10 @@ export function fotoNota(n) {
   const f = n.foto;
   if (!f) return null;
   const t = IDIOMAS[n.idioma].t;
-  const licencia = f.licencia === "Public domain" ? t.dominio : f.licencia === "permiso" ? t.permiso : f.licencia;
-  const comun = { retrato: f.alto > f.ancho, alt: f.alt, epigrafe: f.epigrafe, autor: f.autor, licencia, urlLicencia: urlLicencia(f.licencia), credito: `${t.foto}: ${f.autor} / ${licencia}` };
+  // Las propias van solo con su epígrafe; las cedidas, con el autor. La licencia se nombra cuando es libre, porque lo exige.
+  const propia = f.licencia === "permiso" && f.autor === AUTOR;
+  const licencia = f.licencia === "Public domain" ? t.dominio : f.licencia === "permiso" ? "" : f.licencia;
+  const comun = { retrato: f.alto > f.ancho, alt: f.alt, epigrafe: f.epigrafe, autor: f.autor, licencia, urlLicencia: urlLicencia(f.licencia), propia, credito: propia ? "" : `${t.foto}: ${[f.autor, licencia].filter(Boolean).join(" / ")}` };
   if (f.archivo) return { ...comun, src: `/images/notas/fotos/${f.archivo}`, srcset: "", ancho: f.ancho, alto: f.alto, pagina: f.enlace || "", sitio: "" };
   const nombre = f.commons.replace(/ /g, "_"), h = createHash("md5").update(nombre).digest("hex");
   const mini = (w) => `https://thumb.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h.slice(0, 2)}/${enUrl(nombre)}/${w}px-${enUrl(nombre)}`;

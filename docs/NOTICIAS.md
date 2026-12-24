@@ -163,7 +163,7 @@ Cómo buscarla, desde el navegador (la terminal de las sesiones no llega a Wikim
 
 Cargar una foto a mano (Martín): editar el JSON de la nota y poner `foto`. Si es de Commons, con los datos de arriba. Si es propia o con permiso, subir el `.jpg` a `frontend/public/images/notas/fotos/` y usar `"archivo": "nombre-de-la-foto.jpg"` en lugar de `commons`, con sus medidas exactas y una de estas dos opciones:
 
-- `"licencia": "permiso"` y `"permiso": "quién lo dio, por qué medio y cuándo"` (queda en el repo, no se publica);
+- `"licencia": "permiso"` y `"permiso": "quién lo dio, por qué medio y cuándo"` (queda en el repo, no se publica). Si la foto es de Martín, `autor` es `latente. news` y se ve solo el epígrafe, sin crédito; si la cedió otra persona, se ve además «Foto: nombre»;
 - una licencia libre y `"enlace"` a la página del original.
 
 ### Portada

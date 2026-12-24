@@ -48,7 +48,7 @@ function NotaImagen({ note, main }: { note: Nota; main: boolean }) {
   return <span class="latente-nota-imagen">
     {photo ? <img key="foto" class={photo.retrato ? "retrato" : undefined} src={photo.src} srcset={photo.srcset || undefined} sizes={main ? "(max-width:600px) 100vw, 440px" : "(max-width:600px) 50vw, 215px"} width="960" height="540" loading="lazy" decoding="async" alt={photo.alt} onError={() => setFailed(true)} />
       : <img key="ilustracion" src={note.imagen} width="1280" height="720" loading="lazy" decoding="async" alt={note.alt} />}
-    {photo && <small>{photo.credito}</small>}
+    {photo?.credito && <small>{photo.credito}</small>}
   </span>;
 }
 

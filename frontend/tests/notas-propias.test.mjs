@@ -100,12 +100,13 @@ test("la aplicación usa el idioma del sitio y conserva la zona anterior solo co
   assert.ok(existsSync(IMAGENES));
 });
 
-test("cada foto lleva autor, licencia enlazada, página de origen y la ilustración propia como respaldo", () => {
+test("cada foto ajena lleva autor, licencia enlazada y página de origen; la propia, solo el epígrafe; todas, la ilustración de respaldo", () => {
   const conFoto = notas.filter((n) => n.foto);
   assert.ok(conFoto.length > 0);
   for (const n of conFoto) {
     const f = fotoNota(n), html = paginaNota(n, notas), figura = html.match(/<figure class="portada">[\s\S]*?<\/figure>/)[0];
-    assert.ok(figura.includes(n.foto.autor.replace(/&/g, "&amp;")) && figura.includes(f.licencia), n.slug);
+    if (f.propia) assert.ok(f.credito === "" && figura.includes(`${n.foto.epigrafe}</span>`) && !/Foto:|permiso/.test(figura), n.slug);
+    else assert.ok(figura.includes(n.foto.autor.replace(/&/g, "&amp;")) && figura.includes(f.licencia), n.slug);
     if (f.pagina) assert.ok(figura.includes(`href="${f.pagina}"`));
     if (f.urlLicencia) assert.ok(figura.includes(`href="${f.urlLicencia}"`));
     assert.ok(figura.includes(`data-respaldo="/images/notas/${n.idioma}/${n.slug}.jpg"`));
@@ -128,6 +129,8 @@ test("se rechaza una foto sin autor, sin licencia libre o que no viene de Common
   assert.equal(probar({ ...propia, enlace: "https://commons.wikimedia.org/wiki/File:X.jpg" }), "");
   assert.match(probar({ ...propia, licencia: "permiso" }), /permiso/);
   assert.equal(probar({ ...propia, licencia: "permiso", permiso: "Prensa del club, por correo, 23/12/2026" }), "");
+  assert.equal(fotoNota({ ...base, foto: { ...foto, ...propia, licencia: "permiso" } }).credito, "Foto: Ana Pérez");
+  assert.equal(fotoNota({ ...base, foto: { ...foto, ...propia, licencia: "permiso", autor: "latente. news" } }).credito, "");
   assert.equal(fotoNota({ ...base, foto: { ...foto, commons: "La Bombonera 2.jpg" } }).src, "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/La_Bombonera_2.jpg/960px-La_Bombonera_2.jpg");
 });
 
