@@ -1,0 +1,139 @@
+{
+  "idioma": "es",
+  "slug": "gladiadores-mundial-handball-2027-rivales-horarios-lista",
+  "deporte": "handball",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Mundial de handball",
+  "titulo": "Los Gladiadores se van al Mundial de handball: rivales, horarios y los 23 convocados",
+  "bajada": "Argentina debuta con Brasil el 14 de enero en Stuttgart. La preparación empieza el domingo, en España.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T17:37:00-03:00",
+  "portada": {
+    "escena": "estudio",
+    "kicker": "Mundial de handball 2027",
+    "color": "#2f7fbd",
+    "icono": "voley",
+    "titular": [
+      "Los Gladiadores,",
+      "a Alemania"
+    ],
+    "dato": "Debut con Brasil, el 14 de enero",
+    "camisetas": [
+      {
+        "patron": "rayas",
+        "colores": [
+          "#ffffff",
+          "#74acdf",
+          "#0b1a2b"
+        ],
+        "vivo": "#0b1a2b",
+        "numero": "10"
+      }
+    ],
+    "alt": "Ilustración 3D: camiseta a rayas celestes y blancas con el número 10 en un estudio iluminado"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La Selección argentina de handball ya tiene todo listo para el Mundial de Alemania, que se juega del 13 al 31 de enero. Los Gladiadores están en el grupo D, con sede en Stuttgart, y arrancan con un **clásico contra Brasil**."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los partidos de Argentina",
+      "bajada": "Hora de Argentina",
+      "columnas": [
+        "Rival",
+        "Día",
+        "Hora"
+      ],
+      "filas": [
+        [
+          "Brasil",
+          "Jueves 14 de enero",
+          "14:00"
+        ],
+        [
+          "Kuwait",
+          "Sábado 16 de enero",
+          "16:30"
+        ],
+        [
+          "Francia",
+          "Lunes 18 de enero",
+          "16:30"
+        ]
+      ],
+      "datos": "Confederación Argentina de Handball y Los Andes"
+    },
+    {
+      "tipo": "p",
+      "texto": "Pasan los tres primeros de cada zona. En la etapa siguiente esperan los mejores del grupo C, que tiene a Croacia, España, Chile y Turquía."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Dos semanas de preparación"
+    },
+    {
+      "tipo": "p",
+      "texto": "El plantel se concentra en Ciudad Real, España, desde este domingo 27 hasta el 4 de enero. De ahí viaja a Egipto para jugar un torneo amistoso y el 11 llega a Stuttgart."
+    },
+    {
+      "tipo": "p",
+      "texto": "El entrenador Rodolfo Jung citó a 23 jugadores y al final de la concentración va a dejar 18. Los arqueros son Juan Bar, Santiago Giovagnola y Juan Ignacio Villarreal."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "El camino al debut",
+      "hitos": [
+        {
+          "fecha": "27 de diciembre al 4 de enero",
+          "titulo": "Concentración en Ciudad Real"
+        },
+        {
+          "fecha": "5 de enero",
+          "titulo": "Viaje a Egipto para un torneo amistoso"
+        },
+        {
+          "fecha": "11 de enero",
+          "titulo": "Llegada a Stuttgart"
+        },
+        {
+          "fecha": "14 de enero",
+          "titulo": "Argentina-Brasil",
+          "destacado": true
+        }
+      ],
+      "datos": "Confederación Argentina de Handball y Radio Rafaela"
+    },
+    {
+      "tipo": "p",
+      "texto": "Argentina llega como campeona de la región: en enero de 2026 le ganó la final a Brasil 26 a 25. En el Mundial anterior terminó en el puesto 20, y su mejor actuación es el 11 de Egipto 2021. Los partidos van por TyC Sports y DirecTV Sports."
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Confederación Argentina de Handball",
+      "titulo": "Los Gladiadores, con gira previa confirmada para el Mundial",
+      "url": "https://handballargentina.org/cah/2026/12/los-gladiadores-con-gira-previa-confirmada-para-el-mundial/"
+    },
+    {
+      "medio": "Los Andes",
+      "titulo": "Los Gladiadores confirmaron su preparación para el Mundial de handball 2027",
+      "url": "https://www.losandes.com.ar/deportes/los-gladiadores-confirmaron-su-preparacion-el-mundial-handball-2027-una-gira-espana-y-egipto-n6017666"
+    },
+    {
+      "medio": "Radio Rafaela",
+      "titulo": "Los Gladiadores tienen todo listo para comenzar su preparación mundialista",
+      "url": "https://radiorafaela.com.ar/deportes/operacion-alemania-2027-los-gladiadores-tienen-todo-listo-para-comenzar-su-preparacion-mundialista"
+    },
+    {
+      "medio": "Primera Edición",
+      "titulo": "Argentina ya conoce su grupo en el Mundial de Handball de 2027",
+      "url": "https://www.primeraedicion.com.ar/nota/101113313/argentina-ya-conoce-su-grupo-en-el-mundial-de-handball-de-2027-y-tendra-un-clasico-debut/"
+    }
+  ]
+}

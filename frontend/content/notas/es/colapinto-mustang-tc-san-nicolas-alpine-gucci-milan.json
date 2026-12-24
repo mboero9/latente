@@ -1,0 +1,134 @@
+{
+  "idioma": "es",
+  "slug": "colapinto-mustang-tc-san-nicolas-alpine-gucci-milan",
+  "deporte": "f1",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Fórmula 1",
+  "titulo": "Colapinto se dio el gusto con un TC y ya tiene fecha para conocer su nuevo Alpine",
+  "bajada": "Giró con un Ford Mustang en San Nicolás hasta que se rompió un palier. El auto de 2027, con los colores de Gucci, se muestra el 17 de febrero en Milán.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T17:48:00-03:00",
+  "foto": {
+    "commons": "Gasly Italian Grand Prix 2026.jpg",
+    "ancho": 5568,
+    "alto": 3712,
+    "autor": "Gzzz",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Un Alpine azul y rosa en la parrilla de largada del circuito de Monza",
+    "epigrafe": "Un Alpine con los colores de 2026, en la parrilla del Gran Premio de Italia, el 6 de septiembre."
+  },
+  "portada": {
+    "escena": "pista",
+    "kicker": "Fórmula 1 · TC",
+    "color": "#1b2a3a",
+    "icono": "f1",
+    "titular": [
+      "Colapinto,",
+      "del TC a Milán"
+    ],
+    "dato": "Alpine presenta el A527 el 17 de febrero",
+    "auto": {
+      "colores": [
+        "#15181c",
+        "#c9a24b",
+        "#ffffff"
+      ],
+      "numero": "43"
+    },
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: un auto de Fórmula 1 genérico negro y dorado con el número 43 en la pista"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Franco Colapinto se dio un gusto de vacaciones. Esta semana manejó por primera vez un auto de **Turismo Carretera**, un Ford Mustang, en el autódromo de San Nicolás."
+    },
+    {
+      "tipo": "p",
+      "texto": "El auto es el que va a usar Gabriel Gandulia, que debuta en la categoría en 2027 con el Moriatis Competición. Para la ocasión llevaba pintado el 43. Colapinto dio unas 20 vueltas, hasta que se rompió un palier y se terminó la jornada."
+    },
+    {
+      "tipo": "p",
+      "texto": "No hubo tiempos para comparar: el motor era de pruebas, con menos potencia, y las gomas ya estaban usadas."
+    },
+    {
+      "tipo": "video",
+      "youtube": "jx0EY7R7_xo",
+      "titulo": "El primer día de Colapinto con el Alpine de 2026.",
+      "canal": "Alpine"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Lo que viene: Milán y Bahréin"
+    },
+    {
+      "tipo": "p",
+      "texto": "Alpine confirmó que el **A527** se presenta el 17 de febrero en Milán. El equipo pasa a llamarse Gucci Racing Alpine, porque la marca italiana reemplaza a BWT como patrocinador principal. Se termina la etapa del azul y el rosa."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "La agenda de Colapinto",
+      "hitos": [
+        {
+          "fecha": "17 de febrero",
+          "titulo": "Presentación del Alpine A527",
+          "texto": "En Milán",
+          "destacado": true
+        },
+        {
+          "fecha": "18 de febrero",
+          "titulo": "F1 The Show",
+          "texto": "Los 11 equipos y los 22 pilotos, en el Unipol Dome de Milán"
+        },
+        {
+          "fecha": "14 de marzo",
+          "titulo": "Gran Premio de Bahréin",
+          "texto": "Primera carrera, a las 12:00 de Argentina"
+        }
+      ],
+      "datos": "F1 in Generale, La Brújula 24 y calendario de la Fórmula 1"
+    },
+    {
+      "tipo": "p",
+      "texto": "Un día después habrá una presentación conjunta de los 11 equipos, también en Milán. Colapinto sigue con Pierre Gasly de compañero, en un equipo que fue sexto en el campeonato de constructores de 2026."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Fórmula 1 en Latente",
+      "url": "/#/sport/f1"
+    },
+    {
+      "texto": "Colapinto y la Fórmula 1",
+      "url": "/analisis/formula1-colapinto.html"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Infobae",
+      "titulo": "La historia detrás de la primera prueba de Franco Colapinto en un auto de Turismo Carretera",
+      "url": "https://www.infobae.com/deportes/2026/12/24/la-historia-detras-de-la-primera-prueba-de-franco-colapinto-en-un-auto-de-turismo-carretera/"
+    },
+    {
+      "medio": "Carburando",
+      "titulo": "Los detalles de su experiencia con un Ford Mustang en San Nicolás",
+      "url": "https://www.carburando.com/turismo-carretera/que-se-supo-de-la-experiencia-de-franco-colapinto-arriba-de-un-tc-id202429"
+    },
+    {
+      "medio": "F1 in Generale",
+      "titulo": "Alpine presentará su monoplaza A527 en Milán el 17 de febrero de 2027 con nueva imagen Gucci Racing",
+      "url": "https://f1ingenerale.com/es/noticias-f1/alpine-gucci-2027-lanzamiento-milan/"
+    },
+    {
+      "medio": "La Brújula 24",
+      "titulo": "Oficial: Alpine confirmó cuándo presentará el nuevo auto de Colapinto",
+      "url": "https://www.labrujula24.com/notas/2026/12/23/es-oficial-alpine-confirmo-cuando-presentara-el-nuevo-auto-de-franco-colapinto-n536804/"
+    }
+  ]
+}

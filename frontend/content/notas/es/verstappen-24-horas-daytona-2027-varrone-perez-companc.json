@@ -1,0 +1,172 @@
+{
+  "idioma": "es",
+  "slug": "verstappen-24-horas-daytona-2027-varrone-perez-companc",
+  "deporte": "motor",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "24 Horas de Daytona",
+  "titulo": "Verstappen corre en Daytona y va a tener a dos argentinos en la pista",
+  "bajada": "El tetracampeón de la Fórmula 1 debuta el 30 y 31 de enero. Nicolás Varrone corre en su misma clase y Matías Pérez Companc, en GTD.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T17:42:00-03:00",
+  "portada": {
+    "escena": "estudio",
+    "kicker": "24 Horas de Daytona",
+    "color": "#0e7c86",
+    "icono": "motor",
+    "titular": [
+      "Verstappen,",
+      "en Daytona"
+    ],
+    "dato": "30 y 31 de enero: autos anotados por clase",
+    "columnas": [
+      {
+        "valor": 23,
+        "rotulo": "23",
+        "nombre": "GTD",
+        "color": "#0879b8"
+      },
+      {
+        "valor": 15,
+        "rotulo": "15",
+        "nombre": "GTD Pro",
+        "color": "#ff8a1f"
+      },
+      {
+        "valor": 14,
+        "rotulo": "14",
+        "nombre": "LMP2",
+        "color": "#6b7f90"
+      },
+      {
+        "valor": 9,
+        "rotulo": "9",
+        "nombre": "GTP",
+        "color": "#c8323c"
+      }
+    ],
+    "alt": "Ilustración 3D: cuatro columnas con la cantidad de autos de cada clase en las 24 Horas de Daytona"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Max Verstappen va a correr las 24 Horas de Daytona. El cuatro veces campeón de la Fórmula 1 debuta en la carrera el **30 y 31 de enero** con un Mercedes de su propio equipo, que comparte con el español Daniel Juncadella y el francés Jules Gounon."
+    },
+    {
+      "tipo": "p",
+      "texto": "El anuncio movió la aguja enseguida: el circuito vendió 25.000 entradas en 48 horas y por primera vez abrió la venta de lugares solo para tribuna."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los argentinos en la lista",
+      "columnas": [
+        "Piloto",
+        "Auto",
+        "Clase",
+        "Compañeros"
+      ],
+      "filas": [
+        [
+          "Nicolás Varrone",
+          "Corvette n.º 4",
+          "GTD Pro",
+          "Tommy Milner y Nicky Catsburg"
+        ],
+        [
+          "Matías Pérez Companc",
+          "Ferrari n.º 50",
+          "GTD",
+          "Nicklas Nielsen, Lilou Wadoux y Arthur Leclerc"
+        ]
+      ],
+      "datos": "Racing News 365 y FanAmp"
+    },
+    {
+      "tipo": "video",
+      "youtube": "TrnpIMLa0z8",
+      "titulo": "El resumen de las 24 Horas de Daytona de 2026.",
+      "canal": "IMSA Official"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Con quién se cruza"
+    },
+    {
+      "tipo": "p",
+      "texto": "Varrone y Verstappen están en la misma clase, la GTD Pro, así que van a pelear por el mismo trofeo. Pérez Companc comparte la Ferrari del equipo AF Corse con Arthur Leclerc, el hermano menor de Charles."
+    },
+    {
+      "tipo": "p",
+      "texto": "España también tiene varios representantes. Además de Juncadella están Antonio García, con otro Corvette, Álex Riberas, con el Aston Martin de la clase principal, y Albert Costa."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Los 61 autos, por clase",
+      "filas": [
+        {
+          "nombre": "GTD",
+          "valor": 23,
+          "rotulo": "23"
+        },
+        {
+          "nombre": "GTD Pro (Verstappen y Varrone)",
+          "valor": 15,
+          "rotulo": "15",
+          "destacado": true
+        },
+        {
+          "nombre": "LMP2",
+          "valor": 14,
+          "rotulo": "14"
+        },
+        {
+          "nombre": "GTP",
+          "valor": 9,
+          "rotulo": "9"
+        }
+      ],
+      "datos": "Grande Prêmio, Racing News 365 y FanAmp"
+    },
+    {
+      "tipo": "p",
+      "texto": "La lista es preliminar y puede tener cambios. Antes, del 22 al 24 de enero, están las pruebas oficiales, según Grande Prêmio."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Automovilismo en Latente",
+      "url": "/#/sport/f1"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Grande Prêmio",
+      "titulo": "24 Horas de Daytona 2027: cuándo se corren, qué pilotos participan y en qué auto debuta Verstappen",
+      "url": "https://grandepremio.com/es/resistencia/24-horas-de-daytona-2027-cuando-se-corren-que-pilotos-participan-y-en-que-auto-debuta-verstappen/"
+    },
+    {
+      "medio": "Racing News 365",
+      "titulo": "2027 24 Hours of Daytona entry list including Max Verstappen",
+      "url": "https://racingnews365.com/max-verstappen-faces-former-f1-driver-as-24-hours-of-daytona-as-entry-list-revealed"
+    },
+    {
+      "medio": "FanAmp",
+      "titulo": "2027 Rolex 24 Entry List Revealed: Max Verstappen Caps 61 Entries for Daytona",
+      "url": "https://www.fanamp.com/articles/imsa-rolex-24-2027-entry-list-revealed"
+    },
+    {
+      "medio": "Racer",
+      "titulo": "IMSA's Doonan sees all elements in place for a Rolex 24 for the ages",
+      "url": "https://racer.com/2026/12/23/imsa-s-doonan-sees-all-elements-in-place-for-a-rolex-24-for-the-ages"
+    },
+    {
+      "medio": "Heavy",
+      "titulo": "Rolex 24 at Daytona Ticket Sales Skyrocket Ahead of 2027 Race",
+      "url": "https://heavy.com/sports/nascar/rolex-24-daytona-ticket-sales-2027/"
+    }
+  ]
+}

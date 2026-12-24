@@ -1,0 +1,141 @@
+{
+  "idioma": "es",
+  "slug": "enzo-diaz-racing-acuerdo-dos-temporadas-lateral",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Racing Club",
+  "titulo": "Enzo Díaz, cerca de Racing: acuerdo de palabra por dos temporadas",
+  "bajada": "El lateral de 31 años, campeón con River, sería el primer refuerzo de Barros Schelotto. Le falta resolver su salida de San Pablo.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T17:47:00-03:00",
+  "foto": {
+    "archivo": "barros-schelotto-milito-presentacion-racing.jpg",
+    "ancho": 1200,
+    "alto": 680,
+    "autor": "latente. news",
+    "licencia": "permiso",
+    "permiso": "Foto propia: lo confirmó el dueño de Latente por chat el 23/12/2026",
+    "alt": "Guillermo Barros Schelotto y Diego Milito sostienen la camiseta de Racing en la sala de prensa del Cilindro",
+    "epigrafe": "Barros Schelotto con Milito, el día que asumió como técnico de Racing."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Racing Club",
+    "color": "#2f8fd0",
+    "icono": "futbol",
+    "titular": [
+      "Enzo Díaz,",
+      "cerca de Racing"
+    ],
+    "dato": "Lateral izquierdo, 31 años, dos temporadas",
+    "camisetas": [
+      {
+        "patron": "rayas",
+        "colores": [
+          "#ffffff",
+          "#6cb4e4",
+          "#0b1f3a"
+        ],
+        "vivo": "#0b1f3a",
+        "numero": "3"
+      }
+    ],
+    "hinchada": [
+      "#6cb4e4",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: camiseta a rayas celestes y blancas con el número 3 en una cancha de fútbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Racing tiene acordado de palabra a su primer refuerzo para 2027. Enzo Díaz, lateral izquierdo de 31 años, llegaría libre desde San Pablo para firmar por **dos temporadas**."
+    },
+    {
+      "tipo": "p",
+      "texto": "El condicional tiene un motivo. Ninguno de los dos clubes anunció la operación y el jugador todavía tiene que desvincularse: su contrato en Brasil llega hasta diciembre de 2028."
+    },
+    {
+      "tipo": "p",
+      "texto": "Díaz no juega un partido oficial desde el 31 de mayo, y no por una lesión. En julio quedó apartado del plantel, en medio de un reclamo por sueldos y derechos de imagen."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "El camino de Enzo Díaz",
+      "hitos": [
+        {
+          "fecha": "2023",
+          "titulo": "De Talleres a River",
+          "texto": "Gana la Liga Profesional y el Trofeo de Campeones"
+        },
+        {
+          "fecha": "2024",
+          "titulo": "Supercopa Argentina",
+          "texto": "Se va de River con 78 partidos y tres títulos"
+        },
+        {
+          "fecha": "2025",
+          "titulo": "San Pablo",
+          "texto": "Llega cedido y el club compra su pase"
+        },
+        {
+          "fecha": "31 de mayo de 2026",
+          "titulo": "Su último partido"
+        },
+        {
+          "fecha": "2027",
+          "titulo": "Racing, si se destraba la salida",
+          "destacado": true
+        }
+      ],
+      "datos": "Uno Santa Fe, La Página Millonaria y El Argentino"
+    },
+    {
+      "tipo": "h2",
+      "texto": "El lugar que viene a cubrir"
+    },
+    {
+      "tipo": "p",
+      "texto": "La banda izquierda quedó libre por la salida de Gabriel Rojas, y Racing se adelantó a otros clubes interesados, como Estudiantes, Newell's y Vélez."
+    },
+    {
+      "tipo": "p",
+      "texto": "Guillermo Barros Schelotto firmó hasta diciembre de 2028 y dijo que primero iba a mirar el plantel que tiene. El calendario le da aire: Racing no juega copas internacionales en 2027 y se concentra en el torneo local y la Copa Argentina."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Racing Club",
+      "url": "/#/team/436"
+    },
+    {
+      "texto": "Liga Profesional",
+      "url": "/#/league/128"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Uno Santa Fe",
+      "titulo": "Racing acordó la llegada de Enzo Díaz por dos temporadas",
+      "url": "https://www.unosantafe.com.ar/ovacion/racing-acordo-la-llegada-enzo-diaz-dos-temporadas-n10299393.html"
+    },
+    {
+      "medio": "El Argentino",
+      "titulo": "Racing tiene acordado de palabra a Enzo Díaz como primer refuerzo",
+      "url": "https://elargentino.com.ar/deportes/24/12/2026/racing-tiene-acordado-de-palabra-a-enzo-diaz-como-primer-refuerzo/"
+    },
+    {
+      "medio": "La Página Millonaria",
+      "titulo": "Ex River: Enzo Díaz acordó su llegada a Racing",
+      "url": "https://lapaginamillonaria.com/river-plate/ex-river-tras-una-larga-inactividad-en-san-pablo-enzo-diaz-jugara-en-racing"
+    },
+    {
+      "medio": "442",
+      "titulo": "Los tres desafíos que marcarán el camino de Guillermo Barros Schelotto en Racing",
+      "url": "https://442.perfil.com/noticias/futbol/racing-presento-a-guillermo-barros-schelotto-los-tres-desafios-que-marcaran-el-camino-del-mellizo.phtml"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "idioma": "es",
+  "slug": "campazzo-costilla-fracturada-real-madrid-clasico-barcelona",
+  "deporte": "basketball",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "Real Madrid",
+  "titulo": "Campazzo se fracturó una costilla y se pierde el clásico del domingo contra el Barcelona",
+  "bajada": "El Real Madrid informó la lesión dos días después de su expulsión en Bolonia. El club no puso plazo para la vuelta.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T17:45:00-03:00",
+  "portada": {
+    "escena": "basquet",
+    "kicker": "Real Madrid",
+    "color": "#5b4b8a",
+    "icono": "basquet",
+    "titular": [
+      "Campazzo,",
+      "fuera del clásico"
+    ],
+    "dato": "Fractura en una costilla del lado izquierdo",
+    "camisetas": [
+      {
+        "patron": "liso",
+        "colores": [
+          "#ffffff",
+          "#5b4b8a",
+          "#5b4b8a"
+        ],
+        "vivo": "#5b4b8a",
+        "numero": "7",
+        "tipo": "basquet"
+      }
+    ],
+    "hinchada": [
+      "#ffffff",
+      "#5b4b8a"
+    ],
+    "alt": "Ilustración 3D: camiseta de básquet blanca con detalles violetas y el número 7 en una cancha"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Facundo Campazzo termina mal el año. El Real Madrid informó este jueves 24 de diciembre que el base cordobés tiene una **fractura en la décima costilla izquierda**. Se pierde el clásico del domingo contra el Barcelona."
+    },
+    {
+      "tipo": "p",
+      "texto": "El parte médico no dice cuánto va a estar afuera. Las estimaciones de la prensa española van de tres a seis semanas."
+    },
+    {
+      "tipo": "p",
+      "texto": "Tampoco aclara cuándo se lesionó. Su último partido fue el martes, en Bolonia, y duró poco: lo expulsaron en el minuto 18, al sumar una falta técnica a una flagrante anterior. Había jugado casi nueve minutos, sin puntos."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "marcador",
+      "titulo": "Bolonia, 22 de diciembre",
+      "parciales": [
+        "1C",
+        "2C",
+        "3C",
+        "4C"
+      ],
+      "total": "Final",
+      "equipos": [
+        {
+          "nombre": "Virtus Bolonia",
+          "color": "#1c2126",
+          "parciales": [
+            29,
+            26,
+            35,
+            23
+          ],
+          "puntos": 113,
+          "gano": true
+        },
+        {
+          "nombre": "Real Madrid",
+          "color": "#5b4b8a",
+          "parciales": [
+            29,
+            26,
+            28,
+            22
+          ],
+          "puntos": 105
+        }
+      ],
+      "datos": "Solobasket y Campo Atrás"
+    },
+    {
+      "tipo": "video",
+      "youtube": "DtGTasf2ZBE",
+      "titulo": "El resumen de Virtus Bolonia-Real Madrid, por la fecha 19 de la Euroliga.",
+      "canal": "EuroLeague Basketball"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un clásico con el invicto en juego"
+    },
+    {
+      "tipo": "p",
+      "texto": "El partido es el domingo 27 en el Palau Blaugrana, a las 21:00 de España y las 17:00 de Argentina. El Real Madrid llega con 13 triunfos en 13 fechas de la liga española; el Barcelona, con ocho victorias y cinco derrotas."
+    },
+    {
+      "tipo": "p",
+      "texto": "Campazzo es la quinta baja del equipo. También faltan Gabriel Deck, Usman Garuba, Olivier Sarr y Timothé Luwawu-Cabarrot. Dos días después espera Dubái, en Madrid, por la Euroliga, donde el equipo marcha con 10 ganados y 9 perdidos."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Básquet en Latente",
+      "url": "/#/sport/basketball"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Real Madrid",
+      "titulo": "Parte médico de Campazzo",
+      "url": "https://www.realmadrid.com/es-ES/noticias/baloncesto/primer-equipo/partes-medicos/parte-medico-de-campazzo-24-12-2026"
+    },
+    {
+      "medio": "Solobasket",
+      "titulo": "Campazzo se rompe una costilla dos días después de su expulsión en Bolonia",
+      "url": "https://www.solobasket.com/liga-endesa/campazzo-fractura-costilla-clasico-real-madrid-bajas"
+    },
+    {
+      "medio": "OKDiario",
+      "titulo": "Campazzo se pierde el Clásico: tiene una costilla fracturada",
+      "url": "https://okdiario.com/diariomadridista/baloncesto/campazzo-pierde-clasico-tiene-costilla-fracturada-podria-estar-mas-mes-baja-21466629"
+    },
+    {
+      "medio": "Campo Atrás",
+      "titulo": "El Real Madrid claudica ante la Virtus Bologna (113-105)",
+      "url": "https://campoatras.com/el-real-madrid-claudica-ante-la-virtus-bologna-113-105/"
+    }
+  ]
+}

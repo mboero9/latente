@@ -1,0 +1,134 @@
+{
+  "idioma": "es",
+  "slug": "endrick-real-madrid-rechaza-80-millones-milan",
+  "deporte": "futbol",
+  "paises": [
+    "ES"
+  ],
+  "competicion": "LaLiga",
+  "titulo": "El Real Madrid no vende a Endrick en enero, ni por los 80 millones del Milan",
+  "bajada": "El delantero brasileño quiere salir para sumar minutos. Mourinho cuenta con él para la segunda mitad de la temporada.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T17:39:00-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Mercado de invierno",
+    "color": "#5b4b8a",
+    "icono": "futbol",
+    "titular": [
+      "Endrick",
+      "no se vende"
+    ],
+    "dato": "El Madrid rechazó 80 millones de euros",
+    "camisetas": [
+      {
+        "patron": "liso",
+        "colores": [
+          "#ffffff",
+          "#5b4b8a",
+          "#5b4b8a"
+        ],
+        "vivo": "#5b4b8a",
+        "numero": ""
+      }
+    ],
+    "hinchada": [
+      "#ffffff",
+      "#5b4b8a"
+    ],
+    "alt": "Ilustración 3D: camiseta blanca con detalles violetas y sin número en una cancha de fútbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El Real Madrid cerró la puerta. El Milan puso sobre la mesa unos **80 millones de euros** por Endrick y la respuesta fue que no: el delantero brasileño, de 20 años, no sale en el mercado de invierno."
+    },
+    {
+      "tipo": "p",
+      "texto": "El club no lo hace por dinero. José Mourinho cuenta con él para la segunda parte de la temporada, y según El Debate el plan para enero es no mover el plantel: ni fichajes ni ventas."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "El caso Endrick",
+      "items": [
+        {
+          "valor": "80 M€",
+          "texto": "la oferta del Milan"
+        },
+        {
+          "valor": "20",
+          "texto": "años"
+        },
+        {
+          "valor": "1 y 1",
+          "texto": "gol y asistencia en la temporada"
+        },
+        {
+          "valor": "2 de febrero",
+          "texto": "cierre del mercado español, según El Folio"
+        }
+      ],
+      "datos": "El Debate, FútbolFantasy y Fútbol Centroamérica"
+    },
+    {
+      "tipo": "video",
+      "youtube": "MLIuNWo_1-c",
+      "titulo": "Un gol de Endrick contra la Fiorentina, en un amistoso de 2026.",
+      "canal": "Fox Deportes"
+    },
+    {
+      "tipo": "h2",
+      "texto": "El jugador piensa distinto"
+    },
+    {
+      "tipo": "p",
+      "texto": "Endrick quiere irse para jugar más. En lo que va del curso lleva un solo gol y una asistencia, con pocos minutos, después de un buen paso por el Lyon: 8 goles y 8 asistencias a préstamo, según FútbolFantasy."
+    },
+    {
+      "tipo": "p",
+      "texto": "El Milan no es el único que miró hacia Madrid. Según FútbolFantasy, el club también frenó intentos por Éder Militão y Álvaro Carreras. Tampoco tiene llegadas en agenda."
+    },
+    {
+      "tipo": "p",
+      "texto": "El equipo de Mourinho pasa las fiestas a ocho puntos del Barcelona, que lidera la Liga. Con esa distancia para descontar, el mensaje es que no sobra nadie."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Real Madrid",
+      "url": "/#/team/541"
+    },
+    {
+      "texto": "LaLiga",
+      "url": "/#/league/140"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "El Debate",
+      "titulo": "Portazo del Real Madrid al mercado de invierno: por qué Mourinho frena fichajes y bloquea salidas",
+      "url": "https://www.eldebate.com/deportes/futbol/20261223/portazo-real-madrid-mercado-invierno-mourinho-frena-fichajes-bloquea-salidas_494517.html"
+    },
+    {
+      "medio": "FútbolFantasy",
+      "titulo": "El Madrid descarta vender a Endrick al Milan incluso por 80 millones",
+      "url": "https://www.futbolfantasy.com/laliga/noticias/157956-el-madrid-descarta-vender-a-endrick-al-milan-incluso-por-80-millones"
+    },
+    {
+      "medio": "FútbolFantasy",
+      "titulo": "Mercado de fichajes y rumores del Real Madrid: invierno 2026/27",
+      "url": "https://www.futbolfantasy.com/laliga/equipos/real-madrid/mercado-fichajes/invierno-2027"
+    },
+    {
+      "medio": "Fútbol Centroamérica",
+      "titulo": "Real Madrid cierra la puerta al acercamiento del Milan por Endrick",
+      "url": "https://futbolcentroamerica.com/noticias/real-madrid-cierra-la-puerta-al-acercamiento-del-milan-por-endrick-de-unos-80-millones-de-euros-aEIcl9B5KMnB"
+    },
+    {
+      "medio": "El Folio",
+      "titulo": "Mercado de fichajes de invierno 2027: fechas y rumores clave",
+      "url": "https://elfolio.es/mercado-de-fichajes-de-invierno-2027-laliga/"
+    }
+  ]
+}

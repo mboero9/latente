@@ -1,0 +1,119 @@
+{
+  "idioma": "es",
+  "slug": "curry-27000-puntos-nba-warriors-clippers",
+  "deporte": "nba",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "NBA",
+  "titulo": "Curry llegó a los 27.000 puntos en la NBA: solo 14 jugadores metieron más que él",
+  "bajada": "Lo consiguió desde la línea de libres, en la derrota de Golden State contra los Clippers. En Navidad recibe a Denver.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T17:46:00-03:00",
+  "foto": {
+    "commons": "TD Garden, Celtics vs Warriors (53229612647).jpg",
+    "ancho": 4608,
+    "alto": 2592,
+    "autor": "Ethan Long",
+    "licencia": "CC BY-SA 2.0",
+    "alt": "El TD Garden de Boston lleno durante un partido entre los Celtics y los Warriors",
+    "epigrafe": "Un Celtics-Warriors en el TD Garden de Boston, en diciembre de 2021."
+  },
+  "portada": {
+    "escena": "basquet",
+    "kicker": "NBA · Marcas históricas",
+    "color": "#1d5fa8",
+    "icono": "basquet",
+    "titular": [
+      "Curry,",
+      "27.000 puntos"
+    ],
+    "dato": "Es el decimoquinto jugador que llega a esa cifra",
+    "pelota": "grande",
+    "hinchada": [
+      "#1d5fa8",
+      "#f7c600"
+    ],
+    "alt": "Ilustración 3D: una pelota de básquet grande sobre una cancha, con tribunas azules y amarillas"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Stephen Curry llegó el miércoles 23 de diciembre a los **27.000 puntos** en la NBA. Es apenas el decimoquinto jugador que alcanza esa cifra en toda la historia de la liga."
+    },
+    {
+      "tipo": "p",
+      "texto": "No fue con un triple. El punto que lo llevó hasta ahí salió de un tiro libre en el segundo cuarto, en la cancha de los Clippers. La fiesta quedó a medias, porque Golden State perdió 114 a 109."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "La noche de Curry",
+      "items": [
+        {
+          "valor": "32",
+          "texto": "puntos contra los Clippers"
+        },
+        {
+          "valor": "10",
+          "texto": "rebotes, su primer doble-doble de la temporada"
+        },
+        {
+          "valor": "11 de 11",
+          "texto": "en tiros libres"
+        },
+        {
+          "valor": "15.º",
+          "texto": "jugador que llega a los 27.000"
+        }
+      ],
+      "datos": "Warriors y Diario Huarpe"
+    },
+    {
+      "tipo": "video",
+      "youtube": "kvCo_uhSAeo",
+      "titulo": "El resumen de la jornada del 23 de diciembre en la NBA.",
+      "canal": "NBA"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Quién sigue"
+    },
+    {
+      "tipo": "p",
+      "texto": "El próximo en la lista es Russell Westbrook, que según Diario Huarpe suma 27.176. Más arriba están LeBron James, Kareem Abdul-Jabbar, Karl Malone, Kobe Bryant, Kevin Durant y Michael Jordan, entre otros."
+    },
+    {
+      "tipo": "p",
+      "texto": "Curry venía de perderse el partido anterior, contra Dallas, por el cuidado de una lesión en el codo derecho. Volvió con 32 puntos y sin fallar ningún libre."
+    },
+    {
+      "tipo": "p",
+      "texto": "La revancha es en Navidad. Golden State recibe a Denver en el último turno del viernes: en Argentina empieza a las 0:30 del sábado y en España, a las 4:30."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NBA en Latente",
+      "url": "/#/sport/nba"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Golden State Warriors",
+      "titulo": "Curry Records Double-Double in Warriors' Loss to the Clippers",
+      "url": "https://nba.com/warriors/news/gameday-recap-20261223"
+    },
+    {
+      "medio": "Diario Huarpe",
+      "titulo": "Stephen Curry alcanzó los 27.000 puntos en la NBA",
+      "url": "https://diariohuarpe.com/nota/stephen-curry-alcanzo-los-27-000-puntos-en-la-nba-y-quedo-a-176-de-superar-a-westbrook-20261224124500"
+    },
+    {
+      "medio": "ClutchPoints",
+      "titulo": "Stephen Curry eclipses 27,000-point milestone during Warriors-Clippers game",
+      "url": "https://clutchpoints.com/nba/golden-state-warriors/warriors-news-stephen-curry-27000-points-milestone-clippers-game"
+    }
+  ]
+}

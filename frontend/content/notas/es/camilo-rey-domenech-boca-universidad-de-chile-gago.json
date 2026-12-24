@@ -1,0 +1,149 @@
+{
+  "idioma": "es",
+  "slug": "camilo-rey-domenech-boca-universidad-de-chile-gago",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "CL"
+  ],
+  "competicion": "Boca Juniors",
+  "titulo": "Gago quiere a Rey Domenech en la U de Chile: Boca negocia un préstamo por un año",
+  "bajada": "El volante de 20 años debutó en Primera con él. El pase está avanzado, pero todavía no hay firma.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T17:40:00-03:00",
+  "foto": {
+    "commons": "Platea de La Bombonera.jpg",
+    "ancho": 5184,
+    "alto": 3456,
+    "autor": "Lucila Guede",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Las plateas de la Bombonera vistas desde el otro lado de la cancha",
+    "epigrafe": "Las plateas de la Bombonera, el 25 de septiembre de 2022."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Boca · U de Chile",
+    "color": "#0a4da2",
+    "icono": "futbol",
+    "titular": [
+      "Rey Domenech,",
+      "cerca de la U"
+    ],
+    "dato": "Préstamo por un año, con opción de compra",
+    "camisetas": [
+      {
+        "patron": "banda",
+        "colores": [
+          "#0a3f8f",
+          "#f7c600",
+          "#f7c600"
+        ],
+        "vivo": "#f7c600",
+        "numero": "8"
+      },
+      {
+        "patron": "liso",
+        "colores": [
+          "#12408f",
+          "#c8323c",
+          "#ffffff"
+        ],
+        "vivo": "#c8323c",
+        "numero": "8"
+      }
+    ],
+    "hinchada": [
+      "#0a3f8f",
+      "#c8323c"
+    ],
+    "alt": "Ilustración 3D: dos camisetas azules con el número 8, una con franja amarilla y otra con detalles rojos, en una cancha de fútbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Fernando Gago quiere volver a trabajar con uno de los juveniles que hizo debutar en Boca. La Universidad de Chile, el equipo que dirige ahora, negocia la llegada de **Camilo Rey Domenech**, volante central de 20 años."
+    },
+    {
+      "tipo": "p",
+      "texto": "La idea es un préstamo con cargo por todo 2027 y una opción de compra. Los medios chilenos y argentinos coinciden en que está avanzado, aunque al 24 de diciembre ninguno de los clubes lo había anunciado."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "Rey Domenech en números",
+      "items": [
+        {
+          "valor": "20",
+          "texto": "años"
+        },
+        {
+          "valor": "15",
+          "texto": "partidos oficiales en Boca"
+        },
+        {
+          "valor": "2029",
+          "texto": "año en que vence su contrato"
+        },
+        {
+          "valor": "1 año",
+          "texto": "de préstamo, según lo que se negocia"
+        }
+      ],
+      "datos": "Prensa Fútbol, Al Aire Libre y El Argentino"
+    },
+    {
+      "tipo": "video",
+      "youtube": "MzwoKNUSEgM",
+      "titulo": "Entrevista a Camilo Rey Domenech.",
+      "canal": "El Canal de Boca"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Por qué se iría"
+    },
+    {
+      "tipo": "p",
+      "texto": "Gago lo puso por primera vez en enero de 2025. Después jugó cada vez menos: según Al Aire Libre, su último partido fue el 5 de septiembre, en el 2 a 2 con Gimnasia de Mendoza."
+    },
+    {
+      "tipo": "p",
+      "texto": "Para Boca es una manera de que sume minutos sin desprenderse de él, porque tiene contrato hasta diciembre de 2029. Si se firma en estos días, el viaje a Santiago sería entre el 28 y el 29 de diciembre."
+    },
+    {
+      "tipo": "p",
+      "texto": "El plantel de Boca vuelve de las vacaciones el 2 de enero, así que la definición no debería demorarse mucho más."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Boca Juniors",
+      "url": "/#/team/451"
+    },
+    {
+      "texto": "Universidad de Chile",
+      "url": "/#/team/2323"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Cadena 3",
+      "titulo": "Boca avanza en la cesión de Camilo Rey Domenech a la Universidad de Chile",
+      "url": "https://www.cadena3.com/noticia/deportes/boca-avanza-en-la-cesion-de-camilo-rey-domenech-a-la-universidad-de-chile_624696"
+    },
+    {
+      "medio": "Prensa Fútbol",
+      "titulo": "Universidad de Chile y su fórmula para fichar a Camilo Rey",
+      "url": "https://www.prensafutbol.cl/universidad-de-chile-a-detalles-de-camilo-rey/"
+    },
+    {
+      "medio": "Al Aire Libre",
+      "titulo": "Tres meses sin jugar en Boca: Rey Domenech, el volante que Gago pide para la U",
+      "url": "https://www.alairelibre.cl/futbol/campeonato-nacional/camilo-rey-domenech-u-de-chile-gago-boca/"
+    },
+    {
+      "medio": "El Argentino",
+      "titulo": "Boca negocia ceder a Rey Domenech a la U de Chile que dirige Gago",
+      "url": "https://elargentino.com.ar/deportes/24/12/2026/boca-negocia-ceder-a-rey-domenech-a-la-u-de-chile-que-dirige-gago/"
+    }
+  ]
+}

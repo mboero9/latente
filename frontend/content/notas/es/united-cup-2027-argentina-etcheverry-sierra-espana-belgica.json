@@ -1,0 +1,122 @@
+{
+  "idioma": "es",
+  "slug": "united-cup-2027-argentina-etcheverry-sierra-espana-belgica",
+  "deporte": "tenis",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "United Cup",
+  "titulo": "United Cup 2027: Etcheverry y Sierra encabezan a la Argentina, que juega contra España",
+  "bajada": "El equipo cambió a último momento, con Lourdes Carlé por Jazmín Ortenzi. La temporada empieza en Sídney, con Bélgica como primer rival.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T17:35:00-03:00",
+  "portada": {
+    "escena": "tenis",
+    "superficie": "dura",
+    "kicker": "United Cup 2027",
+    "color": "#0b6db0",
+    "icono": "tenis",
+    "titular": [
+      "Argentina,",
+      "en Sídney"
+    ],
+    "dato": "Contra Bélgica y España, en la primera semana",
+    "raqueta": "#74acdf",
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: una raqueta celeste y una pelota en una cancha dura azul"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El tenis argentino abre 2027 en equipo. **Tomás Etcheverry** y **Solana Sierra** son los singlistas de la United Cup, el torneo mixto por países que se juega en Australia del 1 al 10 de enero."
+    },
+    {
+      "tipo": "p",
+      "texto": "La lista tuvo un cambio de último momento: entró Lourdes Carlé en lugar de Jazmín Ortenzi. Completan el plantel Guido Andreozzi, Nicole Fossa Huergo y Mariano Kestelboim. Francisco Cerúndolo no va."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los rivales de la Argentina",
+      "columnas": [
+        "País",
+        "Hombre",
+        "Mujer",
+        "Día en Sídney"
+      ],
+      "filas": [
+        [
+          "Bélgica",
+          "Alexander Blockx",
+          "Elise Mertens",
+          "3 de enero"
+        ],
+        [
+          "España",
+          "Rafael Jódar",
+          "Paula Badosa",
+          "4 de enero"
+        ]
+      ],
+      "datos": "ESPN, Río Negro y Sports Brackets"
+    },
+    {
+      "tipo": "video",
+      "youtube": "aMGRsPEwiz4",
+      "titulo": "Solana Sierra contra Jessica Bouzas, en la United Cup de 2026.",
+      "canal": "United Cup"
+    },
+    {
+      "tipo": "h2",
+      "texto": "A qué hora verlo"
+    },
+    {
+      "tipo": "p",
+      "texto": "Por la diferencia horaria hay que adelantar el reloj. Según el programa que publicó Sports Brackets, el cruce con Bélgica empieza a las 20:30 del sábado 2 en Argentina, y el de España, a las 3:30 de la madrugada del lunes 4, que en España son las 7:30."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cómo se juega"
+    },
+    {
+      "tipo": "p",
+      "texto": "Son 18 países en seis grupos de tres. Cada serie tiene un singles masculino, uno femenino y un dobles mixto. Pasan a cuartos de final los ganadores de grupo y el mejor segundo de cada ciudad."
+    },
+    {
+      "tipo": "p",
+      "texto": "No es una exhibición: da puntos para los rankings de la ATP y la WTA, justo antes del Abierto de Australia."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Tenis en Latente",
+      "url": "/#/sport/tennis"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Río Negro",
+      "titulo": "Argentina confirmó su equipo para la United Cup 2027 con un cambio",
+      "url": "https://www.rionegro.com.ar/deportes/tenis/argentina-confirmo-su-equipo-para-la-united-cup-2027-con-un-cambio-4840630/"
+    },
+    {
+      "medio": "LT9",
+      "titulo": "Argentina definió su equipo para la United Cup 2027: los convocados y el camino en Australia",
+      "url": "https://www.lt9.com.ar/argentina-definio-su-equipo-para-la-united-cup-2027-los-convocados-y-el-camino-en-australia/"
+    },
+    {
+      "medio": "ESPN",
+      "titulo": "United Cup 2027: se confirmó la participación de Argentina por tercera edición consecutiva",
+      "url": "https://www.espn.com.ar/tenis/nota/_/id/17504322/united-cup-2027-se-confirmo-la-participacion-de-argentina-por-tercera-edicion-consecutiva"
+    },
+    {
+      "medio": "Sports Brackets",
+      "titulo": "United Cup 2027 Schedule: Groups, ET Times and Bracket",
+      "url": "https://sportsbrackets.net/2026/12/23/united-cup-2027-schedule-printable-bracket/"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "idioma": "es",
+  "slug": "icardi-independiente-rumor-nakis-sin-club",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Independiente",
+  "titulo": "Icardi, sin club, sonó en Independiente: qué dijo el presidente Nakis",
+  "bajada": "Dos periodistas contaron que su entorno lo ofreció. El dirigente respondió que no habló con el delantero.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T17:38:00-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Independiente",
+    "color": "#b3202a",
+    "icono": "futbol",
+    "titular": [
+      "Icardi,",
+      "solo un rumor"
+    ],
+    "dato": "Está libre y tiene 33 años",
+    "camisetas": [
+      {
+        "patron": "liso",
+        "colores": [
+          "#c21f2b",
+          "#ffffff",
+          "#ffffff"
+        ],
+        "vivo": "#ffffff",
+        "numero": "9"
+      }
+    ],
+    "hinchada": [
+      "#c21f2b",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: camiseta roja con vivos blancos y el número 9 en una cancha de fútbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Mauro Icardi está sin club desde que terminó su contrato con Galatasaray, y esta semana su nombre apareció en Independiente. Lo contaron Cristian Pagliaro, de TNT Sports, y Damián Iribarren, de ESPN: el entorno del delantero lo habría ofrecido."
+    },
+    {
+      "tipo": "p",
+      "texto": "Luciano Nakis, el presidente del club, le bajó el volumen. Dijo que **no se comunicó** con el jugador y habló de otra prioridad: “Necesitamos reconstruir a Independiente”."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "Icardi, a los 33",
+      "items": [
+        {
+          "valor": "251",
+          "texto": "goles en su carrera"
+        },
+        {
+          "valor": "73",
+          "texto": "goles en Galatasaray, según MDZ"
+        },
+        {
+          "valor": "17 de mayo",
+          "texto": "su último partido oficial"
+        },
+        {
+          "valor": "0",
+          "texto": "negociaciones, según el club"
+        }
+      ],
+      "datos": "Infobae y MDZ"
+    },
+    {
+      "tipo": "video",
+      "youtube": "oHOZn4h5XBo",
+      "titulo": "Uno de los goles de Icardi en su triplete contra Eyüpspor, con Galatasaray.",
+      "canal": "beIN SPORTS Türkiye"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Por qué cierra y por qué no"
+    },
+    {
+      "tipo": "p",
+      "texto": "A Independiente le hace falta un goleador. El Destape y MDZ coinciden en que Gustavo Álvarez, el técnico recién confirmado, necesita un delantero de área."
+    },
+    {
+      "tipo": "p",
+      "texto": "Las cuentas van en la otra dirección. El club arrastra una inhibición de la FIFA y sueldos atrasados, según Infobae, e Icardi pediría un salario alto. Tampoco hay una copa para tentarlo: Independiente no juega torneos internacionales en 2027."
+    },
+    {
+      "tipo": "p",
+      "texto": "Icardi hizo su carrera en Europa: se formó en Barcelona y pasó por Sampdoria, Inter, PSG y Galatasaray. En el último año también lo vincularon con River, Platense y Newell's, y ninguna de esas versiones se concretó."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Independiente",
+      "url": "/#/team/453"
+    },
+    {
+      "texto": "Liga Profesional",
+      "url": "/#/league/128"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Infobae",
+      "titulo": "La palabra del presidente de Independiente cuando le preguntaron por la chance de sumar a Mauro Icardi",
+      "url": "https://www.infobae.com/deportes/2026/12/22/la-palabra-del-presidente-de-independiente-cuando-le-preguntaron-por-la-chance-de-sumar-a-mauro-icardi/"
+    },
+    {
+      "medio": "El Destape",
+      "titulo": "Qué hay detrás del interés de Independiente por Mauro Icardi",
+      "url": "https://www.eldestapeweb.com/centroatras/futbol/hay-detras-interes-independiente-mauro-icardi-20261224120950"
+    },
+    {
+      "medio": "MDZ",
+      "titulo": "Sorpresa en el mercado de pases: Mauro Icardi fue ofrecido a un grande que no es River",
+      "url": "https://www.mdzol.com/deportes/2026/12/22/sorpresa-en-el-mercado-de-pases-mauro-icardi-fue-ofrecido-a-un-grande-que-no-es-river-2003928.html"
+    }
+  ]
+}

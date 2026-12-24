@@ -1,0 +1,140 @@
+{
+  "idioma": "es",
+  "slug": "michael-morales-carlos-prates-titulo-interino-ufc-336",
+  "deporte": "mma",
+  "paises": [
+    "EC"
+  ],
+  "competicion": "UFC 336",
+  "titulo": "Michael Morales va por el primer cinturón de Ecuador en la UFC, el 30 de enero",
+  "bajada": "El invicto de 27 años pelea con el brasileño Carlos Prates por el título interino wélter, en Toronto.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T17:41:00-03:00",
+  "foto": {
+    "commons": "UFC Fight Night Fiziev vs. Torres brand activation event in Baku Boulevard (15598).jpg",
+    "ancho": 4000,
+    "alto": 1800,
+    "autor": "Aykhan Zayedzadeh",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Público en una actividad de la UFC al aire libre, con carteles de la compañía",
+    "epigrafe": "Actividad para los fanáticos antes de una velada de la UFC en Bakú, el 24 de junio de 2026."
+  },
+  "portada": {
+    "escena": "ring",
+    "kicker": "UFC 336 · Peso wélter",
+    "color": "#a1262f",
+    "icono": "mma",
+    "titular": [
+      "Morales,",
+      "por el título"
+    ],
+    "dato": "30 de enero en Toronto, contra Carlos Prates",
+    "columnas": [
+      {
+        "valor": 19,
+        "rotulo": "19-0",
+        "nombre": "Morales",
+        "color": "#f7c600"
+      },
+      {
+        "valor": 24,
+        "rotulo": "24-7",
+        "nombre": "Prates",
+        "color": "#1b7f4b"
+      }
+    ],
+    "hinchada": [
+      "#f7c600",
+      "#0a4da2"
+    ],
+    "alt": "Ilustración 3D: dos columnas con los récords de Morales y Prates sobre un ring iluminado"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Michael Morales está a una pelea de hacer historia para Ecuador. El sábado 30 de enero enfrenta al brasileño Carlos Prates por el **título interino wélter** de la UFC, en el Scotiabank Arena de Toronto."
+    },
+    {
+      "tipo": "p",
+      "texto": "Si gana, será el primer campeón ecuatoriano de la compañía. Antes que él, solo Marlon Vera había llegado a pelear por un cinturón."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Mano a mano",
+      "columnas": [
+        "Dato",
+        "Morales",
+        "Prates"
+      ],
+      "filas": [
+        [
+          "Edad",
+          "27",
+          "33"
+        ],
+        [
+          "Récord",
+          "19-0",
+          "24-7"
+        ],
+        [
+          "Última víctima",
+          "Sean Brady, nocaut",
+          "Jack Della Maddalena, nocaut"
+        ]
+      ],
+      "datos": "El Universo, Metro Ecuador y El Mañana"
+    },
+    {
+      "tipo": "video",
+      "youtube": "3KD7oAwb-Yo",
+      "titulo": "El nocaut de Morales a Sean Brady, en la UFC 322.",
+      "canal": "TNT Fight Sports"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Por qué es interino"
+    },
+    {
+      "tipo": "p",
+      "texto": "El campeón es Islam Makhachev, que no está disponible para esa fecha. El que gane en Toronto se queda con el cinturón provisorio y el derecho a pelear con él para unificar."
+    },
+    {
+      "tipo": "p",
+      "texto": "Morales no perdió nunca. Su última presentación fue en noviembre de 2025, cuando noqueó a Brady en el primer asalto. Prates llega con dos nocauts seguidos contra rivales de renombre: Leon Edwards y Della Maddalena."
+    },
+    {
+      "tipo": "p",
+      "texto": "El ecuatoriano no esconde la confianza. “Ese cinturón se va a Ecuador, se lo juro”, prometió. La pelea es la segunda más importante de la noche: cierran Joshua Van y Manel Kape, por el título mosca."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "MMA en Latente",
+      "url": "/#/sport/mma"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "El Universo",
+      "titulo": "Ecuador tendrá un peleador por el título interino de la UFC",
+      "url": "https://www.eluniverso.com/deportes/otros-deportes/michael-morales-va-por-el-cinturon-ecuador-tendra-un-peleador-por-el-titulo-interino-de-la-ufc-nota/"
+    },
+    {
+      "medio": "El Comercio",
+      "titulo": "Michael Morales calienta el duelo con Prates y lanza una promesa",
+      "url": "https://www.elcomercio.com/deportes/artes-marciales/michael-morales-prates-ufc-cinturon-islam/"
+    },
+    {
+      "medio": "Metro Ecuador",
+      "titulo": "Michael Morales vs. Carlos Prates en UFC 336: Toronto será el escenario del sueño ecuatoriano",
+      "url": "https://www.metroecuador.com.ec/deportes/2026/10/25/michael-morales-vs-carlos-prates-en-ufc-336-toronto-sera-el-escenario-del-sueno-ecuatoriano-por-el-titulo-welter/"
+    },
+    {
+      "medio": "El Mañana",
+      "titulo": "Morales arriesgará su invicto ante Prates en UFC 336",
+      "url": "https://elmanana.com.mx/nacional/2026/11/30/morales-arriesgara-su-invicto-ante-prates-en-ufc-336-185276.html"
+    }
+  ]
+}

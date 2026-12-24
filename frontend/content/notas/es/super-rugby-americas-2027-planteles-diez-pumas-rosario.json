@@ -1,0 +1,175 @@
+{
+  "idioma": "es",
+  "slug": "super-rugby-americas-2027-planteles-diez-pumas-rosario",
+  "deporte": "rugby",
+  "paises": [
+    "AR",
+    "UY",
+    "CL",
+    "PY"
+  ],
+  "competicion": "Súper Rugby Américas",
+  "titulo": "Súper Rugby Américas 2027: los planteles argentinos, con diez Pumas y debut en Rosario",
+  "bajada": "Pampas, Dogos, Tarucas y Capibaras ya confirmaron a sus jugadores. El torneo arranca el 19 de febrero y estrena cuartos de final.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T17:44:00-03:00",
+  "foto": {
+    "commons": "All Blacks vs Argentina - 10 August 2024 (3).jpg",
+    "ancho": 4000,
+    "alto": 1800,
+    "autor": "JaumeBG",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Jugadores de Los Pumas festejan en la cancha después de un partido contra los All Blacks",
+    "epigrafe": "Los Pumas festejan el triunfo ante los All Blacks en Nueva Zelanda, el 10 de agosto de 2024."
+  },
+  "portada": {
+    "escena": "rugby",
+    "kicker": "Súper Rugby Américas",
+    "color": "#2f7fbd",
+    "icono": "rugby",
+    "titular": [
+      "Diez Pumas",
+      "para 2027"
+    ],
+    "dato": "Empieza el 19 de febrero, en Rosario",
+    "columnas": [
+      {
+        "valor": 4,
+        "rotulo": "4",
+        "nombre": "Pampas",
+        "color": "#0b5fb4"
+      },
+      {
+        "valor": 3,
+        "rotulo": "3",
+        "nombre": "Tarucas",
+        "color": "#d97706"
+      },
+      {
+        "valor": 3,
+        "rotulo": "3",
+        "nombre": "Dogos XV",
+        "color": "#1b7f4b"
+      }
+    ],
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: tres columnas con la cantidad de Pumas de Pampas, Tarucas y Dogos XV en una cancha de rugby"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Las cuatro franquicias argentinas del Súper Rugby Américas ya tienen plantel para 2027. Son **163 jugadores** entre Pampas, Dogos XV, Tarucas y Capibaras XV, y hay continuidad en los bancos: siguen los mismos cuatro entrenadores."
+    },
+    {
+      "tipo": "p",
+      "texto": "Según el repaso de La Nación, diez de esos jugadores ya vistieron la camiseta de Los Pumas. En un año de Mundial, el torneo es también una vidriera."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los diez Pumas del torneo",
+      "columnas": [
+        "Franquicia",
+        "Jugadores"
+      ],
+      "filas": [
+        [
+          "Pampas",
+          "Santiago Cordero, Nicolás D'Amorim, Juan Penoucos, Santiago Pernas"
+        ],
+        [
+          "Tarucas",
+          "Matías Orlando, Eliseo Morales, Facundo Cardozo"
+        ],
+        [
+          "Dogos XV",
+          "Lautaro Bazán Vélez, Mateo Soler, Faustino Sánchez Valarolo"
+        ]
+      ],
+      "datos": "La Nación"
+    },
+    {
+      "tipo": "video",
+      "youtube": "ww095PnLfj8",
+      "titulo": "Pampas 34-Dogos XV 36, por la segunda fecha de la temporada 2026.",
+      "canal": "Unión Argentina de Rugby"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cómo se juega"
+    },
+    {
+      "tipo": "p",
+      "texto": "El primer partido es el viernes 19 de febrero en Rosario, entre Capibaras XV y Peñarol de Uruguay. Participan siete equipos: a los cuatro argentinos se suman Peñarol, Selknam de Chile y Yacaré XV de Paraguay. Cobras, de Brasil, no juega esta vez."
+    },
+    {
+      "tipo": "p",
+      "texto": "Hay una novedad en el formato. Por primera vez habrá cuartos de final: los dos mejores de la fase regular pasan directo a semifinales y los que terminan del tercero al sexto juegan un cruce previo. La final es el viernes 18 de junio."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Jugadores por franquicia",
+      "bajada": "Planteles confirmados en diciembre",
+      "filas": [
+        {
+          "nombre": "Tarucas",
+          "valor": 43,
+          "rotulo": "43"
+        },
+        {
+          "nombre": "Capibaras XV",
+          "valor": 41,
+          "rotulo": "41"
+        },
+        {
+          "nombre": "Dogos XV",
+          "valor": 40,
+          "rotulo": "40"
+        },
+        {
+          "nombre": "Pampas",
+          "valor": 39,
+          "rotulo": "39",
+          "destacado": true
+        }
+      ],
+      "datos": "La Nación y Puntal"
+    },
+    {
+      "tipo": "p",
+      "texto": "Pampas, que dirige Juan Manuel Leguizamón, defiende el título."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Rugby en Latente",
+      "url": "/#/sport/rugby"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "La Nación",
+      "titulo": "Súper Rugby Américas 2027: nuevos nombres y diez Pumas para el año mundialista",
+      "url": "https://www.lanacion.com.ar/deportes/rugby/super-rugby-americas-2027-nuevos-nombres-y-diez-pumas-para-el-ano-mundialista-nid23122026/"
+    },
+    {
+      "medio": "Puntal",
+      "titulo": "Capibaras XV, Dogos XV, Pampas y Tarucas confirmaron sus planteles",
+      "url": "https://www.puntal.com.ar/super-rugby-americas/super-rugby-americas-2027-capibaras-xv-dogos-xv-pampas-y-tarucas-confirmaron-sus-planteles-n270417"
+    },
+    {
+      "medio": "Córdoba XV",
+      "titulo": "Se confirmó el fixture y habrá cuartos de final por primera vez",
+      "url": "https://cordobaxv.com.ar/super-rugby-americas-2027-se-confirmo-el-fixture-y-habra-cuartos-de-final-por-primera-vez/"
+    },
+    {
+      "medio": "LT9",
+      "titulo": "El Súper Rugby Américas 2027 comenzará en Rosario y tendrá un nuevo formato de competencia",
+      "url": "https://www.lt9.com.ar/el-super-rugby-americas-2027-comenzara-en-rosario-y-tendra-un-nuevo-formato-de-competencia/"
+    }
+  ]
+}

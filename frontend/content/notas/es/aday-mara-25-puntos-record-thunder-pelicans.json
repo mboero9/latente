@@ -1,0 +1,135 @@
+{
+  "idioma": "es",
+  "slug": "aday-mara-25-puntos-record-thunder-pelicans",
+  "deporte": "nba",
+  "paises": [
+    "ES"
+  ],
+  "competicion": "NBA",
+  "titulo": "Aday Mara mete 25 puntos en Nueva Orleans y firma su mejor noche en la NBA",
+  "bajada": "El español salió desde el banco, sumó 7 rebotes y 7 asistencias y no perdió ni una pelota en el 108-98 de Oklahoma City.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T17:36:00-03:00",
+  "portada": {
+    "escena": "basquet",
+    "kicker": "NBA · Pelicans-Thunder",
+    "color": "#0a6fb8",
+    "icono": "basquet",
+    "titular": [
+      "Mara,",
+      "25 puntos"
+    ],
+    "dato": "Su récord en la NBA, sin perder una pelota",
+    "pintura": "#0a6fb8",
+    "columnas": [
+      {
+        "valor": 25,
+        "rotulo": "25",
+        "nombre": "Mara",
+        "color": "#0a7ac9"
+      },
+      {
+        "valor": 22,
+        "rotulo": "22",
+        "nombre": "McCain",
+        "color": "#ef6a32"
+      },
+      {
+        "valor": 20,
+        "rotulo": "20",
+        "nombre": "SGA",
+        "color": "#8fb4cc"
+      }
+    ],
+    "hinchada": [
+      "#0a7ac9",
+      "#ef6a32"
+    ],
+    "alt": "Ilustración 3D: tres columnas con los puntos de Mara, McCain y Gilgeous-Alexander sobre una cancha de básquet"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Aday Mara jugó el miércoles 23 de diciembre el mejor partido de su corta carrera en la NBA. Metió **25 puntos**, su récord, en la victoria de Oklahoma City sobre los Pelicans por 108 a 98, en Nueva Orleans."
+    },
+    {
+      "tipo": "p",
+      "texto": "El pivote español lo hizo saliendo desde el banco. En 31 minutos encestó 11 de sus 15 tiros de campo y agregó 7 rebotes, 7 asistencias y 3 tapones. Lo único flojo estuvo en la línea de libres, con 3 de 7."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Los goleadores del partido",
+      "bajada": "Puntos",
+      "filas": [
+        {
+          "nombre": "Aday Mara (Thunder)",
+          "valor": 25,
+          "rotulo": "25",
+          "destacado": true
+        },
+        {
+          "nombre": "Jeremiah Fears (Pelicans)",
+          "valor": 24,
+          "rotulo": "24"
+        },
+        {
+          "nombre": "Jared McCain (Thunder)",
+          "valor": 22,
+          "rotulo": "22"
+        },
+        {
+          "nombre": "Shai Gilgeous-Alexander (Thunder)",
+          "valor": 20,
+          "rotulo": "20"
+        }
+      ],
+      "datos": "Infobae y Solobasket"
+    },
+    {
+      "tipo": "video",
+      "youtube": "R8FOn4j7ntE",
+      "titulo": "El resumen de Pelicans-Thunder.",
+      "canal": "NBA"
+    },
+    {
+      "tipo": "h2",
+      "texto": "De seis pérdidas a ninguna"
+    },
+    {
+      "tipo": "p",
+      "texto": "La noche anterior, en la derrota contra Detroit, había perdido seis pelotas. Esta vez no perdió ninguna, y 16 de sus puntos llegaron antes del descanso."
+    },
+    {
+      "tipo": "p",
+      "texto": "Su marca anterior era de 22 puntos y también se la había hecho a los Pelicans, el 20 de noviembre. El Thunder lo necesitaba: jugó sin Chet Holmgren ni Alex Caruso."
+    },
+    {
+      "tipo": "p",
+      "texto": "Con este triunfo el equipo quedó con 16 victorias y 14 derrotas, noveno en el Oeste. Vuelve a jugar en Navidad, en la cancha de Minnesota: el viernes a las 22:00 de Argentina, que en España ya son las 2:00 del sábado."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NBA en Latente",
+      "url": "/#/sport/nba"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Infobae",
+      "titulo": "Los Thunder respiran en Nueva Orleans con el mejor partido de Aday Mara en la NBA",
+      "url": "https://www.infobae.com/espana/agencias/2026/12/24/98-108-los-thunder-respiran-en-nueva-orleans-con-el-mejor-partido-de-aday-mara-en-la-nba/"
+    },
+    {
+      "medio": "Solobasket",
+      "titulo": "Aday Mara firma su récord en la NBA con 25 puntos y cero pérdidas",
+      "url": "https://www.solobasket.com/nba/aday-mara-record-25-puntos-thunder-pelicans"
+    },
+    {
+      "medio": "Libertad Digital",
+      "titulo": "Aday Mara firma el mejor partido de su carrera en la NBA",
+      "url": "https://www.libertaddigital.com/deportes/nba/2026-12-24/aday-mara-bate-su-record-en-la-nba-25-puntos-para-la-victoria-de-los-thunder-en-nueva-orleans-7509462/"
+    }
+  ]
+}
