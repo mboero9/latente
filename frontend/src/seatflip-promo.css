@@ -1,0 +1,57 @@
+/* SeatFlip: placa del carrusel (celulares) y banner cuadrado bajo las noticias. */
+.seatflip-flight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.seatflip-logo{display:flex;align-items:center}
+.seatflip-logo img{display:block;flex:none;height:auto}
+.seatflip-logo svg{display:block;flex:none;height:auto;overflow:visible}
+
+.sponsor-banners a.sponsor-banner.sponsor-banner--seatflip{position:relative;grid-template-columns:28% 1fr 19%;padding:1.4cqw 2.3cqw;border-color:#54dfc75c;background:linear-gradient(100deg,#0c1830 5%,#123552 42%,#19717f 80%,#23909a)}
+.seatflip-strip__sky{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.seatflip-strip__sky i{position:absolute;bottom:-5.5cqw;width:20cqw;height:9cqw;border-radius:50%;background:#dffcf3;opacity:.2;box-shadow:9cqw 1.5cqw 0 -1cqw #dffcf3,-9cqw 2cqw 0 -1cqw #dffcf3}
+.seatflip-strip__sky i:nth-child(1){left:30cqw}
+.seatflip-strip__sky i:nth-child(2){left:62cqw;opacity:.32}
+.seatflip-strip__sky i:nth-child(3){left:88cqw;opacity:.42;bottom:-4.5cqw}
+.sponsor-banner--seatflip .seatflip-logo{position:relative;gap:1.1cqw}
+.sponsor-banner--seatflip .seatflip-logo img{width:7cqw}
+.sponsor-banner--seatflip .seatflip-logo svg{width:15.5cqw}
+.seatflip-strip__copy{position:relative;min-width:0;padding-left:1.2cqw;font-family:'Segoe UI',Arial,sans-serif;line-height:1.14;white-space:nowrap;text-shadow:0 1px 3px #06182b,0 0 8px #0c2740}
+.seatflip-strip__copy strong{display:block;font-size:3.7cqw;font-weight:700;letter-spacing:-.06cqw;color:#fff}
+.seatflip-strip__copy em{display:block;font-size:4.1cqw;font-style:normal;font-weight:800;letter-spacing:-.08cqw;color:#aff9ce}
+.seatflip-strip__cta{position:relative;display:grid;place-items:center;height:5.6cqw;align-self:start;justify-self:end;margin-top:.6cqw;box-sizing:border-box;min-width:17cqw;padding:0 1cqw;border-radius:24px;background:#aff9ce;color:#0d2036;box-shadow:0 2px 6px #05182b66;font:750 2.5cqw/1 'Segoe UI',Arial,sans-serif;text-align:center;white-space:nowrap}
+
+.seatflip-square{position:relative;container-type:inline-size;isolation:isolate;box-sizing:border-box;width:100%;max-width:440px;aspect-ratio:1;margin-inline:auto;overflow:hidden;border-radius:18px;background:#143a5c;color:#fff;box-shadow:0 10px 24px #07203438}
+.seatflip-sky{position:absolute;inset:0;width:100%;height:100%}
+.seatflip-star{animation:seatflip-twinkle 4s ease-in-out infinite}
+.seatflip-cloud{translate:0 0;animation:seatflip-drift 13s ease-in-out infinite alternate}
+.seatflip-cloud--slow{animation-duration:19s;animation-direction:alternate-reverse}
+.seatflip-cloud--back{animation-duration:24s}
+.seatflip-square a.seatflip-square__art{position:absolute;inset:0;padding:5cqw 5.5cqw;color:#fff;text-decoration:none}
+.seatflip-square .seatflip-logo{gap:2.2cqw}
+.seatflip-square .seatflip-logo img{width:11.5cqw}
+.seatflip-square .seatflip-logo svg{width:27cqw}
+.seatflip-square__title{display:block;margin-top:2.6cqw;font-size:7.6cqw;font-weight:800;line-height:1.06;letter-spacing:-.24cqw;text-wrap:balance;text-shadow:0 2px 10px #0a1a30a6}
+.seatflip-square__title em{display:block;font-size:9.6cqw;font-style:normal;color:#aff9ce}
+.seatflip-square__ad{position:absolute;top:5.6cqw;right:14cqw;font-size:max(10px,2.7cqw);line-height:1.6;color:#dcecf5}
+.seatflip-square button.seatflip-square__pause{position:absolute;top:3.4cqw;right:3.6cqw;display:grid;place-items:center;width:28px;height:28px;min-width:0;min-height:0;padding:6px;border:0;border-radius:50%;background:#0c183080;color:#fff;box-shadow:none;cursor:pointer}
+.seatflip-square__pause svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.seatflip-ticket{position:absolute;inset:auto 4cqw 4cqw;box-sizing:border-box;padding:2.6cqw 3.2cqw 3cqw;border-radius:14px;background:#fffdf7;color:#122238;box-shadow:0 8px 20px #04162a59}
+.seatflip-ticket__route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:3cqw}
+.seatflip-ticket__route>span{display:grid;justify-items:center;min-width:19cqw}
+.seatflip-ticket__route small{font-size:max(10px,2.8cqw);line-height:1.5;color:#50647a}
+.seatflip-flap{display:flex;gap:.6cqw;perspective:200px}
+.seatflip-flap i{display:grid;place-items:center;width:5.6cqw;height:6.8cqw;border-radius:1.2cqw;background:linear-gradient(#1b3150 49%,#0c1a30 49% 52%,#152843 52%);color:#fff;font:800 5cqw/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;animation:seatflip-flap .5s cubic-bezier(.3,1.3,.5,1) both}
+.seatflip-ticket__line{display:block;height:0;border-top:2px dashed #9fb4c4;margin-bottom:4cqw}
+.seatflip-ticket__cities{display:grid;grid-template-columns:repeat(4,auto);gap:1.6cqw;margin:1.4cqw 0 2cqw}
+.seatflip-ticket__cities button{min-width:0;min-height:26px;padding:0 1cqw;border:1px solid #c9d8e2;border-radius:999px;background:#fff;color:#1c3148;box-shadow:none;font:650 max(11px,3.3cqw)/1 inherit;font-family:inherit;font-size:max(11px,3.3cqw);font-weight:650;white-space:nowrap;cursor:pointer}
+.seatflip-ticket__cities button:hover{border-color:#199f9b}
+.seatflip-ticket__cities button[aria-pressed=true]{border-color:#0f6f74;background:#0f6f74;color:#fff}
+.seatflip-ticket a.seatflip-ticket__cta{display:block;padding:2cqw;border-radius:10px;background:#aff9ce;color:#0d2036;font-size:max(13px,4.1cqw);font-weight:800;line-height:1.25;text-align:center;text-decoration:none}
+.seatflip-ticket a.seatflip-ticket__cta:hover{background:#8ff0ba}
+.seatflip-square a:focus-visible,.seatflip-square button:focus-visible{outline:3px solid #ffd866;outline-offset:-3px}
+.seatflip-square.is-paused *{animation-play-state:paused}
+@keyframes seatflip-twinkle{50%{opacity:.25}}
+@keyframes seatflip-drift{from{translate:-10px 0}to{translate:14px 2px}}
+@keyframes seatflip-flap{from{transform:rotateX(-100deg);opacity:.2}}
+/* En celulares SeatFlip va en el carrusel de arriba. */
+@media(max-width:650px){.seatflip-square{display:none}}
+@media(prefers-reduced-motion:reduce){.seatflip-square *{animation:none!important}}

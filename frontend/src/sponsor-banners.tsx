@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
+import { SeatflipStrip, seatflipUrl, STRIP_TEXT } from "./seatflip-strip";
+import { useSiteLanguage } from "./site-language";
 import "./sponsor-banners.css";
 
 const messages = [
@@ -11,6 +13,8 @@ const messages = [
 ] as const;
 const panels = [...messages, messages[0]];
 const HOLD_MS = 13000;
+// En celulares, las placas de APPES pasan a ser de SeatFlip.
+const PHONE = "(max-width: 650px)";
 
 /** One track owns the motion: entire panels slide without overlapping text.
  * The last panel duplicates the first for a seamless forward-only loop. */
@@ -22,17 +26,23 @@ export function SponsorBanners() {
   const [focused, setFocused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [visible, setVisible] = useState(true);
+  const [phone, setPhone] = useState(() => window.matchMedia(PHONE).matches);
+  const language = useSiteLanguage();
   const track = useRef<HTMLDivElement>(null);
   const current = index % messages.length;
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
     const syncMotion = () => setReduced(query.matches);
+    const phoneQuery = window.matchMedia(PHONE);
+    const syncPhone = () => setPhone(phoneQuery.matches);
     const syncVisible = () => setVisible(!document.hidden);
-    syncMotion(); syncVisible();
+    syncMotion(); syncVisible(); syncPhone();
+    phoneQuery.addEventListener("change", syncPhone);
     query.addEventListener("change", syncMotion);
     document.addEventListener("visibilitychange", syncVisible);
     return () => {
+      phoneQuery.removeEventListener("change", syncPhone);
       query.removeEventListener("change", syncMotion);
       document.removeEventListener("visibilitychange", syncVisible);
     };
@@ -65,7 +75,7 @@ export function SponsorBanners() {
   };
 
   return (
-    <section class="sponsor-banners" aria-label="Publicidad: Hasan Dal Lago y APPES" aria-roledescription="carrusel"
+    <section class="sponsor-banners" aria-label={`Publicidad: Hasan Dal Lago y ${phone ? "SeatFlip" : "APPES"}`} aria-roledescription="carrusel"
       onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
       onFocusIn={() => setFocused(true)}
       onFocusOut={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false); }}>
@@ -78,6 +88,14 @@ export function SponsorBanners() {
         {panels.map((message, position) => {
           const hasan = message.brand === "hasan";
           const active = position === index;
+          if (!hasan && phone) {
+            const text = STRIP_TEXT[language], [title, accent] = text.lines[message.number - 1];
+            return <a key={`seatflip-${position}`} class="sponsor-banner sponsor-banner--seatflip" data-no-translate
+              href={seatflipUrl(language, "celular")} target="_blank" rel="noopener noreferrer sponsored" tabIndex={active ? 0 : -1}
+              aria-hidden={!active} aria-label={`SeatFlip: ${title} ${accent}. ${text.open}`}>
+              <SeatflipStrip language={language} number={message.number} paused={paused} />
+            </a>;
+          }
           return <a key={position} class={`sponsor-banner sponsor-banner--${message.brand}`}
             href={hasan ? "https://estudiohasandallago.com.ar/" : "https://appes.lat/"}
             target="_blank" rel="noopener noreferrer sponsored" tabIndex={active ? 0 : -1}

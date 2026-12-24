@@ -119,8 +119,8 @@
 
 /* Acceso a latente. news: logo a lo ancho y texto debajo, del mismo tamaño que la tarjeta de Messi. */
 @media (max-width: 650px) {
-  .mobile-news { flex-direction: column; justify-content: center; gap: 8px; min-height: 74px; box-sizing: border-box; text-align: center; }
-  .mobile-athlete-link.mobile-news > .mobile-news-logo { flex: none; width: 100%; max-width: 190px; }
+  .mobile-news { flex-direction: column; justify-content: center; gap: 7px; min-height: 74px; box-sizing: border-box; text-align: center; }
+  .mobile-athlete-link.mobile-news > .mobile-news-logo { flex: none; width: 66%; max-width: 116px; }
   .mobile-news-logo img { display: block; width: 100%; height: auto; }
   .mobile-news-logo .logo-oscuro,
   :root[data-theme="dark"] .mobile-news-logo .logo-claro { display: none; }

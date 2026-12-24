@@ -87,6 +87,7 @@ const SportPage = lazy(() => import("./other-sports").then(m => ({ default: m.Sp
 const LatenteNews = lazy(() => import("./latente-news").then(m => ({ default: m.LatenteNews })));
 // Notas propias: el sitio y las páginas /noticias/ comparten el idioma elegido.
 const LatenteNotas = lazy(() => import("./latente-notas").then(m => ({ default: m.LatenteNotas })));
+const SeatflipPromo = lazy(() => import("./seatflip-promo").then(m => ({ default: m.SeatflipPromo })));
 const NEWS_PATH: Record<Language, string> = { es: "/noticias/", en: "/en/news/", pt: "/pt/noticias/" };
 const NationsLiveHome = lazy(() => import("./nations-championship").then(m => ({ default: m.NationsLiveHome })));
 const HistoryPage = lazy(() => import("./other-sports").then(m => ({ default: m.HistoryPage })));
@@ -1273,6 +1274,7 @@ function FixturesView({
           {league?.id !== 253 && spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}
           {!league && !spotlight && !loading && <div class="focus-placeholder panel" role="status"><strong>En foco</strong><p>No hay partidos en vivo ni próximos cargados en este momento.</p><a class="panel-link" href="/partidos-hoy/">Ver los partidos de hoy ↗</a></div>}
           {!league && <Suspense fallback={null}><LatenteNotas /></Suspense>}
+          {!league && <Suspense fallback={null}><SeatflipPromo /></Suspense>}
           {!league && <HeardNotHurtPromo />}
           {!league && <AdsterraDisplayBanner viewport="desktop" />}
           {!league && <AdsterraDisplayBanner viewport="mobile" />}
