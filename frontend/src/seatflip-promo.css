@@ -1,4 +1,4 @@
-/* SeatFlip: placa del carrusel (celulares) y banner cuadrado bajo las noticias. */
+/* SeatFlip: placa del carrusel de anunciantes y banner cuadrado bajo las noticias. */
 .seatflip-flight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .seatflip-logo{display:flex;align-items:center}
 .seatflip-logo img{display:block;flex:none;height:auto}
@@ -17,6 +17,14 @@
 .seatflip-strip__copy strong{display:block;font-size:3.7cqw;font-weight:700;letter-spacing:-.06cqw;color:#fff}
 .seatflip-strip__copy em{display:block;font-size:4.1cqw;font-style:normal;font-weight:800;letter-spacing:-.08cqw;color:#aff9ce}
 .seatflip-strip__cta{position:relative;display:grid;place-items:center;height:5.6cqw;align-self:start;justify-self:end;margin-top:.6cqw;box-sizing:border-box;min-width:17cqw;padding:0 1cqw;border-radius:24px;background:#aff9ce;color:#0d2036;box-shadow:0 2px 6px #05182b66;font:750 2.5cqw/1 'Segoe UI',Arial,sans-serif;text-align:center;white-space:nowrap}
+
+.seatflip-strip__copy small{display:none}
+@container (min-width:521px){
+ .seatflip-strip__copy strong{font-size:2.9cqw}
+ .seatflip-strip__copy em{font-size:3.4cqw}
+ .seatflip-strip__copy small{display:block;margin-top:.5cqw;font-size:max(11px,1.35cqw);font-weight:500;line-height:1.35;color:#e2f3f6}
+ .seatflip-strip__cta{min-width:14cqw;height:4.2cqw;margin-top:2cqw;font-size:max(12px,1.75cqw)}
+}
 
 .seatflip-square{position:relative;container-type:inline-size;isolation:isolate;box-sizing:border-box;width:100%;max-width:440px;aspect-ratio:1;margin-inline:auto;overflow:hidden;border-radius:18px;background:#143a5c;color:#fff;box-shadow:0 10px 24px #07203438}
 .seatflip-sky{position:absolute;inset:0;width:100%;height:100%}

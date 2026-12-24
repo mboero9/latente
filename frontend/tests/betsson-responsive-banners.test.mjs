@@ -23,9 +23,10 @@ test("home and sports pages use the sponsor carousel directly, excluding match p
   assert.match(styles, /\.latente-home-top-row > \.sponsor-banners/);
 });
 
-test("sponsor links go directly to the two existing advertisers", () => {
+test("sponsor links go directly to the current advertisers", () => {
   assert.match(sponsors, /https:\/\/estudiohasandallago\.com\.ar\//);
-  assert.match(sponsors, /https:\/\/appes\.lat\//);
+  assert.match(sponsors, /seatflipUrl\(language, "carrusel"\)/);
+  assert.doesNotMatch(sponsors, /appes/i);
   assert.match(sponsors, /rel="noopener noreferrer sponsored"/);
   assert.doesNotMatch(sponsors, /createElement\(["']script["']\)|<iframe/);
 });

@@ -8,10 +8,9 @@ const main = read("main.tsx"), sponsors = read("sponsor-banners.tsx"), promo = r
 test("el cuadrado va justo debajo de las noticias del inicio", () => {
   assert.match(main, /<LatenteNotas \/><\/Suspense>\}\s*\{!league && <Suspense fallback=\{null\}><SeatflipPromo \/><\/Suspense>\}\s*\{!league && <HeardNotHurtPromo \/>\}/);
 });
-test("en celulares SeatFlip reemplaza las placas de APPES y el cuadrado no se repite", () => {
-  assert.match(sponsors, /if \(!hasan && phone\)/);
+test("SeatFlip se turna con Hasan Dal Lago en el carrusel y el cuadrado no se repite en celulares", () => {
+  assert.equal((sponsors.match(/brand: "seatflip"/g) || []).length, 3);
   assert.match(css, /@media\(max-width:650px\)\{\.seatflip-square\{display:none\}\}/);
-  assert.match(sponsors, /\(max-width: 650px\)/);
 });
 test("los enlaces son publicitarios y abren SeatFlip en los tres idiomas", () => {
   for (const url of ['"https://seatflip.us/es"', '"https://seatflip.us/"', '"https://seatflip.us/pt"']) assert.ok(strip.includes(url));
