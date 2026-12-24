@@ -5,16 +5,14 @@ import "./sponsor-banners.css";
 
 const messages = [
   { brand: "hasan", label: "CONTABLE · ORGANIZACIÓN Y BALANCES", title: "Información clara.", accent: "Gestión confiable.", detail: "Soluciones contables para personas, comercios y PyMEs.", number: 1 },
-  { brand: "appes", label: "SOLUCIONES PARA PROFESIONALES", title: "Asesoramiento profesional", accent: "potenciado por IA", detail: "Análisis, automatización y trazabilidad.", number: 1 },
+  { brand: "seatflip", number: 1 },
   { brand: "hasan", label: "IMPOSITIVO · PLANIFICACIÓN Y DDJJ", title: "Tus impuestos, en orden.", accent: "Más claridad para decidir.", detail: "Monotributo, liquidaciones y seguimiento de obligaciones.", number: 2 },
-  { brand: "appes", label: "DERECHO + INTELIGENCIA ARTIFICIAL", title: "Asesoramiento legal", accent: "asistido por IA", detail: "Contratos, expedientes y búsqueda jurídica.", number: 2 },
+  { brand: "seatflip", number: 2 },
   { brand: "hasan", label: "LABORAL · SUELDOS Y CARGAS SOCIALES", title: "Tu equipo, bien gestionado.", accent: "Acompañamiento cercano.", detail: "Liquidación de sueldos y gestión de cargas sociales.", number: 3 },
-  { brand: "appes", label: "CONTABILIDAD + AUTOMATIZACIÓN", title: "Asesoramiento contable", accent: "con más contexto", detail: "Conciliaciones, documentación y control.", number: 3 },
+  { brand: "seatflip", number: 3 },
 ] as const;
 const panels = [...messages, messages[0]];
 const HOLD_MS = 13000;
-// En celulares, las placas de APPES pasan a ser de SeatFlip.
-const PHONE = "(max-width: 650px)";
 
 /** One track owns the motion: entire panels slide without overlapping text.
  * The last panel duplicates the first for a seamless forward-only loop. */
@@ -26,7 +24,6 @@ export function SponsorBanners() {
   const [focused, setFocused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [visible, setVisible] = useState(true);
-  const [phone, setPhone] = useState(() => window.matchMedia(PHONE).matches);
   const language = useSiteLanguage();
   const track = useRef<HTMLDivElement>(null);
   const current = index % messages.length;
@@ -34,15 +31,11 @@ export function SponsorBanners() {
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
     const syncMotion = () => setReduced(query.matches);
-    const phoneQuery = window.matchMedia(PHONE);
-    const syncPhone = () => setPhone(phoneQuery.matches);
     const syncVisible = () => setVisible(!document.hidden);
-    syncMotion(); syncVisible(); syncPhone();
-    phoneQuery.addEventListener("change", syncPhone);
+    syncMotion(); syncVisible();
     query.addEventListener("change", syncMotion);
     document.addEventListener("visibilitychange", syncVisible);
     return () => {
-      phoneQuery.removeEventListener("change", syncPhone);
       query.removeEventListener("change", syncMotion);
       document.removeEventListener("visibilitychange", syncVisible);
     };
@@ -75,7 +68,7 @@ export function SponsorBanners() {
   };
 
   return (
-    <section class="sponsor-banners" aria-label={`Publicidad: Hasan Dal Lago y ${phone ? "SeatFlip" : "APPES"}`} aria-roledescription="carrusel"
+    <section class="sponsor-banners" aria-label="Publicidad: Hasan Dal Lago y SeatFlip" aria-roledescription="carrusel"
       onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
       onFocusIn={() => setFocused(true)}
       onFocusOut={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false); }}>
@@ -86,23 +79,21 @@ export function SponsorBanners() {
           setResetting(true); setIndex(0);
         }}>
         {panels.map((message, position) => {
-          const hasan = message.brand === "hasan";
           const active = position === index;
-          if (!hasan && phone) {
+          if (message.brand === "seatflip") {
             const text = STRIP_TEXT[language], [title, accent] = text.lines[message.number - 1];
             return <a key={`seatflip-${position}`} class="sponsor-banner sponsor-banner--seatflip" data-no-translate
-              href={seatflipUrl(language, "celular")} target="_blank" rel="noopener noreferrer sponsored" tabIndex={active ? 0 : -1}
+              href={seatflipUrl(language, "carrusel")} target="_blank" rel="noopener noreferrer sponsored" tabIndex={active ? 0 : -1}
               aria-hidden={!active} aria-label={`SeatFlip: ${title} ${accent}. ${text.open}`}>
               <SeatflipStrip language={language} number={message.number} paused={paused} />
             </a>;
           }
-          return <a key={position} class={`sponsor-banner sponsor-banner--${message.brand}`}
-            href={hasan ? "https://estudiohasandallago.com.ar/" : "https://appes.lat/"}
+          return <a key={position} class="sponsor-banner sponsor-banner--hasan"
+            href="https://estudiohasandallago.com.ar/"
             target="_blank" rel="noopener noreferrer sponsored" tabIndex={active ? 0 : -1}
-            aria-hidden={!active} aria-label={`${hasan ? "Hasan Dal Lago" : "APPES"}: ${message.title} ${message.accent}. Abrir sitio.`}>
+            aria-hidden={!active} aria-label={`Hasan Dal Lago: ${message.title} ${message.accent}. Abrir sitio.`}>
             <div class="sponsor-banner__brand">
-              {hasan ? <img class="sponsor-banner__hd-logo" src="/images/hasan-dal-lago-logo.webp" width="1536" height="1097" alt="Hasan | Dal Lago · Estudio Contable" decoding="async" />
-                : <><span class="sponsor-banner__appes-logo">appes</span><span class="sponsor-banner__brand-detail">LEGAL · CONTABLE · IA</span></>}
+              <img class="sponsor-banner__hd-logo" src="/images/hasan-dal-lago-logo.webp" width="1536" height="1097" alt="Hasan | Dal Lago · Estudio Contable" decoding="async" />
             </div>
             <div class="sponsor-banner__copy">
               <span class="sponsor-banner__eyebrow">{message.label}</span>
@@ -111,8 +102,8 @@ export function SponsorBanners() {
               <span class="sponsor-banner__detail">{message.detail}</span>
             </div>
             <div class="sponsor-banner__action">
-              <span class="sponsor-banner__invitation">{hasan ? "Tu próxima consulta" : "Tu próxima solución"}</span>
-              <span class="sponsor-banner__cta">{hasan ? "Consultar" : "Conocé APPES"}</span>
+              <span class="sponsor-banner__invitation">Tu próxima consulta</span>
+              <span class="sponsor-banner__cta">Consultar</span>
             </div>
           </a>;
         })}
