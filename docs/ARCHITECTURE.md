@@ -20,7 +20,7 @@ latente/
     compose.tunnel.yml
   scripts/               GitHub, backup y smoke test
   docs/                  arquitectura, validación y capturas
-  .github/workflows/ci.yml
+  .github/workflows/ci.yml, ci-servidor.yml, ci-despliegue.yml
   .env.example
   docker-compose.yml
   README.md

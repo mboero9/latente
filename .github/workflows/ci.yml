@@ -1,44 +1,14 @@
+# Sitio: en cada pull request. Al publicar, estas mismas pruebas corren en el armado de Railway (deploy/railway/Dockerfile).
 name: Verificar Latente
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: sitio-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  backend:
-    runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:17-alpine
-        env:
-          POSTGRES_USER: latente
-          POSTGRES_PASSWORD: test_only
-          POSTGRES_DB: latente_test
-        ports: [5432:5432]
-        options: >-
-          --health-cmd "pg_isready -U latente -d latente_test"
-          --health-interval 5s --health-timeout 3s --health-retries 15
-    env:
-      DATABASE_URL: postgresql+psycopg://latente:test_only@localhost:5432/latente_test
-      TEST_DATABASE_URL: postgresql+psycopg://latente:test_only@localhost:5432/latente_test
-      DATA_MODE: demo
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.13' }
-      - run: pip install -r requirements-dev.txt
-        working-directory: backend
-      - run: alembic upgrade head && python -m pytest -q && alembic check
-        working-directory: backend
-  instagram:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.13' }
-      - run: python -m pip install -r scripts/requirements-social.txt
-      - run: python -m unittest discover -s scripts/tests -p 'test_*.py' -v
   frontend:
     runs-on: ubuntu-latest
     steps:
@@ -53,103 +23,3 @@ jobs:
           path: frontend/dist/
           if-no-files-found: error
           retention-days: 14
-  cloudflare-config:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '24', cache: npm, cache-dependency-path: package-lock.json }
-      - run: npm ci --no-audit --no-fund
-      - run: npm audit --audit-level=high
-      - name: Validate existing Worker and assets without deploying
-        run: npx wrangler deploy --dry-run --outdir /tmp/latente-worker-check
-  docker:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: cp .env.example .env
-      - run: docker compose config --quiet && docker compose up -d --build
-      - run: curl --fail --retry 30 --retry-delay 2 --retry-all-errors --retry-connrefused http://localhost:8080/api/health
-      - run: bash scripts/smoke.sh
-      - if: always()
-        run: docker compose logs --no-color
-      - if: always()
-        run: docker compose down -v
-  railway:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: docker compose -f deploy/railway/compose.test.yml up -d --build
-      - run: |
-          curl --fail --retry 30 --retry-delay 2 --retry-all-errors --retry-connrefused http://localhost:8088/api/health
-          curl --fail --silent --show-error http://localhost:8088/ -o /tmp/latente-ci-index.html
-          grep -q '/assets/' /tmp/latente-ci-index.html
-          curl --fail http://localhost:8088/api/leagues | python -c 'import json,sys; r=json.load(sys.stdin); assert r["meta"]["mode"] == "demo" and len(r["data"]) == 12'
-          # One-shot ingest may exit and disappear before compose wait attaches.
-          # Poll the observable worker state instead of racing the container lifecycle.
-          for attempt in $(seq 1 40); do
-            if curl -fsS http://localhost:8088/api/status | python -c 'import json,sys; assert json.load(sys.stdin)["data"]["worker_online"]' 2>/dev/null; then
-              echo "Ingest confirmed in API status"
-              break
-            fi
-            if [ "$attempt" -eq 40 ]; then echo "::error::Ingest never reached worker_online"; exit 1; fi
-            sleep 3
-          done
-          curl --fail -s -D - -o /dev/null -H 'Origin: https://latente.dimebag.workers.dev' http://localhost:8088/api/leagues | grep -qi 'access-control-allow-origin: https://latente.dimebag.workers.dev'
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8088/.env)" = "404"
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8088/api/docs)" = "404"
-          # Security edge: scanners receive real 404s; mutation attempts get 405.
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8088/.env.production)" = "404"
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8088/.git/config)" = "404"
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8088/wp-json/)" = "404"
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8088/attack.php)" = "404"
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8088/config.sql)" = "404"
-          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:8088/)" = "405"
-          test "$(curl -s -o /dev/null -w '%{http_code}' -A 'Googlebot' http://localhost:8088/)" = "200"
-          test "$(curl -s -o /dev/null -w '%{http_code}' -A 'AdsBot-Google' http://localhost:8088/publicidad.html)" = "200"
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8088/ads.txt)" = "200"
-          # Public MCP server: JSON-RPC over POST through Nginx, no SSE stream.
-          curl -fsS -X POST http://localhost:8088/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
-            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' \
-            | python -c 'import json,sys; assert json.load(sys.stdin)["result"]["serverInfo"]["name"] == "latente"'
-          curl -fsS -X POST http://localhost:8088/mcp -H 'Content-Type: application/json' \
-            -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"matches","arguments":{}}}' \
-            | python -c 'import json,sys; r=json.load(sys.stdin)["result"]; assert not r["isError"] and r["structuredContent"]["matches"]'
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8088/mcp)" = "405"
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8088/.well-known/oauth-protected-resource)" = "404"
-          curl -fsSI http://localhost:8088/ | grep -qi 'strict-transport-security:'
-          curl -fsS http://localhost:8088/robots.txt | grep -q 'Sitemap: https://latente.ar/sitemap.xml'
-          # Own stories: one static page per story, listed per language, real 404s.
-          for path in /noticias /noticias/ /en/news/ /pt/noticias/; do
-            curl -fsS "http://localhost:8088$path" | grep -q 'class="tarjeta'
-          done
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8088/noticias/nota-que-no-existe/)" = "404"
-          curl -fsS http://localhost:8088/notas/es.json | python -c 'import json,sys,urllib.request as u; n=json.load(sys.stdin)["notas"][0]; assert u.urlopen("http://localhost:8088"+n["url"]).status == 200 and u.urlopen("http://localhost:8088"+n["imagen"]).headers["Content-Type"] == "image/jpeg"'
-          curl -fsS http://localhost:8088/sitemap.xml | grep -q 'https://latente.ar/noticias/'
-      - name: Verify uniform responses and image bursts
-        run: python scripts/check_railway_http.py
-      - name: Verify readiness during an API outage and recovery
-        run: |
-          docker compose -f deploy/railway/compose.test.yml stop api
-          python scripts/check_railway_http.py --api-unavailable
-          docker compose -f deploy/railway/compose.test.yml start api
-          curl --fail --retry 30 --retry-delay 2 --retry-all-errors --retry-connrefused http://localhost:8088/api/health
-          python scripts/check_railway_http.py
-      - name: OWASP ZAP passive baseline against disposable local stack
-        run: |
-          set +e
-          docker run --rm --network host \
-            -v "$PWD/security/zap-baseline.conf:/zap/wrk/policy.conf:ro" \
-            ghcr.io/zaproxy/zaproxy:2.17.1@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c zap-baseline.py \
-            -t http://127.0.0.1:8088 -m 1 -T 3 -c policy.conf -s
-          result=$?
-          if [ "$result" = 2 ]; then
-            echo "::warning::ZAP passive warnings require review; mandatory rules did not fail."
-            exit 0
-          fi
-          exit "$result"
-      - if: always()
-        run: docker compose -f deploy/railway/compose.test.yml logs --no-color
-      - if: always()
-        run: docker compose -f deploy/railway/compose.test.yml down -v
-

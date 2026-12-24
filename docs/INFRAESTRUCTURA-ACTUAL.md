@@ -59,7 +59,7 @@ API e ingest tienen límites configurados de 1 CPU y 500.000.000 bytes. Se restr
 
 Nginx conserva limitación de peticiones y conexiones, CORS explícito de API, métodos acotados, bloqueo de rutas sensibles, CSP con nonce, HSTS y cabeceras de seguridad. PostgreSQL no está expuesto públicamente. Las claves de proveedores y correo permanecen en variables protegidas: no se enumeran valores.
 
-Los PR ejecutan backend/PostgreSQL, frontend, scripts editoriales, Docker, integración Railway y auditorías. La ampliación DevSecOps agrega Opengrep, Gitleaks, Trivy y ZAP; estado y límites en [AI-DEVSECOPS.md](AI-DEVSECOPS.md). Cada entrega exige SHA correcto, checks completos, deployment SUCCESS y comprobación pública. Las placas conservan su publicador y grupo de concurrencia originales.
+Los PR ejecutan las pruebas del sitio (`ci.yml`) y las auditorías. El servidor y los guiones se revisan cuando cambian (`ci-servidor.yml`), y Docker, Nginx y el Worker cuando cambia la infraestructura (`ci-despliegue.yml`): correr todo en cada cambio agotaba los minutos gratis de GitHub Actions. Al publicar, las pruebas del sitio corren además en el armado de Railway y, si fallan, queda la versión anterior. La ampliación DevSecOps agrega Opengrep, Gitleaks, Trivy y ZAP; estado y límites en [AI-DEVSECOPS.md](AI-DEVSECOPS.md). Cada entrega exige SHA correcto, checks completos, deployment SUCCESS y comprobación pública. Las placas conservan su publicador y grupo de concurrencia originales.
 
 ## Observabilidad y recuperación
 
@@ -67,7 +67,7 @@ Los PR ejecutan backend/PostgreSQL, frontend, scripts editoriales, Docker, integ
 | --- | --- | --- |
 | API, heartbeat y último éxito real | `/api/health`, `/api/status` | Distinguir servicio caído de proveedor sin cobertura |
 | Snapshots, fechas, filas y diagnósticos | `/api/sports/{sport}/datasets` | Guardar evidencia por disciplina; un diagnóstico reciente no cuenta como datos recientes |
-| Galería y JPG | `verify_social_hourly_live.py`, hashes y dimensiones | Preservar edición anterior válida; reintentos acotados y alerta tras 2 fallos |
+| Resumen en `/social/hora/` | API en vivo (`/api/news/activity`, `/api/fixtures`, `/api/scoreboard`) | Sin tarea programada ni edición guardada; si la API no responde, la página lo dice y reintenta. `scripts/social_hourly.py` quedó sin uso desde el 24/12/2026 |
 | Planificador bloqueado | Watchdog monotónico PR #200 | Salida no exitosa tras 15 minutos sin progreso; Railway reinicia y PostgreSQL libera el lock |
 | CPU, memoria, logs, HTTP y conexiones | RailQL, retención observada 7 días para logs/eventos y 90 días de métricas | Auditoría bajo demanda y seguimiento existente, sin nuevo servicio de monitoreo |
 | Fallo del release | SHA, checks, health y deployment previo | Gate acotado para rollback de aplicación; nunca rollback automático de base |

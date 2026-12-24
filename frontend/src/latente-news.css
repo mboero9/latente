@@ -61,8 +61,6 @@
 .latente-news-all-icon svg{width:27px;height:27px}
 .latente-news-tabs .sport-nav-logo--tall{width:18px}
 .latente-news-tabs .sport-nav-pictogram{font-size:24px}
-.latente-news-edition{display:block;margin:2px 0 13px;padding:8px 10px;border:1px solid var(--line);
-  border-radius:9px;color:var(--muted);background:var(--soft);font-size:.63rem;line-height:1.5}
 .latente-news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .latente-news-home .latente-news-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .latente-news-card{position:relative;min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);

@@ -14,6 +14,12 @@ COPY frontend/package*.json ./
 RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
 COPY --from=social /social-output/ ./public/instagram/automatico/
+# Las pruebas corren aca, sin gastar minutos de GitHub Actions: si una falla, Railway conserva
+# la version anterior. Tres de ellas leen archivos que estan fuera de frontend/.
+COPY deploy/railway/nginx.conf.template /deploy/railway/nginx.conf.template
+COPY deploy/cloudflare/ /deploy/cloudflare/
+COPY scripts/check_adsense_public.py /scripts/check_adsense_public.py
+RUN npm test
 # La copia servida por Nginx usa su propio /api. Cloudflare se compila por separado.
 RUN npm run build
 RUN node scripts/build-search-notification.mjs
