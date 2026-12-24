@@ -120,8 +120,9 @@
 /* Acceso a latente. news: logo arriba a la izquierda y texto debajo, alineado con el logo. */
 @media (max-width: 650px) {
   .mobile-athlete-link.mobile-news { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 6px; min-height: 74px; padding: 9px 10px; box-sizing: border-box; text-align: left; }
-  .mobile-athlete-link.mobile-news > .mobile-news-logo { flex: none; width: 86%; max-width: 152px; }
-  .mobile-news-logo img { display: block; width: 100%; height: auto; }
+  /* La caja reserva el alto del logo a lo ancho: al achicar la imagen, el texto de abajo no se mueve. */
+  .mobile-athlete-link.mobile-news > .mobile-news-logo { flex: none; width: 86%; max-width: 152px; aspect-ratio: 560 / 102; }
+  .mobile-news-logo img { display: block; width: 88%; height: auto; }
   .mobile-news-logo .logo-oscuro,
   :root[data-theme="dark"] .mobile-news-logo .logo-claro { display: none; }
   :root[data-theme="dark"] .mobile-news-logo .logo-oscuro { display: block; }
