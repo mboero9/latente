@@ -50,10 +50,7 @@ app = FastAPI(
     redoc_url=None,
     lifespan=lifespan,
 )
-# Resolve publisher photo metadata on demand with a strict source-host allowlist.
-# This is a read-only endpoint, not an image proxy or generic URL fetcher.
-from .news_photos import router as news_photos_router
-app.include_router(news_photos_router)
+# Headlines, publisher and link only: no publisher photo is fetched or served.
 from .activity_news import router as activity_news_router
 app.include_router(activity_news_router)
 from .clima import router as clima_router

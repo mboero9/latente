@@ -1,8 +1,8 @@
-"""Recent photo-backed sports headlines from attributable publisher RSS feeds.
+"""Recent sports headlines from attributable publisher RSS feeds.
 
 This is on-demand, half-hour cached discovery. Only headlines from the last
-36 hours are eligible for the current news panels. Stories enter the public response ONLY when the linked
-publisher article and its 640x360 photo can actually be fetched and resized.
+36 hours are eligible for the current news panels. Each one is shown as text,
+with its publisher and link, and never with the publisher's photo.
 Google News is used by the editorial agent for *discovery*, not as a substitute
 for a publisher article URL. Reuters has no active public RSS endpoint.
 """
@@ -23,7 +23,7 @@ import xml.etree.ElementTree as ET
 import httpx
 from fastapi import APIRouter, HTTPException, Request
 
-from .news_photos import _article_url
+from .news_links import _article_url
 
 router = APIRouter()
 ARG_TZ = ZoneInfo("America/Argentina/Buenos_Aires")
@@ -254,10 +254,7 @@ def _sport_news(sport: str, limit: int, lookback_hours: int = 36, country: str =
         -_story_relevance(x, country),
         -datetime.fromisoformat(x["published_at"]).timestamp(),
     ))
-    # Never block the news rail while downloading/resizing publisher photos:
-    # on a 500 MB instance concurrent image processing exhausted the API.
-    # /api/news/thumb fetches an image lazily for each *visible* article and
-    # returns 404 when unavailable, where the frontend shows a text card.
+    # Headlines only: publisher photos are never downloaded nor republished.
     return ranked[:limit]
 
 @lru_cache(maxsize=180)

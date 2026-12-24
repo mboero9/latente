@@ -124,34 +124,39 @@ def test_all_sports_news_budget_never_queries_21_simultaneous_feeds(monkeypatch)
     assert "nba" in visited
 
 
-def test_email_news_carries_real_photo_summary_source_and_date(monkeypatch):
-    from app.newsletter_digest import _email_photo_url
+def test_email_news_carries_summary_source_and_date_but_never_a_publisher_photo():
     now = local(2026, 11, 18, 16)
     sub = subscriber(sports=["futbol"], frequency="daily")
     item = {
         "title": "La selección argentina juega el próximo encuentro",
         "summary": "El entrenador confirmó la convocatoria para el próximo partido oficial.",
         "source": "Olé", "verified": True, "photo_verified": True,
+        "source_image": "https://www.ole.com.ar/images/2026/11/18/foto.jpg",
         "source_url": "https://www.ole.com.ar/futbol-internacional/seleccion-argentina-convocatoria.html",
         "published_at": "2026-11-18T14:20:00+00:00",
     }
-    photo = _email_photo_url(item)
-    assert photo.startswith("https://latente.ar/api/news/thumb?")
-    assert "url=" in photo and "title=" in photo
     payload = compose_digest(sub, "daily:test", now, due_slot("daily", now)[2],
                              {"futbol": [item]}, {"futbol": []})
     assert payload is not None
     html = payload["html"]
-    assert photo.replace("&", "&amp;") in html
-    assert "width=\"560\"" in html and "height=\"315\"" in html
     assert "La selección argentina" in html
     assert "El entrenador confirmó la convocatoria" in html
     assert "Olé" in html
     assert "Leer noticia" in html
     assert "Resumen diario" in html
     assert "16:00" in html and "16:00" in payload["text"]
-    # Never inject an unverified image into outbound emails.
-    assert not _email_photo_url({**item, "photo_verified": False})
+    # The only image is Latente's own logo.
+    assert html.count("<img ") == html.count('<img src="https://latente.ar/latente-logo-3d.png"') >= 1
+    assert "/api/news/thumb" not in html and "images/2026" not in html
+
+
+def test_the_api_no_longer_serves_publisher_photos():
+    from fastapi.testclient import TestClient
+    from app.main import app
+    client = TestClient(app)
+    query = {"url": "https://www.ole.com.ar/futbol-internacional/seleccion-argentina.html", "title": "La selección juega"}
+    for path in ("/api/news/thumb", "/api/news/photo"):
+        assert client.get(path, params=query).status_code == 404
 
 
 def test_daily_12hour_and_weekly_select_only_correct_news_windows():

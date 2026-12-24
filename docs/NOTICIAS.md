@@ -16,7 +16,7 @@ El logo de Latente News es el logo original de la portada (`frontend/public/late
 
 La cabecera lleva solo la fecha a la izquierda y el clima a la derecha, sin países. La fecha se pone al día en el navegador. El clima sale de `/api/clima` (`backend/app/clima.py`), con datos de MET Norway (CC BY 4.0, citados al pie; Martín aceptó sus condiciones el 23/12/2026): la ciudad se elige por la zona horaria del navegador, sin pedir la ubicación, y si no hay dato no se muestra nada. Los accesos a cada deporte usan los mismos logos que el menú de la aplicación (`frontend/scripts/notas/logos.mjs`).
 
-La zona de noticias de la portada y el acceso «Noticias» del menú siguen el selector de idioma del sitio. En la página de un deporte que todavía no tiene notas propias se conserva la zona anterior de titulares.
+La zona de noticias de la portada y el acceso «Noticias» del menú siguen el selector de idioma del sitio. En la página de un deporte que todavía no tiene notas propias se conserva la zona anterior de titulares: título, medio y enlace, sin la foto del medio, porque no hay licencia para mostrarla. Lo mismo vale para `/social/hora/` y el boletín por correo.
 
 ## Dónde está cada cosa
 

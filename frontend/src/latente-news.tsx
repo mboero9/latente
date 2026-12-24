@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from "preact/hooks";
 import "./latente-news.css";
 import { SportNavLogo } from "./sport-nav-logo";
 
-type Article = {kind:string;sport:string;id:string;title:string;source:string;source_url:string;published_at?:string;date?:string;image?:string;source_image?:string;thumb_image?:string;summary?:string;photo_verified?:boolean;language?:string;verified?:boolean};
+type Article = {kind:string;sport:string;id:string;title:string;source:string;source_url:string;published_at?:string;date?:string;summary?:string;language?:string;verified?:boolean};
 type Feed = {date_arg?:string;items?:Article[]};
 const names:Record<string,string>={futbol:"Fútbol",nba:"NBA",rugby:"Rugby",tenis:"Tenis",padel:"Pádel",nfl:"NFL",nhl:"NHL",f1:"Fórmula 1",mlb:"MLB",wnba:"WNBA",basketball:"Básquet",cricket:"Cricket",golf:"Golf",boxing:"Boxeo",mma:"MMA · UFC",motogp:"MotoGP",hockey:"Hockey césped",handball:"Handball",volleyball:"Vóley",badminton:"Bádminton",poker:"Póker",afl:"Fútbol australiano"};
 const emojis:Record<string,string>={futbol:"⚽",mls:"⚽",nba:"🏀",rugby:"🏉",tenis:"🎾",padel:"🎾",nfl:"🏈",nhl:"🏒",f1:"🏎️",mlb:"⚾",wnba:"🏀",basketball:"🏀",cricket:"🏏",golf:"⛳",boxing:"🥊",mma:"🥋",motogp:"🏍️",hockey:"🏑",handball:"🤾",volleyball:"🏐",badminton:"🏸",poker:"♠",afl:"🏉",motor:"🏁",otros:"🏅"};
@@ -121,22 +121,11 @@ const isRecentArticle=(article:Article)=>{
  const age=Date.now()-timestamp;
  return Number.isFinite(timestamp)&&age>=-10*60*1000&&age<=NEWS_MAX_AGE_MS;
 };
+// Titular, medio y enlace. Nunca la foto del medio: no hay licencia para mostrarla.
 function NewsCard({article,first}:{article:Article;first:boolean}){
- // Render a real, first-party 640x360 photo of the cited article. The
- // server returns 404 when unavailable, never an unrelated Latente placard.
- const [broken,setBroken]=useState(false);
- const image=article.thumb_image?.startsWith("/social/hora/thumbs/")
-   ? article.thumb_image
-   : "/api/news/thumb?"+new URLSearchParams({url:article.source_url,title:article.title}).toString();
- useEffect(()=>setBroken(false),[article.id,image]);
- return <a class={"latente-news-card"+(first?" latente-news-featured":"")+(broken?"":" latente-news-has-photo")} href={article.source_url} target="_blank" rel="noopener noreferrer">
-   {!broken&&<div class="latente-news-image latente-news-photo">
-     <img src={image} loading="lazy" decoding="async" width="640" height="360" alt={"Fotografía del artículo: "+article.title} onError={()=>setBroken(true)}/>
-     <span class="latente-news-chip"><SportNewsLogo sport={article.sport}/> {names[article.sport]||article.sport}</span>
-     <span class="latente-news-photo-credit">{article.source}</span>
-   </div>}
+ return <a class={"latente-news-card"+(first?" latente-news-featured":"")} href={article.source_url} target="_blank" rel="noopener noreferrer">
    <div class="latente-news-copy">
-     {broken&&<span class="latente-news-text-category"><SportNewsLogo sport={article.sport}/> {names[article.sport]||article.sport}</span>}
+     <span class="latente-news-text-category"><SportNewsLogo sport={article.sport}/> {names[article.sport]||article.sport}</span>
      <small>{labelDate(article.published_at||article.date)} · {article.source}</small>
      <h3>{article.title}</h3>
      {article.summary&&<p class="latente-news-summary">{article.summary}</p>}
@@ -211,9 +200,7 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
       (scope==="all"&&category==="all"
         ?countrySportRank(a.sport,visitorCountry)-countrySportRank(b.sport,visitorCountry):0)||
       localStoryScore(b,visitorCountry)-localStoryScore(a,visitorCountry)||
-      (b.published_at||b.date||"").localeCompare(a.published_at||a.date||"")||
-      Number(Boolean(b.photo_verified||b.thumb_image))-
-      Number(Boolean(a.photo_verified||a.thumb_image)));
+      (b.published_at||b.date||"").localeCompare(a.published_at||a.date||""));
  const categoryItems=scope==="all"&&category!=="all"?ordered.filter(a=>matchSport(a,category)):ordered;
  const exact=scope==="all"?categoryItems:categoryItems.filter(a=>matchSport(a,scope));
  // An activity rail must NEVER use fallback stories from another sport.
@@ -236,7 +223,7 @@ export function LatenteNews({sport,compact=false,vertical=false}:{sport?:string;
    {staticRecent&&data?.date_arg&&<small class="latente-news-edition">Edición: {labelDate(data.date_arg)} · Noticias de las últimas 36 horas</small>}
 
    {scope!=="all"&&<p class="latente-news-coverage-note" role="status">
-     {Math.min(exact.length,3)} titulares recientes de {names[scope]||scope} · Imágenes de la fuente cuando estén disponibles
+     {Math.min(exact.length,3)} titulares recientes de {names[scope]||scope} · Se leen en el medio que los publicó
      {freshLoading?" · consultando medios…":""}
    </p>}
    {visible.length?<div class="latente-news-grid">{visible.map((a,i)=><NewsCard key={a.id} article={a} first={i===0}/>)}</div>:

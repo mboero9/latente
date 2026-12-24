@@ -12,7 +12,6 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, time, timedelta, timezone
 from html import escape
-from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
 import httpx
@@ -248,16 +247,6 @@ def _date_label(raw: object) -> str:
         return ""
 
 
-def _email_photo_url(item: dict) -> str:
-    """Never infer images. The first-party 640x360 WebP route verifies each photo."""
-    from .news_photos import _article_url
-    link = str(item.get("source_url") or "")
-    title = str(item.get("title") or "")
-    if item.get("photo_verified") is not True or not _article_url(link) or len(title) < 6:
-        return ""
-    return "https://latente.ar/api/news/thumb?" + urlencode({"url": link, "title": title})
-
-
 def _news_in_window(item: dict, now: datetime, period: timedelta) -> bool:
     published = item.get("published_at")
     if not published:
@@ -274,6 +263,7 @@ def _news_in_window(item: dict, now: datetime, period: timedelta) -> bool:
 
 
 def _news_card(item: dict) -> str:
+    """Headline, publisher and link only: Latente has no licence for the publisher's photo."""
     title = escape(str(item["title"]))
     link = escape(str(item["source_url"]), quote=True)
     source = escape(str(item.get("source") or "Fuente"))
@@ -281,20 +271,10 @@ def _news_card(item: dict) -> str:
     summary = str(item.get("summary") or "").strip()[:220]
     summary_html = (f'<p style="margin:9px 0 12px;color:#b5c7d6;font-size:13px;line-height:1.55">'
                     f'{escape(summary)}</p>') if summary else ""
-    picture = _email_photo_url(item)
-    image_html = (
-        '<tr><td style="padding:0">'
-        f'<a href="{link}" style="text-decoration:none">'
-        f'<img src="{escape(picture, quote=True)}" width="560" height="315" '
-        f'alt="Foto de la noticia: {title}" '
-        'style="width:100%;max-width:560px;height:auto;display:block;border:0;'
-        'border-radius:12px 12px 0 0;background:#14263a"></a></td></tr>'
-    ) if picture else ""
     return (
         '<table role="presentation" cellpadding="0" cellspacing="0" border="0" '
         'style="width:100%;border:1px solid #2b4358;border-radius:12px;'
         'background:#13283c;margin-bottom:12px;overflow:hidden">'
-        + image_html
         + '<tr><td style="padding:16px">'
         + f'<p style="font-size:11px;letter-spacing:.4px;color:#9fb9cf;margin:0 0 7px">'
         + source + (" · " + date_label if date_label else "") + '</p>'

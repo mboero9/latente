@@ -9,14 +9,8 @@ function renderSection(target,items,type){
     const subset=items.filter(c=>c.kind===type&&c.sport===sport);
     for(const c of subset){
       const article=element("article","card");
-      if(type==="noticias"){
-        const img=element("img");
-        img.alt="Fotografía original de la noticia";
-        img.loading="lazy";img.decoding="async";img.width=640;img.height=360;
-        img.src=c.thumb_image||"/api/news/thumb?"+new URLSearchParams({url:c.source_url,title:c.title}).toString();
-        img.onerror=()=>img.remove();
-        article.append(img);
-      }else if(c.image){
+      // Las noticias van sin foto: es del medio que las publicó. Los partidos llevan la placa propia de Latente.
+      if(type!=="noticias"&&c.image){
         const img=element("img");img.src=c.image;img.loading="lazy";img.decoding="async";
         img.alt=(LABEL[sport]||sport)+": "+c.title;article.append(img);
       }
