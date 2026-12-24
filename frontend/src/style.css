@@ -5505,9 +5505,9 @@ footer .footer-developer { order: 5; }
   footer .footer-brand img.latente-footer-logo{display:block;width:150px;height:auto;max-height:55px;object-fit:contain;}
 }
 @layer responsive {
-  @media(max-width:650px){.header .brand .latente-full-logo{width:clamp(118px,32vw,150px);height:auto;max-height:51px;}}
-  @media(max-width:420px){.header .brand .latente-full-logo{width:clamp(108px,30vw,132px);height:auto;max-height:45px;}}
-  @media(max-width:360px){.header .brand .latente-full-logo{width:105px;height:auto;max-height:38px;}}
+  @media(max-width:650px){.header .brand .latente-full-logo{width:clamp(150px,35.5vw,172px);height:auto;max-height:58px;}}
+  @media(max-width:420px){.header .brand .latente-full-logo{width:clamp(130px,37vw,152px);height:auto;max-height:51px;}}
+  @media(max-width:360px){.header .brand .latente-full-logo{width:clamp(112px,36vw,130px);height:auto;max-height:44px;}}
 }
 
 
