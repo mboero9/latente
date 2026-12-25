@@ -36,13 +36,14 @@ test("se rechazan notas sin firma, sin dos medios, sin gráfica o con citas larg
   assert.match(con({ publicado: "2099-01-01T10:00:00-03:00" }).join(), /futura/);
 });
 
-test("la página de una nota lleva firma, fuentes, portada propia y dirección canónica", () => {
+test("la página de una nota lleva la firma de latente. news y no nombra las fuentes, que quedan en el archivo", () => {
   for (const n of notas) {
     const html = paginaNota(n, notas);
     assert.ok(html.includes('Por <strong class="autor">latente<b>.</b> <i>news</i></strong>') || html.includes('By <strong class="autor">latente<b>.</b> <i>news</i></strong>'));
     assert.doesNotMatch(html, /Boero/);
     assert.ok(html.includes(`<link rel="canonical" href="https://latente.ar${urlNota(n)}"/>`));
-    for (const f of n.fuentes) assert.ok(html.includes(f.url.replace(/&/g, "&amp;")), f.url);
+    for (const f of n.fuentes) assert.ok(!html.includes(f.url.replace(/&/g, "&amp;")), f.url);
+    assert.doesNotMatch(html, /class="fuentes"|"citation"/);
     // Solo se usan la ilustración propia, la marca y fotos de Wikimedia Commons; nunca imágenes de otros medios.
     for (const [, src] of html.matchAll(/<img src="([^"]+)"/g)) assert.match(src, /^(?:\/images\/(?:notas|brand)\/|https:\/\/thumb\.wikimedia\.org\/wikipedia\/commons\/thumb\/|https:\/\/images\.pexels\.com\/photos\/\d+\/|https:\/\/images\.unsplash\.com\/photo-)/);
     assert.ok(html.includes(`content="https://latente.ar/images/notas/${n.idioma}/${n.slug}.jpg"`), "al compartir se usa la portada propia");
@@ -106,19 +107,19 @@ test("la aplicación usa el idioma del sitio y conserva la zona anterior solo co
   assert.ok(existsSync(IMAGENES));
 });
 
-test("cada foto ajena lleva autor, licencia enlazada y página de origen; la propia, solo el epígrafe; todas, la ilustración de respaldo", () => {
+test("el crédito de una foto se ve solo en la nota y solo si la licencia lo exige; todas llevan epígrafe e ilustración de respaldo", () => {
   const conFoto = notas.filter((n) => n.foto);
   assert.ok(conFoto.length > 0);
   for (const n of conFoto) {
     const f = fotoNota(n), html = paginaNota(n, notas), figura = html.match(/<figure class="portada">[\s\S]*?<\/figure>/)[0];
-    if (f.propia) assert.ok(f.credito === "" && figura.includes(`${n.foto.epigrafe}</span>`) && !/Foto:|permiso/.test(figura), n.slug);
-    else assert.ok(figura.includes(n.foto.autor.replace(/&/g, "&amp;")) && figura.includes(f.licencia), n.slug);
-    if (f.pagina) assert.ok(figura.includes(`href="${f.pagina}"`));
-    if (f.urlLicencia) assert.ok(figura.includes(`href="${f.urlLicencia}"`));
+    // CC BY y CC BY-SA obligan a nombrar al autor, la licencia y la página; Pexels, Unsplash, CC0 y las propias, no.
+    if (/^CC BY/.test(n.foto.licencia || "")) assert.ok([n.foto.autor.replace(/&/g, "&amp;"), f.licencia, `href="${f.pagina}"`, `href="${f.urlLicencia}"`].every((x) => figura.includes(x)), n.slug);
+    else assert.ok(f.credito === "" && figura.includes(`${n.foto.epigrafe}</span>`) && !/(?:Foto|Photo):|permiso|href=/.test(figura), n.slug);
     assert.ok(figura.includes(`data-respaldo="/images/notas/${n.idioma}/${n.slug}.jpg"`));
-    assert.ok(paginasListado(n.idioma, notas).some((p) => p.html.includes(f.credito.replace(/&/g, "&amp;"))), "crédito en la tarjeta");
-    const enApp = resumen(n.idioma, notas).notas.find((x) => x.titulo === n.titulo);
-    if (enApp) assert.equal(enApp.foto.credito, f.credito);
+  }
+  for (const l of Object.keys(IDIOMAS)) {
+    assert.ok(paginasListado(l, notas).every((p) => !p.html.includes('class="credito"')), "las tarjetas van sin crédito");
+    assert.ok(resumen(l, notas).notas.every((x) => !x.foto || !("credito" in x.foto)));
   }
 });
 
@@ -141,7 +142,7 @@ test("se rechaza una foto sin autor, sin licencia libre o que no viene de Common
   assert.equal(fotoNota({ ...base, foto: { ...foto, commons: "La Bombonera 2.jpg" } }).src, "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/La_Bombonera_2.jpg/960px-La_Bombonera_2.jpg");
 });
 
-test("las fotos de Pexels y Unsplash se muestran desde su servidor, con autor y enlace a la página y a la licencia", () => {
+test("las fotos de Pexels y Unsplash se muestran desde su servidor y sin crédito a la vista, que su licencia no exige", () => {
   const comun = { ancho: 3000, alto: 2000, autor: "Ana Pérez", alt: "Un estadio de fútbol vacío", epigrafe: "El estadio, en mayo de 2024." };
   const pexels = { ...comun, pexels: "https://www.pexels.com/photo/estadio-vacio-18918176/" };
   const unsplash = { ...comun, unsplash: "photo-1596209949480-ddb7d40878f3", enlace: "https://unsplash.com/photos/people-in-a-stadium-lS-EK2vCbiI" };
@@ -152,8 +153,8 @@ test("las fotos de Pexels y Unsplash se muestran desde su servidor, con autor y 
     assert.match(probar(foto, { licencia: "CC0" }), /licencia/);
     assert.match(probar(foto, { commons: "Otra foto.jpg" }), /una sola/);
     const f = fotoNota({ ...base, foto }), figura = paginaNota({ ...base, foto }, notas).match(/<figure class="portada">[\s\S]*?<\/figure>/)[0];
-    assert.ok(figura.includes(`href="${f.pagina}"`) && figura.includes(`href="${f.urlLicencia}"`) && figura.includes("data-respaldo="));
-    assert.match(f.credito, /^Foto: Ana Pérez \/ (Pexels|Unsplash)$/);
+    assert.ok(f.credito === "" && figura.includes("data-respaldo=") && figura.includes("El estadio, en mayo de 2024.</span>") && !/Ana Pérez|href=/.test(figura));
+    assert.ok(f.pagina && f.urlLicencia && f.autor === "Ana Pérez", "el autor queda en el archivo y en los datos para buscadores");
   }
   assert.match(fotoNota({ ...base, foto: pexels }).src, /^https:\/\/images\.pexels\.com\/photos\/18918176\/pexels-photo-18918176\.jpeg\?/);
   assert.match(fotoNota({ ...base, foto: unsplash }).src, /^https:\/\/images\.unsplash\.com\/photo-1596209949480-ddb7d40878f3\?.*w=960&h=640$/);
@@ -174,14 +175,14 @@ test("ninguna foto se repite entre notas, tampoco entre idiomas", () => {
   assert.match(errores[0], /^es\/nota-de-prueba-a\.json: foto repetida, ya está en es\/nota-de-prueba-b\.json/);
 });
 
-test("el video va insertado desde YouTube, sin reproducción automática y con el canal y el enlace a la vista", () => {
+test("el video va insertado desde YouTube, sin reproducción automática y con el enlace a YouTube a la vista", () => {
   const bloque = { tipo: "video", youtube: "R8FOn4j7ntE", titulo: "Resumen del partido, por el canal de la liga.", canal: "NBA" }, probar = (cambios) => con({ cuerpo: [...base.cuerpo, { ...bloque, ...cambios }] }).join();
   assert.equal(probar({}), "");
   for (const mal of [{ youtube: "https://youtu.be/R8FOn4j7ntE" }, { youtube: "" }, { titulo: "Gol" }, { canal: "" }]) assert.match(probar(mal), /video:/);
   assert.match(con({ cuerpo: [...base.cuerpo, bloque, bloque, bloque] }).join(), /hasta dos/);
   const html = paginaNota({ ...base, cuerpo: [...base.cuerpo.filter((b) => b.tipo !== "video"), { ...bloque, titulo: 'Resumen "oficial" <b>' }] }, notas), figura = html.match(/<figure class="video">[\s\S]*?<\/figure>/)[0];
   assert.ok(figura.includes('src="https://www.youtube-nocookie.com/embed/R8FOn4j7ntE?rel=0&amp;playsinline=1"') && figura.includes('loading="lazy"'));
-  assert.ok(figura.includes("Video: NBA.") && figura.includes('href="https://www.youtube.com/watch?v=R8FOn4j7ntE"'));
+  assert.ok(figura.includes('href="https://www.youtube.com/watch?v=R8FOn4j7ntE"'));
   assert.doesNotMatch(figura, /autoplay|<b>|title="Resumen "/);
 });
 

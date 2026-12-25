@@ -29,9 +29,9 @@ La zona de noticias de la portada y el acceso «Noticias» del menú siguen el s
 ## Reglas editoriales
 
 1. Cada nota se escribe con palabras propias, sobre un hecho actual. No se traduce ni se parafrasea oración por oración una nota ajena.
-2. Todo dato (cifras, fechas, horarios, nombres, resultados) tiene que coincidir en dos medios distintos o más. Lo que figura en uno solo se omite o se atribuye en el texto a ese medio. Si dos medios se contradicen, el dato no va.
+2. Todo dato (cifras, fechas, horarios, nombres, resultados) tiene que coincidir en dos medios distintos o más. Lo que figura en uno solo se omite. Si dos medios se contradicen, el dato no va.
 3. Firma: `latente. news` en todas las notas (campo `autor`). No se inventan declaraciones, presencia en el lugar ni entrevistas propias.
-4. Los medios usados se citan en `fuentes`, con el enlace a la nota exacta. No se citan páginas que no se leyeron.
+4. La página no muestra de dónde sale la información: solo la firma `latente. news` (pedido de Martín, 24/12/2026). Los medios usados se anotan igual en `fuentes`, con el enlace a la nota exacta, y quedan en el archivo para poder revisar un dato. No se anotan páginas que no se leyeron. En el texto no se nombra al medio, con una excepción: la primicia o el rumor que tiene un solo medio, porque publicarlo como propio sería decir que Latente lo confirmó.
 5. Citas textuales: una por medio como máximo y de menos de 15 palabras.
 6. Gráficas y portadas siempre propias. Nada de imágenes de otros medios, escudos, logos oficiales ni dibujos que se les parezcan. Los equipos se reconocen por su nombre y los colores de la camiseta. Las fotos reales siguen las reglas de [Foto](#foto).
 7. Un rumor se presenta como rumor. No se escriben notas sobre la vida privada, la salud o causas judiciales de personas salvo que sea el hecho deportivo del día y esté confirmado oficialmente.
@@ -77,7 +77,7 @@ node tools/notas/instagram.mjs frontend/content/notas/es/mi-nota.json   # deja t
 
 - `1.jpg`: la portada en vertical (1080 × 1350). `2.jpg` a `4.jpg`: una placa por gráfica de la nota, hasta tres. Se miran antes de publicar.
 - `alt.json`: la descripción de cada imagen, en el mismo orden.
-- `texto.txt`: el posteo, con la firma «latente. news» y las fuentes. Antes de publicar se le suma un gancho en la primera línea y una pregunta al final de los párrafos; no puede pasar de 2200 caracteres.
+- `texto.txt`: el posteo, con la firma «latente. news», sin fuentes. Antes de publicar se le suma un gancho en la primera línea y una pregunta al final de los párrafos; no puede pasar de 2200 caracteres.
 
 La foto real de la nota no va en Instagram: ahí no hay forma de enlazar la licencia. Las imágenes no se suben al repo.
 
@@ -99,11 +99,11 @@ La foto real de la nota no va en Instagram: ahí no hay forma de enlazar la lice
   "cuerpo": [
     { "tipo": "p", "texto": "Entre 130 y 800 palabras en total. Admite **negrita**." },
     { "tipo": "h2", "texto": "Subtítulo" },
-    { "tipo": "grafica", "clase": "barras", "titulo": "…", "bajada": "unidad", "datos": "de quién son los datos", "filas": [] },
+    { "tipo": "grafica", "clase": "barras", "titulo": "…", "bajada": "unidad", "datos": "de quién son los datos, al 22 de diciembre", "filas": [] },
     { "tipo": "video", "youtube": "R8FOn4j7ntE", "titulo": "Qué se ve, con equipos y fecha.", "canal": "NBA" } // opcional, ver abajo
   ],
   "enlaces": [{ "texto": "Tabla", "url": "/#/table/128" }],
-  "fuentes": [{ "medio": "…", "titulo": "…", "url": "https://…" }]
+  "fuentes": [{ "medio": "…", "titulo": "…", "url": "https://…" }] // no se muestran, pero son obligatorias
 }
 ```
 
@@ -118,7 +118,7 @@ La foto real de la nota no va en Instagram: ahí no hay forma de enlazar la lice
 | `marcador` | Resultado con parciales | `equipos: [{nombre, color, parciales?, puntos, gano?}]`, `parciales?` (títulos), `total?` |
 | `cronologia` | Pasos en el tiempo | `hitos: [{fecha, titulo, texto?, destacado?}]` |
 
-Los colores van como `#rrggbb`. La gráfica tiene que sostener lo que dice la nota, con números verificados; nunca se completa con valores estimados.
+`datos` no se muestra: en la página sale solo la fecha de corte, si el texto termina en «, al 22 de diciembre». Los colores van como `#rrggbb`. La gráfica tiene que sostener lo que dice la nota, con números verificados; nunca se completa con valores estimados.
 
 ### Video
 
@@ -127,11 +127,11 @@ Una nota puede llevar hasta dos videos, insertados con el reproductor de YouTube
 1. Solo del canal que hizo el video o tiene los derechos: la liga, el torneo, el equipo o una señal que transmite esa competencia. Nunca de canales de fanáticos ni recopilaciones, aunque tengan más visitas.
 2. `youtube` son los 11 caracteres del enlace. Para confirmar el título y el canal: `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=CODIGO&format=json`. Si responde 401, el canal no permite insertarlo y no va.
 3. Tiene que ser del hecho, o del protagonista de la nota. El título dice qué es y de cuándo, para que nadie lo tome por algo de hoy.
-4. Si no hay uno que cumpla, la nota va sin video. Al pie queda siempre el enlace a YouTube, porque algunos canales limitan sus videos por país.
+4. Si no hay uno que cumpla, la nota va sin video. `canal` se completa siempre y no se muestra, porque ya lo dice el reproductor. Al pie queda el enlace a YouTube, porque algunos canales limitan sus videos por país.
 
 ### Foto
 
-Con `foto`, la nota y sus tarjetas muestran la foto real con autor y licencia. La portada ilustrada se sigue dibujando siempre: es la imagen al compartir el enlace y aparece sola si la foto no carga o si la nota no tiene foto.
+Con `foto`, la nota y sus tarjetas muestran la foto real. El crédito sale solo en la página de la nota y solo si la licencia lo exige: CC BY, CC BY-SA o una foto cedida por otra persona. Por eso conviene empezar por Pexels y Unsplash, que no lo piden. `autor` se completa siempre: queda en el archivo y en los datos para buscadores. La portada ilustrada se sigue dibujando siempre: es la imagen al compartir el enlace y aparece sola si la foto no carga o si la nota no tiene foto.
 
 ```jsonc
 {
@@ -162,7 +162,7 @@ Reglas:
 4. Tiene que ser del lugar, del equipo o de la competencia de la que habla la nota. El epígrafe dice de cuándo es, para que nadie la tome por una foto del hecho.
 5. No se edita ni se le agrega texto. Hay que abrirla y mirarla antes de usarla, y evitar las que tienen un escudo o una publicidad como tema principal.
 6. **No se repite ninguna foto.** Cada una va en una sola nota, aunque sea de otro día, de otro idioma o del mismo lugar. `npm run notas:revisar` rechaza la repetida y dice en qué nota ya está.
-7. No alcanza con buscar en Wikimedia: si ahí no hay una nueva, se busca en Unsplash y en Pexels. Unsplash suele tener canchas y carreras con el lugar escrito en la página. Si tampoco hay una buena, la nota va sin `foto` y muestra la ilustración.
+7. Primero se busca en Unsplash y en Pexels; si ahí no hay una buena, en Wikimedia. Unsplash suele tener canchas y carreras con el lugar escrito en la página. Si tampoco hay una buena, la nota va sin `foto` y muestra la ilustración.
 8. En Pexels y Unsplash el título lo pone el sitio y a veces se equivoca: vale lo que escribió el fotógrafo en la descripción y el lugar. Si la página no dice de qué equipo o qué cancha es, el epígrafe empieza con «Foto de archivo:» y no los nombra. No se usan fotos en las que se reconozca a chicos.
 
 #### Fotos que ya tiene Latente

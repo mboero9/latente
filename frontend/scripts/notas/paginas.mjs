@@ -72,19 +72,19 @@ ${cuerpo}
 `;
 }
 
-// Si Wikimedia no responde, noticias.js muestra la ilustración propia que va en data-respaldo.
+// Si el servidor de la foto no responde, noticias.js muestra la ilustración propia que va en data-respaldo.
 const imagen = (n, foto, { medidas, carga }) => foto
   ? `<img${foto.retrato ? ' class="retrato"' : ""} src="${esc(foto.src)}"${foto.srcset ? ` srcset="${esc(foto.srcset)}" sizes="${medidas}"` : ""} width="${foto.ancho}" height="${foto.alto}" alt="${esc(foto.alt)}" data-respaldo="${imagenNota(n)}" data-alt="${esc(n.portada.alt)}"${carga}/>`
   : `<img src="${imagenNota(n)}" width="1280" height="720" alt="${esc(n.portada.alt)}"${carga}/>`;
 const enlace = (url, t) => (url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>` : esc(t));
 
 /** Reproductor oficial de YouTube, sin reproducción automática. El enlace sirve si el canal lo limita por país. */
-const video = (v, t) => `<figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}?rel=0&amp;playsinline=1" title="${esc(v.titulo)}" width="800" height="450" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>${esc(v.titulo)} ${esc(t.video)}: ${esc(v.canal)}. ${enlace(`https://www.youtube.com/watch?v=${v.youtube}`, t.verVideo)}</figcaption></figure>`;
+const video = (v, t) => `<figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}?rel=0&amp;playsinline=1" title="${esc(v.titulo)}" width="800" height="450" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>${esc(v.titulo)} ${enlace(`https://www.youtube.com/watch?v=${v.youtube}`, t.verVideo)}</figcaption></figure>`;
 
 // Pieza de portada de diario: título, firma y foto. La foto queda al pie para que se alineen las de una misma fila.
 function tarjeta(n, { principal = false, resumen: conResumen = principal, nivel = 2, medidas = "(max-width:600px) 50vw, 290px" } = {}) {
   const foto = fotoNota(n);
-  return `<article class="tarjeta${principal ? " principal" : ""}"><a href="${urlNota(n)}"><div><h${nivel}>${esc(n.titulo)}</h${nivel}>${conResumen ? `<p class="resumen">${esc(n.bajada)}</p>` : ""}<p class="firma">${esc(IDIOMAS[n.idioma].t.por)} ${autor}<span>${esc(nombreDeporte(n.deporte, n.idioma))}</span></p></div><span class="imagen">${imagen(n, foto, { medidas: principal ? "(max-width:760px) 100vw, 740px" : medidas, carga: `${principal ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"` })}${foto?.credito ? `<small class="credito">${esc(foto.credito)}</small>` : ""}</span></a></article>`;
+  return `<article class="tarjeta${principal ? " principal" : ""}"><a href="${urlNota(n)}"><div><h${nivel}>${esc(n.titulo)}</h${nivel}>${conResumen ? `<p class="resumen">${esc(n.bajada)}</p>` : ""}<p class="firma">${esc(IDIOMAS[n.idioma].t.por)} ${autor}<span>${esc(nombreDeporte(n.deporte, n.idioma))}</span></p></div><span class="imagen">${imagen(n, foto, { medidas: principal ? "(max-width:760px) 100vw, 740px" : medidas, carga: `${principal ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"` })}</span></a></article>`;
 }
 
 /** Reparte n notas en filas de 4, 3, 2 y 3 columnas, sin dejar nunca una sola colgada al final. */
@@ -116,7 +116,7 @@ export function paginaNota(n, notas) {
   const foto = fotoNota(n);
   const otras = notas.filter((x) => x.idioma === n.idioma && x.slug !== n.slug);
   const mas = [...otras.filter((x) => x.deporte === n.deporte).slice(0, 2), ...otras].filter((x, i, a) => a.indexOf(x) === i).slice(0, 3);
-  const datos = [{ "@context": "https://schema.org", "@type": "NewsArticle", headline: n.titulo, description: n.bajada, inLanguage: c.html, datePublished: n.publicado, dateModified: n.actualizado || n.publicado, articleSection: dep, mainEntityOfPage: url, url, image: [...(foto ? [{ "@type": "ImageObject", url: foto.src.startsWith("/") ? ORIGEN + foto.src : foto.src, caption: foto.epigrafe, creditText: foto.credito || foto.autor, creator: { "@type": foto.propia ? "Organization" : "Person", name: foto.autor }, ...(foto.urlLicencia && { license: foto.urlLicencia }), ...(foto.pagina && { acquireLicensePage: foto.pagina }) }] : []), ORIGEN + imagenNota(n)], author: { "@type": "Organization", name: AUTOR, url: ORIGEN + c.base }, publisher: { "@type": "Organization", name: "Latente", url: ORIGEN + "/", logo: { "@type": "ImageObject", url: ORIGEN + "/latente-logo-3d.png" } }, citation: n.fuentes.map((f) => f.url), isAccessibleForFree: true },
+  const datos = [{ "@context": "https://schema.org", "@type": "NewsArticle", headline: n.titulo, description: n.bajada, inLanguage: c.html, datePublished: n.publicado, dateModified: n.actualizado || n.publicado, articleSection: dep, mainEntityOfPage: url, url, image: [...(foto ? [{ "@type": "ImageObject", url: foto.src.startsWith("/") ? ORIGEN + foto.src : foto.src, caption: foto.epigrafe, creditText: foto.credito || foto.autor, creator: { "@type": foto.propia ? "Organization" : "Person", name: foto.autor }, ...(foto.urlLicencia && { license: foto.urlLicencia }), ...(foto.pagina && { acquireLicensePage: foto.pagina }) }] : []), ORIGEN + imagenNota(n)], author: { "@type": "Organization", name: AUTOR, url: ORIGEN + c.base }, publisher: { "@type": "Organization", name: "Latente", url: ORIGEN + "/", logo: { "@type": "ImageObject", url: ORIGEN + "/latente-logo-3d.png" } }, isAccessibleForFree: true },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [[MARCA, c.base], [dep, rDep], [n.titulo, ruta]].map(([name, r], i) => ({ "@type": "ListItem", position: i + 1, name, item: ORIGEN + r })) }];
   const cuerpo = `<article class="nota">
 <nav class="migas" aria-label="${esc(t.noticias)}"><a href="${c.base}">${MARCA}</a><span aria-hidden="true">›</span><a href="${rDep}">${esc(dep)}</a></nav>
@@ -126,7 +126,6 @@ export function paginaNota(n, notas) {
 ${n.cuerpo.map((b) => (b.tipo === "p" ? `<p>${texto(b.texto)}</p>` : b.tipo === "h2" ? `<h2>${esc(b.texto)}</h2>` : b.tipo === "video" ? video(b, t) : grafica(b, n.idioma))).join("\n")}
 </div>
 ${n.enlaces?.length ? `<aside class="seguir"><strong>${esc(t.seguir)}</strong>${n.enlaces.map((x) => `<a href="${esc(x.url)}">${esc(x.texto)}</a>`).join("")}</aside>` : ""}
-<section class="fuentes" aria-labelledby="fuentes"><h2 id="fuentes">${esc(t.fuentes)}</h2><p>${esc(t.fuentesTexto)}</p><ul>${n.fuentes.map((f) => `<li><strong>${esc(f.medio)}</strong><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.titulo)}</a></li>`).join("")}</ul></section>
 <div class="compartir" data-ruta="${ruta}" data-titulo="${esc(n.titulo)}" data-listo="${esc(t.copiado)}" hidden><button type="button" data-metodo="whatsapp">${esc(t.whatsapp)}</button><button type="button" data-metodo="copy">${esc(t.copiar)}</button><span role="status"></span></div>
 </article>
 ${mas.length ? `<section class="mas"><h2>${esc(t.mas)}</h2><div class="fila fila-3">${mas.map((x) => tarjeta(x, { nivel: 3, medidas: MEDIDAS[3] })).join("")}</div><p><a class="boton" href="${c.base}">${esc(t.volver)}</a></p></section>` : ""}`;
@@ -156,7 +155,7 @@ ${hojas > 1 ? `<nav class="hojas" aria-label="${esc(t.hoja)}">${i > 1 ? `<a clas
   });
 }
 
-const resumenFoto = (n) => { const f = fotoNota(n); return f ? { foto: { src: f.src, srcset: f.srcset, alt: f.alt, credito: f.credito, ...(f.retrato ? { retrato: true } : {}) } } : {}; };
+const resumenFoto = (n) => { const f = fotoNota(n); return f ? { foto: { src: f.src, srcset: f.srcset, alt: f.alt, ...(f.retrato ? { retrato: true } : {}) } } : {}; };
 
 // Las 60 más nuevas y, además, las últimas seis de cada deporte: así ninguno se queda sin notas en su página.
 const vigentes = (notas) => { const van = {}; return notas.filter((n, i) => { van[n.deporte] = (van[n.deporte] || 0) + 1; return i < 60 || van[n.deporte] <= 6; }); };

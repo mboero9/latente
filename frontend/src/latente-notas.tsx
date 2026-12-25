@@ -9,7 +9,7 @@ import "./latente-notas.css";
 // estáticas; esta zona lee el resumen JSON del idioma elegido en el sitio y lo muestra
 // como la portada de un diario: título, firma y foto, con la nota principal a lo ancho.
 const VISIBLES = 7;
-type Nota = { titulo: string; bajada: string; deporte: string; nombre_deporte: string; url: string; imagen: string; alt: string; foto?: { src: string; srcset: string; alt: string; credito: string; retrato?: boolean }; publicado: string; autor: string };
+type Nota = { titulo: string; bajada: string; deporte: string; nombre_deporte: string; url: string; imagen: string; alt: string; foto?: { src: string; srcset: string; alt: string; retrato?: boolean }; publicado: string; autor: string };
 
 const NEWS_PATH: Record<Language, string> = { es: "/noticias/", en: "/en/news/", pt: "/pt/noticias/" };
 const TEXTS: Record<Language, { latest: string; all: string; by: string; more: string; less: string; bySport: string; every: string; loading: string; error: string; retry: string; locale: string }> = {
@@ -41,14 +41,13 @@ function Autor({ name }: { name: string }) {
   return <b>{parts ? <>{parts[1]}<em>.</em> <i>{parts[3]}</i></> : name}</b>;
 }
 
-/** Foto real con su crédito; si no carga, la ilustración propia de la nota. */
+/** Foto real; si no carga, la ilustración propia de la nota. */
 function NotaImagen({ note, main }: { note: Nota; main: boolean }) {
   const [failed, setFailed] = useState(false);
   const photo = failed ? undefined : note.foto;
   return <span class="latente-nota-imagen">
     {photo ? <img key="foto" class={photo.retrato ? "retrato" : undefined} src={photo.src} srcset={photo.srcset || undefined} sizes={main ? "(max-width:600px) 100vw, 440px" : "(max-width:600px) 50vw, 215px"} width="960" height="540" loading="lazy" decoding="async" alt={photo.alt} onError={() => setFailed(true)} />
       : <img key="ilustracion" src={note.imagen} width="1280" height="720" loading="lazy" decoding="async" alt={note.alt} />}
-    {photo?.credito && <small>{photo.credito}</small>}
   </span>;
 }
 

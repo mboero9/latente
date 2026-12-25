@@ -13,14 +13,14 @@ import { AUTOR, nombreDeporte } from "../../frontend/scripts/notas/modelo.mjs";
 const AQUI = dirname(fileURLToPath(import.meta.url)), RAIZ = resolve(AQUI, "../.."), MAXIMO = 2200;
 const nota = JSON.parse(readFileSync(resolve(process.argv[2]), "utf8")), carpeta = resolve(process.argv[3] || join("/tmp/instagram", nota.slug));
 const TIPOS = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".png": "image/png", ".woff2": "font/woff2", ".woff": "font/woff" };
-const TEXTOS = { es: ["📊 La nota completa, con gráficos y fuentes: latente.ar/noticias", "✍️ Por", "Fuentes"], en: ["📊 Full story, with charts and sources: latente.ar/en/news", "✍️ By", "Sources"], pt: ["📊 A matéria completa, com gráficos e fontes: latente.ar/pt/noticias", "✍️ Por", "Fontes"] };
+const TEXTOS = { es: ["📊 La nota completa, con gráficos: latente.ar/noticias", "✍️ Por"], en: ["📊 Full story, with charts: latente.ar/en/news", "✍️ By"], pt: ["📊 A matéria completa, com gráficos: latente.ar/pt/noticias", "✍️ Por"] };
 
-/** El posteo: título, bajada, los párrafos de la nota que entren, enlace, etiquetas, firma y fuentes. */
+/** El posteo: título, bajada, los párrafos de la nota que entren, enlace, etiquetas y firma. */
 function texto(n) {
-  const [enlace, por, fuentes] = TEXTOS[n.idioma], medios = [...new Set(n.fuentes.map((f) => f.medio))];
+  const [enlace, por] = TEXTOS[n.idioma];
   const etiqueta = (s) => "#" + s.normalize("NFC").replace(/[^\p{L}\p{N}]+/gu, " ").trim().split(" ").map((p) => p[0].toUpperCase() + p.slice(1)).join("");
   const etiquetas = [...new Set([n.competicion, nombreDeporte(n.deporte, n.idioma), "Latente"].filter(Boolean).map(etiqueta))].join(" ");
-  const cierre = [enlace, etiquetas, `${por} ${AUTOR}`, `${fuentes}: ${medios.join(", ")}`].join("\n\n"), partes = [n.titulo, n.bajada];
+  const cierre = [enlace, etiquetas, `${por} ${AUTOR}`].join("\n\n"), partes = [n.titulo, n.bajada];
   for (const b of n.cuerpo) { if (b.tipo !== "p") continue; if ([...partes, b.texto, cierre].join("\n\n").length > MAXIMO) break; partes.push(b.texto.replace(/\*\*/g, "")); }
   return [...partes, cierre].join("\n\n");
 }

@@ -29,6 +29,7 @@ const DIBUJAR = {
 };
 
 export function grafica(g, idioma) {
-  const t = IDIOMAS[idioma].t;
-  return `<figure class="grafica grafica-${esc(g.clase)}"><figcaption class="g-titulo">${esc(g.titulo)}${g.bajada ? `<small>${esc(g.bajada)}</small>` : ""}</figcaption>${DIBUJAR[g.clase](g)}<p class="g-pie">${esc(t.grafico)} · ${esc(t.datos)}: ${esc(g.datos)}</p></figure>`;
+  // El origen de los datos queda en el archivo de la nota; en la página solo va la fecha de corte, si la tiene.
+  const t = IDIOMAS[idioma].t, corte = /,\s*((?:al|hasta|até|as of|through) .+)$/.exec(g.datos)?.[1];
+  return `<figure class="grafica grafica-${esc(g.clase)}"><figcaption class="g-titulo">${esc(g.titulo)}${g.bajada ? `<small>${esc(g.bajada)}</small>` : ""}</figcaption>${DIBUJAR[g.clase](g)}<p class="g-pie">${esc(t.grafico)}${corte ? `, ${esc(corte)}` : ""}</p></figure>`;
 }

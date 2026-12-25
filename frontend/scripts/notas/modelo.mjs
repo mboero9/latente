@@ -18,9 +18,9 @@ export const IDIOMAS = {
     paises: { AR: "Argentina", ES: "España", UY: "Uruguay", CL: "Chile", PY: "Paraguay", BO: "Bolivia", PE: "Perú", CO: "Colombia", EC: "Ecuador", VE: "Venezuela" },
     t: {
       noticias: "Noticias", clima: "Clima",
-      descripcion: "Notas propias de Latente sobre el deporte argentino, español y sudamericano: fútbol, Fórmula 1, rugby, básquet, tenis y más, con gráficos y fuentes.",
-      todas: "Todas", filtrar: "Filtrar por deporte", por: "Por", fuentes: "Fuentes", fuentesTexto: "Escribimos esta nota con información publicada por estos medios:",
-      mas: "Más notas", volver: "Todas las notas", seguir: "Seguilo en Latente", portada: "Ilustración: Latente", foto: "Foto", video: "Video", verVideo: "Ver en YouTube", dominio: "dominio público", grafico: "Gráfico: Latente", datos: "Datos",
+      descripcion: "Notas propias de Latente sobre el deporte argentino, español y sudamericano: fútbol, Fórmula 1, rugby, básquet, tenis y más, con gráficos propios.",
+      todas: "Todas", filtrar: "Filtrar por deporte", por: "Por",
+      mas: "Más notas", volver: "Todas las notas", seguir: "Seguilo en Latente", portada: "Ilustración: Latente", foto: "Foto", video: "Video", verVideo: "Ver en YouTube", dominio: "dominio público", grafico: "Gráfico: Latente",
       anteriores: "Notas anteriores", siguientes: "Notas más nuevas", hoja: "Página", vacio: "Todavía no hay notas de este deporte.", hora: "hora argentina",
       partidos: "Partidos", ligas: "Ligas", ver: "Dónde ver", historico: "Histórico", saltar: "Saltar al contenido", tema: "Cambiar entre modo claro y oscuro", idioma: "Idioma", copiar: "Copiar enlace", copiado: "Enlace copiado", whatsapp: "Compartir por WhatsApp",
       sobre: "Sobre Latente", metodologia: "Fuentes y metodología", privacidad: "Privacidad", pie: "Sitio deportivo independiente.", inicio: "Partidos y resultados",
@@ -32,9 +32,9 @@ export const IDIOMAS = {
     paises: { US: "United States", CA: "Canada", GB: "United Kingdom" },
     t: {
       noticias: "News", clima: "Weather",
-      descripcion: "Original Latente stories on US, Canadian and British sport: NFL, NBA, NHL, football, rugby and more, with charts and sources.",
-      todas: "All", filtrar: "Filter by sport", por: "By", fuentes: "Sources", fuentesTexto: "This story was written from reporting published by:",
-      mas: "More stories", volver: "All stories", seguir: "Follow it on Latente", portada: "Illustration: Latente", foto: "Photo", video: "Video", verVideo: "Watch on YouTube", dominio: "public domain", grafico: "Chart: Latente", datos: "Data",
+      descripcion: "Original Latente stories on US, Canadian and British sport: NFL, NBA, NHL, football, rugby and more, with original charts.",
+      todas: "All", filtrar: "Filter by sport", por: "By",
+      mas: "More stories", volver: "All stories", seguir: "Follow it on Latente", portada: "Illustration: Latente", foto: "Photo", video: "Video", verVideo: "Watch on YouTube", dominio: "public domain", grafico: "Chart: Latente",
       anteriores: "Older stories", siguientes: "Newer stories", hoja: "Page", vacio: "No stories on this sport yet.", hora: "ET",
       partidos: "Matches", ligas: "Leagues", ver: "Where to watch", historico: "History", saltar: "Skip to content", tema: "Switch between light and dark mode", idioma: "Language", copiar: "Copy link", copiado: "Link copied", whatsapp: "Share on WhatsApp",
       sobre: "About Latente", metodologia: "Sources and methodology", privacidad: "Privacy", pie: "Independent sports website.", inicio: "Matches and results",
@@ -46,9 +46,9 @@ export const IDIOMAS = {
     paises: { BR: "Brasil", PT: "Portugal" },
     t: {
       noticias: "Notícias", clima: "Clima",
-      descripcion: "Textos próprios do Latente sobre o esporte do Brasil e de Portugal: futebol, tênis, Fórmula 1, vôlei e mais, com gráficos e fontes.",
-      todas: "Todas", filtrar: "Filtrar por esporte", por: "Por", fuentes: "Fontes", fuentesTexto: "Escrevemos este texto com informações publicadas por estes veículos:",
-      mas: "Mais notícias", volver: "Todas as notícias", seguir: "Acompanhe no Latente", portada: "Ilustração: Latente", foto: "Foto", video: "Vídeo", verVideo: "Ver no YouTube", dominio: "domínio público", grafico: "Gráfico: Latente", datos: "Dados",
+      descripcion: "Textos próprios do Latente sobre o esporte do Brasil e de Portugal: futebol, tênis, Fórmula 1, vôlei e mais, com gráficos próprios.",
+      todas: "Todas", filtrar: "Filtrar por esporte", por: "Por",
+      mas: "Mais notícias", volver: "Todas as notícias", seguir: "Acompanhe no Latente", portada: "Ilustração: Latente", foto: "Foto", video: "Vídeo", verVideo: "Ver no YouTube", dominio: "domínio público", grafico: "Gráfico: Latente",
       anteriores: "Notícias anteriores", siguientes: "Notícias mais novas", hoja: "Página", vacio: "Ainda não há notícias deste esporte.", hora: "horário de Brasília",
       partidos: "Jogos", ligas: "Ligas", ver: "Onde assistir", historico: "Histórico", saltar: "Ir para o conteúdo", tema: "Alternar entre modo claro e escuro", idioma: "Idioma", copiar: "Copiar link", copiado: "Link copiado", whatsapp: "Compartilhar no WhatsApp",
       sobre: "Sobre o Latente", metodologia: "Fontes e metodologia", privacidad: "Privacidade", pie: "Site esportivo independente.", inicio: "Jogos e resultados",
@@ -73,7 +73,8 @@ export const rutaDeporte = (d, l) => nombreDeporte(d, l).normalize("NFD").replac
 export const urlNota = (n) => IDIOMAS[n.idioma].base + n.slug + "/";
 export const imagenNota = (n) => `/images/notas/${n.idioma}/${n.slug}.jpg`;
 
-// Fotos reales. Las de Wikimedia Commons, Pexels y Unsplash se muestran desde su servidor, sin copiarlas; las
+// Fotos reales. El crédito se ve solo cuando la licencia lo exige (CC BY y CC BY-SA) o cuando la cedió otra persona.
+// Las de Wikimedia Commons, Pexels y Unsplash se muestran desde su servidor, sin copiarlas; las
 // que aporta Martín se guardan en public/images/notas/fotos. Sin autor y licencia, la nota no se publica.
 // Ninguna se repite entre notas: lo controla leerNotas().
 const CC = /^CC (BY|BY-SA) (\d\.\d)(?: ([a-z]{2,3}))?$/;
@@ -100,14 +101,14 @@ export function fotoNota(n) {
   // Las propias van solo con su epígrafe; las cedidas, con el autor. La licencia se nombra cuando es libre, porque lo exige.
   const propia = f.licencia === "permiso" && f.autor === AUTOR;
   const licencia = f.licencia === "Public domain" ? t.dominio : f.licencia === "permiso" ? "" : f.licencia;
-  const comun = { retrato: f.alto > f.ancho, alt: f.alt, epigrafe: f.epigrafe, autor: f.autor, licencia, urlLicencia: urlLicencia(f.licencia), propia, credito: propia ? "" : `${t.foto}: ${[f.autor, licencia].filter(Boolean).join(" / ")}` };
+  const comun = { retrato: f.alto > f.ancho, alt: f.alt, epigrafe: f.epigrafe, autor: f.autor, licencia, urlLicencia: urlLicencia(f.licencia), propia, credito: propia || (f.licencia !== "permiso" && !CC.test(f.licencia)) ? "" : `${t.foto}: ${[f.autor, licencia].filter(Boolean).join(" / ")}` };
   if (f.archivo) return { ...comun, src: `/images/notas/fotos/${f.archivo}`, srcset: "", ancho: f.ancho, alto: f.alto, pagina: f.enlace || "", sitio: "" };
   const b = bancoDe(f);
   if (b) {
     const alto = (w) => Math.round((w * f.alto) / f.ancho), id = claveFoto(f).split(" ")[1];
     const mini = b === "pexels" ? (w) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`
       : (w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&q=75&w=${w}&h=${alto(w)}`;
-    return { ...comun, licencia: BANCOS[b].nombre, urlLicencia: BANCOS[b].licencia, credito: `${t.foto}: ${f.autor} / ${BANCOS[b].nombre}`, src: mini(960), srcset: [500, 960, 1280].map((w) => `${mini(w)} ${w}w`).join(", "), ancho: 1280, alto: alto(1280), pagina: b === "pexels" ? f.pexels : f.enlace, sitio: "" };
+    return { ...comun, licencia: BANCOS[b].nombre, urlLicencia: BANCOS[b].licencia, src: mini(960), srcset: [500, 960, 1280].map((w) => `${mini(w)} ${w}w`).join(", "), ancho: 1280, alto: alto(1280), pagina: b === "pexels" ? f.pexels : f.enlace, sitio: "" };
   }
   const nombre = f.commons.replace(/ /g, "_"), h = createHash("md5").update(nombre).digest("hex");
   const mini = (w) => `https://thumb.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h.slice(0, 2)}/${enUrl(nombre)}/${w}px-${enUrl(nombre)}`;
