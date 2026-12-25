@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T15:51:00-03:00",
   "foto": {
-    "commons": "Climate Pledge Arena View from Section 103.jpg",
-    "ancho": 2048,
-    "alto": 1542,
-    "autor": "Gold Broth",
-    "licencia": "CC BY 4.0",
-    "alt": "Partido de básquet femenino en el estadio de Seattle, visto desde la tribuna baja",
-    "epigrafe": "Seattle Storm contra Chicago Sky en el Climate Pledge Arena, el 16 de agosto de 2026."
+    "unsplash": "photo-1745896685054-0878f5d46232",
+    "enlace": "https://unsplash.com/photos/seattles-space-needle-towers-over-its-skyline-hYhYIen2gIs",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Wei Liang",
+    "alt": "La torre Space Needle y los edificios de Seattle",
+    "epigrafe": "Seattle, la ciudad donde juega Awa Fam, en una foto publicada en abril de 2025."
   },
   "portada": {
     "escena": "basquet",

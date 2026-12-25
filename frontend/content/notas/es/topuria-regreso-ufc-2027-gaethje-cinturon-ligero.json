@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T13:42:00-03:00",
   "foto": {
-    "commons": "UFC Fight Night Fiziev vs. Torres brand activation event in Baku Boulevard (88595).jpg",
-    "ancho": 4000,
-    "alto": 1800,
-    "autor": "Aykhan Zayedzadeh",
-    "licencia": "CC BY-SA 4.0",
-    "alt": "Público frente a un escenario negro con el logo rojo de la UFC, entre árboles",
-    "epigrafe": "Actividad para los fanáticos antes de una velada de la UFC en Bakú, el 24 de junio de 2026."
+    "unsplash": "photo-1545191050-96042d612b1f",
+    "enlace": "https://unsplash.com/photos/two-men-playing-ufc-inside-ring-5m4Z14SDL80",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Baylee Gramling",
+    "alt": "Dos hombres pelean adentro de una jaula",
+    "epigrafe": "Foto de archivo: dos peleadores en una jaula, publicada en diciembre de 2018."
   },
   "portada": {
     "escena": "estudio",

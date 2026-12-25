@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T15:46:00-03:00",
   "foto": {
-    "commons": "Two poker cards and poker chips 20170611.jpg",
-    "ancho": 4592,
-    "alto": 3448,
-    "autor": "Santeri Viinamäki",
-    "licencia": "CC BY-SA 4.0",
-    "alt": "Una mano levanta dos cartas de póker sobre un paño, con fichas azules, rojas y negras detrás",
-    "epigrafe": "Dos cartas y un montón de fichas de póker. Foto de archivo de junio de 2017."
+    "unsplash": "photo-1653495167982-51e02ce225c8",
+    "enlace": "https://unsplash.com/photos/a-stack-of-poker-chips-sitting-on-top-of-a-green-table-9DDTWY_WlGc",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Michał Parzuchowski",
+    "alt": "Una pila de fichas de póker sobre un paño verde",
+    "epigrafe": "Foto de archivo: fichas de póker, publicada en mayo de 2022."
   },
   "portada": {
     "escena": "estudio",

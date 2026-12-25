@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T16:03:00-03:00",
   "foto": {
-    "commons": "All Blacks vs Argentina - 10 August 2024 (3).jpg",
-    "ancho": 4000,
-    "alto": 1800,
-    "autor": "JaumeBG",
-    "licencia": "CC BY-SA 4.0",
-    "alt": "Jugadores de Los Pumas festejan en el campo de juego, con el estadio iluminado de fondo",
-    "epigrafe": "Los Pumas festejan el triunfo ante los All Blacks en Nueva Zelanda, el 10 de agosto de 2024."
+    "unsplash": "photo-1646350639591-e324c3e72b9c",
+    "enlace": "https://unsplash.com/photos/a-large-stadium-filled-with-lots-of-people-N38vLBBypS0",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Denise Jans",
+    "alt": "El Stade de France lleno durante un partido de rugby",
+    "epigrafe": "Foto de archivo: Francia contra los All Blacks en el Stade de France, publicada en marzo de 2022."
   },
   "portada": {
     "escena": "rugby",

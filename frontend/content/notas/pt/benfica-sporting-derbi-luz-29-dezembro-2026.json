@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T12:03:00-03:00",
   "foto": {
-    "commons": "Estádio da Luz em dia de jogo.jpg",
-    "ancho": 3600,
-    "alto": 1200,
-    "autor": "Filipe Fortes",
-    "licencia": "CC BY-SA 2.0",
-    "alt": "Vista panorâmica do Estádio da Luz cheio, à noite, durante um jogo do Benfica",
-    "epigrafe": "O Estádio da Luz em um jogo entre Benfica e Vitória de Guimarães, em agosto de 2007."
+    "unsplash": "photo-1512146011496-633707e32329",
+    "enlace": "https://unsplash.com/photos/white-and-red-stadium-photo-at-daytime-8S1ZaWv-SCE",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Martha Dominguez de Gouveia",
+    "alt": "O Estádio da Luz visto por dentro durante o dia",
+    "epigrafe": "O Estádio da Luz, em Lisboa, em foto publicada em dezembro de 2017."
   },
   "portada": {
     "escena": "futbol",

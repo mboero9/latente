@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T12:01:00-03:00",
   "foto": {
-    "commons": "Old Trafford, view from Stretford End 1.jpg",
-    "ancho": 4624,
-    "alto": 2604,
-    "autor": "Joris van Rooden",
-    "licencia": "CC BY-SA 4.0",
-    "alt": "Old Trafford at night, packed with fans, seen from behind the goal at the Stretford End",
-    "epigrafe": "Old Trafford before a Manchester United game against Chelsea in December 2023."
+    "unsplash": "photo-1612225404305-942c98647990",
+    "enlace": "https://unsplash.com/photos/a-large-crowd-of-people-in-a-stadium-31fsbs92slE",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Samuel Regan-Asante",
+    "alt": "A large crowd in the stands at Old Trafford",
+    "epigrafe": "Old Trafford, home of Manchester United, in a photo published in February 2021."
   },
   "portada": {
     "escena": "futbol",

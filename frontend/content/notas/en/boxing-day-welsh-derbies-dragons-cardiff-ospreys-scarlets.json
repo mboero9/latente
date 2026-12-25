@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T13:17:00-03:00",
   "foto": {
-    "commons": "2015 World Cup - Rugby ball at Cardiff Castle.jpg",
-    "ancho": 2590,
-    "alto": 1715,
-    "autor": "FruitMonkey",
-    "licencia": "CC BY-SA 4.0",
-    "alt": "A giant rugby ball that appears to have smashed into the stone wall of Cardiff Castle",
-    "epigrafe": "The giant rugby ball at Cardiff Castle during the 2015 World Cup. Photo from September 2015."
+    "unsplash": "photo-1707778241097-b7b940a652ea",
+    "enlace": "https://unsplash.com/photos/noC6Stn4vZo",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Callum Blacoe",
+    "alt": "The roof of the rugby stadium in Cardiff city centre",
+    "epigrafe": "The national stadium in Cardiff, in a photo published in February 2024."
   },
   "portada": {
     "escena": "rugby",

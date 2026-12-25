@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T13:47:00-03:00",
   "foto": {
-    "commons": "TD Garden, Celtics vs Warriors (53229612647).jpg",
-    "ancho": 4608,
-    "alto": 2592,
-    "autor": "Ethan Long",
-    "licencia": "CC BY-SA 2.0",
-    "alt": "Partido de los Celtics en el TD Garden de Boston, con el estadio lleno",
-    "epigrafe": "El TD Garden de Boston, la cancha de Hugo González, en un Celtics-Warriors de diciembre de 2021."
+    "unsplash": "photo-1638525136578-dab83303a71f",
+    "enlace": "https://unsplash.com/photos/a-crowd-of-people-standing-around-a-basketball-court-xnA9H5opHEE",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "The-Lore",
+    "alt": "El público alrededor de la cancha en un partido de la NBA",
+    "epigrafe": "Un partido entre Washington y Boston, el equipo de Hugo González, en octubre de 2021."
   },
   "portada": {
     "escena": "basquet",

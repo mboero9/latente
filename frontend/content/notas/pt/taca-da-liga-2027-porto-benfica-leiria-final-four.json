@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T13:20:00-03:00",
   "foto": {
-    "commons": "2026-09-20 View of Castelo de Leiria from the East 01.jpg",
-    "ancho": 3542,
-    "alto": 2362,
-    "autor": "Alexkom000",
-    "licencia": "CC BY 4.0",
-    "alt": "Castelo medieval de pedra no alto de um morro coberto de árvores, sob céu azul",
-    "epigrafe": "O castelo de Leiria, cidade que recebe a final four pela sétima vez seguida. Foto de setembro de 2026."
+    "unsplash": "photo-1631656018514-2c44419697aa",
+    "enlace": "https://unsplash.com/photos/a-red-and-white-stadium-building-with-people-standing-outside-22sG3cGZcr0",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Diogo Filipe",
+    "alt": "O Estádio da Luz visto de fora, com torcedores na entrada",
+    "epigrafe": "O Estádio da Luz, casa do Benfica, em foto publicada em setembro de 2021."
   },
   "portada": {
     "escena": "futbol",

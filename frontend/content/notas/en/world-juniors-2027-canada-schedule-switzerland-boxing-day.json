@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T13:19:00-03:00",
   "foto": {
-    "commons": "Ice hockey puck on ice 20180112.jpg",
-    "ancho": 4592,
-    "alto": 3448,
-    "autor": "Santeri Viinamäki",
-    "licencia": "CC BY-SA 4.0",
-    "alt": "A black hockey puck resting on scratched ice, with a goal out of focus behind it",
-    "epigrafe": "A puck on an outdoor rink. File photo from January 2018."
+    "unsplash": "photo-1549956847-f77eb7058468",
+    "enlace": "https://unsplash.com/photos/ice-hockey-players-on-rink-W2Hr3CQU8DI",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Markus Spiske",
+    "alt": "Ice hockey players during a game on an indoor rink",
+    "epigrafe": "File photo: an ice hockey game, published in February 2019."
   },
   "portada": {
     "escena": "hielo",

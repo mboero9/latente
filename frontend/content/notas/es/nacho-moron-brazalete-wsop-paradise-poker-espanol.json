@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T13:35:00-03:00",
   "foto": {
-    "commons": "World Series of Poker Marker with Chips (50016162521).jpg",
-    "ancho": 4096,
-    "alto": 2304,
-    "autor": "slgckgc",
-    "licencia": "CC BY 2.0",
-    "alt": "Ficha de repartidor de las World Series of Poker apoyada junto a pilas de fichas de colores",
-    "epigrafe": "Ficha de repartidor de las World Series of Poker. Foto de junio de 2020."
+    "unsplash": "photo-1511193311914-0346f16efe90",
+    "enlace": "https://unsplash.com/photos/person-playing-poker-oT-XbATcoTQ",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Michał Parzuchowski",
+    "alt": "Una persona juega sus cartas en una mesa de póker verde",
+    "epigrafe": "Foto de archivo: una noche de póker, publicada en noviembre de 2017."
   },
   "portada": {
     "escena": "estudio",

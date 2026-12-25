@@ -131,14 +131,14 @@ Una nota puede llevar hasta dos videos, insertados con el reproductor de YouTube
 
 ### Foto
 
-Con `foto`, la nota y sus tarjetas muestran la foto real. El crédito sale solo en la página de la nota y solo si la licencia lo exige: CC BY, CC BY-SA o una foto cedida por otra persona. Por eso conviene empezar por Pexels y Unsplash, que no lo piden. `autor` se completa siempre: queda en el archivo y en los datos para buscadores. La portada ilustrada se sigue dibujando siempre: es la imagen al compartir el enlace y aparece sola si la foto no carga o si la nota no tiene foto.
+Con `foto`, la nota y sus tarjetas muestran la foto real. Las notas van sin créditos a la vista (pedido de Martín, 24/12/2026), así que solo sirven fotos cuya licencia no obliga a mostrarlo: Unsplash, Pexels, CC0, dominio público y las propias. CC BY y CC BY-SA son libres, pero lo exigen, y `notas:revisar` las rechaza. La única excepción es una foto cedida por otra persona, que lleva su nombre. `autor` se completa siempre: queda en el archivo y en los datos para buscadores. La portada ilustrada se sigue dibujando siempre: es la imagen al compartir el enlace y aparece sola si la foto no carga o si la nota no tiene foto.
 
 ```jsonc
 {
-  "commons": "Estadio Alberto J. Armando field view.jpg", // nombre del archivo en Wikimedia Commons, sin «File:»
+  "commons": "Nombre del archivo.jpg", // nombre del archivo en Wikimedia Commons, sin «File:»
   "ancho": 6466, "alto": 4311,             // medidas del original; 1000 píxeles de ancho o más, mejor apaisada
-  "autor": "Ministerio de Cultura de la Nación", // tal como figura en Commons
-  "licencia": "CC BY-SA 2.0",              // CC0, Public domain, CC BY o CC BY-SA, con su versión exacta
+  "autor": "Nombre del autor",            // tal como figura en Commons
+  "licencia": "CC0",                       // CC0 o Public domain
   "alt": "Qué se ve, en el idioma de la nota",
   "epigrafe": "Qué es y de cuándo es: «La Bombonera vista desde el campo de juego, en noviembre de 2022.»"
 }
@@ -156,7 +156,7 @@ Las de Pexels y Unsplash cambian la primera parte y no llevan `licencia`, porque
 
 Reglas:
 
-1. Solo fotos de Wikimedia Commons con esas licencias, de Pexels o Unsplash con su licencia gratuita, propias o con permiso escrito. En Unsplash no sirven las que dicen «Unsplash+», que son pagas. Las de Flickr y Openverse sirven solo si la página dice CC0, CC BY o CC BY-SA: se suben como `archivo`, con `enlace` a la página. Nunca de Google Imágenes, otros medios, agencias, Instagram ni capturas de TV, aunque se cite la fuente. No sirven las licencias NC ni ND.
+1. Solo fotos de Wikimedia Commons con esas licencias, de Pexels o Unsplash con su licencia gratuita, propias o con permiso escrito. En Unsplash no sirven las que dicen «Unsplash+», que son pagas. Las de Flickr y Openverse sirven solo si la página dice CC0 o dominio público: se suben como `archivo`, con `enlace` a la página. Nunca de Google Imágenes, otros medios, agencias, Instagram ni capturas de TV, aunque se cite la fuente. No sirven CC BY, CC BY-SA ni las licencias NC o ND.
 2. En las notas automáticas la foto es del equipo, la sede o el torneo de la noticia: la cancha en día de partido, el auto o la moto de ese equipo, una edición anterior del mismo torneo. Las que tienen como tema a una persona las elige Martín. Ya eligió las del catálogo del sitio: ver [Fotos que ya tiene Latente](#fotos-que-ya-tiene-latente). No se buscan otras de personas.
 3. Un objeto suelto (pelota, guantes, raqueta) es el último recurso: primero buscar por el nombre del equipo, del estadio y del torneo. Entre las notas del mismo día, variar: que no sean todas tribunas.
 4. Tiene que ser del lugar, del equipo o de la competencia de la que habla la nota. El epígrafe dice de cuándo es, para que nadie la tome por una foto del hecho.
@@ -167,10 +167,10 @@ Reglas:
 
 #### Fotos que ya tiene Latente
 
-Es lo primero que se mira. En `frontend/public/images/media-sources.json`, los elementos con `"kind": "players"` son los retratos que el sitio usa en sus rankings, con autor (`credit`), licencia (`license`) y página del original (`imagePage`). Si la nota trata sobre uno de esos jugadores y la foto coincide con la historia (la misma camiseta, una fecha cercana), va esa:
+En `frontend/public/images/media-sources.json`, los elementos con `"kind": "players"` son los retratos que el sitio usa en sus rankings, con autor (`credit`), licencia (`license`) y página del original (`imagePage`). Si la nota trata sobre uno de esos jugadores y la foto coincide con la historia (la misma camiseta, una fecha cercana), va esa:
 
 - `commons`: el nombre del archivo que figura en `imagePage`, con espacios. `autor` y `licencia`: los de `credit` y `license`.
-- Solo con licencia CC0, Public domain, CC BY o CC BY-SA. No sirven «Fair use», las de archivos de clubes ni GODL.
+- Solo con licencia CC0 o Public domain, que son muy pocos: la mayoría es CC BY o CC BY-SA y obliga a mostrar el crédito. Tampoco sirven «Fair use», las de archivos de clubes ni GODL.
 - Los retratos guardados en el sitio miden menos de 200 píxeles: la nota muestra el original, y por eso hay que sacar `ancho` y `alto` de sus datos en Commons.
 - No se usan en publicidad ni en contenido patrocinado: la licencia no cubre la imagen de la persona para eso.
 
@@ -188,7 +188,7 @@ Cómo buscarla en Wikimedia, desde el navegador (la terminal de las sesiones no 
 Cargar una foto a mano (Martín): editar el JSON de la nota y poner `foto`. Si es de Commons, con los datos de arriba. Si es propia o con permiso, subir el `.jpg` a `frontend/public/images/notas/fotos/` y usar `"archivo": "nombre-de-la-foto.jpg"` en lugar de `commons`, con sus medidas exactas y una de estas dos opciones:
 
 - `"licencia": "permiso"` y `"permiso": "quién lo dio, por qué medio y cuándo"` (queda en el repo, no se publica). Si la foto es de Martín, `autor` es `latente. news` y se ve solo el epígrafe, sin crédito; si la cedió otra persona, se ve además «Foto: nombre»;
-- una licencia libre y `"enlace"` a la página del original.
+- licencia CC0 o Public domain y `"enlace"` a la página del original.
 
 ### Portada
 

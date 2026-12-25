@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T15:53:00-03:00",
   "foto": {
-    "commons": "Argentina-Netherlands at the 2026 Men’s FIH Hockey World Cup.jpg",
-    "ancho": 4096,
-    "alto": 3072,
-    "autor": "Macabe5387",
-    "licencia": "CC BY-SA 4.0",
-    "alt": "Partido de hockey entre Argentina y Países Bajos en una cancha azul, con público en las tribunas",
-    "epigrafe": "Los Leones contra Países Bajos en el Mundial 2026, en el estadio Wagener de Amstelveen."
+    "unsplash": "photo-1780509459530-e61c6890e0be",
+    "enlace": "https://unsplash.com/photos/field-hockey-goal-on-a-green-artificial-turf-field-Keh2h61-hbM",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Glen Carrie",
+    "alt": "Un arco de hockey sobre una cancha verde de césped sintético",
+    "epigrafe": "Foto de archivo: una cancha de hockey, publicada en junio de 2026."
   },
   "portada": {
     "escena": "cesped",

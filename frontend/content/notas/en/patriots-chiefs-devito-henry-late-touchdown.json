@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T12:05:00-03:00",
   "foto": {
-    "commons": "Arrowhead Stadium for Chiefs vs Chargers 10-22-2023 (1) (53283857054).jpg",
-    "ancho": 4032,
-    "alto": 3024,
-    "autor": "Larry Koester",
-    "licencia": "CC BY 2.0",
-    "alt": "Arrowhead Stadium on a sunny day, with players warming up and fans dressed in red in the stands",
-    "epigrafe": "Arrowhead Stadium before a Chiefs game against the Chargers in October 2023."
+    "unsplash": "photo-1587583777328-c17781b72d6d",
+    "enlace": "https://unsplash.com/photos/people-playing-soccer-on-stadium-during-daytime-fObLfNnYUvU",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Nathan Macoul",
+    "alt": "A Patriots game at Gillette Stadium during the day",
+    "epigrafe": "A Patriots game against the Jets at Gillette Stadium, in the 2019 season."
   },
   "portada": {
     "escena": "nfl",

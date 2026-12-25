@@ -12,13 +12,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T13:46:00-03:00",
   "foto": {
-    "commons": "Seattle Nov 2014 An hour or so before a game - Flickr - Mobilus In Mobili.jpg",
-    "ancho": 5223,
-    "alto": 3481,
-    "autor": "Mobilus In Mobili",
-    "licencia": "CC BY 2.0",
-    "alt": "Vista aérea del estadio de Seattle y las calles que lo rodean",
-    "epigrafe": "El estadio de los Seahawks antes de un partido, el 9 de noviembre de 2014."
+    "unsplash": "photo-1741801515036-083f0108539a",
+    "enlace": "https://unsplash.com/photos/lumen-field-in-seattle-washington-usa-01X8k4Gzg7A",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Zoshua Colah",
+    "alt": "La torre del reloj del Lumen Field, el estadio de Seattle",
+    "epigrafe": "El Lumen Field, la cancha de los Seahawks, en una foto publicada en marzo de 2025."
   },
   "portada": {
     "escena": "nfl",

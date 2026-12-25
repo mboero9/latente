@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T13:37:00-03:00",
   "foto": {
-    "commons": "Cricket ball and wicket at Takeley Cricket Club ground, Essex, England 02.jpg",
-    "ancho": 3000,
-    "alto": 2250,
-    "autor": "Acabashi",
-    "licencia": "CC BY-SA 4.0",
-    "alt": "Pelota roja de cricket sobre el césped junto a tres palos de madera y las piernas de un jugador de blanco",
-    "epigrafe": "Una pelota y los palos de cricket en un club de Essex, Inglaterra. Foto de archivo."
+    "unsplash": "photo-1552435053-01c010307582",
+    "enlace": "https://unsplash.com/photos/group-of-person-playing-cricket-ReRVzRPFJzA",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Craig Hughes",
+    "alt": "Un grupo de jugadores durante un partido de cricket",
+    "epigrafe": "Foto de archivo: un partido de cricket, publicada en marzo de 2019."
   },
   "portada": {
     "escena": "estudio",

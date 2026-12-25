@@ -12,13 +12,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T16:02:00-03:00",
   "foto": {
-    "commons": "Obras renovación Autódromo Galvez Buenos Aires.jpg",
-    "ancho": 1600,
-    "alto": 1200,
-    "autor": "Gobierno de la Ciudad Autónoma de Buenos Aires",
-    "licencia": "CC BY 2.5 ar",
-    "alt": "Vista aérea del Autódromo Gálvez en obra, con el edificio de boxes en demolición y las tribunas al costado",
-    "epigrafe": "Las obras en el Autódromo Oscar y Juan Gálvez, en enero de 2026."
+    "unsplash": "photo-1753563822170-00bdbed3550c",
+    "enlace": "https://unsplash.com/photos/motorcyclists-race-around-a-track-wSvyCdMgfzg",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Mario Amé",
+    "alt": "Varios motociclistas corren en la pista de un circuito",
+    "epigrafe": "Foto de archivo: motos en un circuito, publicada en julio de 2025."
   },
   "portada": {
     "escena": "estudio",

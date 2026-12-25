@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T16:00:00-03:00",
   "foto": {
-    "commons": "Boca Juniors vs Quimsa, 2023-12-09 (LNB) 04.jpg",
-    "ancho": 4080,
-    "alto": 3060,
-    "autor": "Dubstar",
-    "licencia": "CC BY-SA 4.0",
-    "alt": "Partido de básquet entre Boca y Quimsa, con hinchas en primer plano y banderas azules y amarillas",
-    "epigrafe": "Boca y Quimsa por la Liga Nacional en el estadio Luis Conde, el 9 de diciembre de 2023."
+    "unsplash": "photo-1760784774723-f2089d7bbb06",
+    "enlace": "https://unsplash.com/photos/basketball-players-compete-on-a-court-during-a-game-4iCcJ82ps7s",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "RIKI ISHIUCHI",
+    "alt": "Jugadores de básquet disputan una pelota durante un partido",
+    "epigrafe": "Foto de archivo: Japón contra Francia en los Juegos Olímpicos de 2024."
   },
   "portada": {
     "escena": "basquet",

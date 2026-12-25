@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T15:47:00-03:00",
   "foto": {
-    "commons": "Cricket in Kerava IMG 8908 C.JPG",
-    "ancho": 3390,
-    "alto": 2260,
-    "autor": "Anneli Salo",
-    "licencia": "CC BY-SA 3.0",
-    "alt": "Partido de cricket en un campo de césped rodeado de árboles, con jugadores vestidos de blanco",
-    "epigrafe": "Cricket en Kerava, Finlandia, la ciudad donde España jugó la final. Foto de junio de 2011."
+    "unsplash": "photo-1512719994953-eabf50895df7",
+    "enlace": "https://unsplash.com/photos/cricket-match-at-adelaide-oval-mUtQXjjLPbw",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Marcus Wallis",
+    "alt": "Jugadores de cricket en la cancha del Adelaide Oval al atardecer",
+    "epigrafe": "Foto de archivo: Australia contra Inglaterra en Adelaida, en diciembre de 2017."
   },
   "portada": {
     "escena": "estudio",

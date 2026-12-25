@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T13:18:00-03:00",
   "foto": {
-    "commons": "KTM (55057040312).jpg",
-    "ancho": 4080,
-    "alto": 3072,
-    "autor": "Thomas Vogt",
-    "licencia": "CC BY 4.0",
-    "alt": "Moto KTM de Dakar azul, amarilla y roja apoyada sobre arena en una exposición",
-    "epigrafe": "Una KTM preparada para el Dakar, en el salón del motor de Essen, en diciembre de 2025."
+    "unsplash": "photo-1694098682308-62a8ea938848",
+    "enlace": "https://unsplash.com/photos/a-person-riding-a-motorcycle-in-the-middle-of-a-desert-VANpGBkdXns",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "CrowN",
+    "alt": "Un motociclista en medio de las dunas del desierto",
+    "epigrafe": "Foto de archivo: una moto en las dunas del Sahara, en Marruecos, en 2017."
   },
   "portada": {
     "escena": "estudio",

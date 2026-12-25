@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T13:48:00-03:00",
   "foto": {
-    "commons": "South Africa-India at the 2026 Women’s FIH Hockey World Cup.jpg",
-    "ancho": 4096,
-    "alto": 3072,
-    "autor": "Macabe5387",
-    "licencia": "CC BY-SA 4.0",
-    "alt": "Cancha azul de hockey con una tribuna techada, carteles naranjas y el cielo nublado",
-    "epigrafe": "El estadio Wagener de Amstelveen durante el Mundial femenino 2026, que ganaron Las Leonas. En la foto, Sudáfrica e India."
+    "unsplash": "photo-1537740338305-a4947648da3b",
+    "enlace": "https://unsplash.com/photos/women-playing-field-hockey-KAiPXhreQsw",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Jeffrey F Lin",
+    "alt": "Jugadoras de hockey sobre césped durante un partido",
+    "epigrafe": "Foto de archivo: un partido universitario de hockey en Estados Unidos, publicada en septiembre de 2018."
   },
   "portada": {
     "escena": "cesped",

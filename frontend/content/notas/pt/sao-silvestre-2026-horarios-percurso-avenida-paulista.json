@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T13:19:00-03:00",
   "foto": {
-    "commons": "Vista aérea de la Avenida Paulista de São Paulo 10.jpg",
-    "ancho": 8064,
-    "alto": 4536,
-    "autor": "ProtoplasmaKid",
-    "licencia": "CC BY-SA 4.0",
-    "alt": "Avenida Paulista vista de cima, com carros, ciclovia vermelha e uma multidão na calçada do Masp",
-    "epigrafe": "A Avenida Paulista na altura do Masp, em novembro de 2025. A largada e a chegada são nessa avenida."
+    "unsplash": "photo-1680573346177-16adaf21f56f",
+    "enlace": "https://unsplash.com/photos/a-large-red-building-with-a-lot-of-windows-JO2nwr5TDKw",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Odinei Ribeiro",
+    "alt": "O prédio vermelho do Masp na Avenida Paulista",
+    "epigrafe": "O Masp, na Avenida Paulista, em foto publicada em abril de 2023. A largada e a chegada são nessa avenida."
   },
   "portada": {
     "escena": "estudio",

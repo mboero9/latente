@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T13:20:00-03:00",
   "foto": {
-    "commons": "Welcome to Fabulous Las Vegas sign, Nevada - April 2026.jpg",
-    "ancho": 6744,
-    "alto": 5058,
-    "autor": "Christian David",
-    "licencia": "CC BY-SA 4.0",
-    "alt": "The Welcome to Fabulous Las Vegas sign between two palm trees under a blue sky",
-    "epigrafe": "The Las Vegas welcome sign in April 2026. The city's NBA team is due to start in 2029-30."
+    "unsplash": "photo-1601056645460-05fd9ad8f4e0",
+    "enlace": "https://unsplash.com/photos/welcome-to-fabulous-las-vegas-nevada-signage-vuHYi6C6tBs",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "David Vives",
+    "alt": "The Welcome to Fabulous Las Vegas sign lit up at night",
+    "epigrafe": "The Las Vegas welcome sign, in a photo published in September 2020. The city's NBA team is due to start in 2029-30."
   },
   "portada": {
     "escena": "basquet",

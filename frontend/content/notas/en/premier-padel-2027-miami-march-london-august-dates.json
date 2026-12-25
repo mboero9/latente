@@ -12,13 +12,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T21:41:00-03:00",
   "foto": {
-    "commons": "Miami Beach Convention Center main entrance.jpg",
-    "ancho": 1200,
-    "alto": 723,
-    "autor": "Alexf",
-    "licencia": "CC BY-SA 4.0",
-    "alt": "Glass front of the Miami Beach Convention Center with its name in metal letters above the doors",
-    "epigrafe": "The Miami Beach Convention Center, home of the Miami P1, in July 2019."
+    "unsplash": "photo-1589083130544-0d6a2926e519",
+    "enlace": "https://unsplash.com/photos/aerial-view-of-miami-beach-coastline-KDS5lCrj_ew",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Antonio Cuellar",
+    "alt": "The Miami Beach coastline and its high-rise buildings from the air",
+    "epigrafe": "Miami Beach from the air, in a photo published in May 2020."
   },
   "portada": {
     "escena": "padel",

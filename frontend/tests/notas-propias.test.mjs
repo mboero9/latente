@@ -7,7 +7,7 @@ import { DEPORTES, IDIOMAS, IMAGENES, POR_PAGINA, claveFoto, fotoNota, leerNotas
 import { logoDeporte } from "../scripts/notas/logos.mjs";
 import { diario, filas, paginaNota, paginasListado, resumen } from "../scripts/notas/paginas.mjs";
 import { ICONOS } from "../scripts/notas/iconos.mjs";
-import { grafica } from "../scripts/notas/graficas.mjs";
+import { esc, grafica } from "../scripts/notas/graficas.mjs";
 
 const { notas, errores } = leerNotas();
 const base = notas.find((n) => n.idioma === "es");
@@ -107,14 +107,14 @@ test("la aplicación usa el idioma del sitio y conserva la zona anterior solo co
   assert.ok(existsSync(IMAGENES));
 });
 
-test("el crédito de una foto se ve solo en la nota y solo si la licencia lo exige; todas llevan epígrafe e ilustración de respaldo", () => {
+test("ninguna foto publicada lleva crédito a la vista; todas tienen epígrafe e ilustración de respaldo", () => {
   const conFoto = notas.filter((n) => n.foto);
   assert.ok(conFoto.length > 0);
   for (const n of conFoto) {
     const f = fotoNota(n), html = paginaNota(n, notas), figura = html.match(/<figure class="portada">[\s\S]*?<\/figure>/)[0];
-    // CC BY y CC BY-SA obligan a nombrar al autor, la licencia y la página; Pexels, Unsplash, CC0 y las propias, no.
-    if (/^CC BY/.test(n.foto.licencia || "")) assert.ok([n.foto.autor.replace(/&/g, "&amp;"), f.licencia, `href="${f.pagina}"`, `href="${f.urlLicencia}"`].every((x) => figura.includes(x)), n.slug);
-    else assert.ok(f.credito === "" && figura.includes(`${n.foto.epigrafe}</span>`) && !/(?:Foto|Photo):|permiso|href=/.test(figura), n.slug);
+    // La revisión no acepta CC BY ni CC BY-SA, que obligan a nombrar al autor. Solo lo lleva la que cede otra persona.
+    if (f.credito === "") assert.ok(figura.includes(`${esc(n.foto.epigrafe)}</span>`) && !/(?:Foto|Photo):|permiso|href=/.test(figura), n.slug);
+    else assert.ok(n.foto.licencia === "permiso" && !f.propia, n.slug);
     assert.ok(figura.includes(`data-respaldo="/images/notas/${n.idioma}/${n.slug}.jpg"`));
   }
   for (const l of Object.keys(IDIOMAS)) {
@@ -124,11 +124,11 @@ test("el crédito de una foto se ve solo en la nota y solo si la licencia lo exi
 });
 
 test("se rechaza una foto sin autor, sin licencia libre o que no viene de Commons, Pexels, Unsplash ni de Martín", () => {
-  const foto = { commons: "Estadio de prueba.jpg", ancho: 4000, alto: 3000, autor: "Ana Pérez", licencia: "CC BY-SA 4.0", alt: "Un estadio de fútbol vacío", epigrafe: "El estadio, en mayo de 2024." };
+  const foto = { commons: "Estadio de prueba.jpg", ancho: 4000, alto: 3000, autor: "Ana Pérez", licencia: "CC0", alt: "Un estadio de fútbol vacío", epigrafe: "El estadio, en mayo de 2024." };
   const probar = (cambios) => con({ foto: { ...foto, ...cambios } }).join();
   assert.equal(probar({}), "");
   assert.match(probar({ autor: "" }), /autor/);
-  for (const licencia of ["", "CC BY-NC 4.0", "CC BY-ND 4.0", "© Getty Images", "permiso"]) assert.match(probar({ licencia }), /licencia/);
+  for (const licencia of ["", "CC BY 4.0", "CC BY-SA 2.0", "CC BY-NC 4.0", "CC BY-ND 4.0", "© Getty Images", "permiso"]) assert.match(probar({ licencia }), /licencia/);
   assert.match(probar({ commons: "https://otromedio.com/foto.jpg" }), /commons/);
   assert.match(probar({ commons: undefined }), /commons/);
   assert.match(probar({ alto: 8000 }), /angosta/);

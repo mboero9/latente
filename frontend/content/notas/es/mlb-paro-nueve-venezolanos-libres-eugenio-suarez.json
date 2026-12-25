@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T13:40:00-03:00",
   "foto": {
-    "commons": "Vintage Leather Baseball Glove.jpg",
-    "ancho": 4527,
-    "alto": 3622,
-    "autor": "Tessa Bury",
-    "licencia": "CC BY 4.0",
-    "alt": "Un hombre con camisa a rayas, sin que se le vea la cara, calza un guante de béisbol antiguo de cuero",
-    "epigrafe": "Un guante de béisbol de cuero, de los de antes. Foto de archivo."
+    "unsplash": "photo-1471295253337-3ceaaedca402",
+    "enlace": "https://unsplash.com/photos/rogers-centre-baseball-stadium-in-toronto-VvQSzMJ_h0U",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Tim Gouw",
+    "alt": "El estadio de béisbol Rogers Centre de Toronto visto desde arriba",
+    "epigrafe": "El Rogers Centre de Toronto, uno de los estadios de las Grandes Ligas, en una foto publicada en agosto de 2016."
   },
   "portada": {
     "escena": "beisbol",

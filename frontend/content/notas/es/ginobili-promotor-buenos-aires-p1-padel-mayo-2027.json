@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T21:43:00-03:00",
   "foto": {
-    "commons": "Exhibición de padel en el obelisco - Premier Padel 2026 03.jpg",
-    "ancho": 1280,
-    "alto": 960,
-    "autor": "Gobierno de la Ciudad Autónoma de Buenos Aires",
-    "licencia": "CC BY 2.5 ar",
-    "alt": "Una cancha de pádel azul con paredes de vidrio armada al pie del Obelisco, con público alrededor",
-    "epigrafe": "La cancha de exhibición del Premier Padel junto al Obelisco, el 11 de mayo de 2026."
+    "unsplash": "photo-1589909202802-8f4aadce1849",
+    "enlace": "https://unsplash.com/photos/obelisco-de-buenos-aires-and-avenue-QhQ4WgX77G0",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Nestor Barbitta",
+    "alt": "El Obelisco y la avenida 9 de Julio de Buenos Aires vistos desde el aire",
+    "epigrafe": "Buenos Aires, sede del torneo, en una foto publicada en mayo de 2020."
   },
   "portada": {
     "escena": "padel",

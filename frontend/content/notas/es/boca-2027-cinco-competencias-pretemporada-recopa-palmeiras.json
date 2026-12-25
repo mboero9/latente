@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T16:04:00-03:00",
   "foto": {
-    "commons": "Platea de La Bombonera.jpg",
-    "ancho": 5184,
-    "alto": 3456,
-    "autor": "Lucila Guede",
-    "licencia": "CC BY-SA 4.0",
-    "alt": "Plateas y palcos de la Bombonera llenos de hinchas de Boca, vistos desde la tribuna de enfrente",
-    "epigrafe": "Las plateas de la Bombonera, el 25 de septiembre de 2022."
+    "unsplash": "photo-1722185939161-faf9443c550e",
+    "enlace": "https://unsplash.com/photos/a-group-of-people-standing-in-front-of-a-blue-and-yellow-building-Cs3ZAE7PRsY",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Fabricio Paura",
+    "alt": "Gente frente a la fachada azul y amarilla del estadio de Boca",
+    "epigrafe": "La cancha de Boca vista desde la calle, en una foto publicada en julio de 2024."
   },
   "portada": {
     "escena": "futbol",

@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T15:52:00-03:00",
   "foto": {
-    "commons": "Ryogoku Kokugikan (9637036104).jpg",
-    "ancho": 3648,
-    "alto": 2736,
-    "autor": "Guilhem Vellut",
-    "licencia": "CC BY 2.0",
-    "alt": "Fachada del Ryogoku Kokugikan de Tokio, con su gran techo verde y una escalinata adelante",
-    "epigrafe": "El Ryogoku Kokugikan de Tokio, la casa del sumo, recibe la velada. Foto de agosto de 2013."
+    "unsplash": "photo-1540216268181-08610bb46976",
+    "enlace": "https://unsplash.com/photos/people-watching-zuma-wrestling-inside-the-stadium-IzSVcusppp4",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Ryan Miglinczy",
+    "alt": "El público en el Ryogoku Kokugikan de Tokio durante un torneo de sumo",
+    "epigrafe": "El Ryogoku Kokugikan de Tokio, la casa del sumo, recibe la velada. Foto publicada en octubre de 2018."
   },
   "portada": {
     "escena": "ring",

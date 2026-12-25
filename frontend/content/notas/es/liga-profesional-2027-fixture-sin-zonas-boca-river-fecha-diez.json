@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T16:05:00-03:00",
   "foto": {
-    "commons": "Superclasico - River Plate vs Boca Juniors - Nov. 16, 2010 (5196598538).jpg",
-    "ancho": 4000,
-    "alto": 3000,
-    "autor": "Adam Straney",
-    "licencia": "CC BY 2.0",
-    "alt": "Tribunas del Monumental repletas durante un River-Boca, con banderas y papeles en el aire",
-    "epigrafe": "Un superclásico en el Monumental, el 16 de noviembre de 2010."
+    "unsplash": "photo-1759156207559-20fd3e21f3fb",
+    "enlace": "https://unsplash.com/photos/airplane-flies-past-stadium-screen-during-soccer-game-4MNNnTI06KI",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Ruben Mavarez",
+    "alt": "Un avión pasa detrás de la pantalla de un estadio durante un partido",
+    "epigrafe": "Un River - Deportivo Riestra en Buenos Aires, en una foto publicada en septiembre de 2025."
   },
   "portada": {
     "escena": "futbol",

@@ -11,13 +11,13 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T12:04:00-03:00",
   "foto": {
-    "commons": "The Mas Monumental after its expansion with the new stands directly on the pitch in spring 2023 during a match between River Plate and Unión de Santa Fe.jpg",
-    "ancho": 4032,
-    "alto": 3024,
-    "autor": "Vincenzo.togni",
-    "licencia": "CC BY 4.0",
-    "alt": "Estadio Monumental lleno durante un partido nocturno, visto desde la tribuna",
-    "epigrafe": "El Monumental en un partido entre River y Unión, en marzo de 2023."
+    "unsplash": "photo-1759156207340-b9acde1cb905",
+    "enlace": "https://unsplash.com/photos/crowded-stadium-watching-a-soccer-game-under-clear-sky-_yKWjAn38KU",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Ruben Mavarez",
+    "alt": "El estadio lleno durante un partido de River, con cielo despejado",
+    "epigrafe": "River contra Deportivo Riestra, en una foto publicada en septiembre de 2025."
   },
   "portada": {
     "escena": "futbol",
