@@ -12,13 +12,12 @@
   "autor": "latente. news",
   "publicado": "2026-12-24T21:16:00-03:00",
   "foto": {
-    "unsplash": "photo-1674327175233-51f4d1430eac",
-    "enlace": "https://unsplash.com/photos/a-basketball-court-in-a-large-arena-with-fans-eEnokNtvnoo",
-    "ancho": 1500,
-    "alto": 1000,
-    "autor": "With Paul",
-    "alt": "La cancha del Madison Square Garden con el público en las tribunas",
-    "epigrafe": "El Madison Square Garden de Nueva York, en una foto publicada en enero de 2023."
+    "pexels": "https://www.pexels.com/photo/grayscale-photo-of-two-people-playing-basketball-8693984/",
+    "ancho": 6720,
+    "alto": 4480,
+    "autor": "Yaroslav Shuraev",
+    "alt": "Dos jugadores de básquet, sin que se les vea la cara, en un uno contra uno, en blanco y negro",
+    "epigrafe": "Foto de archivo: un uno contra uno en una cancha de básquet al aire libre."
   },
   "portada": {
     "escena": "basquet",

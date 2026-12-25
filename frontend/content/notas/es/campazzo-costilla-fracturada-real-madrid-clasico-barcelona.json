@@ -40,6 +40,15 @@
     ],
     "alt": "Ilustración 3D: camiseta de básquet blanca con detalles violetas y el número 7 en una cancha"
   },
+  "foto": {
+    "unsplash": "photo-1721750475737-64cf5309d7bd",
+    "enlace": "https://unsplash.com/photos/a-woman-dunking-a-basketball-into-a-hoop-NyQQjDazc_s",
+    "ancho": 1500,
+    "alto": 2250,
+    "autor": "Omar Abozeid",
+    "alt": "Un jugador de básquet de negro, visto desde atrás, sube con la pelota hacia el aro",
+    "epigrafe": "Foto de archivo: un jugador va hacia el aro en un gimnasio de El Cairo."
+  },
   "cuerpo": [
     {
       "tipo": "p",
