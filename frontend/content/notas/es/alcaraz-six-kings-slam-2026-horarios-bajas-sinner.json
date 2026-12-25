@@ -10,6 +10,7 @@
   "bajada": "La exhibición va del domingo 27 al miércoles 30 de diciembre. El español entra directo en semifinales y el campeón se lleva seis millones de dólares.",
   "autor": "latente. news",
   "publicado": "2026-12-23T18:49:00-03:00",
+  "actualizado": "2026-12-24T22:08:00-03:00",
   "portada": {
     "escena": "tenis",
     "superficie": "dura",
@@ -35,7 +36,7 @@
     },
     {
       "tipo": "p",
-      "texto": "Los otros cuatro salen a la cancha el domingo. Alexander Zverev se cruza con Casper Ruud, y el que gane va contra Alcaraz. Daniil Medvedev y Lorenzo Musetti definen quién enfrenta a Djokovic. El martes es de descanso y el miércoles 30 se juega la final."
+      "texto": "Los otros cuatro salen a la cancha el domingo. Daniil Medvedev se cruza con Lorenzo Musetti, y el que gane va contra Alcaraz. Alexander Zverev y Casper Ruud definen quién enfrenta a Djokovic. El martes es de descanso y el miércoles 30 se juega la final."
     },
     {
       "tipo": "grafica",
@@ -48,36 +49,41 @@
         "España"
       ],
       "destacadas": [
-        3
+        2
       ],
       "filas": [
         [
-          "Dom 27 · Zverev - Ruud",
-          "11:30",
-          "15:30"
-        ],
-        [
           "Dom 27 · Medvedev - Musetti",
-          "13:00",
-          "17:00"
+          "13:30",
+          "17:30"
         ],
         [
-          "Lun 28 · Semifinal de Djokovic",
-          "11:30",
-          "15:30"
+          "Dom 27 · Zverev - Ruud",
+          "15:00",
+          "19:00"
         ],
         [
           "Lun 28 · Semifinal de Alcaraz",
-          "13:00",
-          "17:00"
+          "13:30",
+          "17:30"
+        ],
+        [
+          "Lun 28 · Semifinal de Djokovic",
+          "15:00",
+          "19:00"
         ],
         [
           "Mié 30 · Tercer puesto",
-          "11:30",
-          "15:30"
+          "13:30",
+          "17:30"
+        ],
+        [
+          "Mié 30 · Final",
+          "15:00",
+          "19:00"
         ]
       ],
-      "datos": "La Web del Tenis y Canal Tenis"
+      "datos": "Punto de Break y LaPresse, al 24 de diciembre"
     },
     {
       "tipo": "h2",
@@ -178,6 +184,16 @@
       "medio": "Tennishead",
       "titulo": "The prize money Carlos Alcaraz could earn at the 2026 Six Kings Slam",
       "url": "https://sports.yahoo.com/tennis/articles/prize-money-carlos-alcaraz-could-020000241.html"
+    },
+    {
+      "medio": "Punto de Break",
+      "titulo": "This is how the Six Kings Slam 2026 will be: schedule, timings, prize money, and favorites",
+      "url": "https://www.puntodebreak.com/en/2026/12/23/this-is-how-the-six-kings-slam-2026-will-be-schedule-timings-prize-money-and-favorites"
+    },
+    {
+      "medio": "LaPresse",
+      "titulo": "Tennis: Musetti joins Six Kings Slam, first match against Medvedev",
+      "url": "https://uk.lapresse.it/sport-en/2026/12/22/tennis-musetti-joins-six-kings-slam-first-match-against-medvedev/"
     }
   ]
 }

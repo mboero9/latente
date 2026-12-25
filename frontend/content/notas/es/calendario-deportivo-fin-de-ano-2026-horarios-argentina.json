@@ -1,0 +1,696 @@
+{
+  "idioma": "es",
+  "slug": "calendario-deportivo-fin-de-ano-2026-horarios-argentina",
+  "deporte": "otros",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Agenda deportiva",
+  "titulo": "Calendario deportivo de fin de año: qué ver y a qué hora, del 25 de diciembre al 3 de enero",
+  "bajada": "NBA y NFL en Navidad, siete partidos de la Premier en el Boxing Day, Alcaraz y Djokovic en Riad y la Argentina en la United Cup. Todo en hora argentina.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T22:08:00-03:00",
+  "foto": {
+    "archivo": "calendario-deportivo-fin-de-ano-2026.jpg",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "latente. news",
+    "licencia": "permiso",
+    "permiso": "Martín Boero, diseño propio, enviado por chat el 24/12/2026",
+    "alt": "Placa del calendario deportivo de Latente, del 25 de diciembre al 3 de enero, con cuatro eventos destacados",
+    "epigrafe": "El calendario de Latente. Abajo están todos los días, con sus horarios."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "Agenda de fin de año",
+    "color": "#0b6db0",
+    "icono": "calendario",
+    "titular": [
+      "Qué ver",
+      "de Navidad",
+      "al 3 de enero"
+    ],
+    "dato": "Todos los horarios, en hora argentina",
+    "trofeo": true,
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: un trofeo dorado sobre un piso celeste claro"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Se termina 2026, pero la agenda no para. Entre la Navidad y el primer domingo de enero hay básquet, fútbol inglés, tenis en Riad y en Australia, y el regreso de las ligas de España e Italia. **Todos los horarios son de Argentina.**"
+    },
+    {
+      "tipo": "p",
+      "texto": "La semana arrancó con un golpe. En Nochebuena, en Dubái, **Cédric Doumbé** noqueó a **Jake Paul** en el sexto asalto. En la misma velada, Chantelle Cameron le ganó por puntos a Mikaela Mayer y retuvo el título, y Alistair Overeem le ganó por nocaut a Errol Zimmerman."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Navidad y Boxing Day"
+    },
+    {
+      "tipo": "p",
+      "texto": "El viernes 25 se lo reparten la NBA, con cinco partidos, y la NFL, con tres. Uno para marcar es el de las 19:00: LeBron James vuelve a la cancha de los Lakers con la camiseta de los 76ers. El sábado 26 es de la Premier League, con siete partidos desde las 9:30."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Viernes 25 de diciembre",
+      "bajada": "Navidad",
+      "columnas": [
+        "Hora",
+        "Qué se juega",
+        "Competencia"
+      ],
+      "encabezado": 1,
+      "destacadas": [
+        4
+      ],
+      "filas": [
+        [
+          "14:00",
+          "Spurs @ Knicks (la última final)",
+          "NBA"
+        ],
+        [
+          "15:00",
+          "Packers @ Bears",
+          "NFL"
+        ],
+        [
+          "16:30",
+          "Heat @ Celtics (con Giannis)",
+          "NBA"
+        ],
+        [
+          "18:30",
+          "Bills @ Broncos",
+          "NFL"
+        ],
+        [
+          "19:00",
+          "76ers @ Lakers (vuelve LeBron)",
+          "NBA"
+        ],
+        [
+          "22:00",
+          "Thunder @ Timberwolves",
+          "NBA"
+        ],
+        [
+          "22:15",
+          "Rams @ Seahawks",
+          "NFL"
+        ],
+        [
+          "00:30",
+          "Nuggets @ Warriors (ya sábado)",
+          "NBA"
+        ]
+      ],
+      "datos": "Datos de cada competencia, al 24 de diciembre"
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Sábado 26 de diciembre",
+      "bajada": "Boxing Day",
+      "columnas": [
+        "Hora",
+        "Qué se juega",
+        "Competencia"
+      ],
+      "encabezado": 1,
+      "destacadas": [
+        7
+      ],
+      "filas": [
+        [
+          "09:30",
+          "Aston Villa vs Leeds",
+          "Premier League"
+        ],
+        [
+          "12:00",
+          "Everton vs Sunderland",
+          "Premier League"
+        ],
+        [
+          "12:00",
+          "Fulham vs Brighton",
+          "Premier League"
+        ],
+        [
+          "12:00",
+          "Ipswich vs Brentford",
+          "Premier League"
+        ],
+        [
+          "12:00",
+          "Tottenham vs Bournemouth",
+          "Premier League"
+        ],
+        [
+          "14:30",
+          "Hull City vs Liverpool",
+          "Premier League"
+        ],
+        [
+          "15:00",
+          "Trail Blazers @ Wizards",
+          "NBA"
+        ],
+        [
+          "17:00",
+          "Newcastle vs Manchester City",
+          "Premier League"
+        ],
+        [
+          "17:30",
+          "Hornets @ Hawks (y más juegos)",
+          "NBA"
+        ]
+      ],
+      "datos": "Datos de cada competencia, al 24 de diciembre"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Los últimos días de 2026"
+    },
+    {
+      "tipo": "p",
+      "texto": "En Riad se juega el Six Kings Slam, la exhibición de tenis que tiene a Carlos Alcaraz y a Novak Djokovic. Los dos entran el lunes 28, en semifinales. El martes no hay partidos y el miércoles 30 es la final."
+    },
+    {
+      "tipo": "p",
+      "texto": "La Premier mete otra fecha completa entre el 29 y el 30, el Mundial de dardos vuelve en Londres después del receso de Navidad y la Copa del Mundo de esquí pasa por Bormio, en Italia."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Domingo 27 de diciembre",
+      "columnas": [
+        "Hora",
+        "Qué se juega",
+        "Competencia"
+      ],
+      "encabezado": 1,
+      "destacadas": [
+        5
+      ],
+      "filas": [
+        [
+          "09:30",
+          "Mundial PDC · 3.ª ronda (sigue 16:00)",
+          "Dardos"
+        ],
+        [
+          "11:00",
+          "Coventry vs Chelsea",
+          "Premier League"
+        ],
+        [
+          "13:30",
+          "Manchester United vs Nottingham Forest",
+          "Premier League"
+        ],
+        [
+          "13:30",
+          "Medvedev vs Musetti",
+          "Six Kings Slam"
+        ],
+        [
+          "15:00",
+          "Zverev vs Ruud",
+          "Six Kings Slam"
+        ],
+        [
+          "16:00",
+          "Crystal Palace vs Arsenal",
+          "Premier League"
+        ]
+      ],
+      "datos": "Datos de cada competencia, al 24 de diciembre"
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Lunes 28 de diciembre",
+      "columnas": [
+        "Hora",
+        "Qué se juega",
+        "Competencia"
+      ],
+      "encabezado": 1,
+      "destacadas": [
+        2,
+        3
+      ],
+      "filas": [
+        [
+          "07:30",
+          "Copa del Mundo · descenso",
+          "Esquí"
+        ],
+        [
+          "09:30",
+          "Mundial PDC · 3.ª ronda (sigue 16:00)",
+          "Dardos"
+        ],
+        [
+          "13:30",
+          "Alcaraz en semifinales (vs Medvedev o Musetti)",
+          "Six Kings Slam"
+        ],
+        [
+          "15:00",
+          "Djokovic en semifinales (vs Zverev o Ruud)",
+          "Six Kings Slam"
+        ]
+      ],
+      "datos": "Datos de cada competencia, al 24 de diciembre"
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Martes 29 de diciembre",
+      "columnas": [
+        "Hora",
+        "Qué se juega",
+        "Competencia"
+      ],
+      "encabezado": 1,
+      "destacadas": [
+        4
+      ],
+      "filas": [
+        [
+          "07:30",
+          "Copa del Mundo · supergigante",
+          "Esquí"
+        ],
+        [
+          "09:30",
+          "Mundial PDC · 3.ª y 4.ª ronda (sigue 16:00)",
+          "Dardos"
+        ],
+        [
+          "16:30",
+          "Hull City vs Leeds",
+          "Premier League"
+        ],
+        [
+          "16:30",
+          "Tottenham vs Brighton",
+          "Premier League"
+        ],
+        [
+          "17:15",
+          "Everton vs Manchester City",
+          "Premier League"
+        ]
+      ],
+      "datos": "Datos de cada competencia, al 24 de diciembre"
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Miércoles 30 de diciembre",
+      "columnas": [
+        "Hora",
+        "Qué se juega",
+        "Competencia"
+      ],
+      "encabezado": 1,
+      "destacadas": [
+        2,
+        5
+      ],
+      "filas": [
+        [
+          "09:30",
+          "Mundial PDC · 4.ª ronda (sigue 16:00)",
+          "Dardos"
+        ],
+        [
+          "13:30",
+          "Partido por el tercer puesto",
+          "Six Kings Slam"
+        ],
+        [
+          "15:00",
+          "Final",
+          "Six Kings Slam"
+        ],
+        [
+          "16:30",
+          "Manchester United vs Sunderland",
+          "Premier League"
+        ],
+        [
+          "16:30",
+          "Fulham vs Arsenal",
+          "Premier League"
+        ],
+        [
+          "17:15",
+          "Aston Villa vs Liverpool",
+          "Premier League"
+        ],
+        [
+          "17:15",
+          "Ipswich vs Chelsea (y tres más)",
+          "Premier League"
+        ]
+      ],
+      "datos": "Datos de cada competencia, al 24 de diciembre"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Fin de año y Año Nuevo"
+    },
+    {
+      "tipo": "p",
+      "texto": "El 31 empieza de madrugada, con boxeo en Tokio, y sigue con el Clásico de Invierno de la NHL. A las 23:00 arranca la United Cup en Perth, donde ya es 1 de enero. El viernes, a las 13:30, el Al Nassr de Cristiano Ronaldo recibe a Al Hilal."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Jueves 31 de diciembre",
+      "bajada": "Fin de año",
+      "columnas": [
+        "Hora",
+        "Qué se juega",
+        "Competencia"
+      ],
+      "encabezado": 1,
+      "destacadas": [
+        4
+      ],
+      "filas": [
+        [
+          "02:00",
+          "Kazuto Ioka vs Reymart Gaballo (inicio de la cartelera)",
+          "Boxeo"
+        ],
+        [
+          "18:00",
+          "Nuggets @ Timberwolves",
+          "NBA"
+        ],
+        [
+          "20:00",
+          "Avalanche @ Mammoth (Clásico de Invierno)",
+          "NHL"
+        ],
+        [
+          "22:00",
+          "Lakers @ Pelicans (y más juegos)",
+          "NBA"
+        ],
+        [
+          "23:00",
+          "Arranca la United Cup (18 países)",
+          "Tenis"
+        ]
+      ],
+      "datos": "Datos de cada competencia, al 24 de diciembre"
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Viernes 1 de enero",
+      "bajada": "Año Nuevo",
+      "columnas": [
+        "Hora",
+        "Qué se juega",
+        "Competencia"
+      ],
+      "encabezado": 1,
+      "destacadas": [
+        1
+      ],
+      "filas": [
+        [
+          "09:30",
+          "Mundial PDC · cuartos de final (sigue 16:00)",
+          "Dardos"
+        ],
+        [
+          "13:30",
+          "Al Nassr vs Al Hilal (Cristiano Ronaldo)",
+          "Liga saudí"
+        ],
+        [
+          "17:00",
+          "Leeds vs Everton",
+          "Premier League"
+        ],
+        [
+          "20:30",
+          "United Cup (se suma la segunda sede)",
+          "Tenis"
+        ]
+      ],
+      "datos": "Datos de cada competencia, al 24 de diciembre"
+    },
+    {
+      "tipo": "h2",
+      "texto": "La Argentina juega el sábado 2"
+    },
+    {
+      "tipo": "p",
+      "texto": "**Tomás Etcheverry** y **Solana Sierra** abren la United Cup contra Bélgica, en Sídney, a las 20:30 del sábado 2. El segundo cruce, contra España, es a las 3:30 de la madrugada del lunes 4."
+    },
+    {
+      "tipo": "p",
+      "texto": "Ese fin de semana vuelven La Liga y la Serie A. Espanyol y Barcelona juegan el sábado a las 17:00; Real Madrid y Getafe, el domingo a las 12:15. Ese domingo 3 empieza el Brisbane International de tenis y, a las 17:00, se juega la final del Mundial de dardos."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Sábado 2 de enero",
+      "columnas": [
+        "Hora",
+        "Qué se juega",
+        "Competencia"
+      ],
+      "encabezado": 1,
+      "destacadas": [
+        7,
+        9
+      ],
+      "filas": [
+        [
+          "09:30",
+          "Brighton vs Manchester United",
+          "Premier League"
+        ],
+        [
+          "10:00",
+          "Rayo vs Atlético de Madrid",
+          "La Liga"
+        ],
+        [
+          "12:00",
+          "Arsenal vs Ipswich",
+          "Premier League"
+        ],
+        [
+          "12:00",
+          "Liverpool vs Coventry",
+          "Premier League"
+        ],
+        [
+          "14:30",
+          "Bournemouth vs Aston Villa",
+          "Premier League"
+        ],
+        [
+          "16:30",
+          "Mundial PDC · semifinales",
+          "Dardos"
+        ],
+        [
+          "16:45",
+          "Monza vs Milan",
+          "Serie A"
+        ],
+        [
+          "17:00",
+          "Espanyol vs Barcelona",
+          "La Liga"
+        ],
+        [
+          "19:00",
+          "Knicks @ Nuggets",
+          "NBA"
+        ],
+        [
+          "20:30",
+          "Argentina vs Bélgica (debut en Sídney)",
+          "United Cup"
+        ],
+        [
+          "22:00",
+          "Lakers @ Bulls",
+          "NBA"
+        ],
+        [
+          "00:00",
+          "Celtics @ Trail Blazers (ya domingo)",
+          "NBA"
+        ]
+      ],
+      "datos": "Datos de cada competencia, al 24 de diciembre"
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Domingo 3 de enero",
+      "columnas": [
+        "Hora",
+        "Qué se juega",
+        "Competencia"
+      ],
+      "encabezado": 1,
+      "destacadas": [
+        1,
+        2,
+        6,
+        10
+      ],
+      "filas": [
+        [
+          "11:00",
+          "Chelsea vs Newcastle",
+          "Premier League"
+        ],
+        [
+          "12:15",
+          "Real Madrid vs Getafe",
+          "La Liga"
+        ],
+        [
+          "13:30",
+          "Manchester City vs Tottenham",
+          "Premier League"
+        ],
+        [
+          "14:30",
+          "Racing vs Athletic",
+          "La Liga"
+        ],
+        [
+          "16:45",
+          "Bologna vs Juventus",
+          "Serie A"
+        ],
+        [
+          "17:00",
+          "Celta vs Deportivo (derbi gallego)",
+          "La Liga"
+        ],
+        [
+          "17:00",
+          "Final del Mundial PDC",
+          "Dardos"
+        ],
+        [
+          "21:00",
+          "Lakers @ Raptors",
+          "NBA"
+        ],
+        [
+          "21:00",
+          "Cavaliers @ Rockets",
+          "NBA"
+        ],
+        [
+          "21:00",
+          "Spurs @ Timberwolves",
+          "NBA"
+        ],
+        [
+          "03:30",
+          "Argentina vs España (United Cup, ya lunes 4)",
+          "Tenis"
+        ]
+      ],
+      "datos": "Datos de cada competencia, al 24 de diciembre"
+    },
+    {
+      "tipo": "p",
+      "texto": "En la NBA, la NFL y la NHL, el equipo que va después de la arroba es el local. En fútbol, el local va primero. Las ligas pueden cambiar algún horario sobre la fecha."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "El calendario completo en una imagen",
+      "url": "/images/notas/fotos/calendario-deportivo-fin-de-ano-2026-completo.jpg"
+    },
+    {
+      "texto": "La Argentina en la United Cup",
+      "url": "/noticias/united-cup-2027-argentina-etcheverry-sierra-espana-belgica/"
+    },
+    {
+      "texto": "Partidos de fútbol de hoy",
+      "url": "/partidos-hoy/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "ESPN",
+      "titulo": "Fight results: Doumbe stops Paul, Cameron retains titles against Mayer",
+      "url": "https://www.espn.com/boxing/story/_/id/50861824/jake-paul-cedric-doumbe-live-updates-results-analysis"
+    },
+    {
+      "medio": "Max Boxing",
+      "titulo": "Paul v Doumbé results in full: every fight from Dubai",
+      "url": "https://www.maxboxing.com/news/paul-v-doumbe-full-results-2026-12-24"
+    },
+    {
+      "medio": "Gazet Magazine",
+      "titulo": "Premier League Christmas fixtures 2026: every match to 7 January",
+      "url": "https://gazetmagazine.com/stories/premier-league-boxing-day-fixtures-2026-kick-off-times-tv-new-year"
+    },
+    {
+      "medio": "Sky Sports",
+      "titulo": "Premier League Scores & Fixtures",
+      "url": "https://www.skysports.com/premier-league-scores-fixtures"
+    },
+    {
+      "medio": "Punto de Break",
+      "titulo": "This is how the Six Kings Slam 2026 will be: schedule, timings, prize money, and favorites",
+      "url": "https://www.puntodebreak.com/en/2026/12/23/this-is-how-the-six-kings-slam-2026-will-be-schedule-timings-prize-money-and-favorites"
+    },
+    {
+      "medio": "Sporting Life",
+      "titulo": "PDC World Darts Championship 2027: draw, schedule and results",
+      "url": "https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-draw-schedule-betting-odds-results-and-live-sky-sports-tv-coverage-for-the-ally-pally-showpiece/235778"
+    },
+    {
+      "medio": "LaLiga",
+      "titulo": "Dónde ver LALIGA, jornada 18",
+      "url": "https://www.laliga.com/donde-ver-laliga-easports"
+    },
+    {
+      "medio": "Saudi Pro League",
+      "titulo": "Al Nassr - Al Hilal",
+      "url": "https://www.spl.com.sa/en/match/a1894b0563d44fdc8b2e86a418d79a97/nassr-vs-al-hilal"
+    },
+    {
+      "medio": "Sportstralia",
+      "titulo": "United Cup 2027 Schedule: Dates, Start Times, Teams and Groups",
+      "url": "https://sportstralia.com.au/tennis/united-cup-2027-schedule/"
+    },
+    {
+      "medio": "Tutto Mercato Web",
+      "titulo": "Serie A, il programma dalla 17ª alla 19ª giornata",
+      "url": "https://www.tuttomercatoweb.com/serie-a/esclusiva-dazn-co-esclusiva-sky-programma-19a-giornata-serie-2300919"
+    }
+  ]
+}
