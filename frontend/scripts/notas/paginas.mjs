@@ -1,4 +1,4 @@
-import { AUTOR, DEPORTES, IDIOMAS, MARCA, ORIGEN, POR_PAGINA, RAIZ, fotoNota, imagenNota, nombreDeporte, rutaDeporte, urlNota } from "./modelo.mjs";
+import { AUTOR, DEPORTES, IDIOMAS, MARCA, ORDEN, ORIGEN, POR_PAGINA, RAIZ, fotoNota, imagenNota, nombreDeporte, ordenPortada, rutaDeporte, urlNota } from "./modelo.mjs";
 import { ICONOS } from "./iconos.mjs";
 import { logoDeporte } from "./logos.mjs";
 import { createHash } from "node:crypto";
@@ -145,8 +145,8 @@ const logo = (d) => { const { src, forma, emoji } = logoDeporte(d); return `<spa
 
 /** Listado de un idioma, completo o de un deporte, dividido en páginas. Devuelve [ruta, html, última fecha]. */
 export function paginasListado(idioma, notas, deporte, anuncios) {
-  const c = IDIOMAS[idioma], t = c.t, todas = notas.filter((n) => n.idioma === idioma), propias = deporte ? todas.filter((n) => n.deporte === deporte) : todas;
-  const usados = Object.keys(DEPORTES).filter((d) => todas.some((n) => n.deporte === d));
+  const c = IDIOMAS[idioma], t = c.t, todas = notas.filter((n) => n.idioma === idioma), propias = deporte ? todas.filter((n) => n.deporte === deporte) : ordenPortada(todas, idioma);
+  const usados = ORDEN[idioma].filter((d) => todas.some((n) => n.deporte === d));
   const base = c.base + (deporte ? rutaDeporte(deporte, idioma) + "/" : ""), hojas = Math.max(1, Math.ceil(propias.length / POR_PAGINA)), dir = (i) => (i === 1 ? base : `${base}${c.pagina}/${i}/`);
   const nombre = deporte ? `${t.noticias}: ${nombreDeporte(deporte, idioma)}` : t.noticias;
   return Array.from({ length: hojas }, (_, k) => {
@@ -160,7 +160,7 @@ ${lote.length ? `<div class="diario">${diario(lote, { guia: i === 1, medio: anun
 ${hojas > 1 ? `<nav class="hojas" aria-label="${esc(t.hoja)}">${i > 1 ? `<a class="boton" rel="prev" href="${dir(i - 1)}">${esc(t.siguientes)}</a>` : "<span></span>"}<span>${esc(t.hoja)} ${i} / ${hojas}</span>${i < hojas ? `<a class="boton" rel="next" href="${dir(i + 1)}">${esc(t.anteriores)}</a>` : "<span></span>"}</nav>` : ""}`;
     const datos = { "@context": "https://schema.org", "@type": "CollectionPage", name: nombre, url: ORIGEN + ruta, inLanguage: c.html, description: t.descripcion, isPartOf: { "@type": "WebSite", name: "Latente", url: ORIGEN + "/" }, mainEntity: { "@type": "ItemList", itemListElement: lote.map((n, j) => ({ "@type": "ListItem", position: j + 1, url: ORIGEN + urlNota(n) })) } };
     const html = marco({ idioma, ruta, titulo: `${nombre}${i > 1 ? ` · ${t.hoja} ${i}` : ""} | ${MARCA}`, descripcion: t.descripcion, imagen: lote[0] && imagenNota(lote[0]), alt: lote[0]?.portada.alt, alternativas: !deporte && i === 1 ? Object.fromEntries(Object.entries(IDIOMAS).map(([l, x]) => [l, x.base])) : null, datos, cuerpo, clase: "pagina-listado", anuncios: lote.length ? anuncios : { espacios: {} }, robots: lote.length ? undefined : "noindex,follow" });
-    return { ruta, html, fecha: lote[0]?.publicado, indexar: lote.length > 0 };
+    return { ruta, html, fecha: lote.map((n) => n.publicado).sort((a, b) => Date.parse(b) - Date.parse(a))[0], indexar: lote.length > 0 };
   });
 }
 
@@ -169,5 +169,5 @@ const resumenFoto = (n) => { const f = fotoNota(n); return f ? { foto: { src: f.
 // Las 60 más nuevas y, además, las últimas seis de cada deporte: así ninguno se queda sin notas en su página.
 const vigentes = (notas) => { const van = {}; return notas.filter((n, i) => { van[n.deporte] = (van[n.deporte] || 0) + 1; return i < 60 || van[n.deporte] <= 6; }); };
 
-/** Lo que consume la zona de noticias de la aplicación. */
-export const resumen = (idioma, notas) => ({ idioma, notas: vigentes(notas.filter((n) => n.idioma === idioma)).map((n) => ({ titulo: n.titulo, bajada: n.bajada, deporte: n.deporte, nombre_deporte: nombreDeporte(n.deporte, idioma), paises: n.paises, url: urlNota(n), imagen: imagenNota(n), alt: n.portada.alt, ...resumenFoto(n), publicado: n.publicado, autor: AUTOR })) });
+/** Lo que consume la zona de noticias de la aplicación: las notas en el orden de la portada y el de los accesos por deporte. */
+export const resumen = (idioma, notas) => ({ idioma, orden: ORDEN[idioma], notas: ordenPortada(vigentes(notas.filter((n) => n.idioma === idioma)), idioma).map((n) => ({ titulo: n.titulo, bajada: n.bajada, deporte: n.deporte, nombre_deporte: nombreDeporte(n.deporte, idioma), paises: n.paises, url: urlNota(n), imagen: imagenNota(n), alt: n.portada.alt, ...resumenFoto(n), publicado: n.publicado, autor: AUTOR })) });

@@ -1,0 +1,147 @@
+{
+  "idioma": "es",
+  "slug": "marchesin-estudiantes-acuerdo-deja-boca-debut-24-enero",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Estudiantes",
+  "titulo": "Marchesín acordó con Estudiantes y puede debutar contra Boca, el club que lo deja libre",
+  "bajada": "El arquero termina su contrato el 31 de diciembre. El arreglo es de palabra, y el Apertura cruza a los dos equipos en la primera fecha.",
+  "autor": "latente. news",
+  "publicado": "2026-12-25T05:10:00-03:00",
+  "foto": {
+    "unsplash": "photo-1630552227424-81c9e52d7c83",
+    "enlace": "https://unsplash.com/photos/man-in-black-and-white-jersey-shirt-playing-soccer-during-daytime-WIKmqn1DKVk",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "My Profit Tutor",
+    "alt": "Un arquero vestido de negro, de espaldas, vuela hacia un costado para llegar a la pelota",
+    "epigrafe": "Foto de archivo: un arquero vuela hacia su izquierda en una cancha de Canadá, en una imagen publicada en 2021."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Mercado de pases",
+    "color": "#c8102e",
+    "icono": "futbol",
+    "titular": [
+      "Marchesín,",
+      "a Estudiantes"
+    ],
+    "dato": "El 24 de enero puede enfrentar a Boca",
+    "camisetas": [
+      {
+        "patron": "rayas",
+        "colores": [
+          "#ffffff",
+          "#c8102e",
+          "#111820"
+        ],
+        "vivo": "#c8102e",
+        "numero": "1"
+      }
+    ],
+    "hinchada": [
+      "#c8102e",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: camiseta a rayas rojas y blancas con el número 1 en una cancha de fútbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Agustín Marchesín ya tiene club para 2027. El arquero, de 38 años, **acordó de palabra con Estudiantes de La Plata** y va a firmar cuando termine su contrato con Boca, el 31 de diciembre."
+    },
+    {
+      "tipo": "p",
+      "texto": "En Boca le habían avisado que no iba a seguir: Rodolfo Arruabarrena no lo tenía en sus planes. Se va con el pase en su poder y 53 partidos oficiales. Este año se perdió varios meses por una lesión en la rodilla derecha."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "De Boca a Estudiantes",
+      "hitos": [
+        {
+          "fecha": "Enero de 2025",
+          "titulo": "Llega a Boca"
+        },
+        {
+          "fecha": "Abril de 2026",
+          "titulo": "Se lesiona la rodilla"
+        },
+        {
+          "fecha": "31 de diciembre",
+          "titulo": "Vence su contrato"
+        },
+        {
+          "fecha": "24 de enero",
+          "titulo": "Estudiantes - Boca",
+          "texto": "Primera fecha del Apertura, en La Plata",
+          "destacado": true
+        }
+      ],
+      "datos": "medios argentinos, al 24 de diciembre"
+    },
+    {
+      "tipo": "h2",
+      "texto": "El lugar que dejó Muslera"
+    },
+    {
+      "tipo": "p",
+      "texto": "Estudiantes buscaba un arquero con experiencia desde el retiro de Fernando Muslera. El uruguayo dejó el fútbol después de la final de la Libertadores que el equipo perdió 1 a 0 con Palmeiras, el 28 de noviembre."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Lo que falta"
+    },
+    {
+      "tipo": "p",
+      "texto": "El pase todavía no es oficial. Tampoco está clara la duración del contrato: casi todas las versiones hablan de dos años, hasta diciembre de 2028, pero también circuló que sería por uno."
+    },
+    {
+      "tipo": "p",
+      "texto": "El calendario hizo el resto. El 24 de enero, Estudiantes recibe a Boca en la primera fecha del Apertura. Si para entonces ya firmó y es titular, su estreno va a ser contra sus compañeros de hasta hace un mes."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Estudiantes en Latente",
+      "url": "/#/team/450"
+    },
+    {
+      "texto": "Boca en Latente",
+      "url": "/#/team/451"
+    },
+    {
+      "texto": "Liga Profesional",
+      "url": "/#/league/128"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "La Gaceta",
+      "titulo": "Marchesín deja Boca y lo enfrentaría en la primera fecha del Apertura con Estudiantes",
+      "url": "https://www.lagaceta.com.ar/nota/1168351/deportes/marchesin-deja-boca-lo-enfrentaria-primera-fecha-apertura-estudiantes.html"
+    },
+    {
+      "medio": "MDZ",
+      "titulo": "Tras su ida de Boca, Marchesín se acerca a uno de los equipos argentinos que mejor compitió en los últimos años",
+      "url": "https://www.mdzol.com/deportes/2026/12/24/tras-su-ida-de-boca-marchesin-se-acerca-a-uno-de-los-equipos-argentinos-que-mejor-compitio-en-los-ultimos-anos-2004398.html"
+    },
+    {
+      "medio": "El Intransigente",
+      "titulo": "Boca no le renovó su contrato por pedido de Arruabarrena y firmará con Estudiantes",
+      "url": "https://elintransigente.com/2026/12/24/boca-no-le-renovo-contrato-pedido-arruabarrena-firmara-estudiantes/"
+    },
+    {
+      "medio": "El Intransigente",
+      "titulo": "Fin de ciclo en Boca: Marchesín tiene acordada su llegada a Estudiantes para 2027",
+      "url": "https://elintransigente.com/2026/12/24/fin-ciclo-boca-marchesin-tiene-acordada-llegada-estudiantes-2027/"
+    },
+    {
+      "medio": "Urgente24",
+      "titulo": "Boca no le renovó y Estudiantes lo contrató: refuerzo Pincha para 2027",
+      "url": "https://urgente24.com/golazo24/boca-no-le-renovo-y-estudiantes-lo-contrato-refuerzo-pincha-2027-n639186"
+    }
+  ]
+}

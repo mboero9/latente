@@ -53,7 +53,7 @@ function NotaImagen({ note, main }: { note: Nota; main: boolean }) {
 
 export function LatenteNotas({ sport, fallback }: { sport?: string; fallback?: ComponentChildren }) {
   const language = useSiteLanguage(), t = TEXTS[language], clima = useClima(language);
-  const [notes, setNotes] = useState<{ language: Language; items: Nota[] } | null>(null);
+  const [notes, setNotes] = useState<{ language: Language; items: Nota[]; order: string[] } | null>(null);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [category, setCategory] = useState("all");
@@ -63,9 +63,9 @@ export function LatenteNotas({ sport, fallback }: { sport?: string; fallback?: C
     setError(false); setCategory("all"); setMore(false);
     void fetch(`/notas/${language}.json`, { signal: controller.signal, cache: "no-cache" })
       .then(response => { if (!response.ok) throw new Error("Sin notas"); return response.json(); })
-      .then((body: { notas?: Nota[] }) => {
+      .then((body: { notas?: Nota[]; orden?: string[] }) => {
         if (!Array.isArray(body.notas)) throw new Error("Formato incorrecto");
-        setNotes({ language, items: body.notas });
+        setNotes({ language, items: body.notas, order: body.orden || [] });
       }).catch(() => { if (!controller.signal.aborted) setError(true); });
     return () => controller.abort();
   }, [language, attempt]);
@@ -76,7 +76,9 @@ export function LatenteNotas({ sport, fallback }: { sport?: string; fallback?: C
   // En la página de un deporte sin notas propias se conserva la zona anterior de ese deporte.
   if (sport && fallback && (error || (ready && !inScope.length))) return <>{fallback}</>;
 
-  const categories = scope === "all" ? [...new Set(inScope.map(note => note.deporte))] : [];
+  // Fútbol, NBA y después los más seguidos: el orden viene en el resumen (ORDEN en scripts/notas/modelo.mjs).
+  const present = [...new Set(inScope.map(note => note.deporte))], order = notes?.order || [];
+  const categories = scope === "all" ? [...order.filter(id => present.includes(id)), ...present.filter(id => !order.includes(id))] : [];
   const items = category === "all" ? inScope : inScope.filter(note => note.deporte === category);
   const today = new Date().toLocaleDateString(t.locale, { day: "numeric", month: "long", year: "numeric" });
   const shown = items.slice(0, more ? 24 : VISIBLES);

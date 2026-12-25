@@ -1,0 +1,172 @@
+{
+  "idioma": "es",
+  "slug": "boca-tiago-palacios-francisco-alvarez-refuerzos-antes-2-enero",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Boca",
+  "titulo": "Boca quiere a Tiago Palacios y Francisco Álvarez antes del 2 de enero: cómo viene cada pase",
+  "bajada": "Estudiantes rechazó la primera oferta por el volante y Argentinos admitió que hay charlas por el defensor. La pretemporada arranca en ocho días.",
+  "autor": "latente. news",
+  "publicado": "2026-12-25T05:12:00-03:00",
+  "foto": {
+    "unsplash": "photo-1571080096581-53aefc318ac3",
+    "enlace": "https://unsplash.com/photos/men-playing-soccer-Wt9IRghaLN0",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Marcel Strauß",
+    "alt": "Jugadores de azul y de amarillo disputan la pelota en una cancha de césped",
+    "epigrafe": "Foto de archivo: un partido entre equipos amateurs de Alemania, en octubre de 2019."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Mercado de pases",
+    "color": "#0a4da2",
+    "icono": "futbol",
+    "titular": [
+      "Boca va por dos",
+      "antes del 2 de enero"
+    ],
+    "dato": "Palacios y Álvarez, los nombres más avanzados",
+    "camisetas": [
+      {
+        "patron": "banda",
+        "colores": [
+          "#0a3f8f",
+          "#f7c600",
+          "#0a3f8f"
+        ],
+        "vivo": "#f7c600"
+      },
+      {
+        "patron": "banda",
+        "colores": [
+          "#0a3f8f",
+          "#f7c600",
+          "#0a3f8f"
+        ],
+        "vivo": "#f7c600"
+      }
+    ],
+    "hinchada": [
+      "#0a3f8f",
+      "#f7c600"
+    ],
+    "alt": "Ilustración 3D: dos camisetas azules con una franja amarilla horizontal en una cancha de fútbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Boca pasa las fiestas con dos negociaciones abiertas. Quiere que **Tiago Palacios**, de Estudiantes, y **Francisco Álvarez**, de Argentinos, estén en Ezeiza el 2 de enero, cuando el plantel de Rodolfo Arruabarrena empiece la pretemporada."
+    },
+    {
+      "tipo": "p",
+      "texto": "Por Palacios ya hubo una oferta formal de 4 millones de dólares, y Estudiantes la consideró insuficiente. Después se habló de 4,5 millones más el pase de Milton Giménez. Sobre lo que pide el club platense hay dos versiones: 5 millones con el delantero incluido, u 8 millones por la ficha."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los nombres que busca Boca",
+      "columnas": [
+        "Jugador",
+        "Club",
+        "Cómo está"
+      ],
+      "destacadas": [
+        0,
+        1
+      ],
+      "filas": [
+        [
+          "Tiago Palacios",
+          "Estudiantes",
+          "Primera oferta rechazada, siguen las charlas"
+        ],
+        [
+          "Francisco Álvarez",
+          "Argentinos",
+          "Negociación en marcha"
+        ],
+        [
+          "Matías Galarza",
+          "Talleres",
+          "Trabada"
+        ],
+        [
+          "Julián Aude",
+          "LA Galaxy",
+          "Interés, sin oferta"
+        ]
+      ],
+      "datos": "medios argentinos, al 24 de diciembre"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Argentinos confirmó las charlas"
+    },
+    {
+      "tipo": "p",
+      "texto": "El presidente de Argentinos, Cristian Malaspina, confirmó que hay conversaciones por el defensor. En La Paternal también miran a un jugador de Boca: Lucas Blondel, que vuelve de su préstamo en Huracán y podría entrar en la operación."
+    },
+    {
+      "tipo": "h2",
+      "texto": "La banda izquierda"
+    },
+    {
+      "tipo": "p",
+      "texto": "Arruabarrena quiere además un lateral izquierdo que compita con Blanco. Suenan Mateo Del Blanco y Julián Aude, que tiene contrato con el Galaxy hasta fines de 2027."
+    },
+    {
+      "tipo": "p",
+      "texto": "El apuro tiene explicación. Boca debuta en la Copa Argentina el 20 de enero, contra Atenas de Río Cuarto, y ese fin de semana empieza el Apertura. El primer rival es justamente Estudiantes, el club con el que hoy discute por Palacios."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Boca en Latente",
+      "url": "/#/team/451"
+    },
+    {
+      "texto": "Estudiantes en Latente",
+      "url": "/#/team/450"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Noticias Argentinas",
+      "titulo": "Boca hizo una oferta formal por un atacante de Estudiantes de La Plata",
+      "url": "https://noticiasargentinas.com/deportes/boca-hizo-una-oferta-formal-por-un-atacante-de-estudiantes-de-la-plata_a6b2ae05beb91485e969332b8"
+    },
+    {
+      "medio": "La Número 12",
+      "titulo": "Boca acelera por Palacios y Álvarez: busca cerrarlos antes de la pretemporada",
+      "url": "https://lanumero12.com.ar/boca-acelera-palacios-y-alvarez/"
+    },
+    {
+      "medio": "La Número 12",
+      "titulo": "Boca hoy: las últimas novedades del mercado de pases",
+      "url": "https://lanumero12.com.ar/boca-hoy-24-diciembre-2026/"
+    },
+    {
+      "medio": "Diario de Cuyo",
+      "titulo": "Boca abrió negociaciones por Francisco Álvarez",
+      "url": "https://www.diariodecuyo.com.ar/pasion-deportiva/boca-abrio-negociaciones-francisco-alvarez-busca-cerrar-la-llegada-del-sanjuanino-y-la-salida-otro-jugador-n6591904"
+    },
+    {
+      "medio": "MDZ",
+      "titulo": "Además de Francisco Álvarez, Boca avanza por otro refuerzo en un puesto clave",
+      "url": "https://www.mdzol.com/deportes/2026/12/23/ademas-de-francisco-alvarez-boca-avanza-por-otro-refuerzo-en-un-puesto-clave-pedido-por-arruabarrena-2004110.html"
+    },
+    {
+      "medio": "La Gaceta",
+      "titulo": "Marchesín deja Boca y lo enfrentaría en la primera fecha del Apertura con Estudiantes",
+      "url": "https://www.lagaceta.com.ar/nota/1168351/deportes/marchesin-deja-boca-lo-enfrentaria-primera-fecha-apertura-estudiantes.html"
+    },
+    {
+      "medio": "Bolavip",
+      "titulo": "Boca hoy: oferta por Merentiel, Flores y Aranda posibles bajas para el inicio del Apertura y más",
+      "url": "https://bolavip.com/ar/boca/boca-hoy-oferta-por-merentiel-flores-y-aranda-posibles-bajas-para-el-inicio-del-apertura-y-mas"
+    }
+  ]
+}

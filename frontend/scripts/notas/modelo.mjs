@@ -67,6 +67,18 @@ export const DEPORTES = {
   golf: ["golf", "Golf", "Golf", "Golfe"], cricket: ["cricket", "Cricket", "Cricket", "Críquete"], volleyball: ["voley", "Vóley", "Volleyball", "Vôlei"],
   handball: ["voley", "Handball", "Handball", "Handebol"], otros: ["estrella", "Más deportes", "More sports", "Mais esportes"],
 };
+// Orden de los accesos y de la portada: fútbol, NBA y después los deportes más seguidos en los países de cada idioma.
+export const ORDEN = {
+  es: ["futbol", "nba", "f1", "tenis", "rugby", "basketball", "mls", "boxing", "mma", "padel", "volleyball", "hockey", "motogp", "motor", "nfl", "golf", "mlb", "nhl", "handball", "wnba", "cricket", "poker", "badminton", "otros"],
+  en: ["futbol", "nba", "nfl", "mlb", "nhl", "tenis", "golf", "f1", "cricket", "rugby", "mls", "boxing", "mma", "wnba", "basketball", "motor", "motogp", "volleyball", "hockey", "padel", "badminton", "poker", "handball", "otros"],
+  pt: ["futbol", "nba", "volleyball", "f1", "tenis", "mma", "basketball", "nfl", "handball", "motogp", "motor", "boxing", "padel", "golf", "rugby", "mls", "hockey", "badminton", "nhl", "mlb", "wnba", "cricket", "poker", "otros"],
+};
+/** Notas de un idioma para la portada: el día más nuevo primero y, dentro de cada día, según ORDEN y la hora. */
+export function ordenPortada(notas, idioma) {
+  const { zona } = IDIOMAS[idioma], dia = new Intl.DateTimeFormat("en-CA", { timeZone: zona });
+  const clave = new Map(notas.map((n) => [n, [dia.format(new Date(n.publicado)), ORDEN[idioma].indexOf(n.deporte), Date.parse(n.publicado)]]));
+  return [...notas].sort((x, y) => { const a = clave.get(x), b = clave.get(y); return b[0].localeCompare(a[0]) || a[1] - b[1] || b[2] - a[2]; });
+}
 const POSICION = { es: 1, en: 2, pt: 3 };
 export const nombreDeporte = (d, l) => DEPORTES[d][POSICION[l]];
 export const rutaDeporte = (d, l) => nombreDeporte(d, l).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");

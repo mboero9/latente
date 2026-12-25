@@ -1,0 +1,118 @@
+{
+  "idioma": "es",
+  "slug": "fausto-vera-despedida-river-vuelve-atletico-mineiro",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "River",
+  "titulo": "Fausto Vera se despidió de River: termina su préstamo y vuelve a Atlético Mineiro",
+  "bajada": "El volante jugó 34 partidos en un año a préstamo. La dirigencia resolvió no pagar la opción de compra y le abre un lugar en el medio a Ponzio.",
+  "autor": "latente. news",
+  "publicado": "2026-12-25T05:08:00-03:00",
+  "foto": {
+    "unsplash": "photo-1613125479732-14543c793349",
+    "enlace": "https://unsplash.com/photos/2-men-playing-soccer-on-green-grass-field-during-daytime-wdQz3RbcOgQ",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Omar Ramadan",
+    "alt": "Dos futbolistas de espaldas, uno de blanco y otro de azul, corren hacia la pelota",
+    "epigrafe": "Foto de archivo: dos jugadores van a buscar la pelota en un partido amateur, en una imagen publicada en 2021."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "River",
+    "color": "#b3122a",
+    "icono": "futbol",
+    "titular": [
+      "Vera se despide",
+      "de River"
+    ],
+    "dato": "El préstamo termina el 31 de diciembre",
+    "camisetas": [
+      {
+        "patron": "diagonal",
+        "colores": [
+          "#ffffff",
+          "#d4152b",
+          "#111820"
+        ],
+        "vivo": "#d4152b"
+      }
+    ],
+    "hinchada": [
+      "#d4152b",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: camiseta blanca con banda roja en diagonal en una cancha de fútbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Fausto Vera ya se despidió de River. El mediocampista publicó un mensaje en Instagram para sus compañeros y el club, y dejó en claro que no sigue en 2027: el **31 de diciembre** termina su préstamo y vuelve a Atlético Mineiro, el dueño de su pase."
+    },
+    {
+      "tipo": "p",
+      "texto": "«Muy feliz de poder terminar el año en este club hermoso», escribió. Se va con el Torneo Clausura ganado."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "El año de Vera en River",
+      "items": [
+        {
+          "valor": "34",
+          "texto": "partidos"
+        },
+        {
+          "valor": "1",
+          "texto": "gol, de penal"
+        },
+        {
+          "valor": "US$ 500.000",
+          "texto": "pagó River por el préstamo"
+        }
+      ],
+      "datos": "medios argentinos, al 24 de diciembre"
+    },
+    {
+      "tipo": "h2",
+      "texto": "La opción que no se usó"
+    },
+    {
+      "tipo": "p",
+      "texto": "River lo había traído a comienzos de 2026 con una opción de compra. Quedarse con él costaba entre 4 y 5 millones de dólares, según la versión, y la dirigencia resolvió no pagarlos. La decisión estaba tomada desde fines de noviembre."
+    },
+    {
+      "tipo": "p",
+      "texto": "Con su salida, Leonardo Ponzio pierde una alternativa en el medio justo cuando arma el plantel. River vuelve a trabajar el 4 de enero, tiene un amistoso con Inter Miami el 19 y debuta en el Apertura contra Gimnasia La Plata. El club también busca un centrodelantero."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "River en Latente",
+      "url": "/#/team/435"
+    },
+    {
+      "texto": "Liga Profesional",
+      "url": "/#/league/128"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Soy del Millo",
+      "titulo": "El jugador que salió campeón y ya comienza a despedirse de River: “Gracias”",
+      "url": "https://soydelmillo.com/mercado-de-pases/2026/12/23/fausto-vera-jugador-salio-campeon-ya-comienza-despedirse-river-gracias/"
+    },
+    {
+      "medio": "El Intransigente",
+      "titulo": "Eduardo Domínguez se lleva a un jugador del River de Ponzio para 2027",
+      "url": "https://elintransigente.com/2026/12/24/fausto-vera-eduardo-dominguez-lleva-jugador-river-ponzio-2027/"
+    },
+    {
+      "medio": "Doble Amarilla",
+      "titulo": "Los movimientos más fuertes del mercado de pases del fútbol argentino al cierre de 2026",
+      "url": "https://www.dobleamarilla.com.ar/liga-/los-movimientos-mas-fuertes-del-mercado-de-pases-del-futbol-argentino-al-cierre-de-2026_a6b2a6e84af909a442c11b5f6"
+    }
+  ]
+}

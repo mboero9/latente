@@ -1,0 +1,137 @@
+{
+  "idioma": "es",
+  "slug": "texans-eagles-17-13-stroud-harrison-46-segundos-nochebuena",
+  "deporte": "nfl",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "NFL · Semana 16",
+  "titulo": "Houston le ganó a Filadelfia con un touchdown a 46 segundos del final",
+  "bajada": "C. J. Stroud encontró a Marvin Harrison Jr. bajo la lluvia y los Texans se llevaron la Nochebuena de la NFL, 17 a 13.",
+  "autor": "latente. news",
+  "publicado": "2026-12-25T05:04:00-03:00",
+  "foto": {
+    "unsplash": "photo-1537882111161-c3379a777c8b",
+    "enlace": "https://unsplash.com/photos/closeup-photo-of-football-players--xHZBzv4Naw",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Muyuan Ma",
+    "alt": "Dos líneas de jugadores de fútbol americano con casco, frente a frente antes de una jugada nocturna",
+    "epigrafe": "Foto de archivo: dos equipos en la línea de golpeo en un partido nocturno, en una imagen publicada en septiembre de 2018."
+  },
+  "portada": {
+    "escena": "nfl",
+    "kicker": "NFL · Semana 16",
+    "color": "#0b2a4a",
+    "icono": "nfl",
+    "titular": [
+      "Houston ganó",
+      "a 46 segundos"
+    ],
+    "dato": "Texans 17, Eagles 13, en Nochebuena",
+    "marcador": [
+      {
+        "nombre": "HOU",
+        "puntos": 17,
+        "color": "#0b2a4a"
+      },
+      {
+        "nombre": "PHI",
+        "puntos": 13,
+        "color": "#0a4c54"
+      }
+    ],
+    "hinchada": [
+      "#0a4c54",
+      "#c8ced3"
+    ],
+    "alt": "Ilustración 3D: un marcador con HOU 17 y PHI 13 sobre un campo de fútbol americano"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Los Houston Texans ganaron la Nochebuena de la NFL en el último suspiro. **C. J. Stroud** lanzó un pase de touchdown de 29 yardas para **Marvin Harrison Jr.** cuando quedaban 46 segundos, y dio vuelta el partido en Filadelfia: 17 a 13 sobre los Eagles."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "marcador",
+      "titulo": "Jueves 24 de diciembre, en Filadelfia",
+      "equipos": [
+        {
+          "nombre": "Houston Texans",
+          "color": "#0b2a4a",
+          "puntos": 17,
+          "gano": true
+        },
+        {
+          "nombre": "Philadelphia Eagles",
+          "color": "#0a4c54",
+          "puntos": 13
+        }
+      ],
+      "datos": "ESPN y Philadelphia Eagles, al 24 de diciembre"
+    },
+    {
+      "tipo": "p",
+      "texto": "Fue un partido trabado, con lluvia y frío. Houston se fue al descanso arriba 10 a 7, y Filadelfia pasó al frente en el último cuarto con un gol de campo de Jake Elliott."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Filadelfia tuvo la última"
+    },
+    {
+      "tipo": "p",
+      "texto": "Quedaba tiempo para la respuesta. Los Eagles, con Tanner McKee como mariscal, llegaron cerca de la zona de anotación en los segundos finales. El último pase, que buscaba a DeVonta Smith, no llegó a destino."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Dos temporadas para olvidar"
+    },
+    {
+      "tipo": "p",
+      "texto": "El resultado no cambia la pelea por los playoffs, porque los dos ya estaban eliminados. Houston cortó una racha de tres derrotas y quedó con 6 triunfos y 9 caídas. Filadelfia tiene 4 y 11, y se despidió de su público hasta la próxima temporada."
+    },
+    {
+      "tipo": "p",
+      "texto": "La semana 16 sigue este viernes con tres partidos: Packers - Bears a las 15 de Argentina, Bills - Broncos a las 18:30 y Rams - Seahawks a las 22:15."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NFL en Latente",
+      "url": "/#/sport/nfl"
+    },
+    {
+      "texto": "Los tres partidos de Navidad",
+      "url": "/noticias/nfl-navidad-2026-tres-partidos-horarios-argentina-espana/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "ESPN",
+      "titulo": "Texans score late to beat Eagles in sloppy Christmas Eve game",
+      "url": "https://www.espn.com/nfl/story/_/id/50874851/2026-nfl-philadelphia-eagles-houston-texans-christmas-eve"
+    },
+    {
+      "medio": "Philadelphia Eagles",
+      "titulo": "Game Recap: Texans 17, Eagles 13",
+      "url": "https://www.philadelphiaeagles.com/news/game-recap-texans-vs-eagles-nfl-week-16-2026-thursday-night-football-christmas-eve"
+    },
+    {
+      "medio": "CBS Sports",
+      "titulo": "Texans edge Eagles on Christmas Eve: C.J. Stroud's late heroics lift Houston",
+      "url": "https://www.cbssports.com/nfl/news/eagles-vs-texans-live-updates-score-highlights/live/"
+    },
+    {
+      "medio": "NBC Sports",
+      "titulo": "Thursday Night Football: Texans score late to beat Eagles 17-13",
+      "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/thursday-night-football-texans-score-late-to-beat-eagles-17-13?cid=nbcnews"
+    },
+    {
+      "medio": "Fox News",
+      "titulo": "Texans top injury-depleted Eagles as CJ Stroud throws two touchdowns on Christmas Eve",
+      "url": "https://www.foxnews.com/outkick-sports/texans-top-injury-depleted-eagles-cj-stroud-throws-two-touchdowns-christmas-eve"
+    }
+  ]
+}

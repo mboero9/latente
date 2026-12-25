@@ -1,0 +1,148 @@
+{
+  "idioma": "es",
+  "slug": "luka-doncic-baja-lakers-76ers-navidad-lebron-vuelve-los-angeles",
+  "deporte": "nba",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "NBA",
+  "titulo": "Doncic se pierde la Navidad: los Lakers reciben a LeBron sin su goleador",
+  "bajada": "Un golpe en el muslo derecho lo dejó afuera del partido con los 76ers, el más esperado del viernes. Empieza a las 19 de Argentina.",
+  "autor": "latente. news",
+  "publicado": "2026-12-25T05:05:00-03:00",
+  "foto": {
+    "pexels": "https://www.pexels.com/photo/a-person-holding-the-basket-ball-in-front-of-a-person-6777189/",
+    "ancho": 3500,
+    "alto": 2333,
+    "autor": "cottonbro studio",
+    "alt": "Dos jugadores de básquet, de la cintura para abajo, uno con la pelota y otro en defensa sobre el parqué",
+    "epigrafe": "Foto de archivo: un mano a mano en una cancha cubierta, en una imagen publicada en febrero de 2021."
+  },
+  "portada": {
+    "escena": "basquet",
+    "kicker": "NBA · 25 de diciembre",
+    "color": "#552583",
+    "icono": "basquet",
+    "titular": [
+      "Lakers - 76ers,",
+      "sin Doncic"
+    ],
+    "dato": "A las 19 de Argentina y las 23 de España",
+    "camisetas": [
+      {
+        "patron": "liso",
+        "colores": [
+          "#fdb927",
+          "#552583",
+          "#552583"
+        ],
+        "vivo": "#552583",
+        "numero": "77",
+        "tipo": "basquet"
+      },
+      {
+        "patron": "liso",
+        "colores": [
+          "#0a5fb4",
+          "#ffffff",
+          "#ffffff"
+        ],
+        "vivo": "#d4152b",
+        "tipo": "basquet"
+      }
+    ],
+    "hinchada": [
+      "#552583",
+      "#fdb927"
+    ],
+    "alt": "Ilustración 3D: dos camisetas de básquet genéricas, una amarilla con el número 77 y una azul lisa, sobre un parqué"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El partido más esperado de la Navidad en la NBA pierde a una de sus figuras. Luka Doncic **no juega este viernes contra los 76ers** por una contusión en el cuádriceps derecho. Los Lakers lo confirmaron en el parte médico del jueves a la noche."
+    },
+    {
+      "tipo": "p",
+      "texto": "El golpe fue el miércoles, en el tercer cuarto del partido con Denver. El esloveno chocó con Rui Hachimura cuando iba hacia el aro, tiró los dos libres y se fue al vestuario. No volvió, y los Lakers perdieron 132 a 110."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "Lo que pierden los Lakers",
+      "items": [
+        {
+          "valor": "36",
+          "texto": "puntos por partido de Doncic, el promedio más alto de la liga"
+        },
+        {
+          "valor": "132-110",
+          "texto": "la derrota con Denver, el día de la lesión"
+        },
+        {
+          "valor": "19:00",
+          "texto": "de Argentina, el horario del partido"
+        }
+      ],
+      "datos": "NBA y ESPN, al 24 de diciembre"
+    },
+    {
+      "tipo": "h2",
+      "texto": "LeBron, del otro lado"
+    },
+    {
+      "tipo": "p",
+      "texto": "La noche tenía un duelo armado: Doncic contra LeBron James, que vuelve a Los Ángeles por primera vez desde que dejó los Lakers para irse a Filadelfia. Esa parte sigue en pie, aunque el local llega sin su goleador."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cuánto puede faltar"
+    },
+    {
+      "tipo": "p",
+      "texto": "No hay un plazo para su regreso. Lo que se sabe es alentador: en el equipo creen que es solo un golpe y no una lesión más seria."
+    },
+    {
+      "tipo": "p",
+      "texto": "Lakers y 76ers juegan el tercero de los cinco partidos del día, a las 19 de Argentina y las 23 de España. Antes van Knicks con Spurs, a las 14, y Celtics con Heat, a las 16:30."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NBA en Latente",
+      "url": "/#/sport/nba"
+    },
+    {
+      "texto": "Los cinco partidos de Navidad",
+      "url": "/noticias/nba-navidad-2026-cinco-partidos-horarios-argentina-espana/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NBA.com",
+      "titulo": "Luka Dončić out for Christmas Day game against Sixers",
+      "url": "https://www.nba.com/news/luka-doncic-out-for-christmas-day-game-against-sixers"
+    },
+    {
+      "medio": "Sports Illustrated",
+      "titulo": "Lakers Announce Luka Doncic’s Status for Christmas Day Showdown With LeBron James",
+      "url": "https://www.si.com/nba/lakers/onsi/lakers-announce-luka-doncic-status-for-christmas-day-showdown-with-lebron-james"
+    },
+    {
+      "medio": "The Big Lead",
+      "titulo": "Luka Doncic Ruled Out for Lakers Christmas Day Game vs. 76ers",
+      "url": "https://www.thebiglead.com/luka-doncic-ruled-out-for-lakers-christmas-day-game-vs-76ers/"
+    },
+    {
+      "medio": "Quartz",
+      "titulo": "Luka Dončić descartado para el juego de Navidad de los Lakers contra los 76ers",
+      "url": "https://es.qz.com/luka-doncic-ruled-out-christmas-game-76ers-122426"
+    },
+    {
+      "medio": "Ball Exclusives",
+      "titulo": "Lakers’ Luka Dončić ruled out for Christmas game vs. 76ers",
+      "url": "https://ballexclusives.com/lakers-luka-doncic-ruled-out-for-christmas-game-vs-76ers/"
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { DEPORTES, IDIOMAS, IMAGENES, POR_PAGINA, claveFoto, fotoNota, leerNotas, rutaDeporte, urlNota, validar } from "../scripts/notas/modelo.mjs";
+import { DEPORTES, IDIOMAS, IMAGENES, ORDEN, POR_PAGINA, claveFoto, fotoNota, leerNotas, ordenPortada, rutaDeporte, urlNota, validar } from "../scripts/notas/modelo.mjs";
 import { logoDeporte } from "../scripts/notas/logos.mjs";
 import { anuncio, diario, filas, paginaNota, paginasListado, resumen } from "../scripts/notas/paginas.mjs";
 import { ICONOS } from "../scripts/notas/iconos.mjs";
@@ -73,6 +73,20 @@ test("Latente News se arma como la portada de un diario, sin notas sueltas ni re
   assert.equal(html.match(/<article class="tarjeta principal">/g).length, 1);
   assert.equal(new Set([...html.matchAll(/<article class="tarjeta[^>]*><a href="([^"]+)"/g)].map((m) => m[1])).size, 11);
   for (const l of Object.keys(IDIOMAS)) assert.match(paginasListado(l, notas)[0].html, /<h1 class="oculto">Latente News<\/h1>/);
+});
+
+test("los deportes van en orden: fútbol, NBA y después los más seguidos", () => {
+  for (const l of Object.keys(IDIOMAS)) {
+    assert.deepEqual([...ORDEN[l]].sort(), Object.keys(DEPORTES).sort(), l);
+    assert.deepEqual(ORDEN[l].slice(0, 2), ["futbol", "nba"], l);
+    assert.deepEqual(resumen(l, notas).orden, ORDEN[l]);
+    const barra = paginasListado(l, notas)[0].html.split('<nav class="filtros"')[1].split("</nav>")[0], rutas = [...barra.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(rutas.slice(1), ORDEN[l].filter((d) => notas.some((n) => n.idioma === l && n.deporte === d)).map((d) => `${IDIOMAS[l].base}${rutaDeporte(d, l)}/`), l);
+  }
+  // Dentro de un mismo día manda el deporte y después la hora; un día nuevo siempre va antes que el anterior.
+  const n = (slug, deporte, publicado) => ({ ...base, slug, deporte, publicado });
+  const lista = [n("golf-hoy", "golf", "2026-12-25T09:00:00-03:00"), n("nba-hoy", "nba", "2026-12-25T08:00:00-03:00"), n("futbol-hoy-1", "futbol", "2026-12-25T06:00:00-03:00"), n("futbol-hoy-2", "futbol", "2026-12-25T07:00:00-03:00"), n("futbol-ayer", "futbol", "2026-12-24T23:30:00-03:00")];
+  assert.deepEqual(ordenPortada(lista, "es").map((x) => x.slug), ["futbol-hoy-2", "futbol-hoy-1", "nba-hoy", "golf-hoy", "futbol-ayer"]);
 });
 
 test("el resumen para la aplicación no mezcla idiomas ni enlaza a otros sitios", () => {

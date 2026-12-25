@@ -1,0 +1,133 @@
+{
+  "idioma": "es",
+  "slug": "julian-alvarez-atletico-madrid-recuperacion-pie-vuelta-enero",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "Atlético de Madrid",
+  "titulo": "Julián Álvarez cerró el año afuera y el Atlético lo espera para enero",
+  "bajada": "Un golpe en el pie lo dejó sin el último partido de 2026. El equipo de Simeone vuelve el 2 de enero, contra el Rayo.",
+  "autor": "latente. news",
+  "publicado": "2026-12-25T05:06:00-03:00",
+  "foto": {
+    "unsplash": "photo-1630341629253-422b9125921f",
+    "enlace": "https://unsplash.com/photos/man-in-red-and-white-jersey-shirt-playing-soccer-during-daytime-x1Mk-DlXiQo",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Omar Ramadan",
+    "alt": "Dos futbolistas de espaldas, uno de rojo y otro de amarillo, pelean por la pelota",
+    "epigrafe": "Foto de archivo: dos jugadores pelean la pelota en un partido amateur, en una imagen publicada en agosto de 2021."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Atlético de Madrid",
+    "color": "#c8102e",
+    "icono": "futbol",
+    "titular": [
+      "Julián apunta",
+      "a enero"
+    ],
+    "dato": "El Atlético vuelve el 2, contra el Rayo Vallecano",
+    "camisetas": [
+      {
+        "patron": "rayas",
+        "colores": [
+          "#ffffff",
+          "#c8102e",
+          "#1a2f6b"
+        ],
+        "vivo": "#1a2f6b",
+        "numero": "19"
+      }
+    ],
+    "hinchada": [
+      "#c8102e",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: camiseta a rayas rojas y blancas con el número 19 en una cancha de fútbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Julián Álvarez no vuelve a jugar hasta 2027. El delantero argentino arrastra un **golpe en el pie**, no superó la última prueba y se perdió la visita al Celta, el partido con el que el Atlético de Madrid cerró el año."
+    },
+    {
+      "tipo": "p",
+      "texto": "El equipo ganó igual, 2 a 0 en Vigo. Pero Diego Simeone tuvo que armarlo sin cinco habituales: además de Julián faltaron Ademola Lookman, Alexander Sorloth, Álex Baena y Morten Hjulmand."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "El camino de Julián",
+      "hitos": [
+        {
+          "fecha": "19 de diciembre",
+          "titulo": "No pasa la prueba",
+          "texto": "Queda afuera de la lista"
+        },
+        {
+          "fecha": "20 de diciembre",
+          "titulo": "Celta 0 - Atlético 2",
+          "texto": "El último partido del año, sin él"
+        },
+        {
+          "fecha": "2 de enero",
+          "titulo": "Rayo Vallecano - Atlético",
+          "texto": "Fecha 18 de LaLiga",
+          "destacado": true
+        }
+      ],
+      "datos": "Atlético de Madrid, LaLiga y Latente, al 25 de diciembre"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Las fiestas, para vaciar la enfermería"
+    },
+    {
+      "tipo": "p",
+      "texto": "El club aprovecha el receso para recuperar a los cinco, y las mejores señales vienen de Lookman y del argentino. No hay una fecha confirmada para su regreso."
+    },
+    {
+      "tipo": "p",
+      "texto": "Fue un año difícil también afuera de la cancha. El interés del Barcelona, a mitad de año, enfrió la relación con parte de la hinchada, y todavía no se recompuso del todo."
+    },
+    {
+      "tipo": "p",
+      "texto": "La vuelta es el sábado 2 de enero a las 10 de Argentina y las 14 de España, en Vallecas. Una semana después, el Atlético recibe al Racing de Santander."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Rayo - Atlético en Latente",
+      "url": "/#/match/1570509"
+    },
+    {
+      "texto": "Atlético de Madrid en Latente",
+      "url": "/#/team/530"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Tribuna",
+      "titulo": "El Atlético de Madrid espera recuperar a Julián Álvarez, Sorloth y otros tres titulares tras las fiestas",
+      "url": "https://tribuna.com/es/news/2026-12-23-el-atletico-de-madrid-espera-recuperar-a-julian-alvarez-sorloth-y-otros-tres-titulares-tr/"
+    },
+    {
+      "medio": "Soy del Millo",
+      "titulo": "Julián Álvarez se perderá el último partido del año del Atlético de Madrid: el motivo",
+      "url": "https://soydelmillo.com/ex-river/2026/12/19/julian-alvarez-perdera-ultimo-partido-ano-atletico-madrid-motivo/"
+    },
+    {
+      "medio": "442",
+      "titulo": "Por qué Julián Álvarez está viviendo un «calvario» en el Atlético de Madrid",
+      "url": "https://442.perfil.com/noticias/futbol/por-que-julian-alvarez-esta-viviendo-un-calvario-en-el-atletico-de-madrid.phtml"
+    },
+    {
+      "medio": "Los Andes",
+      "titulo": "Julián Álvarez atraviesa su peor año goleador y Simeone tiene un deseo para 2027",
+      "url": "https://www.losandes.com.ar/deportes/julian-alvarez-atraviesa-su-peor-ano-goleador-y-simeone-tiene-un-deseo-2027-recuperar-al-arana-n6019138"
+    }
+  ]
+}
