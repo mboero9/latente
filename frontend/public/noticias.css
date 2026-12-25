@@ -200,7 +200,7 @@ main{max-width:1180px;margin:0 auto;padding:34px 20px 56px}
 @media(max-width:760px){
   .cabecera-interior{flex-wrap:wrap;gap:8px 12px;padding:10px 16px}
   .marcas{--alto:clamp(40px,13.4vw,54px);margin-right:auto}
-  .menu{order:3;flex-basis:100%;margin:0 -16px;padding:0 16px 2px}
+  .menu{order:3;flex-basis:100%;margin:0 -16px;padding:8px 16px 0;border-top:1px solid var(--barra)}
   main{padding:24px 16px 44px}
   .fila-guia{grid-template-columns:minmax(0,1fr)}
   .lateral{padding-top:var(--aire);border-top:1px solid var(--line)}
