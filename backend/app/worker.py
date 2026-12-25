@@ -7,7 +7,7 @@ import os
 import signal
 import threading
 import time
-from datetime import timedelta
+from datetime import timedelta, timezone
 from zoneinfo import ZoneInfo
 from sqlalchemy import select, text, delete, update, or_, case, func
 from .config import settings
@@ -453,6 +453,16 @@ def execute_job(client, kind, params):
         if settings.profile == "free":
             return 86400
         return 900 if offset == 0 else (3600 if abs(offset) == 1 else 86400)
+    if kind == "live" and settings.all_leagues and constrained_provider_mode():
+        # Plan gratuito o cuota corta: /fixtures?live=all pierde los partidos
+        # que terminan entre consultas y el cierre por IDs queda rechazado por
+        # plan. Un solo pedido del día trae en juego y finalizados a la vez.
+        day = constrained_feed_day()
+        rows = client.get("/fixtures", {"date": day.isoformat(), "timezone": "America/Argentina/Buenos_Aires"})
+        log.info("provider_constrained_day_rows date=%s count=%s", day.isoformat(), len(rows))
+        with session_scope() as s:
+            sync_fixture_rows(s, rows)
+        return quota_safe_live_interval()
     if kind == "live" and settings.all_leagues:
         rows = client.get("/fixtures", {"live": "all"})
         log.info("provider_live_rows=%s", len(rows))
@@ -632,6 +642,51 @@ def quota_safe_live_interval(now=None):
     usable = max(1, int(remaining * .88))
     seconds_left = max(0, (tomorrow(now) - now).total_seconds())
     return max(120, settings.live_seconds, math.ceil(seconds_left / usable))
+
+
+LOCAL_TZ = ZoneInfo("America/Argentina/Buenos_Aires")
+_constrained_feed_turn = 0
+
+
+def constrained_provider_mode(now=None):
+    """True when the provider's remaining quota cannot cover the live reserve.
+
+    Happens when the paid plan ends and the key falls back to the free daily
+    allowance. Only real provider headers count: without them, normal mode.
+    """
+    now = now or utcnow()
+    with session_scope() as db:
+        usage = db.get(ApiUsage, now.date())
+        if usage is None or usage.provider_remaining is None:
+            return False
+        remaining = min(settings.daily_budget - usage.requests, usage.provider_remaining)
+    return remaining < budget_reserved_for_live(now)
+
+
+def constrained_feed_day(now=None):
+    """Local day for the constrained feed.
+
+    After local midnight, alternate with the previous day while a match that
+    kicked off before midnight is still marked in play, so it can close too.
+    """
+    global _constrained_feed_turn
+    now = now or utcnow()
+    local_now = now.astimezone(LOCAL_TZ)
+    today = local_now.date()
+    if local_now.hour >= 4:
+        return today
+    midnight = local_now.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
+    with session_scope() as db:
+        pending = db.scalar(select(func.count()).select_from(Fixture).where(
+            Fixture.source == "api",
+            Fixture.status.in_(tuple(LIVE)),
+            Fixture.kickoff >= now - timedelta(hours=4),
+            Fixture.kickoff < midnight,
+        ))
+    if not pending:
+        return today
+    _constrained_feed_turn += 1
+    return today if _constrained_feed_turn % 2 else today - timedelta(days=1)
 
 
 def may_spend_on_background(db):

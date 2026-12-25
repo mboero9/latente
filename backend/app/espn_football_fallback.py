@@ -46,6 +46,10 @@ LEAGUES = {
 SITE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
 MAX_LEAGUES = 6
 MAX_MATCHES = 120
+# Si ESPN rechaza al servidor, no insistir cada dos minutos con cada liga.
+BLOCK_STATUSES = (403, 429)
+BLOCK_PAUSE = timedelta(minutes=20)
+_paused_until = None
 FALLBACK_STATES = LIVE | {"NS", "TBD"}
 ALIASES = {
     "paris sg": "paris saint germain",
@@ -269,9 +273,27 @@ def _apply_match(fixture, event, now, provider="ESPN"):
         return True
 
 
+def espn_paused(now=None):
+    return _paused_until is not None and (now or utcnow()) < _paused_until
+
+
+def _pause_after_refusal(exc):
+    """ESPN rechazó al servidor (403/429): respetar el bloqueo un rato."""
+    global _paused_until
+    response = getattr(exc, "response", None)
+    status = getattr(response, "status_code", None)
+    if status not in BLOCK_STATUSES:
+        return False
+    _paused_until = utcnow() + BLOCK_PAUSE
+    LOG.warning("espn_backup_paused status=%s until=%s", status, _paused_until.isoformat())
+    return True
+
+
 def refresh_espn_fallback():
     """Actualizar competiciones verificadas, incluyendo Nations League al iniciar."""
     now = utcnow()
+    if espn_paused(now):
+        return {"enabled": True, "leagues": 0, "updated": 0, "errors": 0, "paused": True}
     fixtures = _candidates(now)
     if not fixtures:
         return {"enabled": False, "leagues": 0, "updated": 0, "errors": 0}
@@ -301,6 +323,8 @@ def refresh_espn_fallback():
     with httpx.Client(timeout=httpx.Timeout(8, connect=4), trust_env=False,
                       headers={"User-Agent": "Latente/1.0 (sports-scoreboard)"}) as client:
         for league_id in selected:
+            if espn_paused():
+                break
             try:
                 # Request each relevant UTC date separately: ESPN can reject
                 # date ranges with HTTP 400. A failed day must not block the other.
@@ -322,6 +346,8 @@ def refresh_espn_fallback():
                         errors += 1
                         LOG.warning("espn_backup_day_failed league=%s day=%s error_type=%s",
                                     LEAGUES[league_id], day, type(exc).__name__)
+                        if _pause_after_refusal(exc):
+                            break
                 events = [item for raw in by_id.values()
                           if (item := parsed_espn_event(raw)) is not None]
                 for fixture in (f for f in fixtures if f["league_id"] == league_id):

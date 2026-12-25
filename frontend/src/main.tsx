@@ -644,6 +644,18 @@ function hasCurrentLiveScore(match: Match, now = Date.now()): boolean {
     kickoff <= now + 5 * 60_000 && liveSnapshotExpiresAt(match) > now;
 }
 
+// Dato en juego atrasado pero reciente: el foco lo muestra con el último
+// minuto recibido. Un partido viejo trabado en 2T nunca vuelve a portada.
+const DELAYED_FOCUS_MAX_AGE_MS = 45 * 60_000;
+function hasDelayedLiveScore(match: Match, now = Date.now()): boolean {
+  const kickoff = Date.parse(match.kickoff);
+  const updated = Date.parse(match.updated_at);
+  return LIVE.has(match.status) && match.status !== "INT" && !!match.stale &&
+    !match.resolution?.completed && kickoff >= now - 3 * 3600_000 &&
+    kickoff <= now + 5 * 60_000 && Number.isFinite(updated) &&
+    updated >= now - DELAYED_FOCUS_MAX_AGE_MS;
+}
+
 // Las finales CONMEBOL conservan su destaque durante la previa y el juego.
 // La ronda exacta excluye semifinales; la ventana evita destacar finales viejas.
 function isContinentalFinalFocus(match: Match, now: number): boolean {
@@ -842,6 +854,12 @@ function selectSpotlight(matches: Match[], _prioritizeArgentina = false): Match 
   // Un programado nunca desplaza a un partido con juego confirmado.
   if (seniorLive.length || live.length)
     return (seniorLive.length ? seniorLive : live).sort(byEditorialPriority)[0];
+  // Si el proveedor llega tarde, un partido importante en juego sigue en foco
+  // con el último minuto recibido y su aviso de atraso, nunca como "En juego".
+  const delayedLive = matches.filter(m => hasDelayedLiveScore(m, now) &&
+    !isDevelopmentLeague(m.league.name) &&
+    (focusLeagueRank(m) < FOCUS_LEAGUE_RANK.size || focusPriority(m) >= 900));
+  if (delayedLive.length) return delayedLive.sort(byEditorialPriority)[0];
   const preview = matches.filter(m => isContinentalFinalFocus(m, now));
   if (preview.length) return preview.sort(byEditorialPriority)[0];
   const isUpcoming = (m: Match) => !m.resolution?.completed &&
