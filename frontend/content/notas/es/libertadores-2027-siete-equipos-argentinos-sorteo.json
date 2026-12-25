@@ -11,13 +11,14 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T13:19:00-03:00",
   "foto": {
-    "unsplash": "photo-1566068992000-fb5cad15aaf6",
-    "enlace": "https://unsplash.com/photos/soccer-field-stadium-yqPztPTSBts",
-    "ancho": 1500,
-    "alto": 1000,
-    "autor": "Martin Aarflot",
-    "alt": "La cancha y las tribunas del estadio Maracaná",
-    "epigrafe": "El Maracaná de Río de Janeiro, en una foto publicada en agosto de 2019."
+    "commons": "Exhibición de trofeo de Copa Libertadores en explanada de l - 20261120dicimouyar0002-3.jpg",
+    "ancho": 3000,
+    "alto": 2000,
+    "autor": "Sala de Medios, Intendencia de Montevideo",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Trofeo plateado de la Copa Libertadores en primer plano, con la figura de un futbolista en la punta",
+    "epigrafe": "El trofeo de la Libertadores, exhibido en Montevideo en noviembre de 2026.",
+    "conCredito": true
   },
   "portada": {
     "escena": "futbol",

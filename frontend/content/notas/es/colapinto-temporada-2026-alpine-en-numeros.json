@@ -11,13 +11,14 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T12:00:00-03:00",
   "foto": {
-    "unsplash": "photo-1752884991461-8ac432ad9266",
-    "enlace": "https://unsplash.com/photos/formula-one-race-cars-navigate-a-tight-track-gUtBDHvG_Pk",
-    "ancho": 1500,
-    "alto": 1000,
-    "autor": "Wyatt Simpson",
-    "alt": "Una fila de autos de Fórmula 1 en una subida angosta con público a los costados",
-    "epigrafe": "La largada del Gran Premio de Mónaco, en una foto publicada en julio de 2025."
+    "commons": "FIA F1 Austria 2026 Alpine.jpg",
+    "ancho": 8191,
+    "alto": 5463,
+    "autor": "Lukas Raich",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Dos autos del equipo Alpine, rosas y azules, salen de una curva uno detrás del otro",
+    "epigrafe": "Los dos Alpine en el circuito de Austria, el 26 de junio de 2026.",
+    "conCredito": true
   },
   "portada": {
     "escena": "pista",

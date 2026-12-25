@@ -11,13 +11,14 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T13:45:00-03:00",
   "foto": {
-    "unsplash": "photo-1636811773039-7b69f9081a98",
-    "enlace": "https://unsplash.com/photos/an-aerial-view-of-the-city-of-cape-town-XOVC7FHT87o",
-    "ancho": 1500,
-    "alto": 1000,
-    "autor": "Matthew Mitchell",
-    "alt": "Ciudad del Cabo y su estadio vistos desde el aire",
-    "epigrafe": "Ciudad del Cabo y su estadio, sede del torneo, en una foto publicada en noviembre de 2021."
+    "commons": "Match Argentine vs Kenya.jpg",
+    "ancho": 4000,
+    "alto": 2250,
+    "autor": "Xenophôn",
+    "licencia": "CC BY 4.0",
+    "alt": "Partido de seven entre Argentina y Kenia en el Stade de France, visto desde la tribuna",
+    "epigrafe": "Argentina contra Kenia en el torneo de seven de los Juegos de París, el 24 de julio de 2024.",
+    "conCredito": true
   },
   "portada": {
     "escena": "rugby",

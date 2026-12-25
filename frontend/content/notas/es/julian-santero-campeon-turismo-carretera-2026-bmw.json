@@ -11,13 +11,14 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T15:45:00-03:00",
   "foto": {
-    "unsplash": "photo-1771979407989-8272af46af9b",
-    "enlace": "https://unsplash.com/photos/stock-cars-race-closely-on-a-paved-track-F8paWgyVRr4",
-    "ancho": 1500,
-    "alto": 1000,
-    "autor": "Casey Calhoun",
-    "alt": "Varios autos de carrera pelean muy juntos en una pista",
-    "epigrafe": "Foto de archivo: una carrera de autos con techo, publicada en febrero de 2026."
+    "commons": "Gran Premio Coronación 2026 Domingo, Carrera - 43.jpg",
+    "ancho": 3384,
+    "alto": 1903,
+    "autor": "Just a Man",
+    "licencia": "CC BY 4.0",
+    "alt": "Un Mercedes negro y un BMW verde de Turismo Carretera pelean la punta, con público detrás del alambrado",
+    "epigrafe": "Fritzler, con Mercedes, y Santero, con BMW, en la definición de La Plata, el 6 de diciembre de 2026.",
+    "conCredito": true
   },
   "portada": {
     "escena": "estudio",
