@@ -134,6 +134,42 @@
         }
       ],
       "datos": "River y MLS"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cómo se asignan los lugares"
+    },
+    {
+      "tipo": "p",
+      "texto": "Las plateas numeradas aseguran el sector, no la butaca. El lugar exacto se asigna después de que cierra la preventa, en las 48 horas siguientes. River anticipó que va a haber más etapas para socios antes de pensar en el público general."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los precios son más bajos que los de la despedida de Messi con la Selección. En aquel partido con Benín, la popular costaba 90.000 pesos y la platea, 320.000."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Quiénes vienen con Messi"
+    },
+    {
+      "tipo": "p",
+      "texto": "Inter Miami tiene a otros dos conocidos de los hinchas argentinos: Luis Suárez y Rodrigo De Paul. Es la primera vez que el equipo juega en la Argentina, aunque ya enfrentó a un club del país: en febrero de 2024 recibió a Newell's en Fort Lauderdale."
+    },
+    {
+      "tipo": "p",
+      "texto": "El equipo viene de terminar segundo en el Este de la MLS, detrás de Nashville, y usa enero para sumar minutos antes del comienzo de la liga."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Con qué River se va a encontrar"
+    },
+    {
+      "tipo": "p",
+      "texto": "El amistoso llega con el equipo de Leonardo Ponzio en plena puesta a punto, dos semanas después del primer entrenamiento. Una baja probable es la de Aníbal Moreno, que no llegaría en condiciones al inicio de la pretemporada."
+    },
+    {
+      "tipo": "p",
+      "texto": "Para el que quiera ir, el dato central es la fecha de cierre: la primera etapa termina el domingo 27 a la noche."
     }
   ],
   "enlaces": [
@@ -167,5 +203,6 @@
       "titulo": "Lionel Messi volverá a jugar en Argentina",
       "url": "https://www.infobae.com/deportes/2026/11/13/lionel-messi-volvera-a-jugar-en-argentina-inter-miami-disputara-un-amistoso-ante-river-plate-en-el-monumental/"
     }
-  ]
+  ],
+  "actualizado": "2026-12-25T18:42:37-03:00"
 }

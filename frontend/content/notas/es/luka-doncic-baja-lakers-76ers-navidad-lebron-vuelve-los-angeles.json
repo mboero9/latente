@@ -98,6 +98,38 @@
     {
       "tipo": "p",
       "texto": "Lakers y 76ers juegan el tercero de los cinco partidos del día, a las 19 de Argentina y las 23 de España. Antes van Knicks con Spurs, a las 14, y Celtics con Heat, a las 16:30."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Quién toma la posta"
+    },
+    {
+      "tipo": "p",
+      "texto": "El que tiene que dar un paso al frente es Austin Reaves. Promedia 25 puntos y 5 asistencias, y en los partidos en los que no estuvo Doncic subió a 30 y 6. En el quinteto inicial el lugar sería para Quentin Grimes, que ya fue titular diez veces en la temporada."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los Lakers, además, saben jugar sin su figura: ganaron cuatro de los cinco partidos que se perdió antes de este. Llegan a la Navidad con 23 victorias y 7 derrotas."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Filadelfia tampoco llega entera"
+    },
+    {
+      "tipo": "p",
+      "texto": "El rival tiene sus propios problemas. Los 76ers perdieron seis de los últimos siete, el último por 27 puntos contra Houston, 124 a 97, y Joel Embiid tampoco está disponible. Pese a la mala racha siguen terceros en el Este, detrás de Miami y Boston."
+    },
+    {
+      "tipo": "p",
+      "texto": "Por eso el partido queda más todavía en manos de LeBron. Es su primera visita al estadio de los Lakers como rival desde que se fue como agente libre."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Lo que viene"
+    },
+    {
+      "tipo": "p",
+      "texto": "El encuentro es parte de una serie de cinco partidos en casa para los Lakers. El domingo reciben a Memphis y el martes a Houston, el equipo de Kevin Durant. Si la lesión es tan leve como creen en el club, Doncic podría apuntar a alguno de esos dos."
     }
   ],
   "enlaces": [
@@ -136,5 +168,6 @@
       "titulo": "Lakers’ Luka Dončić ruled out for Christmas game vs. 76ers",
       "url": "https://ballexclusives.com/lakers-luka-doncic-ruled-out-for-christmas-game-vs-76ers/"
     }
-  ]
+  ],
+  "actualizado": "2026-12-25T18:42:37-03:00"
 }

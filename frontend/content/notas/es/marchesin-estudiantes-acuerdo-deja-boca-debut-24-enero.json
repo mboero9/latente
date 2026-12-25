@@ -92,6 +92,34 @@
     {
       "tipo": "p",
       "texto": "El calendario hizo el resto. El 24 de enero, Estudiantes recibe a Boca en la primera fecha del Apertura. Si para entonces ya firmó y es titular, su estreno va a ser contra sus compañeros de hasta hace un mes."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Los números de su paso por Boca"
+    },
+    {
+      "tipo": "p",
+      "texto": "En esos 53 partidos recibió 40 goles y terminó 23 veces con el arco en cero. La lesión le cortó el ciclo: se rompió el ligamento cruzado de la rodilla en abril, en un partido de la Copa Libertadores, y cuando se recuperó el puesto ya tenía dueño. El colombiano Álvaro Montero se quedó con la titularidad y arranca 2027 como primera opción."
+    },
+    {
+      "tipo": "p",
+      "texto": "Marchesín se va igual con títulos. Fue parte del plantel que en 2026 ganó la Copa Sudamericana y la Copa Argentina, y que terminó primero en la tabla anual."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Una carrera con vuelta larga"
+    },
+    {
+      "tipo": "p",
+      "texto": "Se formó en Lanús, donde ganó la Copa Sudamericana de 2013. Después pasó por el Santos Laguna de México y por el Porto de Portugal, entre otros clubes, antes de volver al país para jugar en Boca. En este mercado también sonó para Racing, pero esa posibilidad no avanzó."
+    },
+    {
+      "tipo": "h2",
+      "texto": "¿Titular o suplente?"
+    },
+    {
+      "tipo": "p",
+      "texto": "Es la otra duda. Algunas versiones lo dan como el reemplazo natural de Muslera; otras dicen que va a empezar detrás de Fabricio Iacovich, que ya está en el club. Eso lo va a resolver la pretemporada, y de esa decisión depende que el 24 de enero esté en el arco."
     }
   ],
   "enlaces": [
@@ -134,5 +162,6 @@
       "titulo": "Boca no le renovó y Estudiantes lo contrató: refuerzo Pincha para 2027",
       "url": "https://urgente24.com/golazo24/boca-no-le-renovo-y-estudiantes-lo-contrato-refuerzo-pincha-2027-n639186"
     }
-  ]
+  ],
+  "actualizado": "2026-12-25T18:42:37-03:00"
 }

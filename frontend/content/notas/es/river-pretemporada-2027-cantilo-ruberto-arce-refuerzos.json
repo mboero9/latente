@@ -94,6 +94,38 @@
     {
       "tipo": "p",
       "texto": "El año tiene una prioridad clara, la Copa Libertadores, a la que River entró por ganar el Clausura. Los grupos se sortean el 17 de marzo."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Distinto al año pasado"
+    },
+    {
+      "tipo": "p",
+      "texto": "La puesta a punto de 2026 se hizo en parte en Alicante, España. Esta vez el cuerpo técnico prefirió no viajar y armar todo en Cantilo, que queda a alrededor de un kilómetro del Monumental. Los jugadores van a dormir en el club durante los días de doble turno, con algunas noches libres para estar en sus casas."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Ponzio, con respaldo"
+    },
+    {
+      "tipo": "p",
+      "texto": "El entrenador llega fortalecido. Asumió a fines de agosto y dirigió 15 partidos, con 11 triunfos, dos empates y dos derrotas. En ese tramo River ganó el Clausura y el Trofeo de Campeones, que le ganó con goleada a Belgrano. Tiene contrato hasta diciembre de 2028."
+    },
+    {
+      "tipo": "p",
+      "texto": "Va a ser su primera pretemporada al frente del equipo, y la oportunidad de trabajar con tiempo una idea que hasta ahora armó sobre la marcha, entre partido y partido."
+    },
+    {
+      "tipo": "h2",
+      "texto": "La paciencia con Ruberto"
+    },
+    {
+      "tipo": "p",
+      "texto": "El caso del delantero pide calma. La primera lesión fue en febrero de 2025 y la segunda, en mayo de 2026, en un partido con Atlético Tucumán. En Primera jugó 23 partidos e hizo dos goles, así que todavía es más una promesa que una certeza."
+    },
+    {
+      "tipo": "p",
+      "texto": "Por eso el club sigue buscando un goleador con recorrido, que le permita a Ruberto volver sin apuro."
     }
   ],
   "enlaces": [
@@ -127,5 +159,6 @@
       "titulo": "River ya tiene fecha para iniciar la pretemporada",
       "url": "https://www.diariopanorama.com/noticia/576904/river-ya-tiene-fecha-para-iniciar-pretemporada-prepara-amistoso-ante-inter-miami-messi"
     }
-  ]
+  ],
+  "actualizado": "2026-12-25T18:42:37-03:00"
 }

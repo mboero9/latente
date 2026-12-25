@@ -86,6 +86,38 @@
     {
       "tipo": "p",
       "texto": "La semana 16 sigue este viernes con tres partidos: Packers - Bears a las 15 de Argentina, Bills - Broncos a las 18:30 y Rams - Seahawks a las 22:15."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cómo se armó el resultado"
+    },
+    {
+      "tipo": "p",
+      "texto": "Los puntos llegaron con cuentagotas. Tank Bigsby corrió 19 yardas para el touchdown de Filadelfia en el segundo cuarto, y Ka'imi Fairbairn puso arriba a Houston con un gol de campo de 32 yardas en la última jugada de la primera mitad. Elliott igualó en el tercer cuarto, con uno de 41, y adelantó a los Eagles en el último, con otro de 45."
+    },
+    {
+      "tipo": "p",
+      "texto": "Fairbairn falló además dos intentos largos, de 50 y de 54 yardas."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Una noche de pocas yardas"
+    },
+    {
+      "tipo": "p",
+      "texto": "Stroud ganó el partido con números modestos: completó 16 de 28 pases para 114 yardas, su marca más baja de la temporada, con dos touchdowns y sin intercepciones. McKee terminó con 119 yardas y ningún touchdown. Entre los dos equipos despejaron 17 veces."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El problema que se repite en Filadelfia"
+    },
+    {
+      "tipo": "p",
+      "texto": "Para los Eagles fue la quinta vez en el año que dejan escapar una ventaja en el último cuarto. Jugaron con muchas bajas, entre ellas la del corredor Saquon Barkley, que ya no vuelve esta temporada."
+    },
+    {
+      "tipo": "p",
+      "texto": "A los dos les quedan dos partidos. Filadelfia visita a San Francisco el 3 de enero y Houston juega en Green Bay al día siguiente."
     }
   ],
   "enlaces": [
@@ -124,5 +156,6 @@
       "titulo": "Texans top injury-depleted Eagles as CJ Stroud throws two touchdowns on Christmas Eve",
       "url": "https://www.foxnews.com/outkick-sports/texans-top-injury-depleted-eagles-cj-stroud-throws-two-touchdowns-christmas-eve"
     }
-  ]
+  ],
+  "actualizado": "2026-12-25T18:42:37-03:00"
 }

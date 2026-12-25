@@ -153,6 +153,42 @@
     {
       "tipo": "p",
       "texto": "Del otro lado hay 14 equipos sin chances. Los que quedan en carrera son 18, para 14 lugares."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Lo que todavía se juegan los clasificados"
+    },
+    {
+      "tipo": "p",
+      "texto": "Tener el lugar asegurado no significa que ya no importe. San Francisco y Buffalo pueden quedarse esta semana con el primer puesto de su conferencia, que es el gran premio de la temporada regular: da descanso en la primera ronda y la ventaja de jugar en casa."
+    },
+    {
+      "tipo": "p",
+      "texto": "Jacksonville y Carolina, por su parte, repitieron. Los dos ganaron su división por segundo año seguido."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cómo funciona el cuadro"
+    },
+    {
+      "tipo": "p",
+      "texto": "A los playoffs entran 14 equipos, siete por conferencia: los cuatro ganadores de división y tres más, los de mejor marca entre el resto. Solo el primero de cada lado se saltea la ronda inicial. Por eso hay equipos con 11 triunfos que todavía pelean por algo más que la clasificación."
+    },
+    {
+      "tipo": "p",
+      "texto": "Quedan tres semanas de temporada regular y diez lugares por repartir."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Otros partidos para seguir"
+    },
+    {
+      "tipo": "p",
+      "texto": "La agenda no termina en Navidad. El sábado juegan Bengals y Colts antes del Commanders-Vikings, que puede definir la suerte de Minnesota. El domingo, San Francisco y Kansas City protagonizan uno de los cruces fuertes de la fecha."
+    },
+    {
+      "tipo": "p",
+      "texto": "El cierre es el lunes con Giants y Lions, un partido con doble lectura. Detroit busca el boleto y Nueva York, la división: con un triunfo y una ayuda de Washington gana el Este de la Nacional."
     }
   ],
   "enlaces": [
@@ -172,5 +208,6 @@
       "titulo": "Navidad de alto voltaje en la NFL",
       "url": "https://www.publimetro.com.mx/deportes/2026/12/23/navidad-de-alto-voltaje-en-la-nfl-los-equipos-que-podrian-asegurar-su-boleto-a-playoffs-en-la-semana-16/"
     }
-  ]
+  ],
+  "actualizado": "2026-12-25T18:42:37-03:00"
 }

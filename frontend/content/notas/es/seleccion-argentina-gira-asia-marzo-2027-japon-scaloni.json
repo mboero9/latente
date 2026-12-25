@@ -115,6 +115,38 @@
     {
       "tipo": "p",
       "texto": "El presidente de la AFA, Claudio Tapia, justificó el viaje por el público: dijo que la Selección tiene millones de hinchas en Asia. Las sedes se van a conocer más adelante."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué se firmó y qué falta"
+    },
+    {
+      "tipo": "p",
+      "texto": "El acuerdo es con la empresa Southgilmore y prevé partidos en China y en otros países del continente. Todavía necesita la aprobación de la FIFA. La idea no es nueva: la gira estaba pensada para 2026 y se postergó."
+    },
+    {
+      "tipo": "p",
+      "texto": "La primera ventana internacional de 2027 va del 22 al 30 de marzo, y es ahí donde la AFA quiere ubicar el viaje. Las versiones más firmes tratan el partido con Japón como un compromiso aparte de los tres del contrato, y como visitante."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Por qué Asia"
+    },
+    {
+      "tipo": "p",
+      "texto": "Hay también una razón de calendario. En las fechas FIFA, las selecciones europeas juegan la Nations League, y eso deja a la Argentina casi sin rivales de ese continente. Japón, que está entre las 20 mejores del ranking mundial, sería una prueba más exigente que las de este año."
+    },
+    {
+      "tipo": "p",
+      "texto": "Para completar la ventana aparece otra opción: Australia se ofreció a recibir a la Selección en Perth o en Brisbane. La respuesta se espera para enero."
+    },
+    {
+      "tipo": "h2",
+      "texto": "De dónde viene el equipo"
+    },
+    {
+      "tipo": "p",
+      "texto": "Después del Mundial, la Selección jugó cinco amistosos, todos en el país. Ganó cuatro, con goleadas a Bolivia, Burkina Faso, Benín y Costa Rica, y perdió uno: 2 a 1 con Uruguay en la Bombonera. La gira sería la primera salida del equipo desde la final del Mundial."
     }
   ],
   "enlaces": [
@@ -144,5 +176,6 @@
       "titulo": "La Selección jugará tres amistosos en Asia",
       "url": "https://elvocero.com.ar/2026/12/22/la-seleccion-jugara-tres-amistosos-en-asia-en-marzo-de-2026-confirmo-la-afa/"
     }
-  ]
+  ],
+  "actualizado": "2026-12-25T18:42:37-03:00"
 }

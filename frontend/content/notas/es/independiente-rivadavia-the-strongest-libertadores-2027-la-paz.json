@@ -153,6 +153,42 @@
     {
       "tipo": "p",
       "texto": "El margen es distinto según dónde se caiga. Perder en la tercera fase da un lugar en la Copa Sudamericana. Perder ahora es quedarse sin torneo internacional en 2027."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cómo llegó hasta acá"
+    },
+    {
+      "tipo": "p",
+      "texto": "El equipo de Alfredo Berti se clasificó por la tabla anual, en la que terminó cuarto. Ese puesto le dio un lugar en la Copa, pero no el pase directo a los grupos."
+    },
+    {
+      "tipo": "p",
+      "texto": "No es un debutante. En la Libertadores 2026 llegó hasta los octavos de final, donde lo eliminó Fluminense por penales. La serie había terminado 1 a 1 y los brasileños ganaron la definición 5 a 4. Esa experiencia es un antecedente a favor para una llave de este tipo."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué premio hay en juego"
+    },
+    {
+      "tipo": "p",
+      "texto": "El sorteo se hizo el 17 de diciembre en Luque, Paraguay. En esta fase hay 16 equipos y ocho llaves. Los ganadores se vuelven a cruzar en la tercera, que reparte los últimos cuatro lugares en la fase de grupos."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los grupos arrancan el 6 de abril. Para entonces van a estar esperando los otros seis argentinos, con Boca y River como cabezas de serie."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Las cuentas de la serie"
+    },
+    {
+      "tipo": "p",
+      "texto": "Definir afuera cambia el plan. En Mendoza, el objetivo es doble: hacer goles y no recibirlos, porque en la altura cualquier desventaja se hace más difícil de remontar."
+    },
+    {
+      "tipo": "p",
+      "texto": "A Independiente Rivadavia le juega a favor el calendario. Para la ida ya va a tener varios partidos del Apertura encima, después de una pretemporada completa."
     }
   ],
   "enlaces": [
@@ -186,5 +222,6 @@
       "titulo": "Copa Libertadores 2027: sorteo de la fase previa",
       "url": "https://www.ellitoral.com/deportes/copa-libertadores-2027-independiente-rivadavia-the-strongest-sorteo-copa-libertadores-fase-2-paz-bombos-libertadores-2027_0_Ay6rk4Gr9n.html"
     }
-  ]
+  ],
+  "actualizado": "2026-12-25T18:42:37-03:00"
 }

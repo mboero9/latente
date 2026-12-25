@@ -111,6 +111,34 @@
     {
       "tipo": "p",
       "texto": "El apuro tiene explicación. Boca debuta en la Copa Argentina el 20 de enero, contra Atenas de Río Cuarto, y ese fin de semana empieza el Apertura. El primer rival es justamente Estudiantes, el club con el que hoy discute por Palacios."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Por qué Palacios es la prioridad"
+    },
+    {
+      "tipo": "p",
+      "texto": "Palacios tiene 25 años y contrato con Estudiantes hasta diciembre de 2027. En la última temporada jugó 34 partidos, con 9 goles y 4 asistencias, en un equipo que llegó a la final de la Copa Libertadores. Boca lo quiere para atacar por la derecha y lo puso por encima de otros nombres que tuvo en carpeta."
+    },
+    {
+      "tipo": "p",
+      "texto": "También lo sigue el Panathinaikos de Grecia, aunque todavía no presentó una oferta. Del lado de Estudiantes, el mánager Agustín Alayes dejó la puerta abierta: contó que el jugador está dispuesto a negociar."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El lugar de Milton Giménez"
+    },
+    {
+      "tipo": "p",
+      "texto": "La pieza que puede destrabar o complicar el pase es Milton Giménez. Hay versiones cruzadas: unas lo incluyen en la propuesta y otras dicen que Boca prefiere pagar todo en dinero. Lanús también está interesado en el delantero, que además fue sondeado por Newell's."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El central que falta"
+    },
+    {
+      "tipo": "p",
+      "texto": "Álvarez es defensor central y llegaría a competir con Lautaro Di Lollo. Nicolás Figal no está en los planes del cuerpo técnico, así que ahí hay un lugar para cubrir. No hay una cifra oficial por el jugador de Argentinos."
     }
   ],
   "enlaces": [
@@ -159,5 +187,6 @@
       "titulo": "Boca hoy: oferta por Merentiel, Flores y Aranda posibles bajas para el inicio del Apertura y más",
       "url": "https://bolavip.com/ar/boca/boca-hoy-oferta-por-merentiel-flores-y-aranda-posibles-bajas-para-el-inicio-del-apertura-y-mas"
     }
-  ]
+  ],
+  "actualizado": "2026-12-25T18:42:37-03:00"
 }

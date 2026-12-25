@@ -92,6 +92,38 @@
     {
       "tipo": "p",
       "texto": "No hay mucho tiempo para festejar. Los Knicks juegan en Navidad contra San Antonio, en el primero de los cinco partidos del viernes. En Argentina empieza a las 14:00 y en España, a las 18:00."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cómo es el contrato"
+    },
+    {
+      "tipo": "p",
+      "texto": "La extensión empieza a correr en la temporada 2027-28. Para firmarla, Towns renuncia a una opción que tenía para ese año, por 61 millones de dólares. En la actual cobra alrededor de 57 millones, así que el nuevo vínculo, con un promedio de 55 por año, le baja un poco el salario a cambio de más seguridad."
+    },
+    {
+      "tipo": "p",
+      "texto": "A los Knicks les sirve por el mismo motivo. Un sueldo algo menor les deja más margen para mantener competitivo al resto del plantel, en una liga donde pasarse de los topes salariales limita los movimientos."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un interno que tira de afuera"
+    },
+    {
+      "tipo": "p",
+      "texto": "El valor de Towns no está solo en los puntos y los rebotes. También reparte 4,1 asistencias por partido y convierte el 38 por ciento de sus triples, un número poco común para un jugador de su tamaño. Eso obliga a los pivotes rivales a salir del aro y abre espacio para sus compañeros."
+    },
+    {
+      "tipo": "p",
+      "texto": "En tiros de campo está en el 55,6 por ciento, otra señal de que su temporada individual es muy buena."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Lo que falta resolver"
+    },
+    {
+      "tipo": "p",
+      "texto": "El problema es colectivo. Los Knicks llegan con la mitad de los partidos perdidos. Con el futuro de Towns definido, el equipo se saca de encima una distracción y puede concentrarse en levantar en la tabla."
     }
   ],
   "enlaces": [
@@ -116,5 +148,6 @@
       "titulo": "Knicks lock in Karl-Anthony Towns with four-year, $220 million extension",
       "url": "https://www.basketballnetwork.net/latest-news/knicks-lock-in-karl-anthony-towns-with-massive-four-year-220-million-extension"
     }
-  ]
+  ],
+  "actualizado": "2026-12-25T18:42:37-03:00"
 }

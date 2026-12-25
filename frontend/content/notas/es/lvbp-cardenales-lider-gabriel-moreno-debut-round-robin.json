@@ -116,6 +116,38 @@
     {
       "tipo": "p",
       "texto": "El Round Robin empieza el sábado 2 de enero con cinco equipos. Cada uno juega 16 partidos y los dos mejores van a la final."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cómo llegó a la punta"
+    },
+    {
+      "tipo": "p",
+      "texto": "Cardenales quedó solo arriba el martes 22, cuando le ganó 8 a 6 a Bravos de Margarita en Barquisimeto. Con ese triunfo se llevó también la serie particular del año, cinco juegos a tres. Ahora le falta muy poco para asegurarse el primer puesto de la ronda."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El año de Moreno"
+    },
+    {
+      "tipo": "p",
+      "texto": "La temporada del receptor fue excepcional. Además del promedio, pegó 16 jonrones, impulsó 83 carreras y anotó 72. Ganó el Bate de Plata y su segundo Guante de Oro, dos premios que juntos muestran lo que vale: produce con el bate y defiende un puesto muy exigente."
+    },
+    {
+      "tipo": "p",
+      "texto": "El título de bateo tiene peso histórico. Hacía 14 años que no lo ganaba un receptor, desde Buster Posey en 2012, y nunca lo había logrado un latinoamericano en esa posición. Se lo quedó por muy poco, por delante de otro venezolano, Luis Arráez."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Ya conoce la camiseta"
+    },
+    {
+      "tipo": "p",
+      "texto": "No va a necesitar adaptación. En temporadas anteriores jugó 39 partidos con Cardenales, con un promedio de .318 y 19 carreras impulsadas. El martes se sumó al grupo e hizo una práctica de bateo."
+    },
+    {
+      "tipo": "p",
+      "texto": "El antecedente a mirar es físico: sobre el final de la temporada de las Grandes Ligas dejó un partido por una molestia en la parte de atrás del muslo."
     }
   ],
   "enlaces": [
@@ -150,5 +182,6 @@
       "titulo": "LVBP: cuándo regresa el béisbol venezolano después de Navidad",
       "url": "https://www.365scores.com/es/news/lvbp-cuando-regresa-beisbol-venezolano/"
     }
-  ]
+  ],
+  "actualizado": "2026-12-25T18:42:37-03:00"
 }

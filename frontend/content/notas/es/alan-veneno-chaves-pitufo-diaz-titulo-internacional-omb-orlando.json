@@ -96,6 +96,42 @@
     {
       "tipo": "p",
       "texto": "El momento es bueno para apurarse. Argentina termina 2026 sin campeones mundiales, y el peso ligero, el de las 135 libras, es uno de los más mirados del boxeo."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cómo la fue ganando"
+    },
+    {
+      "tipo": "p",
+      "texto": "Chaves no salió a buscar el nocaut. Desde la mitad de la pelea manejó la distancia con el jab, el golpe recto de la mano adelantada, y así le fue quitando opciones a un rival más experimentado. Desde el octavo asalto empezó a soltar combinaciones."
+    },
+    {
+      "tipo": "p",
+      "texto": "Díaz no estuvo de acuerdo con el resultado y dijo que creía haber ganado. Pero las tarjetas fueron claras: ningún jurado le dio más de dos asaltos."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Quién era el rival"
+    },
+    {
+      "tipo": "p",
+      "texto": "El Pitufo, nacido en Barranquitas, peleó tres veces por un título mundial. Llegaba con una derrota y se fue con otra, la segunda consecutiva. Para Chaves era justo el tipo de prueba que necesitaba después de perder el invicto, que había estirado durante 22 peleas."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Una noche con vidriera"
+    },
+    {
+      "tipo": "p",
+      "texto": "La velada fue en el Caribe Royale de Orlando, durante la convención que por primera vez organizaron juntas la OMB y la FIB, dos de los cuatro organismos que reparten títulos mundiales."
+    },
+    {
+      "tipo": "p",
+      "texto": "En la misma cartelera volvió a ganar el cubano Robeisy Ramírez, bicampeón olímpico y ex campeón mundial."
+    },
+    {
+      "tipo": "p",
+      "texto": "Chaves todavía no tiene fecha ni rival para la próxima. Con este triunfo espera subir en la clasificación de la OMB."
     }
   ],
   "enlaces": [
@@ -125,5 +161,6 @@
       "titulo": "El argentino Alan Chaves derrota a Christopher Pitufo Díaz",
       "url": "https://www.piodeportes.com/noticias/el-argentino-alan-chaves-derrota-a-christopher-pitufo-diaz-y-conquista-el-titulo-internacional-de-la-omb"
     }
-  ]
+  ],
+  "actualizado": "2026-12-25T18:42:37-03:00"
 }

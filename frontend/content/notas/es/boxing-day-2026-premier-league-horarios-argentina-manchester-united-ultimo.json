@@ -148,6 +148,42 @@
     {
       "tipo": "p",
       "texto": "El nombre no tiene que ver con el boxeo. Viene de las cajas con regalos, dinero o comida que se entregaban a los trabajadores al día siguiente de la Navidad. El fútbol inglés tomó la fecha en el siglo XIX y no la soltó."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El domingo, con tres para seguir"
+    },
+    {
+      "tipo": "p",
+      "texto": "La fecha se completa el 27. A las 11 juegan Coventry y Chelsea, con una historia particular: al Coventry lo dirige Frank Lampard, ídolo y ex técnico del rival. A las 13:30 es el turno del United en Old Trafford, y a las 16 el líder, Arsenal, visita al Crystal Palace."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El presente de Pochettino"
+    },
+    {
+      "tipo": "p",
+      "texto": "El argentino asumió hace alrededor de un mes y todavía no pudo cambiar el rumbo. El equipo perdió cinco de los primeros seis partidos de liga con él y tiene una diferencia de gol de 14 en contra."
+    },
+    {
+      "tipo": "p",
+      "texto": "Contra el Arsenal hubo al menos una reacción: los dos goles del equipo los hizo Bruno Fernandes en el segundo tiempo."
+    },
+    {
+      "tipo": "p",
+      "texto": "Ahora tiene dos partidos seguidos en casa para salir del fondo: el del domingo con Nottingham Forest y el del miércoles 30 con Sunderland."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Veinte partidos en cinco días"
+    },
+    {
+      "tipo": "p",
+      "texto": "El Boxing Day es apenas el comienzo. Entre el 26 y el 30 de diciembre se juegan dos fechas completas, con muy poco descanso en el medio. Por eso los técnicos suelen rotar, y un plantel largo pesa más que en cualquier otro momento del año."
+    },
+    {
+      "tipo": "p",
+      "texto": "Entre los cruces de la segunda tanda está Fulham contra Arsenal, otro examen para el puntero."
     }
   ],
   "enlaces": [
@@ -177,5 +213,6 @@
       "titulo": "La frase de Pochettino tras la derrota del Manchester United con el Arsenal",
       "url": "https://www.infobae.com/deportes/2026/12/20/la-contundente-frase-de-pochettino-tras-la-derrota-del-manchester-united-con-el-arsenal-que-dejo-ultimo-a-su-equipo-en-la-premier-league/"
     }
-  ]
+  ],
+  "actualizado": "2026-12-25T18:42:37-03:00"
 }

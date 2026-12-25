@@ -114,6 +114,42 @@
     {
       "tipo": "p",
       "texto": "Hay un premio grande al final: la Pro League da una plaza para los Juegos Olímpicos de Los Ángeles 2028."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cómo fue el cierre"
+    },
+    {
+      "tipo": "p",
+      "texto": "El último partido, contra Gran Bretaña, resumió la semana. Domene abrió la cuenta, los británicos empataron antes del descanso con Struan Walker y pasaron al frente en el tercer cuarto con Bandurak. La Argentina lo buscó hasta que un penal, sancionado con la ayuda del video, le dio a Domene el 2 a 2."
+    },
+    {
+      "tipo": "p",
+      "texto": "En la definición ganaron los visitantes, 3 a 2, y se llevaron el punto extra. Cuatro días antes la historia había sido la contraria: después del 0 a 0 con Francia, Los Leones habían ganado los penales 2 a 1."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Una despedida en casa"
+    },
+    {
+      "tipo": "p",
+      "texto": "La fecha tuvo su momento emotivo. Se retiró la camiseta número 22 de Matías Rey, y hubo un reconocimiento para otros históricos del equipo: Bugallo, Tarazona y Martínez."
+    },
+    {
+      "tipo": "p",
+      "texto": "También quedó una buena señal en el arco, donde Tomás Santiago tuvo atajadas importantes a lo largo de la semana."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El calendario que viene"
+    },
+    {
+      "tipo": "p",
+      "texto": "En India, el equipo juega con Alemania los días 14 y 17 de febrero y con los locales el 15 y el 18. Son cuatro partidos en cinco días contra dos rivales de primer nivel."
+    },
+    {
+      "tipo": "p",
+      "texto": "La gira de junio es todavía más exigente: España, Bélgica, Australia y Países Bajos, con dos partidos contra cada uno en menos de dos semanas. Los puntos que sumó en Córdoba le dan un colchón para encarar ese tramo."
     }
   ],
   "enlaces": [
@@ -148,5 +184,6 @@
       "titulo": "Las Leonas vencieron a Gran Bretaña y ganaron los cuatro partidos",
       "url": "https://www.lanacion.com.ar/deportes/hockey/las-leonas-vencieron-a-gran-bretana-y-ganaron-los-cuatro-partidos-de-la-primera-ventana-de-la-pro-nid13122026/"
     }
-  ]
+  ],
+  "actualizado": "2026-12-25T18:42:37-03:00"
 }

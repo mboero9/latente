@@ -140,6 +140,42 @@
     {
       "tipo": "p",
       "texto": "El primer puesto fue para Harry Kane, del Bayern. Lo siguen Lamine Yamal y Kylian Mbappé. España es el país con más jugadores en la lista, con 18; Argentina y Francia tienen diez cada una."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Por qué Messi volvió a subir"
+    },
+    {
+      "tipo": "p",
+      "texto": "El año de Messi explica el salto. Hizo 26 goles en la MLS, ganó por tercera vez seguida el premio al mejor jugador de la liga y sumó 8 goles y 4 asistencias en el Mundial. Volvió al top 10 después de dos años afuera."
+    },
+    {
+      "tipo": "p",
+      "texto": "Hay otro dato que habla de su vigencia. La lista se publica desde 2012, y solo Messi y Cristiano Ronaldo aparecieron en todas las ediciones. El portugués quedó esta vez en el puesto 60, el más bajo de su historia en el ranking."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Los otros argentinos"
+    },
+    {
+      "tipo": "p",
+      "texto": "Lautaro Martínez es el segundo mejor ubicado, en el lugar 23, después de ser el goleador de la Serie A y ganar la liga y la Copa Italia con el Inter. Cierra el grupo Lisandro Martínez, en el puesto 94."
+    },
+    {
+      "tipo": "p",
+      "texto": "La gran aparición es Nico Paz, que pasó del 86 al 32. Su crecimiento en el Como también se nota en el precio: la opción de recompra del Real Madrid ya está en 80 millones de euros."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un debut a los 32"
+    },
+    {
+      "tipo": "p",
+      "texto": "Lo de Paredes tiene un valor extra por la edad. Entró por primera vez a los 32 años, ya de vuelta en Boca y lejos de las grandes ligas, que son las que suelen llenar este tipo de listas."
+    },
+    {
+      "tipo": "p",
+      "texto": "Kane, el primero, llegó con 61 goles en la temporada y el Balón de Oro 2026."
     }
   ],
   "enlaces": [
@@ -169,5 +205,6 @@
       "titulo": "Solo diez argentinos: el ranking inglés de los 100 mejores jugadores",
       "url": "https://www.diariopopular.com.ar/futbol/solo-diez-argentinos-el-ranking-ingles-los-100-mejores-jugadores-del-mundo-n935609"
     }
-  ]
+  ],
+  "actualizado": "2026-12-25T18:42:37-03:00"
 }

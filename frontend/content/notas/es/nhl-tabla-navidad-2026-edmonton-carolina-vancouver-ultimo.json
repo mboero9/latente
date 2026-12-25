@@ -141,6 +141,42 @@
     {
       "tipo": "p",
       "texto": "El próximo partido grande es el Clásico de Invierno, al aire libre: Utah contra Colorado, el 31 de diciembre en Salt Lake City."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Los nombres del año"
+    },
+    {
+      "tipo": "p",
+      "texto": "McDavid no solo lidera la tabla de anotadores. En esta temporada llegó a los 1.300 puntos, y solo Wayne Gretzky y Mario Lemieux lo hicieron en menos partidos. Le falta lo que se le viene negando: la Stanley Cup. Edmonton perdió las finales de 2024 y de 2025, las dos con Florida."
+    },
+    {
+      "tipo": "p",
+      "texto": "Edmonton llega al receso en un gran momento, con nueve victorias en los últimos diez partidos."
+    },
+    {
+      "tipo": "p",
+      "texto": "En el arco, la figura es Linus Ullmark, de Ottawa, que tiene el mejor promedio de goles recibidos, 1,78, y el mejor porcentaje de atajadas. Con él, los Senators lideran su división en Navidad por primera vez."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El que viene de atrás"
+    },
+    {
+      "tipo": "p",
+      "texto": "La racha más larga es de Buffalo. Los Sabres ganaron seis partidos seguidos desde el 12 de diciembre y se metieron en la conversación con 43 puntos. St. Louis también frenó en alza, con cuatro triunfos al hilo."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un clásico bajo el cielo"
+    },
+    {
+      "tipo": "p",
+      "texto": "El partido del 31 se juega en el Rice-Eccles, un estadio de fútbol americano universitario. Colorado llega con 49 puntos y con Artturi Lehkonen encendido: hizo 21 goles en 36 partidos. En Utah el referente es Clayton Keller, con 39 puntos."
+    },
+    {
+      "tipo": "p",
+      "texto": "Después queda el Juego de las Estrellas, en febrero. Los hinchas pueden votar a los participantes hasta el 10 de enero."
     }
   ],
   "enlaces": [
@@ -165,5 +201,6 @@
       "titulo": "2026 NHL Standings",
       "url": "https://www.foxsports.com/nhl/standings"
     }
-  ]
+  ],
+  "actualizado": "2026-12-25T18:42:37-03:00"
 }
