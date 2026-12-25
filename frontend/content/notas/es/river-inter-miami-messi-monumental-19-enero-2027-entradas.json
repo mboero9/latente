@@ -1,0 +1,170 @@
+{
+  "idioma": "es",
+  "slug": "river-inter-miami-messi-monumental-19-enero-2027-entradas",
+  "deporte": "mls",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "River - Inter Miami",
+  "titulo": "Messi vuelve al Monumental: River recibe a Inter Miami el 19 de enero y ya se venden entradas",
+  "bajada": "Es un amistoso de pretemporada para los dos. Hasta el domingo 27 compran solo los socios de River, desde 70.000 pesos.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T21:30:00-03:00",
+  "foto": {
+    "unsplash": "photo-1554579306-94e345617dbc",
+    "enlace": "https://unsplash.com/photos/empty-sports-stadium-during-daytime-hvEeDMBQgsI",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "LucasVphotos",
+    "alt": "El estadio Monumental de River visto desde una tribuna, vacío y de día",
+    "epigrafe": "El estadio Monumental, en una foto publicada en abril de 2019."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Amistoso · 19 de enero",
+    "color": "#b3122a",
+    "icono": "futbol",
+    "titular": [
+      "Messi vuelve",
+      "al Monumental"
+    ],
+    "dato": "River - Inter Miami, martes 19 de enero",
+    "camisetas": [
+      {
+        "patron": "diagonal",
+        "colores": [
+          "#ffffff",
+          "#d4152b",
+          "#111820"
+        ],
+        "vivo": "#111820",
+        "numero": "9"
+      },
+      {
+        "patron": "liso",
+        "colores": [
+          "#f4a9c4",
+          "#111820",
+          "#111820"
+        ],
+        "vivo": "#111820",
+        "numero": "10"
+      }
+    ],
+    "hinchada": [
+      "#d4152b",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: una camiseta blanca con banda roja y otra rosa con el número 10 en una cancha de fútbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Lionel Messi vuelve a jugar en Buenos Aires. El **martes 19 de enero** Inter Miami visita a River en el Monumental, en un amistoso que les sirve a los dos para ponerse a punto."
+    },
+    {
+      "tipo": "p",
+      "texto": "La última vez que pisó ese césped fue el 6 de octubre, en el 3 a 0 a Benín con el que se despidió de la Selección. Ahora va como rival, con la camiseta rosa."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Quién puede comprar"
+    },
+    {
+      "tipo": "p",
+      "texto": "La venta arrancó el martes 22 y por ahora es solo para socios de River: los abonados de Tu Lugar en el Clausura 2026, los que compraron la ubicación anual de 2027 y los abonos corporativos. Tienen tiempo **hasta el domingo 27 a las 20**, por RiverID. Para el público general todavía no hay fecha."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Cuánto cuestan las entradas para socios",
+      "columnas": [
+        "Sector",
+        "Precio"
+      ],
+      "filas": [
+        [
+          "Centenario y Sívori bajas",
+          "$ 70.000"
+        ],
+        [
+          "Centenario y Sívori altas",
+          "$ 120.000"
+        ],
+        [
+          "Belgrano y San Martín altas",
+          "$ 190.000"
+        ]
+      ],
+      "datos": "River"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Por qué les conviene a los dos"
+    },
+    {
+      "tipo": "p",
+      "texto": "River vuelve a entrenar en los primeros días de enero y debuta en el Apertura el fin de semana del 24, contra Gimnasia y Esgrima La Plata. El partido con Inter Miami le queda a menos de una semana: es el ensayo general."
+    },
+    {
+      "tipo": "p",
+      "texto": "Para el equipo de Messi también es el comienzo. La MLS arranca el 19 de febrero, justo un mes después, y el primer rival es FC Cincinnati."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "Un mes de partidos",
+      "hitos": [
+        {
+          "fecha": "19 de enero",
+          "titulo": "River - Inter Miami",
+          "texto": "Amistoso en el Monumental",
+          "destacado": true
+        },
+        {
+          "fecha": "24 de enero",
+          "titulo": "River - Gimnasia La Plata",
+          "texto": "Primera fecha del Apertura"
+        },
+        {
+          "fecha": "19 de febrero",
+          "titulo": "Inter Miami - FC Cincinnati",
+          "texto": "Arranca la MLS"
+        }
+      ],
+      "datos": "River y MLS"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "River en Latente",
+      "url": "/#/team/435"
+    },
+    {
+      "texto": "La MLS en Latente",
+      "url": "/#/league/253"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "La Gaceta",
+      "titulo": "¿Cuánto cuesta ver a Messi en el Monumental? Los precios para River-Inter Miami",
+      "url": "https://www.lagaceta.com.ar/nota/1168104/deportes/cuanto-cuesta-ver-messi-monumental-precios-para-riverinter-miami-19-enero.html"
+    },
+    {
+      "medio": "NoticiasNet",
+      "titulo": "River vs. Inter Miami: cuánto cuestan las entradas para ver a Messi y cómo comprarlas",
+      "url": "https://www.noticiasnet.com.ar/noticias/2026/12/23/241276-river-vs-inter-miami-cuanto-cuestan-las-entradas-para-ver-a-messi-y-como-comprarlas"
+    },
+    {
+      "medio": "El Esquiú",
+      "titulo": "Messi en el Monumental: precios y cómo sacar entradas",
+      "url": "https://www.elesquiu.com/deportes/2026/12/23/messi-en-el-monumental-precios-y-como-sacar-entradas-para-el-partido-en-enero-de-2027-608252.html"
+    },
+    {
+      "medio": "Infobae",
+      "titulo": "Lionel Messi volverá a jugar en Argentina",
+      "url": "https://www.infobae.com/deportes/2026/11/13/lionel-messi-volvera-a-jugar-en-argentina-inter-miami-disputara-un-amistoso-ante-river-plate-en-el-monumental/"
+    }
+  ]
+}

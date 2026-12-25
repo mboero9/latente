@@ -1,0 +1,199 @@
+{
+  "idioma": "es",
+  "slug": "independiente-rivadavia-the-strongest-libertadores-2027-la-paz",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "BO"
+  ],
+  "competicion": "Copa Libertadores",
+  "titulo": "Independiente Rivadavia define en La Paz: su camino hasta los grupos de la Libertadores",
+  "bajada": "Recibe a The Strongest en Mendoza y viaja a la altura una semana después. Si pasa, le queda una serie más.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T21:24:00-03:00",
+  "foto": {
+    "unsplash": "photo-1641736047594-dbec43e895e1",
+    "enlace": "https://unsplash.com/photos/a-view-of-a-city-from-the-top-of-a-mountain-qsj-WhuXJpU",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Jack Prommel",
+    "alt": "La ciudad de La Paz entre montañas, vista desde lo alto",
+    "epigrafe": "La Paz vista desde la Muela del Diablo, en una foto publicada en enero de 2022."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Libertadores 2027",
+    "color": "#1f4fa3",
+    "icono": "copa",
+    "titular": [
+      "Dos series",
+      "para los grupos"
+    ],
+    "dato": "Primero, The Strongest: ida en Mendoza",
+    "camisetas": [
+      {
+        "patron": "liso",
+        "colores": [
+          "#1f4fa3",
+          "#ffffff",
+          "#ffffff"
+        ],
+        "vivo": "#ffffff",
+        "numero": "9"
+      },
+      {
+        "patron": "rayas",
+        "colores": [
+          "#f2c230",
+          "#111820",
+          "#ffffff"
+        ],
+        "vivo": "#111820",
+        "numero": "10"
+      }
+    ],
+    "hinchada": [
+      "#1f4fa3",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: una camiseta azul y otra a rayas amarillas y negras en una cancha de fútbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "De los siete argentinos que juegan la próxima Copa Libertadores, Independiente Rivadavia es el único que no tiene asegurados los grupos. El sorteo lo cruzó con **The Strongest, de Bolivia**, en la segunda fase, y la serie se define lejos de casa."
+    },
+    {
+      "tipo": "p",
+      "texto": "La ida es en Mendoza el 17 de febrero y la vuelta, el 24 en La Paz. El equipo boliviano cierra de local porque tiene mejor ubicación en el ranking de la Conmebol."
+    },
+    {
+      "tipo": "h2",
+      "texto": "La altura, el rival de siempre"
+    },
+    {
+      "tipo": "p",
+      "texto": "La Paz está a unos 3.600 metros sobre el nivel del mar. Por eso el partido de Mendoza pesa más de lo habitual: ahí tiene que sacar la ventaja que después va a defender."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "El camino de la Lepra",
+      "hitos": [
+        {
+          "fecha": "17 de febrero",
+          "titulo": "Independiente Rivadavia - The Strongest",
+          "texto": "Ida, en Mendoza",
+          "destacado": true
+        },
+        {
+          "fecha": "24 de febrero",
+          "titulo": "The Strongest - Independiente Rivadavia",
+          "texto": "Vuelta, en La Paz",
+          "destacado": true
+        },
+        {
+          "fecha": "3 y 10 de marzo",
+          "titulo": "Tercera fase",
+          "texto": "Contra Táchira, Nacional o La Guaira"
+        },
+        {
+          "fecha": "17 de marzo",
+          "titulo": "Sorteo de los grupos"
+        }
+      ],
+      "datos": "Conmebol"
+    },
+    {
+      "tipo": "p",
+      "texto": "Si pasa, en marzo espera el ganador de la llave de Deportivo Táchira, que juega contra Nacional de Montevideo o Deportivo La Guaira. Recién después de esa serie se entra a los grupos, que empiezan en la primera semana de abril."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Las otras llaves"
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "La segunda fase completa",
+      "columnas": [
+        "Local en la ida",
+        "Local en la vuelta"
+      ],
+      "destacadas": [
+        7
+      ],
+      "filas": [
+        [
+          "Coquimbo Unido",
+          "América de Cali"
+        ],
+        [
+          "Real Potosí o Melgar",
+          "Athletico Paranaense"
+        ],
+        [
+          "Recoleta o U. Católica",
+          "Libertad"
+        ],
+        [
+          "La Guaira o Nacional",
+          "Deportivo Táchira"
+        ],
+        [
+          "Aucas",
+          "Montevideo City Torque"
+        ],
+        [
+          "Sport Huancayo",
+          "Atlético Nacional"
+        ],
+        [
+          "Everton",
+          "Santos"
+        ],
+        [
+          "Ind. Rivadavia",
+          "The Strongest"
+        ]
+      ],
+      "datos": "Conmebol"
+    },
+    {
+      "tipo": "p",
+      "texto": "El margen es distinto según dónde se caiga. Perder en la tercera fase da un lugar en la Copa Sudamericana. Perder ahora es quedarse sin torneo internacional en 2027."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "La Libertadores en Latente",
+      "url": "/#/league/13"
+    },
+    {
+      "texto": "Independiente Rivadavia",
+      "url": "/#/team/473"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Diario UNO",
+      "titulo": "Independiente Rivadavia se enfrentará a The Strongest de Bolivia en la Fase 2",
+      "url": "https://www.diariouno.com.ar/ovacion/futbol/independiente-rivadavia-se-enfrentara-the-strongest-bolivia-la-fase-2-la-copa-libertadores-n1626866"
+    },
+    {
+      "medio": "ADNSUR",
+      "titulo": "Independiente Rivadavia jugará ante The Strongest y definirá en La Paz",
+      "url": "https://www.adnsur.com.ar/deportes/independiente-rivadavia-jugara-ante-the-strongest-por-la-fase-2-de-la-copa-libertadores-y-definira-en-la-paz_a6b24157c8995d9d3376e904f"
+    },
+    {
+      "medio": "Líbero",
+      "titulo": "Copa Libertadores 2027: cruces confirmados y fechas de las Fases 1 y 2",
+      "url": "https://libero.pe/futbol-internacional/copa-libertadores/2026/12/18/copa-libertadores-2027-cruces-confirmados-fechas-partidos-de-fases-1-2-896742"
+    },
+    {
+      "medio": "El Litoral",
+      "titulo": "Copa Libertadores 2027: sorteo de la fase previa",
+      "url": "https://www.ellitoral.com/deportes/copa-libertadores-2027-independiente-rivadavia-the-strongest-sorteo-copa-libertadores-fase-2-paz-bombos-libertadores-2027_0_Ay6rk4Gr9n.html"
+    }
+  ]
+}

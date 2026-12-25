@@ -1,0 +1,178 @@
+{
+  "idioma": "es",
+  "slug": "nhl-tabla-navidad-2026-edmonton-carolina-vancouver-ultimo",
+  "deporte": "nhl",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "NHL",
+  "titulo": "La NHL frena por Navidad con Edmonton arriba, Carolina a un punto y Vancouver hundido",
+  "bajada": "Los Oilers suman 58 puntos, pero los Hurricanes jugaron tres partidos menos. Así quedó la tabla antes del receso.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T21:10:00-03:00",
+  "foto": {
+    "unsplash": "photo-1735656244034-6b2b53d2657d",
+    "enlace": "https://unsplash.com/photos/a-hockey-player-on-the-ice-in-an-arena-jBA9_jTM0PU",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Benjamin Chambon",
+    "alt": "Un jugador de hockey sobre hielo en la pista de un estadio",
+    "epigrafe": "Foto de archivo: un jugador en la pista, publicada en diciembre de 2024."
+  },
+  "portada": {
+    "escena": "hielo",
+    "kicker": "NHL 2026-27",
+    "color": "#c9541a",
+    "icono": "nhl",
+    "titular": [
+      "Edmonton, líder",
+      "en Navidad"
+    ],
+    "dato": "Puntos de los tres primeros",
+    "columnas": [
+      {
+        "valor": 58,
+        "rotulo": "58",
+        "nombre": "Edmonton",
+        "color": "#e0651f"
+      },
+      {
+        "valor": 57,
+        "rotulo": "57",
+        "nombre": "Carolina",
+        "color": "#c8102e"
+      },
+      {
+        "valor": 55,
+        "rotulo": "55",
+        "nombre": "Minnesota",
+        "color": "#1f6b45"
+      }
+    ],
+    "alt": "Ilustración 3D: tres columnas sobre una pista de hielo con los puntos de Edmonton, 58, Carolina, 57, y Minnesota, 55"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La NHL se tomó el descanso de Navidad y dejó una foto de la temporada. **Edmonton** es el líder de la liga con 58 puntos. Atrás, muy cerca, está Carolina, que tiene 57 y jugó tres partidos menos."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los Oilers ganaron 27 de sus 39 partidos y tienen al máximo anotador del campeonato, Connor McDavid, que lleva 82 puntos: 26 goles y 56 asistencias."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los cinco mejores",
+      "columnas": [
+        "Equipo",
+        "Jugados",
+        "Puntos"
+      ],
+      "destacadas": [
+        0
+      ],
+      "filas": [
+        [
+          "Edmonton",
+          "39",
+          "58"
+        ],
+        [
+          "Carolina",
+          "36",
+          "57"
+        ],
+        [
+          "Minnesota",
+          "39",
+          "55"
+        ],
+        [
+          "New Jersey",
+          "38",
+          "54"
+        ],
+        [
+          "Ottawa",
+          "38",
+          "51"
+        ]
+      ],
+      "datos": "la NHL, al 24 de diciembre"
+    },
+    {
+      "tipo": "h2",
+      "texto": "El que mejor juega quizás no sea el líder"
+    },
+    {
+      "tipo": "p",
+      "texto": "Si se mira la diferencia de goles, el equipo del año es Carolina: hizo 143 y recibió 77, 66 más a favor que en contra. Con los tres partidos que tiene pendientes puede pasar al frente en enero."
+    },
+    {
+      "tipo": "p",
+      "texto": "Lo de New Jersey es una rareza. Ganó 27 y perdió 11, y es el único de los de arriba que todavía no sumó ningún punto por caer en el alargue o en los penales. En esta liga, esa derrota vale uno."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El otro extremo"
+    },
+    {
+      "tipo": "p",
+      "texto": "En el fondo está Vancouver, con 8 triunfos en 39 partidos y 18 puntos, diez menos que el anteúltimo, Chicago. También tiene la peor diferencia de goles: 63 en contra."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Del primero al último",
+      "bajada": "Puntos",
+      "filas": [
+        {
+          "nombre": "Edmonton (1º)",
+          "valor": 58,
+          "rotulo": "58",
+          "destacado": true
+        },
+        {
+          "nombre": "Chicago (31º)",
+          "valor": 28,
+          "rotulo": "28"
+        },
+        {
+          "nombre": "Vancouver (32º)",
+          "valor": 18,
+          "rotulo": "18"
+        }
+      ],
+      "datos": "la NHL, al 24 de diciembre"
+    },
+    {
+      "tipo": "p",
+      "texto": "El próximo partido grande es el Clásico de Invierno, al aire libre: Utah contra Colorado, el 31 de diciembre en Salt Lake City."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NHL en Latente",
+      "url": "/#/sport/nhl"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NHL",
+      "titulo": "Super 16: Power Rankings, 24 de diciembre de 2026",
+      "url": "https://www.nhl.com/news/topic/super-16/super-16-nhl-power-rankings-december-24-2026"
+    },
+    {
+      "medio": "Daily Faceoff",
+      "titulo": "NHL League Standings 2026-2027",
+      "url": "https://www.dailyfaceoff.com/teams/nhl-standings/2026/league"
+    },
+    {
+      "medio": "Fox Sports",
+      "titulo": "2026 NHL Standings",
+      "url": "https://www.foxsports.com/nhl/standings"
+    }
+  ]
+}

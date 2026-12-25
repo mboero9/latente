@@ -1,0 +1,184 @@
+{
+  "idioma": "es",
+  "slug": "boxing-day-2026-premier-league-horarios-argentina-manchester-united-ultimo",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "Premier League",
+  "titulo": "Boxing Day 2026: horarios de los diez partidos de la Premier y un Manchester United último",
+  "bajada": "Hay siete partidos el sábado y tres el domingo. Pochettino llega con 11 puntos y recibe al Nottingham Forest.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T21:20:00-03:00",
+  "foto": {
+    "unsplash": "photo-1727873275022-d5189075c660",
+    "enlace": "https://unsplash.com/photos/a-stadium-filled-with-lots-of-people-watching-a-soccer-game--mwFNJW25EQ",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Sierra Alpha Juliet",
+    "alt": "Hinchas en una tribuna de Old Trafford durante un partido",
+    "epigrafe": "Una tribuna de Old Trafford, la cancha del Manchester United, en una foto publicada en octubre de 2024."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Premier League",
+    "color": "#5b1a6b",
+    "icono": "calendario",
+    "titular": [
+      "Boxing Day:",
+      "diez partidos"
+    ],
+    "dato": "Puntos antes de la fecha 17",
+    "columnas": [
+      {
+        "valor": 37,
+        "rotulo": "37",
+        "nombre": "Arsenal",
+        "color": "#d4152b"
+      },
+      {
+        "valor": 31,
+        "rotulo": "31",
+        "nombre": "Man. City",
+        "color": "#6cabdd"
+      },
+      {
+        "valor": 11,
+        "rotulo": "11",
+        "nombre": "Man. United",
+        "color": "#8f1420"
+      }
+    ],
+    "hinchada": [
+      "#d4152b",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: tres columnas con los puntos de Arsenal, 37, Manchester City, 31, y Manchester United, 11"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Mientras el fútbol argentino descansa, en Inglaterra se juega más que nunca. El sábado 26 es el **Boxing Day**, la fecha que sigue a la Navidad, y la Premier League tiene siete partidos ese día y tres el domingo."
+    },
+    {
+      "tipo": "p",
+      "texto": "El más temprano es Aston Villa contra Leeds, a las 9:30 de Argentina. El último del sábado, Newcastle contra Manchester City, a las 17."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los diez partidos",
+      "bajada": "Horarios de Argentina y de España",
+      "columnas": [
+        "Partido",
+        "Argentina",
+        "España"
+      ],
+      "destacadas": [
+        8
+      ],
+      "filas": [
+        [
+          "Sáb. · Aston Villa - Leeds",
+          "9:30",
+          "13:30"
+        ],
+        [
+          "Sáb. · Everton - Sunderland",
+          "12:00",
+          "16:00"
+        ],
+        [
+          "Sáb. · Fulham - Brighton",
+          "12:00",
+          "16:00"
+        ],
+        [
+          "Sáb. · Ipswich - Brentford",
+          "12:00",
+          "16:00"
+        ],
+        [
+          "Sáb. · Tottenham - Bournemouth",
+          "12:00",
+          "16:00"
+        ],
+        [
+          "Sáb. · Hull - Liverpool",
+          "14:30",
+          "18:30"
+        ],
+        [
+          "Sáb. · Newcastle - Man. City",
+          "17:00",
+          "21:00"
+        ],
+        [
+          "Dom. · Coventry - Chelsea",
+          "11:00",
+          "15:00"
+        ],
+        [
+          "Dom. · Man. United - Forest",
+          "13:30",
+          "17:30"
+        ],
+        [
+          "Dom. · Crystal Palace - Arsenal",
+          "16:00",
+          "20:00"
+        ]
+      ],
+      "datos": "la programación de la Premier League"
+    },
+    {
+      "tipo": "h2",
+      "texto": "El último de la tabla es el Manchester United"
+    },
+    {
+      "tipo": "p",
+      "texto": "El equipo que dirige Mauricio Pochettino perdió 3 a 2 con el Arsenal el domingo pasado y quedó en el fondo, con 11 puntos en 16 partidos. No llegaba último a una Navidad desde 1936. Arriba manda el Arsenal, con 37, seis más que el City."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Dónde mirar a los argentinos"
+    },
+    {
+      "tipo": "p",
+      "texto": "Hay varios de la Selección repartidos en la fecha: Alexis Mac Allister juega en Liverpool, Enzo Fernández en el City, Emiliano Martínez en Chelsea y Lisandro Martínez en el United."
+    },
+    {
+      "tipo": "p",
+      "texto": "El nombre no tiene que ver con el boxeo. Viene de las cajas con regalos, dinero o comida que se entregaban a los trabajadores al día siguiente de la Navidad. El fútbol inglés tomó la fecha en el siglo XIX y no la soltó."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Tabla de la Premier",
+      "url": "/#/table/39"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "RedBoing",
+      "titulo": "Boxing Day 2026: qué partidos se juegan en la Premier y por qué es una tradición",
+      "url": "https://redboing.com/boxing-day-2026-que-partidos-se-juegan-en-la-premier-y-por-que-es-una-tradicion/"
+    },
+    {
+      "medio": "El País (Cali)",
+      "titulo": "La Premier League se prepara para vivir un nuevo Boxing Day",
+      "url": "https://www.elpais.com.co/deportes/la-premier-league-se-prepara-para-vivir-un-nuevo-boxing-day-esta-es-la-programacion-del-fin-de-semana-2420.html"
+    },
+    {
+      "medio": "365Scores",
+      "titulo": "Premier League: calendario del Boxing Day y fin de año 2026",
+      "url": "https://www.365scores.com/es/news/premier-league-todos-partidos-boxing-day/"
+    },
+    {
+      "medio": "Infobae",
+      "titulo": "La frase de Pochettino tras la derrota del Manchester United con el Arsenal",
+      "url": "https://www.infobae.com/deportes/2026/12/20/la-contundente-frase-de-pochettino-tras-la-derrota-del-manchester-united-con-el-arsenal-que-dejo-ultimo-a-su-equipo-en-la-premier-league/"
+    }
+  ]
+}

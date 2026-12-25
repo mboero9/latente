@@ -1,0 +1,143 @@
+{
+  "idioma": "es",
+  "slug": "argentina-open-2027-ultima-edicion-polvo-de-ladrillo-cerundolo",
+  "deporte": "tenis",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Argentina Open",
+  "titulo": "El Argentina Open 2027 sería el último en polvo de ladrillo: desde 2028, canchas rápidas",
+  "bajada": "El torneo de Buenos Aires se juega del 6 al 14 de febrero, con Cerúndolo como campeón defensor y cuatro figuras confirmadas.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T21:00:00-03:00",
+  "foto": {
+    "unsplash": "photo-1646343252502-b91481139927",
+    "enlace": "https://unsplash.com/photos/a-tennis-players-feet-and-shoes-on-a-clay-court-w6OlsN11hLk",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Gonzalo Facello",
+    "alt": "Los pies de un tenista sobre una cancha de polvo de ladrillo",
+    "epigrafe": "Foto de archivo: polvo de ladrillo en Montevideo, publicada en marzo de 2022."
+  },
+  "portada": {
+    "escena": "tenis",
+    "superficie": "polvo",
+    "kicker": "Argentina Open 2027",
+    "color": "#b5502a",
+    "icono": "tenis",
+    "titular": [
+      "El último",
+      "en polvo"
+    ],
+    "dato": "Del 6 al 14 de febrero, en Palermo",
+    "raqueta": "#74acdf",
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: una raqueta celeste y una pelota sobre una cancha de polvo de ladrillo, con tribunas celestes y blancas"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El tenis de Buenos Aires se prepara para despedirse de su superficie de siempre. El Argentina Open de 2027 sería **el último sobre polvo de ladrillo**: a partir de 2028 el torneo pasaría a jugarse en canchas rápidas. Falta la confirmación oficial de la ATP, que se espera para los próximos meses."
+    },
+    {
+      "tipo": "p",
+      "texto": "La sede, en cambio, no se mueve por ahora. El campeonato sigue en el Buenos Aires Lawn Tennis Club, en Palermo, con el que tiene contrato hasta 2033."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Quiénes vienen en febrero"
+    },
+    {
+      "tipo": "p",
+      "texto": "La edición número 27 se juega del 6 al 14 de febrero. Francisco Cerúndolo defiende el título que ganó este año, cuando le ganó la final a Luciano Darderi por 6-4 y 6-2. También están confirmados los italianos Flavio Cobolli y Lorenzo Musetti, el noruego Casper Ruud y el peruano Ignacio Buse."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los primeros confirmados",
+      "columnas": [
+        "Jugador",
+        "País",
+        "En Buenos Aires"
+      ],
+      "destacadas": [
+        0
+      ],
+      "filas": [
+        [
+          "Francisco Cerúndolo",
+          "Argentina",
+          "Campeón en 2026"
+        ],
+        [
+          "Casper Ruud",
+          "Noruega",
+          "Campeón en 2020 y 2022"
+        ],
+        [
+          "Lorenzo Musetti",
+          "Italia",
+          "Cuartos de final en 2023 y 2025"
+        ],
+        [
+          "Flavio Cobolli",
+          "Italia",
+          "—"
+        ],
+        [
+          "Ignacio Buse",
+          "Perú",
+          "—"
+        ]
+      ],
+      "datos": "el Argentina Open"
+    },
+    {
+      "tipo": "p",
+      "texto": "El que probablemente falte es João Fonseca, campeón en 2025: tiene la Copa Davis y el torneo de Río en las mismas semanas."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Por qué cambiaría"
+    },
+    {
+      "tipo": "p",
+      "texto": "La gira sudamericana quedó entre dos tramos de cancha rápida, el de Australia y el de Estados Unidos, y a muchas figuras no les conviene cambiar de piso por pocas semanas. Con una superficie dura, Buenos Aires puede tentar a jugadores que hoy eligen otros torneos."
+    },
+    {
+      "tipo": "p",
+      "texto": "La contra es fácil de adivinar: el polvo es donde se formaron casi todos los argentinos. Si se confirma, en febrero va a haber algo más en juego que el título."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Tenis en Latente",
+      "url": "/#/sport/tennis"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "La Nación",
+      "titulo": "El Argentina Open, un torneo con encantos y limitaciones que tendrá un 2027 bisagra",
+      "url": "https://www.lanacion.com.ar/deportes/tenis/el-argentina-open-un-torneo-con-encantos-y-limitaciones-que-sobrevivio-a-todo-y-tendra-un-2027-nid02122026/"
+    },
+    {
+      "medio": "Diario Neuquino",
+      "titulo": "El Argentina Open prepara su despedida del polvo de ladrillo",
+      "url": "https://diarioneuquino.com.ar/el-argentina-open-prepara-su-despedida-del-polvo-de-ladrillo-antes-de-cambiar-de-superficie/"
+    },
+    {
+      "medio": "Canal Tenis",
+      "titulo": "Se presentó el Argentina Open 2027 con novedades de cara al futuro",
+      "url": "https://canaltenis.com/se-presento-el-argentina-open-2027/"
+    },
+    {
+      "medio": "Infobae",
+      "titulo": "Quiénes son las figuras que ya confirmaron su presencia en el Argentina Open",
+      "url": "https://www.infobae.com/deportes/2026/10/14/quienes-son-las-figuras-que-ya-confirmaron-su-presencia-en-el-argentina-open/"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "idioma": "es",
+  "slug": "seleccion-argentina-gira-asia-marzo-2027-japon-scaloni",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Selección Argentina",
+  "titulo": "La Selección abre 2027 en Asia: tres amistosos confirmados y Japón como primer rival probable",
+  "bajada": "La AFA firmó la gira, pero todavía no hay fechas ni rivales oficiales. Es el primer viaje largo desde que se fue Messi.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T21:26:00-03:00",
+  "foto": {
+    "unsplash": "photo-1705593973313-75de7bf95b56",
+    "enlace": "https://unsplash.com/photos/a-stadium-full-of-people-watching-a-soccer-game-MPhf5gE1qrI",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Igor Batista",
+    "alt": "Hinchas argentinos llenan la tribuna de un estadio durante un partido",
+    "epigrafe": "Hinchas argentinos en un partido del Mundial 2022."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Selección Argentina",
+    "color": "#2f7fbd",
+    "icono": "calendario",
+    "titular": [
+      "De gira",
+      "por Asia"
+    ],
+    "dato": "Tres amistosos en 2027, con rivales a confirmar",
+    "camisetas": [
+      {
+        "patron": "rayas",
+        "colores": [
+          "#ffffff",
+          "#74acdf",
+          "#111820"
+        ],
+        "vivo": "#111820",
+        "numero": "9"
+      }
+    ],
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: camiseta a rayas celestes y blancas con el número 9 en una cancha de fútbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La Selección ya sabe por dónde empieza el año que viene. La AFA firmó un acuerdo para jugar **tres amistosos en Asia**, con China entre los destinos posibles, y la ventana que tiene más chances es la de marzo de 2027."
+    },
+    {
+      "tipo": "p",
+      "texto": "Lo que falta es casi todo lo demás: no hay fechas, estadios ni rivales anunciados. El primero en la lista es Japón. El partido estaría prácticamente cerrado, aunque no tiene confirmación oficial, y no está claro si es uno de los tres de la gira o se suma aparte."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un rival con poca historia"
+    },
+    {
+      "tipo": "p",
+      "texto": "Argentina y Japón se cruzaron siete veces. La Selección ganó las primeras seis y perdió la última, un 1 a 0 en Saitama el 8 de octubre de 2010. Desde entonces no volvieron a jugar."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los siete Argentina-Japón",
+      "columnas": [
+        "Año",
+        "Resultado para Argentina"
+      ],
+      "destacadas": [
+        6
+      ],
+      "filas": [
+        [
+          "1992",
+          "1-0"
+        ],
+        [
+          "1995",
+          "5-1"
+        ],
+        [
+          "1998 (Mundial)",
+          "1-0"
+        ],
+        [
+          "2002",
+          "2-0"
+        ],
+        [
+          "2003",
+          "4-1"
+        ],
+        [
+          "2004",
+          "2-1"
+        ],
+        [
+          "2010",
+          "0-1"
+        ]
+      ],
+      "datos": "archivo de resultados"
+    },
+    {
+      "tipo": "h2",
+      "texto": "El equipo que queda"
+    },
+    {
+      "tipo": "p",
+      "texto": "Lionel Scaloni sigue al frente. La diferencia es que ya no tiene a Lionel Messi, que se despidió el 6 de octubre contra Benín en el Monumental. Para el resto del plantel, la gira es la primera prueba larga sin él."
+    },
+    {
+      "tipo": "p",
+      "texto": "El presidente de la AFA, Claudio Tapia, justificó el viaje por el público: dijo que la Selección tiene millones de hinchas en Asia. Las sedes se van a conocer más adelante."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "La Selección en Latente",
+      "url": "/#/team/26"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Superdepor",
+      "titulo": "La Selección Argentina jugará tres partidos amistosos en Asia",
+      "url": "https://www.superdepor.com.ar/superdepor/nota/2026-12-23-15-34-0-la-seleccion-argentina-jugara-tres-amistosos-en-asia"
+    },
+    {
+      "medio": "Santa Fe Deportivo",
+      "titulo": "Argentina ya planifica su 2027: Japón aparece como primer rival",
+      "url": "https://santafedeportivo.com.ar/2026/12/23/argentina-ya-planifica-su-2027-japon-aparece-como-primer-rival-y-habra-tres-amistosos-mas-en-asia/"
+    },
+    {
+      "medio": "MDZ",
+      "titulo": "El destacado amistoso que podría jugar la Selección argentina en marzo",
+      "url": "https://www.mdzol.com/deportes/2026/12/24/el-destacado-amistoso-que-podria-jugar-la-seleccion-argentina-en-marzo-ante-un-rival-asiatico-2004575.html"
+    },
+    {
+      "medio": "El Vocero",
+      "titulo": "La Selección jugará tres amistosos en Asia",
+      "url": "https://elvocero.com.ar/2026/12/22/la-seleccion-jugara-tres-amistosos-en-asia-en-marzo-de-2026-confirmo-la-afa/"
+    }
+  ]
+}

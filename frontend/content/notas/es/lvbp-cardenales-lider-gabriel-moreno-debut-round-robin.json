@@ -1,0 +1,163 @@
+{
+  "idioma": "es",
+  "slug": "lvbp-cardenales-lider-gabriel-moreno-debut-round-robin",
+  "deporte": "mlb",
+  "paises": [
+    "VE"
+  ],
+  "competicion": "Béisbol venezolano",
+  "titulo": "Cardenales manda en Venezuela y espera a Gabriel Moreno, campeón de bateo de la Liga Nacional",
+  "bajada": "El receptor de Arizona apunta a debutar este fin de semana, cuando se define quién va directo al Round Robin.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T21:12:00-03:00",
+  "foto": {
+    "unsplash": "photo-1787894316491-b1d4679a30bc",
+    "enlace": "https://unsplash.com/photos/baseball-pitcher-throwing-to-batter-3m4e7LE-giU",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Ryan Kim",
+    "alt": "Un lanzador de béisbol le tira al bateador en un estadio",
+    "epigrafe": "Foto de archivo: un partido de béisbol en Pittsburgh, publicada en agosto de 2026."
+  },
+  "portada": {
+    "escena": "beisbol",
+    "kicker": "LVBP 2026-27",
+    "color": "#b3122a",
+    "icono": "beisbol",
+    "titular": [
+      "Cardenales",
+      "espera a Moreno"
+    ],
+    "dato": "Victorias en la ronda eliminatoria",
+    "columnas": [
+      {
+        "valor": 32,
+        "rotulo": "32",
+        "nombre": "Cardenales",
+        "color": "#c8102e"
+      },
+      {
+        "valor": 31,
+        "rotulo": "31",
+        "nombre": "Leones",
+        "color": "#0b3d6e"
+      },
+      {
+        "valor": 29,
+        "rotulo": "29",
+        "nombre": "Tigres",
+        "color": "#e08a1e"
+      }
+    ],
+    "alt": "Ilustración 3D: tres columnas con las victorias de Cardenales, 32, Leones, 31, y Tigres, 29, en un campo de béisbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Cardenales de Lara llega a la Navidad como único puntero de la liga venezolana y con un refuerzo de lujo en camino. **Gabriel Moreno**, el receptor de Arizona, ya entrena con el equipo y espera debutar este fin de semana contra Tiburones de La Guaira, en Barquisimeto."
+    },
+    {
+      "tipo": "p",
+      "texto": "No es un nombre más. Moreno terminó 2026 como campeón de bateo de la Liga Nacional, con promedio de .311, y ganó el Premio Luis Aparicio, que distingue al mejor venezolano de las Grandes Ligas."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Así está la tabla",
+      "columnas": [
+        "Equipo",
+        "Ganados",
+        "Perdidos"
+      ],
+      "destacadas": [
+        0
+      ],
+      "filas": [
+        [
+          "Cardenales de Lara",
+          "32",
+          "22"
+        ],
+        [
+          "Leones del Caracas",
+          "31",
+          "23"
+        ],
+        [
+          "Tigres de Aragua",
+          "29",
+          "25"
+        ],
+        [
+          "Tiburones de La Guaira",
+          "28",
+          "26"
+        ],
+        [
+          "Águilas del Zulia",
+          "27",
+          "27"
+        ],
+        [
+          "Navegantes del Magallanes",
+          "26",
+          "28"
+        ]
+      ],
+      "datos": "la LVBP, al 23 de diciembre"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Dos fechas para resolver todo"
+    },
+    {
+      "tipo": "p",
+      "texto": "La pelota vuelve el sábado 26, después del descanso por las fiestas, y la ronda eliminatoria termina el domingo 27. Los cuatro primeros pasan directo al Round Robin. Cardenales, Leones y Tigres ya están; el cuarto lugar es de La Guaira, pero el Zulia lo sigue a un juego."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los que terminen quinto y sexto se juegan el último cupo en la serie del comodín, el 29 de diciembre y, si hace falta, el 30. El quinto necesita ganar una vez; el sexto, dos."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Lo que viene en enero"
+    },
+    {
+      "tipo": "p",
+      "texto": "El Round Robin empieza el sábado 2 de enero con cinco equipos. Cada uno juega 16 partidos y los dos mejores van a la final."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Béisbol en Latente",
+      "url": "/#/sport/mlb"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "LVBP",
+      "titulo": "Cardenales recibirá la Navidad como único puntero del torneo",
+      "url": "https://lvbp.com/noticias/cardenales-recibira-la-navidad-como-unico-puntero-del-torneo/"
+    },
+    {
+      "medio": "El Emergente",
+      "titulo": "Gabriel Moreno prende motores y pone fecha para debutar con Cardenales",
+      "url": "https://elemergente.com/2026/12/gabriel-moreno-prende-motores-y-pone-fecha-para-debutar-con-cardenales.html"
+    },
+    {
+      "medio": "BeisbolPlay",
+      "titulo": "Gabriel Moreno se alzó como campeón bate en la Liga Nacional",
+      "url": "https://www.beisbolplay.com/mlb/gabriel-moreno-se-alzo-como-campeon-bate-en-la-liga-nacional-129189"
+    },
+    {
+      "medio": "Claro Sports",
+      "titulo": "La LVBP entra en su recta final",
+      "url": "https://www.clarosports.com/us/la-lvbp-entra-en-su-recta-final-quienes-buscan-un-boleto-directo-al-round-robin/"
+    },
+    {
+      "medio": "365Scores",
+      "titulo": "LVBP: cuándo regresa el béisbol venezolano después de Navidad",
+      "url": "https://www.365scores.com/es/news/lvbp-cuando-regresa-beisbol-venezolano/"
+    }
+  ]
+}

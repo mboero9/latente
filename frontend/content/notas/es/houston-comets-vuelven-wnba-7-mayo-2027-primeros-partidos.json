@@ -1,0 +1,166 @@
+{
+  "idioma": "es",
+  "slug": "houston-comets-vuelven-wnba-7-mayo-2027-primeros-partidos",
+  "deporte": "wnba",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "WNBA 2027",
+  "titulo": "Vuelven las Houston Comets: el primer campeón de la WNBA debuta el 7 de mayo contra Nueva York",
+  "bajada": "La franquicia dejó de jugar en 2008. Regresa con el equipo que estaba en Connecticut, en una noche con tres partidos.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T21:02:00-03:00",
+  "foto": {
+    "unsplash": "photo-1500871619574-dd5b5c1eb6c4",
+    "enlace": "https://unsplash.com/photos/aerial-photo-of-toyota-center-arena-_u5dfeo2UuY",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Alexander Londoño",
+    "alt": "El estadio Toyota Center de Houston visto desde el aire, de noche",
+    "epigrafe": "El Toyota Center de Houston, donde van a jugar las Comets, en una foto publicada en julio de 2017."
+  },
+  "portada": {
+    "escena": "basquet",
+    "kicker": "WNBA 2027",
+    "color": "#b3122a",
+    "icono": "basquet",
+    "titular": [
+      "Houston",
+      "está de vuelta"
+    ],
+    "dato": "Debut el 7 de mayo contra New York Liberty",
+    "camisetas": [
+      {
+        "patron": "liso",
+        "colores": [
+          "#c8102e",
+          "#ffffff",
+          "#ffffff"
+        ],
+        "vivo": "#0b1a2b",
+        "numero": "27",
+        "tipo": "basquet"
+      }
+    ],
+    "pintura": "#c8102e",
+    "hinchada": [
+      "#c8102e",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: camiseta de básquet roja con el número 27 en una cancha"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La WNBA recupera un nombre histórico. Las **Houston Comets**, campeonas de las primeras cuatro temporadas de la liga, vuelven a jugar el viernes 7 de mayo de 2027, 19 años después de haber desaparecido."
+    },
+    {
+      "tipo": "p",
+      "texto": "Reciben a New York Liberty en el Toyota Center. No es un equipo creado de cero: es la franquicia que hasta este año estaba en Connecticut y que se mudó a Texas."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "La historia de las Comets",
+      "hitos": [
+        {
+          "fecha": "1997",
+          "titulo": "Primera temporada y primer título"
+        },
+        {
+          "fecha": "2000",
+          "titulo": "Cuarto campeonato seguido"
+        },
+        {
+          "fecha": "2008",
+          "titulo": "El equipo deja de jugar"
+        },
+        {
+          "fecha": "7 de mayo de 2027",
+          "titulo": "Regreso contra New York Liberty",
+          "destacado": true
+        }
+      ],
+      "datos": "la WNBA"
+    },
+    {
+      "tipo": "h2",
+      "texto": "La primera noche"
+    },
+    {
+      "tipo": "p",
+      "texto": "Ese viernes hay tres partidos. A la misma hora que Houston juegan Toronto y Washington, y más tarde Portland recibe a Phoenix."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los partidos del 7 de mayo",
+      "columnas": [
+        "Partido",
+        "Argentina",
+        "España"
+      ],
+      "destacadas": [
+        1
+      ],
+      "filas": [
+        [
+          "Toronto - Washington",
+          "20:30",
+          "01:30 del sábado"
+        ],
+        [
+          "Houston - New York",
+          "20:30",
+          "01:30 del sábado"
+        ],
+        [
+          "Portland - Phoenix",
+          "23:00",
+          "04:00 del sábado"
+        ]
+      ],
+      "datos": "la WNBA"
+    },
+    {
+      "tipo": "p",
+      "texto": "El fin de semana sigue con siete encuentros más. El sábado 8 se cruzan Atlanta e Indiana, y el domingo 9 Seattle, el equipo de la española Awa Fam, visita a Los Angeles Sparks."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Las fechas que quedan"
+    },
+    {
+      "tipo": "p",
+      "texto": "La temporada regular termina el 16 de septiembre. En el medio está el Juego de las Estrellas, el 31 de julio en el Chase Center de San Francisco. Los playoffs arrancan el 19 de septiembre y la final, al mejor de siete, el 8 de octubre."
+    },
+    {
+      "tipo": "p",
+      "texto": "Con 15 equipos y 50 partidos cada uno, va a ser el calendario más cargado que tuvo la liga."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "WNBA en Latente",
+      "url": "/#/sport/wnba"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "WNBA",
+      "titulo": "WNBA Releases 2027 Regular Season Schedule",
+      "url": "https://www.wnba.com/news/2027-schedule-release"
+    },
+    {
+      "medio": "KicksAndGrips",
+      "titulo": "WNBA 2027 Schedule: 50 Games, Comets Return and Opening Weekend",
+      "url": "https://kicksandgrips.com/news/wnba-2027-schedule-50-games-comets-return-and-opening-weekend"
+    },
+    {
+      "medio": "KPRC Click2Houston",
+      "titulo": "Houston Comets announce 2027 regular season schedule",
+      "url": "https://www.click2houston.com/sports/2026/12/15/houston-comets-announce-2027-regular-season-schedule/"
+    }
+  ]
+}

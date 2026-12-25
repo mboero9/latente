@@ -1,0 +1,129 @@
+{
+  "idioma": "es",
+  "slug": "karl-anthony-towns-extension-knicks-220-millones-2031",
+  "deporte": "nba",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "NBA",
+  "titulo": "Towns se queda en los Knicks: cuatro años más y 220 millones de dólares en vísperas de Navidad",
+  "bajada": "El acuerdo llega hasta 2031 y se conoció un día antes del partido con los Spurs, que abre la jornada del viernes.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T21:16:00-03:00",
+  "foto": {
+    "unsplash": "photo-1674327175233-51f4d1430eac",
+    "enlace": "https://unsplash.com/photos/a-basketball-court-in-a-large-arena-with-fans-eEnokNtvnoo",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "With Paul",
+    "alt": "La cancha del Madison Square Garden con el público en las tribunas",
+    "epigrafe": "El Madison Square Garden de Nueva York, en una foto publicada en enero de 2023."
+  },
+  "portada": {
+    "escena": "basquet",
+    "kicker": "NBA · Nueva York",
+    "color": "#1d5fa8",
+    "icono": "dinero",
+    "titular": [
+      "Towns firma",
+      "hasta 2031"
+    ],
+    "dato": "Cuatro años y 220 millones de dólares",
+    "camisetas": [
+      {
+        "patron": "liso",
+        "colores": [
+          "#1d5fa8",
+          "#f58426",
+          "#ffffff"
+        ],
+        "vivo": "#f58426",
+        "numero": "32",
+        "tipo": "basquet"
+      }
+    ],
+    "hinchada": [
+      "#1d5fa8",
+      "#f58426"
+    ],
+    "alt": "Ilustración 3D: camiseta de básquet azul con detalles naranjas y el número 32 en una cancha"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Karl-Anthony Towns arregló su futuro en Nochebuena. El pivote acordó con los New York Knicks una extensión de **cuatro años por 220 millones de dólares**, que lo une al equipo hasta la temporada 2030-31."
+    },
+    {
+      "tipo": "p",
+      "texto": "Al cierre de esta nota el club no lo había anunciado. La noticia la adelantó el periodista Shams Charania y cierra una novela que venía desde el verano del norte, cuando se llegó a hablar de una salida."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "Towns y los Knicks, hoy",
+      "items": [
+        {
+          "valor": "220",
+          "texto": "millones de dólares por cuatro años"
+        },
+        {
+          "valor": "21,4",
+          "texto": "puntos por partido esta temporada"
+        },
+        {
+          "valor": "13,5",
+          "texto": "rebotes por partido"
+        },
+        {
+          "valor": "15-15",
+          "texto": "el récord de los Knicks"
+        }
+      ],
+      "datos": "Basketball Network y NBA"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Los números y la tabla"
+    },
+    {
+      "tipo": "p",
+      "texto": "En los números, Towns cumple: promedia 21,4 puntos y 13,5 rebotes. Lo que no acompaña es la tabla. Nueva York ganó 15 partidos y perdió 15, y está séptimo en el Este."
+    },
+    {
+      "tipo": "p",
+      "texto": "Con esta firma la franquicia dice que piensa seguir con él como pieza central, en lugar de usarlo para buscar un cambio en el mercado."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El partido de Navidad"
+    },
+    {
+      "tipo": "p",
+      "texto": "No hay mucho tiempo para festejar. Los Knicks juegan en Navidad contra San Antonio, en el primero de los cinco partidos del viernes. En Argentina empieza a las 14:00 y en España, a las 18:00."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NBA en Latente",
+      "url": "/#/sport/nba"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Hoops Rumors",
+      "titulo": "Karl-Anthony Towns, Knicks Agree To Four-Year Extension",
+      "url": "https://www.hoopsrumors.com/2026/12/karl-anthony-towns-knicks-agree-to-four-year-extension.html"
+    },
+    {
+      "medio": "NBC Sports",
+      "titulo": "Report: Knicks, Karl-Anthony Towns agree to deal",
+      "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-24/report-knicks-karl-anthony-towns-agree-to-deal"
+    },
+    {
+      "medio": "Basketball Network",
+      "titulo": "Knicks lock in Karl-Anthony Towns with four-year, $220 million extension",
+      "url": "https://www.basketballnetwork.net/latest-news/knicks-lock-in-karl-anthony-towns-with-massive-four-year-220-million-extension"
+    }
+  ]
+}

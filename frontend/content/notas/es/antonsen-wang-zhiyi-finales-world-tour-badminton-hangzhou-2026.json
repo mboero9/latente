@@ -1,0 +1,116 @@
+{
+  "idioma": "es",
+  "slug": "antonsen-wang-zhiyi-finales-world-tour-badminton-hangzhou-2026",
+  "deporte": "badminton",
+  "paises": [
+    "ES",
+    "AR"
+  ],
+  "competicion": "World Tour Finals",
+  "titulo": "Antonsen y Wang Zhiyi, maestros del bádminton: así terminó el último gran torneo a 21 puntos",
+  "bajada": "El danés necesitó 43 minutos para ganar en Hangzhou. En mujeres cayó An Se-young, que llevaba 57 triunfos seguidos.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T20:54:00-03:00",
+  "foto": {
+    "unsplash": "photo-1793312523852-6680ba07c16c",
+    "enlace": "https://unsplash.com/photos/badminton-player-lunging-on-court-8GbA9c8qBPE",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Azim Khan Ronnie",
+    "alt": "Una persona se estira para alcanzar el volante en una cancha verde de bádminton",
+    "epigrafe": "Foto de archivo: un partido de bádminton, publicada en octubre de 2026."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "Bádminton · Hangzhou",
+    "color": "#0f766e",
+    "icono": "badminton",
+    "titular": [
+      "Antonsen y Wang,",
+      "campeones"
+    ],
+    "dato": "Finales del World Tour, 13 de diciembre",
+    "trofeo": true,
+    "alt": "Ilustración 3D: un trofeo dorado genérico en un estudio de tonos verdes"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La temporada de bádminton se cerró en Hangzhou, China, con el torneo que junta a los mejores del año. **Anders Antonsen** ganó entre los hombres y **Wang Zhiyi**, entre las mujeres, el domingo 13 de diciembre."
+    },
+    {
+      "tipo": "p",
+      "texto": "Lo del danés fue un trámite: le ganó 21-9 y 21-9 al indonesio Alwi Farhan, de 21 años, que jugaba esta competencia por primera vez. La final duró 43 minutos."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Las finales individuales",
+      "columnas": [
+        "Prueba",
+        "Campeón",
+        "Finalista",
+        "Resultado"
+      ],
+      "encabezado": 1,
+      "filas": [
+        [
+          "Hombres",
+          "Anders Antonsen (Dinamarca)",
+          "Alwi Farhan (Indonesia)",
+          "21-9, 21-9"
+        ],
+        [
+          "Mujeres",
+          "Wang Zhiyi (China)",
+          "Chen Yufei (China)",
+          "21-19, 21-7"
+        ]
+      ],
+      "datos": "la BWF"
+    },
+    {
+      "tipo": "h2",
+      "texto": "La racha que se cortó"
+    },
+    {
+      "tipo": "p",
+      "texto": "La noticia más grande había llegado antes de las finales. La surcoreana An Se-young, número uno del mundo, perdió con Wang en la fase de grupos después de **57 partidos ganados al hilo**. No perdía desde marzo."
+    },
+    {
+      "tipo": "p",
+      "texto": "Wang aprovechó el envión. En la final estaba 6-10 abajo en el primer juego, metió ocho puntos seguidos y no volvió a soltar el partido contra Chen Yufei, campeona olímpica en Tokio. Es su segundo título en este torneo."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El final de una época"
+    },
+    {
+      "tipo": "p",
+      "texto": "Hay otro motivo para recordar esta edición. Fue la última con juegos a 21 puntos, porque desde el 4 de enero el bádminton se juega a 15. Los partidos van a ser más cortos y con menos margen para remontadas como la de Wang."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Bádminton en Latente",
+      "url": "/#/sport/badminton"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "The Express Tribune",
+      "titulo": "Denmark's Antonsen, China's Wang win season-ending badminton titles",
+      "url": "https://tribune.com.pk/story/2645390/denmarks-antonsen-chinas-wang-win-season-ending-badminton-titles"
+    },
+    {
+      "medio": "IANS",
+      "titulo": "Antonsen, Wang Zhiyi clinch men's and women's singles titles at World Tour Finals",
+      "url": "https://ianslive.in/antonsen-wang-zhiyi-clinch-mens-and-womens-singles-titles-at-world-tour-finals--20261213182946"
+    },
+    {
+      "medio": "Archysport",
+      "titulo": "Badminton: Successo di Anders Antonsen alle World Tour Finals 2026",
+      "url": "https://www.archysport.com/2026/12/badminton-successo-di-anders-antonsen-alle-world-tour-finals-2026/"
+    }
+  ]
+}

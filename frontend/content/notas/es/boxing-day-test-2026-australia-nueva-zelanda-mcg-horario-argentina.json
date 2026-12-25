@@ -1,0 +1,138 @@
+{
+  "idioma": "es",
+  "slug": "boxing-day-test-2026-australia-nueva-zelanda-mcg-horario-argentina",
+  "deporte": "cricket",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "Boxing Day Test",
+  "titulo": "Australia juega el partido más esperado del cricket abajo en la serie: a qué hora empieza",
+  "bajada": "El Boxing Day Test arranca en Melbourne la noche del 25 en Argentina. Nueva Zelanda gana la serie 1 a 0.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T20:52:00-03:00",
+  "foto": {
+    "unsplash": "photo-1663832886113-3d55ed62d1ca",
+    "enlace": "https://unsplash.com/photos/a-sports-stadium-with-a-field-and-a-field-with-a-crowd-of-people-with-melbourne-cricket-ground-in-the-background-XYgTTbXCJ0M",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Tyson Bennett",
+    "alt": "El Melbourne Cricket Ground con público en las tribunas",
+    "epigrafe": "El Melbourne Cricket Ground, en una foto publicada en septiembre de 2022."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "Boxing Day Test",
+    "color": "#1f6b45",
+    "icono": "cricket",
+    "titular": [
+      "El clásico",
+      "de Navidad"
+    ],
+    "dato": "Partidos ganados en la serie",
+    "columnas": [
+      {
+        "valor": 1,
+        "rotulo": "1",
+        "nombre": "Nueva Zelanda",
+        "color": "#2b2f36"
+      },
+      {
+        "valor": 0,
+        "rotulo": "0",
+        "nombre": "Australia",
+        "color": "#e0b01e"
+      }
+    ],
+    "alt": "Ilustración 3D: dos columnas con los partidos ganados en la serie: Nueva Zelanda 1 y Australia 0"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "En Australia, la Navidad sigue al día siguiente en una cancha de cricket. El **Boxing Day Test** empieza el sábado 26 a las 10:30 de la mañana en el Melbourne Cricket Ground. Por la diferencia horaria, en Argentina son las 20:30 del viernes 25, y en España, las 0:30 del sábado."
+    },
+    {
+      "tipo": "p",
+      "texto": "El rival es Nueva Zelanda, y esta vez el local llega golpeado. Es el tercer partido de una serie de cuatro y los neozelandeses ganan 1 a 0."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Así va la serie",
+      "columnas": [
+        "Partido",
+        "Sede",
+        "Resultado"
+      ],
+      "destacadas": [
+        2
+      ],
+      "filas": [
+        [
+          "Primero",
+          "Perth",
+          "Empate"
+        ],
+        [
+          "Segundo",
+          "Adelaida",
+          "Ganó Nueva Zelanda por 77 carreras"
+        ],
+        [
+          "Tercero",
+          "Melbourne",
+          "Desde el 26 de diciembre"
+        ],
+        [
+          "Cuarto",
+          "Sídney",
+          "En los primeros días de enero"
+        ]
+      ],
+      "datos": "Cricket Australia"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué necesita cada uno"
+    },
+    {
+      "tipo": "p",
+      "texto": "Con dos partidos por jugar, Australia está obligada: si pierde en Melbourne, la serie es de Nueva Zelanda. Con un triunfo empata uno a uno y todo se define en Sídney."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Para el que nunca vio uno"
+    },
+    {
+      "tipo": "p",
+      "texto": "El Test es la versión larga del cricket. Cada partido puede durar hasta cinco días, con unas seis horas de juego por jornada, y cada equipo batea dos veces. Gana el que suma más carreras, pero también tiene que eliminar a los bateadores rivales a tiempo. Si no llega, es empate, como pasó en Perth."
+    },
+    {
+      "tipo": "p",
+      "texto": "El de Melbourne está previsto hasta el miércoles 30. Es la fecha más tradicional del cricket australiano y una de las que más público lleva en todo el año."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Cricket en Latente",
+      "url": "/#/sport/cricket"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Melbourne Cricket Ground",
+      "titulo": "International cricket schedule confirmed for 2026/27",
+      "url": "https://www.mcg.org.au/news/2026/march/international-cricket-schedule-confirmed-for-202627"
+    },
+    {
+      "medio": "Spike Today",
+      "titulo": "Boxing Day Test 2026: Australia v New Zealand at the MCG",
+      "url": "https://spiketoday.com/boxing-day-test/"
+    },
+    {
+      "medio": "Sportstralia",
+      "titulo": "Australia vs New Zealand 3rd Test: Boxing Day MCG Guide",
+      "url": "https://sportstralia.com.au/cricket/aus-vs-nz-3rd-test/"
+    }
+  ]
+}

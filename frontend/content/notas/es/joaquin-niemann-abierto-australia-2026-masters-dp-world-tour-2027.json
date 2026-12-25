@@ -1,0 +1,134 @@
+{
+  "idioma": "es",
+  "slug": "joaquin-niemann-abierto-australia-2026-masters-dp-world-tour-2027",
+  "deporte": "golf",
+  "paises": [
+    "CL"
+  ],
+  "competicion": "Golf chileno",
+  "titulo": "Niemann cambió de circuito y ya tiene premio: ganó en Australia y juega el Masters en 2027",
+  "bajada": "El chileno se quedó sin el LIV, pasó al DP World Tour y ganó en el desempate su segundo Abierto de Australia.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T20:56:00-03:00",
+  "foto": {
+    "pexels": "https://www.pexels.com/photo/professional-golfer-hitting-from-fairway-in-tournament-40647238/",
+    "ancho": 5582,
+    "alto": 3140,
+    "autor": "K T Leung",
+    "alt": "Un golfista termina su golpe desde el fairway, con el caddie al lado",
+    "epigrafe": "Foto de archivo: un torneo de golf, en octubre de 2026."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "Golf · Abierto de Australia",
+    "color": "#2f7d4f",
+    "icono": "golf",
+    "titular": [
+      "Niemann,",
+      "al Masters"
+    ],
+    "dato": "Bicampeón en Australia, con 14 bajo el par",
+    "trofeo": true,
+    "alt": "Ilustración 3D: un trofeo dorado genérico sobre un fondo verde de estudio"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Joaquín Niemann empezó el año en un circuito y lo termina en otro. El LIV Golf, donde era una de las figuras, dejó de existir, y el chileno se pasó al **DP World Tour**, el antiguo circuito europeo. No tardó en hacerse notar."
+    },
+    {
+      "tipo": "p",
+      "texto": "El 6 de diciembre ganó el Abierto de Australia en Kingston Heath, en Melbourne. Terminó con 14 bajo el par, igual que el japonés Ryo Hisatsune, y lo resolvió en el primer hoyo del desempate con un birdie."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "La semana de Niemann en Melbourne",
+      "items": [
+        {
+          "valor": "-14",
+          "texto": "su total después de cuatro vueltas"
+        },
+        {
+          "valor": "1",
+          "texto": "hoyo de desempate, resuelto con un birdie"
+        },
+        {
+          "valor": "63",
+          "texto": "golpes de Hisatsune el domingo, récord de la cancha"
+        },
+        {
+          "valor": "2",
+          "texto": "Abiertos de Australia: 2023 y 2026"
+        }
+      ],
+      "datos": "el Abierto de Australia"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Casi se le escapa"
+    },
+    {
+      "tipo": "p",
+      "texto": "Había salido a la última vuelta como puntero. Hisatsune le borró la ventaja con una tarjeta de 63 y Niemann hizo tres putts en el hoyo 18, cuando le alcanzaba con dos. En el desempate volvió a ese mismo hoyo y no falló."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Lo que ganó, además del trofeo"
+    },
+    {
+      "tipo": "p",
+      "texto": "El título le abrió dos puertas que los jugadores del LIV tenían complicadas: el **Masters de Augusta** y el Abierto Británico de 2027. También le dio una tarjeta de dos años en el DP World Tour y lo metió entre los 30 mejores del ranking mundial."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "Su último mes y medio",
+      "hitos": [
+        {
+          "fecha": "Noviembre",
+          "titulo": "Se conoce el final del LIV Golf",
+          "texto": "Empieza a cerrar su pase al DP World Tour"
+        },
+        {
+          "fecha": "6 de diciembre",
+          "titulo": "Gana el Abierto de Australia",
+          "destacado": true
+        },
+        {
+          "fecha": "Abril de 2027",
+          "titulo": "Juega el Masters de Augusta"
+        }
+      ],
+      "datos": "el DP World Tour"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Golf en Latente",
+      "url": "/#/sport/golf"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Forbes Chile",
+      "titulo": "Joaquín Niemann gana el Abierto de Australia",
+      "url": "https://forbes.cl/deportes/2026-12-06/joaquin-niemann-gana-el-abierto-de-australia-fue-una-gran-batalla-mental-contra-mi-mismo"
+    },
+    {
+      "medio": "Cooperativa",
+      "titulo": "Joaquín Niemann conquistó su segundo Abierto de Australia",
+      "url": "https://www.cooperativa.cl/noticias/deportes/golf/joaquin-niemann/joaquin-niemann-conquisto-su-segundo-abierto-de-australia-y-clasifico-a/2026-12-06/082425.html"
+    },
+    {
+      "medio": "Listín Diario",
+      "titulo": "Tras un tenso desempate con Hisatsune, Niemann gana el Abierto de Australia",
+      "url": "https://listindiario.com/el-deporte/golf/20261206/tenso-desempate-hisatsune-niemann-gana-abierto-australia_932834.html"
+    },
+    {
+      "medio": "La Tercera",
+      "titulo": "El gran hito de Joaquín Niemann en el ranking mundial",
+      "url": "https://www.latercera.com/el-deportivo/noticia/el-gran-hito-de-joaquin-niemann-en-el-ranking-mundial/"
+    }
+  ]
+}

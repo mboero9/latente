@@ -1,0 +1,136 @@
+{
+  "idioma": "es",
+  "slug": "gabriel-andrade-ecuador-brazalete-wsop-paradise-omaha",
+  "deporte": "poker",
+  "paises": [
+    "EC"
+  ],
+  "competicion": "WSOP Paradise",
+  "titulo": "Gabriel Andrade, de un pueblo de Ecuador a campeón mundial: ganó un brazalete de póker en Bahamas",
+  "bajada": "Se quedó con un torneo de Omaha de 254 entradas y cobró 515.000 dólares. Es el primer brazalete de su carrera.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T21:06:00-03:00",
+  "foto": {
+    "unsplash": "photo-1626775238053-4315516eedc9",
+    "enlace": "https://unsplash.com/photos/playing-cards-and-poker-chips-U8n_O7rEq7o",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Michał Parzuchowski",
+    "alt": "Una mano sostiene cartas al lado de pilas de fichas sobre un paño verde",
+    "epigrafe": "Foto de archivo: una partida de póker entre amigos, publicada en julio de 2021."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "Póker · Bahamas",
+    "color": "#a3801a",
+    "icono": "poker",
+    "titular": [
+      "Andrade,",
+      "campeón"
+    ],
+    "dato": "Primer brazalete para el ecuatoriano",
+    "trofeo": true,
+    "alt": "Ilustración 3D: un trofeo dorado genérico en un estudio de luz cálida"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Gabriel Andrade cumplió el sueño de cualquier jugador de póker. El ecuatoriano ganó el 17 de diciembre un **brazalete de las Series Mundiales**, el trofeo más buscado de ese deporte, en el festival WSOP Paradise que se jugó en Bahamas."
+    },
+    {
+      "tipo": "p",
+      "texto": "El torneo era de Omaha, una variante en la que cada jugador recibe cuatro cartas en lugar de dos. La inscripción costaba 10.000 dólares y hubo 254 entradas. Andrade se quedó con el primer premio, de 515.000."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "La mesa final",
+      "columnas": [
+        "Puesto",
+        "Jugador",
+        "País",
+        "Premio (US$)"
+      ],
+      "encabezado": 1,
+      "destacadas": [
+        0
+      ],
+      "filas": [
+        [
+          "1",
+          "Gabriel Andrade",
+          "Ecuador",
+          "515.000"
+        ],
+        [
+          "2",
+          "Laszlo Bujtas",
+          "Hungría",
+          "345.000"
+        ],
+        [
+          "3",
+          "Dylan Weisman",
+          "Estados Unidos",
+          "238.000"
+        ],
+        [
+          "4",
+          "Belarmino De Souza",
+          "Brasil",
+          "168.000"
+        ],
+        [
+          "5",
+          "Eugene Golubchik",
+          "Estados Unidos",
+          "121.800"
+        ]
+      ],
+      "datos": "las Series Mundiales de Póker"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un final contra un especialista"
+    },
+    {
+      "tipo": "p",
+      "texto": "El último rival fue el húngaro Laszlo Bujtas, que terminó segundo y cobró 345.000 dólares. En la mesa definitiva también hubo dos brasileños: Belarmino De Souza, cuarto, y Renan Bruschi, noveno."
+    },
+    {
+      "tipo": "p",
+      "texto": "Andrade nació en un pueblo chico de Ecuador y ahora vive en Texas. Después del triunfo contó que espera que su historia sirva para los que empiezan en su país."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un festival con acento latino"
+    },
+    {
+      "tipo": "p",
+      "texto": "No fue el único que festejó en la región. En la misma serie, que repartió 20 brazaletes, el español Ignacio Morón ganó el primero de su carrera y el brasileño Yuri Dzivielevski llegó a siete."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Póker en Latente",
+      "url": "/#/poker"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "PokerNews",
+      "titulo": "Ecuadorian Bracelet Winner Hopes to Inspire Hometown",
+      "url": "https://www.pokernews.com/news/2026/12/gabriel-andrade-wins-wsop-paradise-plossus-53046.htm"
+    },
+    {
+      "medio": "VIP-Grinders",
+      "titulo": "WSOP Paradise 2026 Results: Bracelet Winners & Payouts",
+      "url": "https://www.vip-grinders.com/news/wsop-paradise-results/"
+    },
+    {
+      "medio": "SoMuchPoker",
+      "titulo": "WSOP Paradise 2026 Recap",
+      "url": "https://somuchpoker.com/news/wsop-paradise-2026-recap"
+    }
+  ]
+}

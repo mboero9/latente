@@ -1,0 +1,176 @@
+{
+  "idioma": "es",
+  "slug": "nfl-playoffs-2026-clasificados-navidad-49ers-bills-panthers",
+  "deporte": "nfl",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "NFL",
+  "titulo": "NFL: cuatro equipos ya están en los playoffs y otros cinco pueden entrar en esta fecha",
+  "bajada": "San Francisco, Buffalo, Jacksonville y Carolina ganaron su división. Chicago y Denver tienen la primera chance en Navidad.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T21:14:00-03:00",
+  "foto": {
+    "unsplash": "photo-1728188498233-da994f8cb53a",
+    "enlace": "https://unsplash.com/photos/a-football-game-is-being-played-in-a-stadium-jaRCC8DBS4k",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Fredrick Lee",
+    "alt": "Una jugada cerca de la línea de gol en un partido de fútbol americano",
+    "epigrafe": "Un partido de los 49ers en Santa Clara, California, en una foto publicada en octubre de 2024."
+  },
+  "portada": {
+    "escena": "nfl",
+    "kicker": "NFL · Playoffs",
+    "color": "#8a1f2b",
+    "icono": "nfl",
+    "titular": [
+      "Cuatro adentro,",
+      "cinco cerca"
+    ],
+    "dato": "Victorias de los que ya se clasificaron",
+    "columnas": [
+      {
+        "valor": 13,
+        "rotulo": "13",
+        "nombre": "49ers",
+        "color": "#aa1f2e"
+      },
+      {
+        "valor": 12,
+        "rotulo": "12",
+        "nombre": "Bills",
+        "color": "#1d4fa3"
+      },
+      {
+        "valor": 10,
+        "rotulo": "10",
+        "nombre": "Jaguars",
+        "color": "#0f7a86"
+      },
+      {
+        "valor": 8,
+        "rotulo": "8",
+        "nombre": "Panthers",
+        "color": "#1593d1"
+      }
+    ],
+    "alt": "Ilustración 3D: cuatro columnas con las victorias de los 49ers, 13, los Bills, 12, los Jaguars, 10, y los Panthers, 8"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Faltan pocas fechas para el final de la temporada regular y la NFL ya tiene cuatro clasificados. **San Francisco, Buffalo, Jacksonville y Carolina** ganaron su división y aseguraron un lugar en los playoffs."
+    },
+    {
+      "tipo": "p",
+      "texto": "El que más impresiona es San Francisco, con 13 triunfos y una sola derrota, la mejor marca de la liga. Carolina entró con mucho menos: le alcanzaron ocho victorias para quedarse con el Sur de la Nacional."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los cuatro que ya están",
+      "columnas": [
+        "Equipo",
+        "Récord",
+        "División"
+      ],
+      "filas": [
+        [
+          "San Francisco 49ers",
+          "13-1",
+          "NFC Oeste"
+        ],
+        [
+          "Buffalo Bills",
+          "12-2",
+          "AFC Este"
+        ],
+        [
+          "Jacksonville Jaguars",
+          "10-4",
+          "AFC Sur"
+        ],
+        [
+          "Carolina Panthers",
+          "8-6",
+          "NFC Sur"
+        ]
+      ],
+      "datos": "NFL, al 24 de diciembre"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Quién puede entrar ahora"
+    },
+    {
+      "tipo": "p",
+      "texto": "Dos equipos tienen el pase en la mano el viernes. Chicago se clasifica si gana o empata con Green Bay, desde las 15 de Argentina. Denver necesita lo mismo contra Buffalo, a las 18:30, en el partido más parejo de la jornada."
+    },
+    {
+      "tipo": "p",
+      "texto": "Minnesota entra si le gana a Washington el sábado. Y Detroit, que juega el lunes con los Giants, también depende de sí mismo: con un triunfo o un empate está adentro. Los Giants tienen el camino más largo, porque además de ganar necesitan que Washington no lo haga."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Lo que necesita cada uno",
+      "columnas": [
+        "Equipo",
+        "Récord",
+        "Con qué entra"
+      ],
+      "filas": [
+        [
+          "Chicago Bears",
+          "11-3",
+          "Ganar o empatar con Green Bay"
+        ],
+        [
+          "Denver Broncos",
+          "11-3",
+          "Ganar o empatar con Buffalo"
+        ],
+        [
+          "Detroit Lions",
+          "11-3",
+          "Ganar o empatar con los Giants"
+        ],
+        [
+          "Minnesota Vikings",
+          "10-4",
+          "Ganarle a Washington"
+        ],
+        [
+          "New York Giants",
+          "8-5-1",
+          "Ganarle a Detroit y que Washington no gane"
+        ]
+      ],
+      "datos": "NFL"
+    },
+    {
+      "tipo": "p",
+      "texto": "Del otro lado hay 14 equipos sin chances. Los que quedan en carrera son 18, para 14 lugares."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NFL en Latente",
+      "url": "/#/sport/nfl"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Telemundo Deportes",
+      "titulo": "NFL Playoffs 2026: ¿Qué equipos están clasificados antes de los juegos de Navidad?",
+      "url": "https://www.telemundo.com/deportes/nfl/nfl-playoffs-2026-que-equipos-estan-clasificados-antes-de-los-juegos-d-rcna616196"
+    },
+    {
+      "medio": "Publimetro",
+      "titulo": "Navidad de alto voltaje en la NFL",
+      "url": "https://www.publimetro.com.mx/deportes/2026/12/23/navidad-de-alto-voltaje-en-la-nfl-los-equipos-que-podrian-asegurar-su-boleto-a-playoffs-en-la-semana-16/"
+    }
+  ]
+}

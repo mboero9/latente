@@ -1,0 +1,140 @@
+{
+  "idioma": "es",
+  "slug": "motogp-2027-pretemporada-sepang-buriram-fechas-ducati-acosta-fernandez",
+  "deporte": "motogp",
+  "paises": [
+    "ES",
+    "AR"
+  ],
+  "competicion": "MotoGP 2027",
+  "titulo": "MotoGP 2027: fechas de la pretemporada y la primera Ducati oficial sin Márquez",
+  "bajada": "Las motos vuelven a pista el 29 de enero en Malasia. Pedro Acosta y Raúl Fernández forman una dupla toda española.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T20:58:00-03:00",
+  "foto": {
+    "unsplash": "photo-1711229020087-9ab1c51bf4d3",
+    "enlace": "https://unsplash.com/photos/a-person-riding-a-motorcycle-on-a-race-track-9m-SyWOQ35U",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Olav Tvedt",
+    "alt": "Un piloto en su moto sobre la pista de un circuito",
+    "epigrafe": "Foto de archivo: el Gran Premio de Valencia de MotoGP de 2023."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "MotoGP 2027",
+    "color": "#b3122a",
+    "icono": "calendario",
+    "titular": [
+      "Cuatro días",
+      "de test"
+    ],
+    "dato": "Sepang y Buriram, antes de la primera carrera",
+    "columnas": [
+      {
+        "valor": 1000,
+        "rotulo": "1.000 cc",
+        "nombre": "Hasta 2026",
+        "color": "#6b7f90"
+      },
+      {
+        "valor": 850,
+        "rotulo": "850 cc",
+        "nombre": "Desde 2027",
+        "color": "#c8102e"
+      }
+    ],
+    "alt": "Ilustración 3D: dos columnas con la cilindrada de las motos: 1.000 centímetros cúbicos hasta 2026 y 850 desde 2027"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Al MotoGP le queda un mes de descanso. El **29 de enero** vuelven a prenderse los motores en Sepang, Malasia, primero para los probadores y los debutantes y después para todos. Y lo que se va a ver es distinto de lo que terminó en noviembre."
+    },
+    {
+      "tipo": "p",
+      "texto": "Cambian las motos, que bajan de 1.000 a 850 centímetros cúbicos. Cambia la marca de los neumáticos, de Michelin a Pirelli. Y falta Marc Márquez, ocho veces campeón del mundo, que se retiró al cierre de la temporada."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "De la primera prueba a la primera carrera",
+      "hitos": [
+        {
+          "fecha": "29 y 30 de enero",
+          "titulo": "Shakedown en Sepang",
+          "texto": "Probadores y debutantes"
+        },
+        {
+          "fecha": "31 de enero y 1 de febrero",
+          "titulo": "Test oficial en Sepang",
+          "destacado": true
+        },
+        {
+          "fecha": "6 y 7 de febrero",
+          "titulo": "Test oficial en Buriram, Tailandia"
+        },
+        {
+          "fecha": "21 de febrero",
+          "titulo": "Presentación de la temporada",
+          "texto": "En Río de Janeiro"
+        },
+        {
+          "fecha": "5 al 7 de marzo",
+          "titulo": "Gran Premio de Tailandia",
+          "texto": "Primera carrera",
+          "destacado": true
+        }
+      ],
+      "datos": "MotoGP"
+    },
+    {
+      "tipo": "h2",
+      "texto": "La Ducati después de Márquez"
+    },
+    {
+      "tipo": "p",
+      "texto": "El lugar que dejó Márquez en el equipo oficial es para Raúl Fernández, de 26 años, con contrato por 2027 y 2028. Viene de ganar en Valencia, la última carrera del año. Al lado va a tener a Pedro Acosta, así que la marca italiana sale con dos españoles."
+    },
+    {
+      "tipo": "p",
+      "texto": "El trabajo es doble, porque los dos son nuevos en ese garaje y la moto también. En total hay cuatro días de test oficiales antes de correr."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cuándo llega a la Argentina"
+    },
+    {
+      "tipo": "p",
+      "texto": "El Gran Premio de Argentina es del 9 al 11 de abril, en Buenos Aires. España tiene cuatro fechas: Jerez en mayo, Barcelona en junio, Aragón en septiembre y Valencia, que cierra el campeonato en noviembre."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "MotoGP en Latente",
+      "url": "/#/sport/motogp"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Motosan",
+      "titulo": "Calendario de la pretemporada 2027 de MotoGP",
+      "url": "https://www.motosan.es/motogp/cuando-es-la-proxima-carrera-de-motogp-calendario-de-la-pretemporada-2027/"
+    },
+    {
+      "medio": "DAZN",
+      "titulo": "Calendario de test de MotoGP en 2027",
+      "url": "https://www.dazn.com/es-ES/news/motor/calendario-test-motogp-fecha-horarios-canal-tv-donde-ver-online-espana-ultimas-noticias-mundial-motociclismo/1nzt1gvuz96w71661ds26848xo"
+    },
+    {
+      "medio": "Autocosmos",
+      "titulo": "Raúl Fernández llega a Ducati para ocupar el asiento de Marc Márquez",
+      "url": "https://noticias.autocosmos.com.mx/2026/12/17/raul-fernandez-llega-a-ducati-para-ocupar-el-asiento-de-marc-marquez-en-motogp"
+    },
+    {
+      "medio": "MDZ",
+      "titulo": "Ducati confirmó al reemplazante de Marc Márquez",
+      "url": "https://www.mdzol.com/deportes/2026/12/21/ducati-confirmo-al-reemplazante-de-marc-marquez-quien-sera-el-companero-de-pedro-acosta-en-2027-2003651.html"
+    }
+  ]
+}

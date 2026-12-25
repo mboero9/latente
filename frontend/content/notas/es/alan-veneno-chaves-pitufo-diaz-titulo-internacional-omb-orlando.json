@@ -1,0 +1,138 @@
+{
+  "idioma": "es",
+  "slug": "alan-veneno-chaves-pitufo-diaz-titulo-internacional-omb-orlando",
+  "deporte": "boxing",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Peso ligero",
+  "titulo": "Veneno Chaves volvió a ganar: le sacó una pelea clara al Pitufo Díaz y tiene un cinturón de la OMB",
+  "bajada": "El boxeador de San Miguel se recuperó en Orlando de la única derrota de su carrera y mira otra vez a los mejores.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T21:04:00-03:00",
+  "foto": {
+    "unsplash": "photo-1509563268479-0f004cf3f58b",
+    "enlace": "https://unsplash.com/photos/boxing-ring-lUK16p_JtCM",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Joel Muniz",
+    "alt": "Dos boxeadores pelean en un ring en medio de un estadio lleno",
+    "epigrafe": "Foto de archivo: una velada de boxeo en Inglewood, California, publicada en noviembre de 2017."
+  },
+  "portada": {
+    "escena": "ring",
+    "kicker": "Boxeo · Peso ligero",
+    "color": "#a1262f",
+    "icono": "boxeo",
+    "titular": [
+      "Chaves",
+      "volvió a morder"
+    ],
+    "dato": "Su récord después de la pelea de Orlando",
+    "columnas": [
+      {
+        "valor": 23,
+        "rotulo": "23",
+        "nombre": "Victorias",
+        "color": "#74acdf"
+      },
+      {
+        "valor": 1,
+        "rotulo": "1",
+        "nombre": "Derrota",
+        "color": "#6b7f90"
+      }
+    ],
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: dos columnas en un ring con el récord de Alan Chaves: 23 victorias y 1 derrota"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Alan “Veneno” Chaves necesitaba una noche así. En septiembre había perdido por primera vez, contra Eridson García, y el 10 de diciembre volvió al ring en Orlando para sacarse la duda. Le ganó por puntos al puertorriqueño **Christopher “Pitufo” Díaz** y se quedó con el título internacional ligero de la OMB."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los tres jurados lo vieron ganador con amplitud después de diez asaltos: dos tarjetas de 99-90 y una de 98-91."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "La pelea y el récord",
+      "items": [
+        {
+          "valor": "99-90",
+          "texto": "en dos de las tres tarjetas"
+        },
+        {
+          "valor": "10",
+          "texto": "asaltos, con una caída de Díaz en el último"
+        },
+        {
+          "valor": "23-1",
+          "texto": "el récord de Chaves"
+        },
+        {
+          "valor": "19",
+          "texto": "de sus triunfos, por nocaut"
+        }
+      ],
+      "datos": "la OMB"
+    },
+    {
+      "tipo": "h2",
+      "texto": "De menor a mayor"
+    },
+    {
+      "tipo": "p",
+      "texto": "El quiebre llegó en el octavo round, cuando el argentino empezó a conectar los golpes más duros. En el décimo mandó a la lona a Díaz, que se levantó y llegó de pie al final."
+    },
+    {
+      "tipo": "p",
+      "texto": "El rival tenía recorrido: con esta pelea quedó con 30 victorias, 19 de ellas por nocaut, y siete derrotas."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Lo que se juega ahora"
+    },
+    {
+      "tipo": "p",
+      "texto": "El cinturón internacional no es un campeonato del mundo. Es un escalón: ayuda a subir en el ranking de la OMB y acerca una eliminatoria. Esa es la meta de Chaves, que es de San Miguel, en el conurbano bonaerense."
+    },
+    {
+      "tipo": "p",
+      "texto": "El momento es bueno para apurarse. Argentina termina 2026 sin campeones mundiales, y el peso ligero, el de las 135 libras, es uno de los más mirados del boxeo."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Boxeo en Latente",
+      "url": "/#/sport/boxing"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "DeporTV",
+      "titulo": "Alan Chaves volvió con un gran triunfo que relanza su carrera",
+      "url": "https://deportv.gob.ar/boxeo/alan-chaves-volvio-triunfo-nid:19655"
+    },
+    {
+      "medio": "NotiFight",
+      "titulo": "Veneno Chaves dominó por la vía de los puntos al Pitufo Díaz en Orlando",
+      "url": "https://notifight.com/contenido/68371/veneno-chaves-domino-por-la-via-de-los-puntos-al-pitufo-diaz-en-orlando"
+    },
+    {
+      "medio": "News Digitales",
+      "titulo": "El sanmiguelino Veneno Chaves ganó en Orlando",
+      "url": "https://www.newsdigitales.com/deportes/352345-el-sanmiguelino-veneno-chaves-gano-en-orlando-y-es-campeon-internacional-de-la-omb/"
+    },
+    {
+      "medio": "Pío Deportes",
+      "titulo": "El argentino Alan Chaves derrota a Christopher Pitufo Díaz",
+      "url": "https://www.piodeportes.com/noticias/el-argentino-alan-chaves-derrota-a-christopher-pitufo-diaz-y-conquista-el-titulo-internacional-de-la-omb"
+    }
+  ]
+}

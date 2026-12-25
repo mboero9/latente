@@ -1,0 +1,146 @@
+{
+  "idioma": "es",
+  "slug": "upcn-campeon-copa-aclav-2026-ciudad-voley-tie-break-moron",
+  "deporte": "volleyball",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Copa ACLAV",
+  "titulo": "UPCN le cortó la racha a Ciudad: ganó la Copa ACLAV en cinco sets, con uno que terminó 39-37",
+  "bajada": "El equipo de San Juan levantó su sexta copa, más que nadie. Ciudad había ganado las últimas cuatro.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T20:50:00-03:00",
+  "foto": {
+    "unsplash": "photo-1765910226872-e8811bd45d3e",
+    "enlace": "https://unsplash.com/photos/two-men-playing-volleyball-at-the-net-nuuotlyJFx0",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "th.mdz_",
+    "alt": "Dos jugadores de vóley saltan en la red, uno remata y el otro bloquea",
+    "epigrafe": "Foto de archivo: un partido de vóley, publicada en diciembre de 2025."
+  },
+  "portada": {
+    "escena": "estudio",
+    "kicker": "Copa ACLAV 2026",
+    "color": "#1f6b45",
+    "icono": "voley",
+    "titular": [
+      "UPCN, campeón",
+      "en cinco sets"
+    ],
+    "dato": "Copas ganadas en la historia",
+    "columnas": [
+      {
+        "valor": 6,
+        "rotulo": "6",
+        "nombre": "UPCN",
+        "color": "#1f8f5b"
+      },
+      {
+        "valor": 5,
+        "rotulo": "5",
+        "nombre": "Ciudad",
+        "color": "#0879b8"
+      },
+      {
+        "valor": 5,
+        "rotulo": "5",
+        "nombre": "Bolívar",
+        "color": "#8fb4cc"
+      }
+    ],
+    "alt": "Ilustración 3D: tres columnas con las copas ganadas: UPCN 6, Ciudad 5 y Bolívar 5"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La final terminó pasada la medianoche y valió la espera. **UPCN de San Juan** le ganó 3 a 2 a Ciudad y es el campeón de la Copa ACLAV 2026, uno de los torneos que se juegan durante la temporada del vóley argentino."
+    },
+    {
+      "tipo": "p",
+      "texto": "Fue en el Polideportivo Gorki Grana, de Morón, en la madrugada del jueves 17 de diciembre. El partido tuvo de todo, incluido un cuarto set que Ciudad se llevó 39 a 37."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "marcador",
+      "titulo": "La final, set por set",
+      "parciales": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "total": "Sets",
+      "equipos": [
+        {
+          "nombre": "UPCN",
+          "color": "#1f8f5b",
+          "parciales": [
+            23,
+            26,
+            25,
+            37,
+            15
+          ],
+          "puntos": 3,
+          "gano": true
+        },
+        {
+          "nombre": "Ciudad",
+          "color": "#0879b8",
+          "parciales": [
+            25,
+            24,
+            23,
+            39,
+            13
+          ],
+          "puntos": 2
+        }
+      ],
+      "datos": "la ACLAV"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Goleo repartido contra una figura"
+    },
+    {
+      "tipo": "p",
+      "texto": "Ciudad tuvo al máximo anotador, Guilherme Araujo, con 28 puntos. UPCN respondió con tres jugadores parejos: Imanol Salazar hizo 16, y León Meier y Alejandro Toro, 15 cada uno."
+    },
+    {
+      "tipo": "p",
+      "texto": "Después de perder un set tan largo, lo normal era caerse. El equipo de Fabián Armoa hizo lo contrario y ganó el desempate 15 a 13."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué significa"
+    },
+    {
+      "tipo": "p",
+      "texto": "Con esta son seis copas para UPCN, que pasó a ser el más ganador del torneo. Quedó uno arriba de Ciudad y de Bolívar, que tienen cinco. También le puso fin a un dominio: Ciudad había ganado las cuatro ediciones anteriores."
+    },
+    {
+      "tipo": "p",
+      "texto": "La Superliga sigue en enero, y UPCN vuelve a jugar el 14."
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "DeporTV",
+      "titulo": "UPCN se consagró campeón de la Copa ACLAV destronando a Ciudad en la final",
+      "url": "https://deportv.gob.ar/voley/upcn-consagro-campeon-copa-aclav-destronando-ciudad-final-nid:19837"
+    },
+    {
+      "medio": "Diario Urbano",
+      "titulo": "UPCN hizo historia y conquistó su sexta Copa ACLAV",
+      "url": "https://diariourbano.com.ar/articulo/upcn-hizo-historia-y-conquisto-su-sexta-copa-aclav"
+    },
+    {
+      "medio": "Marca Personal",
+      "titulo": "UPCN es el máximo campeón de la Copa ACLAV",
+      "url": "https://marcapersonalweb.com.ar/2026/12/17/upcn-es-el-maximo-campeon-de-la-copa-aclav/"
+    }
+  ]
+}

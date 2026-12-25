@@ -1,0 +1,140 @@
+{
+  "idioma": "es",
+  "slug": "river-pretemporada-2027-cantilo-ruberto-arce-refuerzos",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "River",
+  "titulo": "River vuelve el 4 de enero: la pretemporada en Cantilo, el regreso de Ruberto y el 9 que busca",
+  "bajada": "Ponzio arma el equipo de 2027 sin irse de Buenos Aires. Tiene tres semanas hasta el debut con Gimnasia La Plata.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T21:18:00-03:00",
+  "foto": {
+    "unsplash": "photo-1759156207851-ff2c0a158797",
+    "enlace": "https://unsplash.com/photos/crowd-cheering-with-a-banner-at-a-stadium-L_Z0Sb2xcj0",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Ruben Mavarez",
+    "alt": "Hinchas de River alientan con una bandera en la tribuna",
+    "epigrafe": "Hinchas de River en un partido con Deportivo Riestra, en una foto publicada en septiembre de 2025."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "River 2027",
+    "color": "#b3122a",
+    "icono": "calendario",
+    "titular": [
+      "River arranca",
+      "el 4 de enero"
+    ],
+    "dato": "Pretemporada en Cantilo, con doble turno",
+    "camisetas": [
+      {
+        "patron": "diagonal",
+        "colores": [
+          "#ffffff",
+          "#d4152b",
+          "#111820"
+        ],
+        "vivo": "#d4152b",
+        "numero": "9"
+      }
+    ],
+    "hinchada": [
+      "#d4152b",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: camiseta blanca con banda roja y el número 9 en una cancha de fútbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El descanso de River dura poco. El plantel se presenta el **lunes 4 de enero** para los estudios médicos y al día siguiente empieza a entrenar en el predio de Cantilo, a unas cuadras del Monumental."
+    },
+    {
+      "tipo": "p",
+      "texto": "Leonardo Ponzio eligió quedarse en Buenos Aires. Va a haber jornadas de doble turno y por lo menos un amistoso, el 19 de enero contra Inter Miami. Se habla de otro con Peñarol en Punta del Este, a mediados de mes, pero no está cerrado."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "El enero de River",
+      "hitos": [
+        {
+          "fecha": "4 de enero",
+          "titulo": "Estudios médicos"
+        },
+        {
+          "fecha": "5 de enero",
+          "titulo": "Primer entrenamiento en Cantilo",
+          "destacado": true
+        },
+        {
+          "fecha": "19 de enero",
+          "titulo": "Amistoso con Inter Miami",
+          "texto": "En el Monumental"
+        },
+        {
+          "fecha": "24 de enero",
+          "titulo": "River - Gimnasia La Plata",
+          "texto": "Primera fecha del Apertura",
+          "destacado": true
+        }
+      ],
+      "datos": "River"
+    },
+    {
+      "tipo": "h2",
+      "texto": "El que vuelve"
+    },
+    {
+      "tipo": "p",
+      "texto": "El primer nombre nuevo ya es del club. Agustín Ruberto, delantero de 20 años, va a empezar la pretemporada con sus compañeros después de romperse dos veces los ligamentos de la rodilla izquierda, la última en mayo. No juega desde entonces."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El que quiere"
+    },
+    {
+      "tipo": "p",
+      "texto": "Eso no frena la búsqueda de un centrodelantero. River preguntó por Alex Arce, el goleador paraguayo de Independiente Rivadavia. Por ahora son conversaciones: no hay acuerdo entre los clubes."
+    },
+    {
+      "tipo": "p",
+      "texto": "El año tiene una prioridad clara, la Copa Libertadores, a la que River entró por ganar el Clausura. Los grupos se sortean el 17 de marzo."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "River en Latente",
+      "url": "/#/team/435"
+    },
+    {
+      "texto": "Liga Profesional",
+      "url": "/#/league/128"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Soy del Millo",
+      "titulo": "Con Ponzio confirmado, cuándo se vuelve a entrenar River",
+      "url": "https://soydelmillo.com/pretemporada/2026/12/23/ponzio-confirmado-cuando-vuelve-entrenar-river-asi-sera-pretemporada/"
+    },
+    {
+      "medio": "River el más grande",
+      "titulo": "¿Cuándo vuelve a entrenar el plantel de River?",
+      "url": "https://riverelmasgrande.com/contenido/52600/cuando-vuelve-entrenar-plantel-river"
+    },
+    {
+      "medio": "Noticias Argentinas",
+      "titulo": "El primer refuerzo que tendrá Ponzio en River para la pretemporada",
+      "url": "https://noticiasargentinas.com/deportes/el-primer--refuerzo--que-tendra-ponzio-en-river-para-la-pretemporada_a6b2c3268edb09bb1839734a5"
+    },
+    {
+      "medio": "Diario Panorama",
+      "titulo": "River ya tiene fecha para iniciar la pretemporada",
+      "url": "https://www.diariopanorama.com/noticia/576904/river-ya-tiene-fecha-para-iniciar-pretemporada-prepara-amistoso-ante-inter-miami-messi"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "idioma": "es",
+  "slug": "paredes-cien-mejores-futbolistas-2026-the-guardian-messi-noveno",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "Los mejores de 2026",
+  "titulo": "Paredes, el único de la liga argentina entre los 100 mejores del mundo que eligió The Guardian",
+  "bajada": "El capitán de Boca quedó en el puesto 74. Messi volvió al top 10 y hay otros ocho argentinos en la lista.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T21:22:00-03:00",
+  "foto": {
+    "unsplash": "photo-1730660853523-80fdf8cb4aa8",
+    "enlace": "https://unsplash.com/photos/a-stadium-filled-with-lots-of-green-grass-CcnM4y7u6uU",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Renato M Chugo",
+    "alt": "La cancha de la Bombonera vista desde la tribuna",
+    "epigrafe": "La Bombonera, en una foto publicada en noviembre de 2024."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Los mejores de 2026",
+    "color": "#0a3f8f",
+    "icono": "estrella",
+    "titular": [
+      "Paredes,",
+      "puesto 74"
+    ],
+    "dato": "Diez argentinos entre los 100 mejores",
+    "camisetas": [
+      {
+        "patron": "franja-central",
+        "colores": [
+          "#0a3f8f",
+          "#f7c600",
+          "#ffffff"
+        ],
+        "vivo": "#f7c600",
+        "numero": "5"
+      }
+    ],
+    "hinchada": [
+      "#0a3f8f",
+      "#f7c600"
+    ],
+    "alt": "Ilustración 3D: camiseta azul con una franja amarilla y el número 5 en una cancha de fútbol"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Leandro Paredes es el único jugador del fútbol argentino en la lista de los 100 mejores del mundo que publica cada año el diario inglés The Guardian. El capitán de Boca entró por primera vez y quedó en el **puesto 74**."
+    },
+    {
+      "tipo": "p",
+      "texto": "En total hay diez argentinos. Lionel Messi es el mejor ubicado: pasó del 34 al 9 y volvió a meterse entre los diez primeros."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los diez argentinos",
+      "columnas": [
+        "Puesto",
+        "Jugador",
+        "Club"
+      ],
+      "encabezado": 1,
+      "destacadas": [
+        8
+      ],
+      "filas": [
+        [
+          "9",
+          "Lionel Messi",
+          "Inter Miami"
+        ],
+        [
+          "23",
+          "Lautaro Martínez",
+          "Inter"
+        ],
+        [
+          "32",
+          "Nico Paz",
+          "Como"
+        ],
+        [
+          "37",
+          "Enzo Fernández",
+          "Manchester City"
+        ],
+        [
+          "43",
+          "Julián Álvarez",
+          "Atlético de Madrid"
+        ],
+        [
+          "54",
+          "Emiliano Martínez",
+          "Chelsea"
+        ],
+        [
+          "56",
+          "Alexis Mac Allister",
+          "Liverpool"
+        ],
+        [
+          "70",
+          "Cristian Romero",
+          "Atlético de Madrid"
+        ],
+        [
+          "74",
+          "Leandro Paredes",
+          "Boca"
+        ],
+        [
+          "94",
+          "Lisandro Martínez",
+          "Manchester United"
+        ]
+      ],
+      "datos": "The Guardian"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Los que subieron y los que bajaron"
+    },
+    {
+      "tipo": "p",
+      "texto": "El salto más grande es el de Nico Paz, que avanzó 54 lugares con el Como. Julián Álvarez hizo el camino contrario y perdió 18; Mac Allister bajó 21."
+    },
+    {
+      "tipo": "p",
+      "texto": "Lo de Paredes llama la atención por el lugar donde juega. De los 100 elegidos, 94 están en clubes de Europa. Además de él, en Sudamérica hay uno solo: Vozinha, el arquero de Cabo Verde que ataja en Colo-Colo."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Quién ganó"
+    },
+    {
+      "tipo": "p",
+      "texto": "El primer puesto fue para Harry Kane, del Bayern. Lo siguen Lamine Yamal y Kylian Mbappé. España es el país con más jugadores en la lista, con 18; Argentina y Francia tienen diez cada una."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Boca en Latente",
+      "url": "/#/team/451"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Yahoo Noticias",
+      "titulo": "De Lionel Messi a Nico Paz: los diez argentinos que The Guardian eligió",
+      "url": "https://es-us.noticias.yahoo.com/deportes/lionel-messi-nico-paz-diez-212231362.html"
+    },
+    {
+      "medio": "La Gaceta",
+      "titulo": "Messi volvió al top 10: el ranking de The Guardian con los mejores de 2026",
+      "url": "https://www.lagaceta.com.ar/nota/1168392/deportes/messi-volvio-al-top-10-ranking-the-guardian-mejores-2026-donde-quedo-cada-argentino.html"
+    },
+    {
+      "medio": "LM Neuquén",
+      "titulo": "El ranking de los 100 mejores futbolistas del 2026",
+      "url": "https://www.lmneuquen.com/deportes/el-ranking-los-100-mejores-futbolistas-del-2026-el-puesto-que-le-dieron-messi-n1266208"
+    },
+    {
+      "medio": "Diario Popular",
+      "titulo": "Solo diez argentinos: el ranking inglés de los 100 mejores jugadores",
+      "url": "https://www.diariopopular.com.ar/futbol/solo-diez-argentinos-el-ranking-ingles-los-100-mejores-jugadores-del-mundo-n935609"
+    }
+  ]
+}

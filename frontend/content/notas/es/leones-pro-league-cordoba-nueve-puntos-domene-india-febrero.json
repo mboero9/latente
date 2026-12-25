@@ -1,0 +1,161 @@
+{
+  "idioma": "es",
+  "slug": "leones-pro-league-cordoba-nueve-puntos-domene-india-febrero",
+  "deporte": "hockey",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "FIH Pro League",
+  "titulo": "Los Leones suman 9 de 12 en Córdoba, con cinco goles de Domene, y en febrero viajan a India",
+  "bajada": "El equipo de Lucas Rey no perdió ningún partido en los 60 minutos. La próxima ventana es contra India y Alemania.",
+  "autor": "latente. news",
+  "publicado": "2026-12-24T21:08:00-03:00",
+  "foto": {
+    "unsplash": "photo-1734159319354-b9ead78dd441",
+    "enlace": "https://unsplash.com/photos/a-group-of-people-playing-a-game-of-field-hockey-vOI7ePr8Ttc",
+    "ancho": 1500,
+    "alto": 1000,
+    "autor": "Lea Panaino",
+    "alt": "Jugadores de hockey sobre césped disputan la bocha en una cancha azul",
+    "epigrafe": "Foto de archivo: un partido de hockey sobre césped, publicada en diciembre de 2024."
+  },
+  "portada": {
+    "escena": "cesped",
+    "kicker": "Pro League 2026/27",
+    "color": "#1f77bd",
+    "icono": "hockey",
+    "titular": [
+      "Los Leones,",
+      "9 de 12"
+    ],
+    "dato": "Cinco goles de Domene en cuatro partidos",
+    "palo": "#1f77bd",
+    "hinchada": [
+      "#74acdf",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: un palo de hockey azul y una bocha blanca sobre una cancha azul de césped sintético"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Los Leones cerraron el año con una buena primera ventana de la Pro League. En Córdoba jugaron cuatro partidos y sacaron **9 de los 12 puntos** posibles, sin perder ninguno en el tiempo reglamentario."
+    },
+    {
+      "tipo": "p",
+      "texto": "Le ganaron a Gran Bretaña y a Francia, y empataron una vez con cada uno. En los penales australianos, que reparten un punto extra, se quedaron con uno y perdieron el otro."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los cuatro partidos en Córdoba",
+      "columnas": [
+        "Fecha",
+        "Rival",
+        "Resultado",
+        "Puntos"
+      ],
+      "encabezado": 1,
+      "filas": [
+        [
+          "9/12",
+          "Francia",
+          "0-0 (2-1 en penales)",
+          "2"
+        ],
+        [
+          "10/12",
+          "Gran Bretaña",
+          "3-2",
+          "3"
+        ],
+        [
+          "12/12",
+          "Francia",
+          "3-1",
+          "3"
+        ],
+        [
+          "13/12",
+          "Gran Bretaña",
+          "2-2 (2-3 en penales)",
+          "1"
+        ]
+      ],
+      "datos": "la FIH"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Domene, otra vez"
+    },
+    {
+      "tipo": "p",
+      "texto": "La figura fue Tomás Domene, que hizo cinco de los ocho goles argentinos. Marcó en los tres partidos en que el equipo convirtió, incluidos los dos del empate final con Gran Bretaña. También gritaron Dellatorre, Capurro e Ibarra."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "proporcion",
+      "titulo": "Los ocho goles de Los Leones",
+      "partes": [
+        {
+          "nombre": "Domene",
+          "valor": 5,
+          "rotulo": "5",
+          "color": "#1f77bd"
+        },
+        {
+          "nombre": "Los demás",
+          "valor": 3,
+          "rotulo": "3",
+          "color": "#c5d6e2"
+        }
+      ],
+      "datos": "la FIH"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cómo sigue"
+    },
+    {
+      "tipo": "p",
+      "texto": "La segunda ventana es en febrero, en India. El equipo de Lucas Rey juega dos veces contra los locales y dos contra Alemania, entre el 14 y el 18. En junio le toca Europa."
+    },
+    {
+      "tipo": "p",
+      "texto": "Hay un premio grande al final: la Pro League da una plaza para los Juegos Olímpicos de Los Ángeles 2028."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Hockey en Latente",
+      "url": "/#/sport/hockey"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Canal Showsport",
+      "titulo": "Los Leones cayeron en los shoot-outs ante Gran Bretaña",
+      "url": "https://canalshowsport.com.ar/los-leones-cayeron-en-los-shoot-outs-ante-gran-bretana/"
+    },
+    {
+      "medio": "Infocielo",
+      "titulo": "Los Leones cerraron la Pro League con un empate y derrota por penales",
+      "url": "https://www.infocielo.com/deportes/los-leones-cerraron-la-pro-league-con-un-empate-y-derrota-por-penales-ante-gran-bretana"
+    },
+    {
+      "medio": "Uno Santa Fe",
+      "titulo": "Los Leones cayeron con Gran Bretaña en el cierre de la Pro League",
+      "url": "https://www.unosantafe.com.ar/ovacion/los-leones-cayeron-gran-bretana-el-cierre-la-pro-league-n10297431.html"
+    },
+    {
+      "medio": "ESPN",
+      "titulo": "Cuándo vuelven a jugar Los Leones en la FIH Pro League 2026/27",
+      "url": "https://www.espn.com.gt/hockey-sobre-cesped/nota/_/id/17556373/los-leones-calendario-argentina-en-la-fih-pro-league-2026-27-fixture-por-donde-ver"
+    },
+    {
+      "medio": "La Nación",
+      "titulo": "Las Leonas vencieron a Gran Bretaña y ganaron los cuatro partidos",
+      "url": "https://www.lanacion.com.ar/deportes/hockey/las-leonas-vencieron-a-gran-bretana-y-ganaron-los-cuatro-partidos-de-la-primera-ventana-de-la-pro-nid13122026/"
+    }
+  ]
+}
