@@ -47,6 +47,15 @@ Antes de activarlos:
 - **Acción del titular:** en AdSense > Sitios > `latente.cfd`, marcar que ya instalaste el código, elegir `Verificar` y luego `Solicitar revisión`. Si AdSense dice que falla, guardar captura o mensaje exacto. No se puede aprobar el sitio desde GitHub/Railway.
 - **Advertencia:** el código AdSense global puede llegar a mostrar anuncios automáticos si el usuario habilitó *Auto ads* en el panel; dejar apagada esa opción y no activar los tres slots hasta completar privacidad/CMP y la CSP estricta. Los componentes manuales están deshabilitados mediante flags.
 
+## Noticias: dos espacios de Google AdSense (24/12/2026)
+
+Las páginas de `latente. news` (listados y notas) tienen dos lugares, definidos en `frontend/content/anuncios.json`:
+
+- `arriba`: por encima del encabezado (320 × 50 en el celular, 728 × 90 en computadora). Se va al bajar; el encabezado queda fijo.
+- `medio`: entre dos filas de noticias o entre párrafos de la nota (320 × 100 y 728 × 90).
+
+Cada uno lleva el número del bloque creado en AdSense (Anuncios > Por bloque de anuncios > Display, el valor `data-ad-slot`). Vacío no deja nada en la página. Los números son públicos, no son claves. Requisito: que el sitio `latente.ar` figure como «Listo» en AdSense > Sitios. Las páginas sin notas no llevan anuncios.
+
 ## Estrategia de comercialización
 
 Comenzar con AdSense **solo cuando esté aprobado** y antes de contratar intermediarios de AdX que cobren una comisión de ingresos. Considerar Google Ad Manager y un partner MCM/AdX si el inventario llega a un volumen suficiente para negociar y medir mejoras reales. Validar al partner en la [lista de Google Certified Publishing Partners](https://www.google.com/ads/publisher/partners/find-a-partner/).

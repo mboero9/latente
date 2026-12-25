@@ -9,6 +9,10 @@ import { esc, grafica } from "./graficas.mjs";
 // La versión cambia con el contenido, para que nadie vea páginas nuevas con estilos viejos guardados.
 const conVersion = (a) => `/${a}?v=${createHash("md5").update(readFileSync(join(RAIZ, "public", a))).digest("hex").slice(0, 8)}`;
 const ESTILOS = conVersion("noticias.css"), CODIGO = conVersion("noticias.js");
+const ANUNCIOS = JSON.parse(readFileSync(join(RAIZ, "content/anuncios.json"), "utf8"));
+/** Espacio de Google AdSense. Sin un número de bloque válido en content/anuncios.json no deja nada en la página. */
+export const anuncio = (lugar, t, { cliente, espacios } = ANUNCIOS) => /^\d{8,12}$/.test(espacios[lugar] || "") && /^ca-pub-\d{16}$/.test(cliente)
+  ? `<aside class="anuncio anuncio-${lugar}" aria-label="${esc(t.publicidad)}"><span>${esc(t.publicidad)}</span><ins class="adsbygoogle" data-ad-client="${cliente}" data-ad-slot="${espacios[lugar]}"></ins></aside>` : "";
 export const icono = (n) => `<svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[n]}</svg>`;
 const texto = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
 const json = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
@@ -23,7 +27,7 @@ export const fecha = (n, larga = true) => {
 const autor = `<strong class="autor">${AUTOR.replace(/^(\w+)(\.) (\w+)$/, "$1<b>$2</b> <i>$3</i>")}</strong>`;
 const paises = (n) => n.paises.map((p) => IDIOMAS[n.idioma].paises[p]).join(" · ");
 
-function marco({ idioma, ruta, titulo, descripcion, imagen, alt, tipo = "website", alternativas, datos, cuerpo, clase = "", robots = "index,follow,max-image-preview:large", extra = "" }) {
+function marco({ idioma, ruta, titulo, descripcion, imagen, alt, tipo = "website", alternativas, datos, cuerpo, clase = "", robots = "index,follow,max-image-preview:large", extra = "", anuncios }) {
   const c = IDIOMAS[idioma], t = c.t, url = ORIGEN + ruta, img = ORIGEN + (imagen || "/latente-logo-3d.png");
   return `<!doctype html>
 <html lang="${c.html}">
@@ -59,7 +63,7 @@ ${extra}<script type="application/ld+json">${json(datos)}</script>
 </head>
 <body class="${clase}">
 <a class="saltar" href="#contenido">${esc(t.saltar)}</a>
-<header class="cabecera"><div class="cabecera-interior">
+${anuncio("arriba", t, anuncios)}<header class="cabecera"><div class="cabecera-interior">
 <div class="marcas"><a class="marca" href="/" aria-label="Latente"><img src="/images/brand/latente-logo-420.webp" width="150" height="50" alt="Latente"/></a><a class="marca-news" href="${c.base}" aria-label="${MARCA}"><img src="/images/brand/latente-news-barra.webp" width="57" height="50" alt="News"/></a></div>
 <nav class="menu" aria-label="Latente"><a href="/">${esc(t.partidos)}</a><a href="/#/leagues">${esc(t.ligas)}</a><a href="/#/tv">${esc(t.ver)}</a><a href="/#/world-scorers">${esc(t.historico)}</a><a href="${c.base}" class="activa"${ruta === c.base ? ' aria-current="page"' : ""}>${esc(t.noticias)}</a></nav>
 <div class="acciones"><select class="idioma" aria-label="${esc(t.idioma)}">${Object.entries(IDIOMAS).map(([l, x]) => `<option value="${l}" data-ruta="${x.base}"${l === idioma ? " selected" : ""}>${l.toUpperCase()}</option>`).join("")}</select><button type="button" class="tema" aria-label="${esc(t.tema)}"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg></button></div>
@@ -96,46 +100,51 @@ export function filas(n) {
 const MEDIDAS = { 1: "(max-width:600px) 100vw, 560px", 2: "(max-width:600px) 100vw, 560px", 3: "(max-width:600px) 40vw, 370px", 4: "(max-width:600px) 50vw, 270px" };
 
 /** Portada del diario: nota principal con dos al costado y, debajo, filas de distinto ancho. */
-export function diario(notas, { guia = true } = {}) {
+export function diario(notas, { guia = true, medio = "" } = {}) {
   let resto = notas, html = "";
   if (guia && notas.length >= 3) {
     html = `<div class="fila fila-guia">${tarjeta(notas[0], { principal: true })}<div class="lateral">${notas.slice(1, 3).map((n) => tarjeta(n, { medidas: "(max-width:760px) 100vw, 350px" })).join("")}</div></div>`;
     resto = notas.slice(3);
   }
+  // El segundo anuncio va entre dos filas, nunca pegado al final.
+  if (html && resto.length) { html += medio; medio = ""; }
   for (const [i, k] of filas(resto.length).entries()) {
     // Cada cuatro filas, la de tres lleva la nota del medio más ancha, con el título centrado.
     const centro = k === 3 && i % 4 === 3;
     html += `<div class="fila fila-${k}${centro ? " fila-centro" : ""}">${resto.slice(0, k).map((n, x) => tarjeta(n, { medidas: MEDIDAS[k], resumen: k <= 2 || (centro && x === 1) })).join("")}</div>`;
     resto = resto.slice(k);
+    if (resto.length) { html += medio; medio = ""; }
   }
   return html;
 }
 
-export function paginaNota(n, notas) {
+export function paginaNota(n, notas, anuncios) {
   const c = IDIOMAS[n.idioma], t = c.t, ruta = urlNota(n), url = ORIGEN + ruta, dep = nombreDeporte(n.deporte, n.idioma), rDep = c.base + rutaDeporte(n.deporte, n.idioma) + "/";
   const foto = fotoNota(n);
   const otras = notas.filter((x) => x.idioma === n.idioma && x.slug !== n.slug);
   const mas = [...otras.filter((x) => x.deporte === n.deporte).slice(0, 2), ...otras].filter((x, i, a) => a.indexOf(x) === i).slice(0, 3);
   const datos = [{ "@context": "https://schema.org", "@type": "NewsArticle", headline: n.titulo, description: n.bajada, inLanguage: c.html, datePublished: n.publicado, dateModified: n.actualizado || n.publicado, articleSection: dep, mainEntityOfPage: url, url, image: [...(foto ? [{ "@type": "ImageObject", url: foto.src.startsWith("/") ? ORIGEN + foto.src : foto.src, caption: foto.epigrafe, creditText: foto.credito || foto.autor, creator: { "@type": foto.propia ? "Organization" : "Person", name: foto.autor }, ...(foto.urlLicencia && { license: foto.urlLicencia }), ...(foto.pagina && { acquireLicensePage: foto.pagina }) }] : []), ORIGEN + imagenNota(n)], author: { "@type": "Organization", name: AUTOR, url: ORIGEN + c.base }, publisher: { "@type": "Organization", name: "Latente", url: ORIGEN + "/", logo: { "@type": "ImageObject", url: ORIGEN + "/latente-logo-3d.png" } }, isAccessibleForFree: true },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [[MARCA, c.base], [dep, rDep], [n.titulo, ruta]].map(([name, r], i) => ({ "@type": "ListItem", position: i + 1, name, item: ORIGEN + r })) }];
+  // El segundo anuncio va después de un párrafo, con texto antes y después.
+  const corte = n.cuerpo.findIndex((b, i) => i >= 2 && b.tipo === "p" && i < n.cuerpo.length - 1);
   const cuerpo = `<article class="nota">
 <nav class="migas" aria-label="${esc(t.noticias)}"><a href="${c.base}">${MARCA}</a><span aria-hidden="true">›</span><a href="${rDep}">${esc(dep)}</a></nav>
 <header><p class="rubro">${icono(DEPORTES[n.deporte][0])}${esc(n.competicion || dep)}<span>${esc(paises(n))}</span></p><h1>${esc(n.titulo)}</h1><p class="bajada">${esc(n.bajada)}</p><p class="firma">${esc(t.por)} ${autor} · <time datetime="${n.publicado}">${esc(fecha(n))}</time></p></header>
 <figure class="portada">${imagen(n, foto, { medidas: "(max-width:840px) 100vw, 800px", carga: ' fetchpriority="high"' })}<figcaption>${foto ? `<span class="credito">${esc(foto.epigrafe)}${foto.credito ? ` ${esc(t.foto)}: ${enlace(foto.pagina, foto.autor)}${foto.sitio ? ` / ${foto.sitio}` : ""}${foto.licencia ? `, ${enlace(foto.urlLicencia, foto.licencia)}` : ""}.` : ""}</span><span class="sin-foto">${esc(t.portada)}</span>` : esc(t.portada)}</figcaption></figure>
 <div class="cuerpo">
-${n.cuerpo.map((b) => (b.tipo === "p" ? `<p>${texto(b.texto)}</p>` : b.tipo === "h2" ? `<h2>${esc(b.texto)}</h2>` : b.tipo === "video" ? video(b, t) : grafica(b, n.idioma))).join("\n")}
+${n.cuerpo.map((b, i) => (b.tipo === "p" ? `<p>${texto(b.texto)}</p>` : b.tipo === "h2" ? `<h2>${esc(b.texto)}</h2>` : b.tipo === "video" ? video(b, t) : grafica(b, n.idioma)) + (i === corte ? anuncio("medio", t, anuncios) : "")).join("\n")}
 </div>
 ${n.enlaces?.length ? `<aside class="seguir"><strong>${esc(t.seguir)}</strong>${n.enlaces.map((x) => `<a href="${esc(x.url)}">${esc(x.texto)}</a>`).join("")}</aside>` : ""}
 <div class="compartir" data-ruta="${ruta}" data-titulo="${esc(n.titulo)}" data-listo="${esc(t.copiado)}" hidden><button type="button" data-metodo="whatsapp">${esc(t.whatsapp)}</button><button type="button" data-metodo="copy">${esc(t.copiar)}</button><span role="status"></span></div>
 </article>
 ${mas.length ? `<section class="mas"><h2>${esc(t.mas)}</h2><div class="fila fila-3">${mas.map((x) => tarjeta(x, { nivel: 3, medidas: MEDIDAS[3] })).join("")}</div><p><a class="boton" href="${c.base}">${esc(t.volver)}</a></p></section>` : ""}`;
-  return marco({ idioma: n.idioma, ruta, titulo: `${n.titulo} | Latente`, descripcion: n.bajada, imagen: imagenNota(n), alt: n.portada.alt, tipo: "article", datos, cuerpo, clase: "pagina-nota", extra: `<meta property="article:published_time" content="${n.publicado}"/>\n<meta name="author" content="${esc(AUTOR)}"/>\n` });
+  return marco({ idioma: n.idioma, ruta, titulo: `${n.titulo} | Latente`, descripcion: n.bajada, imagen: imagenNota(n), alt: n.portada.alt, tipo: "article", datos, cuerpo, clase: "pagina-nota", anuncios, extra: `<meta property="article:published_time" content="${n.publicado}"/>\n<meta name="author" content="${esc(AUTOR)}"/>\n` });
 }
 
 const logo = (d) => { const { src, forma, emoji } = logoDeporte(d); return `<span class="logo${src ? "" : " sin-logo"}${forma ? " " + forma : ""}" aria-hidden="true">${src ? `<img src="${esc(src)}" width="38" height="28" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>` : ""}<span>${emoji}</span></span>`; };
 
 /** Listado de un idioma, completo o de un deporte, dividido en páginas. Devuelve [ruta, html, última fecha]. */
-export function paginasListado(idioma, notas, deporte) {
+export function paginasListado(idioma, notas, deporte, anuncios) {
   const c = IDIOMAS[idioma], t = c.t, todas = notas.filter((n) => n.idioma === idioma), propias = deporte ? todas.filter((n) => n.deporte === deporte) : todas;
   const usados = Object.keys(DEPORTES).filter((d) => todas.some((n) => n.deporte === d));
   const base = c.base + (deporte ? rutaDeporte(deporte, idioma) + "/" : ""), hojas = Math.max(1, Math.ceil(propias.length / POR_PAGINA)), dir = (i) => (i === 1 ? base : `${base}${c.pagina}/${i}/`);
@@ -147,10 +156,10 @@ export function paginasListado(idioma, notas, deporte) {
     const dia = new Intl.DateTimeFormat(c.formato, { day: "numeric", month: "long", year: "numeric", timeZone: c.zona }).format(new Date(todas[0]?.publicado || Date.now()));
     const cuerpo = `<header class="cabezal">${deporte ? "" : `<h1 class="oculto">${MARCA}</h1>`}<p class="edicion"><time data-formato="${c.formato}">${esc(dia)}</time><span class="clima" data-idioma="${idioma}" hidden></span></p></header>
 ${usados.length ? filtros : ""}${deporte ? `\n<h1 class="titulo-deporte">${esc(nombreDeporte(deporte, idioma))}</h1>` : ""}
-${lote.length ? `<div class="diario">${diario(lote, { guia: i === 1 })}</div>` : `<p class="vacio">${esc(t.vacio)}</p>`}
+${lote.length ? `<div class="diario">${diario(lote, { guia: i === 1, medio: anuncio("medio", t, anuncios) })}</div>` : `<p class="vacio">${esc(t.vacio)}</p>`}
 ${hojas > 1 ? `<nav class="hojas" aria-label="${esc(t.hoja)}">${i > 1 ? `<a class="boton" rel="prev" href="${dir(i - 1)}">${esc(t.siguientes)}</a>` : "<span></span>"}<span>${esc(t.hoja)} ${i} / ${hojas}</span>${i < hojas ? `<a class="boton" rel="next" href="${dir(i + 1)}">${esc(t.anteriores)}</a>` : "<span></span>"}</nav>` : ""}`;
     const datos = { "@context": "https://schema.org", "@type": "CollectionPage", name: nombre, url: ORIGEN + ruta, inLanguage: c.html, description: t.descripcion, isPartOf: { "@type": "WebSite", name: "Latente", url: ORIGEN + "/" }, mainEntity: { "@type": "ItemList", itemListElement: lote.map((n, j) => ({ "@type": "ListItem", position: j + 1, url: ORIGEN + urlNota(n) })) } };
-    const html = marco({ idioma, ruta, titulo: `${nombre}${i > 1 ? ` · ${t.hoja} ${i}` : ""} | ${MARCA}`, descripcion: t.descripcion, imagen: lote[0] && imagenNota(lote[0]), alt: lote[0]?.portada.alt, alternativas: !deporte && i === 1 ? Object.fromEntries(Object.entries(IDIOMAS).map(([l, x]) => [l, x.base])) : null, datos, cuerpo, clase: "pagina-listado", robots: lote.length ? undefined : "noindex,follow" });
+    const html = marco({ idioma, ruta, titulo: `${nombre}${i > 1 ? ` · ${t.hoja} ${i}` : ""} | ${MARCA}`, descripcion: t.descripcion, imagen: lote[0] && imagenNota(lote[0]), alt: lote[0]?.portada.alt, alternativas: !deporte && i === 1 ? Object.fromEntries(Object.entries(IDIOMAS).map(([l, x]) => [l, x.base])) : null, datos, cuerpo, clase: "pagina-listado", anuncios: lote.length ? anuncios : { espacios: {} }, robots: lote.length ? undefined : "noindex,follow" });
     return { ruta, html, fecha: lote[0]?.publicado, indexar: lote.length > 0 };
   });
 }

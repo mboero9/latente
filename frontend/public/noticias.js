@@ -23,6 +23,8 @@
   d.addEventListener("error", function (e) { if (e.target && e.target.tagName === "IMG") { respaldar(e.target); sinLogo(e.target); } }, true);
   d.querySelectorAll(".logo img").forEach(function (img) { if (img.complete && img.currentSrc && !img.naturalWidth) sinLogo(img); });
   d.querySelectorAll("img[data-respaldo]").forEach(function (img) { if (img.complete && img.currentSrc && !img.naturalWidth) respaldar(img); });
+  // Un pedido por cada espacio de Google AdSense; si la red falla o está bloqueada, la página sigue igual.
+  d.querySelectorAll("ins.adsbygoogle").forEach(function () { try { (w.adsbygoogle = w.adsbygoogle || []).push({}); } catch (_) { /* sin anuncio */ } });
   // En el celular, la sección actual queda a la vista dentro del menú desplazable.
   var menu = d.querySelector(".menu"), activa = menu && menu.querySelector(".activa");
   if (activa && menu.scrollWidth > menu.clientWidth) menu.scrollLeft = activa.offsetLeft - menu.offsetLeft - menu.clientWidth + activa.offsetWidth + 16;

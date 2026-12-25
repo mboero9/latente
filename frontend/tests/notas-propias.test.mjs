@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DEPORTES, IDIOMAS, IMAGENES, POR_PAGINA, claveFoto, fotoNota, leerNotas, rutaDeporte, urlNota, validar } from "../scripts/notas/modelo.mjs";
 import { logoDeporte } from "../scripts/notas/logos.mjs";
-import { diario, filas, paginaNota, paginasListado, resumen } from "../scripts/notas/paginas.mjs";
+import { anuncio, diario, filas, paginaNota, paginasListado, resumen } from "../scripts/notas/paginas.mjs";
 import { ICONOS } from "../scripts/notas/iconos.mjs";
 import { esc, grafica } from "../scripts/notas/graficas.mjs";
 
@@ -228,4 +228,20 @@ test("los accesos a los deportes usan los logos del menú de la aplicación", ()
     if (src.startsWith("/sports/")) assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src);
     if (src && notas.some((n) => n.idioma === "es" && n.deporte === d)) assert.ok(html.includes(`<img src="${src}"`), d);
   }
+});
+
+test("el encabezado queda fijo y los dos anuncios de Google aparecen solo con un número de bloque real", () => {
+  const css = readFileSync(new URL("../public/noticias.css", import.meta.url), "utf8");
+  assert.match(css, /\.cabecera\{position:sticky;top:0/);
+  const config = JSON.parse(readFileSync(new URL("../content/anuncios.json", import.meta.url), "utf8")), t = IDIOMAS.es.t;
+  assert.match(readFileSync(new URL("../public/ads.txt", import.meta.url), "utf8"), new RegExp(config.cliente.replace("ca-", "")), "la misma cuenta que ads.txt");
+  for (const [lugar, id] of Object.entries(config.espacios)) assert.match(id, /^(\d{8,12})?$/, lugar);
+  for (const id of ["", "XXXXXXXXXX", "123", '1234567890"']) assert.equal(anuncio("arriba", t, { ...config, espacios: { arriba: id } }), "");
+  const con = { ...config, espacios: { arriba: "1234567890", medio: "9876543210" } }, sin = { ...config, espacios: { arriba: "", medio: "" } };
+  for (const [html, limpio] of [[paginasListado("es", notas, undefined, con)[0].html, paginasListado("es", notas, undefined, sin)[0].html], ...notas.map((n) => [paginaNota(n, notas, con), paginaNota(n, notas, sin)])]) {
+    assert.equal(html.match(/<ins class="adsbygoogle"/g).length, 2);
+    assert.ok(html.indexOf('data-ad-slot="1234567890"') < html.indexOf('<header class="cabecera">'), "el primero va arriba del encabezado");
+    assert.doesNotMatch(limpio, /class="anuncio/);
+  }
+  assert.doesNotMatch(paginasListado("pt", [], undefined, con)[0].html, /class="anuncio/, "una página vacía no lleva anuncios");
 });
