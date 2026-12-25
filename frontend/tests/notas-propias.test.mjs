@@ -107,14 +107,15 @@ test("la aplicación usa el idioma del sitio y conserva la zona anterior solo co
   assert.ok(existsSync(IMAGENES));
 });
 
-test("ninguna foto publicada lleva crédito a la vista; todas tienen epígrafe e ilustración de respaldo", () => {
+test("las fotos van sin crédito a la vista, salvo las que Martín aceptó con el autor; todas tienen epígrafe e ilustración de respaldo", () => {
   const conFoto = notas.filter((n) => n.foto);
   assert.ok(conFoto.length > 0);
   for (const n of conFoto) {
     const f = fotoNota(n), html = paginaNota(n, notas), figura = html.match(/<figure class="portada">[\s\S]*?<\/figure>/)[0];
-    // La revisión no acepta CC BY ni CC BY-SA, que obligan a nombrar al autor. Solo lo lleva la que cede otra persona.
+    // CC BY y CC BY-SA obligan a nombrar al autor, la licencia y la página: van solo con conCredito.
     if (f.credito === "") assert.ok(figura.includes(`${esc(n.foto.epigrafe)}</span>`) && !/(?:Foto|Photo):|permiso|href=/.test(figura), n.slug);
-    else assert.ok(n.foto.licencia === "permiso" && !f.propia, n.slug);
+    else if (n.foto.licencia === "permiso") assert.ok(!f.propia, n.slug);
+    else assert.ok(n.foto.conCredito === true && [esc(n.foto.autor), f.licencia, `href="${f.pagina}"`, `href="${f.urlLicencia}"`].every((x) => figura.includes(x)), n.slug);
     assert.ok(figura.includes(`data-respaldo="/images/notas/${n.idioma}/${n.slug}.jpg"`));
   }
   for (const l of Object.keys(IDIOMAS)) {
@@ -129,6 +130,8 @@ test("se rechaza una foto sin autor, sin licencia libre o que no viene de Common
   assert.equal(probar({}), "");
   assert.match(probar({ autor: "" }), /autor/);
   for (const licencia of ["", "CC BY 4.0", "CC BY-SA 2.0", "CC BY-NC 4.0", "CC BY-ND 4.0", "© Getty Images", "permiso"]) assert.match(probar({ licencia }), /licencia/);
+  assert.equal(probar({ licencia: "CC BY-SA 4.0", conCredito: true }), "");
+  assert.match(probar({ licencia: "CC BY-NC 4.0", conCredito: true }), /licencia/);
   assert.match(probar({ commons: "https://otromedio.com/foto.jpg" }), /commons/);
   assert.match(probar({ commons: undefined }), /commons/);
   assert.match(probar({ alto: 8000 }), /angosta/);

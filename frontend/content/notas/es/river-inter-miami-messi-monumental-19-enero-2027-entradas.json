@@ -11,13 +11,14 @@
   "autor": "latente. news",
   "publicado": "2026-12-24T21:30:00-03:00",
   "foto": {
-    "unsplash": "photo-1554579306-94e345617dbc",
-    "enlace": "https://unsplash.com/photos/empty-sports-stadium-during-daytime-hvEeDMBQgsI",
-    "ancho": 1500,
-    "alto": 1000,
-    "autor": "LucasVphotos",
-    "alt": "El estadio Monumental de River visto desde una tribuna, vacío y de día",
-    "epigrafe": "El estadio Monumental, en una foto publicada en abril de 2019."
+    "commons": "Leo Messi Argentina v Egypt 7 July 2026-1.jpg",
+    "ancho": 3333,
+    "alto": 5000,
+    "autor": "Bryan Berlin / WikiPortraits",
+    "licencia": "CC BY-SA 4.0",
+    "conCredito": true,
+    "alt": "Lionel Messi con la camiseta de la Selección argentina y la cinta de capitán, de frente",
+    "epigrafe": "Messi en Argentina-Egipto, por el Mundial 2026, el 7 de julio de 2026."
   },
   "portada": {
     "escena": "futbol",

@@ -131,7 +131,7 @@ Una nota puede llevar hasta dos videos, insertados con el reproductor de YouTube
 
 ### Foto
 
-Con `foto`, la nota y sus tarjetas muestran la foto real. Las notas van sin créditos a la vista (pedido de Martín, 24/12/2026), así que solo sirven fotos cuya licencia no obliga a mostrarlo: Unsplash, Pexels, CC0, dominio público y las propias. CC BY y CC BY-SA son libres, pero lo exigen, y `notas:revisar` las rechaza. La única excepción es una foto cedida por otra persona, que lleva su nombre. `autor` se completa siempre: queda en el archivo y en los datos para buscadores. La portada ilustrada se sigue dibujando siempre: es la imagen al compartir el enlace y aparece sola si la foto no carga o si la nota no tiene foto.
+Con `foto`, la nota y sus tarjetas muestran la foto real. Las notas van sin créditos a la vista (pedido de Martín, 24/12/2026), así que solo sirven fotos cuya licencia no obliga a mostrarlo: Unsplash, Pexels, CC0, dominio público y las propias. CC BY y CC BY-SA son libres, pero lo exigen, y `notas:revisar` las rechaza. Hay dos excepciones: una foto cedida por otra persona, que lleva su nombre, y una CC que Martín haya aceptado para esa nota en particular, con `"conCredito": true`. En las notas automáticas no se usa `conCredito`. `autor` se completa siempre: queda en el archivo y en los datos para buscadores. La portada ilustrada se sigue dibujando siempre: es la imagen al compartir el enlace y aparece sola si la foto no carga o si la nota no tiene foto.
 
 ```jsonc
 {

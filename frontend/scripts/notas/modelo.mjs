@@ -78,7 +78,8 @@ export const imagenNota = (n) => `/images/notas/${n.idioma}/${n.slug}.jpg`;
 // que aporta Martín se guardan en public/images/notas/fotos. Sin autor y licencia, la nota no se publica.
 // Ninguna se repite entre notas: lo controla leerNotas().
 const CC = /^CC (BY|BY-SA) (\d\.\d)(?: ([a-z]{2,3}))?$/;
-/** Licencias que no obligan a mostrar un crédito. CC BY y CC BY-SA son libres, pero lo exigen, y las notas van sin créditos. */
+/** Licencias que no obligan a mostrar un crédito. CC BY y CC BY-SA son libres, pero lo exigen, y las notas van sin créditos
+ * salvo que Martín acepte mostrarlo en una (`conCredito: true`). */
 export const licenciaSinCredito = (l) => l === "CC0" || l === "Public domain";
 export const urlLicencia = (l) => {
   if (l === "CC0") return "https://creativecommons.org/publicdomain/zero/1.0/";
@@ -170,7 +171,7 @@ export function validar(n, { archivo = "", imagenes = true, ahora = Date.now() }
     pedir(q.ancho >= 1000 && q.alto > 0 && q.ancho / q.alto >= 0.66 && q.ancho / q.alto <= 3.2, "foto: de 1000 píxeles de ancho o más, ni muy angosta ni muy alargada, con ancho y alto del original");
     if (q.commons) {
       pedir(/\.jpe?g$/i.test(q.commons) && q.commons.length <= 200 && !/^File:|[/?#]/.test(q.commons), "foto: commons es el nombre del archivo .jpg, sin «File:»");
-      pedir(licenciaSinCredito(q.licencia), "foto: licencia CC0 o Public domain, como figura en Commons; CC BY y CC BY-SA no, porque obligan a mostrar el crédito");
+      pedir(licenciaSinCredito(q.licencia) || (q.conCredito === true && CC.test(q.licencia || "")), "foto: licencia CC0 o Public domain, como figura en Commons; CC BY y CC BY-SA obligan a mostrar el crédito y van solo si Martín lo aceptó para esa nota, con conCredito: true");
     } else if (bancoDe(q)) {
       pedir(!q.licencia, "foto: las de Pexels y Unsplash no llevan licencia, la pone el sitio");
       if (q.pexels) pedir(BANCOS.pexels.pagina.test(q.pexels), "foto: pexels es la dirección completa de la página de la foto, terminada en número y barra");
