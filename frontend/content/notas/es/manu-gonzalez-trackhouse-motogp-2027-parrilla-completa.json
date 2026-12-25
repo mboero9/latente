@@ -11,13 +11,14 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T13:17:00-03:00",
   "foto": {
-    "unsplash": "photo-1713205136828-c3a69cfb6d7c",
-    "enlace": "https://unsplash.com/photos/a-person-riding-a-motorcycle-on-a-race-track-gVnHkVBTFZo",
-    "ancho": 1500,
-    "alto": 1000,
-    "autor": "nader saremi",
-    "alt": "Un piloto acostado sobre su moto en una curva del circuito",
-    "epigrafe": "Foto de archivo: una moto de carrera en la pista, publicada en abril de 2024."
+    "commons": "MotoGP 2025 Malaysian Grand Prix - Trackhouse Racing - Ai Ogura.jpg",
+    "ancho": 3533,
+    "alto": 2355,
+    "autor": "Liauzh",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Una Aprilia del equipo Trackhouse inclinada en plena curva, con el piloto de casco",
+    "epigrafe": "Una moto del equipo Trackhouse en el Gran Premio de Malasia, el 24 de octubre de 2025.",
+    "conCredito": true
   },
   "portada": {
     "escena": "estudio",

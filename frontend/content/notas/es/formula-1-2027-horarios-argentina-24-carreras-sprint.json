@@ -11,13 +11,14 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T15:57:00-03:00",
   "foto": {
-    "unsplash": "photo-1789123472411-8dfd5c149bf0",
-    "enlace": "https://unsplash.com/photos/formula-1-race-car-on-track-R6KqSRMscSI",
-    "ancho": 1500,
-    "alto": 1000,
-    "autor": "Nenad Kaevik",
-    "alt": "Un auto de Fórmula 1 a toda velocidad en una curva",
-    "epigrafe": "La curva Parabólica de Monza, en una foto publicada en septiembre de 2026."
+    "commons": "Gasly Italian Grand Prix 2026.jpg",
+    "ancho": 5568,
+    "alto": 3712,
+    "autor": "Gzzz",
+    "licencia": "CC BY-SA 4.0",
+    "alt": "Un Alpine rosa y azul rodeado de mecánicos en la parrilla de largada de Monza",
+    "epigrafe": "Un Alpine en la parrilla del Gran Premio de Italia, el 6 de septiembre de 2026.",
+    "conCredito": true
   },
   "portada": {
     "escena": "pista",
