@@ -54,7 +54,7 @@ Las páginas de `latente. news` (listados y notas) tienen dos lugares, definidos
 - `arriba`: por encima del encabezado (320 × 50 en el celular, 728 × 90 en computadora). Se va al bajar; el encabezado queda fijo.
 - `medio`: entre dos filas de noticias o entre párrafos de la nota (320 × 100 y 728 × 90).
 
-Cada uno lleva el número del bloque creado en AdSense (Anuncios > Por bloque de anuncios > Display, el valor `data-ad-slot`). Vacío no deja nada en la página. Los números son públicos, no son claves. Requisito: que el sitio `latente.ar` figure como «Listo» en AdSense > Sitios. Las páginas sin notas no llevan anuncios.
+Cada uno lleva el número del bloque creado en AdSense (Anuncios > Por bloque de anuncios > Display, el valor `data-ad-slot`). Vacío no deja nada en la página. Desde el 24/12/2026 están cargados los bloques «Noticias arriba» y «Noticias medio» que creó Martín. Si Google no manda un anuncio en ocho segundos, el lugar se cierra solo. Los números son públicos, no son claves. Requisito: que el sitio `latente.ar` figure como «Listo» en AdSense > Sitios. Las páginas sin notas no llevan anuncios.
 
 ## Estrategia de comercialización
 

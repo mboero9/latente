@@ -43,7 +43,7 @@ html{scroll-padding-top:130px}
 .anuncio-medio ins{height:100px}
 .diario .anuncio-medio{margin-inline:calc(var(--aire)*-1)}
 .cuerpo .anuncio-medio{margin:26px 0;border-bottom:1px solid var(--line)}
-.anuncio:has(ins[data-ad-status="unfilled"]){display:none}
+.anuncio.sin-anuncio,.anuncio:has(ins[data-ad-status="unfilled"]){display:none}
 @media(min-width:800px){.anuncio ins,.anuncio-medio ins{width:728px;height:90px}}
 
 main{max-width:1180px;margin:0 auto;padding:34px 20px 56px}

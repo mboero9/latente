@@ -25,6 +25,8 @@
   d.querySelectorAll("img[data-respaldo]").forEach(function (img) { if (img.complete && img.currentSrc && !img.naturalWidth) respaldar(img); });
   // Un pedido por cada espacio de Google AdSense; si la red falla o está bloqueada, la página sigue igual.
   d.querySelectorAll("ins.adsbygoogle").forEach(function () { try { (w.adsbygoogle = w.adsbygoogle || []).push({}); } catch (_) { /* sin anuncio */ } });
+  // Si a los ocho segundos Google no mandó un anuncio (sitio en revisión, bloqueador), el lugar vacío se cierra.
+  w.setTimeout(function () { d.querySelectorAll(".anuncio").forEach(function (c) { c.classList.toggle("sin-anuncio", c.querySelector("ins").getAttribute("data-ad-status") !== "filled"); }); }, 8000);
   // En el celular, la sección actual queda a la vista dentro del menú desplazable.
   var menu = d.querySelector(".menu"), activa = menu && menu.querySelector(".activa");
   if (activa && menu.scrollWidth > menu.clientWidth) menu.scrollLeft = activa.offsetLeft - menu.offsetLeft - menu.clientWidth + activa.offsetWidth + 16;
