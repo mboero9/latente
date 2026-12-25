@@ -28,15 +28,6 @@
     ],
     "alt": "Ilustración 3D: una pelota de básquet grande sobre una cancha, con tribunas azules y amarillas"
   },
-  "foto": {
-    "unsplash": "photo-1721750475973-4ced61c27d93",
-    "enlace": "https://unsplash.com/photos/a-person-jumping-in-the-air-with-a-basketball-d0LAEe0nXeg",
-    "ancho": 1500,
-    "alto": 1000,
-    "autor": "Omar Abozeid",
-    "alt": "Un jugador de básquet de blanco en el aire, con la pelota en la mano, en un gimnasio con poca luz",
-    "epigrafe": "Foto de archivo: un jugador en el aire en un gimnasio de El Cairo."
-  },
   "cuerpo": [
     {
       "tipo": "p",

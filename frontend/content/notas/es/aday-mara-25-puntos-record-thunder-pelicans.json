@@ -47,15 +47,6 @@
     ],
     "alt": "Ilustración 3D: tres columnas con los puntos de Mara, McCain y Gilgeous-Alexander sobre una cancha de básquet"
   },
-  "foto": {
-    "unsplash": "photo-1580692516913-0b376a4c1ff6",
-    "enlace": "https://unsplash.com/photos/people-playing-basketball-inside-court-UX38FrWEnfg",
-    "ancho": 1500,
-    "alto": 1000,
-    "autor": "Logan Weaver",
-    "alt": "Un jugador de básquet salta hacia el aro con la pelota en una mano durante el calentamiento",
-    "epigrafe": "Foto de archivo: un jugador universitario ataca el aro en el calentamiento, en Estados Unidos."
-  },
   "cuerpo": [
     {
       "tipo": "p",

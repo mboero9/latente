@@ -181,6 +181,7 @@ export function validar(n, { archivo = "", imagenes = true, ahora = Date.now() }
     pedir(q.autor?.length >= 2 && !/[<>]/.test(q.autor), "foto: falta el autor");
     pedir(q.alt?.length >= 20 && q.epigrafe?.length >= 20 && q.epigrafe.length <= 200, "foto: alt y epigrafe, de 20 caracteres o más");
     pedir(q.ancho >= 1000 && q.alto > 0 && q.ancho / q.alto >= 0.66 && q.ancho / q.alto <= 3.2, "foto: de 1000 píxeles de ancho o más, ni muy angosta ni muy alargada, con ancho y alto del original");
+    pedir(!/^(foto de archivo|file photo|foto de arquivo)/i.test(q.epigrafe || ""), "foto: nada de imágenes genéricas de archivo; si no hay una real del protagonista, el equipo o el torneo, la nota va sin foto");
     if (q.commons) {
       pedir(/\.jpe?g$/i.test(q.commons) && q.commons.length <= 200 && !/^File:|[/?#]/.test(q.commons), "foto: commons es el nombre del archivo .jpg, sin «File:»");
       pedir(licenciaSinCredito(q.licencia) || (q.conCredito === true && CC.test(q.licencia || "")), "foto: licencia CC0 o Public domain, como figura en Commons; CC BY y CC BY-SA obligan a mostrar el crédito y van solo si Martín lo aceptó para esa nota, con conCredito: true");

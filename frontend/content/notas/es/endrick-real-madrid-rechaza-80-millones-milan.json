@@ -38,15 +38,6 @@
     ],
     "alt": "Ilustración 3D: camiseta blanca con detalles violetas y sin número en una cancha de fútbol"
   },
-  "foto": {
-    "unsplash": "photo-1638244428363-43647ce5d298",
-    "enlace": "https://unsplash.com/photos/a-man-in-a-uniform-kicking-a-soccer-ball-TddJdYp7YF0",
-    "ancho": 1500,
-    "alto": 1000,
-    "autor": "arieftriardi",
-    "alt": "Un jugador vestido de blanco con detalles dorados, de espaldas y sin que se le vea la cara, patea la pelota",
-    "epigrafe": "Foto de archivo: un jugador de blanco a punto de patear, en Yogyakarta, Indonesia."
-  },
   "cuerpo": [
     {
       "tipo": "p",

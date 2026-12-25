@@ -28,15 +28,6 @@
     ],
     "alt": "Ilustración 3D: una pala de pádel amarilla con agujeros en una cancha de cristal"
   },
-  "foto": {
-    "unsplash": "photo-1770230901556-4e1c0bacfb09",
-    "enlace": "https://unsplash.com/photos/two-men-playing-padel-tennis-on-a-blue-court-Stb4Tx7YqXI",
-    "ancho": 1500,
-    "alto": 1000,
-    "autor": "Ashford Marx",
-    "alt": "Dos hombres juegan al pádel en una cancha azul",
-    "epigrafe": "Foto de archivo: dos jugadores en una cancha de pádel, publicada en febrero de 2026."
-  },
   "cuerpo": [
     {
       "tipo": "p",

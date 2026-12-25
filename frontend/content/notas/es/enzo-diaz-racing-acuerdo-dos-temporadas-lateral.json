@@ -38,15 +38,6 @@
     ],
     "alt": "Ilustración 3D: camiseta a rayas celestes y blancas con el número 3 en una cancha de fútbol"
   },
-  "foto": {
-    "unsplash": "photo-1782605178586-6f201fcd4cd7",
-    "enlace": "https://unsplash.com/photos/sports-team-huddles-on-field-in-blue-jerseys-A4729p7mpBM",
-    "ancho": 1500,
-    "alto": 1125,
-    "autor": "Matheus Protzen",
-    "alt": "Un equipo de camiseta celeste abrazado en ronda antes de un partido, con los jugadores de espaldas",
-    "epigrafe": "Foto de archivo: un equipo amateur de celeste, en ronda antes de jugar."
-  },
   "cuerpo": [
     {
       "tipo": "p",

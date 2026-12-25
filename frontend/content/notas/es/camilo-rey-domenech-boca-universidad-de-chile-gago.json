@@ -49,15 +49,6 @@
     ],
     "alt": "Ilustración 3D: dos camisetas azules con el número 8, una con franja amarilla y otra con detalles rojos, en una cancha de fútbol"
   },
-  "foto": {
-    "unsplash": "photo-1613125479775-0c09b9a46ae1",
-    "enlace": "https://unsplash.com/photos/man-in-blue-and-white-jersey-shirt-playing-soccer-during-daytime-V9vEuDmbyVI",
-    "ancho": 1500,
-    "alto": 1330,
-    "autor": "Omar Ramadan",
-    "alt": "Un jugador de azul con el número 15, de espaldas, prepara el remate",
-    "epigrafe": "Foto de archivo: un jugador de azul por rematar, en un partido amateur."
-  },
   "cuerpo": [
     {
       "tipo": "p",
