@@ -163,7 +163,7 @@ main{max-width:1180px;margin:0 auto;padding:34px 20px 56px}
 .g-pie{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
 .g-muestra{flex:none;color:var(--barra)}
 .g-barras{display:grid;gap:13px;margin:0;padding:0;list-style:none}
-.g-barras li{display:grid;grid-template-columns:minmax(92px,24%) minmax(0,1fr) minmax(52px,auto);align-items:center;gap:14px}
+.g-barras li{display:grid;grid-template-columns:minmax(92px,24%) minmax(0,1fr) minmax(60px,auto);align-items:center;gap:14px}
 .g-nombre{font-weight:600;line-height:1.25}
 .g-pista{display:block;border-radius:0 4px 4px 0;background:var(--soft)}
 .g-relleno{fill:#0879b8}

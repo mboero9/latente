@@ -1,0 +1,245 @@
+{
+  "idioma": "es",
+  "slug": "river-club-mas-convocante-mundo-2026-cuarto-ano-monumental",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "River",
+  "titulo": "River es el club más convocante del mundo por cuarto año seguido: 85.018 personas por partido",
+  "bajada": "El promedio de 2026 es igual a la capacidad del Monumental. Borussia Dortmund e Inter completan el podio y Flamengo es el otro sudamericano entre los diez primeros.",
+  "autor": "latente. news",
+  "publicado": "2026-12-26T15:07:00-03:00",
+  "foto": {
+    "unsplash": "photo-1759156207348-0010a9fc013c",
+    "enlace": "https://unsplash.com/photos/crowd-of-fans-in-a-stadium-with-banners-3ofzJnCnTZY",
+    "ancho": 1000,
+    "alto": 1500,
+    "autor": "Ruben Mavarez",
+    "alt": "Las tribunas del Monumental colmadas de hinchas de River, con banderas rojas y blancas",
+    "epigrafe": "El Monumental, colmado en el partido entre River y Deportivo Riestra, en septiembre de 2025."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "River · Público 2026",
+    "color": "#b3122a",
+    "icono": "futbol",
+    "titular": [
+      "85.018 hinchas",
+      "por partido"
+    ],
+    "dato": "El más convocante del mundo, por cuarto año",
+    "columnas": [
+      {
+        "valor": 85,
+        "rotulo": "85 mil",
+        "nombre": "River",
+        "color": "#d4152b"
+      },
+      {
+        "valor": 81,
+        "rotulo": "81 mil",
+        "nombre": "Dortmund",
+        "color": "#f4d21f"
+      },
+      {
+        "valor": 75,
+        "rotulo": "75 mil",
+        "nombre": "Inter",
+        "color": "#1450a3"
+      }
+    ],
+    "hinchada": [
+      "#d4152b",
+      "#ffffff"
+    ],
+    "alt": "Ilustración 3D: tres columnas en un estadio con el promedio de público de River, Borussia Dortmund e Inter"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Ningún club del mundo lleva más gente a su cancha que River. Cerró 2026 con un promedio de **85.018 personas por partido** como local y encabeza por cuarto año seguido el ranking de asistencia de Transfermarkt, el sitio alemán de estadísticas de fútbol."
+    },
+    {
+      "tipo": "p",
+      "texto": "La cifra es idéntica a la capacidad oficial del Monumental. Dicho de otro modo: para el ranking, no quedó un lugar vacío en todo el año."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Los diez clubes que más gente llevan",
+      "bajada": "Promedio de espectadores por partido de local, 2026",
+      "datos": "Transfermarkt, al 26 de diciembre",
+      "filas": [
+        {
+          "nombre": "River",
+          "valor": 85018,
+          "rotulo": "85.018",
+          "destacado": true,
+          "color": "#d4152b"
+        },
+        {
+          "nombre": "B. Dortmund",
+          "valor": 81000,
+          "rotulo": "81 mil"
+        },
+        {
+          "nombre": "Inter",
+          "valor": 75407,
+          "rotulo": "75.407"
+        },
+        {
+          "nombre": "Bayern",
+          "valor": 75000,
+          "rotulo": "75.000"
+        },
+        {
+          "nombre": "Milan",
+          "valor": 74842,
+          "rotulo": "74.842"
+        },
+        {
+          "nombre": "Man. United",
+          "valor": 72873,
+          "rotulo": "72.873"
+        },
+        {
+          "nombre": "Real Madrid",
+          "valor": 72434,
+          "rotulo": "72.434"
+        },
+        {
+          "nombre": "Atl. Madrid",
+          "valor": 66126,
+          "rotulo": "66.126"
+        },
+        {
+          "nombre": "Roma",
+          "valor": 65700,
+          "rotulo": "66 mil"
+        },
+        {
+          "nombre": "Flamengo",
+          "valor": 63891,
+          "rotulo": "63.891"
+        }
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cuánta ventaja sacó"
+    },
+    {
+      "tipo": "p",
+      "texto": "Borussia Dortmund, el segundo, pasó los 81.000 de promedio. River le llevó más de 3.600 personas por partido. Inter quedó tercero, con Bayern Múnich y Milan pegados."
+    },
+    {
+      "tipo": "p",
+      "texto": "Real Madrid aparece séptimo, a más de 12.000 espectadores de River. De los diez primeros, ocho son europeos: los otros dos son River y Flamengo, que cierra la lista."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Una racha que empezó en 2022"
+    },
+    {
+      "tipo": "p",
+      "texto": "La serie de entradas agotadas arrancó el 16 de febrero de 2022. A fines de febrero de este año llegó a **cien partidos seguidos**, en el 3 a 1 a Banfield con el que se despidió Marcelo Gallardo."
+    },
+    {
+      "tipo": "p",
+      "texto": "El liderazgo mundial es de 2023, el año en que River estrenó las tribunas nuevas del Monumental. Desde entonces no lo soltó."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "Del primer lleno a los 101.000",
+      "datos": "River y Transfermarkt",
+      "hitos": [
+        {
+          "fecha": "Febrero de 2022",
+          "titulo": "Empieza la serie de entradas agotadas"
+        },
+        {
+          "fecha": "2023",
+          "titulo": "Primer año como el club más convocante",
+          "texto": "Con las tribunas nuevas ya habilitadas"
+        },
+        {
+          "fecha": "Febrero de 2026",
+          "titulo": "Cien partidos seguidos a estadio lleno",
+          "texto": "3 a 1 a Banfield"
+        },
+        {
+          "fecha": "Diciembre de 2026",
+          "titulo": "Cuarto año al frente del ranking",
+          "texto": "85.018 de promedio",
+          "destacado": true
+        },
+        {
+          "fecha": "Mediados de 2029",
+          "titulo": "Monumental para 101.000",
+          "texto": "Fecha prevista para el final de la obra"
+        }
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "El límite es el estadio"
+    },
+    {
+      "tipo": "p",
+      "texto": "Con esa ocupación, el promedio solo puede crecer si crece la cancha, y la obra ya empezó. Desde mayo River trabaja en un nivel nuevo de tribunas y en un techo que va a cubrir todas las ubicaciones. El plazo es de 36 meses: a mediados de 2029, el Monumental tendría lugar para **101.000 personas**."
+    },
+    {
+      "tipo": "p",
+      "texto": "Antes de eso hay partidos para volver a llenarlo. El 19 de enero River recibe a Inter Miami, con Lionel Messi, en un amistoso. El fin de semana del 24 debuta como local en el Apertura, contra Gimnasia La Plata."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "River en Latente",
+      "url": "/#/team/435"
+    },
+    {
+      "texto": "Liga Profesional",
+      "url": "/#/league/128"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Noticias Argentinas",
+      "titulo": "Por cuarto año consecutivo, River fue el equipo más convocante del mundo",
+      "url": "https://noticiasargentinas.com/deportes/por-cuarto-ano-consecutivo--river-fue-el-equipo-mas-convocante-del-mundo_a6b2fd9140ff5a9b20c2060fd"
+    },
+    {
+      "medio": "Diario Popular",
+      "titulo": "River fue el equipo más convocante del mundo por cuarto año consecutivo",
+      "url": "https://www.diariopopular.com.ar/futbol/river-fue-el-equipo-mas-convocante-del-mundo-cuarto-ano-consecutivo-n935774"
+    },
+    {
+      "medio": "365Scores",
+      "titulo": "River es el club más convocante del mundo en 2026",
+      "url": "https://www.365scores.com/es/news/river-club-convocante-del-mundo-2026/"
+    },
+    {
+      "medio": "beIN Sports",
+      "titulo": "River Plate hace historia: 100 sold out y adiós a Gallardo",
+      "url": "https://www.beinsports.com/es-us/football/liga-profesional-argentina/articles/river-plate-hace-historia-100-sold-out-y-adi%C3%B3s-a-gallardo-2026-02-28"
+    },
+    {
+      "medio": "Oro Noticias",
+      "titulo": "River Plate marcó un hito histórico: 100 ‘sold out’ consecutivos",
+      "url": "https://oronoticias.tv/deportes-bucaramanga/river-plate-marco-un-hito-historico-100-sold-out-consecutivos/"
+    },
+    {
+      "medio": "Minuto Uno",
+      "titulo": "La buena noticia que recibió River desde el Gobierno para poder ampliar el Monumental",
+      "url": "https://www.minutouno.com/deportes/la-buena-noticia-que-recibio-river-el-gobierno-poder-ampliar-el-monumental-n6358666"
+    },
+    {
+      "medio": "Soy del Millo",
+      "titulo": "River avanza con la obra del Monumental y reveló una cifra millonaria: “USD 145 millones”",
+      "url": "https://soydelmillo.com/institucional/2026/10/01/river-obras-monumental/"
+    }
+  ]
+}
