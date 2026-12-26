@@ -131,6 +131,8 @@ Una nota puede llevar hasta dos videos, insertados con el reproductor de YouTube
 
 ### Foto
 
+**Actualización editorial (26/12/2026): no incorporar nuevas fotografías de Wikimedia Commons en Noticias.** Usar primero imágenes aportadas y autorizadas por Martín o fotografías de medios con autorización comprobada y sin obligación de crédito visible. Para las imágenes propias aportadas por Martín, `foto.archivo` se aloja en Latente, `autor` es `latente. news`, `licencia` es `permiso` y se registra la autorización en `permiso` sin publicarla. La nota lleva únicamente la firma editorial habitual; no inventar nombres de fotógrafos ni suprimir atribuciones exigidas por licencias ajenas. Las imágenes de Wikimedia ya publicadas se conservan hasta disponer de un reemplazo pertinente y autorizado; las referencias históricas son solo para mantenimiento, no para nuevas portadas.
+
 **Política prioritaria de fotografías periodísticas (25/12/2026).** Martín confirma que Latente cuenta con autorización para utilizar fotografías de medios. Se priorizan imágenes reales del hecho o protagonista de cada noticia, de Reuters, AP, ESPN, BBC Sport, Olé, Motorsport y demás fuentes autorizadas, siempre dentro del alcance de la autorización correspondiente. Registrar el medio, fotógrafo, enlace original, fecha y referencia del permiso; respetar los créditos y condiciones exigidos. Usar el formato existente `archivo` con `licencia: permiso` y el campo `permiso` documentado abajo. Esta política aplica a noticias existentes y futuras, en todos los idiomas, y prevalece sobre las preferencias de fotos genéricas de archivo descritas más abajo. No presentar una foto antigua como actual ni usar una imagen sin correspondencia comprobada. Si no hay foto autorizada y pertinente, mantener la portada propia. No modificar la estética del sitio. La confirmación del titular no sustituye el registro de las condiciones específicas de cada fuente.
 
 Con `foto`, la nota y sus tarjetas muestran la foto real. Las notas van sin créditos a la vista (pedido de Martín, 24/12/2026), así que solo sirven fotos cuya licencia no obliga a mostrarlo: Unsplash, Pexels, CC0, dominio público y las propias. CC BY y CC BY-SA son libres, pero lo exigen, y `notas:revisar` las rechaza. Hay dos excepciones: una foto cedida por otra persona, que lleva su nombre, y una CC que Martín haya aceptado para esa nota en particular, con `"conCredito": true`. En las notas automáticas no se usa `conCredito`. `autor` se completa siempre: queda en el archivo y en los datos para buscadores. La portada ilustrada se sigue dibujando siempre: es la imagen al compartir el enlace y aparece sola si la foto no carga o si la nota no tiene foto.
@@ -158,16 +160,16 @@ Las de Pexels y Unsplash cambian la primera parte y no llevan `licencia`, porque
 
 Reglas:
 
-1. Solo fotos de Wikimedia Commons con esas licencias, de Pexels o Unsplash con su licencia gratuita, propias o con permiso escrito. En Unsplash no sirven las que dicen «Unsplash+», que son pagas. Las de Flickr y Openverse sirven solo si la página dice CC0 o dominio público: se suben como `archivo`, con `enlace` a la página. No usar Google Imágenes como fuente de derechos, Instagram ni capturas de TV sin permiso. Se admiten fotografías de agencias y medios autorizados según la política siguiente. No sirven CC BY, CC BY-SA ni las licencias NC o ND.
+1. Solo fotos propias o con permiso escrito, de Pexels o Unsplash con su licencia gratuita, o de fuentes autorizadas sin obligación de crédito. No incorporar nuevas fotos de Wikimedia Commons. En Unsplash no sirven las que dicen «Unsplash+», que son pagas. Las de Flickr y Openverse sirven solo si la página dice CC0 o dominio público: se suben como `archivo`, con `enlace` a la página. No usar Google Imágenes como fuente de derechos, Instagram ni capturas de TV sin permiso. Se admiten fotografías de agencias y medios autorizados según la política siguiente. No sirven CC BY, CC BY-SA ni las licencias NC o ND.
 2. **Nada de fotos genéricas** (pedido de Martín, 25/12/2026, reemplaza al de «jugadores en acción» del mismo día). No van partidos amateurs, equipos parecidos ni imágenes «de archivo» que no sean del protagonista, el equipo o el torneo de la nota: quedan poco profesionales. `npm run notas:revisar` rechaza un epígrafe que empiece con «Foto de archivo», «File photo» o «Foto de arquivo».
 3. Si no hay una foto real y autorizada del protagonista, el equipo o el torneo, la nota va **sin `foto`** y muestra la ilustración propia, con los colores y el tema de la noticia.
 4. Si es del equipo o de la competencia de la que habla la nota, mejor. El epígrafe dice de cuándo es, para que nadie la tome por una foto del hecho.
 5. No se edita ni se le agrega texto. Hay que abrirla y mirarla antes de usarla, y evitar las que tienen un escudo o una publicidad como tema principal.
 6. **No se repite ninguna foto.** Cada una va en una sola nota, aunque sea de otro día, de otro idioma o del mismo lugar. `npm run notas:revisar` rechaza la repetida y dice en qué nota ya está.
-7. Primero se busca en Unsplash y en Pexels; si ahí no hay una buena, en Wikimedia. Unsplash suele tener canchas y carreras con el lugar escrito en la página. Si tampoco hay una buena, la nota va sin `foto` y muestra la ilustración.
+7. Primero se usan las fotografías aportadas y autorizadas o medios con permiso comprobado; luego Unsplash y Pexels, si la foto identifica el protagonista, club o torneo. Si no hay una adecuada, la nota va sin `foto` y muestra la ilustración. No se busca ni incorpora una foto nueva de Wikimedia.
 8. En Pexels y Unsplash el título lo pone el sitio y a veces se equivoca: vale lo que escribió el fotógrafo en la descripción y el lugar. Si la página no dice de qué equipo o qué cancha es, no se usa. No se usan fotos en las que se reconozca a chicos.
 
-#### Fotos que ya tiene Latente
+#### Fotos que ya tiene Latente (referencia histórica; no incorporar nuevas de Wikimedia)
 
 En `frontend/public/images/media-sources.json`, los elementos con `"kind": "players"` son los retratos que el sitio usa en sus rankings, con autor (`credit`), licencia (`license`) y página del original (`imagePage`). Si la nota trata sobre uno de esos jugadores y la foto coincide con la historia (la misma camiseta, una fecha cercana), va esa:
 
@@ -180,7 +182,7 @@ Se pueden recuperar las fotos de ESPN, BBC, Olé, Motorsport y otros medios de l
 
 Cómo buscarla en Unsplash y Pexels: con el buscador web limitado a `unsplash.com` y `pexels.com`, en inglés, con el nombre del equipo, la cancha o el torneo. La página de la foto trae autor, lugar y fecha.
 
-Cómo buscarla en Wikimedia, desde el navegador (la terminal de las sesiones no llega):
+Referencia histórica de Wikimedia para verificar fotos ya publicadas (no utilizar para incorporar portadas nuevas):
 
 - Buscar: `https://commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&srlimit=30&srprop=&srsort=create_timestamp_desc&format=json&srsearch=intitle:"Old Trafford" filemime:jpeg filew:>1600`
 - Datos: `https://commons.wikimedia.org/w/api.php?action=query&titles=File:NOMBRE.jpg&prop=imageinfo&iiprop=extmetadata|size&iiextmetadatafilter=LicenseShortName|Artist|Attribution|DateTimeOriginal|ImageDescription|Restrictions&format=json`. Si `Attribution` tiene texto, ese es el autor.
