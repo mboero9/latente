@@ -130,5 +130,14 @@
       "titulo": "Quiénes son las figuras que ya confirmaron su presencia en el Argentina Open",
       "url": "https://www.infobae.com/deportes/2026/10/14/quienes-son-las-figuras-que-ya-confirmaron-su-presencia-en-el-argentina-open/"
     }
-  ]
+  ],
+  "foto": {
+    "commons": "Estadio 2 - Argentina Open.jpg",
+    "ancho": 1200,
+    "alto": 1600,
+    "autor": "OMAR.ERRE",
+    "licencia": "CC0",
+    "alt": "Cancha número dos de polvo de ladrillo del Argentina Open",
+    "epigrafe": "El estadio 2 del Argentina Open, el 16 de febrero de 2025."
+  }
 }
