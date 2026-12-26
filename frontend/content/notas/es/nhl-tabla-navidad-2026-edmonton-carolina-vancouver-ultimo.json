@@ -202,5 +202,14 @@
       "url": "https://www.foxsports.com/nhl/standings"
     }
   ],
-  "actualizado": "2026-12-25T18:42:37-03:00"
+  "actualizado": "2026-12-25T18:42:37-03:00",
+  "foto": {
+    "commons": "Dallas Stars vs. Edmonton Oilers March 14, 2017 Rogers Place.jpg",
+    "ancho": 3264,
+    "alto": 2448,
+    "autor": "Rowanswiki",
+    "licencia": "CC0",
+    "alt": "Los Edmonton Oilers ante Dallas Stars en Rogers Place",
+    "epigrafe": "Edmonton Oilers frente a Dallas Stars, el 14 de marzo de 2017."
+  }
 }
