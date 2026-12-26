@@ -72,7 +72,10 @@ ${anuncio("arriba", t, anuncios)}<header class="cabecera"><div class="cabecera-i
 ${cuerpo}
 </main>
 <footer class="pie"><nav><a href="/">${esc(t.inicio)}</a><a href="${c.base}">${esc(t.noticias)}</a>${[t.sobre, t.metodologia, t.privacidad].map((x, i) => `<a href="${c.legales[i]}">${esc(x)}</a>`).join("")}</nav><p>© ${new Date().getUTCFullYear()} Latente. ${esc(t.pie)}</p><p class="credito-clima">${esc(t.clima)}: <a href="https://api.met.no/" rel="noopener noreferrer">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer">CC BY 4.0</a></p>
-<div class="causas" role="group" aria-label="${esc(t.causas)}"><a href="https://vinculosinvisibles.ar/" target="_blank" rel="noopener noreferrer"><img src="/images/brand/vinculos-invisibles.svg" width="102" height="36" alt="Vínculos Invisibles" loading="lazy" decoding="async"/></a><a href="https://heardnothurt.org/" target="_blank" rel="noopener noreferrer"><img src="/images/brand/heardnothurt.png" width="100" height="21" alt="Heard Not Hurt" loading="lazy" decoding="async"/></a></div></footer>
+<div class="causas" role="group" aria-label="${esc(t.causas)}">
+<a href="https://vinculosinvisibles.ar/" target="_blank" rel="noopener noreferrer"><span class="causa-logo"><img src="/images/brand/vinculos-invisibles.svg" width="102" height="36" alt="Vínculos Invisibles" loading="lazy" decoding="async"/></span><span class="causa-texto">${esc(t.causaVinculos)}</span></a>
+<a href="https://heardnothurt.org/" target="_blank" rel="noopener noreferrer"><span class="causa-logo causa-hnh"><img src="/images/brand/heardnothurt.png" width="100" height="21" alt="Heard Not Hurt" loading="lazy" decoding="async"/></span><span class="causa-texto">${esc(t.causaHnh)}</span></a>
+</div></footer>
 </body></html>
 `;
 }

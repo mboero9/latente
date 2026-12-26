@@ -231,8 +231,8 @@ test("la cabecera lleva solo la fecha y el clima, sin países", () => {
   }
   assert.match(paginasListado("es", notas)[0].html, /MET Norway/);
   assert.match(paginasListado("es", notas)[0].html, /Latente\. Todos los derechos reservados\./);
-  assert.match(paginasListado("es", notas)[0].html, /href="https:\/\/vinculosinvisibles\.ar\/"[^>]*><img src="\/images\/brand\/vinculos-invisibles\.svg"/);
-  assert.match(paginasListado("es", notas)[0].html, /href="https:\/\/heardnothurt\.org\/"[^>]*><img src="\/images\/brand\/heardnothurt\.png"/);
+  assert.match(paginasListado("es", notas)[0].html, /href="https:\/\/vinculosinvisibles\.ar\/"[^>]*><span class="causa-logo"><img src="\/images\/brand\/vinculos-invisibles\.svg"[^>]*><\/span><span class="causa-texto">La infancia no espera\./);
+  assert.match(paginasListado("es", notas)[0].html, /href="https:\/\/heardnothurt\.org\/"[^>]*><span class="causa-logo causa-hnh"><img src="\/images\/brand\/heardnothurt\.png"[^>]*><\/span><span class="causa-texto">Contra el bullying y la discriminación\./);
 });
 
 test("los accesos a los deportes usan los logos del menú de la aplicación", () => {
