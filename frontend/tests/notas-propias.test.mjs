@@ -184,7 +184,7 @@ test("ninguna foto se repite entre notas, tampoco entre idiomas", () => {
   assert.equal(new Set(claves).size, claves.length);
   const carpeta = mkdtempSync(join(tmpdir(), "notas-")), foto = { pexels: "https://www.pexels.com/photo/estadio-vacio-18918176/", ancho: 3000, alto: 2000, autor: "Ana Pérez", alt: "Un estadio de fútbol vacío", epigrafe: "El estadio, en mayo de 2024." };
   mkdirSync(join(carpeta, "es"));
-  const guardar = (slug, publicado, pexels) => writeFileSync(join(carpeta, "es", slug + ".json"), JSON.stringify({ ...base, slug, titulo: `${base.titulo.slice(0, 60)} ${slug.at(-1)}`, publicado, foto: { ...foto, pexels } }));
+  const guardar = (slug, publicado, pexels) => writeFileSync(join(carpeta, "es", slug + ".json"), JSON.stringify({ ...base, slug, titulo: `${base.titulo.replace(/[“”«»]/g, "").slice(0, 60)} ${slug.at(-1)}`, publicado, foto: { ...foto, pexels } }));
   guardar("nota-de-prueba-a", "2026-12-24T10:00:00-03:00", foto.pexels);
   guardar("nota-de-prueba-b", "2026-12-23T10:00:00-03:00", "https://www.pexels.com/photo/18918176/");
   const { errores } = leerNotas({ carpeta, imagenes: false });
