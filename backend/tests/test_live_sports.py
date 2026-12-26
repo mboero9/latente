@@ -58,7 +58,8 @@ def test_concurrent_visitors_share_cache_and_a_failed_source_is_isolated():
 
     async def visit():
         with patch.object(live, "_CACHE", {}), patch.object(live, "_LOCK", asyncio.Lock()), \
-                patch.object(httpx.AsyncClient, "get", get):
+                patch.object(httpx.AsyncClient, "get", get), \
+                patch("app.live_team_logos.enrich_live_logos"):
             a, b = await asyncio.gather(live.live_sports(), live.live_sports())
             assert a == b and len(calls) == len(live.SPORTS)
             assert not a["boxing"]["available"] and not a["rugby"]["available"]
