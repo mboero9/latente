@@ -127,5 +127,14 @@
       "titulo": "Los tres desafíos que marcarán el camino de Guillermo Barros Schelotto en Racing",
       "url": "https://442.perfil.com/noticias/futbol/racing-presento-a-guillermo-barros-schelotto-los-tres-desafios-que-marcaran-el-camino-del-mellizo.phtml"
     }
-  ]
+  ],
+  "foto": {
+    "commons": "Estadio Presidente Peron.jpg",
+    "ancho": 3264,
+    "alto": 2448,
+    "autor": "Sentencia Gráfica Estudio",
+    "licencia": "CC0",
+    "alt": "Estadio Presidente Perón, con las tribunas de Racing Club",
+    "epigrafe": "El Cilindro de Avellaneda, estadio de Racing Club, en noviembre de 2013."
+  }
 }
