@@ -11,13 +11,14 @@
   "autor": "latente. news",
   "publicado": "2026-12-23T17:35:00-03:00",
   "foto": {
-    "unsplash": "photo-1698866170797-9e9f1db57bbd",
-    "enlace": "https://unsplash.com/photos/a-stadium-with-a-sign-that-says-dry-pink-stadium-UFPsPCfvC78",
-    "ancho": 1500,
-    "alto": 1000,
-    "autor": "William martinez",
-    "alt": "La pantalla del estadio de Inter Miami en Fort Lauderdale",
-    "epigrafe": "El estadio de Fort Lauderdale donde jugaba Inter Miami, en una foto publicada en noviembre de 2023."
+    "archivo": "lionel-messi-seleccion-cancha.jpg",
+    "ancho": 1459,
+    "alto": 1536,
+    "autor": "Autor no informado; imagen aportada por Martín Boero",
+    "licencia": "permiso",
+    "permiso": "Martín Boero suministró esta imagen y pidió reemplazar las portadas de estas notas el 25/12/2026; autor y origen no informados.",
+    "alt": "Lionel Messi con la camiseta número 10 de Argentina, junto a la pelota",
+    "epigrafe": "Lionel Messi con la Selección argentina, en una imagen de referencia sin fecha informada."
   },
   "portada": {
     "escena": "futbol",
