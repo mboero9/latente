@@ -125,5 +125,14 @@
       "titulo": "Australia vs New Zealand 3rd Test: Boxing Day MCG Guide",
       "url": "https://sportstralia.com.au/cricket/aus-vs-nz-3rd-test/"
     }
-  ]
+  ],
+  "foto": {
+    "commons": "MCG under lights.jpg",
+    "ancho": 4000,
+    "alto": 3000,
+    "autor": "Pattav2",
+    "licencia": "Public domain",
+    "alt": "Un encuentro internacional de cricket bajo las luces del Melbourne Cricket Ground",
+    "epigrafe": "Un partido internacional de cricket en el Melbourne Cricket Ground, en marzo de 2010."
+  }
 }
