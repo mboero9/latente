@@ -1,0 +1,79 @@
+{
+  "idioma": "es",
+  "slug": "lebron-bronny-rivales-sixers-lakers-navidad-126-104",
+  "deporte": "nba",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "NBA",
+  "titulo": "LeBron y Bronny hicieron historia como rivales: los 76ers vencieron a los Lakers",
+  "bajada": "Philadelphia ganó 126-104 en Los Ángeles. LeBron aportó 24 puntos, 12 rebotes y seis asistencias en una jornada histórica para la NBA.",
+  "autor": "latente. news",
+  "publicado": "2026-12-26T01:39:25-03:00",
+  "portada": {
+    "escena": "basquet",
+    "kicker": "NBA · Navidad",
+    "color": "#2453a6",
+    "icono": "basquet",
+    "titular": [
+      "LeBron y Bronny",
+      "historia en la NBA"
+    ],
+    "dato": "Philadelphia 126 – 104 Lakers",
+    "alt": "Placa de resultado: Philadelphia 126, Lakers 104"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El regreso de LeBron James a Los Ángeles con una camiseta distinta dejó un momento inédito para la NBA. Philadelphia se impuso a los Lakers por 126 a 104 en el partido del 25 de diciembre y James compartió la cancha como rival de su hijo Bronny."
+    },
+    {
+      "tipo": "p",
+      "texto": "El veterano alero terminó la noche con 24 tantos, 12 rebotes y seis asistencias. Tyrese Maxey fue el máximo anotador de Philadelphia con 29 unidades. Los dos lideraron un triunfo que tuvo un margen final de 22 puntos."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "marcador",
+      "titulo": "Resultado final en Los Ángeles",
+      "equipos": [
+        {
+          "nombre": "Philadelphia",
+          "color": "#2453a6",
+          "puntos": 126,
+          "gano": true
+        },
+        {
+          "nombre": "Lakers",
+          "color": "#552583",
+          "puntos": 104
+        }
+      ],
+      "datos": "NBA y Reuters, al 25 de diciembre"
+    },
+    {
+      "tipo": "p",
+      "texto": "Del lado local, Austin Reaves anotó 25 tantos en una noche en la que el equipo no contó con Luka Doncic. El encuentro tuvo un significado particular por el regreso de James al estadio donde actuó durante ocho temporadas con los Lakers."
+    },
+    {
+      "tipo": "p",
+      "texto": "Más allá de la diferencia en el marcador, la imagen de padre e hijo jugando en equipos contrarios quedó como uno de los hechos destacados de la Navidad. Ya habían compartido vestuario en Los Ángeles, pero esta vez defendieron lados opuestos. Philadelphia se llevó el resultado y la NBA sumó un episodio que trasciende la tabla de posiciones."
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Reuters",
+      "titulo": "LeBron James powers Sixers past Luka-less Lakers",
+      "url": "https://www.reuters.com/sports/basketball/lebron-james-powers-sixers-past-luka-less-lakers-la-return--flm-2026-12-26/"
+    },
+    {
+      "medio": "NBA",
+      "titulo": "Philadelphia 76ers vs Los Angeles Lakers",
+      "url": "https://www.nba.com/game/0022600012-sixers-vs-lakers-los-angeles-ca-12-25-2026?watch="
+    },
+    {
+      "medio": "NBA oficial en YouTube",
+      "titulo": "76ers at Lakers: highlights",
+      "url": "https://www.youtube.com/watch?v=QKiTnGirLyQ"
+    }
+  ]
+}

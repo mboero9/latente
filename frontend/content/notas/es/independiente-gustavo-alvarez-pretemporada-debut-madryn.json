@@ -1,0 +1,81 @@
+{
+  "idioma": "es",
+  "slug": "independiente-gustavo-alvarez-pretemporada-debut-madryn",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Liga Profesional",
+  "titulo": "Independiente arranca la pretemporada con Gustavo Álvarez: qué equipo pretende armar",
+  "bajada": "El entrenador firmó hasta diciembre de 2027 y anunció el retorno al trabajo para este sábado. El debut oficial será ante Deportivo Madryn.",
+  "autor": "latente. news",
+  "publicado": "2026-12-26T01:39:25-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Independiente",
+    "color": "#be192e",
+    "icono": "futbol",
+    "titular": [
+      "Nueva etapa",
+      "para el Rojo"
+    ],
+    "dato": "Gustavo Álvarez • contrato hasta 2027",
+    "alt": "Placa informativa sobre el comienzo del ciclo de Gustavo Álvarez en Independiente"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Este sábado es el día señalado para el comienzo del trabajo de Independiente bajo la conducción de Gustavo Álvarez. El técnico fue presentado el jueves 24 en Avellaneda y acordó un vínculo hasta diciembre de 2027."
+    },
+    {
+      "tipo": "p",
+      "texto": "En su primera conferencia como entrenador del Rojo, Álvarez explicó que quiere un equipo que tome la iniciativa con la pelota y que adapte el dibujo táctico a las características de los futbolistas disponibles. También planteó que la evaluación del plantel será el punto de partida."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "El comienzo del ciclo",
+      "hitos": [
+        {
+          "fecha": "24 de diciembre",
+          "titulo": "Presentación y firma"
+        },
+        {
+          "fecha": "26 de diciembre",
+          "titulo": "Inicio previsto de entrenamientos",
+          "destacado": true
+        },
+        {
+          "fecha": "Diciembre de 2027",
+          "titulo": "Final del contrato"
+        }
+      ],
+      "datos": "TyC Sports y El Gráfico"
+    },
+    {
+      "tipo": "p",
+      "texto": "La propuesta para la conformación del grupo contempla competencia entre dos alternativas por puesto y participación de las inferiores. Eso no significa que las transferencias que busca Independiente estén cerradas: el entrenador evitó anticipar nombres y operaciones durante la presentación."
+    },
+    {
+      "tipo": "p",
+      "texto": "El primer obstáculo en el calendario será Deportivo Madryn, ascendido a la Liga Profesional, en condición de visitante. Antes de ese compromiso, el nuevo cuerpo técnico contará con la puesta a punto de verano para definir prioridades y comenzar a ensayar su funcionamiento. Para los hinchas, el inicio de los entrenamientos será el primer indicio de cómo se plasmará lo anunciado."
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "TyC Sports",
+      "titulo": "Gustavo Álvarez fijó objetivos",
+      "url": "https://www.tycsports.com/independiente/gustavo-alvarez-hablo-por-primera-vez-como-dt-de-independiente-fijo-objetivos-id776319.html"
+    },
+    {
+      "medio": "El Gráfico",
+      "titulo": "Gustavo Álvarez fue presentado en Independiente",
+      "url": "https://www.elgrafico.com.ar/articulo/primera-division/104660/papa-noel-todo-rojo-gustavo-alvarez-fue-presentado-en-independiente"
+    },
+    {
+      "medio": "Noticias Argentinas",
+      "titulo": "La idea de plantel de Gustavo Álvarez",
+      "url": "https://noticiasargentinas.com/deportes/-dos-jugadores-por-puesto---la-idea-de-plantel-de-gustavo-alvarez-en-independiente_a6b2d51cf646f63353c83a93c"
+    }
+  ]
+}
