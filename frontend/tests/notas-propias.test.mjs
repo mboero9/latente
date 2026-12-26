@@ -262,3 +262,16 @@ test("el encabezado queda fijo y los dos anuncios de Google aparecen solo con un
   }
   assert.doesNotMatch(paginasListado("pt", [], undefined, con)[0].html, /class="anuncio/, "una página vacía no lleva anuncios");
 });
+
+test("el MP4 local exige permiso, origen y nombre seguro; se reproduce sin autoplay", () => {
+  const v = { tipo: "video", archivo: "gol-en-contra.mp4", titulo: "La jugada del gol en contra", canal: "Canal de origen", origen: "https://www.youtube.com/shorts/Vbx9xWUbHZo", permiso: "Autorización expresa documentada." };
+  const cuerpo = base.cuerpo.filter(b => b.tipo !== "video");
+  const probar = cambios => con({ cuerpo: [...cuerpo, { ...v, ...cambios }] }).join();
+  assert.equal(probar({}), "");
+  for (const mal of [{ permiso: "" }, { origen: "http://example.com" }, { archivo: "../video.mp4" }, { youtube: "Vbx9xWUbHZo" }]) assert.match(probar(mal), /video:/);
+  const html = paginaNota({ ...base, cuerpo: [...cuerpo, v] }, notas);
+  assert.match(html, /<video controls playsinline preload="metadata"/);
+  assert.ok(html.includes('src="/videos/notas/gol-en-contra.mp4"'));
+  assert.ok(html.includes("Canal de origen"));
+  assert.doesNotMatch(html.match(/<figure class="video video-local">[\s\S]*?<\/figure>/)[0], /autoplay/);
+});

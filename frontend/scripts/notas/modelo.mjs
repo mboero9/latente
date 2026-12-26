@@ -139,8 +139,10 @@ export const GRAFICAS = {
   proporcion: (g) => g.partes?.length >= 2 && g.partes.every((p) => p.nombre && p.valor > 0 && p.rotulo),
 };
 
-/** Video insertado desde YouTube: siempre del canal que tiene los derechos, sin descargarlo ni taparlo. */
-export const videoOk = (v) => /^[\w-]{11}$/.test(v.youtube || "") && v.titulo?.length >= 10 && v.titulo.length <= 160 && v.canal?.length >= 2;
+/** YouTube del titular de derechos o MP4 local aportado con autorización documentada. */
+export const videoOk = (v) => v.titulo?.length >= 10 && v.titulo.length <= 160 && v.canal?.length >= 2 && (v.archivo
+  ? !v.youtube && /^[a-z0-9]+(?:-[a-z0-9]+)+\.mp4$/.test(v.archivo) && v.permiso?.length >= 10 && /^https:\/\//.test(v.origen || "")
+  : /^[\w-]{11}$/.test(v.youtube || ""));
 
 const palabras = (s) => (String(s).match(/[\p{L}\p{N}]+/gu) || []).length;
 const dominio = (u) => { const p = new URL(u).hostname.replace(/^www\./, "").split("."); return p.slice(/^(com|co|org|net)$/.test(p.at(-2)) && p.length > 2 ? -3 : -2).join("."); };
@@ -163,7 +165,8 @@ export function validar(n, { archivo = "", imagenes = true, ahora = Date.now() }
   pedir(parrafos.length >= 3 && total >= 130 && total <= 800, `cuerpo: tres párrafos o más y entre 130 y 800 palabras (tiene ${total})`);
   pedir((n.cuerpo || []).every((b) => ["p", "h2", "grafica", "video"].includes(b.tipo)), "cuerpo: solo bloques p, h2, grafica y video");
   const videos = (n.cuerpo || []).filter((b) => b.tipo === "video");
-  pedir(videos.length <= 2 && videos.every(videoOk), "video: hasta dos por nota, con youtube (los 11 caracteres del enlace), titulo y canal");
+  pedir(videos.length <= 2 && videos.every(videoOk), "video: hasta dos por nota; identificador de YouTube o archivo MP4 autorizado, título y canal");
+  if (imagenes) for (const v of videos.filter((b) => b.archivo && videoOk(b))) pedir(existsSync(join(RAIZ, "public/videos/notas", v.archivo)), `video: falta public/videos/notas/${v.archivo}`);
   pedir(graficas.length >= 1, "cuerpo: falta al menos una gráfica propia");
   for (const g of graficas) pedir(GRAFICAS[g.clase]?.(g) && g.titulo && g.datos, `gráfica incompleta o desconocida: ${g.clase} (${g.titulo || "sin título"})`);
   const textos = JSON.stringify([n.titulo, n.bajada, n.cuerpo]);

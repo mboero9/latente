@@ -122,7 +122,9 @@ La foto real de la nota no va en Instagram: ahí no hay forma de enlazar la lice
 
 ### Video
 
-Una nota puede llevar hasta dos videos, insertados con el reproductor de YouTube. No se descargan, no se resuben (tampoco a Instagram) y no se tapan.
+Una nota puede llevar hasta dos videos, normalmente insertados con el reproductor de YouTube. No se descargan, no se resuben (tampoco a Instagram) y no se tapan.
+
+**Excepción explícita, 26/12/2026:** un video entregado por el responsable de Latente cuya edición y republicación haya autorizado expresamente puede adjuntarse como MP4 local, sin ampliar el permiso a otros materiales. Se registra `archivo`, `titulo`, `canal`, `origen` y `permiso` en el bloque `video`; el archivo queda en `frontend/public/videos/notas/` y se conserva el crédito de origen. Se aplica a la nota de Notts County–Cambridge United del 26/12/2026. El reproductor no inicia automáticamente.
 
 1. Solo del canal que hizo el video o tiene los derechos: la liga, el torneo, el equipo o una señal que transmite esa competencia. Nunca de canales de fanáticos ni recopilaciones, aunque tengan más visitas.
 2. `youtube` son los 11 caracteres del enlace. Para confirmar el título y el canal: `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=CODIGO&format=json`. Si responde 401, el canal no permite insertarlo y no va.

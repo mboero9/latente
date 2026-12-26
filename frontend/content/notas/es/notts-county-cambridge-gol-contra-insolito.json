@@ -1,0 +1,99 @@
+{
+  "idioma": "es",
+  "slug": "notts-county-cambridge-gol-contra-insolito",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "EFL League One",
+  "titulo": "Quiso darle un pelotazo a su rival para reclamar distancia y terminó en un insólito gol en contra",
+  "bajada": "Jake Eastwood reclamó que un adversario no respetaba la distancia. El árbitro dejó seguir y Liam Bennett convirtió en su propio arco en la derrota de Cambridge United ante Notts County.",
+  "autor": "latente. news",
+  "publicado": "2026-12-26T20:14:00-03:00",
+  "foto": {
+    "archivo": "notts-county-cambridge-gol-contra-insolito.jpg",
+    "ancho": 1280,
+    "alto": 720,
+    "autor": "Football Mad Charlie",
+    "licencia": "permiso",
+    "permiso": "Material aportado por el responsable de Latente y autorización para editar y republicar, incluida la captura de portada, confirmada el 26/12/2026.",
+    "enlace": "https://www.youtube.com/shorts/Vbx9xWUbHZo",
+    "alt": "Jugadores de Cambridge United y Notts County junto al arco durante el insólito gol en contra",
+    "epigrafe": "El momento del gol en contra de Liam Bennett, en el encuentro disputado en Meadow Lane el 26 de diciembre de 2026."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "League One",
+    "color": "#236443",
+    "icono": "pelota",
+    "titular": [
+      "Quiso pedir distancia",
+      "y terminó en gol",
+      "en contra"
+    ],
+    "alt": "Fotograma del gol en contra de Cambridge United ante Notts County."
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Una jugada insólita marcó el Boxing Day del fútbol inglés. El Notts County derrotó 2-0 al Cambridge United este sábado 26 de diciembre en Meadow Lane, pero lo más comentado del partido fue la apertura del marcador: un gol en contra de Liam Bennett a los 37 minutos."
+    },
+    {
+      "tipo": "p",
+      "texto": "Todo comenzó cuando el arquero visitante, Jake Eastwood, intentó sacar el balón y lo lanzó contra Luka Smyth, delantero del Notts County. Aparentemente quería reclamar que el rival estaba demasiado cerca. El árbitro no sancionó la acción y el juego continuó mientras Eastwood protestaba."
+    },
+    {
+      "tipo": "video",
+      "archivo": "notts-county-cambridge-gol-contra-insolito.mp4",
+      "titulo": "La jugada del insólito gol en contra de Cambridge United ante Notts County, el 26 de diciembre.",
+      "canal": "Football Mad Charlie",
+      "origen": "https://www.youtube.com/shorts/Vbx9xWUbHZo",
+      "permiso": "Edición y republicación autorizadas por el responsable de Latente el 26/12/2026."
+    },
+    {
+      "tipo": "h2",
+      "texto": "De la protesta al gol en contra"
+    },
+    {
+      "tipo": "p",
+      "texto": "Smyth aprovechó la situación, recuperó la pelota y llegó al área. Eastwood consiguió desviar su remate, pero el balón quedó en juego y cayó cerca de la línea del arco. Bennett intentó despejarlo, calculó mal y terminó empujándolo hacia su propia red. Lo que parecía una acción intrascendente se convirtió en el 1-0 para el local."
+    },
+    {
+      "tipo": "p",
+      "texto": "En el segundo tiempo, Conor Grant amplió la ventaja a los 55 minutos y selló el triunfo. La acción del primer gol se convirtió en una de las imágenes más llamativas de la jornada."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "marcador",
+      "titulo": "Resultado final",
+      "bajada": "League One · Boxing Day",
+      "equipos": [
+        {
+          "nombre": "Notts County",
+          "color": "#222222",
+          "puntos": 2,
+          "gano": true
+        },
+        {
+          "nombre": "Cambridge United",
+          "color": "#f2b134",
+          "puntos": 0
+        }
+      ],
+      "datos": "Resultado y autores de los goles, al 26 de diciembre"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Sky Sports",
+      "titulo": "Notts County 2-0 Cambridge",
+      "url": "https://www.skysports.com/football/notts-county-vs-cambridge-united/report/5107254624132336232"
+    },
+    {
+      "medio": "GOAL",
+      "titulo": "'Most bizarre goal ever' in England goes global",
+      "url": "https://www.goal.com/en/news/most-bizarre-goal-ever-in-england-goes-global/bltcff2a16a7574656c"
+    }
+  ]
+}
