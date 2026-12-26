@@ -86,8 +86,8 @@ const imagen = (n, foto, { medidas, carga }) => foto
   : `<img src="${imagenNota(n)}" width="1280" height="720" alt="${esc(n.portada.alt)}"${carga}/>`;
 const enlace = (url, t) => (url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>` : esc(t));
 
-/** Reproductor oficial de YouTube, sin reproducción automática. El enlace sirve si el canal lo limita por país. */
-const video = (v, t) => `<figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}?rel=0&amp;playsinline=1" title="${esc(v.titulo)}" width="800" height="450" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>${esc(v.titulo)} ${enlace(`https://www.youtube.com/watch?v=${v.youtube}`, t.verVideo)}</figcaption></figure>`;
+/** Reproductor local autorizado o YouTube oficial, sin reproducción automática. */
+const video = (v, t, n) => v.archivo ? `<figure class="video video-local"><video controls playsinline preload="metadata" width="480" height="560" poster="${esc(imagenNota(n))}" aria-label="${esc(v.titulo)}"><source src="/videos/notas/${esc(v.archivo)}" type="video/mp4"/></video><figcaption>${esc(v.titulo)} · ${enlace(v.origen, v.canal)}</figcaption></figure>` : `<figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}?rel=0&amp;playsinline=1" title="${esc(v.titulo)}" width="800" height="450" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>${esc(v.titulo)} ${enlace(`https://www.youtube.com/watch?v=${v.youtube}`, t.verVideo)}</figcaption></figure>`;
 
 // Pieza de portada de diario: título, firma y foto. La foto queda al pie para que se alineen las de una misma fila.
 function tarjeta(n, { principal = false, resumen: conResumen = principal, nivel = 2, medidas = "(max-width:600px) 50vw, 290px" } = {}) {
@@ -136,7 +136,7 @@ export function paginaNota(n, notas, anuncios) {
 <header><p class="rubro">${icono(DEPORTES[n.deporte][0])}${esc(n.competicion || dep)}<span>${esc(paises(n))}</span></p><h1>${esc(n.titulo)}</h1><p class="bajada">${esc(n.bajada)}</p><p class="firma">${esc(t.por)} ${autor} · <time datetime="${n.publicado}">${esc(fecha(n))}</time></p></header>
 <figure class="portada">${imagen(n, foto, { medidas: "(max-width:840px) 100vw, 800px", carga: ' fetchpriority="high"' })}<figcaption>${foto ? `<span class="credito">${esc(foto.epigrafe)}${foto.credito ? ` ${esc(t.foto)}: ${enlace(foto.pagina, foto.autor)}${foto.sitio ? ` / ${foto.sitio}` : ""}${foto.licencia ? `, ${enlace(foto.urlLicencia, foto.licencia)}` : ""}.` : ""}</span><span class="sin-foto">${esc(t.portada)}</span>` : esc(t.portada)}</figcaption></figure>
 <div class="cuerpo">
-${n.cuerpo.map((b, i) => (b.tipo === "p" ? `<p>${texto(b.texto)}</p>` : b.tipo === "h2" ? `<h2>${esc(b.texto)}</h2>` : b.tipo === "video" ? video(b, t) : grafica(b, n.idioma)) + (i === corte ? anuncio("medio", t, anuncios) : "")).join("\n")}
+${n.cuerpo.map((b, i) => (b.tipo === "p" ? `<p>${texto(b.texto)}</p>` : b.tipo === "h2" ? `<h2>${esc(b.texto)}</h2>` : b.tipo === "video" ? video(b, t, n) : grafica(b, n.idioma)) + (i === corte ? anuncio("medio", t, anuncios) : "")).join("\n")}
 </div>
 ${n.enlaces?.length ? `<aside class="seguir"><strong>${esc(t.seguir)}</strong>${n.enlaces.map((x) => `<a href="${esc(x.url)}">${esc(x.texto)}</a>`).join("")}</aside>` : ""}
 <div class="compartir" data-ruta="${ruta}" data-titulo="${esc(n.titulo)}" data-listo="${esc(t.copiado)}" hidden><button type="button" data-metodo="whatsapp">${esc(t.whatsapp)}</button><button type="button" data-metodo="copy">${esc(t.copiar)}</button><span role="status"></span></div>
