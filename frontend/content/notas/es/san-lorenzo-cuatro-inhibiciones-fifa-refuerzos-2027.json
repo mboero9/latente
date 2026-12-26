@@ -1,0 +1,71 @@
+{
+  "idioma": "es",
+  "slug": "san-lorenzo-cuatro-inhibiciones-fifa-refuerzos-2027",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Liga Profesional",
+  "titulo": "San Lorenzo suma cuatro inhibiciones y no puede inscribir refuerzos para 2027",
+  "bajada": "Dos nuevas sanciones se agregaron a las que ya tenía el Ciclón. El mercado de pases de Insúa queda condicionado mientras se resuelven los reclamos.",
+  "autor": "latente. news",
+  "publicado": "2026-12-26T01:39:25-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "San Lorenzo",
+    "color": "#b6223b",
+    "icono": "futbol",
+    "titular": [
+      "Cuatro inhibiciones",
+      "para el Ciclón"
+    ],
+    "dato": "2 nuevas sanciones • mercado de pases",
+    "alt": "Placa informativa sobre las cuatro inhibiciones de San Lorenzo"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El mercado de pases de San Lorenzo tiene una dificultad que va más allá de la elección de futbolistas. El club de Boedo recibió dos nuevas inhibiciones de la FIFA y ahora acumula cuatro restricciones para registrar refuerzos de cara a la temporada 2027."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los dos casos más recientes están relacionados con un reclamo de Diego Rodríguez y con un trámite de la transferencia de Nicolás Tripichio. Las otras sanciones se vinculan con Cristian Zapata y Jhohan Romaña. La dirigencia anunció su intención de apelar una de las medidas."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "La situación del mercado",
+      "items": [
+        {
+          "valor": "4",
+          "texto": "inhibiciones vigentes"
+        },
+        {
+          "valor": "2",
+          "texto": "nuevas sanciones"
+        }
+      ],
+      "datos": "El Argentino y Diario Río Negro, al 25 de diciembre"
+    },
+    {
+      "tipo": "p",
+      "texto": "Para Rubén Darío Insúa, el desafío inmediato será preparar al grupo con los recursos disponibles mientras la conducción busca resolver los expedientes. Una negociación por un futbolista y su inscripción formal son pasos distintos: sin levantar las restricciones, un acuerdo no alcanza para habilitarlo."
+    },
+    {
+      "tipo": "p",
+      "texto": "En paralelo, la propuesta del oficialismo de Marcelo Culotta de integrar a la oposición a la conducción del club no consiguió respaldo. No hay todavía una fecha confirmada para el levantamiento de las sanciones. La prioridad deportiva pasa por ordenar el plantel y evitar prometer incorporaciones que aún no se pueden registrar."
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "El Argentino",
+      "titulo": "San Lorenzo pasa la Navidad con cuatro inhibiciones de la FIFA",
+      "url": "https://elargentino.com.ar/deportes/25/12/2026/san-lorenzo-pasa-la-navidad-con-cuatro-inhibiciones-de-la-fifa/"
+    },
+    {
+      "medio": "Diario Río Negro",
+      "titulo": "San Lorenzo, cuatro inhibiciones y rechazo opositor",
+      "url": "https://www.rionegro.com.ar/deportes/san-lorenzo-sin-paz-en-navidad-cuatro-inhibiciones-y-rechazo-opositor-4848850/"
+    }
+  ]
+}

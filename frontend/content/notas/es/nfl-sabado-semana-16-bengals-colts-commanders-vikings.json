@@ -1,0 +1,85 @@
+{
+  "idioma": "es",
+  "slug": "nfl-sabado-semana-16-bengals-colts-commanders-vikings",
+  "deporte": "nfl",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "NFL",
+  "titulo": "NFL: Bengals-Colts y Commanders-Vikings, los dos partidos del sábado y sus horarios",
+  "bajada": "La semana 16 continúa este 26 de diciembre con una doble fecha. El primer partido comienza a las 18.30 de Argentina y el segundo a las 22.",
+  "autor": "latente. news",
+  "publicado": "2026-12-26T01:39:25-03:00",
+  "portada": {
+    "escena": "nfl",
+    "kicker": "NFL · Semana 16",
+    "color": "#234e8d",
+    "icono": "nfl",
+    "titular": [
+      "Sábado de NFL",
+      "doble jornada"
+    ],
+    "dato": "18:30 y 22:00 • hora argentina",
+    "alt": "Placa informativa con los horarios argentinos de los dos partidos de NFL"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La NFL mantiene la actividad después de los encuentros navideños con dos cruces de la semana 16 programados para el sábado 26 de diciembre. Los Cincinnati Bengals visitarán a los Indianapolis Colts y más tarde Washington Commanders jugará frente a Minnesota Vikings."
+    },
+    {
+      "tipo": "p",
+      "texto": "El primer turno corresponde al partido en Indianapolis, con inicio a las 18.30 de Argentina. La liga fijó el encuentro para las 16.30 del este de Estados Unidos. Será el último partido como visitante de Cincinnati en esta temporada regular."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Agenda del 26 de diciembre",
+      "columnas": [
+        "Partido",
+        "Hora argentina"
+      ],
+      "filas": [
+        [
+          "Bengals – Colts",
+          "18:30"
+        ],
+        [
+          "Commanders – Vikings",
+          "22:00"
+        ]
+      ],
+      "datos": "NFL, Cincinnati Bengals, Indianapolis Colts y Minnesota Vikings"
+    },
+    {
+      "tipo": "p",
+      "texto": "En el segundo turno, Minnesota recibirá a Washington en el U.S. Bank Stadium de Minneapolis. El comienzo está anunciado para las 22 de Argentina, equivalentes a las 20 del este estadounidense y las 19 locales."
+    },
+    {
+      "tipo": "p",
+      "texto": "La doble programación permite seguir ambos encuentros sin superposición prevista en sus horarios de inicio. El campeonato se encuentra en la parte final de la temporada regular y los resultados de la semana pueden afectar las posiciones. En Estados Unidos los dos encuentros tienen transmisión asignada a NFL Network; la disponibilidad de esa señal y los servicios de streaming en Argentina depende de los derechos locales."
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NFL",
+      "titulo": "Semana 16: doble jornada del sábado",
+      "url": "https://amp.nfl.com/news/nfl-week-16-schedule-begals-colts-commanders-vikings-saturday-doubleheader"
+    },
+    {
+      "medio": "Bengals",
+      "titulo": "Fecha y hora del partido contra Indianapolis",
+      "url": "https://www.bengals.com/news/colts-bengals-week-16-2026-game-date-time-set"
+    },
+    {
+      "medio": "Colts",
+      "titulo": "Colts vs Bengals, Saturday",
+      "url": "https://www.colts.com/news/schedule-update-week-16-cincinnati-bengals-game-saturday-christmas-date-time-kickoff"
+    },
+    {
+      "medio": "Vikings",
+      "titulo": "Washington Commanders en la semana 16",
+      "url": "https://www.vikings.com/news/washington-commanders-week-16-saturday-night-december-26"
+    }
+  ]
+}

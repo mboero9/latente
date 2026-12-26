@@ -1,0 +1,81 @@
+{
+  "idioma": "es",
+  "slug": "wembanyama-41-puntos-spurs-knicks-navidad-93-91",
+  "deporte": "nba",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "NBA",
+  "titulo": "Wembanyama firmó 41 puntos y San Antonio ganó la revancha ante los Knicks",
+  "bajada": "Los Spurs se impusieron 93-91 en Nueva York en el primer cruce desde las últimas Finales. El francés también capturó 13 rebotes.",
+  "autor": "latente. news",
+  "publicado": "2026-12-26T01:39:25-03:00",
+  "portada": {
+    "escena": "basquet",
+    "kicker": "NBA · Navidad",
+    "color": "#415168",
+    "icono": "basquet",
+    "titular": [
+      "Wembanyama",
+      "41 puntos"
+    ],
+    "dato": "Spurs 93 – 91 Knicks",
+    "alt": "Placa de resultado y estadística: Spurs 93, Knicks 91, Wembanyama 41 puntos"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "San Antonio abrió su jornada de Navidad con una victoria ajustada frente a New York. En el Madison Square Garden, los Spurs se llevaron el partido por 93 a 91 con Victor Wembanyama como figura principal en el reencuentro de los equipos que disputaron las últimas Finales."
+    },
+    {
+      "tipo": "p",
+      "texto": "El francés anotó 41 puntos y bajó 13 rebotes. La dimensión de su aporte se aprecia también en la diferencia con el resto del equipo: Devin Vassell fue el otro jugador de San Antonio que alcanzó los dos dígitos, con 15 unidades."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Los principales anotadores",
+      "filas": [
+        {
+          "nombre": "Wembanyama",
+          "valor": 41,
+          "destacado": true
+        },
+        {
+          "nombre": "Brunson",
+          "valor": 32
+        },
+        {
+          "nombre": "Vassell",
+          "valor": 15
+        }
+      ],
+      "datos": "NBA, Reuters y AP, al 25 de diciembre"
+    },
+    {
+      "tipo": "p",
+      "texto": "New York encontró su respuesta ofensiva en Jalen Brunson, autor de 32 puntos, pero no pudo completar la remontada. El cierre se definió por un margen mínimo, mucho más estrecho que la ventaja que llegó a tener San Antonio durante el encuentro."
+    },
+    {
+      "tipo": "p",
+      "texto": "Con la victoria, los Spurs mejoraron su registro a 27 triunfos y seis derrotas. Nueva York quedó con 15 victorias y 16 caídas. El resultado no modifica lo ocurrido en la definición del campeonato anterior, pero sí marca una señal en el desarrollo de la actual temporada regular."
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Reuters",
+      "titulo": "Spurs hold off Knicks to win NBA Finals rematch",
+      "url": "https://www.reuters.com/sports/basketball/spurs-hold-off-knicks-win-nba-finals-rematch--flm-2026-12-25/"
+    },
+    {
+      "medio": "Associated Press / WRAL",
+      "titulo": "Wembanyama has 41 points and 13 rebounds",
+      "url": "https://www.wral.com/news/ap/0d37d-wembanyama-has-41-points-and-13-rebounds-to-lead-spurs-past-knicks-in-christmas-nba-finals-rematch/"
+    },
+    {
+      "medio": "NBA",
+      "titulo": "San Antonio Spurs vs New York Knicks",
+      "url": "https://www.nba.com/game/sas-vs-nyk-0022600010"
+    }
+  ]
+}

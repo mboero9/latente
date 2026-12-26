@@ -1,0 +1,80 @@
+{
+  "idioma": "es",
+  "slug": "deportivo-madryn-mercado-refuerzos-debut-primera-2027",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Liga Profesional",
+  "titulo": "Deportivo Madryn prepara una renovación de hasta diez jugadores antes de llegar a Primera",
+  "bajada": "Ricardo Sastre anticipó entre ocho y diez salidas y una cantidad similar de incorporaciones. El Aurinegro se prepara para su estreno en la máxima categoría.",
+  "autor": "latente. news",
+  "publicado": "2026-12-26T01:39:25-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Deportivo Madryn",
+    "color": "#d2a000",
+    "icono": "futbol",
+    "titular": [
+      "Madryn se prepara",
+      "para Primera"
+    ],
+    "dato": "Entre 8 y 10 incorporaciones previstas",
+    "alt": "Placa informativa sobre las incorporaciones proyectadas por Deportivo Madryn"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Después de superar a Colón en la definición del Reducido, Deportivo Madryn empieza a organizar una temporada inédita para el club. El presidente Ricardo Sastre adelantó que la institución proyecta modificar una parte considerable del plantel antes del Apertura 2027."
+    },
+    {
+      "tipo": "p",
+      "texto": "El cálculo de la dirigencia es que salgan entre ocho y diez futbolistas y que lleguen aproximadamente otros tantos. Se trata de una planificación, no de una lista de bajas o altas confirmadas; habrá que esperar que se cierren las negociaciones y se comuniquen las operaciones."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Plan anunciado para el verano",
+      "columnas": [
+        "Movimiento",
+        "Previsión"
+      ],
+      "filas": [
+        [
+          "Salidas",
+          "8–10"
+        ],
+        [
+          "Llegadas",
+          "8–10"
+        ]
+      ],
+      "datos": "Declaraciones de Ricardo Sastre, al 25 de diciembre"
+    },
+    {
+      "tipo": "p",
+      "texto": "El salto de categoría plantea una exigencia deportiva distinta. Madryn tendrá que combinar la base que consiguió el ascenso con futbolistas capaces de competir durante toda la temporada de Primera. La cantidad de cambios anunciada muestra el tamaño del trabajo pendiente."
+    },
+    {
+      "tipo": "p",
+      "texto": "La preparación comenzará el 4 de enero, según lo informado sobre el calendario del club. El estreno previsto es frente a Independiente, en el estadio Abel Sastre, durante la primera fecha. La intención institucional es sostenerse en la máxima división y no limitar el proyecto a celebrar el ascenso."
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "TyC Sports",
+      "titulo": "Deportivo Madryn proyecta una renovación",
+      "url": "https://www.tycsports.com/liga-profesional-de-futbol/decision-deportivo-madryn-ascenso-presidente-jugadores-id776354.html"
+    },
+    {
+      "medio": "Cadena 3",
+      "titulo": "Deportivo Madryn proyecta entre ocho y diez incorporaciones",
+      "url": "https://www.cadena3.com/noticia/deportes/deportivo-madryn-proyecta-entre-ocho-y-diez-incorporaciones-para-su-debut-en-primera_624979"
+    },
+    {
+      "medio": "El Liberal",
+      "titulo": "Deportivo Madryn se renueva tras el ascenso",
+      "url": "https://www.elliberal.com.ar/nota/102237/2026/12/deportivo-madryn-se-renueva-tras-el-ascenso-a-primera--quienes-se-irian-y-cuando-debuta-ante-independiente"
+    }
+  ]
+}
