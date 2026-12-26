@@ -111,4 +111,8 @@ async def live_sports():
             async with httpx.AsyncClient(timeout=3, follow_redirects=False, trust_env=False,
                                          headers={"User-Agent": "Latente/1.0 (+https://latente.ar/)"}) as client:
                 await asyncio.gather(*(_load(client, sport) for sport in due))
-        return {sport: _CACHE[sport][1] for sport in SPORTS}
+        feeds = {sport: _CACHE[sport][1] for sport in SPORTS}
+        # Identity artwork cannot change the live-state or the recorded score.
+        from .live_team_logos import enrich_live_logos
+        await enrich_live_logos(feeds)
+        return feeds
