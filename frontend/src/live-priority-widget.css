@@ -28,10 +28,11 @@
   }
   .live-priority-match { display: grid; gap: .35rem; }
   .live-priority-team {
-    display: grid; grid-template-columns: 26px minmax(0,1fr) auto;
+    display: grid; grid-template-columns: 30px minmax(0,1fr) auto;
     align-items: center; gap: .5rem; min-width: 0; font-size: .83rem;
   }
-  .live-priority-team :is(img,.team-mark) { max-width: 24px; max-height: 24px; object-fit: contain; }
+  .live-priority-team .team-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 7px; background: #f4fbff; color: #174568; overflow: hidden; }
+  .live-priority-team .team-mark img { width: 25px; height: 25px; object-fit: contain; }
   .live-priority-team > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .live-priority-team > strong { font-size: 1rem; font-variant-numeric: tabular-nums; }
   .live-priority-foot {

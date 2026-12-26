@@ -80,3 +80,17 @@ test("Fresh backup replaces a missing or delayed feed without duplicating the pr
   assert.equal(liveGames({mlb:{games:[game],updated_at:"2026-12-19T12:00:00Z"}},now).length,0);
   assert.equal(liveGames({boxing:{games:[{...observed,state:"pre"}]}},now).length,0);
 });
+
+test("Rugby backup uses actual URC crests and never copies scores from old games",()=>{
+  const logo="https://r2.thesportsdb.com/images/media/team/badge/zctq2h1552074123.png";
+  const live={...game,home:"Ospreys",away:"Scarlets",league:"WORLD: United Rugby Championship",home_score:26,away_score:10};
+  const backup={rugby:{games:[live]}};
+  const result=liveGames({},now,backup)[0].game;
+  assert.equal(result.home_logo,logo);
+  assert.match(result.away_logo,/vtxpxp1453652163/);
+  assert.equal(result.home_score,26);
+  const old={...live,home:"Other club",away:"Scarlets",home_logo:logo,completed:true,state:"post"};
+  const recovered=liveGames({rugby:rugbyFeed({recent:[old]})},now,{rugby:{games:[{...live,home:"Other club",home_score:2}]}})[0].game;
+  assert.equal(recovered.home_logo,logo);
+  assert.equal(recovered.home_score,2);
+});
