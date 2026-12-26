@@ -146,6 +146,11 @@ main{max-width:1180px;margin:0 auto;padding:34px 20px 56px}
 .pie nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px}
 .pie a{color:var(--muted)}
 .credito-clima{margin-top:-6px;font-size:.8rem}
+.causas{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-top:18px}
+.causas a{display:flex;align-items:center;height:36px;border-radius:8px;background:#f8f4ed;isolation:isolate}
+.causas img{display:block}
+.causas a+a{padding:0 9px}
+.causas a+a img{mix-blend-mode:multiply}
 
 /* Gráficas */
 .grafica{margin:30px 0;padding:22px 24px 16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;font-size:1rem;line-height:1.45}

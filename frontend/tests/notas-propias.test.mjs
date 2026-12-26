@@ -230,6 +230,9 @@ test("la cabecera lleva solo la fecha y el clima, sin países", () => {
     for (const pais of Object.values(IDIOMAS[l].paises)) assert.ok(!cabeza.includes(pais), pais);
   }
   assert.match(paginasListado("es", notas)[0].html, /MET Norway/);
+  assert.match(paginasListado("es", notas)[0].html, /Latente\. Todos los derechos reservados\./);
+  assert.match(paginasListado("es", notas)[0].html, /href="https:\/\/vinculosinvisibles\.ar\/"[^>]*><img src="\/images\/brand\/vinculos-invisibles\.svg"/);
+  assert.match(paginasListado("es", notas)[0].html, /href="https:\/\/heardnothurt\.org\/"[^>]*><img src="\/images\/brand\/heardnothurt\.png"/);
 });
 
 test("los accesos a los deportes usan los logos del menú de la aplicación", () => {
