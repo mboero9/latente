@@ -23,6 +23,30 @@
   d.addEventListener("error", function (e) { if (e.target && e.target.tagName === "IMG") { respaldar(e.target); sinLogo(e.target); } }, true);
   d.querySelectorAll(".logo img").forEach(function (img) { if (img.complete && img.currentSrc && !img.naturalWidth) sinLogo(img); });
   d.querySelectorAll("img[data-respaldo]").forEach(function (img) { if (img.complete && img.currentSrc && !img.naturalWidth) respaldar(img); });
+  // Same isolated 300×250 banner as the homepage. Never reserve an empty slot.
+  var aviso = d.querySelector(".aviso-cuadrado");
+  if (aviso && w.location.origin === "https://latente.ar") {
+    var origen = "https://nginx-production-c1c2.up.railway.app";
+    var marco = d.createElement("iframe");
+    marco.title = aviso.getAttribute("aria-label");
+    marco.width = "300"; marco.height = "250";
+    marco.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+    marco.referrerPolicy = "strict-origin-when-cross-origin";
+    var mostrar = function (e) {
+      if (e.origin !== origen || e.source !== marco.contentWindow || !e.data ||
+          e.data.source !== "latente-adsterra-banner" || e.data.status !== "markup-present") return;
+      aviso.hidden = false;
+      w.clearTimeout(espera);
+      w.removeEventListener("message", mostrar);
+    };
+    var espera = w.setTimeout(function () {
+      w.removeEventListener("message", mostrar);
+      aviso.remove();
+    }, 8000);
+    w.addEventListener("message", mostrar);
+    marco.src = origen + "/ads/adsterra-300x250.html";
+    aviso.appendChild(marco);
+  }
   // Un pedido por cada espacio de Google AdSense; si la red falla o está bloqueada, la página sigue igual.
   d.querySelectorAll("ins.adsbygoogle").forEach(function () { try { (w.adsbygoogle = w.adsbygoogle || []).push({}); } catch (_) { /* sin anuncio */ } });
   // Si a los ocho segundos Google no mandó un anuncio (sitio en revisión, bloqueador), el lugar vacío se cierra.

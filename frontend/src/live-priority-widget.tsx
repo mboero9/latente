@@ -73,12 +73,12 @@ export function LivePriorityWidget(){
     </div>
     <div class="live-priority-match" key={pick.key} aria-live={paused?"polite":"off"}>
       <div class="live-priority-team">
-        <TeamMark name={game.home} logo={game.home_logo} sport={league.slug}/>
+        <TeamMark name={game.home} logo={game.home_logo} sport={league.slug} fallback={league.symbol}/>
         <span data-no-translate title={game.home}>{game.home}</span>
         {showScores && <strong>{game.home_score??"—"}</strong>}
       </div>
       <div class="live-priority-team">
-        <TeamMark name={game.away} logo={game.away_logo} sport={league.slug}/>
+        <TeamMark name={game.away} logo={game.away_logo} sport={league.slug} fallback={league.symbol}/>
         <span data-no-translate title={game.away}>{game.away}</span>
         {showScores && <strong>{game.away_score??"—"}</strong>}
       </div>
