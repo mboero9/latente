@@ -141,6 +141,7 @@ export function paginaNota(n, notas, anuncios) {
 <div class="cuerpo">
 ${n.cuerpo.map((b, i) => (b.tipo === "p" ? `<p>${texto(b.texto)}</p>` : b.tipo === "h2" ? `<h2>${esc(b.texto)}</h2>` : b.tipo === "video" ? video(b, t, n) : grafica(b, n.idioma)) + (i === corte ? anuncio("medio", t, anuncios) : "")).join("\n")}
 </div>
+${n.idioma === "es" && n.preguntaInstagram ? `<aside class="seguir"><strong>${esc(n.preguntaInstagram)}</strong><a href="https://www.instagram.com/_latente.ar/" target="_blank" rel="noopener noreferrer">Respondé en Instagram · @_latente.ar</a></aside>` : ""}
 ${n.enlaces?.length ? `<aside class="seguir"><strong>${esc(t.seguir)}</strong>${n.enlaces.map((x) => `<a href="${esc(x.url)}">${esc(x.texto)}</a>`).join("")}</aside>` : ""}
 <nav class="temas" aria-label="${rotulo[n.idioma]}"><h2>${rotulo[n.idioma]}</h2><div>${temas.map((x) => `<a rel="tag" href="${x.url}">${esc(x.nombre)}</a>`).join("")}</div></nav>
 <div class="compartir" data-ruta="${ruta}" data-titulo="${esc(n.titulo)}" data-listo="${esc(t.copiado)}" hidden><button type="button" data-metodo="whatsapp">${esc(t.whatsapp)}</button><button type="button" data-metodo="copy">${esc(t.copiar)}</button><span role="status"></span></div>
