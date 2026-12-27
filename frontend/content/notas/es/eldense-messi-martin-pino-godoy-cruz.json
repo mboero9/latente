@@ -1,0 +1,116 @@
+{
+  "idioma": "es",
+  "slug": "eldense-messi-martin-pino-godoy-cruz",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "Mercado de pases · España",
+  "titulo": "El Eldense de Messi va por Martín Pino, el goleador del ascenso de Godoy Cruz",
+  "bajada": "El club español tendría un acuerdo de palabra con el Tomba por el delantero cordobés. Si se concreta el pase, Pino firmaría hasta junio de 2030.",
+  "autor": "latente. news",
+  "publicado": "2026-12-27T00:03:00-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Mercado de pases",
+    "color": "#102647",
+    "icono": "futbol",
+    "titular": [
+      "El Eldense de Messi",
+      "va por Martín Pino"
+    ],
+    "alt": "Fotomontaje de Latente con una foto de archivo de Lionel Messi saludando y el escudo del CD Eldense a su lado.",
+    "archivoEditorial": {
+      "foto": "https://media.tycsports.com/files/2026/10/01/992061/lionel-messi_862x485.webp?v=1",
+      "medio": "TyC Sports",
+      "fecha": "2026-10-01",
+      "fotografo": "Sin firma individual en el epígrafe",
+      "permiso": "Uso editorial de fotos de medios autorizado por el responsable de Latente según docs/NOTICIAS.md, 25/12/2026",
+      "escudo": "https://statics-maker.llt-services.com/eld/images/2023/11/28/xlarge/Official_shield_of_CD_Eldense.png"
+    }
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Martín Pino se ganó en la cancha el regreso a Primera con Godoy Cruz. Ahora podría empezar 2027 en la Segunda División de España. El Eldense, el club que compró Lionel Messi en octubre, negocia la incorporación del delantero de 28 años."
+    },
+    {
+      "tipo": "p",
+      "texto": "Según adelantó el periodista César Luis Merlo, los clubes alcanzaron un acuerdo de palabra por la compra del pase. Pino tiene contrato con el Tomba hasta 2028. Al cierre de esta nota, el Eldense todavía no había anunciado su incorporación."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Por qué lo buscan en Elda"
+    },
+    {
+      "tipo": "p",
+      "texto": "La lesión de Pau Cabanes dejó al equipo español con menos opciones en ataque para la segunda mitad de la temporada. Pino terminó como goleador de la Primera Nacional y también repartió nueve asistencias en la campaña del ascenso del conjunto mendocino."
+    },
+    {
+      "tipo": "p",
+      "texto": "Si se firma el contrato previsto hasta junio de 2030, el cordobés se convertiría en el primer refuerzo argentino del Eldense desde que Messi tomó las riendas del club."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Las claves de la negociación",
+      "columnas": [
+        "Punto",
+        "Situación"
+      ],
+      "filas": [
+        [
+          "Club de origen",
+          "Godoy Cruz"
+        ],
+        [
+          "Destino posible",
+          "CD Eldense"
+        ],
+        [
+          "Estado del pase",
+          "Acuerdo verbal informado"
+        ],
+        [
+          "Contrato propuesto",
+          "Hasta junio de 2030"
+        ]
+      ],
+      "datos": "Mercado de pases · 27 de diciembre de 2026"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de fútbol",
+      "url": "/noticias/futbol/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "CD Eldense",
+      "titulo": "Leo Messi, nuevo propietario del CD Eldense",
+      "url": "https://www.cdeldense.es/noticias/leo-messi-nuevo-propietario-del-cd-eldense"
+    },
+    {
+      "medio": "Cadena SER",
+      "titulo": "El Eldense de Leo Messi, a un paso de fichar al argentino Martín Pino, goleador de la Primera Nacional",
+      "url": "https://cadenaser.com/comunitat-valenciana/2026/12/26/el-eldense-de-leo-messo-a-un-paso-de-fichar-al-argentino-martin-pino-goleador-de-la-primera-nacional-radio-elda/?outputType=amp"
+    },
+    {
+      "medio": "TyC Sports",
+      "titulo": "Fue clave para el ascenso de Godoy Cruz y será el primer jugador argentino del club de Messi",
+      "url": "https://www.tycsports.com/futbol-internacional/fue-clave-para-el-ascenso-de-godoy-cruz-y-sera-el-primer-jugador-argentino-para-el-eldense-de-lionel-messi-id776381.html"
+    },
+    {
+      "medio": "AS",
+      "titulo": "Messi recluta a un 'killer': Martín Pino",
+      "url": "https://as.com/futbol/segunda/messi-recluta-a-un-killer-martin-pino-f202612-n/"
+    },
+    {
+      "medio": "TyC Sports",
+      "titulo": "Messi amplió su imperio deportivo tras comprar un club de España",
+      "url": "https://www.tycsports.com/espana/la-liga/lionel-messi-compro-eldense-segunda-division-espana-id763843.html"
+    }
+  ]
+}
