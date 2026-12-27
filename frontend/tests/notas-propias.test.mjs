@@ -275,3 +275,19 @@ test("el MP4 local exige permiso, origen y nombre seguro; se reproduce sin autop
   assert.ok(html.includes("Canal de origen"));
   assert.doesNotMatch(html.match(/<figure class="video video-local">[\s\S]*?<\/figure>/)[0], /autoplay/);
 });
+
+test("una principal editorial abre su edición sin alterar el resto ni desplazar un día nuevo", () => {
+  const n = (slug, deporte, publicado, principal = false) => ({ ...base, slug, deporte, publicado, principal });
+  const lista = [
+    n("futbol-hoy-2", "futbol", "2026-12-26T20:00:00-03:00"),
+    n("futbol-hoy-1", "futbol", "2026-12-26T18:00:00-03:00"),
+    n("nba-destacada-hoy", "nba", "2026-12-26T22:00:00-03:00", true),
+    n("mma-hoy-1", "mma", "2026-12-26T21:00:00-03:00"),
+  ];
+  const esperadas = ["nba-destacada-hoy", "futbol-hoy-2", "futbol-hoy-1", "mma-hoy-1"];
+  assert.deepEqual(ordenPortada(lista, "es").map((x) => x.slug), esperadas);
+  assert.equal(resumen("es", lista).notas[0].url, "/noticias/nba-destacada-hoy/");
+  assert.match(paginasListado("es", lista)[0].html, /<article class="tarjeta principal"><a href="\/noticias\/nba-destacada-hoy\//);
+  assert.equal(ordenPortada([...lista, n("futbol-dia-nuevo", "futbol", "2026-12-27T08:00:00-03:00")], "es")[0].slug, "futbol-dia-nuevo");
+  assert.match(con({ principal: "sí" }).join(), /principal/);
+});

@@ -73,11 +73,11 @@ export const ORDEN = {
   en: ["futbol", "nba", "nfl", "mlb", "nhl", "tenis", "golf", "f1", "cricket", "rugby", "mls", "boxing", "mma", "wnba", "basketball", "motor", "motogp", "volleyball", "hockey", "padel", "badminton", "poker", "handball", "otros"],
   pt: ["futbol", "nba", "volleyball", "f1", "tenis", "mma", "basketball", "nfl", "handball", "motogp", "motor", "boxing", "padel", "golf", "rugby", "mls", "hockey", "badminton", "nhl", "mlb", "wnba", "cricket", "poker", "otros"],
 };
-/** Notas de un idioma para la portada: el día más nuevo primero y, dentro de cada día, según ORDEN y la hora. */
+/** Día más nuevo primero; una principal editorial abre su edición, después se conserva el orden habitual. */
 export function ordenPortada(notas, idioma) {
   const { zona } = IDIOMAS[idioma], dia = new Intl.DateTimeFormat("en-CA", { timeZone: zona });
-  const clave = new Map(notas.map((n) => [n, [dia.format(new Date(n.publicado)), ORDEN[idioma].indexOf(n.deporte), Date.parse(n.publicado)]]));
-  return [...notas].sort((x, y) => { const a = clave.get(x), b = clave.get(y); return b[0].localeCompare(a[0]) || a[1] - b[1] || b[2] - a[2]; });
+  const clave = new Map(notas.map((n) => [n, [dia.format(new Date(n.publicado)), Number(n.principal === true), ORDEN[idioma].indexOf(n.deporte), Date.parse(n.publicado)]]));
+  return [...notas].sort((x, y) => { const a = clave.get(x), b = clave.get(y); return b[0].localeCompare(a[0]) || b[1] - a[1] || (a[1] ? b[3] - a[3] : a[2] - b[2]) || b[3] - a[3]; });
 }
 const POSICION = { es: 1, en: 2, pt: 3 };
 export const nombreDeporte = (d, l) => DEPORTES[d][POSICION[l]];
@@ -158,6 +158,7 @@ export function validar(n, { archivo = "", imagenes = true, ahora = Date.now() }
   pedir(n.autor === AUTOR, `autor tiene que ser "${AUTOR}"`);
   pedir(n.titulo?.length >= 20 && n.titulo.length <= 100, "titulo: entre 20 y 100 caracteres");
   pedir(n.bajada?.length >= 50 && n.bajada.length <= 230, "bajada: entre 50 y 230 caracteres");
+  pedir(n.principal === undefined || typeof n.principal === "boolean", "principal: debe ser un booleano");
   const fecha = Date.parse(n.publicado);
   pedir(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d$/.test(n.publicado || "") && fecha <= ahora + 15 * 60e3, "publicado: fecha ISO con huso horario y que no sea futura");
   const parrafos = (n.cuerpo || []).filter((b) => b.tipo === "p"), graficas = (n.cuerpo || []).filter((b) => b.tipo === "grafica");
