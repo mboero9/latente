@@ -1,0 +1,154 @@
+{
+  "idioma": "es",
+  "slug": "toulouse-toulon-31-6-marchand-pouzelgues",
+  "deporte": "rugby",
+  "paises": [
+    "AR",
+    "ES",
+    "UY",
+    "CL",
+    "PY",
+    "BO",
+    "PE",
+    "CO",
+    "EC",
+    "VE"
+  ],
+  "competicion": "Top 14",
+  "titulo": "Toulouse aplastó a Toulon 31-6 con dobletes de Marchand y Pouzelgues y cinco argentinos",
+  "bajada": "El Stade Toulousain se quedó con el duelo de la fecha 13 del Top 14, sumó el bonus ofensivo y cerró el año como escolta. Tomás Albornoz marcó todos los puntos de Toulon.",
+  "autor": "latente. news",
+  "publicado": "2026-12-27T20:36:00-03:00",
+  "portada": {
+    "escena": "rugby",
+    "kicker": "Top 14 · Fecha 13",
+    "color": "#9c192b",
+    "icono": "rugby",
+    "titular": [
+      "Toulouse 31-6 Toulon",
+      "Duelo de potencias"
+    ],
+    "dato": "4 tries a 0",
+    "alt": "Collage editorial generado con IA de los protagonistas del duelo Toulouse-Toulon, con el resultado final 31-6.",
+    "archivoEditorial": {
+      "origen": "Ilustración original de Latente generada con IA el 27 de diciembre de 2026; no es una fotografía del encuentro.",
+      "marca": "Latente News"
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Toulouse respondió ante su público con una victoria de peso en el Stadium: **31-6 frente a Toulon**, por la jornada 13 del Top 14. El resultado le permitió sumar cinco puntos de clasificación, mantener el segundo puesto detrás de Pau y despedir 2026 con una actuación que fue creciendo a medida que avanzó el partido."
+    },
+    {
+      "tipo": "p",
+      "texto": "El desarrollo no fue tan amplio como el marcador durante la primera mitad. Toulouse se fue al descanso con ventaja de 10-3. La presión del pack local fue decisiva para ganar terreno y abrir espacios. En la segunda parte, las amonestaciones de Kyle Sinckler y Zach Mercer complicaron a Toulon, que no consiguió apoyar ningún try."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "La planilla del duelo",
+      "datos": "Top 14 · Fecha 13 · 27 de diciembre de 2026",
+      "items": [
+        {
+          "valor": "31–6",
+          "texto": "Resultado final"
+        },
+        {
+          "valor": "4–0",
+          "texto": "Tries de Toulouse y Toulon"
+        },
+        {
+          "valor": "10–3",
+          "texto": "Al descanso"
+        },
+        {
+          "valor": "5",
+          "texto": "Argentinos titulares"
+        }
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "Las figuras de la noche"
+    },
+    {
+      "tipo": "p",
+      "texto": "**Julien Marchand** fue una de las grandes figuras. El hooker apoyó dos tries, con el maul como arma principal del conjunto local. **Célian Pouzelgues** también consiguió un doblete y completó el desequilibrio de Toulouse desde la punta."
+    },
+    {
+      "tipo": "p",
+      "texto": "**Antoine Dupont** aportó claridad para administrar las fases y participó en la construcción de los tries, incluido un envío con el pie para Pouzelgues. **Thomas Ramos** sostuvo la ventaja con su puntería: cuatro conversiones y un penal, 11 puntos en total. Del lado visitante, **Tomás Albornoz** acertó dos penales y fue el único anotador de Toulon. La elección de las figuras es editorial, basada en el desarrollo y en el aporte al marcador."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cinco argentinos en los equipos titulares"
+    },
+    {
+      "tipo": "p",
+      "texto": "Toulouse presentó a **Efraín Elías**, **Santiago Chocobares** y **Juan Cruz Mallía** desde el inicio. Toulon contó con **Luciano Asevedo** en la segunda línea y Albornoz como apertura. La presencia argentina atravesó distintas posiciones, desde el juego de los forwards hasta la conducción y los tres cuartos."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Toulouse: formación y suplentes"
+    },
+    {
+      "tipo": "p",
+      "texto": "**Titulares:** 1. Cyril Baille; 2. Julien Marchand; 3. Joel Merkler; 4. Efraín Elías; 5. Joshua Brennan; 6. François Cros; 7. Jack Willis (capitán); 8. Alexandre Roumat; 9. Antoine Dupont; 10. Thomas Ramos; 11. Célian Pouzelgues; 12. Santiago Chocobares; 13. Kalvin Gourgues; 14. Juan Cruz Mallía; 15. Ange Capuozzo."
+    },
+    {
+      "tipo": "p",
+      "texto": "**Suplentes:** 16. Peato Mauvaka; 17. Paul Mallez; 18. Roméo Bonnard-Martin; 19. Anthony Jelonch; 20. Théo Ntamack; 21. Lukas Amati; 22. Blair Kinghorn; 23. Dorian Aldegheri."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Toulon: formación y suplentes"
+    },
+    {
+      "tipo": "p",
+      "texto": "**Titulares:** 1. Jean-Baptiste Gros; 2. Teddy Baubigny; 3. Kyle Sinckler; 4. Matthias Halagahu; 5. Luciano Asevedo; 6. Zach Mercer; 7. Esteban Abadie; 8. Mikheili Shioshvili; 9. Mathis Ferté; 10. Tomás Albornoz; 11. Oliver Cowie; 12. Gaël Fickou (capitán); 13. Huw Jones; 14. Gaël Dréan; 15. Marius Domon."
+    },
+    {
+      "tipo": "p",
+      "texto": "**Suplentes:** 16. Pierre Damond; 17. Léo Ametlla; 18. Corentin Mézou; 19. Junior Kpoku; 20. Luka Keletaona; 21. Ben White; 22. Jérémy Sinzelle; 23. Rabah Slimani."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué deja el resultado en el campeonato"
+    },
+    {
+      "tipo": "p",
+      "texto": "El Top 14 llegó al final de la primera rueda con Pau como líder y Toulouse en persecución. El bonus ofensivo fue importante para el equipo de Ugo Mola, que terminó el año con una señal de recuperación después de perder ante Stade Français. Para Toulon, la prioridad será convertir sus posesiones en puntos y sostener la disciplina ante rivales directos."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de rugby y Top 14",
+      "url": "/noticias/rugby/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Ligue Nationale de Rugby",
+      "titulo": "Balance del Boxing Day · Top 14",
+      "url": "https://top14.lnr.fr/actualite/pau-champion-dautomne-une-derniere-a-nanterre-recap-du-boxing-day"
+    },
+    {
+      "medio": "Le Figaro",
+      "titulo": "Toulouse–Toulon · seguimiento y resultado",
+      "url": "https://www.lefigaro.fr/sports/rugby/live/top-14/2027/952561/toulouse-toulon"
+    },
+    {
+      "medio": "Vibrez Rugby",
+      "titulo": "Formaciones completas de Toulouse y Toulon",
+      "url": "https://vibrez-rugby.com/toulouse-toulon-les-compositions-3/"
+    },
+    {
+      "medio": "Rugbyrama",
+      "titulo": "Las formaciones de Toulouse–Toulon",
+      "url": "https://www.rugbyrama.fr/2026/12/26/top-14-les-compositions-de-toulouse-toulon-kalvin-gourgues-au-centre-mathis-ferte-repositionne-a-la-melee-13720548.php"
+    }
+  ],
+  "preguntaInstagram": "¿Quién fue tu figura del partido: Marchand, Pouzelgues, Dupont o Ramos?"
+}
