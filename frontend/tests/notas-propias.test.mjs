@@ -46,7 +46,8 @@ test("la página de una nota lleva la firma de latente. news y no nombra las fue
     assert.doesNotMatch(html, /class="fuentes"|"citation"/);
     // Solo se usan la ilustración propia, la marca y fotos de Wikimedia Commons; nunca imágenes de otros medios.
     for (const [, src] of html.matchAll(/<img src="([^"]+)"/g)) assert.match(src, /^(?:\/images\/(?:notas|brand)\/|https:\/\/thumb\.wikimedia\.org\/wikipedia\/commons\/thumb\/|https:\/\/images\.pexels\.com\/photos\/\d+\/|https:\/\/images\.unsplash\.com\/photo-)/);
-    assert.ok(html.includes(`content="https://latente.ar/images/notas/${n.idioma}/${n.slug}.jpg"`), "al compartir se usa la portada propia");
+    const version = Number.isSafeInteger(n.portada?.version) ? `?v=${n.portada.version}` : "";
+    assert.ok(html.includes(`content="https://latente.ar/images/notas/${n.idioma}/${n.slug}.jpg${version}"`), "al compartir se usa la portada propia");
     assert.doesNotMatch(html, / style="/);
     assert.equal(html.match(/<h1>/g).length, 1);
   }
