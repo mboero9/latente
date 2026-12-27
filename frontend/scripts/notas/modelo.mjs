@@ -83,7 +83,7 @@ const POSICION = { es: 1, en: 2, pt: 3 };
 export const nombreDeporte = (d, l) => DEPORTES[d][POSICION[l]];
 export const rutaDeporte = (d, l) => nombreDeporte(d, l).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
 export const urlNota = (n) => IDIOMAS[n.idioma].base + n.slug + "/";
-export const imagenNota = (n) => `/images/notas/${n.idioma}/${n.slug}.jpg`;
+export const imagenNota = (n) => `/images/notas/${n.idioma}/${n.slug}.jpg` + (Number.isSafeInteger(n.portada?.version) ? `?v=${n.portada.version}` : "");
 
 // Fotos reales. El crédito se ve solo cuando la licencia lo exige (CC BY y CC BY-SA) o cuando la cedió otra persona.
 // Las de Wikimedia Commons, Pexels y Unsplash se muestran desde su servidor, sin copiarlas; las
