@@ -1,0 +1,97 @@
+{
+  "idioma": "es",
+  "slug": "musetti-medvedev-alcaraz-semifinal-riad",
+  "deporte": "tenis",
+  "paises": [
+    "AR",
+    "ES",
+    "UY",
+    "CL",
+    "PY",
+    "BO",
+    "PE",
+    "CO",
+    "EC",
+    "VE"
+  ],
+  "competicion": "Six Kings Slam",
+  "titulo": "Musetti entró a último momento, salvó un set point y ahora va por Alcaraz",
+  "bajada": "El reemplazante de Alex de Miñaur eliminó a Daniil Medvedev por 7-5 y 6-3. El lunes se medirá con el español, finalista de las dos ediciones anteriores en Riad.",
+  "autor": "latente. news",
+  "publicado": "2026-12-27T18:27:02-03:00",
+  "portada": {
+    "escena": "tenis",
+    "kicker": "Six Kings Slam",
+    "color": "#02647e",
+    "icono": "tenis",
+    "titular": [
+      "Musetti vs. Alcaraz"
+    ],
+    "dato": "Musetti 7-5 y 6-3",
+    "alt": "Collage editorial generado con IA de Lorenzo Musetti y Carlos Alcaraz. Musetti 7-5 y 6-3.",
+    "archivoEditorial": {
+      "origen": "Ilustración de Latente realizada con IA el 27 de diciembre de 2026. Recreación editorial de los protagonistas.",
+      "marca": "frontend/public/images/brand/latente-logo-420.webp"
+    }
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Lorenzo Musetti pasó de estar afuera del cuadro a quedar a un partido de la final. Lo llamaron para reemplazar a Alex de Miñaur y en su debut en el Six Kings Slam tuvo que salvar un punto de set ante Daniil Medvedev. Casi dos horas después salió de la cancha con un **7-5 y 6-3** y una cita con Carlos Alcaraz."
+    },
+    {
+      "tipo": "p",
+      "texto": "El primer set tuvo dos vuelcos en apenas siete games. Musetti se escapó 4-1 y parecía encaminado a un estreno tranquilo en el cemento cubierto de Riad. Medvedev le ganó cuatro juegos seguidos y se encontró con la pelota en la mano para cerrar el parcial por 6-4."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "El primer set, desde el lado de Musetti",
+      "datos": "Six Kings Slam · 27 de diciembre de 2026",
+      "items": [
+        {
+          "valor": "4-1",
+          "texto": "Ventaja inicial de Musetti"
+        },
+        {
+          "valor": "4-5",
+          "texto": "Medvedev sacó para el set"
+        },
+        {
+          "valor": "7-5",
+          "texto": "Cierre del italiano"
+        }
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "Los tres games que le dieron otra vida"
+    },
+    {
+      "tipo": "p",
+      "texto": "Ahí se le escapó al ruso. Musetti levantó el set point, recuperó el saque y ganó los tres últimos juegos del parcial. En el segundo volvió a correr de atrás por un quiebre, pero esta vez cerró la historia antes de llegar al décimo game. El reloj marcó **una hora y 58 minutos**."
+    },
+    {
+      "tipo": "p",
+      "texto": "El lunes los dos semifinalistas van a llegar con una preparación muy distinta. El italiano ya probó la velocidad de la cancha bajo presión. Alcaraz, que pasó directamente a semifinales, jugará su primer partido de esta edición. El español conoce bien la instancia. En sus dos visitas anteriores a la exhibición llegó hasta la final y en ambas perdió con Jannik Sinner."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de Six Kings Slam",
+      "url": "/noticias/tenis/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "SuperTennis",
+      "titulo": "Musetti 7-5 y 6-3 · Six Kings Slam",
+      "url": "https://www.supertennis.tv/News/Eventi-internazionali/musetti-medvedev-cronaca-risultato-six-kings-slam"
+    },
+    {
+      "medio": "EFE / Infobae",
+      "titulo": "Musetti 7-5 y 6-3 · Six Kings Slam",
+      "url": "https://www.infobae.com/espana/agencias/2026/12/27/musetti-gana-a-medvedev-y-se-cita-con-alcaraz-en-las-semifinales-del-six-kings-slam/"
+    }
+  ]
+}

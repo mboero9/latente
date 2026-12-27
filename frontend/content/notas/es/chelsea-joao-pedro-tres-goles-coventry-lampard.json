@@ -1,0 +1,97 @@
+{
+  "idioma": "es",
+  "slug": "chelsea-joao-pedro-tres-goles-coventry-lampard",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "ES",
+    "UY",
+    "CL",
+    "PY",
+    "BO",
+    "PE",
+    "CO",
+    "EC",
+    "VE"
+  ],
+  "competicion": "Premier League",
+  "titulo": "João Pedro volvió a ser titular y le hizo los tres goles al Coventry de Lampard",
+  "bajada": "El brasileño llevaba dos meses sin arrancar un partido con el Chelsea. En la vuelta necesitó siete minutos para marcar y otros seis, ya en el segundo tiempo, para pasar del doblete al triplete.",
+  "autor": "latente. news",
+  "publicado": "2026-12-27T18:27:00-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Premier League",
+    "color": "#1147ad",
+    "icono": "futbol",
+    "titular": [
+      "Tres de João Pedro"
+    ],
+    "dato": "Chelsea 3-1 Coventry",
+    "alt": "Collage editorial generado con IA de João Pedro y Frank Lampard. Chelsea 3-1 Coventry.",
+    "archivoEditorial": {
+      "origen": "Ilustración de Latente realizada con IA el 27 de diciembre de 2026. Recreación editorial de los protagonistas.",
+      "marca": "frontend/public/images/brand/latente-logo-420.webp"
+    }
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Cuando la pelota salió del pie de Morgan Rogers, João Pedro ya tenía dos goles. Esta vez le tocó resolver ante Carl Rushworth. Lo hizo, buscó la cámara y avisó que había vuelto. A los 62 minutos, el delantero que no era titular en el Chelsea desde octubre acababa de poner el **3-0 en la cancha del Coventry**."
+    },
+    {
+      "tipo": "p",
+      "texto": "El primero había sido el más rápido de los tres. A los siete minutos, Malo Gusto salió disparado por la derecha y cruzó la pelota para el brasileño. En un partido cargado de recuerdos por el reencuentro de Frank Lampard con el club donde hizo 211 goles, el que se adueñó de la tarde fue el nueve de Xabi Alonso."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "Las tres asistencias",
+      "datos": "Premier League · 27 de diciembre de 2026",
+      "items": [
+        {
+          "valor": "7′",
+          "texto": "Pase de Gusto"
+        },
+        {
+          "valor": "56′",
+          "texto": "Pase de Palmer"
+        },
+        {
+          "valor": "62′",
+          "texto": "Pase de Rogers"
+        }
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "La pausa de Palmer que cambió el partido"
+    },
+    {
+      "tipo": "p",
+      "texto": "Coventry todavía estaba a un gol y había empujado al Chelsea hacia atrás. A los 56, Cole Palmer frenó frente a su marcador, amagó y sacó un envío bajo que atravesó el área chica. João Pedro llegó justo para empujarla. Seis minutos después, Rogers le dio la tercera asistencia de la tarde, cada una de un compañero distinto."
+    },
+    {
+      "tipo": "p",
+      "texto": "A Lampard le quedó un festejo demorado. El descuento de Ephron Mason-Clark, a los 76, tuvo que pasar por una revisión del VAR por posible posición adelantada. Con el **3-1** confirmado, el Chelsea quedó octavo y el Coventry, decimosexto, con tres puntos de margen sobre la zona de descenso."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de Premier League",
+      "url": "/noticias/futbol/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Reuters",
+      "titulo": "Chelsea 3-1 Coventry · Premier League",
+      "url": "https://www.reuters.com/sports/soccer/joao-pedro-treble-lampard-suffers-unhappy-chelsea-reunion-2026-12-27/"
+    },
+    {
+      "medio": "Claro Sports",
+      "titulo": "Chelsea 3-1 Coventry · Premier League",
+      "url": "https://www.clarosports.com/futbol/premier-league/coventry-city-vs-chelsea-en-vivo-la-premier-league-2026-resultado-y-goles-de-la-jornada-17/"
+    }
+  ]
+}
