@@ -29,6 +29,11 @@ test("ad after story three only, never before", () => {
     assert.equal((parts[0].match(/<article /g)||[]).length,Math.min(count,3));
   }
 });
+test("Google and Adsterra placements stay separate", () => {
+  const html=paginasListado("es",[...notas,...notas],undefined,{cliente:"ca-pub-1234567890123456",espacios:{arriba:"1234567890",medio:"9876543210"}})[0].html;
+  assert.equal(html.match(/<ins class="adsbygoogle"/g).length,2);
+  assert.match(html.split('class="aviso-cuadrado"')[1],/<article [\s\S]*data-ad-slot="9876543210"/);
+});
 test("topic links cover old articles, accents, and languages", () => {
   const page=paginaNota(nota,notas);
   const urls=new Set([...paginasTemas(notas)].map(p=>p.ruta));

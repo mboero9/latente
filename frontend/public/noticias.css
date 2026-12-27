@@ -241,3 +241,4 @@ main{max-width:1180px;margin:0 auto;padding:34px 20px 56px}
 .temas a:is(:hover,:focus-visible){background:var(--azul-soft);color:var(--azul);text-decoration:underline}
 .aviso-cuadrado:not([hidden]){display:grid;justify-items:center;gap:8px;border-top:1px solid var(--line);margin-inline:calc(-1 * var(--aire));padding:16px 0;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
 .aviso-cuadrado iframe{display:block;border:0;width:300px;height:250px}
+@media(max-width:340px){.aviso-cuadrado:not([hidden]){margin-inline:calc(-1 * var(--aire) - 10px)}}

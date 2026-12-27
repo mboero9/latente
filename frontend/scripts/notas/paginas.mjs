@@ -105,14 +105,15 @@ export function filas(n) {
 const MEDIDAS = { 1: "(max-width:600px) 100vw, 560px", 2: "(max-width:600px) 100vw, 560px", 3: "(max-width:600px) 40vw, 370px", 4: "(max-width:600px) 50vw, 270px" };
 
 /** Portada del diario: nota principal con dos al costado y, debajo, filas de distinto ancho. */
-export function diario(notas, { guia = true, medio = "", mostrarAlFinal = false } = {}) {
+export function diario(notas, { guia = true, medio = "", despuesDeTres = "" } = {}) {
   let resto = notas, html = "";
   if (guia && notas.length >= 3) {
     html = `<div class="fila fila-guia">${tarjeta(notas[0], { principal: true })}<div class="lateral">${notas.slice(1, 3).map((n) => tarjeta(n, { medidas: "(max-width:760px) 100vw, 350px" })).join("")}</div></div>`;
     resto = notas.slice(3);
   }
-  // El segundo anuncio va entre dos filas, nunca pegado al final.
-  if (html && (resto.length || mostrarAlFinal)) { html += medio; medio = ""; }
+  // Con el banner cuadrado, el segundo espacio de Google pasa a la siguiente fila.
+  if (html && despuesDeTres) html += despuesDeTres;
+  else if (html && resto.length) { html += medio; medio = ""; }
   for (const [i, k] of filas(resto.length).entries()) {
     // Cada cuatro filas, la de tres lleva la nota del medio más ancha, con el título centrado.
     const centro = k === 3 && i % 4 === 3;
@@ -165,7 +166,7 @@ export function paginasListado(idioma, notas, deporte, anuncios) {
     const dia = new Intl.DateTimeFormat(c.formato, { day: "numeric", month: "long", year: "numeric", timeZone: c.zona }).format(new Date(todas[0]?.publicado || Date.now()));
     const cuerpo = `<header class="cabezal">${deporte ? "" : `<h1 class="oculto">${MARCA}</h1>`}<p class="edicion"><time data-formato="${c.formato}">${esc(dia)}</time><span class="clima" data-idioma="${idioma}" hidden></span></p></header>
 ${usados.length ? filtros : ""}${deporte ? `\n<h1 class="titulo-deporte">${esc(nombreDeporte(deporte, idioma))}</h1>` : ""}
-${lote.length ? `<div class="diario">${diario(lote, { guia: i === 1, mostrarAlFinal: !deporte && i === 1, medio: !deporte && i === 1 ? cuadrado : anuncio("medio", t, anuncios) })}</div>` : `<p class="vacio">${esc(t.vacio)}</p>`}
+${lote.length ? `<div class="diario">${diario(lote, { guia: i === 1, despuesDeTres: !deporte && i === 1 ? cuadrado : "", medio: anuncio("medio", t, anuncios) })}</div>` : `<p class="vacio">${esc(t.vacio)}</p>`}
 ${hojas > 1 ? `<nav class="hojas" aria-label="${esc(t.hoja)}">${i > 1 ? `<a class="boton" rel="prev" href="${dir(i - 1)}">${esc(t.siguientes)}</a>` : "<span></span>"}<span>${esc(t.hoja)} ${i} / ${hojas}</span>${i < hojas ? `<a class="boton" rel="next" href="${dir(i + 1)}">${esc(t.anteriores)}</a>` : "<span></span>"}</nav>` : ""}`;
     const datos = { "@context": "https://schema.org", "@type": "CollectionPage", name: nombre, url: ORIGEN + ruta, inLanguage: c.html, description: t.descripcion, isPartOf: { "@type": "WebSite", name: "Latente", url: ORIGEN + "/" }, mainEntity: { "@type": "ItemList", itemListElement: lote.map((n, j) => ({ "@type": "ListItem", position: j + 1, url: ORIGEN + urlNota(n) })) } };
     const html = marco({ idioma, ruta, titulo: `${nombre}${i > 1 ? ` · ${t.hoja} ${i}` : ""} | ${MARCA}`, descripcion: t.descripcion, imagen: lote[0] && imagenNota(lote[0]), alt: lote[0]?.portada.alt, alternativas: !deporte && i === 1 ? Object.fromEntries(Object.entries(IDIOMAS).map(([l, x]) => [l, x.base])) : null, datos, cuerpo, clase: "pagina-listado", anuncios: lote.length ? anuncios : { espacios: {} }, robots: lote.length ? undefined : "noindex,follow" });
