@@ -1,0 +1,362 @@
+{
+  "idioma": "es",
+  "slug": "libertadores-2027-47-equipos-ranking-conmebol-boca-river",
+  "deporte": "futbol",
+  "principal": true,
+  "paises": [
+    "AR",
+    "UY",
+    "CL",
+    "PY",
+    "BO",
+    "PE",
+    "CO",
+    "EC",
+    "VE"
+  ],
+  "competicion": "Copa Libertadores 2027",
+  "titulo": "Libertadores 2027: los 47 equipos y el top 30 de la CONMEBOL, con Boca por delante de River",
+  "bajada": "Argentina tiene siete clubes en la Copa y siete entre los 30 mejores del ranking. Solo dos aparecen en ambas listas. Quiénes van directo a los grupos y cuándo juega Independiente Rivadavia.",
+  "autor": "latente. news",
+  "publicado": "2026-12-27T02:46:00-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "CONMEBOL",
+    "color": "#846022",
+    "icono": "copa",
+    "titular": [
+      "Libertadores 2027",
+      "Los 47 equipos",
+      "y el top 30"
+    ],
+    "trofeo": true,
+    "alt": "Collage de Latente con las dos placas de CONMEBOL, los escudos de los 47 clasificados y el ranking de los 30 primeros, a ambos lados de la copa ilustrada con IA.",
+    "archivoEditorial": {
+      "origen": "Placas de la cuenta verificada de CONMEBOL Libertadores aportadas por el usuario para esta publicación el 27/12/2026. Se conservaron escudos, orden y marcas originales de las placas. Copa y fondo ilustrados con IA. Composición de Latente.",
+      "marca": "frontend/public/images/brand/latente-logo-420.webp"
+    }
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "**Boca y River** son los únicos clubes argentinos que figuran tanto entre los 47 participantes de la Copa Libertadores 2027 como en el top 30 de la CONMEBOL. Los dos entran directamente a la fase de grupos y apenas **48,5 puntos** los separan en el ranking. Boca quedó tercero con 8.074,3 y River, cuarto con 8.025,8. Por delante de ambos están Palmeiras y Flamengo."
+    },
+    {
+      "tipo": "p",
+      "texto": "La diferencia entre las dos listas se ve en La Plata y Rosario. Estudiantes ocupa el puesto 11 del continente y jugará la Sudamericana. Rosario Central, en cambio, quedó fuera de los primeros 30 y ya tiene asegurado un lugar en los grupos de la Libertadores."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Los 47 clasificados, país por país"
+    },
+    {
+      "tipo": "p",
+      "texto": "Brasil aporta ocho equipos y Argentina, siete. Cada una de las otras ocho asociaciones tiene cuatro representantes. De los 47 clubes, **28 ya están en los grupos**. Los otros 19 se repartirán las cuatro plazas que faltan para completar el cuadro de 32."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Dónde arranca cada equipo",
+      "columnas": [
+        "País",
+        "Fase de grupos",
+        "Fases previas"
+      ],
+      "filas": [
+        [
+          "Argentina",
+          "Argentinos Juniors, Belgrano, Boca Juniors, Platense, River Plate y Rosario Central",
+          "Independiente Rivadavia"
+        ],
+        [
+          "Bolivia",
+          "Always Ready y Bolívar",
+          "Real Potosí y The Strongest"
+        ],
+        [
+          "Brasil",
+          "Bahia, Cruzeiro, Flamengo, Fluminense, Grêmio y Palmeiras",
+          "Athletico Paranaense y Santos"
+        ],
+        [
+          "Chile",
+          "Colo-Colo y Universidad de Chile",
+          "Coquimbo Unido y Everton"
+        ],
+        [
+          "Colombia",
+          "Junior e Independiente Santa Fe",
+          "América de Cali y Atlético Nacional"
+        ],
+        [
+          "Ecuador",
+          "Independiente del Valle y Macará",
+          "Aucas y Universidad Católica"
+        ],
+        [
+          "Paraguay",
+          "Nacional y Olimpia",
+          "Libertad y Recoleta"
+        ],
+        [
+          "Perú",
+          "Alianza Lima y Universitario",
+          "Melgar y Sport Huancayo"
+        ],
+        [
+          "Uruguay",
+          "Liverpool y Peñarol",
+          "Montevideo City Torque y Nacional"
+        ],
+        [
+          "Venezuela",
+          "Carabobo y Metropolitanos",
+          "Deportivo La Guaira y Deportivo Táchira"
+        ]
+      ],
+      "destacadas": [
+        0
+      ],
+      "datos": "Clasificados a la Copa Libertadores 2027, al 27 de diciembre"
+    },
+    {
+      "tipo": "h2",
+      "texto": "El camino de Independiente Rivadavia"
+    },
+    {
+      "tipo": "p",
+      "texto": "La Lepra mendocina es el único equipo argentino que arranca en la fase previa. Debuta en la segunda ronda ante **The Strongest** el martes 16 de febrero en el Malvinas Argentinas de Mendoza. La revancha se juega el martes 23 en el Hernando Siles de La Paz. Los dos partidos empiezan a las **21:30 de Argentina**."
+    },
+    {
+      "tipo": "p",
+      "texto": "Si supera al equipo boliviano, Independiente Rivadavia tendrá que ganar otra serie de ida y vuelta para llegar al sorteo de los grupos, previsto para el 17 de marzo."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Los 30 primeros del ranking de clubes"
+    },
+    {
+      "tipo": "p",
+      "texto": "Además de Boca, River y Estudiantes, otros cuatro argentinos aparecen entre los primeros 30 de la clasificación que la CONMEBOL publicó el 14 de diciembre. Son **Racing** (12º), **Lanús** (22º), **Independiente** (27º) y **Vélez** (29º)."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Ranking CONMEBOL 2027",
+      "columnas": [
+        "Puesto",
+        "Club",
+        "País"
+      ],
+      "filas": [
+        [
+          "1º",
+          "Palmeiras",
+          "Brasil"
+        ],
+        [
+          "2º",
+          "Flamengo",
+          "Brasil"
+        ],
+        [
+          "3º",
+          "Boca Juniors",
+          "Argentina"
+        ],
+        [
+          "4º",
+          "River Plate",
+          "Argentina"
+        ],
+        [
+          "5º",
+          "Atlético Mineiro",
+          "Brasil"
+        ],
+        [
+          "6º",
+          "Peñarol",
+          "Uruguay"
+        ],
+        [
+          "7º",
+          "São Paulo",
+          "Brasil"
+        ],
+        [
+          "8º",
+          "Fluminense",
+          "Brasil"
+        ],
+        [
+          "9º",
+          "LDU Quito",
+          "Ecuador"
+        ],
+        [
+          "10º",
+          "Nacional",
+          "Uruguay"
+        ],
+        [
+          "11º",
+          "Estudiantes de La Plata",
+          "Argentina"
+        ],
+        [
+          "12º",
+          "Racing Club",
+          "Argentina"
+        ],
+        [
+          "13º",
+          "Independiente del Valle",
+          "Ecuador"
+        ],
+        [
+          "14º",
+          "Olimpia",
+          "Paraguay"
+        ],
+        [
+          "15º",
+          "Corinthians",
+          "Brasil"
+        ],
+        [
+          "16º",
+          "Internacional",
+          "Brasil"
+        ],
+        [
+          "17º",
+          "Cerro Porteño",
+          "Paraguay"
+        ],
+        [
+          "18º",
+          "Grêmio",
+          "Brasil"
+        ],
+        [
+          "19º",
+          "Athletico Paranaense",
+          "Brasil"
+        ],
+        [
+          "20º",
+          "Botafogo",
+          "Brasil"
+        ],
+        [
+          "21º",
+          "Bolívar",
+          "Bolivia"
+        ],
+        [
+          "22º",
+          "Lanús",
+          "Argentina"
+        ],
+        [
+          "23º",
+          "Libertad",
+          "Paraguay"
+        ],
+        [
+          "24º",
+          "Santos",
+          "Brasil"
+        ],
+        [
+          "25º",
+          "Cruzeiro",
+          "Brasil"
+        ],
+        [
+          "26º",
+          "Colo-Colo",
+          "Chile"
+        ],
+        [
+          "27º",
+          "Independiente",
+          "Argentina"
+        ],
+        [
+          "28º",
+          "Barcelona de Guayaquil",
+          "Ecuador"
+        ],
+        [
+          "29º",
+          "Vélez Sarsfield",
+          "Argentina"
+        ],
+        [
+          "30º",
+          "Atlético Nacional",
+          "Colombia"
+        ]
+      ],
+      "destacadas": [
+        2,
+        3,
+        10,
+        11,
+        21,
+        26,
+        28
+      ],
+      "datos": "Ranking de clubes de la CONMEBOL, al 14 de diciembre"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "El camino de Independiente Rivadavia hasta los grupos",
+      "url": "/noticias/independiente-rivadavia-the-strongest-libertadores-2027-la-paz/"
+    },
+    {
+      "texto": "Más noticias de fútbol",
+      "url": "/noticias/futbol/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "CONMEBOL",
+      "titulo": "Ranking de clubes 2027",
+      "url": "https://cdn.conmebol.com/wp-content/uploads/2026/12/Ranking-de-Clubes-Conmebol-2027.pdf"
+    },
+    {
+      "medio": "CONMEBOL Libertadores",
+      "titulo": "Cruces de las fases 1 y 2",
+      "url": "https://gol.conmebol.com/libertadores/es/noticias/conmebol-libertadores-2027-cruces-fases-1-y-2"
+    },
+    {
+      "medio": "AFA",
+      "titulo": "Sorteo de las fases previas de las copas 2027",
+      "url": "https://www.afa.com.ar/es/posts/se-llevo-a-cabo-el-sorteo-de-las-fases-previas-de-las-copas-libertadores-y-sudamericana-2027"
+    },
+    {
+      "medio": "ge",
+      "titulo": "Clubes por país y calendario de la Libertadores 2027",
+      "url": "https://ge.globo.com/ba/futebol/libertadores/noticia/2026/12/16/libertadores-2027-veja-classificados-potes-do-sorteio-e-datas-da-competicao.ghtml"
+    },
+    {
+      "medio": "CONMEBOL Libertadores",
+      "titulo": "Calendario de las fases preliminares",
+      "url": "https://gol.conmebol.com/libertadores/es/noticias/conmebol-libertadores-2027-calendario-fases-1-y-2"
+    },
+    {
+      "medio": "Independiente Rivadavia",
+      "titulo": "Rivales confirmados para el 2027",
+      "url": "https://csir.com.ar/noticias/fixture-de-lpf-y-copa-argentina-j2em"
+    },
+    {
+      "medio": "Primera Página",
+      "titulo": "Boca y River en el ranking de la Conmebol",
+      "url": "https://primerapagina.info/deportes/boca-desplazo-a-river-en-el-ranking-de-la-conmebol-y-ambos-seran-cabeza-de-serie_a6b207c67e966e4a9842dd4ef?output=amp"
+    }
+  ]
+}
