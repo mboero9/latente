@@ -1,0 +1,97 @@
+{
+  "idioma": "es",
+  "slug": "flagg-dallas-phoenix-41-puntos-15-asistencias",
+  "deporte": "nba",
+  "paises": [
+    "AR",
+    "ES",
+    "UY",
+    "CL",
+    "PY",
+    "BO",
+    "PE",
+    "CO",
+    "EC",
+    "VE"
+  ],
+  "competicion": "NBA",
+  "titulo": "Flagg hizo 41, pero el pase que levantó a Dallas llegó con el partido empatado",
+  "bajada": "Phoenix ganaba por tres a 2m15 del cierre y no volvió a anotar. Un triple de Caleb Martin y una conexión de Cooper Flagg con Daniel Gafford desataron el 11-0 final.",
+  "autor": "latente. news",
+  "publicado": "2026-12-27T18:27:01-03:00",
+  "portada": {
+    "escena": "basquet",
+    "kicker": "NBA",
+    "color": "#145995",
+    "icono": "nba",
+    "titular": [
+      "La noche de Flagg"
+    ],
+    "dato": "Dallas 117-109 Phoenix",
+    "alt": "Collage editorial generado con IA de Cooper Flagg y Devin Booker. Dallas 117-109 Phoenix.",
+    "archivoEditorial": {
+      "origen": "Ilustración de Latente realizada con IA el 27 de diciembre de 2026. Recreación editorial de los protagonistas.",
+      "marca": "frontend/public/images/brand/latente-logo-420.webp"
+    }
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "A **2 minutos y 15 segundos** del final, Devin Booker se metió en la pintura y dejó a Phoenix arriba 109-106. Fue su punto número 31. También fue el último de los Suns en toda la noche. Dallas encadenó once sin respuesta y ganó **117-109** ante 20.161 personas en el American Airlines Center."
+    },
+    {
+      "tipo": "p",
+      "texto": "Cooper Flagg había encontrado mil maneras de anotar, pero eligió compartir la pelota en la posesión que puso a los Mavericks al frente. Caleb Martin acababa de empatar con un triple. Con el tablero en 109, Flagg levantó la pelota por encima de la defensa y Daniel Gafford la hundió para el 111-109."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "La planilla de Flagg",
+      "datos": "NBA · 26 de diciembre de 2026",
+      "items": [
+        {
+          "valor": "41",
+          "texto": "Puntos de Flagg"
+        },
+        {
+          "valor": "15",
+          "texto": "Asistencias"
+        },
+        {
+          "valor": "6",
+          "texto": "Rebotes"
+        }
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "Dos libres para volver a empezar"
+    },
+    {
+      "tipo": "p",
+      "texto": "A Booker le quedó una oportunidad inmejorable. Con 1m14 en el reloj fue a la línea para empatar y erró los dos lanzamientos. En la otra punta, la efectividad de Flagg desde ese mismo lugar fue decisiva durante toda la noche. Metió **15 de 16 libres** y acertó 13 de sus 23 tiros de campo."
+    },
+    {
+      "tipo": "p",
+      "texto": "La remontada había empezado mucho antes. Phoenix llegó a sacar 14 en el tercer cuarto y Dallas se llevó el último 33-20. Flagg terminó con 41 puntos e igualó su mejor marca de asistencias, 15, la misma cantidad que había repartido contra Sacramento. Entre esos dos partidos sumó **80 puntos y 30 pases de gol**. Dallas llegó a siete triunfos en ocho presentaciones y quedó 19-11."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de NBA",
+      "url": "/noticias/nba/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Dallas Mavericks",
+      "titulo": "Dallas 117-109 Phoenix · NBA",
+      "url": "https://www.nba.com/mavs/news/flagg-finish-with-41-points-and-15-assists-as-mavs-rally-for-117-109-win-over-suns"
+    },
+    {
+      "medio": "Reuters",
+      "titulo": "Dallas 117-109 Phoenix · NBA",
+      "url": "https://www.reuters.com/sports/nba-roundup-cooper-flagg-rings-up-41-points-mavs-rally-past-suns--flm-2026-12-27/"
+    }
+  ]
+}
