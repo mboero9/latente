@@ -28,4 +28,6 @@ def test_real_badges_or_explicit_placeholder_in_nonfootball_views():
     code=(ROOT/"frontend/src/team-mark.tsx").read_text(encoding="utf-8")
     assert 'allowed.has(parsed.hostname)' in code
     assert 'team-mark-placeholder' in code
-    assert 'onError={()=>setBad(true)}' in code
+    assert 'onError={()=>setFailed({key,index:index+1})}' in code
+    assert 'url=urls[index]' in code
+    assert '{fallback||initials}' in code

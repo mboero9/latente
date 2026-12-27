@@ -59,7 +59,9 @@ def test_every_sport_has_provider_logo_or_clear_fallback():
     mark = (root/"frontend/src/team-mark.tsx").read_text()
     assert "media.api-sports.io" in mark
     assert "a.espncdn.com" in mark
-    assert 'title={url&&!bad?name:' in mark
+    assert 'title={url?name:' in mark
+    assert 'escudo no disponible' in mark
+    assert 'url=urls[index]' in mark
     for path in ("rugby-hub", "scoreboards", "other-sports", "sports-standings", "reference-sports"):
         source=(root/f"frontend/src/{path}.tsx").read_text()
         assert 'from "./team-mark"' in source

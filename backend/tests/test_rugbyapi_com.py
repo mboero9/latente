@@ -60,7 +60,9 @@ def test_home_country_override_and_argentina_independent_card():
     assert 'slug:"currie-cup"' in home
     assert 'slug:"npc-nz"' in home
     assert '<RugbyHomeTables/>' not in main
-    assert '<LivePriorityWidget />' in main
+    assert '<LivePriorityWidget games={liveSportGames} />' in main
+    assert 'const liveSportGames = useLivePriorityGames(!league)' in main
+    assert '<MultiSportFocus pick={multiSportFocus}/>' in main
     assert 'País sugerido por Cloudflare' in home
     assert 'slug:"japan"' not in home
     assert 'slug:"chile"' not in home
