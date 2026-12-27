@@ -4,7 +4,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { DEPORTES, IDIOMAS, ORIGEN, RAIZ, leerNotas, urlNota } from "./modelo.mjs";
-import { paginaNota, paginasListado, resumen } from "./paginas.mjs";
+import { paginaNota, paginasListado, paginasTemas, resumen } from "./paginas.mjs";
 
 const { notas, errores } = leerNotas();
 if (errores.length) { console.error("Notas con errores:\n- " + errores.join("\n- ")); process.exit(1); }
@@ -18,6 +18,7 @@ for (const idioma of Object.keys(IDIOMAS)) {
   escribir(`/notas/${idioma}.json`, JSON.stringify(resumen(idioma, notas)));
 }
 for (const n of notas) { escribir(urlNota(n), paginaNota(n, notas)); mapa.push([urlNota(n), n.actualizado || n.publicado]); }
+for (const p of paginasTemas(notas)) escribir(p.ruta, p.html);
 const sitemap = join(DIST, "sitemap.xml"), xml = readFileSync(sitemap, "utf8");
 writeFileSync(sitemap, xml.replace("</urlset>", mapa.map(([r, f]) => `  <url><loc>${ORIGEN + r}</loc><lastmod>${f}</lastmod></url>\n`).join("") + "</urlset>"));
 console.log(`Noticias: ${notas.length} notas y ${mapa.length} páginas en el sitemap.`);

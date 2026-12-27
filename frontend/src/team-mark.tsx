@@ -1,5 +1,6 @@
 import { useState } from "preact/hooks";
 import { nbaTeamByName, nbaTeamHref } from "./nba-team-links";
+import { liveTeamLogos } from "./live-team-logos";
 import "./team-mark.css";
 
 const providers: Record<string,string> = {
@@ -79,31 +80,36 @@ function rugbyVerifiedLogo(name:string):string|undefined {
 }
 
 /** Use an official logo when available; initials are only the final fallback. */
-export function TeamMark({name,logo,sport,teamId}:{
+export function TeamMark({name,logo,sport,teamId,fallback}:{
   name:string; logo?:string|null; sport?:string;
-  teamId?:number|string|null;
+  teamId?:number|string|null; fallback?:string;
 }) {
-  const [bad,setBad]=useState(false);
+  const [failed,setFailed]=useState<{key:string;index:number}>({key:"",index:0});
   const nbaTeam=sport==="nba"?nbaTeamByName(name):undefined;
   // Prefer the verified URBA club crest to opaque provider URLs/IDs.
   let url: string|undefined = sport==="rugby" ? rugbyVerifiedLogo(name) : undefined;
-  if (!url && logo) {
+  const verified=url;
+  if (logo) {
     try {
       const parsed = new URL(logo);
       if (parsed.protocol === "https:" && allowed.has(parsed.hostname)) url=logo;
     } catch { /* malformed provider image */ }
   }
-  if (!url && nbaTeam) url=nbaTeam.logo;
+  const candidates=[verified,url,nbaTeam?.logo,...liveTeamLogos(sport||'',name)];
   // API-Sports documents stable numeric team IDs and hosted team image URLs.
   // These may still return 404; never show a broken-image symbol.
-  if (!url && sport && providers[sport] && teamId != null && /^\d+$/.test(String(teamId)))
-    url=`https://media.api-sports.io/${providers[sport]}/teams/${teamId}.png`;
+  if (sport && providers[sport] && teamId != null && /^\d+$/.test(String(teamId)))
+    candidates.push(`https://media.api-sports.io/${providers[sport]}/teams/${teamId}.png`);
+  const urls=[...new Set(candidates.filter(Boolean))];
+  const key=JSON.stringify([sport,name,urls]);
+  const index=failed.key===key ? failed.index : 0;
+  url=urls[index];
   const initials=name.trim().split(/\s+/).slice(0,2).map(w=>w[0]?.toUpperCase()||"").join("") || "?";
-  const visual=url&&!bad?<img src={url} alt="" loading="lazy" referrerPolicy="no-referrer"
-      onError={()=>setBad(true)}/>:<span class="team-mark-placeholder" aria-hidden="true">{initials}</span>;
+  const visual=url?<img key={url} src={url} alt="" loading="lazy" referrerPolicy="no-referrer"
+      onError={()=>setFailed({key,index:index+1})}/>:<span class="team-mark-placeholder" aria-hidden="true">{fallback||initials}</span>;
   if(nbaTeam)return <a class="team-mark nba-team-link" href={nbaTeamHref(nbaTeam.id)}
     aria-label={`Ver ficha completa de ${name}`} title={`Ver ficha completa de ${name}`}>{visual}</a>;
-  return <span class="team-mark" title={url&&!bad?name:`Identificador de ${name}; escudo no disponible`}>
+  return <span class="team-mark" title={url?name:`Identificador de ${name}; escudo no disponible`}>
     {visual}
   </span>;
 }
