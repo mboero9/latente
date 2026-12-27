@@ -1,0 +1,111 @@
+{
+  "idioma": "es",
+  "slug": "ufc-299-miami-omalley-chito-vera",
+  "deporte": "mma",
+  "paises": [
+    "AR",
+    "ES",
+    "EC",
+    "UY"
+  ],
+  "competicion": "UFC 299",
+  "titulo": "La revancha de Sean O’Malley en Miami, cinco rounds para retener el cinturón ante Chito Vera",
+  "bajada": "Marlon Vera le había ganado en menos de un asalto. En UFC 299, el estadounidense se quedó con los cinco en las tres tarjetas y defendió por primera vez el título de los gallos.",
+  "autor": "latente. news",
+  "publicado": "2026-12-26T21:33:09-03:00",
+  "portada": {
+    "escena": "mma",
+    "kicker": "UFC 299 · Miami",
+    "color": "#163752",
+    "icono": "guante",
+    "titular": [
+      "La revancha",
+      "de Sean O’Malley"
+    ],
+    "alt": "Ilustración con IA de Sean O’Malley y Marlon Vera frente a frente con el cinturón de UFC y la ciudad de Miami al fondo."
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El rodillazo de Sean O’Malley se escuchó en todo el Kaseya Center de Miami. Era el segundo round y Marlon “Chito” Vera acababa de recibir el golpe de lleno en la cara. El ecuatoriano siguió de pie. Todavía le quedaban más de quince minutos para encontrar la manera de acercarse al campeón."
+    },
+    {
+      "tipo": "p",
+      "texto": "La primera vez que se cruzaron, en agosto de 2020, Vera había resuelto la pelea en el primer asalto. Para la revancha del 9 de marzo de 2024, en la estelar de UFC 299, O’Malley llegó con el cinturón de peso gallo que le había ganado a Aljamain Sterling. Chito tenía su primera oportunidad de ser campeón de UFC."
+    },
+    {
+      "tipo": "h2",
+      "texto": "La distancia que separó a Vera del cinturón"
+    },
+    {
+      "tipo": "p",
+      "texto": "Cada vez que Vera avanzaba, O’Malley le marcaba la distancia con la mano de adelante. Después de conectar, cambiaba de ángulo. Cuando Chito se acomodaba para responder, el campeón ya estaba fuera de su alcance."
+    },
+    {
+      "tipo": "p",
+      "texto": "Vera llegó a lastimarlo al cuerpo sobre el cierre de la pelea. Le faltó tiempo para aprovecharlo. Los tres jueces le dieron los cinco asaltos a O’Malley, que retuvo por decisión unánime con tarjetas de 50-45, 50-45 y 50-44."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "El historial al terminar UFC 299",
+      "columnas": [
+        "Historial en UFC",
+        "O’Malley",
+        "Vera"
+      ],
+      "filas": [
+        [
+          "Victorias",
+          "10",
+          "15"
+        ],
+        [
+          "Derrotas",
+          "1",
+          "8"
+        ],
+        [
+          "Peleas por el título",
+          "2",
+          "1"
+        ],
+        [
+          "Triunfos por el título",
+          "2",
+          "0"
+        ]
+      ],
+      "datos": "Solo peleas de UFC hasta el 9 de marzo de 2024 inclusive. O’Malley también registraba un combate sin resultado ante Pedro Munhoz."
+    },
+    {
+      "tipo": "video",
+      "youtube": "h9TRjUJf5EA",
+      "titulo": "Sean O’Malley en el octágono después de retener el cinturón ante Chito Vera",
+      "canal": "UFC Brasil"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "UFC",
+      "titulo": "UFC 299: O'Malley vs Vera 2 Main Card Results | Winner Interviews, Highlights And More From Miami",
+      "url": "https://www.ufc.com/news/main-card-results-highlights-winner-interviews-ufc-299-omalley-vs-vera-2"
+    },
+    {
+      "medio": "MMA Junkie · Yahoo Sports",
+      "titulo": "UFC 299 results: Sean O’Malley batters durable Marlon Vera to retain title, calls out Ilia Topuria",
+      "url": "https://sports.yahoo.com/ufc-299-results-sean-o-063352135.html"
+    },
+    {
+      "medio": "Sherdog",
+      "titulo": "Sean O’Malley Routs Marlon Vera, Retains Bantamweight Title at UFC 299",
+      "url": "https://www.sherdog.com/news/news/Sean-OMalley-Routs-Marlon-Vera-Retains-Bantamweight-Title-at-UFC-299-192904"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "El gancho que le dio el cinturón a Ulberg en Miami",
+      "url": "/noticias/ufc-327-miami-ulberg-prochazka-cinturon/"
+    }
+  ]
+}
