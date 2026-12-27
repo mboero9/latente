@@ -1,0 +1,190 @@
+{
+  "idioma": "es",
+  "slug": "detroit-chicago-isaiah-joe-siete-triples-nba",
+  "deporte": "nba",
+  "paises": [
+    "AR",
+    "ES",
+    "UY",
+    "CL",
+    "PY",
+    "BO",
+    "PE",
+    "CO",
+    "EC",
+    "VE"
+  ],
+  "competicion": "NBA",
+  "titulo": "Isaiah Joe metió más triples que todos los Bulls y Detroit ganó 115-106 en Chicago",
+  "bajada": "El escolta de los Pistons clavó siete triples y terminó con 28 puntos. Norman Powell, con 21, fue el goleador de Chicago. Del empate en 103 al parcial de 12-3 que definió el partido.",
+  "autor": "latente. news",
+  "publicado": "2026-12-27T02:33:00-03:00",
+  "portada": {
+    "escena": "basquet",
+    "kicker": "NBA",
+    "color": "#1961bd",
+    "icono": "basquet",
+    "titular": [
+      "Detroit ganó en Chicago",
+      "Siete triples de Joe"
+    ],
+    "dato": "Pistons 115-106 Bulls",
+    "alt": "Collage ilustrado con IA de Isaiah Joe y Norman Powell junto a los escudos de Detroit y Chicago. Los Pistons ganaron 115-106.",
+    "marcador": [
+      {
+        "nombre": "DET",
+        "puntos": 115,
+        "color": "#1961bd"
+      },
+      {
+        "nombre": "CHI",
+        "puntos": 106,
+        "color": "#ce1141"
+      }
+    ],
+    "archivoEditorial": {
+      "origen": "Ilustración editorial generada con IA para Latente el 27/12/2026. Retratos y escudos recreados. No es una fotografía del partido.",
+      "marca": "frontend/public/images/brand/latente-logo-420.webp"
+    }
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "A **Isaiah Joe** le alcanzaron 13 tiros desde afuera para meter dos triples más que todo Chicago. El escolta de Detroit convirtió **7 de 13** y los Bulls se quedaron en **5 de 27**. Dos de esos aciertos de Joe llegaron cuando más los necesitaban los Pistons, en los últimos cinco minutos del partido del sábado en el United Center."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "marcador",
+      "titulo": "Detroit ganó tres de los cuatro cuartos",
+      "datos": "Detroit Pistons y Chicago Bulls, al 26 de diciembre",
+      "parciales": [
+        "1º",
+        "2º",
+        "3º",
+        "4º"
+      ],
+      "total": "Final",
+      "equipos": [
+        {
+          "nombre": "Detroit",
+          "color": "#1961bd",
+          "parciales": [
+            36,
+            27,
+            28,
+            24
+          ],
+          "puntos": 115,
+          "gano": true
+        },
+        {
+          "nombre": "Chicago",
+          "color": "#ce1141",
+          "parciales": [
+            30,
+            28,
+            25,
+            23
+          ],
+          "puntos": 106
+        }
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "Dos triples en menos de dos minutos"
+    },
+    {
+      "tipo": "p",
+      "texto": "Detroit había llegado al último cuarto arriba por ocho, pero Josh Giddey puso a Chicago al frente **101-100** a 4:33 del final. La ventaja duró 23 segundos. Joe recibió de Ausar Thompson y respondió con un triple. Norman Powell volvió a empatarlo en 103."
+    },
+    {
+      "tipo": "p",
+      "texto": "Ahí apareció Ron Holland II. Primero atacó por la línea de fondo y anotó una bandeja. En la siguiente ofensiva de Detroit, encontró a Joe en la esquina. El triple dejó el marcador **108-103** con 2:21 por jugar. A 44 segundos del cierre, Duncan Robinson metió otro para estirar la diferencia a siete."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Joe y Powell tiraron 17 veces cada uno"
+    },
+    {
+      "tipo": "p",
+      "texto": "Joe acertó diez tiros de campo y Powell, nueve. La diferencia estuvo en la distancia. Siete de los aciertos del escolta de Detroit fueron triples, contra uno del goleador de Chicago. Así, Joe sumó **28 puntos** y Powell terminó con **21**."
+    },
+    {
+      "tipo": "p",
+      "texto": "Holland y Robinson aportaron 16 puntos cada uno para los Pistons. En los Bulls, **Nic Claxton** convirtió los siete tiros de campo que intentó y cerró la noche con 18 puntos y 15 rebotes."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "Los siete jugadores que llegaron a 15 puntos",
+      "bajada": "Puntos por jugador",
+      "datos": "Detroit Pistons y Chicago Bulls, al 26 de diciembre",
+      "filas": [
+        {
+          "nombre": "Isaiah Joe",
+          "valor": 28,
+          "color": "#1961bd"
+        },
+        {
+          "nombre": "Norman Powell",
+          "valor": 21,
+          "color": "#ce1141"
+        },
+        {
+          "nombre": "Nic Claxton",
+          "valor": 18,
+          "color": "#ce1141"
+        },
+        {
+          "nombre": "Ron Holland II",
+          "valor": 16,
+          "color": "#1961bd"
+        },
+        {
+          "nombre": "Duncan Robinson",
+          "valor": 16,
+          "color": "#1961bd"
+        },
+        {
+          "nombre": "Matas Buzelis",
+          "valor": 15,
+          "color": "#ce1141"
+        },
+        {
+          "nombre": "Tre Jones",
+          "valor": 15,
+          "color": "#ce1141"
+        }
+      ]
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de la NBA",
+      "url": "/noticias/nba/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NBA",
+      "titulo": "Detroit Pistons vs Chicago Bulls, 26 de diciembre de 2026",
+      "url": "https://www.nba.com/game/det-vs-chi-0022600443?watchFullGame="
+    },
+    {
+      "medio": "CBS Sports",
+      "titulo": "Detroit at Chicago, estadísticas y jugada por jugada",
+      "url": "https://www.cbssports.com/nba/gametracker/recap/NBA_20261226_DET@CHI/"
+    },
+    {
+      "medio": "Reuters",
+      "titulo": "Isaiah Joe, Pistons separate late to beat Bulls",
+      "url": "https://www.reuters.com/sports/basketball/isaiah-joe-pistons-separate-late-beat-bulls--flm-2026-12-27/"
+    },
+    {
+      "medio": "Basktball",
+      "titulo": "Pistons 115, Bulls 106",
+      "url": "https://www.basktball.com/pistons/2026-27/31"
+    }
+  ]
+}
