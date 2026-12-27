@@ -53,6 +53,7 @@ ALIASES = {
     "inter miami cf": "inter miami",
     "internazionale": "inter milan",
     "inter": "inter milan",
+    "coventry city": "coventry",
     "manchester utd": "manchester united",
     "boca": "boca juniors",
     "ca banfield": "banfield",
@@ -168,21 +169,29 @@ def _quota_or_delayed(db, now):
                 now - aware(live.last_success) > timedelta(minutes=10))
 
 
-def _candidates(now):
+def _candidates(now, *, mobile_leagues=()):
     with session_scope() as db:
         if settings.mode != "api":
             return []
         delayed = _quota_or_delayed(db, now)
         query = select(Fixture).where(
             Fixture.source == "api",
-            Fixture.league_id.in_(tuple(LEAGUES)),
+            Fixture.league_id.in_(tuple(mobile_leagues or LEAGUES)),
             or_(Fixture.status.in_(tuple(FALLBACK_STATES)),
                 and_(Fixture.league_id.in_((5, 129, 131, 132)),
                      Fixture.status.in_(tuple(FINISHED)))), 
-            Fixture.kickoff >= now - timedelta(hours=7),
+            Fixture.kickoff >= now - timedelta(hours=36 if mobile_leagues else 7),
             Fixture.kickoff <= now + timedelta(hours=2),
         )
-        if not delayed:
+        if mobile_leagues:
+            # A successful global poll is not proof of coverage for each game.
+            query = query.where(
+                Fixture.status.in_(("NS", "TBD", "1H", "HT", "2H", "LIVE")),
+                Fixture.kickoff <= now + timedelta(minutes=5),
+                or_(Fixture.status.in_(("NS", "TBD")),
+                    Fixture.updated_at <= now - timedelta(seconds=90)),
+            )
+        elif not delayed:
             # Nations League fixtures can remain NS long after kickoff, even
             # while the global API-Football worker is nominally healthy.
             # Poll only already-started matches with missing or aged scores;
@@ -241,6 +250,18 @@ def _apply_match(fixture, event, now, provider="ESPN"):
                 and now - aware(row.updated_at) < timedelta(minutes=10)):
             return False
         previous_backup = saved_score.get("_latente_backup") or {}
+        if provider == "Flashscore.mobi":
+            if row.status not in ("NS", "TBD", "1H", "HT", "2H", "LIVE"):
+                return False
+            if row.status == "HT" and event["status"] == "1H":
+                return False
+            if event["status"] in LIVE and row.elapsed and event["elapsed"] < row.elapsed:
+                return False
+            if aware(row.updated_at) != fixture["updated_at"]:
+                return False
+        elif (previous_backup.get("provider") == "Flashscore.mobi" and provider != "LPF"
+              and event["status"] in LIVE and now - aware(row.updated_at) < timedelta(seconds=90)):
+            return False
         if provider != "LPF" and previous_backup.get("provider") == "LPF" and now - aware(row.updated_at) < timedelta(minutes=10):
             return False
         if (provider == "ESPN" and previous_backup.get("provider") in ("SportScore", "TheSportsDB")

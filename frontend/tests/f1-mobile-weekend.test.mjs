@@ -9,7 +9,7 @@ test("Legacy Saturday schedule keeps its Argentina time; current mobile Home kee
   const main=readFileSync(new URL("../src/main.tsx",import.meta.url),"utf8");
   assert.match(main, /class="mobile-home-focus"/);
   assert.match(main, /<Focus match=\{spotlight\}/);
-  assert.match(main, /<LivePriorityWidget \/>/);
+  assert.match(main, /<LivePriorityWidget games=\{liveSportGames\} \/>/);
   assert.match(main, /!view && <F1LiveTiming compact homePlacement="mobile"\/>/);
 });
 test("Sunday shows race and then automatically restores ordinary Home",()=>{

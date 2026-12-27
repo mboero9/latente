@@ -178,7 +178,7 @@ def match_payload(s, rows):
             **public(r),
             **verified_venue_fields(r),
             "aggregate": aggregates.get(r.id),
-            "score_provider": "AFA" if isinstance(r.score, dict) and r.score.get("_afa_report") else "ESPN" if isinstance(r.score, dict) and isinstance(r.score.get("_latente_backup"), dict) else "API-Football",
+            "score_provider": "AFA" if isinstance(r.score, dict) and r.score.get("_afa_report") else r.score["_latente_backup"].get("provider", "ESPN") if isinstance(r.score, dict) and isinstance(r.score.get("_latente_backup"), dict) else "API-Football",
             "home": teams[r.home_id],
             "away": teams[r.away_id],
             "league": leagues[r.league_id],
