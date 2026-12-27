@@ -77,7 +77,7 @@ export const ORDEN = {
 export function ordenPortada(notas, idioma) {
   const { zona } = IDIOMAS[idioma], dia = new Intl.DateTimeFormat("en-CA", { timeZone: zona });
   const clave = new Map(notas.map((n) => [n, [dia.format(new Date(n.publicado)), Number(n.principal === true), ORDEN[idioma].indexOf(n.deporte), Date.parse(n.publicado)]]));
-  return [...notas].sort((x, y) => { const a = clave.get(x), b = clave.get(y); return b[0].localeCompare(a[0]) || b[1] - a[1] || (a[1] ? b[3] - a[3] : a[2] - b[2]) || b[3] - a[3]; });
+  return [...notas].sort((x, y) => { const a = clave.get(x), b = clave.get(y); return b[0].localeCompare(a[0]) || b[1] - a[1] || a[2] - b[2] || b[3] - a[3]; });
 }
 const POSICION = { es: 1, en: 2, pt: 3 };
 export const nombreDeporte = (d, l) => DEPORTES[d][POSICION[l]];
