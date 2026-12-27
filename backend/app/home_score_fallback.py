@@ -1,4 +1,4 @@
-"""Home-only football scoreboard fallback: SportScore -> TheSportsDB -> ESPN.
+"""Worker-only football scoreboard backups for known matchday fixtures.
 
 Never creates fixtures, teams or standings. Matches only existing API-Football
 fixtures by normalized team names and kickoff; missing/ambiguous results are ignored.
@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 import logging
 import httpx
 from .models import utcnow
+from .mobile_football import LEAGUES as MOBILE_LEAGUES, ZONE, verified_scores
 from .espn_football_fallback import (
     _candidates, _apply_match, find_unique_event, normalized_team,
     refresh_espn_fallback,
@@ -92,17 +93,45 @@ def sportsdb_events(payload):
     return events
 
 
+def refresh_mobile_scores(now):
+    """At most two list reads per existing worker cycle, independent of ESPN."""
+    fixtures = _candidates(now, mobile_leagues=set(MOBILE_LEAGUES.values()))
+    active = {f["kickoff"].astimezone(ZONE).date() for f in fixtures}
+    if not active:
+        return 0, 0
+    updated = errors = 0
+    with httpx.Client(timeout=httpx.Timeout(5, connect=3), trust_env=False,
+                      headers={"User-Agent": "Latente/1.0 (+https://latente.ar/)"}) as client:
+        for offset, label in enumerate(("Today", "Yesterday")):
+            if now.astimezone(ZONE).date() - timedelta(days=offset) not in active:
+                continue
+            try:
+                response = client.get("https://www.flashscore.mobi/" + ("?d=-1" if offset else ""))
+                response.raise_for_status()
+                if len(response.content) > 2_000_000 or int(response.headers.get("age", "0")) > 120:
+                    raise ValueError("Invalid football snapshot")
+                for fixture, event in verified_scores(response.text, label, fixtures, now, normalized_team):
+                    if _apply_match(fixture, event, utcnow(), provider="Flashscore.mobi"):
+                        updated += 1
+            except (httpx.HTTPError, ValueError, TypeError, KeyError) as exc:
+                LOG.warning("mobile_football_failed day=%s type=%s", label, type(exc).__name__)
+                errors += 1
+    return updated, errors
+
+
 def refresh_home_fallback():
     now = utcnow()
+    mobile, mobile_errors = refresh_mobile_scores(now)
     fixtures = _candidates(now)[:MAX_FIXTURES]
     if not fixtures:
-        return {"enabled": False, "sportscore": 0, "sportsdb": 0, "espn": 0, "lpf": 0, "errors": 0}
+        return {"enabled": bool(mobile or mobile_errors), "mobile": mobile, "sportscore": 0,
+                "sportsdb": 0, "espn": 0, "lpf": 0, "errors": mobile_errors}
     remaining = {f["id"]: f for f in fixtures}
     # UEFA Nations League needs ESPN's verified minute/period, not merely
     # score-only backups. Use its existing two-minute worker job, no new cron.
     espn_first = refresh_espn_fallback() if any(f["league_id"] == 5 for f in fixtures) else None
-    updated = {"sportscore": 0, "sportsdb": 0, "lpf": 0}
-    errors = 0
+    updated = {"sportscore": 0, "sportsdb": 0, "lpf": 0, "mobile": mobile}
+    errors = mobile_errors
     with httpx.Client(timeout=httpx.Timeout(10, connect=4), trust_env=False,
                       headers={"User-Agent": "Latente/1.0 (editorial sports scoreboard)"}) as client:
         from .lpf_score_fallback import refresh_lpf
