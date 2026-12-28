@@ -15,13 +15,12 @@ LIVE = {"live", "in progress", "q1", "q2", "q3", "q4", "ot", "ht", "bt"}
 
 def snapshot_scoreboard(sport, day=None, *, before=1, after=1):
     families = ("nba", "basketball") if sport == "nba" else (sport,)
-    retained = None
-    for family in families:
-        result = _snapshot_scoreboard(sport, day, before=before, after=after, family=family)
-        if result and not result["stale"]:
-            return result
-        retained = retained or result
-    return retained
+    feeds = [result for family in families
+             if (result := _snapshot_scoreboard(sport, day, before=before, after=after, family=family))]
+    if len(feeds) == 2:
+        from .nba_live import reconcile
+        return reconcile(feeds[0], feeds[1], [], datetime.now(timezone.utc))
+    return feeds[0] if feeds else None
 
 
 def _snapshot_scoreboard(sport, day=None, *, before=1, after=1, family=None):
@@ -34,7 +33,8 @@ def _snapshot_scoreboard(sport, day=None, *, before=1, after=1, family=None):
     stamps, expired = [], []
     with session_scope() as db:
         snapshots = db.scalars(select(SportSnapshot).where(
-            SportSnapshot.sport == (family or sport), SportSnapshot.dataset == "games",
+            SportSnapshot.sport == (family or sport),
+            SportSnapshot.dataset.in_(("games", "nba_games") if sport == "nba" else ("games",)),
             SportSnapshot.provider == "api_sports",
             SportSnapshot.ref >= first.isoformat(), SportSnapshot.ref <= last.isoformat()
         ).order_by(SportSnapshot.updated_at))
@@ -73,7 +73,7 @@ def _snapshot_scoreboard(sport, day=None, *, before=1, after=1, family=None):
                     if period:
                         games[ident]["period"] = period
                 stamps.append(stamp)
-                ttl = 86400 if complete or at > now else 7200
+                ttl = 86400 if complete or at > now else (300 if sport == "nba" else 7200)
                 expired.append((now - stamp).total_seconds() > ttl)
     if not games:
         return None

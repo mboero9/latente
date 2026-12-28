@@ -207,7 +207,7 @@ def us_scoreboard(sport, day=None):
                 "message":None if ordered else
                   "ESPN no entregó encuentros verificables en los días consultados."}
     result = _cached(("scoreboard_fast_v6",sport,date_key,day is None),30 if sport == "nba" else 600,produce)
-    if sport == "nba" and day is None:
+    if sport == "nba":
         from .nba_live import reconcile
         backup = dict(result)
         official = backup.pop("official", [])

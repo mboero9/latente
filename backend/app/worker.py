@@ -1119,6 +1119,8 @@ def _run(once, max_seconds, watchdog):
                     ))
         periodic_side_jobs()
         side_jobs_at = time.monotonic()
+        nba_jobs_at = -float("inf")
+        nba_thread = None
         digest_thread = None
 
         def maybe_run_newsletter():
@@ -1159,6 +1161,21 @@ def _run(once, max_seconds, watchdog):
                     periodic_side_jobs()
                     maybe_run_newsletter()
                     side_jobs_at = time.monotonic()
+                # Own lightweight NBA refresh; network I/O cannot block football
+                # or be delayed by media, tables and the historical rotation.
+                if (not once and settings.mode == "api" and
+                    time.monotonic() - nba_jobs_at >= 120 and
+                    (nba_thread is None or not nba_thread.is_alive())):
+                    def run_nba():
+                        try:
+                            from .nba_refresh import refresh_once
+                            report = refresh_once(utcnow())
+                            log.info("nba_priority_refresh=%s", report)
+                        except Exception as exc:
+                            log.warning("nba_priority_refresh_error_type=%s", type(exc).__name__)
+                    nba_jobs_at = time.monotonic()
+                    nba_thread = threading.Thread(target=run_nba, name="latente-nba-refresh", daemon=True)
+                    nba_thread.start()
                 # Fallar y reiniciar si se pierde la conexión que mantiene el liderazgo.
                 leader.execute(text("SELECT 1"))
                 if settings.mode == "demo":

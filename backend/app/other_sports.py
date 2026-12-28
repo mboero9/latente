@@ -73,7 +73,7 @@ def games(sport: str, day: str):
     params = {"season": day[:4]} if sport == "f1" else {"date": day}
     # La NBA usa filtros de liga/temporada para algunas consultas del plan.
     if sport == "nba":
-        params.update({"league": "standard", "season": day[:4]})
+        params.update({"league": "standard"})
     try:
         with httpx.Client(timeout=9, follow_redirects=False) as client:
             response = client.get(f"{base}/{endpoint}", params=params,
@@ -166,6 +166,7 @@ def _game_summary(sport: str, item: dict):
             "home_score": home_score if type(home_score) is int else None,
             "away_score": away_score if type(away_score) is int else None,
             "status": label,
+            "period": ((item.get("periods") or {}).get("current") if isinstance(item.get("periods"), dict) else None),
         }
     home, away = teams.get("home") or {}, teams.get("away") or {}
     scores = item.get("scores") or {}

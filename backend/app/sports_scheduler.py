@@ -308,6 +308,12 @@ def sync_once(max_calls=3, fetch=extract):
     candidates = []
     with session_scope() as db:
         for sport, kind, ref, config in due_jobs():
+            # Current UTC and overnight NBA dates are owned by the dedicated
+            # matchday worker, not by the 90-minute historical rotation.
+            if sport == "nba" and kind == "games":
+                utc_day = now.date()
+                if ref == utc_day.isoformat() or (now.hour < 9 and ref == (utc_day - timedelta(days=1)).isoformat()):
+                    continue
             previous = db.get(SportSnapshot, (sport, kind, ref))
             offseason = {v.strip() for v in os.getenv("SPORTS_OFFSEASON", "").split(",")}
             today_ref = now.astimezone(ZoneInfo("America/Argentina/Buenos_Aires")).date().isoformat()
@@ -369,7 +375,7 @@ def sync_once(max_calls=3, fetch=extract):
             params = ({"season": config.year} if sport == "f1"
                       else {"date": ref})
             if sport == "nba":
-                params.update({"league": "standard", "season": nba_season(config)})
+                params.update({"league": "standard"})
         else:
             params = {"season": config["season"]}
             if kind == "standings":
