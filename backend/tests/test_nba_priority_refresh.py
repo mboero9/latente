@@ -32,23 +32,24 @@ def test_api_nba_keeps_current_period():
     assert row["status"] == "Live" and row["period"] == 3
 
 
-def test_subscription_rejection_retains_snapshot_and_falls_back(db, monkeypatch):
+def test_subscription_rejection_retains_snapshot_and_falls_back(monkeypatch):
     from app import nba_refresh
     from app.models import SportSnapshot
     from app.sports_sources import SourceUnavailable
     from app.models import utcnow
+    from app.db import session_scope
 
     now = utcnow()
     day = nba_refresh.matchdays(now)[0]
     old = {"id": 33, "league": "NBA", "home": "Detroit Pistons",
            "away": "Boston Celtics", "date": (now - timedelta(hours=1)).isoformat(),
            "status": "Live", "home_score": 50, "away_score": 49}
-    db.add(SportSnapshot(sport="nba", dataset="games", ref=day, provider="api_sports",
-           source_count=1, updated_at=now - timedelta(hours=1), data=[old]))
-    db.add(SportSnapshot(sport="basketball", dataset="leagues", ref="catalog",
-           provider="api_sports", source_count=1, updated_at=now,
-           data=[{"id": 12, "country": "USA", "name": "NBA"}]))
-    db.commit()
+    with session_scope() as db:
+        db.add(SportSnapshot(sport="nba", dataset="games", ref=day, provider="api_sports",
+               source_count=1, updated_at=now - timedelta(hours=1), data=[old]))
+        db.add(SportSnapshot(sport="basketball", dataset="leagues", ref="catalog",
+               provider="api_sports", source_count=1, updated_at=now,
+               data=[{"id": 12, "country": "USA", "name": "NBA"}]))
     monkeypatch.setattr(nba_refresh, "api_key", lambda sport: "test")
     monkeypatch.setattr(nba_refresh, "reserve_quota", lambda *a, **kw: True)
     calls = []
@@ -61,7 +62,8 @@ def test_subscription_rejection_retains_snapshot_and_falls_back(db, monkeypatch)
     assert ("nba", day, "blocked") in report
     assert ("basketball", day, "empty") in report
     assert calls[0] == ("nba", "games", {"date": day, "league": "standard"})
-    assert db.get(SportSnapshot, ("nba", "games", day)).data == [old]
+    with session_scope() as db:
+        assert db.get(SportSnapshot, ("nba", "games", day)).data == [old]
     calls.clear()
     nba_refresh.refresh_once(now + timedelta(minutes=2), fetch=fetch)
     assert not calls
