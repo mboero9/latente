@@ -15,8 +15,8 @@
     "VE"
   ],
   "competicion": "Top 14",
-  "titulo": "Toulouse aplastó a Toulon 31-6 con dobletes de Marchand y Pouzelgues y cinco argentinos",
-  "bajada": "El Stade Toulousain se quedó con el duelo de la fecha 13 del Top 14, sumó el bonus ofensivo y cerró el año como escolta. Tomás Albornoz marcó todos los puntos de Toulon.",
+  "titulo": "Toulouse 31-6 Toulon: Chocobares, Mallía, Elías, Albornoz y Asevedo en el duelo del Top 14",
+  "bajada": "Cinco argentinos fueron titulares en el cierre de año del Top 14: tres en Toulouse y dos en Toulon. Tomás Albornoz anotó los seis puntos del visitante, mientras Marchand y Pouzelgues firmaron dobletes.",
   "autor": "latente. news",
   "publicado": "2026-12-27T20:36:00-03:00",
   "portada": {
@@ -26,15 +26,15 @@
     "icono": "rugby",
     "titular": [
       "Toulouse 31-6 Toulon",
-      "Duelo de potencias"
+      "Cinco argentinos"
     ],
-    "dato": "4 tries a 0",
-    "alt": "Collage editorial generado con IA de los protagonistas del duelo Toulouse-Toulon, con el resultado final 31-6.",
+    "dato": "3 titulares de Toulouse · 2 de Toulon",
+    "alt": "Ilustración editorial generada con IA de Juan Cruz Mallía (14), Santiago Chocobares (12) y Efraín Elías (4), de Toulouse, frente a Tomás Albornoz (10) y Luciano Asevedo (5), de Toulon; resultado 31-6.",
     "archivoEditorial": {
-      "origen": "Ilustración original de Latente generada con IA el 27 de diciembre de 2026; no es una fotografía del encuentro.",
+      "origen": "Ilustración editorial original de Latente generada con IA el 27 de diciembre de 2026; los cinco retratos son representaciones ilustrativas, no fotografías reales del encuentro. Los escudos y uniformes son recreaciones gráficas.",
       "marca": "Latente News"
     },
-    "version": 1
+    "version": 2
   },
   "cuerpo": [
     {
@@ -83,11 +83,47 @@
     },
     {
       "tipo": "h2",
-      "texto": "Cinco argentinos en los equipos titulares"
+      "texto": "Los cinco argentinos, equipo por equipo"
     },
     {
       "tipo": "p",
-      "texto": "Toulouse presentó a **Efraín Elías**, **Santiago Chocobares** y **Juan Cruz Mallía** desde el inicio. Toulon contó con **Luciano Asevedo** en la segunda línea y Albornoz como apertura. La presencia argentina atravesó distintas posiciones, desde el juego de los forwards hasta la conducción y los tres cuartos."
+      "texto": "**Toulouse:** Santiago Chocobares (12) integró la pareja de centros y fue reemplazado a los 68 minutos; Juan Cruz Mallía (14) se ubicó en la punta y Efraín Elías (4) fue titular en la segunda línea, hasta los 56 minutos."
+    },
+    {
+      "tipo": "p",
+      "texto": "**Toulon:** Tomás Albornoz (10) condujo como apertura y marcó los seis puntos visitantes con dos penales, antes de salir a los 66 minutos. Luciano Asevedo (5) acompañó a Matthias Halagahu en la segunda línea del pack francés."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los argentinos titulares del duelo",
+      "datos": "Planilla de la jornada 13 del Top 14 · 27 de diciembre de 2026",
+      "columnas": [
+        "Toulouse",
+        "Dorsal",
+        "Toulon",
+        "Dorsal"
+      ],
+      "filas": [
+        [
+          "Santiago Chocobares",
+          "12",
+          "Tomás Albornoz",
+          "10"
+        ],
+        [
+          "Juan Cruz Mallía",
+          "14",
+          "Luciano Asevedo",
+          "5"
+        ],
+        [
+          "Efraín Elías",
+          "4",
+          "—",
+          "—"
+        ]
+      ]
     },
     {
       "tipo": "h2",
@@ -131,6 +167,11 @@
   "fuentes": [
     {
       "medio": "Ligue Nationale de Rugby",
+      "titulo": "Ficha oficial del partido Toulouse–Toulon (31–6): alineaciones y anotaciones",
+      "url": "https://top14.lnr.fr/actualite/j13-de-top-14-le-stade-toulousain-obtient-facilement-la-victoire-face-au-rc-toulon-31-6"
+    },
+    {
+      "medio": "Ligue Nationale de Rugby",
       "titulo": "Balance del Boxing Day · Top 14",
       "url": "https://top14.lnr.fr/actualite/pau-champion-dautomne-une-derniere-a-nanterre-recap-du-boxing-day"
     },
@@ -150,5 +191,7 @@
       "url": "https://www.rugbyrama.fr/2026/12/26/top-14-les-compositions-de-toulouse-toulon-kalvin-gourgues-au-centre-mathis-ferte-repositionne-a-la-melee-13720548.php"
     }
   ],
-  "preguntaInstagram": "¿Quién fue tu figura del partido: Marchand, Pouzelgues, Dupont o Ramos?"
+  "preguntaInstagram": "¿Cuál de los cinco argentinos te gustaría ver como figura en el Top 14?",
+  "principal": true,
+  "actualizado": "2026-12-27T23:10:41-03:00"
 }
