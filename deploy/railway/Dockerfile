@@ -21,12 +21,14 @@ COPY deploy/cloudflare/ /deploy/cloudflare/
 COPY scripts/check_adsense_public.py /scripts/check_adsense_public.py
 RUN npm test
 # La copia servida por Nginx usa su propio /api. Cloudflare se compila por separado.
-RUN npm run build
+RUN NEWS_SCHEDULE=/frontend/news-schedule.tsv npm run build
 RUN node scripts/build-search-notification.mjs
 
 FROM nginx:1.28-alpine
 RUN apk add --no-cache curl
 COPY --from=build /frontend/dist /usr/share/nginx/html
+COPY --from=build /frontend/news-schedule.tsv /etc/nginx/news-schedule.tsv
+COPY frontend/scripts/notas/news-window.sh /usr/local/bin/news-window
 COPY --from=build /frontend/indexnow-payload.json /etc/nginx/indexnow-payload.json
 COPY --from=build /frontend/indexnow-count.txt /etc/nginx/indexnow-count.txt
 COPY deploy/railway/nginx.conf.template /etc/nginx/latente.conf.template

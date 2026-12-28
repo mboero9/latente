@@ -9,6 +9,7 @@ Disallow: /api/openapi.json
 Allow: /
 
 Sitemap: https://latente.ar/sitemap.xml
+Sitemap: https://latente.ar/news-sitemap.xml
 
 # Search and answer-engine crawlers use the same public content and exclusions.
 # This does not grant a license to redistribute third-party sports data.

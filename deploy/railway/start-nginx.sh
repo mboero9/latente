@@ -14,6 +14,8 @@ export NGINX_RESOLVER
 envsubst '${PORT} ${API_HOST} ${API_PORT} ${NGINX_RESOLVER}' \
   < /etc/nginx/latente.conf.template > /etc/nginx/nginx.conf
 nginx -t
+# Actualización atómica fuera del directorio público.
+sh /usr/local/bin/news-window /etc/nginx/news-schedule.tsv /var/cache/nginx/news-sitemap.xml &
 # Wait for this exact release on the canonical public host before notifying engines.
 sh /usr/local/bin/notify-search &
 exec nginx -g 'daemon off;'
