@@ -1,0 +1,96 @@
+{
+  "idioma": "es",
+  "slug": "messi-carta-antonella-inundaciones-corrientes",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Fútbol argentino",
+  "titulo": "La carta que llegó a Messi y movilizó la ayuda para Corrientes",
+  "bajada": "Antonella García, de 11 años, le escribió al capitán argentino para pedir ayuda para sus vecinos de Paso de la Patria. Tres días después, su familia recibió una llamada.",
+  "autor": "latente. news",
+  "publicado": "2026-12-28T11:56:00-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Corrientes",
+    "color": "#0c8276",
+    "icono": "futbol",
+    "titular": [
+      "La carta que",
+      "llegó a Messi"
+    ],
+    "dato": "Paso de la Patria",
+    "alt": "Collage ilustrativo de Latente News realizado con IA. Una carta junto a la camiseta argentina con el 10 frente a una calle inundada.",
+    "archivoEditorial": {
+      "origen": "Collage original de Latente generado con IA el 28 de diciembre de 2026. Recreación ilustrativa de la inundación.",
+      "marca": "Latente News"
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "«Hoy mi pueblo está triste», escribió **Antonella García** en su carta a Lionel Messi. En Paso de la Patria, Corrientes, la crecida del Paraná había obligado a muchas familias a dejar sus casas. A Antonella le dolía ver cómo gente que conocía perdía sus camas, su ropa y los recuerdos que guardaba en casa."
+    },
+    {
+      "tipo": "p",
+      "texto": "En las primeras líneas le aclaró al capitán de la Selección que no le iba a pedir una camiseta ni una pelota firmada. Quería que sus vecinos tuvieran un colchón donde dormir."
+    },
+    {
+      "tipo": "p",
+      "texto": "El **24 de diciembre**, su mamá, Marian Colman Aguirre, compartió la carta en Facebook. El pedido incluía también agua mineral, alimentos no perecederos y pañales para bebés y adultos."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "De la carta al llamado",
+      "datos": "Diciembre de 2026",
+      "columnas": [
+        "Fecha",
+        "Qué pasó"
+      ],
+      "filas": [
+        [
+          "24 de diciembre",
+          "La mamá de Antonella difundió la carta."
+        ],
+        [
+          "27 de diciembre",
+          "La familia confirmó el contacto para coordinar el envío."
+        ]
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "La respuesta que llegó tres días después"
+    },
+    {
+      "tipo": "p",
+      "texto": "El domingo 27, el papá de Antonella contó que ya les habían pedido una dirección para enviar las donaciones. Su mamá explicó a Radio Sudamericana que la familia de Messi se había comunicado con ellos para saber quiénes iban a recibir la ayuda en **Paso de la Patria**."
+    },
+    {
+      "tipo": "p",
+      "texto": "Hasta el lunes 28 de diciembre, los padres de Antonella habían confirmado el contacto para organizar el envío. Todavía no había confirmación pública de la llegada de las donaciones."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de fútbol",
+      "url": "/noticias/futbol/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Infobae",
+      "titulo": "La carta de Antonella y el testimonio de sus padres",
+      "url": "https://www.infobae.com/deportes/2026/12/27/lionel-messi-respondio-a-la-conmovedora-carta-de-una-nena-que-pidio-ayuda-para-los-inundados-de-corrientes/"
+    },
+    {
+      "medio": "Rosario3",
+      "titulo": "El contacto con la familia de Antonella en Corrientes",
+      "url": "https://www.rosario3.com/deportes/messi-se-comunico-con-la-familia-de-la-nena-de-corrientes-que-le-escribio-por-los-inundados-20261228-0020.html"
+    }
+  ],
+  "preguntaInstagram": "¿Qué campañas solidarias conocés para ayudar a las familias de Corrientes?",
+  "principal": true
+}
