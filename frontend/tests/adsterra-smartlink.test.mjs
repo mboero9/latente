@@ -40,15 +40,17 @@ test("Do not reserve permanent empty advertising cards",()=>{
  assert.match(html,/markup-present/);
 });
 
-test("Exactly one responsive Adsterra banner after Noticias, never underneath En foco",()=>{
+test("Exactly one responsive Adsterra banner after three desktop stories or below promos on mobile",()=>{
  assert.match(main,/<AdsterraDisplayBanner viewport="mobile" \/>/);
- assert.match(main,/<AdsterraDisplayBanner viewport="desktop" \/>/);
- assert.equal((main.match(/<AdsterraDisplayBanner /g)||[]).length,2);
+ const news=readFileSync(new URL("../src/latente-notas.tsx",import.meta.url),"utf8");
+ assert.ok(news.includes('const desktopAd = !sport && <AdsterraDisplayBanner viewport="desktop" />'));
+ assert.ok(news.includes("cards.splice(3, 0, desktopAd)"));
+ assert.match(news,/<AdsterraDisplayBanner viewport="desktop" \/>/);
+ assert.equal(((main+news).match(/<AdsterraDisplayBanner /g)||[]).length,2);
  const right=main.slice(main.indexOf('class={"right-column"'));
  assert.ok(right.indexOf('<Focus match={spotlight}') < right.indexOf('<HeardNotHurtPromo />'));
  assert.ok(right.indexOf('<LatenteNotas />') < right.indexOf('<HeardNotHurtPromo />'));
- assert.ok(right.indexOf('<HeardNotHurtPromo />') < right.indexOf('<AdsterraDisplayBanner viewport="desktop" />'));
- assert.ok(right.indexOf('<LatenteNotas />') < right.indexOf('<AdsterraDisplayBanner viewport="desktop" />'));
+ assert.ok(right.indexOf('<HeardNotHurtPromo />') < right.indexOf('<AdsterraDisplayBanner viewport="mobile" />'));
  assert.ok(right.indexOf('<LatenteNotas />') < right.indexOf('<AdsterraDisplayBanner viewport="mobile" />'));
  assert.match(ads,/window\.matchMedia\("\(max-width: 800px\)"\)/);
  assert.match(css,/\.home-right-column > \.latente-display-ad--mobile/);
