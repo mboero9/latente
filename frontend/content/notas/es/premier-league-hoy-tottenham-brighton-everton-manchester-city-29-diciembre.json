@@ -1,0 +1,122 @@
+{
+  "idioma": "es",
+  "slug": "premier-league-hoy-tottenham-brighton-everton-manchester-city-29-diciembre",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Premier League",
+  "titulo": "Premier League hoy: el City puede quedar a un punto del Arsenal. Horarios y dónde ver",
+  "bajada": "Tottenham recibe al Brighton en Londres y, 45 minutos después, Manchester City visita al Everton en Liverpool. La agenda del martes 29 de diciembre para Argentina.",
+  "autor": "latente. news",
+  "publicado": "2026-12-29T13:37:00-03:00",
+  "principal": true,
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Premier League",
+    "color": "#07345c",
+    "icono": "futbol",
+    "titular": [
+      "La Premier de hoy"
+    ],
+    "dato": "Fecha 18",
+    "alt": "Camisetas titulares y escudos de Tottenham, Brighton, Everton y Manchester City con los horarios de Argentina.",
+    "archivoEditorial": {
+      "origen": "Agenda de Latente con modelos titulares 2026/27 de referencia, escudos de clubes y fondo de estadio generado con IA.",
+      "marca": "Latente News"
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El **Manchester City** tiene la oportunidad de cerrar el año a un punto del Arsenal. Llega a Liverpool con 34 unidades, cuatro menos que el líder. Si le gana al Everton, se irá a dormir con 37 y le dejará la presión al equipo de Londres, que juega mañana."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Martes 29 de diciembre en Argentina",
+      "columnas": [
+        "Hora",
+        "Partido",
+        "Dónde ver"
+      ],
+      "filas": [
+        [
+          "16:30",
+          "Tottenham vs. Brighton",
+          "Disney+ Premium"
+        ],
+        [
+          "17:15",
+          "Everton vs. Manchester City",
+          "Disney+ Premium"
+        ]
+      ],
+      "datos": "Premier League y TN · Fecha 18. Horarios de Argentina."
+    },
+    {
+      "tipo": "h2",
+      "texto": "16:30 | Tottenham y Brighton abren la fecha"
+    },
+    {
+      "tipo": "p",
+      "texto": "La primera pelota de la jornada va a rodar en el **Tottenham Hotspur Stadium**. Para quienes quieran seguir los dos partidos, hay un detalle en la programación. Cuando arranque el encuentro en Liverpool, en Londres todavía se estará jugando el cierre del primer tiempo."
+    },
+    {
+      "tipo": "h2",
+      "texto": "17:15 | El City vuelve a una cancha donde dejó dos puntos"
+    },
+    {
+      "tipo": "p",
+      "texto": "La última vez que el City visitó al Everton por la Premier, el 4 de mayo, hubo seis goles y ningún ganador. Aquel **3 a 3** en el Hill Dickinson Stadium es el antecedente más cercano entre los dos."
+    },
+    {
+      "tipo": "p",
+      "texto": "Esta vez el Everton llega con siete partidos sin ganar y viene de perder 2 a 0 en casa ante Sunderland. El City, en cambio, aprovechó el Boxing Day para descontarle dos puntos al Arsenal. Ganó 2 a 1 en Newcastle y al día siguiente el puntero empató 1 a 1 con Crystal Palace."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Seguí los resultados en Latente",
+      "url": "/"
+    },
+    {
+      "texto": "Más fútbol en Latente News",
+      "url": "/noticias/futbol/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Disney+",
+      "titulo": "Ver en Disney+ Argentina",
+      "url": "https://www.disneyplus.com/es-ar/"
+    },
+    {
+      "medio": "Premier League",
+      "titulo": "Programación de la fecha 18",
+      "url": "https://www.premierleague.com/en/news/4790704"
+    },
+    {
+      "medio": "Manchester City",
+      "titulo": "La previa del City en Liverpool",
+      "url": "https://es.mancity.com/news/mens/horarios-everton-city-jornada-17-premier-league-63933908"
+    },
+    {
+      "medio": "DSPORTS",
+      "titulo": "Antecedentes y tabla",
+      "url": "https://www.directvsports.com/futbol/everton-vs.-manchester-city-juegan-hoy-todo-lo-que-tenes-que-saber-del-partido-de-la-premier-league-20261226-0018.html"
+    },
+    {
+      "medio": "TN",
+      "titulo": "Transmisión de Tottenham y Brighton",
+      "url": "https://tn.com.ar/deportes/futbol/2026/12/29/tottenham-vs-brighton-en-vivo-por-la-fecha-18-de-la-premier-league-hora-donde-ver-y-formaciones/"
+    },
+    {
+      "medio": "TN",
+      "titulo": "Transmisión de Everton y Manchester City",
+      "url": "https://tn.com.ar/deportes/futbol/2026/12/29/everton-vs-manchester-city-en-vivo-por-la-fecha-18-de-la-premier-league-hora-donde-ver-y-formaciones/"
+    }
+  ],
+  "preguntaInstagram": "¿El City se pone a un punto del Arsenal?"
+}
