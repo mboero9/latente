@@ -1,0 +1,123 @@
+{
+  "idioma": "es",
+  "slug": "messi-nueva-elda-futsal-inocentada-eldense",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "Fútbol español",
+  "titulo": "¿Messi compró otro club en España? La inocentada que salió de Elda y cruzó el Atlántico",
+  "bajada": "Cinco días después de que Leo saludara a los hinchas del Eldense por Navidad, el Nueva Elda de futsal lo presentó como dueño. El entorno del rosarino desmintió la operación.",
+  "autor": "latente. news",
+  "publicado": "2026-12-29T15:17:00-03:00",
+  "principal": true,
+  "portada": {
+    "escena": "futbol",
+    "kicker": "España",
+    "color": "#07223c",
+    "icono": "futbol",
+    "titular": [
+      "¿Otro club para Messi?",
+      "¡Era una inocentada!"
+    ],
+    "dato": "Elda • España",
+    "alt": "Composición editorial con la foto de Lionel Messi de traje, un fondo de Wall Street y los escudos del Eldense y del Nueva Elda.",
+    "archivoEditorial": {
+      "origen": "Foto y escudos de la captura aportada. Fondo de Wall Street generado con IA y marcas oficiales de Latente.",
+      "marca": "Latente News"
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El **23 de diciembre**, Lionel Messi les mandó un saludo de Navidad a los vecinos de Elda. El **28**, un club de la misma ciudad le dio la bienvenida como nuevo dueño. Para entender cómo una broma española terminó convertida en noticia en la Argentina, hay que mirar qué escudo acompañaba cada mensaje."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Dos escudos y una sola compra"
+    },
+    {
+      "tipo": "p",
+      "texto": "En su saludo de Instagram, Leo había etiquetado al **Club Deportivo Eldense**. Es el equipo de fútbol de la provincia de Alicante que el argentino compró en octubre. En ese mensaje les agradeció el apoyo a los hinchas y les pidió que siguieran unidos."
+    },
+    {
+      "tipo": "p",
+      "texto": "La bienvenida del lunes salió de otra cuenta, la del **Club Deportivo Nueva Elda Fútbol Sala**. El comunicado vinculaba la supuesta llegada del capitán argentino con el Eldense. Con ese dato tan familiar para los vecinos, la historia parecía cerrar."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "¿Qué pasó en Elda?",
+      "columnas": [
+        "Fecha",
+        "Club",
+        "Qué ocurrió"
+      ],
+      "filas": [
+        [
+          "1 de octubre",
+          "CD Eldense",
+          "Anunció la compra de Messi"
+        ],
+        [
+          "23 de diciembre",
+          "CD Eldense",
+          "Leo saludó a los hinchas"
+        ],
+        [
+          "28 de diciembre",
+          "Nueva Elda FS",
+          "Publicó la inocentada"
+        ]
+      ],
+      "datos": "Comunicados del CD Eldense y publicación del Nueva Elda FS."
+    },
+    {
+      "tipo": "h2",
+      "texto": "La pista estaba en el calendario"
+    },
+    {
+      "tipo": "p",
+      "texto": "El anuncio coincidió con el **Día de los Santos Inocentes**. Para cuando el entorno de Messi desmintió la compra, en las redes ya circulaban placas que sumaban al Nueva Elda a la lista de inversiones del rosarino."
+    },
+    {
+      "tipo": "p",
+      "texto": "¿Entonces, de qué club de Elda es dueño Messi? Del **Eldense**, el que juega al fútbol de once. El equipo de futsal se quedó con la broma del año en la ciudad."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de fútbol",
+      "url": "/noticias/futbol/"
+    },
+    {
+      "texto": "Partidos y resultados en Latente",
+      "url": "/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "CD Eldense",
+      "titulo": "Cambio de propiedad",
+      "url": "https://www.cdeldense.es/noticias/leo-messi-nuevo-propietario-del-cd-eldense"
+    },
+    {
+      "medio": "CD Eldense",
+      "titulo": "Saludo navideño",
+      "url": "https://www.cdeldense.es/noticias/leo-messi-felicita-la-navidad-a-elda-y-a-toda-la-familia-del-deportivo"
+    },
+    {
+      "medio": "Mundo Deportivo",
+      "titulo": "La inocentada del Nueva Elda",
+      "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261229/1004267935/inocentada-sobre-messi-engano-medios.html"
+    },
+    {
+      "medio": "Nostresport",
+      "titulo": "Desmentida del entorno de Messi",
+      "url": "https://nostresport.com/messi-nueva-elda-inocentada-compra-club-futsal/"
+    }
+  ],
+  "preguntaInstagram": "¿Te la creíste o viste la fecha del comunicado?"
+}
