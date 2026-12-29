@@ -1304,6 +1304,7 @@ function FixturesView({
           {!league && <Suspense fallback={null}><LatenteNotas /></Suspense>}
           {!league && <Suspense fallback={null}><SeatflipPromo /></Suspense>}
           {!league && <HeardNotHurtPromo />}
+          {!league && <AdsterraDisplayBanner viewport="desktop" />}
           {!league && <AdsterraDisplayBanner viewport="mobile" />}
           {league && <MiniTable league={league} />}
           {league && <Suspense fallback={null}><LatenteNotas sport={league.id === 253 ? "mls" : "futbol"} fallback={<LatenteNews sport="futbol" compact vertical />} /></Suspense>}
