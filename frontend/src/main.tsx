@@ -1301,7 +1301,7 @@ function FixturesView({
           {league?.id !== 253 && spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}
           {!league && multiSportFocus && <MultiSportFocus pick={multiSportFocus}/>}
           {!league && !spotlight && !multiSportFocus && !loading && <div class="focus-placeholder panel" role="status"><strong>En foco</strong><p>No hay partidos en vivo confirmados en este momento.</p><a class="panel-link" href="/partidos-hoy/">Ver los partidos de hoy ↗</a></div>}
-          {!league && <Suspense fallback={null}><LatenteNotas desktopAd={<AdsterraDisplayBanner viewport="desktop" />} /></Suspense>}
+          {!league && <Suspense fallback={null}><LatenteNotas /></Suspense>}
           {!league && <Suspense fallback={null}><SeatflipPromo /></Suspense>}
           {!league && <HeardNotHurtPromo />}
           {!league && <AdsterraDisplayBanner viewport="mobile" />}

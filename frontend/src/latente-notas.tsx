@@ -1,3 +1,4 @@
+import { AdsterraDisplayBanner } from "./ads";
 import { useEffect, useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import type { Language } from "./i18n";
@@ -51,7 +52,7 @@ function NotaImagen({ note, main }: { note: Nota; main: boolean }) {
   </span>;
 }
 
-export function LatenteNotas({ sport, fallback, desktopAd }: { sport?: string; fallback?: ComponentChildren; desktopAd?: ComponentChildren }) {
+export function LatenteNotas({ sport, fallback }: { sport?: string; fallback?: ComponentChildren }) {
   const language = useSiteLanguage(), t = TEXTS[language], clima = useClima(language);
   const [notes, setNotes] = useState<{ language: Language; items: Nota[]; order: string[] } | null>(null);
   const [error, setError] = useState(false);
@@ -82,6 +83,7 @@ export function LatenteNotas({ sport, fallback, desktopAd }: { sport?: string; f
   const items = category === "all" ? inScope : inScope.filter(note => note.deporte === category);
   const today = new Date().toLocaleDateString(t.locale, { day: "numeric", month: "long", year: "numeric" });
   const shown = items.slice(0, more ? 24 : VISIBLES);
+  const desktopAd = !sport && <AdsterraDisplayBanner viewport="desktop" />;
   const cards: ComponentChildren[] = shown.map((note, index) =>
       // La primera va a lo ancho; si después queda una sola en la última fila, también.
       <a key={note.url} class={`latente-nota${index === 0 ? " es-principal" : index === shown.length - 1 && shown.length % 2 === 0 ? " es-ancha" : ""}`} href={note.url}>
