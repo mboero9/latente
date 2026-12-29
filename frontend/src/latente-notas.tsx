@@ -51,7 +51,7 @@ function NotaImagen({ note, main }: { note: Nota; main: boolean }) {
   </span>;
 }
 
-export function LatenteNotas({ sport, fallback }: { sport?: string; fallback?: ComponentChildren }) {
+export function LatenteNotas({ sport, fallback, desktopAd }: { sport?: string; fallback?: ComponentChildren; desktopAd?: ComponentChildren }) {
   const language = useSiteLanguage(), t = TEXTS[language], clima = useClima(language);
   const [notes, setNotes] = useState<{ language: Language; items: Nota[]; order: string[] } | null>(null);
   const [error, setError] = useState(false);
@@ -82,6 +82,16 @@ export function LatenteNotas({ sport, fallback }: { sport?: string; fallback?: C
   const items = category === "all" ? inScope : inScope.filter(note => note.deporte === category);
   const today = new Date().toLocaleDateString(t.locale, { day: "numeric", month: "long", year: "numeric" });
   const shown = items.slice(0, more ? 24 : VISIBLES);
+  const cards: ComponentChildren[] = shown.map((note, index) =>
+      // La primera va a lo ancho; si después queda una sola en la última fila, también.
+      <a key={note.url} class={`latente-nota${index === 0 ? " es-principal" : index === shown.length - 1 && shown.length % 2 === 0 ? " es-ancha" : ""}`} href={note.url}>
+        <h3>{note.titulo}</h3>
+        {index === 0 && <p>{note.bajada}</p>}
+        <span class="latente-nota-firma">{t.by} <Autor name={note.autor} /> · {note.nombre_deporte}</span>
+        <NotaImagen note={note} main={index === 0} />
+      </a>);
+  // El anuncio ocupa una fila completa después de la primera noticia y el primer par.
+  if (desktopAd) cards.splice(3, 0, desktopAd);
   return <section class="latente-news latente-notas panel latente-news--vertical" aria-label={t.latest}>
     <header class="latente-news-header latente-notas-cabezal" data-no-translate>
       <h2><a href={NEWS_PATH[language]}>{["claro", "oscuro"].map(theme => <img key={theme} class={`logo-${theme}`} src={`/images/brand/latente-news-cursiva-${theme}-1120.webp`} srcset={`/images/brand/latente-news-cursiva-${theme}-560.webp 560w, /images/brand/latente-news-cursiva-${theme}-1120.webp 1120w`} sizes="230px" width="1120" height="205" alt="Latente News" loading="lazy" />)}</a></h2>
@@ -90,16 +100,10 @@ export function LatenteNotas({ sport, fallback }: { sport?: string; fallback?: C
     </header>
     {categories.length > 1 && <NewsFilters categories={categories} category={category} onSelect={id => { setCategory(id); setMore(false); }}
       labels={{ heading: t.bySport, all: t.every, names: Object.fromEntries(inScope.map(note => [note.deporte, note.nombre_deporte])) }} />}
-    {items.length ? <div class="latente-notas-diario" data-no-translate>{shown.map((note, index) =>
-      // La primera va a lo ancho; si después queda una sola en la última fila, también.
-      <a key={note.url} class={`latente-nota${index === 0 ? " es-principal" : index === shown.length - 1 && shown.length % 2 === 0 ? " es-ancha" : ""}`} href={note.url}>
-        <h3>{note.titulo}</h3>
-        {index === 0 && <p>{note.bajada}</p>}
-        <span class="latente-nota-firma">{t.by} <Autor name={note.autor} /> · {note.nombre_deporte}</span>
-        <NotaImagen note={note} main={index === 0} />
-      </a>)}</div>
+    {items.length ? <div class="latente-notas-diario" data-no-translate>{cards}</div>
       : <div class="latente-news-no-data" data-no-translate role="status"><div><strong>{error ? t.error : t.loading}</strong></div>
         {error && <button type="button" onClick={() => setAttempt(value => value + 1)}>{t.retry}</button>}</div>}
+    {!items.length && (error || ready) && desktopAd}
     {items.length > 0 && <footer class="latente-news-footer" data-no-translate>
       {items.length > VISIBLES && <button type="button" aria-expanded={more} onClick={() => setMore(value => !value)}>{more ? t.less : t.more}</button>}
       <a href={NEWS_PATH[language]}>{t.all}</a></footer>}

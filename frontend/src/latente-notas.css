@@ -29,3 +29,5 @@
 .latente-notas .latente-news-no-data button{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--green);font-weight:750}
 /* En el riel angosto de cada deporte va una sola columna. */
 @container (max-width:310px){.latente-notas-diario{grid-template-columns:minmax(0,1fr)}.latente-notas .latente-nota:not(.es-principal) h3{font-size:1rem}}
+
+.latente-notas-diario > .latente-display-ad--desktop{grid-column:1/-1;margin-block:12px}
