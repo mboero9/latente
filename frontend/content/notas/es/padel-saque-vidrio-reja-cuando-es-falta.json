@@ -1,0 +1,107 @@
+{
+  "idioma": "es",
+  "slug": "padel-saque-vidrio-reja-cuando-es-falta",
+  "deporte": "padel",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "Pádel",
+  "autor": "latente. news",
+  "publicado": "2026-12-29T01:07:01-03:00",
+  "portada": {
+    "escena": "padel",
+    "kicker": "Reglas de pádel",
+    "color": "#007386",
+    "icono": "padel",
+    "titular": [
+      "¿Vidrio o reja?"
+    ],
+    "dato": "Reglas FIP",
+    "alt": "Una jugadora devuelve una pelota baja en una cancha azul. ¿Vidrio o reja?",
+    "archivoEditorial": {
+      "origen": "Fotografía real de Unsplash, diseño Latente con textura de fondo generada con IA y logo oficial. https://unsplash.com/photos/a-young-woman-holding-a-tennis-racquet-on-a-tennis-court-WnxmzCNuDmU",
+      "marca": "Latente News"
+    },
+    "version": 1
+  },
+  "titulo": "El saque de pádel picó adentro y tocó la reja. ¿Vale o es falta?",
+  "bajada": "La pelota puede tocar el vidrio después del primer pique. Si roza la malla metálica, la decisión cambia. Qué hacer cuando también toca la red.",
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Sacás cruzado, la pelota pica sobre la línea y se va contra el lateral. El rival frena la paleta y canta falta. Desde tu lado viste clarísimo que entró. Los dos pueden tener razón. **La línea cuenta como buena**, pero todavía importa qué tocó la pelota después del pique."
+    },
+    {
+      "tipo": "p",
+      "texto": "Si el saque entró en el cuadro correcto sin rozar la red y la pelota rebota en el vidrio, el punto sigue. El que recibe puede esperar esa salida de pared para devolver. Tiene que pegarle antes de que pique por segunda vez en el piso."
+    },
+    {
+      "tipo": "p",
+      "texto": "Si en cambio la pelota toca la **reja metálica antes del segundo pique**, el saque es falta. También lo es si primero da en el vidrio y después alcanza la reja sin haber vuelto a picar ni haber sido devuelta."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Cuatro saques que pican adentro",
+      "datos": "Reglamento FIP · 2026",
+      "columnas": [
+        "Recorrido de la pelota",
+        "Fallo"
+      ],
+      "filas": [
+        [
+          "Pique y vidrio",
+          "Sigue el punto"
+        ],
+        [
+          "Pique y reja",
+          "Falta"
+        ],
+        [
+          "Red, pique y vidrio sin reja",
+          "Se repite el saque"
+        ],
+        [
+          "Red, pique y reja antes del segundo pique",
+          "Falta"
+        ]
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "Si rozó la red, ¿se recupera el primer saque?"
+    },
+    {
+      "tipo": "p",
+      "texto": "Imaginá que erraste el primero. En el segundo, la pelota toca la faja, pasa al cuadro correcto y rebota dos veces en el piso sin tocar la reja. Se repite **el segundo servicio**. El primero ya lo habías perdido."
+    },
+    {
+      "tipo": "p",
+      "texto": "Cambiá un solo detalle en esa jugada. Si después de rozar la red y picar adentro la pelota llega a la reja antes del segundo pique, hay doble falta y el punto es para la pareja que recibe."
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "FIP",
+      "titulo": "Reglas del pádel, servicio y devolución",
+      "url": "https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Reglas-del-Padel-1.pdf#page=16"
+    },
+    {
+      "medio": "PadelStar",
+      "titulo": "El segundo bote y la repetición del saque",
+      "url": "https://padelstar.es/reglas-de-padel/padel-saque-2-botes/"
+    }
+  ],
+  "preguntaInstagram": "¿Qué jugada del saque genera más discusiones en tu grupo?",
+  "enlaces": [
+    {
+      "texto": "Cómo se juega el Star Point",
+      "url": "/noticias/padel-star-point-tercer-iguales-quien-recibe/"
+    },
+    {
+      "texto": "Más de pádel",
+      "url": "/noticias/padel/"
+    }
+  ]
+}
