@@ -1,0 +1,109 @@
+{
+  "idioma": "es",
+  "slug": "boca-ander-herrera-mateo-del-blanco-libertadores",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Fútbol argentino",
+  "titulo": "El guiño de Ander Herrera al lateral que busca Boca para la Libertadores",
+  "bajada": "Mateo Del Blanco recibió un elogio desde Zaragoza. Mientras Boca negocia con el Estrasburgo, el exvolante xeneize contó qué impresión le dejó el zurdo de Unión.",
+  "autor": "latente. news",
+  "publicado": "2026-12-29T12:29:00-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Mercado de pases",
+    "color": "#12376a",
+    "icono": "futbol",
+    "titular": [
+      "El guiño de Herrera"
+    ],
+    "dato": "Boca • Libertadores 2027",
+    "alt": "Collage ilustrativo de Latente con Ander Herrera en su etapa en Boca y Mateo Del Blanco con la camiseta del Estrasburgo.",
+    "archivoEditorial": {
+      "origen": "Collage recreado con IA a partir de referencias fotográficas el 29 de diciembre de 2026, con logo oficial de Latente.",
+      "marca": "Latente News"
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El nombre de **Mateo Del Blanco** apareció en una publicación de Davoo Xeneize sobre el mercado de pases de Boca. Entre los comentarios se coló el de un hincha que hasta hace seis meses compartía vestuario con los jugadores del club."
+    },
+    {
+      "tipo": "p",
+      "texto": "Era **Ander Herrera**. Desde Zaragoza, el español puso al lateral entre los futbolistas que más lo impresionaron durante su paso por la Argentina. Y se aseguró de que se entendiera el sentido del elogio: “Me sorprendió, para bien”."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Dos apellidos parecidos para una misma banda"
+    },
+    {
+      "tipo": "p",
+      "texto": "En la planilla de Rodolfo Arruabarrena, la llegada de Del Blanco permitiría darle descanso a **Lautaro Blanco**. El titular jugó casi sin pausa en el cierre del año y el Vasco tuvo a Malcom Braida como alternativa. Con la Libertadores 2027 en el calendario, Boca busca otro lateral de oficio."
+    },
+    {
+      "tipo": "p",
+      "texto": "El santafesino conoce bien ese recorrido por la izquierda. Hace apenas un semestre pasó de Unión al Estrasburgo. En Francia tuvo poco lugar, aunque en sus seis partidos alcanzó a dar dos asistencias."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "Del Blanco en Estrasburgo",
+      "items": [
+        {
+          "valor": "6",
+          "texto": "Partidos disputados"
+        },
+        {
+          "valor": "2",
+          "texto": "Asistencias"
+        }
+      ],
+      "datos": "DeporTV, al 28 de diciembre de 2026."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué tiene que resolver Boca con el Estrasburgo"
+    },
+    {
+      "tipo": "p",
+      "texto": "Según TyC Sports, Boca apunta a un **préstamo con opción de compra**. La fórmula le permitiría contar con el zurdo para la Copa y decidir más adelante si compra su pase. Para el club francés implicaría dejar salir a un jugador que acaba de incorporar."
+    },
+    {
+      "tipo": "p",
+      "texto": "Herrera ya dio su voto en público. La respuesta que espera Boca ahora tiene que llegar de Francia. Por el momento, los clubes no anunciaron un acuerdo."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más de Latente News",
+      "url": "/noticias/futbol/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Bolavip",
+      "titulo": "El comentario de Herrera sobre Del Blanco",
+      "url": "https://bolavip.com/ar/boca/ander-herrera-le-recomendo-un-refuerzo-a-boca-para-la-copa-libertadores-me-sorprendio-para-bien"
+    },
+    {
+      "medio": "TyC Sports",
+      "titulo": "La fórmula que analiza Boca",
+      "url": "https://www.tycsports.com/boca-juniors/boca-avanza-mateo-del-blanco-id776570.html"
+    },
+    {
+      "medio": "El Gráfico",
+      "titulo": "El pedido de Arruabarrena",
+      "url": "https://www.elgrafico.com.ar/articulo/primera-division/104697/boca-negocia-por-mateo-del-blanco-como-le-fue-en-europa-y-por-que-desperto-el-interes-del-xeneize"
+    },
+    {
+      "medio": "DeporTV",
+      "titulo": "Los números en Francia",
+      "url": "https://deportv.gob.ar/futbol/boca-contratacion-mateo-blanco-nid%3A20058"
+    }
+  ],
+  "preguntaInstagram": "¿Traerías a Mateo Del Blanco para competir con Lautaro Blanco por el puesto?",
+  "principal": true
+}
