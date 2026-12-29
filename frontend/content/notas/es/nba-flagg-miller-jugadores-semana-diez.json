@@ -1,0 +1,96 @@
+{
+  "idioma": "es",
+  "slug": "nba-flagg-miller-jugadores-semana-diez",
+  "deporte": "nba",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "NBA",
+  "titulo": "Flagg hizo historia ante Phoenix y comparte el premio semanal con Miller",
+  "bajada": "La NBA eligió al alero de Dallas en el Oeste y al de Charlotte en el Este. Flagg cerró la semana con más de 36 puntos y 12 asistencias por partido.",
+  "autor": "latente. news",
+  "publicado": "2026-12-29T00:03:00-03:00",
+  "portada": {
+    "escena": "basquet",
+    "kicker": "NBA",
+    "color": "#007386",
+    "icono": "basquet",
+    "titular": [
+      "Flagg y Miller"
+    ],
+    "dato": "Semana 10",
+    "alt": "Collage ilustrativo con IA de Latente. Cooper Flagg y Brandon Miller con las insignias de Dallas y Charlotte.",
+    "archivoEditorial": {
+      "origen": "Collage ilustrado con IA para Latente el 29 de diciembre de 2026, con logo oficial de Latente.",
+      "marca": "Latente News"
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "**Cooper Flagg** metió 41 puntos contra Phoenix y todavía encontró tiempo para repartir 15 asistencias. Según la NBA, nadie tan joven había llegado a los 40 puntos y 15 pases de gol en un mismo partido de la liga."
+    },
+    {
+      "tipo": "p",
+      "texto": "Ese partido ayudó al alero de Dallas a quedarse con el premio al mejor jugador de la semana en el Oeste. En el Este, la NBA eligió a **Brandon Miller**, de los Charlotte Hornets. La distinción abarca los partidos disputados entre el 21 y el 27 de diciembre."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Promedios en la semana 10",
+      "datos": "NBA, 21 al 27 de diciembre",
+      "columnas": [
+        "Jugador",
+        "Puntos",
+        "Rebotes",
+        "Asistencias"
+      ],
+      "filas": [
+        [
+          "Flagg",
+          "36,3",
+          "7,3",
+          "12,3"
+        ],
+        [
+          "Miller",
+          "25,3",
+          "4,5",
+          "4,3"
+        ]
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "Dallas ganó los tres"
+    },
+    {
+      "tipo": "p",
+      "texto": "Los Mavericks terminaron ese tramo con tres victorias en tres partidos. El promedio de asistencias de Flagg da una idea de cuánto incidió en el ataque incluso cuando la pelota salía de sus manos. Sus compañeros convirtieron más de doce tiros por noche a partir de sus pases."
+    },
+    {
+      "tipo": "p",
+      "texto": "En Charlotte, Miller superó los 25 puntos de media y aportó casi tantos pases de gol como rebotes. Esas cifras corresponden a la décima semana de competencia de la temporada 2026/27, la que la liga cerró el domingo."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más de Latente News",
+      "url": "/noticias/nba/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NBA",
+      "titulo": "Ganadores y estadísticas de la semana 10",
+      "url": "https://www.nba.com/news/nba-players-of-the-week-cooper-flagg-brandon-miller-week-10"
+    },
+    {
+      "medio": "RealGM",
+      "titulo": "El invicto de Dallas y los premios semanales",
+      "url": "https://basketball.realgm.com/wiretap/289132/Cooper-Flagg-Brandon-Miller-Named-NBAs-Players-Of-Week-10"
+    }
+  ],
+  "preguntaInstagram": "¿Qué te sorprendió más de Flagg ante Phoenix, los 41 puntos o las 15 asistencias?"
+}
