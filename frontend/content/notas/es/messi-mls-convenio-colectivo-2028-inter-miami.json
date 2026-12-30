@@ -1,0 +1,132 @@
+{
+  "idioma": "es",
+  "slug": "messi-mls-convenio-colectivo-2028-inter-miami",
+  "deporte": "mls",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "MLS",
+  "titulo": "Messi y el futuro de la MLS: el convenio colectivo que puede marcar el 2028",
+  "bajada": "La renovación del acuerdo laboral coincide con el nuevo calendario de la liga y con la etapa final del contrato del argentino en Inter Miami. Qué está confirmado y qué podría pasar.",
+  "autor": "latente. news",
+  "publicado": "2026-12-29T23:15:00-03:00",
+  "principal": true,
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Análisis MLS",
+    "color": "#f4a6c6",
+    "icono": "futbol",
+    "titular": [
+      "Messi y el futuro",
+      "de la MLS"
+    ],
+    "dato": "Convenio colectivo • 2028",
+    "alt": "Ilustración editorial generada con IA de Lionel Messi con camiseta de Inter Miami y los emblemas de la MLS y el club.",
+    "archivoEditorial": {
+      "origen": "Composición editorial original generada con IA; identidad oficial de Latente como referencia. No representa una reunión o anuncio real.",
+      "marca": "Latente News"
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El impacto de Lionel Messi en Estados Unidos ya no se mide únicamente por sus goles. Su presencia en Inter Miami puede tener peso en el debate sobre cuánto y cómo se remunera a los futbolistas de la MLS. Un informe difundido este martes plantea que el rosarino podría convertirse en un punto de referencia para el sindicato de jugadores cuando se discuta la próxima renovación del convenio colectivo."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Una fecha que cambia el escenario"
+    },
+    {
+      "tipo": "p",
+      "texto": "El acuerdo entre la MLS y la asociación de futbolistas (MLSPA) tiene vigencia inicial hasta el **31 de enero de 2028**. Su artículo 3 contempla renovaciones anuales salvo que una de las partes comunique su intención de finalizarlo o modificarlo con la antelación prevista. No existe una suspensión automática de la competición al llegar esa fecha."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "Las fechas que marcarán el futuro de la MLS",
+      "hitos": [
+        {
+          "fecha": "Febrero–mayo de 2027",
+          "titulo": "Temporada de transición",
+          "texto": "Sprint Season: 14 jornadas regulares y playoffs."
+        },
+        {
+          "fecha": "Julio de 2027",
+          "titulo": "Nuevo calendario",
+          "texto": "Comienza la temporada 2027/28."
+        },
+        {
+          "fecha": "31 de enero de 2028",
+          "titulo": "Convenio colectivo",
+          "texto": "Finaliza su vigencia inicial, durante el receso invernal."
+        },
+        {
+          "fecha": "2028",
+          "titulo": "Contrato de Messi",
+          "texto": "Inter Miami anunció su continuidad hasta el final de la temporada 2028."
+        }
+      ],
+      "datos": "Calendario oficial MLS, convenio MLSPA e Inter Miami CF."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El peso económico del argentino"
+    },
+    {
+      "tipo": "p",
+      "texto": "La guía salarial de la MLSPA recoge para Messi en 2026 una remuneración base anual de 25 millones de dólares y una compensación garantizada de aproximadamente 28,33 millones. Esas cifras corresponden al reporte del sindicato y no equivalen necesariamente a todos los ingresos comerciales del jugador. Su repercusión global podría servir como referencia en las discusiones sobre salarios, presupuestos y condiciones de contratación."
+    },
+    {
+      "tipo": "p",
+      "texto": "La otra cara de la negociación es la sostenibilidad del negocio cuando la estrella argentina deje de jugar. Para los propietarios, el reto es consolidar una liga capaz de atraer público y talento sin depender de un solo nombre; para los futbolistas, el desafío es que el crecimiento de la competición se refleje en mejores condiciones. Son escenarios de análisis, no posturas oficialmente anunciadas por las partes."
+    },
+    {
+      "tipo": "h2",
+      "texto": "¿Puede haber un parate?"
+    },
+    {
+      "tipo": "p",
+      "texto": "La transición al calendario de julio a mayo agrega importancia al momento de la negociación. La MLS prevé una pausa invernal sin partidos en enero y la reanudación en febrero. Un eventual conflicto laboral podría complicar el regreso de la actividad si las partes no alcanzaran un entendimiento. Por ahora no existe un anuncio de huelga, cierre patronal ni suspensión de encuentros. La continuidad de Messi y el acuerdo colectivo son asuntos relacionados por el contexto, pero jurídicamente distintos."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de la MLS",
+      "url": "/noticias/mls/"
+    },
+    {
+      "texto": "Seguí los resultados deportivos en Latente",
+      "url": "/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "MLSPA",
+      "titulo": "Convenio colectivo 2020–2028, artículo 3",
+      "url": "https://s3.amazonaws.com/mlspa/2020-2028-CBA-Long-Form_FINAL.pdf?mtime=20230221184117"
+    },
+    {
+      "medio": "Inter Miami CF",
+      "titulo": "Extensión del contrato de Lionel Messi",
+      "url": "https://www.intermiamicf.com/news/inter-miami-cf-signs-leo-messi-to-contract-extension"
+    },
+    {
+      "medio": "MLS",
+      "titulo": "Calendario y temporada de transición 2027",
+      "url": "https://es.mlssoccer.com/sprintseason2027/faq"
+    },
+    {
+      "medio": "MLSPA",
+      "titulo": "Guía salarial de la MLS",
+      "url": "https://www.mlsplayers.org/salary-guide"
+    },
+    {
+      "medio": "Bolavip US",
+      "titulo": "Informe sobre el posible papel de Messi en las conversaciones laborales",
+      "url": "https://bolavip.com/en/soccer/lionel-messi-could-be-a-decisive-factor-in-mls-collective-bargaining-talks-next-year"
+    }
+  ],
+  "preguntaInstagram": "¿Creés que el impacto de Messi debería reflejarse en mejores condiciones para todos los jugadores?"
+}
