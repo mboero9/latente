@@ -47,35 +47,34 @@
     marco.src = origen + "/ads/adsterra-300x250.html";
     aviso.appendChild(marco);
   }
-  // Leaderboard horizontal: se utiliza el formato nativo de 728×90 y no se solicita en móvil.
+  // Un solo formato nativo por navegación: 728×90 en escritorio, 320×50 en móvil.
   var superior = d.querySelector(".aviso-horizontal");
-  if (superior && w.location.origin === "https://latente.ar" && w.matchMedia) {
-    var pantalla = w.matchMedia("(min-width: 752px)");
-    var cargarSuperior = function () {
-      if (!pantalla.matches || superior.querySelector("iframe")) return;
-      var origenSuperior = "https://nginx-production-c1c2.up.railway.app";
-      var marcoSuperior = d.createElement("iframe");
-      marcoSuperior.title = superior.getAttribute("aria-label");
-      marcoSuperior.width = "728"; marcoSuperior.height = "90";
-      marcoSuperior.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
-      marcoSuperior.referrerPolicy = "strict-origin-when-cross-origin";
-      var mostrarSuperior = function (e) {
-        if (e.origin !== origenSuperior || e.source !== marcoSuperior.contentWindow || !e.data ||
-            e.data.source !== "latente-adsterra-header-banner" || e.data.status !== "markup-present") return;
-        superior.hidden = false;
-        w.clearTimeout(esperaSuperior);
-        w.removeEventListener("message", mostrarSuperior);
-      };
-      var esperaSuperior = w.setTimeout(function () {
-        w.removeEventListener("message", mostrarSuperior);
-        superior.remove();
-      }, 8000);
-      w.addEventListener("message", mostrarSuperior);
-      marcoSuperior.src = origenSuperior + "/ads/adsterra-728x90.html";
-      superior.appendChild(marcoSuperior);
+  if (superior && w.location.origin === "https://latente.ar" && w.matchMedia &&
+      w.matchMedia("(min-width: 320px)").matches) {
+    var escritorio = w.matchMedia("(min-width: 752px)").matches;
+    var formato = escritorio ? "728x90" : "320x50";
+    var origenSuperior = "https://nginx-production-c1c2.up.railway.app";
+    var marcoSuperior = d.createElement("iframe");
+    superior.setAttribute("data-formato", formato);
+    marcoSuperior.title = superior.getAttribute("aria-label");
+    marcoSuperior.width = escritorio ? "728" : "320";
+    marcoSuperior.height = escritorio ? "90" : "50";
+    marcoSuperior.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+    marcoSuperior.referrerPolicy = "strict-origin-when-cross-origin";
+    var mostrarSuperior = function (e) {
+      if (e.origin !== origenSuperior || e.source !== marcoSuperior.contentWindow || !e.data ||
+          e.data.source !== "latente-adsterra-header-banner" || e.data.status !== "markup-present") return;
+      superior.hidden = false;
+      w.clearTimeout(esperaSuperior);
+      w.removeEventListener("message", mostrarSuperior);
     };
-    cargarSuperior();
-    if (pantalla.addEventListener) pantalla.addEventListener("change", cargarSuperior);
+    var esperaSuperior = w.setTimeout(function () {
+      w.removeEventListener("message", mostrarSuperior);
+      superior.remove();
+    }, 8000);
+    w.addEventListener("message", mostrarSuperior);
+    marcoSuperior.src = origenSuperior + "/ads/adsterra-" + formato + ".html";
+    superior.appendChild(marcoSuperior);
   }
   // Un pedido por cada espacio de Google AdSense; si la red falla o está bloqueada, la página sigue igual.
   d.querySelectorAll("ins.adsbygoogle").forEach(function () { try { (w.adsbygoogle = w.adsbygoogle || []).push({}); } catch (_) { /* sin anuncio */ } });

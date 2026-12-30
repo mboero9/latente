@@ -1,4 +1,5 @@
 import test from "node:test";
+import { runInNewContext } from "node:vm";
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -345,8 +346,9 @@ test("el Adsterra horizontal reemplaza Google en el encabezado sin modificar el 
   assert.doesNotMatch(paginasListado("pt", [])[0].html, /class="aviso-horizontal"/);
   const js = readFileSync(new URL("../public/noticias.js", import.meta.url), "utf8");
   assert.match(js, /matchMedia\("\(min-width: 752px\)"\)/);
-  assert.match(js, /if \(!pantalla\.matches \|\| superior\.querySelector\("iframe"\)\) return;/);
-  assert.match(js, /\/ads\/adsterra-728x90\.html/);
+  assert.match(js, /matchMedia\("\(min-width: 320px\)"\)/);
+  assert.match(js, /var formato = escritorio \? "728x90" : "320x50"/);
+  assert.match(js, /\/ads\/adsterra-" \+ formato \+ "\.html/);
   assert.match(js, /\/ads\/adsterra-300x250\.html/);
   assert.match(js, /latente-adsterra-header-banner/);
   const banner = readFileSync(new URL("../public/ads/adsterra-728x90.html", import.meta.url), "utf8");
@@ -355,5 +357,64 @@ test("el Adsterra horizontal reemplaza Google en el encabezado sin modificar el 
   assert.match(banner, /data-cfasync="false" src="https:\/\/czernik\.org\/22\/[a-f0-9]+"/);
   assert.match(banner, /latente-adsterra-header-banner/);
   const css = readFileSync(new URL("../public/noticias.css", import.meta.url), "utf8");
-  assert.match(css, /@media\(max-width:751px\)\{\.aviso-horizontal:not\(\[hidden\]\)\{display:none\}\}/);
+  assert.match(css, /\.aviso-horizontal\[data-formato="728x90"\]:not\(\[hidden\]\)\{display:none\}/);
+  assert.match(css, /\.aviso-horizontal:not\(\[hidden\]\)\{padding-inline:0\}/);
+  const movil = readFileSync(new URL("../public/ads/adsterra-320x50.html", import.meta.url), "utf8");
+  assert.match(movil, /\x27height\x27 : 50/);
+  assert.match(movil, /\x27width\x27 : 320/);
+  assert.match(movil, /data-cfasync="false" src="https:\/\/czernik\.org\/22\/33ca3d18a03c73018b5986d4667f35ed"/);
+});
+
+test("la publicidad superior solicita un solo tamaño nativo según el ancho y oculta los fallos", () => {
+  const js = readFileSync(new URL("../public/noticias.js", import.meta.url), "utf8");
+  const simular = (ancho, origin = "https://latente.ar") => {
+    const frames = [], mensajes = new Set(), timers = new Map();
+    let id = 0, eliminado = false;
+    const aviso = {
+      hidden: true, atributos: {},
+      getAttribute: () => "Anuncios",
+      setAttribute(k, v) { this.atributos[k] = v; },
+      appendChild(f) { frames.push(f); },
+      remove() { eliminado = true; },
+    };
+    const window = {
+      location: { origin },
+      matchMedia: (q) => ({ matches: ancho >= Number(q.match(/\d+/)[0]) }),
+      setTimeout: (fn) => { timers.set(++id, fn); return id; },
+      clearTimeout: (n) => timers.delete(n),
+      addEventListener: (t, fn) => { if (t === "message") mensajes.add(fn); },
+      removeEventListener: (t, fn) => mensajes.delete(fn),
+    };
+    const document = {
+      querySelector: (s) => s === ".aviso-horizontal" ? aviso : null,
+      querySelectorAll: () => [],
+      addEventListener() {},
+      createElement: () => ({ contentWindow: {}, setAttribute() {} }),
+    };
+    runInNewContext(js, { window, document });
+    return { frames, aviso, mensajes, timers, eliminado: () => eliminado };
+  };
+  for (const [ancho, formato, w, h] of [[320, "320x50", "320", "50"], [390, "320x50", "320", "50"], [751, "320x50", "320", "50"], [752, "728x90", "728", "90"], [1366, "728x90", "728", "90"]]) {
+    const s = simular(ancho);
+    assert.equal(s.frames.length, 1);
+    const [iframe] = s.frames;
+    assert.equal(iframe.width, w);
+    assert.equal(iframe.height, h);
+    assert.equal(s.aviso.atributos["data-formato"], formato);
+    assert.ok(iframe.src.endsWith("/ads/adsterra-" + formato + ".html"));
+    assert.ok(s.aviso.hidden);
+    const [mostrar] = s.mensajes;
+    const evento = { origin: "https://nginx-production-c1c2.up.railway.app", source: iframe.contentWindow, data: { source: "latente-adsterra-header-banner", status: "markup-present" } };
+    mostrar({ ...evento, origin: "https://example.com" });
+    assert.ok(s.aviso.hidden);
+    mostrar(evento);
+    assert.equal(s.aviso.hidden, false);
+    assert.equal(s.mensajes.size, 0);
+  }
+  assert.equal(simular(319).frames.length, 0);
+  assert.equal(simular(390, "https://example.com").frames.length, 0);
+  const sinAnuncio = simular(390);
+  [...sinAnuncio.timers.values()][0]();
+  assert.ok(sinAnuncio.eliminado());
+  assert.equal(sinAnuncio.mensajes.size, 0);
 });
