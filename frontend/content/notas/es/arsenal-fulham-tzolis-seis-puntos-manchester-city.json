@@ -1,0 +1,106 @@
+{
+  "idioma": "es",
+  "slug": "arsenal-fulham-tzolis-seis-puntos-manchester-city",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "Premier League",
+  "titulo": "Arsenal lo dio vuelta en Fulham y cerró el año seis puntos arriba del City",
+  "bajada": "Bassey puso en ventaja al local en Craven Cottage. Hincapié y Tzolis cambiaron el partido antes del descanso y aprovecharon el empate del Manchester City ante Everton.",
+  "autor": "latente. news",
+  "publicado": "2026-12-30T19:34:26-03:00",
+  "principal": true,
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Premier League",
+    "color": "#b21832",
+    "icono": "futbol",
+    "titular": [
+      "Arsenal lo dio vuelta",
+      "Seis puntos de ventaja"
+    ],
+    "dato": "Fulham 1–2 Arsenal",
+    "alt": "Christos Tzolis y Calvin Bassey en la ilustración de Latente News para el triunfo de Arsenal ante Fulham.",
+    "epigrafe": "Christos Tzolis y Calvin Bassey. Fotomontaje ilustrativo de Latente News creado con IA.",
+    "archivoEditorial": {
+      "origen": "Ilustración editorial original generada con IA. Escudos identificativos de ambos clubes y marca propia de Latente News.",
+      "marca": "Latente News"
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Cuando **Calvin Bassey** adelantó al Fulham a los 11 minutos, el empate del Manchester City en cancha de Everton parecía un regalo que Arsenal podía dejar pasar. Media hora más tarde, Arsenal ya había hecho todo lo que necesitaba para terminar el año con **seis puntos de ventaja**."
+    },
+    {
+      "tipo": "p",
+      "texto": "El empate llegó por el ecuatoriano **Piero Hincapié**. Apenas ocho minutos después del gol de Bassey, el defensor puso el 1-1 en Craven Cottage. El golpe decisivo fue del griego **Christos Tzolis**, que a los 40 minutos marcó el 2-1 que se mantuvo hasta el final."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cuánto cambió la carrera con el City"
+    },
+    {
+      "tipo": "p",
+      "texto": "La diferencia entre los dos primeros era de cuatro puntos antes de la fecha. El martes, con Gerónimo Rulli en el arco, el City rescató un 0-0 ante Everton y la redujo a tres. Arsenal salió a jugar el miércoles con la posibilidad de duplicar esa distancia provisoria."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "Así quedó la punta",
+      "items": [
+        {
+          "valor": "41",
+          "texto": "Arsenal"
+        },
+        {
+          "valor": "35",
+          "texto": "Manchester City"
+        },
+        {
+          "valor": "6",
+          "texto": "Diferencia"
+        },
+        {
+          "valor": "18",
+          "texto": "Partidos de Arsenal"
+        }
+      ],
+      "datos": "Premier League, 30 de diciembre de 2026. Datos de Reuters."
+    },
+    {
+      "tipo": "p",
+      "texto": "Con la victoria, el campeón llegó a **41 puntos en 18 partidos**. El City quedó con 35. Incluso si Arsenal perdiera su próximo encuentro y el equipo de Manchester ganara el suyo, los londinenses seguirían solos en la punta."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Las tres atajadas de Rulli ante Everton",
+      "url": "/noticias/geronimo-rulli-tres-atajadas-manchester-city-everton/"
+    },
+    {
+      "texto": "Más noticias de fútbol",
+      "url": "/noticias/futbol/"
+    },
+    {
+      "texto": "Seguí los resultados y próximos partidos en Latente",
+      "url": "/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Reuters",
+      "titulo": "La jornada de la Premier en Londres y Manchester",
+      "url": "https://www.reuters.com/sports/soccer/arsenal-go-six-points-clear-with-win-fulham-man-utd-rise-2026-12-30/"
+    },
+    {
+      "medio": "DSports",
+      "titulo": "Los goles de Fulham y Arsenal",
+      "url": "https://www.directvsports.com/futbol/en-vivo-arsenal-controla-el-partido-2-1-sobre-fulham-en-el-complemento-20261227-0002.html"
+    }
+  ],
+  "preguntaInstagram": "¿Puede el City descontarle seis puntos al Arsenal?"
+}
