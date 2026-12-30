@@ -423,3 +423,16 @@ test("la publicidad superior solicita un solo tamaño nativo según el ancho y o
   assert.ok(sinAnuncio.eliminado());
   assert.equal(sinAnuncio.mensajes.size, 0);
 });
+
+test("la nota de Rulli muestra la captura de ESPN y el reproductor oficial sin atribuir la imagen a Latente", () => {
+  const n = notas.find((n) => n.slug === "geronimo-rulli-tres-atajadas-manchester-city-everton");
+  assert.ok(n);
+  const html = paginaNota(n, notas);
+  assert.match(html, /Captura de la transmisión de ESPN aportada por el lector/);
+  assert.match(html, /youtube-nocookie\.com\/embed\/XwLpmMKF5Xo/);
+  assert.match(html, /www\.youtube\.com\/watch\?v=XwLpmMKF5Xo/);
+  assert.doesNotMatch(html.match(/<figure class="portada">[\s\S]*?<\/figure>/)[0], /Ilustración: Latente/);
+  assert.equal(n.principal, true);
+  const portada = paginasListado("es", [n])[0].html;
+  assert.match(portada, /<article class="tarjeta principal"><a href="\/noticias\/geronimo-rulli-tres-atajadas-manchester-city-everton\//);
+});

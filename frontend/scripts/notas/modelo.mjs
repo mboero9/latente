@@ -179,6 +179,7 @@ export function validar(n, { archivo = "", imagenes = true, ahora = Date.now() }
   } catch { e.push("fuentes: hay una url inválida"); }
   const p = n.portada || {};
   pedir(p.escena && p.kicker && p.alt?.length >= 20 && Array.isArray(p.titular) && p.titular.length >= 1 && p.titular.length <= 3 && p.titular.every((l) => l.length <= 24), "portada: escena, kicker, alt y titular de una a tres líneas de hasta 24 caracteres");
+  if (p.epigrafe !== undefined) pedir(typeof p.epigrafe === "string" && p.epigrafe.length >= 20 && p.epigrafe.length <= 220 && !/[<>]/.test(p.epigrafe), "portada: epígrafe válido de 20 a 220 caracteres");
   if (n.foto) {
     const q = n.foto;
     pedir([q.commons, q.pexels, q.unsplash, q.archivo].filter(Boolean).length === 1, "foto: lleva una sola de estas: commons (nombre del archivo en Wikimedia Commons), pexels (dirección de la página), unsplash (photo-…) o archivo (foto propia)");
