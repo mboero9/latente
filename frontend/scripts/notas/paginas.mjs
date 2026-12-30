@@ -28,7 +28,13 @@ export const fecha = (n, larga = true) => {
 const autor = `<strong class="autor">${AUTOR.replace(/^(\w+)(\.) (\w+)$/, "$1<b>$2</b> <i>$3</i>")}</strong>`;
 const paises = (n) => n.paises.map((p) => IDIOMAS[n.idioma].paises[p]).join(" · ");
 
-function marco({ idioma, ruta, titulo, descripcion, imagen, alt, tipo = "website", alternativas, datos, cuerpo, clase = "", robots = "index,follow,max-image-preview:large", extra = "", anuncios }) {
+const pieTextos = {
+  es: { seguir: "Seguinos", secciones: "Secciones", deportes: "Deportes", institucional: "Institucional" },
+  en: { seguir: "Follow us", secciones: "Sections", deportes: "Sports", institucional: "About us" },
+  pt: { seguir: "Siga-nos", secciones: "Seções", deportes: "Esportes", institucional: "Institucional" },
+};
+const deportesPie = (idioma, notas) => ORDEN[idioma].filter((d) => notas.some((n) => n.idioma === idioma && n.deporte === d));
+function marco({ idioma, ruta, titulo, descripcion, imagen, alt, tipo = "website", alternativas, datos, cuerpo, clase = "", robots = "index,follow,max-image-preview:large", extra = "", anuncios, deportes = [] }) {
   const c = IDIOMAS[idioma], t = c.t, url = ORIGEN + ruta, img = ORIGEN + (imagen || "/latente-logo-3d.png");
   return `<!doctype html>
 <html lang="${c.html}">
@@ -72,11 +78,22 @@ ${anuncio("arriba", t, anuncios)}<header class="cabecera"><div class="cabecera-i
 <main id="contenido" tabindex="-1">
 ${cuerpo}
 </main>
-<footer class="pie"><nav><a href="/">${esc(t.inicio)}</a><a href="${c.base}">${esc(t.noticias)}</a>${[t.sobre, t.metodologia, t.privacidad].map((x, i) => `<a href="${c.legales[i]}">${esc(x)}</a>`).join("")}</nav><p>© ${new Date().getUTCFullYear()} Latente. ${esc(t.pie)}</p><p class="credito-clima">${esc(t.clima)}: <a href="https://api.met.no/" rel="noopener noreferrer">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer">CC BY 4.0</a></p>
-<div class="causas" role="group" aria-label="${esc(t.causas)}">
+<footer class="pie">
+<div class="pie-interior">
+<div class="pie-redes">
+<a class="pie-marca" href="${c.base}" aria-label="${MARCA}"><img src="/images/brand/latente-logo-420.webp" width="150" height="50" alt="Latente" loading="lazy"/><img src="/images/brand/latente-news-barra.webp" width="57" height="50" alt="News" loading="lazy"/></a>
+<h2>${esc(pieTextos[idioma].seguir)}</h2>
+<a class="pie-social" href="https://www.instagram.com/_latente.ar/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @_latente.ar"><span class="pie-social-icono"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span>@_latente.ar</span></a>
+</div>
+<div class="pie-enlaces"><h2>${esc(pieTextos[idioma].secciones)}</h2><nav aria-label="${esc(pieTextos[idioma].secciones)}"><a href="${c.base}">${MARCA}</a><a href="/">${esc(t.inicio)}</a><a href="/#/leagues">${esc(t.ligas)}</a><a href="/#/tv">${esc(t.ver)}</a><a href="/#/world-scorers">${esc(t.historico)}</a></nav></div>
+${deportes.length ? `<div class="pie-enlaces pie-deportes"><h2>${esc(pieTextos[idioma].deportes)}</h2><nav aria-label="${esc(pieTextos[idioma].deportes)}">${deportes.map((d) => `<a href="${c.base}${rutaDeporte(d, idioma)}/">${esc(nombreDeporte(d, idioma))}</a>`).join("")}</nav></div>` : ""}
+</div>
+<div class="pie-institucional"><nav aria-label="${esc(pieTextos[idioma].institucional)}">${[t.sobre, t.metodologia, t.privacidad].map((x, i) => `<a href="${c.legales[i]}">${esc(x)}</a>`).join("")}</nav></div>
+<section class="pie-causas"><h2>${esc(t.causas)}</h2><div class="causas" role="group" aria-label="${esc(t.causas)}">
 <a href="https://vinculosinvisibles.ar/" target="_blank" rel="noopener noreferrer"><span class="causa-logo"><img src="/images/brand/vinculos-invisibles.svg" width="102" height="36" alt="Vínculos Invisibles" loading="lazy" decoding="async"/></span><span class="causa-texto">${esc(t.causaVinculos)}</span></a>
 <a href="https://heardnothurt.org/" target="_blank" rel="noopener noreferrer"><span class="causa-logo causa-hnh"><img src="/images/brand/heardnothurt.png" width="100" height="21" alt="Heard Not Hurt" loading="lazy" decoding="async"/></span><span class="causa-texto">${esc(t.causaHnh)}</span></a>
-</div></footer>
+</div></section>
+<div class="pie-legal"><p>© ${new Date().getUTCFullYear()} Latente. ${esc(t.pie)}</p><p class="credito-clima">${esc(t.clima)}: <a href="https://api.met.no/" rel="noopener noreferrer">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer">CC BY 4.0</a></p></div></footer>
 </body></html>
 `;
 }
@@ -149,8 +166,8 @@ ${n.enlaces?.length ? `<aside class="seguir"><strong>${esc(t.seguir)}</strong>${
 <nav class="temas" aria-label="${rotulo[n.idioma]}"><h2>${rotulo[n.idioma]}</h2><div>${temas.map((x) => `<a rel="tag" href="${x.url}">${esc(x.nombre)}</a>`).join("")}</div></nav>
 <div class="compartir" data-ruta="${ruta}" data-titulo="${esc(n.titulo)}" data-listo="${esc(t.copiado)}" hidden><button type="button" data-metodo="whatsapp">${esc(t.whatsapp)}</button><button type="button" data-metodo="copy">${esc(t.copiar)}</button><span role="status"></span></div>
 </article>
-${mas.length ? `<section class="mas"><h2>${esc(t.mas)}</h2><div class="fila fila-3">${mas.map((x) => tarjeta(x, { nivel: 3, medidas: MEDIDAS[3] })).join("")}</div><p><a class="boton" href="${c.base}">${esc(t.volver)}</a></p></section>` : ""}`;
-  return marco({ idioma: n.idioma, ruta, titulo: `${n.titulo} | Latente`, descripcion: n.bajada, imagen: imagenNota(n), alt: n.portada.alt, tipo: "article", datos, cuerpo, clase: "pagina-nota", anuncios, extra: `<meta property="article:published_time" content="${n.publicado}"/>\n${cambio ? `<meta property="article:modified_time" content="${esc(cambio)}"/>\n` : ""}<meta name="author" content="${esc(AUTOR)}"/>\n` });
+${mas.length ? `<section class="mas"><h2>${esc(t.mas)}</h2><div class="fila fila-3">${mas.map((x) => tarjeta(x, { nivel: 3, medidas: MEDIDAS[3] })).join("")}</div></section>` : ""}`;
+  return marco({ idioma: n.idioma, ruta, titulo: `${n.titulo} | Latente`, descripcion: n.bajada, imagen: imagenNota(n), alt: n.portada.alt, tipo: "article", datos, cuerpo, clase: "pagina-nota", anuncios, deportes: deportesPie(n.idioma, notas), extra: `<meta property="article:published_time" content="${n.publicado}"/>\n${cambio ? `<meta property="article:modified_time" content="${esc(cambio)}"/>\n` : ""}<meta name="author" content="${esc(AUTOR)}"/>\n` });
 }
 
 const logo = (d) => { const { src, forma, emoji } = logoDeporte(d); return `<span class="logo${src ? "" : " sin-logo"}${forma ? " " + forma : ""}" aria-hidden="true">${src ? `<img src="${esc(src)}" width="38" height="28" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>` : ""}<span>${emoji}</span></span>`; };
@@ -173,7 +190,7 @@ ${usados.length ? filtros : ""}${deporte ? `\n<h1 class="titulo-deporte">${esc(n
 ${lote.length ? `<div class="diario">${diario(lote, { guia: i === 1, despuesDeTres: !deporte && i === 1 ? cuadrado : "", medio: anuncio("medio", t, anuncios) })}</div>` : `<p class="vacio">${esc(t.vacio)}</p>`}
 ${hojas > 1 ? `<nav class="hojas" aria-label="${esc(t.hoja)}">${i > 1 ? `<a class="boton" rel="prev" href="${dir(i - 1)}">${esc(t.siguientes)}</a>` : "<span></span>"}<span>${esc(t.hoja)} ${i} / ${hojas}</span>${i < hojas ? `<a class="boton" rel="next" href="${dir(i + 1)}">${esc(t.anteriores)}</a>` : "<span></span>"}</nav>` : ""}`;
     const datos = { "@context": "https://schema.org", "@type": "CollectionPage", name: nombre, url: ORIGEN + ruta, inLanguage: c.html, description: t.descripcion, isPartOf: { "@type": "WebSite", name: "Latente", url: ORIGEN + "/" }, mainEntity: { "@type": "ItemList", itemListElement: lote.map((n, j) => ({ "@type": "ListItem", position: j + 1, url: ORIGEN + urlNota(n) })) } };
-    const html = marco({ idioma, ruta, titulo: `${nombre}${i > 1 ? ` · ${t.hoja} ${i}` : ""} | ${MARCA}`, descripcion: t.descripcion, imagen: lote[0] && imagenNota(lote[0]), alt: lote[0]?.portada.alt, alternativas: !deporte && i === 1 ? Object.fromEntries(Object.entries(IDIOMAS).map(([l, x]) => [l, x.base])) : null, datos, cuerpo, clase: "pagina-listado", anuncios: lote.length ? anuncios : { espacios: {} }, robots: lote.length ? undefined : "noindex,follow" });
+    const html = marco({ idioma, ruta, titulo: `${nombre}${i > 1 ? ` · ${t.hoja} ${i}` : ""} | ${MARCA}`, descripcion: t.descripcion, imagen: lote[0] && imagenNota(lote[0]), alt: lote[0]?.portada.alt, alternativas: !deporte && i === 1 ? Object.fromEntries(Object.entries(IDIOMAS).map(([l, x]) => [l, x.base])) : null, datos, cuerpo, clase: "pagina-listado", deportes: usados, anuncios: lote.length ? anuncios : { espacios: {} }, robots: lote.length ? undefined : "noindex,follow" });
     return { ruta, html, fecha: lote.map((n) => n.publicado).sort((a, b) => Date.parse(b) - Date.parse(a))[0], indexar: lote.length > 0 };
   });
 }
@@ -192,7 +209,7 @@ export function* paginasTemas(notas) {
     const { idioma } = grupo[0], c = IDIOMAS[idioma];
     const cuerpo = `<nav class="migas"><a href="${c.base}">${MARCA}</a></nav><h1 class="titulo-deporte">${esc(nombre)}</h1><div class="diario">${diario(grupo, { guia:false })}</div>`;
     const html = marco({ idioma, ruta, titulo: nombre + " | " + MARCA, descripcion: grupo[0].bajada,
-      imagen: imagenNota(grupo[0]), alt: grupo[0].portada.alt, clase:"pagina-listado", cuerpo,
+      imagen: imagenNota(grupo[0]), alt: grupo[0].portada.alt, clase:"pagina-listado", cuerpo, deportes: deportesPie(idioma, notas),
       robots:"noindex,follow", datos: { "@context":"https://schema.org", "@type":"CollectionPage", name:nombre, url:ORIGEN+ruta } });
     yield { ruta, html };
   }

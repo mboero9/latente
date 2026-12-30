@@ -143,12 +143,33 @@ main{max-width:1180px;margin:0 auto;padding:34px 20px 56px}
 .compartir span{color:var(--muted);font-size:.9rem}
 .mas{margin-top:56px}
 .mas>h2{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.025em;color:var(--fuerte)}
-.mas>p{margin:24px 0 0}
-.pie{border-top:1px solid var(--line);padding:26px 20px 44px;color:var(--muted);font-size:.9rem;text-align:center}
-.pie nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px}
-.pie a{color:var(--muted)}
-.credito-clima{margin-top:-6px;font-size:.8rem}
+/* Un cierre editorial propio de Latente: contraste, navegación y marca. */
+.pie{--pie-line:#32536b;--pie-suave:#b9d1e1;background:#10283d;color:#f1f8ff;border-top:4px solid #249aca;padding:42px 24px 24px;font-size:.9rem}
+.pie a{color:var(--pie-suave);text-decoration:none;transition:color .15s}
+.pie a:hover,.pie a:focus-visible{color:#fff;text-decoration:underline}
+.pie-interior{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:minmax(210px,1fr) minmax(145px,.8fr) minmax(300px,1.65fr);gap:36px 48px}
+.pie h2{font-size:.84rem;text-transform:uppercase;letter-spacing:.09em;line-height:1.35;font-weight:750;color:#e0f1ff;margin:0 0 14px}
+.pie-redes{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.pie-marca{display:inline-flex;align-items:center;justify-content:center;background:#eef8ff;border:1px solid #d7e9f6;border-radius:12px;padding:6px 12px;text-decoration:none!important;max-width:100%}
+.pie-marca img{width:auto;height:48px;max-width:none}
+.pie-marca img+img{margin-left:-5px}
+.pie-redes h2{margin:8px 0 0}
+.pie-social{display:inline-flex;align-items:center;gap:10px;font-weight:600;min-height:44px}
+.pie-social-icono{display:grid;place-items:center;border:1px solid #7da9c3;border-radius:50%;width:42px;height:42px;color:#e0f1ff;flex:none}
+.pie-enlaces nav{display:grid;gap:8px}
+.pie-enlaces nav a{min-width:0;overflow-wrap:anywhere;width:fit-content;line-height:1.5}
+.pie-deportes nav{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:14px}
+.pie-institucional{max-width:1140px;margin:28px auto 0;border-top:1px solid var(--pie-line);padding-top:18px}
+.pie-institucional nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px}
+.pie-causas{max-width:1140px;margin:22px auto 0;padding:20px 0 0;border-top:1px solid var(--pie-line);text-align:center}
+.pie-legal{max-width:1140px;margin:24px auto 0;border-top:1px solid var(--pie-line);padding:16px 0 0;text-align:center;color:var(--pie-suave);font-size:.8rem}
+.pie-legal p{margin:4px 0}
+.pie .credito-clima{font-size:.76rem}
+.pie .causas{margin:0 auto;max-width:540px;padding-top:0;border-top:0}
 .causas{display:grid;grid-template-columns:1fr 1fr;max-width:540px;margin:26px auto 0;padding-top:24px;border-top:1px solid var(--line)}
+.pie .causas a+a{border-color:var(--pie-line)}
+@media(max-width:860px){.pie-interior{grid-template-columns:minmax(175px,.8fr) minmax(0,1.4fr);gap:26px 32px}.pie-redes{grid-column:1/-1;align-items:center}.pie-deportes nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.pie{padding:30px 19px 23px}.pie-interior{grid-template-columns:minmax(0,1fr);gap:24px}.pie-redes{grid-column:auto}.pie-enlaces{text-align:center}.pie-enlaces nav{display:flex;flex-wrap:wrap;justify-content:center;column-gap:17px;row-gap:9px}.pie-deportes nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 15px}.pie-deportes nav a{justify-self:center}.pie-institucional{margin-top:25px}.pie-institucional nav{gap:10px 18px}}
 .causas a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 clamp(12px,4vw,30px);text-decoration:none}
 .causas a+a{border-left:1px solid var(--line)}
 .causa-logo{display:flex;align-items:center;height:36px;border-radius:8px;background:#f8f4ed;isolation:isolate}

@@ -309,3 +309,26 @@ test("la principal más reciente del día abre la portada aunque sea MLS", () =>
   assert.equal(resumen("es", lista).notas[0].url, "/noticias/mls-destacada/");
   assert.match(paginasListado("es", lista)[0].html, /<article class="tarjeta principal"><a href="\/noticias\/mls-destacada\//);
 });
+
+test("el pie editorial usa las marcas oficiales, Instagram y enlaces reales de secciones", () => {
+  for (const l of Object.keys(IDIOMAS)) {
+    const c = IDIOMAS[l];
+    const paginas = [paginasListado(l, notas)[0].html, ...notas.filter((n) => n.idioma === l).slice(0, 2).map((n) => paginaNota(n, notas))];
+    for (const html of paginas) {
+      const pie = html.match(/<footer class="pie">[\s\S]*?<\/footer>/)?.[0];
+      assert.ok(pie, l);
+      assert.match(pie, /latente-logo-420\.webp/);
+      assert.match(pie, /latente-news-barra\.webp/);
+      assert.ok(pie.includes('href="https://www.instagram.com/_latente.ar/"'));
+      assert.ok(pie.includes('href="' + c.base + '"'));
+      for (const d of ORDEN[l].filter((d) => notas.some((n) => n.idioma === l && n.deporte === d))) {
+        assert.ok(pie.includes('href="' + c.base + rutaDeporte(d, l) + '/"'), d);
+      }
+      assert.ok(pie.includes('href="https://vinculosinvisibles.ar/"'));
+      assert.ok(pie.includes('href="https://heardnothurt.org/"'));
+      assert.ok(c.legales.every((url) => pie.includes('href="' + url + '"')));
+      assert.ok(!html.includes('>' + c.t.volver + '</a>'), "sin botón Todas las notas");
+      assert.doesNotMatch(html.split('<header class="cabecera">')[0], /<ins class="adsbygoogle"/, "Google desactivado arriba");
+    }
+  }
+});
