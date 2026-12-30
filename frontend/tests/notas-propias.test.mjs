@@ -433,6 +433,7 @@ test("la nota de Rulli muestra la captura de ESPN y el reproductor oficial sin a
   assert.match(html, /www\.youtube\.com\/watch\?v=XwLpmMKF5Xo/);
   assert.doesNotMatch(html.match(/<figure class="portada">[\s\S]*?<\/figure>/)[0], /Ilustración: Latente/);
   assert.equal(n.principal, true);
-  const portada = paginasListado("es", [n])[0].html;
+  const anteriores = notas.filter((x) => x.idioma === "es" && x.slug !== n.slug).slice(0, 2).map((x) => ({ ...x, principal: false, publicado: "2026-12-29T00:00:00-03:00" }));
+  const portada = paginasListado("es", [n, ...anteriores])[0].html;
   assert.match(portada, /<article class="tarjeta principal"><a href="\/noticias\/geronimo-rulli-tres-atajadas-manchester-city-everton\//);
 });
