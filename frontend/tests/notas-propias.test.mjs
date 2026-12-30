@@ -332,3 +332,28 @@ test("el pie editorial usa las marcas oficiales, Instagram y enlaces reales de s
     }
   }
 });
+test("el Adsterra horizontal reemplaza Google en el encabezado sin modificar el cuadrado", () => {
+  const config = JSON.parse(readFileSync(new URL("../content/anuncios.json", import.meta.url), "utf8"));
+  assert.equal(config.espacios.arriba, "");
+  assert.equal(config.adsterraArriba, true);
+  for (const html of [paginasListado("es", notas)[0].html, ...notas.slice(0, 3).map((n) => paginaNota(n, notas))]) {
+    const antes = html.split('<header class="cabecera">')[0];
+    assert.match(antes, /class="aviso-horizontal" hidden/);
+    assert.doesNotMatch(antes, /<ins class="adsbygoogle"/);
+  }
+  assert.match(paginasListado("es", notas)[0].html, /class="aviso-cuadrado" hidden/);
+  assert.doesNotMatch(paginasListado("pt", [])[0].html, /class="aviso-horizontal"/);
+  const js = readFileSync(new URL("../public/noticias.js", import.meta.url), "utf8");
+  assert.match(js, /matchMedia\("\(min-width: 752px\)"\)/);
+  assert.match(js, /if \(!pantalla\.matches \|\| superior\.querySelector\("iframe"\)\) return;/);
+  assert.match(js, /\/ads\/adsterra-728x90\.html/);
+  assert.match(js, /\/ads\/adsterra-300x250\.html/);
+  assert.match(js, /latente-adsterra-header-banner/);
+  const banner = readFileSync(new URL("../public/ads/adsterra-728x90.html", import.meta.url), "utf8");
+  assert.match(banner, /'height' : 90/);
+  assert.match(banner, /'width' : 728/);
+  assert.match(banner, /data-cfasync="false" src="https:\/\/czernik\.org\/22\/[a-f0-9]+"/);
+  assert.match(banner, /latente-adsterra-header-banner/);
+  const css = readFileSync(new URL("../public/noticias.css", import.meta.url), "utf8");
+  assert.match(css, /@media\(max-width:751px\)\{\.aviso-horizontal:not\(\[hidden\]\)\{display:none\}\}/);
+});

@@ -70,7 +70,7 @@ ${extra}<script type="application/ld+json">${json(datos)}</script>
 </head>
 <body class="${clase}">
 <a class="saltar" href="#contenido">${esc(t.saltar)}</a>
-${anuncio("arriba", t, anuncios)}<header class="cabecera"><div class="cabecera-interior">
+${(anuncios || ANUNCIOS).adsterraArriba && !(anuncios || ANUNCIOS).espacios.arriba ? `<aside class="aviso-horizontal" hidden aria-label="${esc(t.publicidad)}"><span>${esc(t.publicidad)}</span></aside>` : anuncio("arriba", t, anuncios)}<header class="cabecera"><div class="cabecera-interior">
 <div class="marcas"><a class="marca" href="/" aria-label="Latente"><img src="/images/brand/latente-logo-420.webp" width="150" height="50" alt="Latente"/></a><a class="marca-news" href="${c.base}" aria-label="${MARCA}"><img src="/images/brand/latente-news-barra.webp" width="57" height="50" alt="News"/></a></div>
 <nav class="menu" aria-label="Latente"><a href="/">${esc(t.partidos)}</a><a href="/#/leagues">${esc(t.ligas)}</a><a href="/#/tv">${esc(t.ver)}</a><a href="/#/world-scorers">${esc(t.historico)}</a><a href="${c.base}" class="activa"${ruta === c.base ? ' aria-current="page"' : ""}>${esc(t.noticias)}</a></nav>
 <div class="acciones"><select class="idioma" aria-label="${esc(t.idioma)}">${Object.entries(IDIOMAS).map(([l, x]) => `<option value="${l}" data-ruta="${x.base}"${l === idioma ? " selected" : ""}>${l.toUpperCase()}</option>`).join("")}</select><button type="button" class="tema" aria-label="${esc(t.tema)}"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg></button></div>
