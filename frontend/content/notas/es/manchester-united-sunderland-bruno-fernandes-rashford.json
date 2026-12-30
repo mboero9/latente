@@ -1,0 +1,107 @@
+{
+  "idioma": "es",
+  "slug": "manchester-united-sunderland-bruno-fernandes-rashford",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "Premier League",
+  "titulo": "Bruno Fernandes tuvo revancha y el United hilvanó dos triunfos por primera vez en esta Premier",
+  "bajada": "Roefs le atajó un penal al portugués, pero Rashford le sirvió el 2-0 ante Sunderland. El equipo de Pochettino pasó de la última posición en Navidad al puesto 15.",
+  "autor": "latente. news",
+  "publicado": "2026-12-30T19:34:28-03:00",
+  "principal": true,
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Premier League",
+    "color": "#b21832",
+    "icono": "futbol",
+    "titular": [
+      "Bruno tuvo revancha",
+      "United respira"
+    ],
+    "dato": "Manchester United 2–0 Sunderland",
+    "alt": "Bruno Fernandes y Robin Roefs en la ilustración de Latente News para el 2-0 de Manchester United ante Sunderland.",
+    "epigrafe": "Bruno Fernandes y Robin Roefs. Fotomontaje ilustrativo de Latente News creado con IA.",
+    "archivoEditorial": {
+      "origen": "Ilustración editorial original generada con IA. Escudos identificativos de ambos clubes y marca propia de Latente News.",
+      "marca": "Latente News"
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "A **Bruno Fernandes** le quedaron dos imágenes de la misma noche en Old Trafford. En la primera, Robin Roefs le atajó el penal y se quedó con un remate flojo. En la segunda, el portugués recibió de Marcus Rashford y esta vez sí encontró el camino al gol. Fue el 2-0 definitivo de **Manchester United ante Sunderland**."
+    },
+    {
+      "tipo": "p",
+      "texto": "Rashford ya había hecho la parte más difícil a los dos minutos. Con el partido recién empezado, puso al United arriba y obligó a la visita a buscar un empate que nunca estuvo cerca. Sunderland terminó la noche sin un solo remate al arco."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Seis puntos en dos partidos"
+    },
+    {
+      "tipo": "p",
+      "texto": "El dato que más le importa a **Mauricio Pochettino** está en la tabla. Su equipo llegó a Navidad en el último puesto, algo que no le pasaba desde hacía 90 años. Después le ganó a Nottingham Forest y ahora sumó otros tres puntos en casa. Es la primera vez que encadena dos triunfos en esta Premier."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "El salto del United",
+      "items": [
+        {
+          "valor": "2–0",
+          "texto": "Ante Sunderland"
+        },
+        {
+          "valor": "15º",
+          "texto": "Posición"
+        },
+        {
+          "valor": "17",
+          "texto": "Puntos"
+        },
+        {
+          "valor": "4",
+          "texto": "Sobre el descenso"
+        }
+      ],
+      "datos": "Premier League, 30 de diciembre de 2026. Datos de Reuters."
+    },
+    {
+      "tipo": "p",
+      "texto": "Con 17 puntos, el United trepó al puesto 15. Todavía tiene apenas cuatro de margen sobre la zona de descenso, pero en dos fechas consiguió dos victorias después de haber sumado solo tres en las primeras 17."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de fútbol",
+      "url": "/noticias/futbol/"
+    },
+    {
+      "texto": "Seguí los resultados y próximos partidos en Latente",
+      "url": "/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Reuters",
+      "titulo": "La jornada de la Premier en Londres y Manchester",
+      "url": "https://www.reuters.com/sports/soccer/arsenal-go-six-points-clear-with-win-fulham-man-utd-rise-2026-12-30/"
+    },
+    {
+      "medio": "Sky Sports",
+      "titulo": "Manchester United 2-0 Sunderland",
+      "url": "https://www.skysports.com/football/news/13626750/man-utd-2-0-sunderland-bruno-fernandes-scores-after-penalty-miss-as-united-ease-relegation-fears-with-back-to-back-wins"
+    },
+    {
+      "medio": "Premier League",
+      "titulo": "Cómo llegaron United y Sunderland",
+      "url": "https://www.premierleague.com/en/news/4809617/preview-sunderland-travel-to-old-trafford"
+    }
+  ],
+  "preguntaInstagram": "¿Qué cambió en el United de Pochettino?"
+}
