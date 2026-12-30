@@ -60,6 +60,11 @@ test("los listados filtran por deporte y se dividen en páginas sin perder notas
   assert.equal(resto.length, 0);
   assert.equal(uno.ruta, "/noticias/"); assert.equal(dos.ruta, "/noticias/pagina/2/");
   assert.equal((uno.html + dos.html).match(/<article class="tarjeta/g).length, muchas.length);
+  for (const pagina of [uno, dos]) {
+    assert.doesNotMatch(pagina.html, /<nav class="hojas"/, "sin navegación ni indicador de páginas al pie");
+    assert.doesNotMatch(pagina.html, /<a[^>]+rel="(?:prev|next)"/);
+    assert.match(pagina.html, /class="pie-interior"/, "se conserva el pie editorial");
+  }
   const f1 = paginasListado("es", notas, "f1")[0];
   assert.equal(f1.ruta, "/noticias/formula-1/");
   assert.equal(f1.html.match(/<article class="tarjeta/g).length, notas.filter((n) => n.idioma === "es" && n.deporte === "f1").length);

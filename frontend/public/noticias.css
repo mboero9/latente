@@ -110,8 +110,6 @@ main{max-width:1180px;margin:0 auto;padding:34px 20px 56px}
 .vacio{padding:40px;text-align:center;background:var(--surface);border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
 .boton{display:inline-block;padding:11px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--azul);font-weight:700;text-decoration:none}
 .boton:hover{border-color:var(--azul)}
-.hojas{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin-top:30px;color:var(--muted)}
-.hojas>:last-child{justify-self:end}.hojas>:first-child{justify-self:start}
 
 .nota{max-width:800px;margin:0 auto}
 .migas{display:flex;gap:9px;margin-bottom:20px;color:var(--muted);font-size:.9rem}
@@ -249,7 +247,6 @@ main{max-width:1180px;margin:0 auto;padding:34px 20px 56px}
   .g-barras li{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px}
   .g-pista{grid-column:1/-1;grid-row:2}
   .g-tabla th,.g-tabla td{padding:9px 7px;font-size:.93rem}
-  .hojas{grid-template-columns:1fr 1fr}.hojas>:nth-child(2){grid-column:1/-1;grid-row:1;justify-self:center}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:520px){.edicion{justify-content:space-between;gap:2px 10px;font-size:.8rem;white-space:nowrap}.clima{gap:4px}.clima img{width:24px;height:24px}.clima strong{font-size:.9rem}.filtros a{flex-basis:80px}}
