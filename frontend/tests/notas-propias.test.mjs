@@ -424,11 +424,11 @@ test("la publicidad superior solicita un solo tamaño nativo según el ancho y o
   assert.equal(sinAnuncio.mensajes.size, 0);
 });
 
-test("la nota de Rulli muestra la captura de ESPN y el reproductor oficial sin atribuir la imagen a Latente", () => {
+test("la nota de Rulli muestra el fotograma de la atajada y el reproductor oficial sin atribuir la imagen a Latente", () => {
   const n = notas.find((n) => n.slug === "geronimo-rulli-tres-atajadas-manchester-city-everton");
   assert.ok(n);
   const html = paginaNota(n, notas);
-  assert.match(html, /Captura de la transmisión de ESPN aportada por el lector/);
+  assert.match(html, /Fotograma del video aportado por el lector/);
   assert.match(html, /youtube-nocookie\.com\/embed\/XwLpmMKF5Xo/);
   assert.match(html, /www\.youtube\.com\/watch\?v=XwLpmMKF5Xo/);
   assert.doesNotMatch(html.match(/<figure class="portada">[\s\S]*?<\/figure>/)[0], /Ilustración: Latente/);
