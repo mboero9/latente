@@ -84,8 +84,8 @@ test("los deportes van en orden: fútbol, NBA y después los más seguidos", () 
     const barra = paginasListado(l, notas)[0].html.split('<nav class="filtros"')[1].split("</nav>")[0], rutas = [...barra.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
     assert.deepEqual(rutas.slice(1), ORDEN[l].filter((d) => notas.some((n) => n.idioma === l && n.deporte === d)).map((d) => `${IDIOMAS[l].base}${rutaDeporte(d, l)}/`), l);
   }
-  // Dentro de un mismo día manda el deporte y después la hora; un día nuevo siempre va antes que el anterior.
-  const n = (slug, deporte, publicado) => ({ ...base, slug, deporte, publicado });
+  // Para notas no destacadas, dentro de un mismo día manda el deporte y después la hora.
+  const n = (slug, deporte, publicado) => ({ ...base, slug, deporte, publicado, principal: false });
   const lista = [n("golf-hoy", "golf", "2026-12-25T09:00:00-03:00"), n("nba-hoy", "nba", "2026-12-25T08:00:00-03:00"), n("futbol-hoy-1", "futbol", "2026-12-25T06:00:00-03:00"), n("futbol-hoy-2", "futbol", "2026-12-25T07:00:00-03:00"), n("futbol-ayer", "futbol", "2026-12-24T23:30:00-03:00")];
   assert.deepEqual(ordenPortada(lista, "es").map((x) => x.slug), ["futbol-hoy-2", "futbol-hoy-1", "nba-hoy", "golf-hoy", "futbol-ayer"]);
 });
@@ -291,4 +291,21 @@ test("una principal editorial abre su edición sin alterar el resto ni desplazar
   assert.match(paginasListado("es", lista)[0].html, /<article class="tarjeta principal"><a href="\/noticias\/nba-destacada-hoy\//);
   assert.equal(ordenPortada([...lista, n("futbol-dia-nuevo", "futbol", "2026-12-27T08:00:00-03:00")], "es")[0].slug, "futbol-dia-nuevo");
   assert.match(con({ principal: "sí" }).join(), /principal/);
+});
+
+test("la principal más reciente del día abre la portada aunque sea MLS", () => {
+  const n = (slug, deporte, publicado, principal = false) => ({ ...base, slug, deporte, publicado, principal });
+  const lista = [
+    n("futbol-destacada", "futbol", "2026-12-29T19:20:00-03:00", true),
+    n("nba-destacada", "nba", "2026-12-29T18:00:00-03:00", true),
+    n("mls-destacada", "mls", "2026-12-29T23:15:00-03:00", true),
+    n("futbol-normal", "futbol", "2026-12-29T23:30:00-03:00"),
+    n("nba-normal", "nba", "2026-12-29T23:40:00-03:00"),
+    n("anterior-destacada", "golf", "2026-12-28T23:59:00-03:00", true),
+  ];
+  assert.deepEqual(ordenPortada(lista, "es").map((x) => x.slug), [
+    "mls-destacada", "futbol-destacada", "nba-destacada", "futbol-normal", "nba-normal", "anterior-destacada",
+  ]);
+  assert.equal(resumen("es", lista).notas[0].url, "/noticias/mls-destacada/");
+  assert.match(paginasListado("es", lista)[0].html, /<article class="tarjeta principal"><a href="\/noticias\/mls-destacada\//);
 });
