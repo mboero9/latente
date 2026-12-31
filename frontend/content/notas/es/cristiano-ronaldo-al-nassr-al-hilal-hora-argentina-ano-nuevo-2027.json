@@ -24,13 +24,22 @@
       "de los 1.000 goles"
     ],
     "dato": "1 de enero · 13:30 ARG",
-    "alt": "Cristiano Ronaldo, de amarillo, frente a Ollie Watkins, de azul, en la ilustración del clásico de Riad.",
-    "epigrafe": "Cristiano Ronaldo y Ollie Watkins, los goleadores de Al Nassr y Al Hilal. Ilustración de Latente News creada con IA.",
+    "alt": "Cristiano Ronaldo conduce la pelota junto a un retrato de Ollie Watkins y los escudos de Al Nassr y Al Hilal.",
+    "epigrafe": "Cristiano Ronaldo y Ollie Watkins en la previa del clásico de Riad. Collage de Latente News con ilustraciones creadas con IA.",
     "archivoEditorial": {
-      "origen": "Ilustración editorial original generada con IA para Latente News. Marca oficial del sitio en su variante para fondo oscuro.",
-      "marca": "Latente News"
+      "marca": "Latente News",
+      "origen": "Collage original con jugadores y camisetas ilustrados con IA a partir de referencias de la temporada 2026/27. Marca y escudos incorporados por separado.",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "escudos": [
+        "frontend/public/images/clubs/al-nassr.webp",
+        "https://alhilal.com/en/teams/mens-team/ruben-neves-profile"
+      ],
+      "camisetas": [
+        "https://www.adidas.com/qa/en/al-nassr-fc-26-27-home-jersey/KB2017.html",
+        "https://store.alhilal.com/en-intl/collections/shop-by-player/products/al-hilal-puma-authentic-home-jersey-26-27-watkins-pre-printed"
+      ]
     },
-    "version": 1
+    "version": 2
   },
   "cuerpo": [
     {
