@@ -1,0 +1,137 @@
+{
+  "idioma": "es",
+  "slug": "boston-celtics-chicago-bulls-tatum-13-victorias-seguidas",
+  "deporte": "nba",
+  "paises": [
+    "AR",
+    "UY",
+    "ES"
+  ],
+  "competicion": "NBA",
+  "titulo": "Tatum metió 18 puntos en un cuarto y Boston llegó a 13 triunfos al hilo",
+  "bajada": "Los Celtics vencieron 115-100 a los Bulls en Chicago. Payton Pritchard salió del banco y fue el goleador con 27 puntos. La racha de Boston es la más larga del equipo desde la temporada 2017/18.",
+  "autor": "latente. news",
+  "publicado": "2026-12-31T16:33:47-03:00",
+  "principal": true,
+  "portada": {
+    "escena": "basquet",
+    "kicker": "NBA",
+    "color": "#007a33",
+    "icono": "basquet",
+    "titular": [
+      "Boston Celtics",
+      "13 al hilo"
+    ],
+    "dato": "Chicago 100 · Boston 115",
+    "alt": "Jayson Tatum tira al aro ante la marca de Matas Buzelis. Al costado, los escudos y el resultado de Boston y Chicago.",
+    "epigrafe": "Jayson Tatum y Matas Buzelis en un collage de Latente News. Jugadores y camisetas ilustrados con IA.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "origen": "Composición original con ilustración de IA y marcador propio. Se incorporaron por separado los escudos de los equipos y la marca del sitio.",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "escudos": [
+        "https://www.espn.com.mx/basquetbol/nba/equipo/calendario/_/id/2/boston-celtics",
+        "https://cdn-uat.nba.com/news/2025-26-nba-regular-season-schedule"
+      ],
+      "camisetas": [
+        "Referencia visual del partido de Boston en Chicago del 30/12/2026, Getty Images, Boston Celtics v Chicago Bulls. Uniforme negro de Tatum y blanco de Buzelis. Sin reproducción de fotografías."
+      ]
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "A **Jayson Tatum** le alcanzaron doce minutos para triplicar lo que había anotado en todo el primer tiempo. Se fue al descanso con seis puntos y un solo tiro de campo convertido en cinco intentos. En el tercer cuarto metió **18 de los 38 puntos de Boston** y dio tres asistencias, incluida la del triple que dejó a los Celtics doce arriba sobre la chicharra."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Del susto de Buzelis al triple de Hauser"
+    },
+    {
+      "tipo": "p",
+      "texto": "El miércoles 30 de diciembre, en Chicago, Boston llegó a sacar 17 de ventaja en el segundo cuarto. Para el entretiempo le quedaban seis. Y en el tercero, **Matas Buzelis** clavó tres triples en dos minutos y los Bulls pasaron al frente por 76-74."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los Celtics contestaron con un **parcial de 21-7** hasta el cierre del cuarto. A falta de 1m57s, un triple de Tatum puso el partido 87-78. En la última jugada, el alero encontró a **Sam Hauser** en la esquina izquierda y el tirador dejó el marcador 95-83."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Cómo se armó el 115-100 en Chicago",
+      "columnas": [
+        "Período",
+        "Celtics",
+        "Bulls",
+        "Acumulado"
+      ],
+      "filas": [
+        [
+          "1.º",
+          "28",
+          "26",
+          "28-26"
+        ],
+        [
+          "2.º",
+          "29",
+          "25",
+          "57-51"
+        ],
+        [
+          "3.º",
+          "38",
+          "32",
+          "95-83"
+        ],
+        [
+          "4.º",
+          "20",
+          "17",
+          "115-100"
+        ]
+      ],
+      "datos": "Puntos por cuarto y marcador acumulado, con Boston primero."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El goleador salió del banco"
+    },
+    {
+      "tipo": "p",
+      "texto": "**Payton Pritchard** ya llevaba 17 puntos cuando los equipos se fueron al vestuario. Sumó otros diez en la segunda mitad y terminó con 27, incluidos cinco triples. Paul George aportó 25 y Tatum cerró con **24 puntos y 10 asistencias**. Entre los tres anotaron 76 de los 115 de Boston, prácticamente dos de cada tres puntos del equipo."
+    },
+    {
+      "tipo": "p",
+      "texto": "Con el triunfo en Chicago, los Celtics encadenaron **13 victorias en la temporada regular**. La última vez que superaron esa marca fue en la 2017/18, cuando llegaron a 16. Les faltan tres para igualar aquella serie."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "La votación para el All-Star de la NBA 2027",
+      "url": "/noticias/nba-all-star-2027-votos-wembanyama-giannis/"
+    },
+    {
+      "texto": "Más noticias de la NBA",
+      "url": "/noticias/nba/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NBA",
+      "titulo": "Planilla oficial del 30 de diciembre, Boston en Chicago",
+      "url": "https://statsdmz.nba.com/pdfs/20261230/20261230_BOSCHI.pdf"
+    },
+    {
+      "medio": "Boston Celtics",
+      "titulo": "Estadísticas de Tatum y Pritchard y cierre del tercer cuarto",
+      "url": "https://www.nba.com/celtics/news/game-recap-keys-20261230-boschi"
+    },
+    {
+      "medio": "Associated Press / CBS Chicago",
+      "titulo": "Racha de los Celtics y secuencia de anotaciones en Chicago",
+      "url": "https://www.cbsnews.com/chicago/news/bulls-celtics-recap/"
+    }
+  ]
+}
