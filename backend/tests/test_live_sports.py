@@ -65,3 +65,21 @@ def test_concurrent_visitors_share_cache_and_a_failed_source_is_isolated():
             assert a["hockey"]["games"] and a["tennis"]["games"]
 
     asyncio.run(visit())
+
+
+def test_nba_backup_requires_live_score_and_exact_competition():
+    def games(league="USA: NBA", **kw):
+        return live.parse_live("nba", page("nba", league, **kw), NOW)
+
+    game, = games(score="72-65")
+    assert game["home_score"] == 72 and game["away_score"] == 65
+    assert game["status_detail"] == "Cuarto 2"
+    assert game["observed_at"] == NOW.isoformat() and "date" not in game
+    assert games(phase="Half Time")[0]["status_detail"] == "Descanso"
+    assert games(phase="Overtime")[0]["status_detail"] == "Prórroga"
+    for league in ("USA: NBA G League", "USA: WNBA", "USA: NBA - Summer League", "USA: NCAA"):
+        assert not games(league)
+    assert not games(phase="Final")
+    assert not games(phase="19:00")
+    assert not games(score="-")
+    assert not games(state="finished")
