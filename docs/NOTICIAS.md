@@ -54,22 +54,30 @@ El menú del sitio tiene fútbol, NBA, MLS, Fórmula 1, NFL, MLB, NHL, hockey c�
 4. Si una actividad no tiene ninguna noticia verificable en dos medios, se pasa a la siguiente. No se rellena.
 5. En póker no se promocionan salas, bonos ni apuestas: solo torneos y resultados.
 
-## Publicar una nota
+## Cupo diario y publicación web
+
+Desde el 31/12/2026 rige un máximo de cuatro notas nuevas entre los tres idiomas, incluyendo las manuales. La fecha sale de `publicado` en Buenos Aires. Correcciones y portadas nuevas mantienen fecha, slug y turno. No cambiar la fecha para liberar cupos. La numeración identifica plazas, no horas. Una reserva pendiente ocupa una plaza pero no cuenta como publicación confirmada.
+
+1. Revisar main, PR abiertos, índice y sitemap de noticias. Reusar el mismo identificador para la misma noticia. Si hay dudas sobre un envío, verificar su estado antes de reservar.
+2. Desde un clon con origin en el repositorio de Latente, consultar y reservar. Usar un identificador de hecho estable, con protagonistas, fecha y etapa. Para una actualización no crear otra nota. Ejemplo de sintaxis para una nueva edición:
 
 ```bash
-npm ci --prefix tools/notas                                   # solo la primera vez
-node tools/notas/portada.mjs frontend/content/notas/es/mi-nota.json
-npm --prefix frontend run notas:revisar                       # valida todas las notas
-git add frontend/content/notas frontend/public/images/notas
-git commit -m "notas: resumen de lo publicado [skip ci]"
-git pull --rebase origin main && git push origin HEAD:main
+npm --prefix frontend run notas:cupo -- estado
+npm --prefix frontend run notas:cupo -- reservar es mi-nota-nueva evento-fecha-previa accion-retrato
 ```
 
-Railway despliega solo con el push a `main`. El armado del sitio falla, y no publica nada, si una nota no cumple las reglas de `modelo.mjs`.
+3. Copiar sólo el arreglo `integrar` al archivo indicado por `archivo` en la rama del PR. Contiene las notas ya integradas y la nueva. No incorporar las reservas de otros PR. Si `publicada` es verdadero, ya está integrada. En cada PR incluir la portada 1280 × 720, el JSON y el registro del día. Conservar los turnos ya publicados. Nunca fusionar la rama de reservas.
+4. Usar una composición distinta por nota. Opciones: `accion-retrato`, `panoramica`, `secuencia`, `duelo`, `detalle`, `mosaico`. Variar encuadre, pose y fondo. Incorporar la marca original de Latente y los escudos o logos reales como archivos separados. Verificar camisetas con fuentes oficiales de la temporada, documentar referencias en `portada.archivoEditorial`, abrir la imagen y revisar identidades, recortes y legibilidad. Usar fotografías propias o autorizadas y rotular toda recreación como ilustración. El control automático detecta archivos idénticos y formatos declarados repetidos. La exactitud visual requiere revisión editorial.
+5. Ejecutar `npm --prefix frontend run notas:revisar`, pruebas y build. Antes de integrar, repetir `verificar` con los mismos argumentos de la reserva, actualizar la rama desde main y comparar el archivo con `integrar`. Si cambió la base, repetir validaciones. Cumplir los controles de producción del proyecto. Railway compila desde main y vuelve a controlar el registro aunque no haya Git en la imagen. Comprobar nginx, URL, portada e índice.
+6. Para abandonar una reserva, confirmar que no se publicó ni queda un PR activo y usar `liberar` con los mismos argumentos. No caducan dentro del día. A medianoche comienza un registro independiente. No integrar una edición vencida como si fuera actual.
+
+### Sin clon local
+
+Usar el mismo protocolo en GitHub. Leer main y la rama `editorial/cupos-AAAA-MM-DD` (hora argentina). Tomar las notas publicadas de `frontend/content/cupos/AAAA-MM-DD.json` y las reservas de `reservas.json` de esa rama. Cada fila contiene `idioma`, `slug`, `hecho`, `formato` y `turno` (1 a 4). Unir filas idénticas una sola vez. Rechazar discrepancias, datos inválidos, falta de acceso y colisiones. Si no existe la rama, crearla directamente en el primer commit con reservas basado en main. Para actualizar, hacer un commit hijo del SHA leído y avanzar la referencia sólo por fast-forward con SHA esperado. Si otro editor se adelantó, releer y recalcular. No forzar referencias. Volver a comprobar main y la reserva antes de integrar. Este mecanismo coordina a quienes lo usan. No reemplaza protecciones de rama.
 
 ## Instagram
 
-Cada nota en español sale también como carrusel en `_latente.ar`, en el mismo momento en que se publica en el sitio.
+La distribución está suspendida hasta autorización expresa. No enviar ni programar publicaciones. La referencia siguiente describe material local para uso futuro.
 
 ```bash
 node tools/notas/instagram.mjs frontend/content/notas/es/mi-nota.json   # deja todo en /tmp/instagram/mi-nota/
