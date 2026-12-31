@@ -6,9 +6,11 @@ import { dirname, join } from "node:path";
 import { DEPORTES, IDIOMAS, ORIGEN, RAIZ, leerNotas, urlNota } from "./modelo.mjs";
 import { paginaNota, paginasListado, paginasTemas, resumen } from "./paginas.mjs";
 import { sitemapNoticias } from "./news-sitemap.mjs";
+import { validarCupo } from "./cupo.mjs";
 
 const { notas, errores } = leerNotas();
 if (errores.length) { console.error("Notas con errores:\n- " + errores.join("\n- ")); process.exit(1); }
+validarCupo(notas, RAIZ);
 if (process.argv.includes("--revisar")) { console.log(`${notas.length} notas válidas.`); process.exit(0); }
 
 const DIST = join(RAIZ, "dist"), mapa = [];
