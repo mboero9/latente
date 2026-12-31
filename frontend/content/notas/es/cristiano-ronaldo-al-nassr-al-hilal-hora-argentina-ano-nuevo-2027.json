@@ -1,0 +1,135 @@
+{
+  "idioma": "es",
+  "slug": "cristiano-ronaldo-al-nassr-al-hilal-hora-argentina-ano-nuevo-2027",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "UY",
+    "ES"
+  ],
+  "competicion": "Saudi Pro League",
+  "titulo": "Cristiano Ronaldo, a ocho de los 1.000 goles: a qué hora juega Al Nassr ante Al Hilal",
+  "bajada": "El clásico de Riad abre el año con el puntero y su escolta frente a frente. Si gana el equipo de Cristiano, los dos cierran la primera rueda con 43 puntos. Si gana Al Hilal, se escapa a seis.",
+  "autor": "latente. news",
+  "publicado": "2026-12-31T15:12:18-03:00",
+  "principal": true,
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Saudi Pro League",
+    "color": "#164ebe",
+    "icono": "futbol",
+    "titular": [
+      "El clásico de Riad",
+      "Cristiano, a ocho",
+      "de los 1.000 goles"
+    ],
+    "dato": "1 de enero · 13:30 ARG",
+    "alt": "Cristiano Ronaldo, de amarillo, frente a Ollie Watkins, de azul, en la ilustración del clásico de Riad.",
+    "epigrafe": "Cristiano Ronaldo y Ollie Watkins, los goleadores de Al Nassr y Al Hilal. Ilustración de Latente News creada con IA.",
+    "archivoEditorial": {
+      "origen": "Ilustración editorial original generada con IA para Latente News. Marca oficial del sitio en su variante para fondo oscuro.",
+      "marca": "Latente News"
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El primer partido de 2027 para el **Al Nassr de Cristiano Ronaldo** le da la oportunidad de alcanzar al único equipo que tiene por delante. Este **viernes 1° de enero a las 13:30 de la Argentina**, el campeón recibe a **Al Hilal** en el Al Awwal Park de Riad, por la fecha 17 de la liga saudita."
+    },
+    {
+      "tipo": "p",
+      "texto": "Cristiano cerró el año con **992 goles oficiales** entre clubes y selección. En su último partido de liga marcó dos en el 4-2 ante Al Fayha y después sumó otro en la final de la Supercopa saudita, que Al Nassr le ganó 3-1 a Al Ahli."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué cambia en la tabla con cada resultado"
+    },
+    {
+      "tipo": "p",
+      "texto": "Al Hilal ganó 14 de sus 16 partidos, empató uno y perdió el otro. Con **43 puntos**, el equipo de Simone Inzaghi tiene tres de ventaja sobre su vecino. A Al Nassr le alcanza con ganar por un gol para empatarlo en puntos. El empate en el clásico, en cambio, dejaría la distancia tal como está."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Así pueden cerrar la primera rueda",
+      "columnas": [
+        "Resultado",
+        "Al Nassr",
+        "Al Hilal"
+      ],
+      "filas": [
+        [
+          "Gana Al Nassr",
+          "43",
+          "43"
+        ],
+        [
+          "Empatan",
+          "41",
+          "44"
+        ],
+        [
+          "Gana Al Hilal",
+          "40",
+          "46"
+        ]
+      ],
+      "datos": "Puntos de cada equipo al terminar el clásico. Cálculo de Latente News sobre la tabla tras 16 fechas."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cuánto dependen de Cristiano y de Watkins"
+    },
+    {
+      "tipo": "p",
+      "texto": "Cristiano convirtió el **35%** de los goles de su equipo y Watkins, el **24%**. El resto del plantel de Al Hilal suma 34 tantos, apenas tres menos que todo Al Nassr. En el equipo de Cristiano, los demás jugadores aportaron 24."
+    },
+    {
+      "tipo": "p",
+      "texto": "Cristiano firma el **35%** de los goles de su equipo y Watkins, el **24%**. Ahí aparece una de las ventajas del puntero para el clásico. Aun sin contar los goles de su delantero inglés, Al Hilal lleva 34, apenas tres menos que todo Al Nassr."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de fútbol",
+      "url": "/noticias/futbol/"
+    },
+    {
+      "texto": "Partidos de hoy y resultados en vivo",
+      "url": "/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Saudi Pro League",
+      "titulo": "Programación oficial de la fecha 17, partido 153",
+      "url": "https://images.spl.com.sa/image/private/fl_attachment/prd/azyhwhq5kay9wqq335vy.pdf"
+    },
+    {
+      "medio": "Saudi Pro League",
+      "titulo": "El clásico de Riad en cifras",
+      "url": "https://www.spl.com.sa/ar/news/capital-derby-al-nassr-vs-al-hilal-history-and-stats"
+    },
+    {
+      "medio": "Unanimo Deportes",
+      "titulo": "Previa del clásico y registro goleador de Cristiano Ronaldo",
+      "url": "https://unanimodeportes.com/deportes/futbol/al-nassr-al-hilal-donde-ver/"
+    },
+    {
+      "medio": "Sports Mole",
+      "titulo": "Al Nassr y Al Hilal antes de la fecha 17",
+      "url": "https://www.sportsmole.co.uk/football/al-nassr/preview/al-nassr-vs-al-hilal-prediction-team-news-lineups_612115.html"
+    },
+    {
+      "medio": "Jadwal Live",
+      "titulo": "Goles por jugador y escenarios del clásico",
+      "url": "https://jadwallive.com/en/news/21754"
+    },
+    {
+      "medio": "101 Great Goals",
+      "titulo": "Estadísticas de ambos equipos antes del clásico",
+      "url": "https://www.101greatgoals.com/match-previews/al-nassr-v-al-hilal-saudi-fc-preview-expected-line-ups-stats-and-where-to-watch/"
+    }
+  ]
+}
