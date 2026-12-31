@@ -13,6 +13,7 @@ import httpx
 
 # The field-hockey and ice-hockey feeds are unrelated.
 SPORTS = {
+    "nba": ("basketball", "Basketball"),
     "rugby": ("rugby-union", "Rugby Union"),
     "hockey": ("field-hockey", "Field hockey"),
     "boxing": ("boxing", "Boxing"),
@@ -34,6 +35,15 @@ def _phase(label, sport):
         return None
     if label.lower() in {"ht", "half time", "half-time", "break", "interval"}:
         return "Descanso"
+    if sport == "nba":
+        quarter = re.fullmatch(r"([1-4])(?:st|nd|rd|th) Quarter", label, re.I)
+        if quarter:
+            return f"Cuarto {quarter[1]}"
+        if label.lower() in {"ot", "overtime", "extra time"}:
+            return "Prórroga"
+        if label.lower() in {"halftime", "quarter break"}:
+            return "Descanso"
+        return None
     if re.fullmatch(r"\d{1,3}\+?['’]|\d{1,2}:\d{2}", label):
         return label
     number = re.search(r"\d{1,2}", label)
@@ -54,6 +64,8 @@ def parse_live(sport, html, observed):
     for block in re.split(r"<h4[^>]*>", section[1])[1:]:
         header, _, rows = block.partition("</h4>")
         league = _text(header.split("<a")[0])
+        if sport == "nba" and not re.fullmatch(r"USA:\s*NBA(?:\s*-\s*(?:Regular Season|Play Offs|Playoffs|Finals))?", league, re.I):
+            continue
         if sport in {"nfl", "mlb"} and not re.match(rf"^USA:\s*{sport}(?:\s*-|$)", league, re.I):
             continue
         for row in re.split(r"<br\s*/?>", rows):
@@ -69,6 +81,8 @@ def parse_live(sport, html, observed):
             if not event or not phase or not home or not away or max(len(home), len(away)) > 100:
                 continue
             score = re.fullmatch(r"(\d{1,3})\s*-\s*(\d{1,3})", _text(match[5]))
+            if sport == "nba" and not score:
+                continue
             # A bout is never a points tally inferred from the round number.
             if sport == "boxing":
                 score = None
