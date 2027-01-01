@@ -2,7 +2,6 @@ import { useEffect, useState } from "preact/hooks";
 import { uiLocale } from "./ui-locale";
 import type { Language } from "./i18n";
 import "./share-actions.css";
-import { MobileNBADaily } from "./mobile-nba-daily";
 import { MobileUFCDaily } from "./ufc-daily";
 
 declare global {
@@ -68,7 +67,7 @@ function AgendaDiscovery({language}: {language: Language}) {
 }
 
 export function OrganicDiscovery({language}: {language: Language}) {
-  return <><MobileUFCDaily fallback={<MobileNBADaily fallback={<AgendaDiscovery language={language}/>}/>}/></>;
+  return <MobileUFCDaily fallback={<AgendaDiscovery language={language}/>}/>;
 }
 
 

@@ -160,3 +160,17 @@
 /* Same crest tile for football and the live multisport fallback. */
 .focus-card .focus-score .team-badge .team-mark { width: 100%; height: 100%; display: grid; place-items: center; }
 .focus-card .focus-score .team-badge .team-mark img { width: 82%; height: 82%; max-width: none; max-height: none; }
+
+.focus-card .focus-nba-stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.focus-card .focus-nba-stats .nba-card-leaders { justify-content: space-between; }
+.focus-card .focus-nba-stats .nba-card-leaders b { color: #d7ffbc; }
+.focus-card[data-sport="nba"] .focus-footer time { white-space: nowrap; }
+@media (max-width: 700px) {
+  /* Keep the live card in the former daily slot, with no replacement panel above it. */
+  #main:has(.mobile-home-focus [data-sport="nba"]) > .organic-discovery { display: none; }
+}

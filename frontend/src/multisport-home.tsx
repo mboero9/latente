@@ -1,4 +1,5 @@
 import { uiLocale } from "./ui-locale";
+import { sameNBAEvent, type Game } from "./live-priority-model";
 import { useApi } from "./api";
 import { TeamMark } from "./team-mark";
 import type { RugbyDashboardData } from "./rugby-dashboard";
@@ -162,7 +163,7 @@ function GameStrip({ title, games, caption }: {
 }
 
 /** Cached ESPN data and PostgreSQL snapshots only; no API-Sports request per visitor. */
-export function MultisportHome() {
+export function MultisportHome({ focusedNBA }: { focusedNBA?: Game }) {
   const { result:nba } = useApi<ScoreFeed>("/api/scoreboard/nba", 30000);
   const { result:wnba } = useApi<ScoreFeed>("/api/scoreboard/wnba", 180000);
   const { result:nfl } = useApi<ScoreFeed>("/api/scoreboard/nfl", 180000);
@@ -176,8 +177,11 @@ export function MultisportHome() {
   const { result:volleyball } = useApi<SnapshotFeed>("/api/sports/volleyball/overview", 300000);
   const { result:afl } = useApi<SnapshotFeed>("/api/sports/afl/overview", 300000);
 
+  // The primary schedule can still list a live backup game as "Not Started".
+  const nbaGames = (nba?.data?.games || []).filter(row =>
+    !focusedNBA || !sameNBAEvent(focusedNBA, {...row, date:dateText(row.date)}));
   const sports: Sport[] = [
-    {slug:"nba",title:"NBA",icon:"🏀",rank:0,games:nba?.data?.games || []},
+    {slug:"nba",title:"NBA",icon:"🏀",rank:0,games:nbaGames},
     {slug:"rugby",title:"Rugby",icon:"🏉",rank:5,games:[
       ...(rugby?.data?.live || []), ...(rugby?.data?.upcoming || []),
       ...(rugby?.data?.recent || [])]},

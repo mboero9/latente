@@ -10,6 +10,10 @@ import "./live-priority-widget.css";
 export function statusText(league:League, game:Game):string {
   const clock=(game.clock||"").trim();
   const period=game.period;
+  if (league==="nba") {
+    if (/half[ -]?time/i.test(game.status_detail || game.status || "")) return "Entretiempo";
+    if (period) return [period > 4 ? "Prórroga "+(period-4) : "Cuarto "+period,clock].filter(Boolean).join(" · ");
+  }
   const unit={mlb:"Entrada ",tennis:"Set ",nhl:"Período ",rugby:"Tiempo ",
     boxing:"Round ",hockey:"Cuarto ",nfl:"Q",nba:"Q"}[league];
   const prefix=period && period>0 ? unit+period : "";
@@ -25,7 +29,8 @@ export function useLivePriorityGames(enabled=true):Pick[]{
   const {result:tennis}=useApi<Feed>(enabled?"/api/scoreboard/tennis":null,60000);
   const {result:nhl}=useApi<Feed>(enabled?"/api/scoreboard/nhl":null,60000);
   const {result:rugby}=useApi<RugbyDashboard>(enabled?"/api/rugby/dashboard":null,60000);
-  const {result:extra}=useApi<Feeds>(enabled?"/api/live/sports":null,60000);
+  // The shared live supplement is cached for 15s. Poll it even during a stale NBA preview.
+  const {result:extra}=useApi<Feeds>(enabled?"/api/live/sports":null,15000);
   const [,refresh]=useState(0);
   useEffect(()=>{
     if(!enabled) return;
