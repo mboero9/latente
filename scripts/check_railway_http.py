@@ -31,6 +31,29 @@ def comparable_body(body: bytes) -> bytes:
     return re.sub(rb'nonce="[a-f0-9]{32}"', b'nonce="PER_RESPONSE_NONCE"', body)
 
 
+def check_news_cover():
+    """The lead story's local artwork must load as an image, not the SPA fallback."""
+    code, _, index = get("/noticias/")
+    assert code == 200, code
+    lead = re.search(rb'<article\b[^>]*>\s*<a href="(/noticias/[a-z0-9-]+/)"', index)
+    assert lead, "Missing lead story in Latente News"
+    path = lead[1].decode("ascii")
+    code, _, article = get(path)
+    assert code == 200, (path, code)
+    hero = re.search(rb'<figure class="portada">\s*<img\b[^>]*\bsrc="([^"]+)"', article)
+    assert hero, path
+    src = hero[1]
+    if src.startswith(b"/images/notas/"):
+        card = index[lead.start():].split(b"</article>", 1)[0]
+        assert b'src="' + src + b'"' in card, path
+    preview = re.search(rb'<meta property="og:image" content="https://latente\.ar(/images/notas/[^"]+)"', article)
+    assert preview, path
+    for image in {src, preview[1]}:
+        if image.startswith(b"/images/notas/"):
+            code, headers, body = get(image.decode("ascii"), "Googlebot")
+            assert code == 200 and headers.get_content_type().startswith("image/") and body, image
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--api-unavailable", action="store_true")
@@ -75,6 +98,7 @@ def main():
             assert code == 200 and json.loads(body) == {"status": "ok"}
             assert headers["Cache-Control"] == "no-store"
     if not args.api_unavailable:
+        check_news_cover()
         # Local galleries must not consume the HTML throttle's burst of 60.
         path = "/images/clubs/velez-sarsfield.webp"
         with ThreadPoolExecutor(max_workers=4) as pool:

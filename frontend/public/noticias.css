@@ -269,3 +269,12 @@ main{max-width:1180px;margin:0 auto;padding:34px 20px 56px}
   .aviso-horizontal[data-formato="728x90"]:not([hidden]){display:none}
 }
 @media(max-width:319px){.aviso-horizontal:not([hidden]){display:none}}
+/* Las placas con horarios necesitan el encuadre completo, también en las tarjetas. */
+.portada img.retrato[src^="/images/notas/fotos/placa-"],
+.tarjeta img.retrato[src^="/images/notas/fotos/placa-"]{
+  display:block;object-fit:contain;object-position:center;
+  width:100%;height:auto;min-height:0;aspect-ratio:auto;max-height:620px;margin-inline:auto
+}
+.portada img.retrato[src^="/images/notas/fotos/placa-"]{max-width:496px;border-radius:6px}
+.principal .imagen:has(img.retrato[src^="/images/notas/fotos/placa-"]){aspect-ratio:auto;flex:0 0 auto}
+.principal img.retrato[src^="/images/notas/fotos/placa-"]{position:static}
