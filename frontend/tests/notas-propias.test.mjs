@@ -137,7 +137,9 @@ test("las fotos van sin crédito a la vista, salvo las que Martín aceptó con e
     if (f.credito === "") assert.ok(figura.includes(`${esc(n.foto.epigrafe)}</span>`) && !/(?:Foto|Photo):|permiso|href=/.test(figura), n.slug);
     else if (n.foto.licencia === "permiso") assert.ok(!f.propia, n.slug);
     else assert.ok(n.foto.conCredito === true && [esc(n.foto.autor), f.licencia, `href="${f.pagina}"`, `href="${f.urlLicencia}"`].every((x) => figura.includes(x)), n.slug);
-    assert.ok(figura.includes(`data-respaldo="/images/notas/${n.idioma}/${n.slug}.jpg"`));
+    const version = Number.isSafeInteger(n.portada?.version) ? `?v=${n.portada.version}` : "";
+    assert.ok(figura.includes(`data-respaldo="/images/notas/${n.idioma}/${n.slug}.jpg${version}"`), n.slug);
+    if (n.foto.archivo) assert.ok(figura.includes(`src="/images/notas/fotos/${n.foto.archivo}"`), n.slug);
   }
   for (const l of Object.keys(IDIOMAS)) {
     assert.ok(paginasListado(l, notas).every((p) => !p.html.includes('class="credito"')), "las tarjetas van sin crédito");
