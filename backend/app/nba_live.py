@@ -1,6 +1,7 @@
 """Reconcile NBA games across provider namespaces and midnight in Argentina."""
 from datetime import datetime, timedelta, timezone
 import re
+import time
 
 import httpx
 
@@ -30,13 +31,23 @@ def team(name):
     return " ".join(name.lower().split()).replace("la clippers", "los angeles clippers")
 
 
+_NBA_BLOCKED_UNTIL = 0.0
+
+
 def league_games(now):
+    global _NBA_BLOCKED_UNTIL
+    if time.monotonic() < _NBA_BLOCKED_UNTIL:
+        return []
     # Independent fallback when ESPN blocks a region or omits a game.
     url = "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json"
     try:
         raw = _get(url)
         generated = instant((raw.get("meta") or {}).get("time"))
         rows = raw["scoreboard"]["games"]
+    except httpx.HTTPStatusError as exc:
+        if exc.response.status_code in (401, 403, 429):
+            _NBA_BLOCKED_UNTIL = time.monotonic() + 3600
+        return []
     except (httpx.HTTPError, KeyError, TypeError, ValueError):
         return []
     games = []
@@ -88,7 +99,7 @@ def reconcile(primary, backup, official, now):
             stamp = instant(game["updated_at"])
             if game.get("state") == "in" and not game.get("completed") and (
                     feed.get("stale") and (not stamp or game.get("provider") != "API-Sports") or
-                    stamp and now - stamp > timedelta(minutes=5) or
+                    not stamp or now - stamp > timedelta(minutes=5) or
                     not -timedelta(minutes=5) <= now-start < timedelta(hours=6)):
                 game["delayed"] = True
             teams = {team(game[k]) for k in ("home", "away")}
@@ -97,7 +108,7 @@ def reconcile(primary, backup, official, now):
                         abs(start - instant(old["date"])) > timedelta(hours=6)):
                     continue
                 if rank(game) > rank(old) or (
-                        rank(game) == rank(old) == 3 and old.get("provider") == "API-Sports"
+                        rank(game) == rank(old) and rank(game) in (1, 3)
                         and stamp and instant(old["updated_at"])
                         and stamp - instant(old["updated_at"]) > timedelta(seconds=90)):
                     for side in ("home", "away"):
