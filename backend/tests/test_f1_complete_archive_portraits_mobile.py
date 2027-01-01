@@ -115,3 +115,25 @@ def test_lindblad_uses_specific_2026_f1_portrait_not_generic_placeholder(monkeyp
             "https://media.formula1.com/d_driver_fallback_image.png/old.jpg"}],
     )
     assert enriched[0]["photo"]==official
+
+
+def test_archived_gallery_survives_utc_year_rollover(monkeypatch):
+    import app.f1_history as history
+
+    class NewYear(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2027, 1, 1, tzinfo=tz)
+
+    calls = []
+    monkeypatch.setattr(history, "datetime", NewYear)
+    monkeypatch.setattr(history, "current_driver_media", lambda year: calls.append(year) or [])
+    archive = history.f1_driver_gallery(2026)
+    assert archive["season"] == 2026 and archive["available"]
+    assert len(archive["drivers"]) == 22
+    assert not history.f1_driver_gallery(2025)["available"]
+    assert not history.f1_driver_gallery(2028)["available"]
+    assert calls == []
+    current = history.f1_driver_gallery()
+    assert current["season"] == 2027 and not current["drivers"]
+    assert calls == [2027]
