@@ -1,7 +1,10 @@
+import type { NBAGameSummary } from "./nba-boxscore";
+
 export type Game = {
   id:string; date?:string; home:string; away:string;
   home_logo?:string|null; away_logo?:string|null;
   home_score:number|null; away_score:number|null;
+  nba?:NBAGameSummary["nba"];
   state?:string; status?:string; status_detail?:string;
   period?:number|null; clock?:string|null; completed?:boolean;
   delayed?:boolean; updated_at?:string; observed_at?:string;
@@ -24,6 +27,18 @@ export type Feeds=Partial<Record<League,Feed|undefined>>;
 export type Pick={league:typeof PRIORITY_LEAGUES[number];game:Game;key:string};
 const LIVE_STATE=new Set(["in","live","playing"]);
 const MINUTE=60_000;
+
+// The live-only feed has a different ID and an observation time instead of tip-off.
+// Bound the comparison so another meeting of the same teams stays on the schedule.
+export function sameNBAEvent(a:Game, b:{id?:string|number|null; date?:string; home?:string|null; away?:string|null}) {
+  if (a.id && b.id != null && a.id === String(b.id)) return true;
+  const start = Date.parse(a.date || a.observed_at || "");
+  const other = Date.parse(b.date || "");
+  if (!(Math.abs(start - other) < 6 * 60 * MINUTE)) return false;
+  const team = (s?:string|null) => s?.trim().toLowerCase().replace(/\s+/g, " ").replace(/^la clippers$/, "los angeles clippers");
+  return (team(a.home) === team(b.home) && team(a.away) === team(b.away)) ||
+    (team(a.home) === team(b.away) && team(a.away) === team(b.home));
+}
 
 export function rugbyFeed(data?:RugbyDashboard):Feed|undefined {
   if(!data) return undefined;
@@ -57,7 +72,12 @@ export function liveGames(feeds:Feeds, now=new Date(), backup:Feeds={}):Pick[] {
   const rounds:Pick[][]=[];
   for(const league of PRIORITY_LEAGUES) {
     const primary=confirmed(feeds[league.slug],now);
-    const games=primary.length ? primary : confirmed(backup[league.slug],now);
+    let games=primary.length ? primary : confirmed(backup[league.slug],now);
+    if (league.slug === "nba" && !primary.length && games.length) {
+      // A cached backup must never put a finished game back in focus.
+      const finals = feeds.nba?.games?.filter(g => g.completed || g.state === "post") || [];
+      games = games.filter(g => !finals.some(final => sameNBAEvent(g,final)));
+    }
     const seen=new Set<string>();
     for(const game of games) {
       const key=league.slug+":"+(game.id || game.home+"|"+game.away);

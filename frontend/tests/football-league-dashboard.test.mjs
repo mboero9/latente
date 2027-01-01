@@ -31,7 +31,7 @@ test("Home keeps standings/scorers dashboard off the main column; separate route
   assert.ok(main.includes('class="home-historics"'));
   assert.ok(main.includes("<F1Champions compact/>"));
   assert.ok(main.includes("<CombatSportsPanel compact/>"));
-  assert.ok(main.includes("<MultisportHome />"));
+  assert.equal(main.split("<MultisportHome focusedNBA={focusedNBA} />").length - 1, 2);
   assert.ok(main.includes('<F1LiveTiming compact homePlacement="desktop"/>'));
   assert.ok(main.includes('["/football/standings", "Posiciones fútbol"]'));
   assert.ok(main.includes('["/football/scorers", "Goleadores fútbol"]'));
