@@ -1,0 +1,119 @@
+{
+  "idioma": "es",
+  "slug": "seleccion-argentina-ano-nuevo-2027-julian-alvarez-paredes-senesi",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Selección argentina",
+  "autor": "latente. news",
+  "principal": true,
+  "titulo": "El Año Nuevo de la Selección entre el traje de Julián, las pizzas quemadas y un deseo de Paredes",
+  "bajada": "Julián Álvarez recibió 2027 de traje y corbata. En casa de Marcos Senesi, el estreno del horno dejó una anécdota. Y Leandro Paredes les dedicó unas palabras a los hinchas de Boca.",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Selección argentina",
+    "color": "#10446a",
+    "icono": "futbol",
+    "titular": [
+      "Así recibieron",
+      "el 2027"
+    ],
+    "dato": "Año Nuevo",
+    "alt": "Julián Álvarez de traje, el escudo de la AFA y una postal de la pizza que se quemó en la cena de Marcos Senesi. Recreación con IA.",
+    "epigrafe": "Dos festejos distintos en un collage. Julián Álvarez eligió traje y corbata, y en la casa de Marcos Senesi estrenaron el horno. Recreación con IA de Latente News.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "origen": "Collage celeste y dorado de dos celebraciones distintas. Retrato ilustrado de Julián Álvarez y recreación de la pizza.",
+      "escudos": [
+        "https://footballcountry.com/badges_26_official/ARG.png"
+      ],
+      "referencia": "Captura de las celebraciones aportada por el editor. Escudo de tres estrellas de la Selección argentina.",
+      "permiso": "Ilustración propia a partir de las referencias aportadas por el editor. Autorizó la publicación en la web con recreaciones identificadas el 1 de enero de 2027. Leyenda visible en la gráfica y en el epígrafe. Insignias originales para identificación editorial."
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Estrenar un horno para pizzas justo la noche en que hay invitados tiene sus riesgos. En casa de **Marcos Senesi** quedaron a la vista. Su pareja compartió una foto de la cena de Año Nuevo con parte de la pizza quemada y se dejó un recordatorio para la próxima vez. Primero, practicar. Después, invitar a comer."
+    },
+    {
+      "tipo": "p",
+      "texto": "**Julián Álvarez** recibió 2027 de traje oscuro, camisa blanca y corbata dorada. Posó con Emilia Ferrero y Amadeo en el primer Año Nuevo de los tres desde el nacimiento de su hijo en 2026."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Compañeros también a la hora del brindis"
+    },
+    {
+      "tipo": "p",
+      "texto": "**Enzo Fernández y Lisandro Martínez** pasaron la noche juntos con sus parejas. En otra mesa se reunieron cinco argentinos del fútbol italiano. Paulo Dybala, Matías Soulé, Nahuel Molina, Leonardo Balerdi y Santiago Castro recibieron el año en grupo."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Tres postales más de la noche",
+      "columnas": [
+        "Jugador",
+        "La postal del festejo"
+      ],
+      "filas": [
+        [
+          "Nicolás Tagliafico",
+          "Un video de los fuegos artificiales junto a Caro Calvagni"
+        ],
+        [
+          "Lautaro Martínez",
+          "El festejo con Agustina Gandolfo en un hotel de Suiza"
+        ],
+        [
+          "Alexis Mac Allister",
+          "La decoración de Año Nuevo que mostró Ailén Cova"
+        ]
+      ],
+      "datos": "Imágenes que los futbolistas y sus familias compartieron para recibir 2027."
+    },
+    {
+      "tipo": "h2",
+      "texto": "La frase que Paredes les dejó a los hinchas de Boca"
+    },
+    {
+      "tipo": "p",
+      "texto": "Leandro Paredes eligió dos maneras de despedir el año. En la foto familiar agradeció lo vivido en 2026. Para el balance futbolero armó una selección de **20 fotos** en las que mezcló recuerdos de Boca y de la Selección."
+    },
+    {
+      "tipo": "p",
+      "texto": "Después de desearles a sus seguidores que cumplan sus sueños, el capitán de Boca se reservó una línea. “Por mi parte, todavía quedan por cumplir”, escribió. Cerró el mensaje con una copa y corazones de los colores de las dos camisetas."
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "TyC Sports",
+      "titulo": "El Año Nuevo de los jugadores de la Selección",
+      "url": "https://www.tycsports.com/seleccion-argentina/asi-recibieron-el-2027-los-jugadores-de-la-seleccion-argentina-familia-looks-elegantes-y-una-cena-accidentada-ano-nuevo-id776909.html"
+    },
+    {
+      "medio": "Infobae",
+      "titulo": "Las fotos familiares, los festejos en grupo y la cena de Senesi",
+      "url": "https://www.infobae.com/deportes/2027/01/01/asi-recibieron-el-ano-nuevo-los-jugadores-de-la-seleccion-argentina-del-elegante-look-de-julian-a-la-cena-que-se-quemo/"
+    },
+    {
+      "medio": "TyC Sports",
+      "titulo": "El balance de Leandro Paredes y el mensaje completo",
+      "url": "https://www.tycsports.com/boca-juniors/el-emotivo-posteo-de-fin-de-ano-de-paredes-y-la-frase-que-ilusiona-a-los-hinchas-de-boca-id776877.html"
+    },
+    {
+      "medio": "C5N",
+      "titulo": "Los saludos del capitán de Boca a los hinchas",
+      "url": "https://www.c5n.com/deportes/leandro-paredes-despidio-el-ano-y-dejo-una-frase-que-ilusiona-los-hinchas-boca-el-2027-n258570"
+    },
+    {
+      "medio": "Diario Popular",
+      "titulo": "La selección de 20 imágenes y los sueños pendientes de Paredes",
+      "url": "https://www.diariopopular.com.ar/futbol/el-posteo-leandro-paredes-despedir-el-ano-una-frase-vistas-al-2027-n936619"
+    }
+  ],
+  "publicado": "2027-01-01T17:27:27-03:00"
+}
