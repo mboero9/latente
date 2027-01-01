@@ -1,19 +1,22 @@
 import fs from 'node:fs'
 import { execFileSync as run } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
+run('npm',['install','--prefix','tools/notas/edicion0101','--no-save','--no-audit','--ignore-scripts','sharp@0.34.5'])
+const {default:sharp}=await import("sharp");
 const ruta = 'frontend/public/images/brand/latente-logo-420.webp'
 const urls={"gre":"https://a.espncdn.com/photo/2026/1120/r1748569_1296x729_16-9.jpg","her":"https://a.espncdn.com/i/headshots/nba/players/full/4395725.png","jok":"https://a.espncdn.com/i/headshots/nba/players/full/3112335.png","mil":"https://a.espncdn.com/i/teamlogos/nba/500/mil.png","den":"https://a.espncdn.com/i/teamlogos/nba/500/den.png","eve":"https://a.espncdn.com/i/teamlogos/soccer/500/368.png","logo":"https://latente.ar/images/brand/latente-logo-420.webp"}
 const img={};
 for(const [k,url] of Object.entries(urls)){
   const p=k==='logo'?ruta:k+'.'+url.split('.').pop()
   if(k!=='logo')run('curl',['-fsSL','--retry','2','--max-time','18','-o',p,url])
-  console.log(k,run('identify',['-format','%wx%h %m',p]).toString())
+  const m = await sharp(p).metadata()
+  console.log(k,m.width,m.height,m.format)
   img[k]='data:image/'+(p.endsWith('.jpg')?'jpeg':p.split('.').pop())+';base64,'+fs.readFileSync(p).toString('base64')
 }
-function render(name,html){
+async function render(name,html){
   fs.writeFileSync(name+'.html','<!doctype html><meta charset="utf-8">'+html)
   run('google-chrome',['--headless','--disable-gpu','--disable-dev-shm-usage','--hide-scrollbars','--window-size=1280,720','--virtual-time-budget=3000','--screenshot='+name+'.png',pathToFileURL(name+'.html').href])
-  run('convert',[name+'.png','-strip','-sampling-factor','4:2:0','-quality','90',name+'.jpg'])
+  await sharp(name+'.png').jpeg({quality:90}).toFile(name+'.jpg')
   const s=fs.readFileSync(name+'.jpg').toString('base64')
   console.log('LATENTE-'+name+'-size='+s.length)
   for(let i=0;i<s.length;i+=2880)console.log('LATENTE-'+name+'-'+i+'='+s.slice(i,i+2880))
@@ -23,7 +26,7 @@ const common=`<style>
 </style>`
 const grain=`<svg class="grain" xmlns="http://www.w3.org/2000/svg"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".49" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grain)" opacity=".92"/></svg>`
 const brand='<img class="brand" src="'+img.logo+'">'
-render('everton',common+`
+await render('everton',common+`
 <div style="inset:0;background:radial-gradient(ellipse at 2% 89%,#254bb5,#123689 43%,#01112e 81%)"></div>
 <div class="wood"></div>
 <img style="width:1280px;height:720px;object-fit:cover;left:214px;top:0;mask-image:linear-gradient(90deg,transparent 15%,black 38%)" src="${img.gre}">
@@ -36,7 +39,7 @@ ${grain}${brand}
 <div style="left:245px;top:435px;font-size:58px;line-height:1.01;font-weight:bold;letter-spacing:-2px">GOLES<br><span style="font-size:43px;letter-spacing:0">EN 2026</span></div>
 <div style="left:59px;top:626px;width:406px;border-top:1px solid #e5edff77;padding-top:16px;font-size:23px;letter-spacing:1.5px;font-weight:bold">JACK GREALISH  ·  EVERTON</div>
 <img class="badge" style="width:128px;right:36px;bottom:32px" src="${img.eve}">`)
-render('bucks',common+`
+await render('bucks',common+`
 <div style="inset:0;background:radial-gradient(circle at 23% 40%,#287258 0%,#103e31 32%,#091c18 65%)"></div>
 <div style="inset:0;clip-path:polygon(53.2% 0,100% 0,100% 100%,46.8% 100%);background:radial-gradient(circle at 74% 40%,#244d7c 0%,#102949 35%,#081320 65%)"></div>
 <div class="wood"></div>
