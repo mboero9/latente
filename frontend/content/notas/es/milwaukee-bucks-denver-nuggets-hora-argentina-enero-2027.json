@@ -33,7 +33,30 @@
         "/images/notas/es/nba-fin-de-ano-2026-02.webp",
         "/images/notas/es/nba-fin-de-ano-2026-03.webp"
       ],
-      "permiso": "Latente autorizó el 31/12/2026 usar su placa de partidos como imagen principal de la nota."
+      "permiso": "Latente autorizó el 31/12/2026 usar su placa de partidos como imagen principal de la nota.",
+      "placaInterior": {
+        "archivo": "bucks-nuggets-herro-jokic-20270112.jpg",
+        "marca": "frontend/public/images/brand/latente-logo-420.webp",
+        "escudos": [
+          "https://a.espncdn.com/i/teamlogos/nba/500/mil.png",
+          "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        ],
+        "retratos": [
+          {
+            "nombre": "Tyler Herro",
+            "medio": "ESPN",
+            "pagina": "https://www.espn.com/nba/player/_/id/4395725/tyler-herro",
+            "url": "https://a.espncdn.com/i/headshots/nba/players/full/4395725.png"
+          },
+          {
+            "nombre": "Nikola Jokić",
+            "medio": "ESPN",
+            "pagina": "https://www.espn.com/nba/player/_/id/3112335/nikola-jokic",
+            "url": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
+          }
+        ],
+        "permiso": "El responsable de Latente confirmó por chat el 31/12/2026 el permiso para usar y recortar los dos retratos de ESPN sin crédito visible. Fichas de jugadores sin firma individual en las imágenes. Escudos y logo originales."
+      }
     },
     "version": 2
   },
@@ -41,6 +64,18 @@
     {
       "tipo": "p",
       "texto": "La última vez que Denver visitó a Milwaukee, los separaron dos puntos. Los Nuggets se llevaron un **102-100** el 23 de enero de 2026. Casi un año después, los Bucks tendrán la revancha en el Fiserv Forum el **martes 12 de enero de 2027 a las 22**, hora argentina."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "placa",
+      "titulo": "Milwaukee y Denver vuelven a cruzarse en enero",
+      "archivo": "bucks-nuggets-herro-jokic-20270112.jpg",
+      "alt": "Tyler Herro, de Milwaukee Bucks, y Nikola Jokić, de Denver Nuggets. Martes 12 de enero de 2027, a las 22 de Argentina.",
+      "datos": "Fecha y hora del primer cruce de la temporada 2026/27 en Milwaukee."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los dos cruces de la temporada regular entran en once días. Después del partido en Milwaukee, **Denver será local el sábado 23 de enero a las 23 de Argentina**, en el Ball Arena. En enero de 2026, los Nuggets ganaron los dos partidos por un total de apenas seis puntos. Al 102-100 en Wisconsin se le suma el 108-104 en Colorado."
     },
     {
       "tipo": "h2",
@@ -106,7 +141,7 @@
     },
     {
       "tipo": "p",
-      "texto": "Después de los cinco partidos de la tarde, Brooklyn y Sacramento abrieron el turno de la noche a las 20. La agenda marca dos cruces a las **22** de Argentina, Lakers en Nueva Orleans y Miami en Oklahoma City. A las **23**, una hora antes del brindis en Argentina, cierran los Knicks en Phoenix."
+      "texto": "La jornada nocturna del 31 de diciembre arrancó con Brooklyn y Sacramento a las 20 de Argentina. Para las 22 estaban programados Lakers en Nueva Orleans y Miami en Oklahoma City. El último turno, a las 23, les correspondió a los Knicks en Phoenix."
     },
     {
       "tipo": "video",
@@ -201,9 +236,24 @@
       "medio": "Reuters",
       "titulo": "Hawks close out 2026 with win, extend Bucks' skid",
       "url": "https://www.reuters.com/sports/basketball/hawks-close-out-2026-with-win-extend-bucks-skid--flm-2026-12-31/"
+    },
+    {
+      "medio": "NBA",
+      "titulo": "Milwaukee en Denver, segunda fecha del cruce en enero",
+      "url": "https://www.nba.com/nuggets/game/0022600654-bucks-vs-nuggets-denver-co-01-23-2027"
+    },
+    {
+      "medio": "SportsBadger",
+      "titulo": "Hora del partido en Denver y resultados previos",
+      "url": "https://sportsbadger.com/nba/game?id=20270123_MIL_DEN"
+    },
+    {
+      "medio": "Denver Nuggets",
+      "titulo": "Triunfo 108-104 del 11 de enero de 2026",
+      "url": "https://www.nba.com/nuggets/news/nuggets-grit-out-win-against-bucks"
     }
   ],
-  "actualizado": "2026-12-31T22:27:11-03:00",
+  "actualizado": "2027-01-01T01:59:09-03:00",
   "foto": {
     "archivo": "placa-nba-fin-de-ano-2026-02.jpg",
     "autor": "latente. news",

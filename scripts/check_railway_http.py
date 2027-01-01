@@ -54,6 +54,23 @@ def check_news_cover():
             assert code == 200 and headers.get_content_type().startswith("image/") and body, image
 
 
+    # Check full-size inline graphics on the first few stories, including
+    # a secondary story whose lead image is a separate schedule card.
+    stories = re.findall(rb'<article\b[^>]*>\s*<a href="(/noticias/[a-z0-9-]+/)"', index)
+    for story in list(dict.fromkeys(stories))[:3]:
+        if story == lead[1]:
+            page = article
+        else:
+            status, _, page = get(story.decode("ascii"))
+            assert status == 200, (story, status)
+        for figure in re.findall(rb'<figure class="grafica grafica-placa">(.*?)</figure>', page, re.S):
+            picture = re.search(rb'<img src="(/images/notas/fotos/[a-z0-9-]+\.jpg)" alt="[^"]+"', figure)
+            assert picture, story
+            status, headers, content = get(picture[1].decode("ascii"))
+            assert status == 200 and headers.get_content_type() == "image/jpeg", picture[1]
+            assert content.startswith(b"\xff\xd8") and content.endswith(b"\xff\xd9"), picture[1]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--api-unavailable", action="store_true")

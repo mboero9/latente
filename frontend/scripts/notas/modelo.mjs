@@ -131,6 +131,7 @@ export function fotoNota(n) {
 }
 
 export const GRAFICAS = {
+  placa: (g) => typeof g.archivo === "string" && /^[a-z0-9-]+\.jpg$/.test(g.archivo) && typeof g.alt === "string" && g.alt.length >= 20,
   marcador: (g) => g.equipos?.length === 2 && g.equipos.every((e) => e.nombre && e.puntos != null && e.color),
   barras: (g) => g.filas?.length >= 2 && g.filas.every((f) => f.nombre && Number.isFinite(f.valor) && f.valor >= 0),
   tabla: (g) => g.columnas?.length >= 2 && g.filas?.length >= 2 && g.filas.every((f) => f.length === g.columnas.length),
@@ -177,6 +178,10 @@ export function validar(n, { archivo = "", imagenes = true, ahora = Date.now() }
   try {
     pedir(f.length >= 2 && f.every((x) => x.medio && x.titulo && new URL(x.url).protocol === "https:") && new Set(f.map((x) => dominio(x.url))).size >= 2, "fuentes: dos medios distintos o más, con medio, titulo y url https");
   } catch { e.push("fuentes: hay una url inválida"); }
+  if (imagenes) for (const g of graficas.filter((b) => b.clase === "placa" && GRAFICAS.placa(b))) {
+    const ruta = join(IMAGENES, "fotos", g.archivo);
+    pedir(existsSync(ruta) && String(medidasJpeg(readFileSync(ruta))) === "1280,720", "placa: falta el JPEG de 1280×720 en fotos/" + g.archivo);
+  }
   const p = n.portada || {};
   pedir(p.escena && p.kicker && p.alt?.length >= 20 && Array.isArray(p.titular) && p.titular.length >= 1 && p.titular.length <= 3 && p.titular.every((l) => l.length <= 24), "portada: escena, kicker, alt y titular de una a tres líneas de hasta 24 caracteres");
   if (p.epigrafe !== undefined) pedir(typeof p.epigrafe === "string" && p.epigrafe.length >= 20 && p.epigrafe.length <= 220 && !/[<>]/.test(p.epigrafe), "portada: epígrafe válido de 20 a 220 caracteres");
