@@ -91,7 +91,10 @@ def test_matches_standings_scorers_and_details(client):
     assert rows[0]["rank"] == 1 and {"team", "points", "played", "goals"} <= rows[0].keys()
 
     _, scorers = call(client, "top_scorers", {"league_id": 128, "limit": 3})
-    assert len(scorers["players"]) == 3 and scorers["season"] == 2026
+    # seed_demo uses the calendar year of the match day in Buenos Aires.
+    assert len(scorers["players"]) == 3
+    assert scorers["season"] == date.fromisoformat(day["date"]).year
+    assert scorers["season"] == comps["competitions"][0]["season"]
     assert scorers["players"][0]["goals"] >= scorers["players"][1]["goals"]
 
     _, details = call(client, "match_details", {"match_id": first["id"]})
