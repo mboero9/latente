@@ -15,6 +15,6 @@ jobs:
           sparse-checkout: |
             tools/notas/edicion0101
             frontend/public/images/brand
-            scripts/release_gate.py
+            scripts
       - name: Verificar insumos y renderizar las dos gráficas
         run: node tools/notas/edicion0101/previa.mjs
