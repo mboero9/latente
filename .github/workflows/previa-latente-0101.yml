@@ -1,0 +1,20 @@
+name: Prueba de imprenta de las dos gráficas de Latente
+on:
+  push:
+    branches: [arte/previa-20270101-grealish-bucks]
+permissions:
+  contents: read
+jobs:
+  previas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/notas/edicion0101
+            frontend/public/images/brand
+            scripts/release_gate.py
+      - name: Verificar insumos y renderizar las dos gráficas
+        run: node tools/notas/edicion0101/previa.mjs
