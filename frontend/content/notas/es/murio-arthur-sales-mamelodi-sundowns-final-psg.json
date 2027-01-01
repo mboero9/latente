@@ -1,0 +1,165 @@
+{
+  "idioma": "es",
+  "slug": "murio-arthur-sales-mamelodi-sundowns-final-psg",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "UY",
+    "ES"
+  ],
+  "competicion": "Fútbol internacional",
+  "autor": "latente. news",
+  "principal": true,
+  "titulo": "Murió a los 24 años Arthur Sales, el brasileño que jugó la final de la Intercontinental ante el PSG",
+  "bajada": "Mamelodi Sundowns confirmó la muerte del brasileño tras un choque en un entrenamiento. Se formó en Vasco da Gama y en Sudáfrica ganó la liga local y la Champions de África.",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Mamelodi Sundowns",
+    "color": "#163c2b",
+    "icono": "futbol",
+    "titular": [
+      "Arthur Sales",
+      "2002 – 2027"
+    ],
+    "dato": "Mamelodi Sundowns",
+    "alt": "Homenaje a Arthur Sales con la copa, los colores del Mamelodi Sundowns y el escudo del club. Recreación con IA.",
+    "epigrafe": "Arthur Sales levantó la Champions de África con Mamelodi Sundowns en 2026. Homenaje de Latente News, recreación con IA.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "origen": "Retrato con la copa en blanco y negro selectivo, disco dorado y emblema de dos estrellas tomado del sitio del club.",
+      "escudos": [
+        "https://sundownsfc.co.za/wp-content/uploads/2026/05/web-logo-2026.png"
+      ],
+      "referencia": "Imagen de Sales con la copa en la primera captura aportada.",
+      "permiso": "Ilustración propia a partir de las referencias aportadas por el editor. Autorizó la publicación en la web con recreaciones identificadas el 1 de enero de 2027. Leyenda visible en la gráfica y en el epígrafe. Insignias originales para identificación editorial."
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "**Arthur Sales murió este viernes 1 de enero a los 24 años**. Mamelodi Sundowns anunció el fallecimiento del delantero brasileño y les envió sus condolencias a sus familiares y compañeros. El 19 de diciembre, durante una práctica en Ciudad del Cabo, Sales sufrió un golpe en la cabeza en un choque y tuvo que ser hospitalizado."
+    },
+    {
+      "tipo": "p",
+      "texto": "Tres días antes había jugado el último partido de su carrera. A los 19 minutos de la final de la **Copa Intercontinental**, Percy Tau tuvo que salir y Sales entró en su lugar. En Qatar, el Paris Saint-Germain le ganó 2-0 al equipo sudafricano."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Con la camiseta de Sundowns, frente a Palmeiras y Fluminense"
+    },
+    {
+      "tipo": "p",
+      "texto": "Para llegar a esa final, Sundowns había dejado en el camino a **Palmeiras**. Sales entró desde el banco en la semifinal y participó en la definición por penales que le dio el pase al equipo de Pretoria. Un año antes, con la misma camiseta, había enfrentado a Fluminense en el Mundial de Clubes."
+    },
+    {
+      "tipo": "p",
+      "texto": "Sales había dado sus primeros pasos en el fútbol brasileño. Nacido en São Gabriel da Palha, en el estado de Espírito Santo, llegó a las inferiores de **Vasco da Gama** en 2016. Allí debutó en Primera antes de irse al Lommel de Bélgica."
+    },
+    {
+      "tipo": "h2",
+      "texto": "La camiseta amarilla y los dos títulos"
+    },
+    {
+      "tipo": "p",
+      "texto": "Después de dos préstamos, uno a Paços de Ferreira, en Portugal, y otro a Bahia, volvió a cambiar de continente. En 2024 se sumó a Mamelodi Sundowns. Con el club sudafricano ganó primero la liga local y después la **Liga de Campeones de África**, el título que le abrió el camino a la Intercontinental."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cronologia",
+      "titulo": "El recorrido de Arthur Sales",
+      "hitos": [
+        {
+          "fecha": "2016",
+          "titulo": "Llegada a las inferiores de Vasco da Gama"
+        },
+        {
+          "fecha": "2021",
+          "titulo": "Del primer equipo de Vasco al Lommel belga"
+        },
+        {
+          "fecha": "2024",
+          "titulo": "Incorporación a Mamelodi Sundowns"
+        },
+        {
+          "fecha": "2025",
+          "titulo": "Campeón de la liga sudafricana"
+        },
+        {
+          "fecha": "2026",
+          "titulo": "Campeón de África y finalista intercontinental",
+          "destacado": true
+        }
+      ],
+      "datos": "Etapas de su carrera en Brasil, Bélgica y Sudáfrica."
+    },
+    {
+      "tipo": "p",
+      "texto": "En sus **88 partidos con Sundowns** marcó 15 goles y dio 18 asistencias. El club que lo recibió de chico en Río de Janeiro también lo despidió este viernes. Vasco recordó los cinco años que pasó en la institución, desde las inferiores hasta el plantel profesional."
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "FIFA",
+      "titulo": "Confirmación del fallecimiento y comunicado de Sundowns",
+      "url": "https://www.fifa.com/en/tournaments/mens/intercontinentalcup/2026/articles/sundowns-confirm-death-arthur-sales"
+    },
+    {
+      "medio": "Mamelodi Sundowns",
+      "titulo": "Parte del club sobre el accidente en el entrenamiento",
+      "url": "https://sundownsfc.co.za/club-statement-arthur-sales-hospitalized/"
+    },
+    {
+      "medio": "Reuters",
+      "titulo": "Fecha del accidente y última presentación",
+      "url": "https://www.reuters.com/sports/soccer/sundowns-brazilian-forward-sales-dies-after-training-ground-injury-2027-01-01/"
+    },
+    {
+      "medio": "ge",
+      "titulo": "Despedida de Vasco da Gama y período en el club",
+      "url": "https://ge.globo.com/futebol/times/vasco/noticia/2027/01/01/vasco-lamenta-morte-de-arthur-sales-momento-de-imensa-dor.ghtml"
+    },
+    {
+      "medio": "UOL",
+      "titulo": "Recorrido, participaciones y estadísticas del brasileño",
+      "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2027/01/01/quem-era-arthur-sales-atacante-brasileiro-do-mamelodi-sundowns-que-morreu.ghtm"
+    },
+    {
+      "medio": "iBahia",
+      "titulo": "Formación, trayectoria y balance en Sudáfrica",
+      "url": "https://www.ibahia.com/esportes/futebol/quem-era-arthur-sales-atacante-do-mamelodi-sundowns-e-ex-bahia-que-morreu-nesta-sexta-feira-395097"
+    },
+    {
+      "medio": "IOL",
+      "titulo": "Nacimiento y carrera de Sales",
+      "url": "https://iol.co.za/sport/soccer/psl/2027-01-01-who-was-arthur-sales-five-things-to-know-about-late-mamelodi-sundowns-player2/"
+    },
+    {
+      "medio": "CAF",
+      "titulo": "La final de la Intercontinental y el ingreso por Percy Tau",
+      "url": "https://www.cafonline.com/news/mamelodi-sundowns-finish-runners-up-after-spirited-display-in-fifa-intercontinental-cup-final/"
+    },
+    {
+      "medio": "Goal",
+      "titulo": "El cambio a los 19 minutos en Qatar",
+      "url": "https://www.goal.com/es/noticias/video-percy-tau-y-el-zarpazo-de-torres-doble-golpe-para-el-sundowns-ante-el-psg/blt2febce782c58ec68"
+    },
+    {
+      "medio": "Estadão Conteúdo / UOL",
+      "titulo": "Títulos y partidos de la Copa Intercontinental",
+      "url": "https://www.uol.com.br/esporte/ultimas-noticias/agencia/2027/01/01/brasileiro-arthur-sales-ex-vasco-e-jogador-do-mamelodi-sundowns-morre-aos-24-anos.htm"
+    },
+    {
+      "medio": "CAF",
+      "titulo": "El título continental de Sundowns y su clasificación",
+      "url": "https://www.cafonline.com/caf-champions-league/news/whats-next-for-mamelodi-sundowns-after-totalenergies-caf-champions-league-202526-triumph/"
+    },
+    {
+      "medio": "SBT News",
+      "titulo": "El entrenamiento en Ciudad del Cabo",
+      "url": "https://sbtnews.sbt.com.br/noticia/brasil/morre-artur-sales-atacante-brasileiro-que-atuava-no-mamelodi-sundowns"
+    }
+  ],
+  "publicado": "2027-01-01T17:27:26-03:00"
+}

@@ -5,5 +5,26 @@
     "hecho": "jack-grealish-premier-league-balance-2026",
     "formato": "detalle",
     "turno": 1
+  },
+  {
+    "idioma": "es",
+    "slug": "murio-arthur-sales-mamelodi-sundowns-final-psg",
+    "hecho": "arthur-sales-fallecimiento-sundowns-2027",
+    "formato": "accion-retrato",
+    "turno": 2
+  },
+  {
+    "idioma": "es",
+    "slug": "seleccion-argentina-ano-nuevo-2027-julian-alvarez-paredes-senesi",
+    "hecho": "seleccion-argentina-festejos-ano-nuevo-2027",
+    "formato": "mosaico",
+    "turno": 3
+  },
+  {
+    "idioma": "es",
+    "slug": "boca-leonel-flores-manchester-united-clausula-20-millones",
+    "hecho": "leonel-flores-manchester-united-enero-2027",
+    "formato": "duelo",
+    "turno": 4
   }
 ]

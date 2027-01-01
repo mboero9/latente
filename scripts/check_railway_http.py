@@ -63,6 +63,13 @@ def check_news_cover():
         else:
             status, _, page = get(story.decode("ascii"))
             assert status == 200, (story, status)
+            # Check the cover of each secondary story too. A 200 alone may
+            # be the SPA fallback when a new image is missing from the build.
+            cover = re.search(rb'<figure class="portada">\s*<img\b[^>]*\bsrc="([^"]+)"', page)
+            assert cover, story
+            if cover[1].startswith(b"/images/notas/"):
+                status, headers, content = get(cover[1].decode("ascii"), "Googlebot")
+                assert status == 200 and headers.get_content_type().startswith("image/") and content, cover[1]
         for figure in re.findall(rb'<figure class="grafica grafica-placa">(.*?)</figure>', page, re.S):
             picture = re.search(rb'<img src="(/images/notas/fotos/[a-z0-9-]+\.jpg)" alt="[^"]+"', figure)
             assert picture, story

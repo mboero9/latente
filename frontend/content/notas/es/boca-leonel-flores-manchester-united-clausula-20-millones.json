@@ -1,0 +1,144 @@
+{
+  "idioma": "es",
+  "slug": "boca-leonel-flores-manchester-united-clausula-20-millones",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "UY",
+    "ES"
+  ],
+  "competicion": "Mercado de pases",
+  "autor": "latente. news",
+  "principal": true,
+  "titulo": "¿Qué hay detrás del interés del Manchester United por Leonel Flores, la joya de Boca?",
+  "bajada": "En Inglaterra volvió a circular el nombre del extremo de 19 años. La cifra corresponde a su cláusula de salida. Hasta ahora no hay una oferta confirmada del United por el jugador de Boca.",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Mercado de pases",
+    "color": "#14316c",
+    "icono": "futbol",
+    "titular": [
+      "¿Flores",
+      "al United?"
+    ],
+    "dato": "Boca Juniors",
+    "alt": "Recreación con IA de Leonel Flores con los colores de Boca y los escudos de Boca Juniors y Manchester United.",
+    "epigrafe": "Leonel Flores tiene contrato con Boca hasta 2029. El interés del Manchester United sigue en el terreno de las versiones. Recreación con IA de Latente News.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "origen": "Retrato editorial de Flores, tribuna azul y oro y escudos de ambos clubes con relieve.",
+      "escudos": [
+        "https://a.espncdn.com/i/teamlogos/soccer/500/5.png",
+        "https://a.espncdn.com/i/teamlogos/soccer/500/360.png"
+      ],
+      "referencia": "Segunda noticia de la primera captura. Retrato recreado y referencias visuales de la camiseta de Boca en el Clausura 2026.",
+      "permiso": "Ilustración propia a partir de las referencias aportadas por el editor. Autorizó la publicación en la web con recreaciones identificadas el 1 de enero de 2027. Leyenda visible en la gráfica y en el epígrafe. Insignias originales para identificación editorial."
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "En la historia que vincula a **Leonel Flores con el Manchester United** hay una cifra que Boca ya conocía antes de que apareciera el nombre del club inglés. Son los **20 millones de dólares** que figuran en la cláusula de rescisión del extremo. Su contrato con el Xeneize se extiende hasta 2029."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cómo llegó el nombre de Flores a Inglaterra"
+    },
+    {
+      "tipo": "p",
+      "texto": "El diario británico **The Sun** publicó que el United sigue al delantero y estaría en condiciones de ejecutar la cláusula. Al explicar de dónde sale el interés, el propio medio inglés cita una versión argentina de **El Intransigente**. Es la misma historia que volvió a circular de este lado del Atlántico en el arranque de enero."
+    },
+    {
+      "tipo": "p",
+      "texto": "Por ahora, **no hay una oferta formal confirmada** ni un anuncio de acuerdo entre los clubes. El informe también menciona a otro juvenil de Boca que estaría bajo la lupa del United, el defensor central Facundo Herrera, de 20 años."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El golazo de Flores en el Ducó"
+    },
+    {
+      "tipo": "p",
+      "texto": "En julio, Rodolfo Arruabarrena subió a Flores a Primera. Un mes más tarde, en la ida de los octavos de la Copa Sudamericana, **Miguel Merentiel** le dejó la pelota a la entrada del área. Flores le pegó de afuera y la clavó en un ángulo. Iban 17 minutos del segundo tiempo y Boca acababa de poner el 3-1 ante Deportivo Recoleta en Parque Patricios."
+    },
+    {
+      "tipo": "video",
+      "youtube": "8qLKnPqdHik",
+      "titulo": "El gol de Leonel Flores para cerrar el 3-1 de Boca ante Recoleta",
+      "canal": "CONMEBOL Sudamericana"
+    },
+    {
+      "tipo": "p",
+      "texto": "El extremo de 19 años cerró el semestre con **cinco goles y cuatro asistencias en 30 partidos**. En esos meses también llegó a la Selección mayor de Lionel Scaloni y sumó minutos ante Bolivia."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "El primer semestre de Flores en Boca",
+      "items": [
+        {
+          "valor": "30",
+          "texto": "Partidos"
+        },
+        {
+          "valor": "5",
+          "texto": "Goles"
+        },
+        {
+          "valor": "4",
+          "texto": "Asistencias"
+        }
+      ],
+      "datos": "Primer equipo de Boca Juniors, de julio a diciembre de 2026."
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "The Sun",
+      "titulo": "La versión inglesa sobre Flores y la referencia al informe argentino",
+      "url": "https://www.thesun.co.uk/sport/41571665/man-utd-boca-juniors-leonel-flores-facundo-herrera/"
+    },
+    {
+      "medio": "Football365",
+      "titulo": "Antecedente del seguimiento y estado de las negociaciones",
+      "url": "https://www.football365.com/news/man-utd-want-to-sign-argentina-striker-in-january-with-scouts-impressed-by-three-things"
+    },
+    {
+      "medio": "Noticias Argentinas",
+      "titulo": "Cifras del semestre, cláusula y contrato",
+      "url": "https://noticiasargentinas.com/deportes/mercado-de-pases--manchester-united-evaluaria-pagar-la-clausula-de-us--20-millones-por-leonel-flores_a6b37ed0e4ee6eb55b4d12012?output=amp"
+    },
+    {
+      "medio": "Infobae",
+      "titulo": "Interés por los juveniles y balance de Flores",
+      "url": "https://www.infobae.com/deportes/2027/01/01/bomba-en-el-mercado-manchester-united-estaria-dispuesto-a-pagar-la-clausula-de-una-joven-figura-de-boca-juniors/"
+    },
+    {
+      "medio": "Ámbito",
+      "titulo": "Vínculo con Boca y seguimiento de Facundo Herrera",
+      "url": "https://www.ambito.com/deportes/manchester-united-evalua-pagar-us20-millones-llevarse-leonel-flores-la-joya-boca-n6361693"
+    },
+    {
+      "medio": "TN",
+      "titulo": "El salto de Flores a Primera y su convocatoria a la Selección",
+      "url": "https://tn.com.ar/deportes/futbol/2026/11/01/quien-es-leonel-flores-el-joven-delantero-de-boca-que-disputara-su-primer-superclasico-y-ya-fue-convocado-por-lionel-scaloni/"
+    },
+    {
+      "medio": "CONMEBOL",
+      "titulo": "El triunfo frente a Recoleta en el Ducó",
+      "url": "https://gol.conmebol.com/sudamericana/es/news/boca-completo-un-gran-segundo-tiempo-para-remontar-ante-recoleta"
+    },
+    {
+      "medio": "TyC Sports",
+      "titulo": "El remate de Flores para completar la remontada",
+      "url": "https://www.tycsports.com/boca-juniors/ascacibar-y-delgado-boca-lo-dio-vuelta-en-una-rafaga-id754559.html"
+    },
+    {
+      "medio": "BolaVip",
+      "titulo": "La asistencia de Merentiel",
+      "url": "https://bolavip.com/ar/boca/con-asistencia-de-taco-de-merentiel-el-golazo-de-leonel-flores-para-boca-ante-recoleta"
+    }
+  ],
+  "publicado": "2027-01-01T17:27:28-03:00"
+}
