@@ -91,11 +91,17 @@ def current_driver_media(year):
 
 def f1_driver_gallery(year=None):
     """Independent source-backed photos; no Jolpica dependency per page."""
-    year=year or datetime.now(timezone.utc).year
-    if year!=datetime.now(timezone.utc).year:
+    current = datetime.now(timezone.utc).year
+    year = year or current
+    if year == current:
+        rows = current_driver_media(year)
+    elif year == 2026 and year < current:
+        # Never mix an archived season with OpenF1's latest session.
+        from .f1_driver_media_2026 import saved_2026_media
+        rows = saved_2026_media()
+    else:
         return {"available":False,"season":year,"drivers":[],
-                "message":"Las fotografías confirmadas cubren la parrilla actual."}
-    rows=current_driver_media(year)
+                "message":"No hay fotografías verificadas para esta temporada."}
     return {"available":bool(rows),"season":year,
             "drivers":[{
                 "name":x.get("full_name") or

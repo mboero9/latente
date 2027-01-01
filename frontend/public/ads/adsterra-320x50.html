@@ -12,10 +12,11 @@
   </style>
 </head>
 <body>
-  <div id="adsterra-unit">
+  <!-- Public placement ID from the banner URL, not an account credential. -->
+  <div id="adsterra-unit" data-placement="33ca3d18a03c73018b5986d4667f35ed">
     <script>
-      atOptions = {
-        'key' : '33ca3d18a03c73018b5986d4667f35ed',
+      window.atOptions = {
+        'key' : document.getElementById('adsterra-unit').dataset.placement,
         'format' : 'iframe',
         'height' : 50,
         'width' : 320,
