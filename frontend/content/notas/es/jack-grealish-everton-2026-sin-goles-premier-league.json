@@ -1,0 +1,232 @@
+{
+  "idioma": "es",
+  "slug": "jack-grealish-everton-2026-sin-goles-premier-league",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "UY",
+    "ES"
+  ],
+  "competicion": "Premier League",
+  "titulo": "Jack Grealish cerró 2026 sin goles en la Premier y vuelve a la lista ante Leeds",
+  "bajada": "Jugó 16 partidos entre Everton y Manchester City. Su último gol en la liga llegó tras un pase de Charly Alcaraz. Este viernes vuelve a la convocatoria en Elland Road, a las 17 de Argentina.",
+  "autor": "latente. news",
+  "publicado": "2027-01-01T01:59:09-03:00",
+  "principal": true,
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Premier League",
+    "color": "#123689",
+    "icono": "futbol",
+    "titular": [
+      "Grealish",
+      "0 goles en 2026"
+    ],
+    "dato": "Everton · Premier League",
+    "alt": "Jack Grealish con la ropa de entrenamiento del Everton junto al escudo del club y su balance de 2026 en la Premier League.",
+    "epigrafe": "Jack Grealish en un entrenamiento del Everton. En 2026 disputó 15 partidos de Premier con los de Liverpool y uno con el Manchester City.",
+    "archivoEditorial": {
+      "marca": "Latente",
+      "logo": "frontend/public/images/brand/latente-logo-420.webp",
+      "origen": "Detalle del retrato de entrenamiento de Jack Grealish, combinado con el balance anual de Premier League. Identidad y escudo originales, sin recrear la cara ni la indumentaria.",
+      "foto": {
+        "medio": "ESPN",
+        "autor": "Tony McArdle/Everton FC via Getty Images",
+        "fecha": "2026-11-20",
+        "pagina": "https://www.espn.com/soccer/story/_/id/50541708/jack-grealish-everton-brentford",
+        "url": "https://a.espncdn.com/photo/2026/1120/r1748569_1296x729_16-9.jpg"
+      },
+      "escudos": [
+        "https://a.espncdn.com/i/teamlogos/soccer/500/368.png"
+      ],
+      "permiso": "El responsable de Latente confirmó por chat el 31/12/2026 el permiso para incorporar y recortar el retrato de Grealish de ESPN sin crédito visible en esta gráfica editorial."
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El último pase de gol que recibió **Jack Grealish** en la Premier League salió de los pies de un argentino. El 2 de diciembre de 2025, **Charly Alcaraz** recuperó la pelota y se la dio al inglés. Grealish avanzó, remató desde el borde del área y un desvío en Bafodé Diakité dejó sin respuesta al arquero. Iban 78 minutos y Everton ganó 1-0 en la cancha del Bournemouth."
+    },
+    {
+      "tipo": "p",
+      "texto": "En los doce meses de 2026, **Grealish jugó 16 partidos de Premier y no marcó**. La cuenta abarca dos temporadas y dos camisetas. También incluye un largo parate por lesión."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Tres partidos en enero y una larga espera"
+    },
+    {
+      "tipo": "p",
+      "texto": "El 4 de enero, en su primer partido de Premier de 2026, Grealish dio **las dos asistencias del Everton** en la derrota 4-2 con Brentford. Después jugó contra Wolverhampton y Aston Villa. Una lesión en el pie lo llevó al quirófano en febrero y le puso fin a la temporada."
+    },
+    {
+      "tipo": "p",
+      "texto": "En agosto volvió a jugar en la Premier con el Manchester City. Entró desde el banco en su única aparición de liga con el club en lo que va de la temporada 2026/27. En septiembre regresó a préstamo al Everton y sumó otros doce partidos hasta diciembre."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los 16 partidos de Grealish en la Premier durante 2026",
+      "columnas": [
+        "Período",
+        "Club",
+        "Partidos",
+        "Goles",
+        "Asistencias"
+      ],
+      "filas": [
+        [
+          "Enero",
+          "Everton",
+          "3",
+          "0",
+          "2"
+        ],
+        [
+          "Agosto",
+          "Manchester City",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "Septiembre a diciembre",
+          "Everton",
+          "12",
+          "0",
+          "0"
+        ],
+        [
+          "Total",
+          "Ambos clubes",
+          "16",
+          "0",
+          "2"
+        ]
+      ],
+      "destacadas": [
+        3
+      ],
+      "datos": "Premier League, año calendario del 1 de enero al 31 de diciembre de 2026."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué pasó en 2024 y por qué importa la camiseta"
+    },
+    {
+      "tipo": "p",
+      "texto": "En **2024** también se había quedado sin goles en la Premier. Ese año no marcó en partidos oficiales del City, pero sí festejó con Inglaterra. En septiembre, por ejemplo, hizo el segundo del 2-0 ante Irlanda en Dublín por la Liga de Naciones."
+    },
+    {
+      "tipo": "h2",
+      "texto": "A qué hora juega Everton contra Leeds"
+    },
+    {
+      "tipo": "p",
+      "texto": "Grealish se perdió el 0-0 ante el Manchester City por las condiciones de su préstamo. Vuelve a estar a disposición de David Moyes para visitar al **Leeds este viernes 1 de enero a las 17 de Argentina** en Elland Road. Si entra, tendrá su primera oportunidad de cortar la racha en 2027."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de fútbol",
+      "url": "/noticias/futbol/"
+    },
+    {
+      "texto": "Partidos y resultados en vivo",
+      "url": "/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Premier League",
+      "titulo": "La definición de Grealish en Bournemouth",
+      "url": "https://www.premierleague.com/en/news/4480854/match-report"
+    },
+    {
+      "medio": "Reuters",
+      "titulo": "El pase de Alcaraz y el gol del 1-0 en el minuto 78",
+      "url": "https://www.reuters.com/sports/soccer/grealish-winner-earns-everton-1-0-victory-bournemouth-2025-12-02/"
+    },
+    {
+      "medio": "FBref",
+      "titulo": "Bournemouth y Everton, 2 de diciembre de 2025",
+      "url": "https://fbref.com/en/matches/6e2749c6/Bournemouth-Everton-December-2-2025-Premier-League"
+    },
+    {
+      "medio": "Premier League",
+      "titulo": "Everton y Brentford, 4 de enero de 2026",
+      "url": "https://www.premierleague.com/en/news/4516580/everton-2-brentford-4-match-report-4-january-2026"
+    },
+    {
+      "medio": "StatMuse",
+      "titulo": "Grealish en enero de 2026",
+      "url": "https://www.statmuse.com/fc/ask/jack-grealish-january"
+    },
+    {
+      "medio": "FBref",
+      "titulo": "Partidos de liga de Grealish en 2025/26",
+      "url": "https://fbref.com/en/players/b0b4fd3e/matchlogs/2025-2026/c9/Jack-Grealish-Match-Logs"
+    },
+    {
+      "medio": "Everton",
+      "titulo": "Perfil de Grealish, primera temporada y regreso",
+      "url": "https://www.evertonfc.com/teams/men/jackgrealish"
+    },
+    {
+      "medio": "Reuters",
+      "titulo": "Fin de la temporada después de la operación de pie",
+      "url": "https://www.reuters.com/sports/soccer/grealishs-season-over-after-undergoing-foot-surgery-2026-02-10/"
+    },
+    {
+      "medio": "Opta Analyst",
+      "titulo": "Estadísticas por club, competencia y temporada",
+      "url": "https://theanalyst.com/players/4131/jack-grealish/career"
+    },
+    {
+      "medio": "StatMuse",
+      "titulo": "Detalle de las apariciones con Manchester City y Everton en 2026/27",
+      "url": "https://www.statmuse.com/fc/player/jack-grealish-2574/matches"
+    },
+    {
+      "medio": "Flashscore",
+      "titulo": "El año 2024 con el Manchester City",
+      "url": "https://www.flashscore.es/noticias/futbol-premier-league-el-annus-horribilis-de-grealish-ningun-gol-con-el-city-y-sin-eurocopa/2yNGP3B7/"
+    },
+    {
+      "medio": "AS",
+      "titulo": "Año sin goles en el Manchester City en 2024",
+      "url": "https://as.com/futbol/internacional/ano-infernal-de-grealish-n/"
+    },
+    {
+      "medio": "England Football",
+      "titulo": "Irlanda e Inglaterra en Dublín, septiembre de 2024",
+      "url": "https://www.englandfootball.com/england/mens-senior-team/fixtures-results/2024-25/nations-league/republic-of-ireland-v-england-uefa-nations-league-saturday-7-september-2024-dublin-match-centre"
+    },
+    {
+      "medio": "Sky Sports",
+      "titulo": "Goles de Rice y Grealish en el 2-0",
+      "url": "https://www.skysports.com/football/republic-of-ireland-vs-england/report/503550"
+    },
+    {
+      "medio": "Everton",
+      "titulo": "Convocatoria para visitar a Leeds",
+      "url": "https://www.evertonfc.com/news/2026/december/31/everton-team-news-for-2027-opener-at-leeds/"
+    },
+    {
+      "medio": "Leeds United",
+      "titulo": "Hora y sede del partido del 1 de enero",
+      "url": "https://www.leedsunited.com/en/news/supporter-information-for-new-years-day-everton-fixture"
+    },
+    {
+      "medio": "Premier League",
+      "titulo": "Leeds United contra Everton, fecha 19",
+      "url": "https://www.premierleague.com/en/match/2645380/leeds-united-vs-everton/info"
+    },
+    {
+      "medio": "Premier League",
+      "titulo": "Segundo préstamo de Grealish al Everton",
+      "url": "https://www.premierleague.com/es/news/4705814/everton-confirm-grealish-loan-return"
+    }
+  ]
+}
