@@ -1,0 +1,113 @@
+{
+  "idioma": "es",
+  "slug": "f1-2027-potencia-motor-electrico-adelantamientos",
+  "deporte": "f1",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Fórmula 1",
+  "autor": "latente. news",
+  "titulo": "Qué cambia en el motor de la Fórmula 1 y por qué importa al salir de una curva",
+  "bajada": "La parte térmica gana peso en 2027. La diferencia se va a notar al acelerar, sobre todo cuando un piloto tenga que elegir en qué recta atacar.",
+  "publicado": "2027-01-02T01:05:53-03:00",
+  "portada": {
+    "escena": "pista",
+    "kicker": "F1 · REGLAMENTO 2027",
+    "titular": [
+      "Cómo cambia",
+      "el motor"
+    ],
+    "color": "#ff6356",
+    "icono": "f1",
+    "alt": "Un monoplaza de espaldas, con la luz trasera encendida sobre el asfalto. Ilustración con IA de Latente News.",
+    "epigrafe": "Un monoplaza de espaldas, con la luz trasera encendida sobre el asfalto. Ilustración con IA de Latente News.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "escudos": [
+        "frontend/public/sports/formula-one-logo.svg"
+      ],
+      "origen": "Un monoplaza de espaldas, con la luz trasera encendida sobre el asfalto.",
+      "permiso": "Ilustración original generada con IA para la edición web de Latente. Marcas e insignias originales para identificación editorial. Sin fotografías de terceros."
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "En 2027, si Franco Colapinto sale de una curva pegado al auto de adelante, va a tener una diferencia de **50 kilovatios** entre la potencia eléctrica de uso normal y la que puede aprovechar en modo de adelantamiento. Esa brecha es una de las claves del nuevo reglamento de la Fórmula 1."
+    },
+    {
+      "tipo": "p",
+      "texto": "El motor de combustión pasa de 400 a 420 kW. El aporte eléctrico habitual baja de 350 a 300, aunque para pasar a un rival se mantienen los 350. En el reparto de potencia, la parte térmica sube del 53 al 58 por ciento."
+    },
+    {
+      "tipo": "h2",
+      "texto": "La cuenta que se hace desde boxes"
+    },
+    {
+      "tipo": "p",
+      "texto": "El problema que busca resolver la FIA apareció en las primeras carreras de 2026. Los pilotos tenían que administrar la carga de la batería incluso en tramos donde querían acelerar a fondo."
+    },
+    {
+      "tipo": "p",
+      "texto": "Con más potencia de combustión, el auto depende menos de esa reserva. Todavía queda una decisión para el piloto. Gastar energía para acercarse en la primera recta puede quitarle margen para intentar el sobrepaso en la siguiente."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los límites de potencia en kilovatios",
+      "columnas": [
+        "Componente",
+        "2026",
+        "2027"
+      ],
+      "filas": [
+        [
+          "Motor térmico",
+          "400",
+          "420"
+        ],
+        [
+          "Eléctrico normal",
+          "350",
+          "300"
+        ],
+        [
+          "Para adelantar",
+          "350",
+          "350"
+        ]
+      ],
+      "datos": "Motorsport y Reuters, al 2 de enero de 2027"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Motorsport",
+      "titulo": "El reparto de potencia en 2027",
+      "url": "https://lat.motorsport.com/f1/news/fia-espera-cambios-f1-2027-mejoren-equilibrio-potencia-electrica-combustion/10885903/"
+    },
+    {
+      "medio": "Reuters",
+      "titulo": "La nueva contribución del motor térmico",
+      "url": "https://www.reuters.com/sports/formula1/f1-details-reduced-electric-power-unit-changes-2027-2028-2026-06-10/"
+    },
+    {
+      "medio": "FIA",
+      "titulo": "Acuerdo de fabricantes y equipos",
+      "url": "https://www.fia.com/news/agreement-reached-proposed-regulatory-changes-2027-and-2028"
+    },
+    {
+      "medio": "Motorsport",
+      "titulo": "Límites aprobados del sistema híbrido",
+      "url": "https://lat.motorsport.com/f1/news/fia-confirma-cambios-formula-1-2027-2028/10832640/"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "La Fórmula 1 se queda sin el 1 en 2027 y Colapinto conserva el 43 en Alpine",
+      "url": "/noticias/f1-2027-antonelli-12-norris-4-colapinto-43/"
+    }
+  ]
+}

@@ -71,3 +71,23 @@ test("dos editores compiten por el cuarto lugar en un remoto Git real", async t 
   await assert.rejects(run(b,"verificar",nota), /Falta la reserva/);
   assert.equal((await run(b,"reservar",fila(5-ganador))).integrar[3].turno,4);
 });
+
+test("la edición extraordinaria es indivisible y conserva cuatro turnos normales", async t => {
+  const { readFileSync } = await import("node:fs");
+  const dir = mkdtempSync(join(tmpdir(), "especial-"));
+  t.after(() => rmSync(dir, {recursive:true, force:true}));
+  const ruta = "content/especiales/2027-01-02.json";
+  const texto = readFileSync(new URL("../" + ruta, import.meta.url), "utf8");
+  for (const sub of ["content/cupos","content/especiales","public/images/notas/es"])
+    mkdirSync(join(dir,sub),{recursive:true});
+  writeFileSync(join(dir,ruta),texto);
+  const normales = [1,2,3,4].map(fila);
+  writeFileSync(join(dir,"content/cupos/2027-01-02.json"), JSON.stringify(normales));
+  const notas = [...JSON.parse(texto),...normales,fila(5)].map(n => ({...n,publicado:"2027-01-02T12:00:00-03:00"}));
+  for (const n of notas) writeFileSync(join(dir,"public/images/notas/es",n.slug+".jpg"),n.slug);
+  validarCupo(notas.slice(0,-1),dir);
+  assert.throws(() => validarCupo(notas,dir), /cuatro/);
+  assert.throws(() => validarCupo(notas.slice(1,-1),dir), /15 notas/);
+  writeFileSync(join(dir,ruta),"[]");
+  assert.throws(() => validarCupo(notas,dir), /Manifiesto/);
+});

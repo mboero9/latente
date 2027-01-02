@@ -1,0 +1,113 @@
+{
+  "idioma": "es",
+  "slug": "playoffs-nfl-2027-fechas-comodines-super-bowl-lxi",
+  "deporte": "nfl",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "NFL",
+  "autor": "latente. news",
+  "titulo": "Cuándo arrancan los playoffs de la NFL y qué camino lleva al Super Bowl de Los Ángeles",
+  "bajada": "La temporada regular termina el 10 de enero. Seis cruces abren la eliminación directa y dos equipos tendrán el privilegio de empezar una semana más tarde.",
+  "publicado": "2027-01-02T01:05:53-03:00",
+  "portada": {
+    "escena": "nfl",
+    "kicker": "PLAYOFFS   /   2027",
+    "titular": [
+      "Rumbo al",
+      "Super Bowl"
+    ],
+    "color": "#97ecda",
+    "icono": "nfl",
+    "alt": "Una pelota de fútbol americano en el césped, con los postes iluminados al fondo. Ilustración con IA de Latente News.",
+    "epigrafe": "Una pelota de fútbol americano en el césped, con los postes iluminados al fondo. Ilustración con IA de Latente News.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "escudos": [
+        "https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png"
+      ],
+      "origen": "Una pelota de fútbol americano en el césped, con los postes iluminados al fondo.",
+      "permiso": "Ilustración original generada con IA para la edición web de Latente. Marcas e insignias originales para identificación editorial. Sin fotografías de terceros."
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Para dos de los catorce equipos que entren a los playoffs de la NFL habrá un fin de semana entero de descanso. El primero de la Conferencia Americana y el primero de la Nacional pasarán directamente a la ronda divisional. El resto tendrá que ganar un partido más para llegar al **Super Bowl LXI**."
+    },
+    {
+      "tipo": "p",
+      "texto": "La temporada regular se cierra el domingo 10 de enero. Seis días después arrancará la ronda de comodines, con dos partidos el sábado 16, tres el domingo 17 y el último el lunes 18."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El premio de terminar arriba"
+    },
+    {
+      "tipo": "p",
+      "texto": "Los seis ganadores de esa primera tanda se sumarán a los dos equipos que quedaron libres. De esos ocho saldrán los cuatro que jugarán por los títulos de conferencia el domingo 31 de enero."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los campeones tendrán dos semanas para preparar el partido decisivo. El Super Bowl se jugará el **14 de febrero** en el SoFi Stadium de Inglewood, en el área de Los Ángeles."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Las cuatro etapas de los playoffs",
+      "columnas": [
+        "Ronda",
+        "Fecha",
+        "Partidos"
+      ],
+      "filas": [
+        [
+          "Comodines",
+          "16 al 18 de enero",
+          "6"
+        ],
+        [
+          "Divisional",
+          "23 y 24 de enero",
+          "4"
+        ],
+        [
+          "Finales de conferencia",
+          "31 de enero",
+          "2"
+        ],
+        [
+          "Super Bowl LXI",
+          "14 de febrero",
+          "1"
+        ]
+      ],
+      "datos": "NFL y NBC Sports, al 2 de enero de 2027"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NFL",
+      "titulo": "Calendario de la postemporada",
+      "url": "https://www.nfl.com/news/nfl-important-dates"
+    },
+    {
+      "medio": "NBC Sports",
+      "titulo": "Formato y distribución de partidos",
+      "url": "https://www.nbcsports.com/nfl/news/2027-nfl-playoff-schedule-dates-times-how-it-works"
+    },
+    {
+      "medio": "Canal 5",
+      "titulo": "Fechas y sede de la final",
+      "url": "https://www.televisa.com/canal5/nfl-2026-2027-cuando-termina-la-temporada-regular-y-comienzan-los-playoffs"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NFL: cuatro equipos ya están en los playoffs y otros cinco pueden entrar en esta fecha",
+      "url": "/noticias/nfl-playoffs-2026-clasificados-navidad-49ers-bills-panthers/"
+    }
+  ]
+}

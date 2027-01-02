@@ -1,0 +1,100 @@
+{
+  "idioma": "es",
+  "slug": "naoya-inoue-bruce-carrington-tokio-titulo-pluma",
+  "deporte": "boxing",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Mundial pluma del CMB",
+  "autor": "latente. news",
+  "titulo": "Inoue sube al pluma y va por su quinta corona ante Carrington en Tokio",
+  "bajada": "Los dos llegan invictos. El japonés buscará el cinturón del Consejo Mundial de Boxeo el 9 de marzo en el Tokyo Dome. Netflix transmitirá la pelea.",
+  "publicado": "2027-01-02T01:05:53-03:00",
+  "portada": {
+    "escena": "ring",
+    "kicker": "TOKIO   /   9 DE MARZO",
+    "titular": [
+      "Inoue sube",
+      "al pluma"
+    ],
+    "color": "#ff7c64",
+    "icono": "boxeo",
+    "alt": "Un par de guantes rojos cuelga de la cuerda de un ring de boxeo. Ilustración con IA de Latente News.",
+    "epigrafe": "Un par de guantes rojos cuelga de la cuerda de un ring de boxeo. Ilustración con IA de Latente News.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "escudos": [
+        "https://wbcboxing.com/wp-content/themes/world-boxing-council/images/wbc-logo-light.png",
+        "frontend/public/images/flags/jp.webp",
+        "frontend/public/images/flags/us.webp"
+      ],
+      "origen": "Un par de guantes rojos cuelga de la cuerda de un ring de boxeo.",
+      "permiso": "Ilustración original generada con IA para la edición web de Latente. Marcas e insignias originales para identificación editorial. Sin fotografías de terceros."
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Naoya Inoue va a subir al ring del Tokyo Dome con una rareza para alguien que viene de dominar dos categorías seguidas. El campeón de la división que estará en juego va a salir del rincón de enfrente. Es el estadounidense **Bruce Carrington**, dueño del título mundial pluma del CMB."
+    },
+    {
+      "tipo": "p",
+      "texto": "El japonés conquistó cinturones en minimosca, supermosca, gallo y supergallo. En las dos últimas llegó a reunir todos los títulos principales. Si gana el martes **9 de marzo**, sumará una quinta categoría a su recorrido."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Dos invictos y una diferencia de quince peleas"
+    },
+    {
+      "tipo": "p",
+      "texto": "Inoue llega con 33 triunfos en el profesionalismo, 27 de ellos antes del límite. Carrington ganó sus 18 combates y resolvió diez por nocaut. Entre los dos acumulan 51 victorias."
+    },
+    {
+      "tipo": "p",
+      "texto": "Para el japonés, el desafío de las 126 libras será trasladar la potencia que mostró en los pesos más chicos frente a un rival ya instalado en la categoría. La pelea se podrá seguir en Argentina por Netflix."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "El historial antes de Tokio",
+      "columnas": [
+        "Boxeador",
+        "Victorias",
+        "Por KO"
+      ],
+      "filas": [
+        [
+          "Inoue",
+          "33",
+          "27"
+        ],
+        [
+          "Carrington",
+          "18",
+          "10"
+        ]
+      ],
+      "datos": "CMB y The Ring, al 2 de enero de 2027"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "CMB",
+      "titulo": "Defensa del título pluma en Tokio",
+      "url": "https://wbcboxing.com/naoya-inoue-desafiara-a-bruce-carrington-por-el-titulo-pluma-del-wbc/"
+    },
+    {
+      "medio": "The Ring",
+      "titulo": "Récords y cambio de división",
+      "url": "https://www.ringmagazine.com/news/naoya-inoue-bruce-carrington-confirmed-for-march-9-at-tokyo-dome-2G77emPv9ft1M2orJ6HdGa"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Del cuerpo a la cabeza, la combinación con la que Ozaki ganó su eliminatoria mundial",
+      "url": "/noticias/yuga-ozaki-nocaut-magramo-eliminatoria-minimosca-tokio/"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "idioma": "es",
+  "slug": "yuga-ozaki-nocaut-magramo-eliminatoria-minimosca-tokio",
+  "deporte": "boxing",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Eliminatoria del CMB",
+  "autor": "latente. news",
+  "titulo": "Del cuerpo a la cabeza, la combinación con la que Ozaki ganó su eliminatoria mundial",
+  "bajada": "El japonés noqueó al filipino Arvin Magramo en el cuarto round en Tokio. Se mantiene invicto y ganó el derecho a disputar el título minimosca del CMB.",
+  "publicado": "2027-01-02T01:05:53-03:00",
+  "portada": {
+    "escena": "ring",
+    "kicker": "BOXEO   /   MINIMOSCA",
+    "titular": [
+      "Ozaki, por KO",
+      "en el cuarto"
+    ],
+    "color": "#ffd492",
+    "icono": "boxeo",
+    "alt": "Un boxeador se venda las manos antes de subir al ring. Ilustración con IA de Latente News.",
+    "epigrafe": "Un boxeador se venda las manos antes de subir al ring. Ilustración con IA de Latente News.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "escudos": [
+        "frontend/public/sports/wbc.png",
+        "frontend/public/images/flags/jp.webp",
+        "https://flagcdn.com/w160/ph.png"
+      ],
+      "origen": "Un boxeador se venda las manos antes de subir al ring.",
+      "permiso": "Ilustración original generada con IA para la edición web de Latente. Marcas e insignias originales para identificación editorial. Sin fotografías de terceros."
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "**Yuga Ozaki** encontró el camino a la cabeza de Arvin Magramo cuando empezó a pegarle abajo. El japonés arrinconó al filipino contra las cuerdas, metió una derecha al cuerpo y volvió arriba con la izquierda. Magramo cayó y se quedó en la lona hasta que terminó la cuenta."
+    },
+    {
+      "tipo": "p",
+      "texto": "La secuencia resolvió en el cuarto asalto la eliminatoria mundial minimosca que se disputó el 31 de diciembre en Tokio. Los dos boxeadores pelearon en guardia zurda y fue Ozaki quien consiguió frenar el avance de su rival con los golpes a la zona media."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El séptimo le ganó al segundo"
+    },
+    {
+      "tipo": "p",
+      "texto": "En la clasificación del Consejo Mundial de Boxeo previa a la pelea, Magramo ocupaba el segundo puesto y Ozaki llegaba desde el séptimo. El resultado le dio al japonés el derecho a ir por el cinturón de la categoría."
+    },
+    {
+      "tipo": "p",
+      "texto": "A los 23 años, Ozaki sigue invicto. Acumula once victorias y un empate en doce presentaciones profesionales. Nueve de esos triunfos llegaron por nocaut."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "La campaña profesional de Ozaki",
+      "columnas": [
+        "Resultado",
+        "Cantidad"
+      ],
+      "filas": [
+        [
+          "Triunfos por nocaut",
+          "9"
+        ],
+        [
+          "Otros triunfos",
+          "2"
+        ],
+        [
+          "Empates",
+          "1"
+        ],
+        [
+          "Derrotas",
+          "0"
+        ]
+      ],
+      "datos": "Nikkan Sports y eFight, al 2 de enero de 2027"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Nikkan Sports",
+      "titulo": "El nocaut de Ozaki en Tokio",
+      "url": "https://www.nikkansports.com/battle/boxing/news/202612310001484.html"
+    },
+    {
+      "medio": "eFight",
+      "titulo": "La combinación del cuarto asalto",
+      "url": "https://efight.jp/result_s-20261231_1767625"
+    },
+    {
+      "medio": "CMB",
+      "titulo": "Posiciones previas y carácter eliminatorio",
+      "url": "https://wbcboxing.com/en/arvin-magramo-and-yuga-ozaki-to-clash-in-wbc-light-flyweight-eliminator-in-japan/"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Inoue sube al pluma y va por su quinta corona ante Carrington en Tokio",
+      "url": "/noticias/naoya-inoue-bruce-carrington-tokio-titulo-pluma/"
+    }
+  ]
+}

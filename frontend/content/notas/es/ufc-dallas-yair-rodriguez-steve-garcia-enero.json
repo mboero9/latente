@@ -1,0 +1,106 @@
+{
+  "idioma": "es",
+  "slug": "ufc-dallas-yair-rodriguez-steve-garcia-enero",
+  "deporte": "mma",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "UFC Dallas",
+  "autor": "latente. news",
+  "titulo": "Yair Rodríguez vuelve a la UFC contra Steve Garcia en la primera cartelera del año",
+  "bajada": "El mexicano encabeza la función del 16 de enero en Dallas. El duelo de plumas enfrenta a dos peleadores que necesitan recuperar terreno por motivos distintos.",
+  "publicado": "2027-01-02T01:05:53-03:00",
+  "portada": {
+    "escena": "ring",
+    "kicker": "DALLAS   /   16 DE ENERO",
+    "titular": [
+      "Rodríguez vs. Garcia"
+    ],
+    "color": "#ff7366",
+    "icono": "mma",
+    "alt": "Vista general del octágono bajo luces rojas y blancas, con el público alrededor. Ilustración con IA de Latente News.",
+    "epigrafe": "Vista general del octágono bajo luces rojas y blancas, con el público alrededor. Ilustración con IA de Latente News.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "escudos": [
+        "https://a.espncdn.com/i/teamlogos/leagues/500/ufc.png",
+        "frontend/public/images/flags/mx.webp",
+        "frontend/public/images/flags/us.webp"
+      ],
+      "origen": "Vista general del octágono bajo luces rojas y blancas, con el público alrededor.",
+      "permiso": "Ilustración original generada con IA para la edición web de Latente. Marcas e insignias originales para identificación editorial. Sin fotografías de terceros."
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La última vez que **Yair Rodríguez** terminó una pelea en la UFC, los jueces le dieron la victoria sobre Patricio Pitbull. Fue en abril de 2025. Para cuando vuelva a entrar al octágono, el sábado 16 de enero en Dallas, habrán pasado casi dos años desde aquella decisión unánime."
+    },
+    {
+      "tipo": "p",
+      "texto": "El mexicano, que ya fue campeón interino de peso pluma, tenía previsto enfrentar a Jean Silva en septiembre. Una lesión lo dejó afuera de esa cartelera. El regreso será ante el estadounidense **Steve Garcia** en el American Airlines Center."
+    },
+    {
+      "tipo": "h2",
+      "texto": "La racha que frenó Diego Lopes"
+    },
+    {
+      "tipo": "p",
+      "texto": "Garcia venía de encadenar siete victorias hasta que Diego Lopes lo frenó por nocaut en junio. En ese recorrido había superado, entre otros, a Calvin Kattar y David Onama."
+    },
+    {
+      "tipo": "p",
+      "texto": "La pelea central de Dallas abre el calendario de la UFC. Para Rodríguez será la oportunidad de volver a competir con uno de los diez primeros de la división. Garcia busca su primer triunfo después de que se cortara aquella serie."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "El primer cruce estelar del año",
+      "columnas": [
+        "Peleador",
+        "País"
+      ],
+      "filas": [
+        [
+          "Yair Rodríguez",
+          "México"
+        ],
+        [
+          "Steve Garcia",
+          "Estados Unidos"
+        ]
+      ],
+      "datos": "UFC y MMA Fighting, al 2 de enero de 2027"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "UFC",
+      "titulo": "Pelea central de Dallas",
+      "url": "https://www.ufc.com/news/action-packed-main-event-yair-rodriguez-vs-steve-garcia-headlines-ufc-return-to-dallas-texas"
+    },
+    {
+      "medio": "MMA Fighting",
+      "titulo": "Antecedentes de ambos plumas",
+      "url": "https://www.mmafighting.com/ufc/521613/yair-rodriguez-vs-steve-garcia-set-for-ufc-dallas-main-event"
+    },
+    {
+      "medio": "UFC",
+      "titulo": "Combates de enero",
+      "url": "https://www.ufc.com/news/the-10-lets-get-it-started"
+    },
+    {
+      "medio": "American Airlines Center",
+      "titulo": "Fecha y protagonistas en Dallas",
+      "url": "https://www.americanairlinescenter.com/events/detail/ufc-fight-night"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Bonfim busca su sexta victoria seguida en la pelea que le quedó pendiente con Brady",
+      "url": "/noticias/ufc-las-vegas-brady-bonfim-23-enero-reprogramada/"
+    }
+  ]
+}

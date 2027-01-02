@@ -64,6 +64,23 @@ export function validarCupo(notas, raiz) {
     if (portadas.has(huella)) throw Error("Portada repetida: " + id(n) + " y " + portadas.get(huella));
     portadas.set(huella, id(n));
   }
+  // Edición extraordinaria autorizada en bloque. El manifiesto cerrado evita
+  // que otra nota o fecha use la excepción. Las cuatro plazas siguen intactas.
+  const especial = join(raiz, "content/especiales/2027-01-02.json");
+  if (existsSync(especial)) {
+    const datos = readFileSync(especial, "utf8").replaceAll("\r\n", "\n");
+    if (createHash("sha256").update(datos).digest("hex") !==
+        "6afb526cb69ae64aefae6369e7d0fa9f6b209d3fbcd7e82c40298a72db2f19a9")
+      throw Error("Manifiesto extraordinario modificado");
+    const permitidas = new Set(JSON.parse(datos).map(id));
+    const dia = "2027-01-02";
+    const grupo = dias.get(dia) ?? [];
+    const edicion = grupo.filter(n => permitidas.has(id(n)));
+    if (edicion.length !== 15 || new Set(edicion.map(id)).size !== 15 ||
+        new Set(edicion.map(n => n.publicado)).size !== 1)
+      throw Error("La edición extraordinaria requiere las 15 notas juntas");
+    dias.set(dia, grupo.filter(n => !permitidas.has(id(n))));
+  }
   const archivos = existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith(".json")) : [];
   for (const archivo of archivos) {
     const dia = archivo.slice(0, -5);

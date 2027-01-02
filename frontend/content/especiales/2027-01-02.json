@@ -1,0 +1,107 @@
+[
+  {
+    "idioma": "es",
+    "slug": "f1-2027-potencia-motor-electrico-adelantamientos",
+    "hecho": "f1-reglamento-motores-2027",
+    "formato": "monoplaza-a-contraluz",
+    "orden": 1
+  },
+  {
+    "idioma": "es",
+    "slug": "padel-ranking-fip-2027-21-resultados-octavos",
+    "hecho": "fip-ranking-padel-2027-puntos",
+    "formato": "cenital-en-movimiento",
+    "orden": 2
+  },
+  {
+    "idioma": "es",
+    "slug": "naoya-inoue-bruce-carrington-tokio-titulo-pluma",
+    "hecho": "inoue-carrington-pluma-2027-03-09",
+    "formato": "guantes-en-las-cuerdas",
+    "orden": 3
+  },
+  {
+    "idioma": "es",
+    "slug": "brisbane-tirante-de-minaur-baez-diaz-acosta-debut",
+    "hecho": "brisbane-2027-sorteo-argentinos",
+    "formato": "pelota-a-ras-del-piso",
+    "orden": 4
+  },
+  {
+    "idioma": "es",
+    "slug": "ufc-dallas-yair-rodriguez-steve-garcia-enero",
+    "hecho": "ufc-dallas-rodriguez-garcia-2027",
+    "formato": "octagono-en-panoramica",
+    "orden": 5
+  },
+  {
+    "idioma": "es",
+    "slug": "pumas-seven-2027-mar-del-plata-pinamar-singapur",
+    "hecho": "pumas-seven-costa-atlantica-enero-2027",
+    "formato": "grupo-sobre-la-arena",
+    "orden": 6
+  },
+  {
+    "idioma": "es",
+    "slug": "f1-2027-antonelli-12-norris-4-colapinto-43",
+    "hecho": "f1-inscripcion-dorsales-2027",
+    "formato": "piloto-en-boxes",
+    "orden": 7
+  },
+  {
+    "idioma": "es",
+    "slug": "premier-padel-2027-tres-sedes-nuevas-copa-intercontinental",
+    "hecho": "premier-padel-sedes-copa-intercontinental-2027",
+    "formato": "estadio-nocturno",
+    "orden": 8
+  },
+  {
+    "idioma": "es",
+    "slug": "ufc-las-vegas-brady-bonfim-23-enero-reprogramada",
+    "hecho": "ufc-vegas-125-brady-bonfim-2027",
+    "formato": "puno-junto-a-la-jaula",
+    "orden": 9
+  },
+  {
+    "idioma": "es",
+    "slug": "australian-open-1-point-slam-alcaraz-gauff-millon",
+    "hecho": "australian-open-2027-un-punto",
+    "formato": "saque-lateral",
+    "orden": 10
+  },
+  {
+    "idioma": "es",
+    "slug": "yuga-ozaki-nocaut-magramo-eliminatoria-minimosca-tokio",
+    "hecho": "ozaki-magramo-eliminatoria-2026-12-31",
+    "formato": "vendaje-en-vestuario",
+    "orden": 11
+  },
+  {
+    "idioma": "es",
+    "slug": "motogp-2027-motores-850-cc-pirelli-altura",
+    "hecho": "motogp-reglamento-850-pirelli-2027",
+    "formato": "curva-a-ras-del-asfalto",
+    "orden": 12
+  },
+  {
+    "idioma": "es",
+    "slug": "utah-colorado-winter-classic-trocheck-44-segundos",
+    "hecho": "nhl-winter-classic-2027-resultado",
+    "formato": "hielo-en-primer-plano",
+    "orden": 13
+  },
+  {
+    "idioma": "es",
+    "slug": "phoenix-suns-knicks-devin-booker-37-puntos-bouyea",
+    "hecho": "nba-2026-12-31-phoenix-new-york-resultado",
+    "formato": "aro-desde-arriba",
+    "orden": 14
+  },
+  {
+    "idioma": "es",
+    "slug": "playoffs-nfl-2027-fechas-comodines-super-bowl-lxi",
+    "hecho": "nfl-postemporada-2027-fixture",
+    "formato": "ovoide-y-postes",
+    "orden": 15
+  }
+]
