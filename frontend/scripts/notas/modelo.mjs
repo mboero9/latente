@@ -23,7 +23,7 @@ export const IDIOMAS = {
       mas: "Más notas", volver: "Todas las notas", seguir: "Seguilo en Latente", portada: "Ilustración: Latente", foto: "Foto", video: "Video", verVideo: "Ver en YouTube", dominio: "dominio público", grafico: "Gráfico: Latente",
       anteriores: "Notas anteriores", siguientes: "Notas más nuevas", hoja: "Página", vacio: "Todavía no hay notas de este deporte.", hora: "hora argentina",
       partidos: "Partidos", ligas: "Ligas", ver: "Dónde ver", historico: "Histórico", saltar: "Saltar al contenido", publicidad: "Anuncios", tema: "Cambiar entre modo claro y oscuro", idioma: "Idioma", copiar: "Copiar enlace", copiado: "Enlace copiado", whatsapp: "Compartir por WhatsApp",
-      sobre: "Sobre Latente", metodologia: "Fuentes y metodología", privacidad: "Privacidad", pie: "Sitio deportivo independiente.", inicio: "Partidos y resultados",
+      sobre: "Sobre Latente", metodologia: "Fuentes y metodología", privacidad: "Privacidad", pie: "Todos los derechos reservados. Sitio deportivo independiente.", causas: "Causas que apoyamos", causaVinculos: "La infancia no espera. Por el derecho de los chicos a ser escuchados.", causaHnh: "Contra el bullying y la discriminación. Un espacio para hablar sin miedo.", inicio: "Partidos y resultados",
     },
     legales: ["/sobre-latente.html", "/metodologia.html", "/privacidad.html"],
   },
@@ -37,7 +37,7 @@ export const IDIOMAS = {
       mas: "More stories", volver: "All stories", seguir: "Follow it on Latente", portada: "Illustration: Latente", foto: "Photo", video: "Video", verVideo: "Watch on YouTube", dominio: "public domain", grafico: "Chart: Latente",
       anteriores: "Older stories", siguientes: "Newer stories", hoja: "Page", vacio: "No stories on this sport yet.", hora: "ET",
       partidos: "Matches", ligas: "Leagues", ver: "Where to watch", historico: "History", saltar: "Skip to content", publicidad: "Advertisements", tema: "Switch between light and dark mode", idioma: "Language", copiar: "Copy link", copiado: "Link copied", whatsapp: "Share on WhatsApp",
-      sobre: "About Latente", metodologia: "Sources and methodology", privacidad: "Privacy", pie: "Independent sports website.", inicio: "Matches and results",
+      sobre: "About Latente", metodologia: "Sources and methodology", privacidad: "Privacy", pie: "All rights reserved. Independent sports website.", causas: "Causes we support", causaVinculos: "Childhood can't wait. For children's right to be heard.", causaHnh: "Against bullying and discrimination. A place to speak without fear.", inicio: "Matches and results",
     },
     legales: ["/en/sobre-latente.html", "/en/metodologia.html", "/en/privacidad.html"],
   },
@@ -51,7 +51,7 @@ export const IDIOMAS = {
       mas: "Mais notícias", volver: "Todas as notícias", seguir: "Acompanhe no Latente", portada: "Ilustração: Latente", foto: "Foto", video: "Vídeo", verVideo: "Ver no YouTube", dominio: "domínio público", grafico: "Gráfico: Latente",
       anteriores: "Notícias anteriores", siguientes: "Notícias mais novas", hoja: "Página", vacio: "Ainda não há notícias deste esporte.", hora: "horário de Brasília",
       partidos: "Jogos", ligas: "Ligas", ver: "Onde assistir", historico: "Histórico", saltar: "Ir para o conteúdo", publicidad: "Anúncios", tema: "Alternar entre modo claro e escuro", idioma: "Idioma", copiar: "Copiar link", copiado: "Link copiado", whatsapp: "Compartilhar no WhatsApp",
-      sobre: "Sobre o Latente", metodologia: "Fontes e metodologia", privacidad: "Privacidade", pie: "Site esportivo independente.", inicio: "Jogos e resultados",
+      sobre: "Sobre o Latente", metodologia: "Fontes e metodologia", privacidad: "Privacidade", pie: "Todos os direitos reservados. Site esportivo independente.", causas: "Causas que apoiamos", causaVinculos: "A infância não espera. Pelo direito das crianças de serem ouvidas.", causaHnh: "Contra o bullying e a discriminação. Um espaço para falar sem medo.", inicio: "Jogos e resultados",
     },
     legales: ["/pt/sobre-latente.html", "/pt/metodologia.html", "/pt/privacidad.html"],
   },
@@ -73,17 +73,17 @@ export const ORDEN = {
   en: ["futbol", "nba", "nfl", "mlb", "nhl", "tenis", "golf", "f1", "cricket", "rugby", "mls", "boxing", "mma", "wnba", "basketball", "motor", "motogp", "volleyball", "hockey", "padel", "badminton", "poker", "handball", "otros"],
   pt: ["futbol", "nba", "volleyball", "f1", "tenis", "mma", "basketball", "nfl", "handball", "motogp", "motor", "boxing", "padel", "golf", "rugby", "mls", "hockey", "badminton", "nhl", "mlb", "wnba", "cricket", "poker", "otros"],
 };
-/** Notas de un idioma para la portada: el día más nuevo primero y, dentro de cada día, según ORDEN y la hora. */
+/** Día más nuevo primero; las principales editoriales se ordenan por hora, y después se conserva el orden habitual por deporte. */
 export function ordenPortada(notas, idioma) {
   const { zona } = IDIOMAS[idioma], dia = new Intl.DateTimeFormat("en-CA", { timeZone: zona });
-  const clave = new Map(notas.map((n) => [n, [dia.format(new Date(n.publicado)), ORDEN[idioma].indexOf(n.deporte), Date.parse(n.publicado)]]));
-  return [...notas].sort((x, y) => { const a = clave.get(x), b = clave.get(y); return b[0].localeCompare(a[0]) || a[1] - b[1] || b[2] - a[2]; });
+  const clave = new Map(notas.map((n) => [n, [dia.format(new Date(n.publicado)), Number(n.principal === true), ORDEN[idioma].indexOf(n.deporte), Date.parse(n.publicado)]]));
+  return [...notas].sort((x, y) => { const a = clave.get(x), b = clave.get(y); return b[0].localeCompare(a[0]) || b[1] - a[1] || (a[1] && b[1] ? b[3] - a[3] : 0) || a[2] - b[2] || b[3] - a[3]; });
 }
 const POSICION = { es: 1, en: 2, pt: 3 };
 export const nombreDeporte = (d, l) => DEPORTES[d][POSICION[l]];
 export const rutaDeporte = (d, l) => nombreDeporte(d, l).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
 export const urlNota = (n) => IDIOMAS[n.idioma].base + n.slug + "/";
-export const imagenNota = (n) => `/images/notas/${n.idioma}/${n.slug}.jpg`;
+export const imagenNota = (n) => `/images/notas/${n.idioma}/${n.slug}.jpg` + (Number.isSafeInteger(n.portada?.version) ? `?v=${n.portada.version}` : "");
 
 // Fotos reales. El crédito se ve solo cuando la licencia lo exige (CC BY y CC BY-SA) o cuando la cedió otra persona.
 // Las de Wikimedia Commons, Pexels y Unsplash se muestran desde su servidor, sin copiarlas; las
@@ -131,6 +131,7 @@ export function fotoNota(n) {
 }
 
 export const GRAFICAS = {
+  placa: (g) => typeof g.archivo === "string" && /^[a-z0-9-]+\.jpg$/.test(g.archivo) && typeof g.alt === "string" && g.alt.length >= 20,
   marcador: (g) => g.equipos?.length === 2 && g.equipos.every((e) => e.nombre && e.puntos != null && e.color),
   barras: (g) => g.filas?.length >= 2 && g.filas.every((f) => f.nombre && Number.isFinite(f.valor) && f.valor >= 0),
   tabla: (g) => g.columnas?.length >= 2 && g.filas?.length >= 2 && g.filas.every((f) => f.length === g.columnas.length),
@@ -139,8 +140,10 @@ export const GRAFICAS = {
   proporcion: (g) => g.partes?.length >= 2 && g.partes.every((p) => p.nombre && p.valor > 0 && p.rotulo),
 };
 
-/** Video insertado desde YouTube: siempre del canal que tiene los derechos, sin descargarlo ni taparlo. */
-export const videoOk = (v) => /^[\w-]{11}$/.test(v.youtube || "") && v.titulo?.length >= 10 && v.titulo.length <= 160 && v.canal?.length >= 2;
+/** YouTube del titular de derechos o MP4 local aportado con autorización documentada. */
+export const videoOk = (v) => v.titulo?.length >= 10 && v.titulo.length <= 160 && v.canal?.length >= 2 && (v.archivo
+  ? !v.youtube && /^[a-z0-9]+(?:-[a-z0-9]+)+\.mp4$/.test(v.archivo) && v.permiso?.length >= 10 && /^https:\/\//.test(v.origen || "")
+  : /^[\w-]{11}$/.test(v.youtube || ""));
 
 const palabras = (s) => (String(s).match(/[\p{L}\p{N}]+/gu) || []).length;
 const dominio = (u) => { const p = new URL(u).hostname.replace(/^www\./, "").split("."); return p.slice(/^(com|co|org|net)$/.test(p.at(-2)) && p.length > 2 ? -3 : -2).join("."); };
@@ -156,6 +159,7 @@ export function validar(n, { archivo = "", imagenes = true, ahora = Date.now() }
   pedir(n.autor === AUTOR, `autor tiene que ser "${AUTOR}"`);
   pedir(n.titulo?.length >= 20 && n.titulo.length <= 100, "titulo: entre 20 y 100 caracteres");
   pedir(n.bajada?.length >= 50 && n.bajada.length <= 230, "bajada: entre 50 y 230 caracteres");
+  pedir(n.principal === undefined || typeof n.principal === "boolean", "principal: debe ser un booleano");
   const fecha = Date.parse(n.publicado);
   pedir(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d$/.test(n.publicado || "") && fecha <= ahora + 15 * 60e3, "publicado: fecha ISO con huso horario y que no sea futura");
   const parrafos = (n.cuerpo || []).filter((b) => b.tipo === "p"), graficas = (n.cuerpo || []).filter((b) => b.tipo === "grafica");
@@ -163,7 +167,8 @@ export function validar(n, { archivo = "", imagenes = true, ahora = Date.now() }
   pedir(parrafos.length >= 3 && total >= 130 && total <= 800, `cuerpo: tres párrafos o más y entre 130 y 800 palabras (tiene ${total})`);
   pedir((n.cuerpo || []).every((b) => ["p", "h2", "grafica", "video"].includes(b.tipo)), "cuerpo: solo bloques p, h2, grafica y video");
   const videos = (n.cuerpo || []).filter((b) => b.tipo === "video");
-  pedir(videos.length <= 2 && videos.every(videoOk), "video: hasta dos por nota, con youtube (los 11 caracteres del enlace), titulo y canal");
+  pedir(videos.length <= 2 && videos.every(videoOk), "video: hasta dos por nota; identificador de YouTube o archivo MP4 autorizado, título y canal");
+  if (imagenes) for (const v of videos.filter((b) => b.archivo && videoOk(b))) pedir(existsSync(join(RAIZ, "public/videos/notas", v.archivo)), `video: falta public/videos/notas/${v.archivo}`);
   pedir(graficas.length >= 1, "cuerpo: falta al menos una gráfica propia");
   for (const g of graficas) pedir(GRAFICAS[g.clase]?.(g) && g.titulo && g.datos, `gráfica incompleta o desconocida: ${g.clase} (${g.titulo || "sin título"})`);
   const textos = JSON.stringify([n.titulo, n.bajada, n.cuerpo]);
@@ -173,8 +178,13 @@ export function validar(n, { archivo = "", imagenes = true, ahora = Date.now() }
   try {
     pedir(f.length >= 2 && f.every((x) => x.medio && x.titulo && new URL(x.url).protocol === "https:") && new Set(f.map((x) => dominio(x.url))).size >= 2, "fuentes: dos medios distintos o más, con medio, titulo y url https");
   } catch { e.push("fuentes: hay una url inválida"); }
+  if (imagenes) for (const g of graficas.filter((b) => b.clase === "placa" && GRAFICAS.placa(b))) {
+    const ruta = join(IMAGENES, "fotos", g.archivo);
+    pedir(existsSync(ruta) && String(medidasJpeg(readFileSync(ruta))) === "1280,720", "placa: falta el JPEG de 1280×720 en fotos/" + g.archivo);
+  }
   const p = n.portada || {};
   pedir(p.escena && p.kicker && p.alt?.length >= 20 && Array.isArray(p.titular) && p.titular.length >= 1 && p.titular.length <= 3 && p.titular.every((l) => l.length <= 24), "portada: escena, kicker, alt y titular de una a tres líneas de hasta 24 caracteres");
+  if (p.epigrafe !== undefined) pedir(typeof p.epigrafe === "string" && p.epigrafe.length >= 20 && p.epigrafe.length <= 220 && !/[<>]/.test(p.epigrafe), "portada: epígrafe válido de 20 a 220 caracteres");
   if (n.foto) {
     const q = n.foto;
     pedir([q.commons, q.pexels, q.unsplash, q.archivo].filter(Boolean).length === 1, "foto: lleva una sola de estas: commons (nombre del archivo en Wikimedia Commons), pexels (dirección de la página), unsplash (photo-…) o archivo (foto propia)");

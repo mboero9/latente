@@ -1,0 +1,99 @@
+{
+  "idioma": "es",
+  "slug": "padel-star-point-tercer-iguales-quien-recibe",
+  "deporte": "padel",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "Pádel",
+  "autor": "latente. news",
+  "publicado": "2026-12-29T01:07:00-03:00",
+  "portada": {
+    "escena": "padel",
+    "kicker": "Reglas de pádel",
+    "color": "#123e92",
+    "icono": "padel",
+    "titular": [
+      "Star Point"
+    ],
+    "dato": "Reglas FIP",
+    "alt": "Un jugador de pádel golpea de derecha en una cancha al aire libre. Star Point.",
+    "archivoEditorial": {
+      "origen": "Fotografía real de Unsplash, diseño Latente con textura de fondo generada con IA y logo oficial. https://unsplash.com/photos/a-man-is-playing-padel-on-a-sunny-day-4g8sZIUGB6M",
+      "marca": "Latente News"
+    },
+    "version": 1
+  },
+  "titulo": "Star Point en el pádel: quién elige el lado cuando vuelven a quedar 40 iguales",
+  "bajada": "En Premier Padel, el tercer iguales de un game se resuelve en una sola pelota. La pareja que recibe tiene una decisión clave antes del saque.",
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Van 5-4 y sacás para cerrar el set. Llegan a 40 iguales, ganás la ventaja y perdés el punto siguiente. Tu rival consigue otra ventaja, pero la levantás con una volea. Mirás a tu compañero. ¿Hay que ganar dos puntos más? Si juegan con **Star Point**, alcanza con uno. Y esta vez son tus rivales los que eligen a quién vas a sacarle."
+    },
+    {
+      "tipo": "p",
+      "texto": "El sistema que adoptó Premier Padel en 2026 permite dos ventajas en total. Pueden ser para la misma pareja o repartirse, como en el ejemplo. La clave es contar las veces que el marcador volvió a quedar igualado desde el 40-40 inicial."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Del 40-40 al punto decisivo",
+      "datos": "Reglamento FIP · 2026",
+      "columnas": [
+        "Marcador",
+        "Qué se juega"
+      ],
+      "filas": [
+        [
+          "Primer iguales",
+          "Primera ventaja"
+        ],
+        [
+          "Segundo iguales",
+          "Segunda ventaja"
+        ],
+        [
+          "Tercer iguales",
+          "El ganador se lleva el game"
+        ]
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "Se elige el lado, pero nadie cambia de lugar"
+    },
+    {
+      "tipo": "p",
+      "texto": "La pareja que devuelve decide si quiere recibir el saque a la derecha o a la izquierda. **Los dos jugadores deben conservar sus posiciones**. Si el que viene devolviendo mejor está a la izquierda, pueden pedir que le saquen ahí. Lo que no pueden hacer es mandarlo a la derecha para buscar otro ángulo."
+    },
+    {
+      "tipo": "p",
+      "texto": "Volvamos al 5-4. Si ganás esa pelota, cerrás el set 6-4. Si la perdés, te quiebran y quedan 5-5. Desde el primer iguales se habrán jugado apenas cinco puntos, el máximo posible con este formato. Antes de arrancar un partido entre amigos, conviene acordar si van a usarlo o si jugarán con ventaja tradicional."
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "FIP",
+      "titulo": "Reglamento de Premier Padel, sistema de puntuación",
+      "url": "https://www.padelfip.com/wp-content/uploads/2025/03/Premier-Padel-Rulebook-Mens_ES-2.pdf#page=161"
+    },
+    {
+      "medio": "Padel Addict",
+      "titulo": "Cómo funciona el punto estrella",
+      "url": "https://www.padeladdict.com/nuevo-sistema-puntuacion-padel-punto-estrella-star-point-2026/"
+    }
+  ],
+  "preguntaInstagram": "¿En tu grupo juegan con ventaja, punto de oro o Star Point?",
+  "enlaces": [
+    {
+      "texto": "Cuándo es falta el saque",
+      "url": "/noticias/padel-saque-vidrio-reja-cuando-es-falta/"
+    },
+    {
+      "texto": "Más de pádel",
+      "url": "/noticias/padel/"
+    }
+  ]
+}

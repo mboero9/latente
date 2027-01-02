@@ -5304,6 +5304,8 @@
 
 /* Federation marks are hosted locally so CSP, hotlinks and external errors cannot hide them. */
 .sport-nav-logo--local{background:#fff;border-radius:5px;padding:3px;box-sizing:content-box;}
+/* El logo oficial de la FIVB es blanco: sobre el recuadro blanco no se ve. */
+.sport-nav-logo--volleyball{background:#0b469c;}
 
 /* Matchday verified scorers and cards: compact, responsive and readable in focus. */
 @layer components {

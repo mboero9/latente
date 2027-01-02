@@ -1,0 +1,131 @@
+{
+  "idioma": "es",
+  "slug": "ufc-327-miami-ulberg-prochazka-cinturon",
+  "deporte": "mma",
+  "paises": [
+    "AR",
+    "ES",
+    "EC",
+    "UY"
+  ],
+  "competicion": "UFC 327",
+  "titulo": "El gancho que cambió la noche de Miami y le dio a Carlos Ulberg el cinturón de UFC",
+  "bajada": "Apenas podía apoyar la pierna. Cuando Jiří Procházka se acercó para atacarlo, el neozelandés encontró el golpe que definió el título semipesado en el primer round de UFC 327.",
+  "autor": "latente. news",
+  "publicado": "2026-12-26T21:34:09-03:00",
+  "portada": {
+    "escena": "mma",
+    "kicker": "UFC 327 · Miami",
+    "color": "#163752",
+    "icono": "guante",
+    "titular": [
+      "El gancho que le dio",
+      "el título a Ulberg"
+    ],
+    "alt": "Ilustración con IA de Jiří Procházka y Carlos Ulberg frente a frente, con el cinturón de UFC en Miami."
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "A Carlos Ulberg le costaba mantenerse en pie. Jiří Procházka lo vio renguear y empezó a patearle la pierna que todavía le servía de apoyo. En la pelea estelar de UFC 327, el checo parecía tener tiempo de sobra para elegir cómo terminar el combate."
+    },
+    {
+      "tipo": "p",
+      "texto": "En el repaso de 2026 de Latente News volvemos al 11 de abril, en el Kaseya Center de Miami. El cinturón de los semipesados estaba vacante desde que el brasileño Alex Pereira lo dejó para subir a los pesados. Para Procházka era la cuarta pelea por ese título. Para Ulberg, la primera."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El paso que lo dejó a distancia de la izquierda"
+    },
+    {
+      "tipo": "p",
+      "texto": "Desde lejos, Procházka podía castigar con patadas sin quedar al alcance de los puños de Ulberg. Cuando avanzó para achicar la distancia, le dio al neozelandés la oportunidad que necesitaba. Ulberg lo recibió con un gancho corto de izquierda al mentón. El checo cayó de espaldas y el remate en el piso selló el nocaut a los 3:45 del primer asalto."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Cómo quedaron en UFC después de Miami",
+      "columnas": [
+        "Historial en UFC",
+        "Procházka",
+        "Ulberg"
+      ],
+      "filas": [
+        [
+          "Victorias",
+          "6",
+          "10"
+        ],
+        [
+          "Derrotas",
+          "3",
+          "1"
+        ],
+        [
+          "Peleas por el título",
+          "4",
+          "1"
+        ],
+        [
+          "Triunfos por el título",
+          "1",
+          "1"
+        ]
+      ],
+      "datos": "Hasta el 11 de abril de 2026 inclusive. Solo combates de UFC."
+    },
+    {
+      "tipo": "p",
+      "texto": "Ulberg había perdido en su debut en UFC. Desde entonces, hasta la noche de Miami, ganó las diez peleas que disputó. En la última de esas diez se llevó el cinturón que Procházka había conquistado en 2022 ante Glover Teixeira."
+    },
+    {
+      "tipo": "video",
+      "youtube": "jpPB6v1hFnw",
+      "titulo": "Carlos Ulberg en el octágono tras ganar el cinturón semipesado en Miami",
+      "canal": "UFC"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "UFC",
+      "titulo": "UFC 327: Procházka vs Ulberg Results | Main Card Winners, Highlights & Interviews",
+      "url": "https://www.ufc.com/news/ufc-327-results-prochazka-vs-ulberg-main-card-highlights-winners-interviews"
+    },
+    {
+      "medio": "Associated Press",
+      "titulo": "Ulberg delivers first-round KO to win light heavyweight belt as Trump takes spotlight at UFC 327",
+      "url": "https://apnews.com/article/ffe5dad80cbb264211b5fe39e9a5d870"
+    },
+    {
+      "medio": "MMA Junkie · Yahoo Sports",
+      "titulo": "UFC 327 results: Carlos Ulberg suffers leg injury, then KOs Jiri Prochazka to win title",
+      "url": "https://sports.yahoo.com/articles/ufc-327-results-carlos-ulberg-040548374.html"
+    },
+    {
+      "medio": "UFC",
+      "titulo": "Jiří Procházka | Ready For The Hunt",
+      "url": "https://www.ufc.com/index.php/news/jiri-prochazka-ready-for-the-hunt-ufc-327"
+    },
+    {
+      "medio": "CBS Sports",
+      "titulo": "New champ Carlos Ulberg blows out his knee, lands knockout punch",
+      "url": "https://www.cbssports.com/watch/ufc/video/new-champ-carlos-ulberg-blows-out-his-knee-lands-knockout-punch"
+    },
+    {
+      "medio": "UFC",
+      "titulo": "Jiří Procházka And Carlos Ulberg Fight For Light Heavyweight Title At UFC 327",
+      "url": "https://www.ufc.com/news/jiri-prochazka-and-carlos-ulberg-fight-light-heavyweight-title-ufc-327"
+    },
+    {
+      "medio": "MMA Junkie · Yahoo Sports",
+      "titulo": "UFC 327: Jiri Prochazka, Carlos Ulberg full fight marathon",
+      "url": "https://sports.yahoo.com/articles/ufc-327-jiri-prochazka-carlos-130037385.html"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "La revancha de O’Malley y Chito Vera en Miami",
+      "url": "/noticias/ufc-299-miami-omalley-chito-vera/"
+    }
+  ]
+}

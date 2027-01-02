@@ -162,12 +162,13 @@
   ],
   "actualizado": "2026-12-25T18:42:37-03:00",
   "foto": {
-    "commons": "Monumental stadium.jpg",
-    "ancho": 4096,
-    "alto": 2304,
-    "autor": "Dibumartinez23",
-    "licencia": "CC0",
-    "alt": "El Monumental lleno durante un partido de River por la Libertadores",
-    "epigrafe": "River frente a Deportivo Táchira en el Monumental, el 30 de mayo de 2024."
+    "archivo": "river-plantel-pretemporada.jpg",
+    "ancho": 1536,
+    "alto": 1150,
+    "autor": "latente. news",
+    "licencia": "permiso",
+    "permiso": "Imagen aportada y autorizada por el titular de Latente para esta nota, 26/12/2026, sin crédito adicional.",
+    "alt": "Jugadores de River Plate juntos en una selfie en el estadio",
+    "epigrafe": "Jugadores de River en una imagen de referencia aportada por Latente; no corresponde a la pretemporada de 2027."
   }
 }

@@ -1,0 +1,152 @@
+{
+  "idioma": "es",
+  "slug": "boca-bombonera-80000-hinchas-presupuesto-ampliacion-riquelme",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Boca",
+  "titulo": "Una Bombonera para 80.000 hinchas: qué aprobó Boca y qué le falta al plan de Riquelme",
+  "bajada": "El club postergó el anuncio de la ampliación. De los casi US$12 millones que presupuestó para el estadio, el 57,1% corresponde a la primera etapa del proyecto.",
+  "autor": "latente. news",
+  "publicado": "2026-12-26T11:33:07-03:00",
+  "foto": {
+    "pexels": "https://www.pexels.com/photo/stands-of-la-bombonera-stadium-in-buenos-aires-18918175/",
+    "ancho": 2000,
+    "alto": 3000,
+    "autor": "Gonzalo Acuña",
+    "alt": "Hinchas de Boca con banderas en las tribunas de la Bombonera, en Buenos Aires.",
+    "epigrafe": "Las tribunas de la Bombonera en una imagen de archivo. El proyecto de ampliación contempla una cuarta bandeja."
+  },
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Boca Juniors",
+    "color": "#0a4da2",
+    "icono": "futbol",
+    "titular": [
+      "La Bombonera",
+      "para 80.000 hinchas"
+    ],
+    "dato": "El presupuesto del estadio en 2026/27",
+    "camisetas": [
+      {
+        "patron": "banda",
+        "colores": [
+          "#0a3f8f",
+          "#f7c600",
+          "#0a3f8f"
+        ],
+        "vivo": "#f7c600"
+      },
+      {
+        "patron": "banda",
+        "colores": [
+          "#0a3f8f",
+          "#f7c600",
+          "#0a3f8f"
+        ],
+        "vivo": "#f7c600"
+      }
+    ],
+    "hinchada": [
+      "#0a3f8f",
+      "#f7c600"
+    ],
+    "alt": "Distribución del presupuesto de la Bombonera. El 57,1% corresponde a la primera etapa de ampliación y mejoras."
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Boca ya tiene una partida para empezar a ampliar la Bombonera, pero los socios todavía no saben cuándo habrá más lugar en las tribunas. La dirigencia de Juan Román Riquelme postergó para 2027 la presentación del proyecto que apunta a llevar la capacidad a unos **80.000 espectadores**. Queda pendiente el aval urbanístico de la Ciudad de Buenos Aires."
+    },
+    {
+      "tipo": "h2",
+      "texto": "De dónde salen los casi US$12 millones"
+    },
+    {
+      "tipo": "p",
+      "texto": "La Asamblea de Representantes aprobó en junio el presupuesto de Boca para el ejercicio 2026/27. El club reservó **$19.606.500.000** para el estadio, el equivalente a casi US$12 millones al cambio oficial de diciembre. Esa cifra abarca desde las obras en las tribunas hasta el mantenimiento de la cancha."
+    },
+    {
+      "tipo": "p",
+      "texto": "El detalle de la página 36 del presupuesto permite separar las partidas. Para la primera etapa de ampliación y mejoras, Boca asignó **$11.200 millones**. Otros $4.232 millones se reparten entre trabajos en el interior del estadio, el gimnasio de socios, la platea L, el sector Hard Rock y la Puerta 3 con su hall de ingreso. Los $4.174,5 millones restantes corresponden a operaciones del estadio."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "proporcion",
+      "titulo": "Cómo se reparten los $19.606,5 millones",
+      "bajada": "Presupuesto de la Bombonera para el ejercicio 2026/27, en millones de pesos.",
+      "partes": [
+        {
+          "nombre": "Ampliación y mejoras · Etapa 1",
+          "valor": 11200,
+          "rotulo": "$11.200 millones",
+          "color": "#eab308"
+        },
+        {
+          "nombre": "Otras obras",
+          "valor": 4232,
+          "rotulo": "$4.232 millones",
+          "color": "#2268bf"
+        },
+        {
+          "nombre": "Operaciones del estadio",
+          "valor": 4174.5,
+          "rotulo": "$4.174,5 millones",
+          "color": "#64748b"
+        }
+      ],
+      "datos": "Presupuesto de inversiones de Boca Juniors 2026/27, página 36, al 26 de diciembre"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué cambiaría en las tribunas"
+    },
+    {
+      "tipo": "p",
+      "texto": "En la popular Norte baja, Boca prevé ensanchar los pasillos y pasar de 35 a 105 baños. Son mejoras que los hinchas podrían notar antes de que se agregue una sola fila de lugares."
+    },
+    {
+      "tipo": "p",
+      "texto": "Para llegar a los 80.000, el proyecto contempla construir una **cuarta bandeja**, demoler los palcos preferenciales actuales, desplazar el campo de juego y techar el estadio. Boca todavía no anunció cuánto costará la obra completa ni cuándo se habilitarían las nuevas tribunas."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Boca en Latente",
+      "url": "/#/team/451"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Boca Juniors",
+      "titulo": "Presupuesto aprobado",
+      "url": "https://www.bocajuniors.com.ar/noticias/aprobado-por-mayoria-el-presupuesto-26-27"
+    },
+    {
+      "medio": "Boca Juniors · documento publicado por SoyBoca",
+      "titulo": "Presupuesto de inversiones 2026/27, sección B, Estadio, página 36",
+      "url": "https://www.soyboca.com.ar/files/Presupuesto%2026-27.pdf#page=36"
+    },
+    {
+      "medio": "TyC Sports",
+      "titulo": "Boca aprobó el presupuesto con la ampliación de La Bombonera: cuánto le cuesta",
+      "url": "https://www.tycsports.com/boca-juniors/boca-aprobo-el-presupuesto-con-la-ampliacion-de-la-bombonera-cuanto-le-cuesta-id735841.html"
+    },
+    {
+      "medio": "Planeta Boca Juniors",
+      "titulo": "Boca confirmó cuánto le sale arrancar la ampliación de La Bombonera",
+      "url": "https://planetabj.com/la-bombonera/boca-confirmo-oficialmente-cuanto-le-sale-arrancar-la-ampliacion-de-la-bombonera/"
+    },
+    {
+      "medio": "Infobae",
+      "titulo": "La decisión que tomó Boca Juniors sobre el anuncio de la ampliación de la Bombonera",
+      "url": "https://www.infobae.com/deportes/2026/12/21/la-decision-que-tomo-boca-juniors-sobre-el-anuncio-de-la-ampliacion-de-la-bombonera/?app=true"
+    },
+    {
+      "medio": "El Intransigente",
+      "titulo": "Boca postergó para 2027 el anuncio de la ampliación integral de La Bombonera",
+      "url": "https://elintransigente.com/2026/12/25/boca-postergo-2027-anuncio-ampliacion-integral-bombonera/"
+    }
+  ]
+}

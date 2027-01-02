@@ -1,0 +1,139 @@
+{
+  "idioma": "es",
+  "slug": "nba-esta-noche-booker-flagg-horarios-donde-ver",
+  "deporte": "nba",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "NBA · Temporada regular",
+  "titulo": "NBA esta noche: Booker frente a Flagg, todos los partidos, horarios y dónde verlos",
+  "bajada": "La NBA ofrece ocho encuentros este sábado. Detroit visita a Chicago, Phoenix se mide con Dallas y Memphis cierra la jornada ante los Clippers pasada la medianoche argentina.",
+  "autor": "latente. news",
+  "publicado": "2026-12-26T22:10:00-03:00",
+  "portada": {
+    "escena": "basquet",
+    "kicker": "NBA · 26 de diciembre",
+    "color": "#162c55",
+    "icono": "basquet",
+    "titular": [
+      "NBA esta noche",
+      "Booker frente a Flagg"
+    ],
+    "alt": "Ilustración editorial generada con IA de Devin Booker y Cooper Flagg enfrentados, con los emblemas de sus equipos y el logo de Latente."
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Después de la jornada navideña, la NBA vuelve a concentrar la actividad del sábado 26 de diciembre en ocho partidos de temporada regular. En el tramo nocturno, los Mavericks reciben a los Suns en Dallas, los Bulls se enfrentan a los Pistons en Chicago y los Clippers reciben a Memphis para cerrar la jornada."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El duelo a seguir: Booker contra Flagg"
+    },
+    {
+      "tipo": "p",
+      "texto": "Devin Booker es una de las principales referencias de Phoenix y Cooper Flagg ya ocupa un lugar destacado en Dallas. Sus perfiles oficiales de NBA.com registran promedios de 26,5 y 27,1 puntos por partido, respectivamente, al consultar el 26 de diciembre. Los dos son protagonistas a seguir en el duelo de las 22:00; las formaciones definitivas dependen de cada equipo."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Cartelera completa del sábado 26",
+      "bajada": "Hora argentina; el último partido comienza el domingo 27.",
+      "columnas": [
+        "Hora ARG",
+        "Partido"
+      ],
+      "destacadas": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "filas": [
+        [
+          "15:00",
+          "Portland Trail Blazers – Washington Wizards"
+        ],
+        [
+          "17:30",
+          "Charlotte Hornets – Atlanta Hawks"
+        ],
+        [
+          "19:00",
+          "Indiana Pacers – Utah Jazz"
+        ],
+        [
+          "20:00",
+          "New Orleans Pelicans – Brooklyn Nets"
+        ],
+        [
+          "21:00",
+          "Toronto Raptors – Orlando Magic"
+        ],
+        [
+          "22:00",
+          "Detroit Pistons – Chicago Bulls"
+        ],
+        [
+          "22:00",
+          "Phoenix Suns – Dallas Mavericks"
+        ],
+        [
+          "00:30 · domingo",
+          "Memphis Grizzlies – LA Clippers"
+        ]
+      ],
+      "datos": "Calendario oficial NBA 2026-27, consultado el 26 de diciembre."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Dónde ver la NBA desde Argentina"
+    },
+    {
+      "tipo": "p",
+      "texto": "NBA League Pass es la alternativa oficial para ver partidos en vivo y bajo demanda, según disponibilidad y condiciones regionales. Disney+, Prime Video y HBO Max ofrecen encuentros seleccionados de la temporada, sin que se haya confirmado una transmisión argentina específica para estos partidos en esas plataformas. El calendario estadounidense anuncia Suns–Mavericks por NBA TV; no equivale a confirmar su emisión local."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Seguí la jornada en Latente"
+    },
+    {
+      "tipo": "p",
+      "texto": "Accedé a la sección NBA de Latente para consultar marcadores y estadísticas de la jornada y seguir la actividad hasta el cierre de la madrugada. Los horarios se expresan en hora argentina y el calendario puede estar sujeto a cambios."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Seguir la NBA en Latente",
+      "url": "/#/sport/nba"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NBA",
+      "titulo": "Calendario NBA 2026-27",
+      "url": "https://www.nba.com/schedule/2026"
+    },
+    {
+      "medio": "NBA",
+      "titulo": "Devin Booker",
+      "url": "https://www.nba.com/player/1626164"
+    },
+    {
+      "medio": "NBA",
+      "titulo": "Cooper Flagg",
+      "url": "https://www.nba.com/player/1642843/cooper-flagg"
+    },
+    {
+      "medio": "NBA",
+      "titulo": "Calendario Phoenix Suns",
+      "url": "https://www.nba.com/suns/schedule"
+    },
+    {
+      "medio": "TyC Sports",
+      "titulo": "NBA 2026-27: dónde verla por TV y online",
+      "url": "https://www.tycsports.com/estados-unidos/nba/nba-2026-27-en-vivo-donde-verla-por-tv-y-online-id767283.html"
+    }
+  ],
+  "principal": true
+}

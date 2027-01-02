@@ -140,6 +140,26 @@ test("En foco never stays empty while any upcoming game is loaded", () => {
 });
 
 test("the desktop home shows a placeholder with the agenda link instead of an empty En foco", () => {
-  assert.match(main, /\{!league && !spotlight && !loading && <div class="focus-placeholder panel" role="status">/);
+  assert.match(main, /\{!league && !spotlight && !multiSportFocus && !loading && <div class="focus-placeholder panel" role="status">/);
   assert.match(main, /href="\/partidos-hoy\/">Ver los partidos de hoy/);
+});
+
+test("Home focus is strictly live even when the most important fixture is scheduled", () => {
+  const scheduled=fixture(128,{status:"NS",kickoff:new Date(now+3600000).toISOString()});
+  assert.equal(selectSpotlight([scheduled],true,true),undefined);
+  assert.equal(selectSpotlight([scheduled,fixture(39)],true,true).id,39);
+  assert.equal(selectSpotlight([fixture(128,{status:"FT"})],true,true),undefined);
+  assert.match(main,/selectSpotlight\(focusFixtures, !league, true\)/);
+  assert.match(main,/multiSportFocus \? <MultiSportFocus/);
+});
+
+test("En foco: Premier en curso antes que previas, datos viejos o encuentros interrumpidos", () => {
+  const chelsea = fixture(39, {home:{name:"Coventry"},away:{name:"Chelsea"}, status:"2H",
+    elapsed:87, home_goals:1, away_goals:3, kickoff:new Date(now-103*60000).toISOString()});
+  const next = fixture(128,{status:"NS",kickoff:new Date(now+600000).toISOString()});
+  assert.equal(selectSpotlight([next,chelsea],true,true),chelsea);
+  for(const patch of [{status:"FT"},{status:"NS"},{status:"INT"},{stale:true},
+      {updated_at:new Date(now-11*60000).toISOString()}]) {
+    assert.equal(selectSpotlight([next,{...chelsea,...patch}],true,true),undefined);
+  }
 });

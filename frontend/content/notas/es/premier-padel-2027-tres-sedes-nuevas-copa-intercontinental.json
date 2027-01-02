@@ -1,0 +1,117 @@
+{
+  "idioma": "es",
+  "slug": "premier-padel-2027-tres-sedes-nuevas-copa-intercontinental",
+  "deporte": "padel",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Premier Padel",
+  "autor": "latente. news",
+  "titulo": "Premier Padel suma tres ciudades y estrena una Copa Intercontinental en mayo",
+  "bajada": "Abu Dabi abre el circuito y se suman Múnich y Durban. Para las parejas que viajen a Buenos Aires, el calendario deja una semana antes de la cita por equipos en Portugal.",
+  "publicado": "2027-01-02T01:05:53-03:00",
+  "portada": {
+    "escena": "padel",
+    "kicker": "CIRCUITO 2027",
+    "titular": [
+      "Tres nuevas sedes"
+    ],
+    "color": "#ffd087",
+    "icono": "padel",
+    "alt": "Vista nocturna de una cancha de pádel iluminada, con cuatro jugadores en acción. Ilustración con IA de Latente News.",
+    "epigrafe": "Vista nocturna de una cancha de pádel iluminada, con cuatro jugadores en acción. Ilustración con IA de Latente News.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "escudos": [
+        "https://premierpadel.com/images/header-logo.svg"
+      ],
+      "origen": "Vista nocturna de una cancha de pádel iluminada, con cuatro jugadores en acción.",
+      "permiso": "Ilustración original generada con IA para la edición web de Latente. Marcas e insignias originales para identificación editorial. Sin fotografías de terceros."
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Entre la final del P1 de Buenos Aires y el comienzo de la primera **Copa Intercontinental de pádel** habrá ocho días. La fecha argentina termina el domingo 16 de mayo y la nueva competencia de la Federación Internacional de Pádel empieza el lunes 24 en Portugal."
+    },
+    {
+      "tipo": "p",
+      "texto": "La gira sudamericana ya trae dos semanas seguidas de partidos. Primero se juega en Asunción y después en Buenos Aires. Quienes participen también de la Copa tendrán una semana completa para cruzar el Atlántico y cambiar el ritmo de la preparación."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Tres ciudades que entran al circuito"
+    },
+    {
+      "tipo": "p",
+      "texto": "Premier Padel programó **25 torneos en 16 países**. La primera novedad aparece en el arranque mismo de la temporada. Abu Dabi recibirá un P1 del 15 al 21 de febrero."
+    },
+    {
+      "tipo": "p",
+      "texto": "En julio le tocará a Múnich, que debuta con un P2. La tercera incorporación es Durban, en Sudáfrica, donde se jugará un P1 en octubre. La Copa Intercontinental tiene su propio lugar en la agenda de la FIP, por fuera de esas 25 fechas."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Las semanas para agendar",
+      "columnas": [
+        "Ciudad o país",
+        "Competencia",
+        "Mes"
+      ],
+      "filas": [
+        [
+          "Abu Dabi",
+          "P1",
+          "Febrero"
+        ],
+        [
+          "Buenos Aires",
+          "P1",
+          "Mayo"
+        ],
+        [
+          "Portugal",
+          "Intercontinental",
+          "Mayo"
+        ],
+        [
+          "Múnich",
+          "P2",
+          "Julio"
+        ],
+        [
+          "Durban",
+          "P1",
+          "Octubre"
+        ]
+      ],
+      "datos": "FIP y Indy, al 2 de enero de 2027"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "FIP",
+      "titulo": "Calendario internacional 2027",
+      "url": "https://www.padelfip.com/es/2026/12/premier-padel-y-la-federacion-internacional-de-padel-aceleran-su-crecimiento-global-con-un-calendario-historico-para-2027-tras-una-temporada-record/"
+    },
+    {
+      "medio": "Indy",
+      "titulo": "Fechas de los torneos y las nuevas sedes",
+      "url": "https://www.indy.com.ar/noticias/deportes-padel-premier-padel-2027-calendario-completo-fechas-25-torneos-buenos-aires-majors-diciembre-2026"
+    },
+    {
+      "medio": "Padel Magazine",
+      "titulo": "La semana de Portugal",
+      "url": "https://padel-magazine.es/La-Eurocopa-2027%3A-un-calendario-que-podr%C3%ADa-perjudicar-a-los-internacionales-franceses./"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "El ranking de pádel cambia la cuenta y premia más los octavos de final",
+      "url": "/noticias/padel-ranking-fip-2027-21-resultados-octavos/"
+    }
+  ]
+}

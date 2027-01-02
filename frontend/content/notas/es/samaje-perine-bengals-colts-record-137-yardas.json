@@ -1,0 +1,99 @@
+{
+  "idioma": "es",
+  "slug": "samaje-perine-bengals-colts-record-137-yardas",
+  "deporte": "nfl",
+  "paises": [
+    "AR",
+    "ES",
+    "UY",
+    "CL",
+    "PY",
+    "BO",
+    "PE",
+    "CO",
+    "EC",
+    "VE"
+  ],
+  "competicion": "NFL",
+  "titulo": "Perine esperó nueve años para romper su récord y lo hizo el día que entró por una baja",
+  "bajada": "Sin Chase Brown, Cincinnati le dio la pelota a Samaje Perine. En la segunda jugada corrió 58 yardas y abrió el camino al 41-23 contra Indianapolis.",
+  "autor": "latente. news",
+  "publicado": "2026-12-27T18:27:04-03:00",
+  "portada": {
+    "escena": "nfl",
+    "kicker": "NFL",
+    "color": "#cb450b",
+    "icono": "nfl",
+    "titular": [
+      "137 yardas de Perine"
+    ],
+    "dato": "Bengals 41-23 Colts",
+    "alt": "Collage editorial generado con IA de Samaje Perine frente a Indianapolis. Bengals 41-23 Colts.",
+    "archivoEditorial": {
+      "origen": "Ilustración de Latente realizada con IA el 27 de diciembre de 2026. Recreación editorial de los protagonistas.",
+      "marca": "frontend/public/images/brand/latente-logo-420.webp"
+    },
+    "version": 291
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La mejor carrera de la temporada de Cincinnati hasta ese momento ni siquiera había llegado a las 20 yardas. En la segunda jugada del sábado, **Samaje Perine se escapó 58**. A los 31 años, el corredor que asumió el protagonismo por la lesión de tobillo de Chase Brown terminó firmando el mejor partido de su carrera por tierra."
+    },
+    {
+      "tipo": "p",
+      "texto": "El techo de Perine llevaba nueve años en el mismo lugar. Había corrido 117 yardas en un partido de 2017 y llegó a esta fecha con apenas tres actuaciones de 100 o más. Contra Indianapolis ya había pasado las 100 antes de irse al vestuario. Cerró con **137 en 20 acarreos** y dos touchdowns entre todas sus intervenciones."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "Las marcas de Perine",
+      "datos": "NFL · 26 de diciembre de 2026",
+      "items": [
+        {
+          "valor": "117",
+          "texto": "Récord anterior en 2017"
+        },
+        {
+          "valor": "137",
+          "texto": "Yardas por tierra ante los Colts"
+        },
+        {
+          "valor": "166",
+          "texto": "Yardas sumadas por tierra y recepción"
+        }
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "Incluso sin la carrera de 58"
+    },
+    {
+      "tipo": "p",
+      "texto": "Si se saca la jugada más larga de la cuenta, quedan 79 yardas en 19 intentos. Son algo más de cuatro por acarreo. Perine consiguió otras tres corridas de por lo menos diez y agregó 29 yardas como receptor para llevar su producción total a 166."
+    },
+    {
+      "tipo": "p",
+      "texto": "El contraste entre los mariscales explica el resto del **41-23**. A Joe Burrow le alcanzaron 117 yardas aéreas para lanzar cuatro pases de touchdown. Completó 17 de sus 23 envíos. Del otro lado, Anthony Richardson perdió cinco veces la posesión, cuatro de ellas por intercepciones. Perine terminó avanzando por tierra 20 yardas más de las que sumó su propio quarterback por aire."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de NFL",
+      "url": "/noticias/nfl/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NFL",
+      "titulo": "Bengals 41-23 Colts · NFL",
+      "url": "https://amp.nfl.com/news/week-16-saturday-doubleheader-what-we-learned-from-bengals-colts-commanders-vikings"
+    },
+    {
+      "medio": "Cincinnati Bengals",
+      "titulo": "Bengals 41-23 Colts · NFL",
+      "url": "https://www.bengals.com/news/bengals-colts-recap-postgame-notes-quotes-stats-week-16-2026"
+    }
+  ],
+  "preguntaInstagram": "Cuando vuelva Brown, ¿cuántos acarreos le darías a Perine?"
+}

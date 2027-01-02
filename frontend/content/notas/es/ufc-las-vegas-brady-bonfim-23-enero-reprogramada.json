@@ -1,0 +1,110 @@
+{
+  "idioma": "es",
+  "slug": "ufc-las-vegas-brady-bonfim-23-enero-reprogramada",
+  "deporte": "mma",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "UFC Vegas 125",
+  "autor": "latente. news",
+  "titulo": "Bonfim busca su sexta victoria seguida en la pelea que le quedó pendiente con Brady",
+  "bajada": "La UFC reprogramó el cruce de peso welter para el 23 de enero en Las Vegas. El estadounidense había quedado afuera del primer intento en noviembre.",
+  "publicado": "2027-01-02T01:05:53-03:00",
+  "portada": {
+    "escena": "ring",
+    "kicker": "LAS VEGAS   /   23 DE ENERO",
+    "titular": [
+      "Bonfim",
+      "vs. Brady"
+    ],
+    "color": "#84caff",
+    "icono": "mma",
+    "alt": "Detalle de un guante de artes marciales mixtas frente a la malla del octágono. Ilustración con IA de Latente News.",
+    "epigrafe": "Detalle de un guante de artes marciales mixtas frente a la malla del octágono. Ilustración con IA de Latente News.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "escudos": [
+        "https://a.espncdn.com/i/teamlogos/leagues/500/ufc.png",
+        "frontend/public/images/flags/br.webp",
+        "frontend/public/images/flags/us.webp"
+      ],
+      "origen": "Detalle de un guante de artes marciales mixtas frente a la malla del octágono.",
+      "permiso": "Ilustración original generada con IA para la edición web de Latente. Marcas e insignias originales para identificación editorial. Sin fotografías de terceros."
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Gabriel Bonfim y Sean Brady ya tuvieron una fecha marcada en el calendario y se quedaron sin pelea. El brasileño y el estadounidense iban a cerrar la función del 7 de noviembre en Las Vegas, pero una lesión de Brady obligó a cambiar el combate principal."
+    },
+    {
+      "tipo": "p",
+      "texto": "La UFC volvió a ponerlos al frente de una cartelera. Esta vez se enfrentarán el **sábado 23 de enero** en el Meta Apex de Las Vegas, en una pelea de peso welter que reúne a dos de los candidatos a meterse en la discusión por el título."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Nueve victorias en diez presentaciones"
+    },
+    {
+      "tipo": "p",
+      "texto": "Bonfim ganó sus últimos cinco combates. Brady se impuso en cuatro de los cinco más recientes. Entre los dos suman una sola derrota en ese tramo, aunque recorrieron caminos distintos para llegar al cruce."
+    },
+    {
+      "tipo": "p",
+      "texto": "Para el brasileño, el premio inmediato es la posibilidad de estirar a seis su serie de triunfos justo frente al rival que lleva esperando desde noviembre. Brady tiene la oportunidad de cortarla en su regreso."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "El momento de cada peleador",
+      "columnas": [
+        "Últimas cinco peleas",
+        "Victorias",
+        "Derrotas"
+      ],
+      "filas": [
+        [
+          "Gabriel Bonfim",
+          "5",
+          "0"
+        ],
+        [
+          "Sean Brady",
+          "4",
+          "1"
+        ]
+      ],
+      "datos": "UFC y Sherdog, al 2 de enero de 2027"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "UFC",
+      "titulo": "Anuncio de la pelea reprogramada",
+      "url": "https://us.ufcespanol.com/news/exciting-welterweight-tilt-between-5-sean-brady-and-6-gabriel-bonfim-headlines-first-meta-apex"
+    },
+    {
+      "medio": "Sherdog",
+      "titulo": "Las rachas antes del cruce",
+      "url": "https://www.sherdog.com/news/news/Sean-Brady-vs-Gabriel-Bonfim-rebooked-to-headline-UFC-Vegas-125-203655"
+    },
+    {
+      "medio": "UFC Brasil",
+      "titulo": "La nueva cartelera de Las Vegas",
+      "url": "https://www.ufc.com.br/news/gabriel-bonfim-sean-brady-luta-principal-ufc-vegas-125"
+    },
+    {
+      "medio": "MMA Fighting",
+      "titulo": "El cambio en la función de noviembre",
+      "url": "https://www.mmafighting.com/ufc/518348/sean-brady-out-of-ufc-vegas-124-main-event-against-gabriel-bonfim"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Yair Rodríguez vuelve a la UFC contra Steve Garcia en la primera cartelera del año",
+      "url": "/noticias/ufc-dallas-yair-rodriguez-steve-garcia-enero/"
+    }
+  ]
+}

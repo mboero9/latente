@@ -1,0 +1,112 @@
+{
+  "idioma": "es",
+  "slug": "phoenix-suns-knicks-devin-booker-37-puntos-bouyea",
+  "deporte": "nba",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "NBA",
+  "autor": "latente. news",
+  "titulo": "Booker anotó 37 y Phoenix le ganó a los Knicks con un suplente que no falló un tiro",
+  "bajada": "Los Suns cerraron el año con un 121-102 en casa. Jamaree Bouyea metió sus seis intentos de campo y los 20 rebotes de Karl-Anthony Towns quedaron sin premio.",
+  "publicado": "2027-01-02T01:05:53-03:00",
+  "portada": {
+    "escena": "basquet",
+    "kicker": "PHOENIX   /   NUEVA YORK",
+    "titular": [
+      "121–102"
+    ],
+    "color": "#ffb267",
+    "icono": "basquet",
+    "alt": "La pelota entra en el aro vista desde arriba, junto a los escudos de los Suns y los Knicks. Ilustración con IA de Latente News.",
+    "epigrafe": "La pelota entra en el aro vista desde arriba, junto a los escudos de los Suns y los Knicks. Ilustración con IA de Latente News.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "escudos": [
+        "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png",
+        "https://cdn.nba.com/logos/nba/1610612756/global/L/logo.svg",
+        "https://cdn.nba.com/logos/nba/1610612752/global/L/logo.svg"
+      ],
+      "origen": "La pelota entra en el aro vista desde arriba, junto a los escudos de los Suns y los Knicks.",
+      "permiso": "Ilustración original generada con IA para la edición web de Latente. Marcas e insignias originales para identificación editorial. Sin fotografías de terceros."
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Devin Booker se quedó con los primeros ocho puntos de Phoenix y con buena parte de la atención en el último partido del año. Pero hubo un compañero al que los Knicks directamente no pudieron hacer fallar. **Jamaree Bouyea** entró desde el banco, tiró seis veces al aro y metió las seis."
+    },
+    {
+      "tipo": "p",
+      "texto": "Cuatro de esos aciertos fueron triples. Con los otros dos dobles llegó a 16 puntos, su mejor producción de la temporada. Booker terminó con **37 puntos y nueve asistencias** en el 121-102 de los Suns sobre Nueva York."
+    },
+    {
+      "tipo": "h2",
+      "texto": "La ventaja ya estaba hecha en el entretiempo"
+    },
+    {
+      "tipo": "p",
+      "texto": "Phoenix se fue al descanso arriba 71-52. La diferencia de 19 puntos con la que entró al vestuario fue exactamente la que conservó al cierre. En la segunda mitad, cada equipo anotó 50."
+    },
+    {
+      "tipo": "p",
+      "texto": "Karl-Anthony Towns terminó con 24 puntos y 20 rebotes para los Knicks. Jalen Brunson también hizo 24. A Nueva York le faltó descontar en la segunda mitad y Phoenix encadenó su tercera victoria."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los 19 puntos de diferencia",
+      "columnas": [
+        "Equipo",
+        "Primera mitad",
+        "Segunda mitad",
+        "Final"
+      ],
+      "filas": [
+        [
+          "Phoenix",
+          "71",
+          "50",
+          "121"
+        ],
+        [
+          "Nueva York",
+          "52",
+          "50",
+          "102"
+        ]
+      ],
+      "datos": "NBA y Reuters / Field Level Media, al 2 de enero de 2027"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NBA",
+      "titulo": "Ficha del partido de Phoenix",
+      "url": "https://www.nba.com/game/nyk-vs-phx-0022600485"
+    },
+    {
+      "medio": "Reuters / Field Level Media",
+      "titulo": "Booker y la eficacia del banco",
+      "url": "https://www.reuters.com/sports/basketball/devin-booker-continues-scoring-hot-streak-suns-dump-knicks--flm-2027-01-01/"
+    },
+    {
+      "medio": "AP vía América TeVé",
+      "titulo": "La ventaja al descanso y las figuras",
+      "url": "https://www.americateve.com/devin-booker-sigue-su-racha-anotadora-y-suma-37-puntos-triunfo-suns-121-102-knicks-n5470458"
+    },
+    {
+      "medio": "StatMuse",
+      "titulo": "Estadísticas y jugadas",
+      "url": "https://www.statmuse.com/nba/game/12-31-2026-vs-knicks-79046"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "NBA All-Star 2027: Wembanyama lidera por 25.121 votos y Giannis manda en el Este",
+      "url": "/noticias/nba-all-star-2027-votos-wembanyama-giannis/"
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "idioma": "es",
+  "slug": "milwaukee-bucks-denver-nuggets-hora-argentina-enero-2027",
+  "deporte": "nba",
+  "paises": [
+    "AR",
+    "UY",
+    "ES"
+  ],
+  "competicion": "NBA",
+  "titulo": "Milwaukee sumó su 12.ª derrota al hilo y Denver ganó en Minnesota. ¿Cuándo se cruzan?",
+  "bajada": "Los Bucks recibirán a los Nuggets el 12 de enero a las 22 de Argentina. En el cierre de 2026, Jamal Murray anotó 32 para Denver y Milwaukee cayó en Atlanta. Los resultados y las tres placas con los nueve partidos del 31.",
+  "autor": "latente. news",
+  "publicado": "2026-12-31T21:09:25-03:00",
+  "principal": true,
+  "portada": {
+    "escena": "basquet",
+    "kicker": "NBA",
+    "color": "#065642",
+    "icono": "basquet",
+    "titular": [
+      "NBA de fin de año",
+      "Los nueve partidos"
+    ],
+    "dato": "31 de diciembre · Hora argentina",
+    "alt": "Las tres placas de Latente News con los nueve partidos de la NBA del 31 de diciembre y sus horarios de Argentina.",
+    "epigrafe": "La jornada del 31 de diciembre en tres placas de Latente News. Escudos recreados con IA.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "origen": "Mosaico de las tres placas de Latente aprobadas el 31/12/2026. Portada principal con la segunda placa completa. Escudos ilustrados con IA.",
+      "placas": [
+        "/images/notas/es/nba-fin-de-ano-2026-01.webp",
+        "/images/notas/es/nba-fin-de-ano-2026-02.webp",
+        "/images/notas/es/nba-fin-de-ano-2026-03.webp"
+      ],
+      "permiso": "Latente autorizó el 31/12/2026 usar su placa de partidos como imagen principal de la nota.",
+      "placaInterior": {
+        "archivo": "bucks-nuggets-herro-jokic-20270112.jpg",
+        "marca": "frontend/public/images/brand/latente-logo-420.webp",
+        "escudos": [
+          "https://a.espncdn.com/i/teamlogos/nba/500/mil.png",
+          "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+        ],
+        "retratos": [
+          {
+            "nombre": "Tyler Herro",
+            "medio": "ESPN",
+            "pagina": "https://www.espn.com/nba/player/_/id/4395725/tyler-herro",
+            "url": "https://a.espncdn.com/i/headshots/nba/players/full/4395725.png"
+          },
+          {
+            "nombre": "Nikola Jokić",
+            "medio": "ESPN",
+            "pagina": "https://www.espn.com/nba/player/_/id/3112335/nikola-jokic",
+            "url": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
+          }
+        ],
+        "permiso": "El responsable de Latente confirmó por chat el 31/12/2026 el permiso para usar y recortar los dos retratos de ESPN sin crédito visible. Fichas de jugadores sin firma individual en las imágenes. Escudos y logo originales."
+      }
+    },
+    "version": 2
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La última vez que Denver visitó a Milwaukee, los separaron dos puntos. Los Nuggets se llevaron un **102-100** el 23 de enero de 2026. Casi un año después, los Bucks tendrán la revancha en el Fiserv Forum el **martes 12 de enero de 2027 a las 22**, hora argentina."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "placa",
+      "titulo": "Milwaukee y Denver vuelven a cruzarse en enero",
+      "archivo": "bucks-nuggets-herro-jokic-20270112.jpg",
+      "alt": "Tyler Herro, de Milwaukee Bucks, y Nikola Jokić, de Denver Nuggets. Martes 12 de enero de 2027, a las 22 de Argentina.",
+      "datos": "Fecha y hora del primer cruce de la temporada 2026/27 en Milwaukee."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los dos cruces de la temporada regular entran en once días. Después del partido en Milwaukee, **Denver será local el sábado 23 de enero a las 23 de Argentina**, en el Ball Arena. En enero de 2026, los Nuggets ganaron los dos partidos por un total de apenas seis puntos. Al 102-100 en Wisconsin se le suma el 108-104 en Colorado."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El cuarto que inclinó el partido en Minnesota"
+    },
+    {
+      "tipo": "p",
+      "texto": "Denver y Minnesota se fueron al descanso 53-53 este jueves 31 de diciembre. En el tercer cuarto, los Nuggets metieron 38 puntos y los Timberwolves, 30. Ocho de los nueve puntos de diferencia del **123-114** final salieron de esos doce minutos."
+    },
+    {
+      "tipo": "p",
+      "texto": "**Jamal Murray** lideró a Denver con 32 puntos y ocho asistencias. **Nikola Jokić** sumó 19 puntos y diez rebotes en 30 minutos. Entre los dos anotaron 51 de los 123 puntos de los Nuggets."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Doce derrotas seguidas para los Bucks"
+    },
+    {
+      "tipo": "p",
+      "texto": "En Atlanta, **Kel’el Ware** anotó 29 puntos y bajó 13 rebotes. Tyler Herro falló los siete triples que intentó y terminó con 13 puntos y seis asistencias. Del otro lado, Nickeil Alexander-Walker metió seis de sus siete triples y llegó a 32 puntos. Los Hawks ganaron **128-111**."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los cinco finales del 31 de diciembre hasta las 21 de Argentina",
+      "columnas": [
+        "Visitante",
+        "Resultado",
+        "Local"
+      ],
+      "filas": [
+        [
+          "San Antonio",
+          "115-93",
+          "Charlotte"
+        ],
+        [
+          "Milwaukee",
+          "111-128",
+          "Atlanta"
+        ],
+        [
+          "LA Clippers",
+          "123-135",
+          "Cleveland"
+        ],
+        [
+          "Orlando",
+          "135-110",
+          "Indiana"
+        ],
+        [
+          "Denver",
+          "123-114",
+          "Minnesota"
+        ]
+      ],
+      "datos": "Marcadores al cierre de cada partido. El visitante figura primero."
+    },
+    {
+      "tipo": "h2",
+      "texto": "La última noche de la NBA en 2026"
+    },
+    {
+      "tipo": "p",
+      "texto": "La jornada nocturna del 31 de diciembre arrancó con Brooklyn y Sacramento a las 20 de Argentina. Para las 22 estaban programados Lakers en Nueva Orleans y Miami en Oklahoma City. El último turno, a las 23, les correspondió a los Knicks en Phoenix."
+    },
+    {
+      "tipo": "video",
+      "archivo": "nba-fin-de-ano-2026.mp4",
+      "titulo": "Los nueve partidos del 31 de diciembre en tres placas con horarios argentinos. Escudos recreados con IA.",
+      "canal": "latente. news",
+      "origen": "https://latente.ar/noticias/nba/",
+      "permiso": "Placas de Latente aprobadas para esta publicación web por su titular."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Placa 1 · Spurs, Bucks y Clippers",
+      "url": "/images/notas/es/nba-fin-de-ano-2026-01.webp"
+    },
+    {
+      "texto": "Placa 2 · Magic, Nuggets y Nets",
+      "url": "/images/notas/es/nba-fin-de-ano-2026-02.webp"
+    },
+    {
+      "texto": "Placa 3 · Lakers, Heat y Knicks",
+      "url": "/images/notas/es/nba-fin-de-ano-2026-03.webp"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NBA",
+      "titulo": "Denver en Milwaukee, 12 de enero de 2027 y últimos enfrentamientos",
+      "url": "https://www.nba.com/game/0022600574?cp1=web&cp2=gameblock&cp3=%7Bcp_3%7D&cp4=%7Bcp_4%7D&howToWatch=false&ko_click_id=ko_yu7dxd027o0cj75cd&partnerRef=Nuggets"
+    },
+    {
+      "medio": "NBA",
+      "titulo": "Último partido en Milwaukee",
+      "url": "https://www.nba.com/game/mil-vs-den-0022600654"
+    },
+    {
+      "medio": "NBA",
+      "titulo": "Calendario del 31 de diciembre",
+      "url": "https://www.nba.com/schedule?cal=all&season=Regular+Season"
+    },
+    {
+      "medio": "NBA",
+      "titulo": "Planilla oficial del 31/12/2026 · DENMIN",
+      "url": "https://statsdmz.nba.com/pdfs/20261231/20261231_DENMIN.pdf"
+    },
+    {
+      "medio": "NBA",
+      "titulo": "Planilla oficial del 31/12/2026 · MILATL",
+      "url": "https://statsdmz.nba.com/pdfs/20261231/20261231_MILATL.pdf"
+    },
+    {
+      "medio": "NBA",
+      "titulo": "Planilla oficial del 31/12/2026 · SASCHA",
+      "url": "https://statsdmz.nba.com/pdfs/20261231/20261231_SASCHA.pdf"
+    },
+    {
+      "medio": "NBA",
+      "titulo": "Planilla oficial del 31/12/2026 · LACCLE",
+      "url": "https://statsdmz.nba.com/pdfs/20261231/20261231_LACCLE.pdf"
+    },
+    {
+      "medio": "NBA",
+      "titulo": "Planilla oficial del 31/12/2026 · ORLIND",
+      "url": "https://statsdmz.nba.com/pdfs/20261231/20261231_ORLIND.pdf"
+    },
+    {
+      "medio": "ESPN",
+      "titulo": "Cartelera y marcadores de la NBA · 20261231",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261231"
+    },
+    {
+      "medio": "ESPN",
+      "titulo": "Cartelera y marcadores de la NBA · 20270112",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20270112"
+    },
+    {
+      "medio": "ESPN",
+      "titulo": "Cartelera y marcadores de la NBA · 20260123",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20260123"
+    },
+    {
+      "medio": "ESPN",
+      "titulo": "Estadísticas individuales del encuentro 401910230",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910230"
+    },
+    {
+      "medio": "ESPN",
+      "titulo": "Estadísticas individuales del encuentro 401910227",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910227"
+    },
+    {
+      "medio": "Reuters",
+      "titulo": "Hawks close out 2026 with win, extend Bucks' skid",
+      "url": "https://www.reuters.com/sports/basketball/hawks-close-out-2026-with-win-extend-bucks-skid--flm-2026-12-31/"
+    },
+    {
+      "medio": "NBA",
+      "titulo": "Milwaukee en Denver, segunda fecha del cruce en enero",
+      "url": "https://www.nba.com/nuggets/game/0022600654-bucks-vs-nuggets-denver-co-01-23-2027"
+    },
+    {
+      "medio": "SportsBadger",
+      "titulo": "Hora del partido en Denver y resultados previos",
+      "url": "https://sportsbadger.com/nba/game?id=20270123_MIL_DEN"
+    },
+    {
+      "medio": "Denver Nuggets",
+      "titulo": "Triunfo 108-104 del 11 de enero de 2026",
+      "url": "https://www.nba.com/nuggets/news/nuggets-grit-out-win-against-bucks"
+    }
+  ],
+  "actualizado": "2027-01-01T01:59:09-03:00",
+  "foto": {
+    "archivo": "placa-nba-fin-de-ano-2026-02.jpg",
+    "autor": "latente. news",
+    "licencia": "permiso",
+    "permiso": "Latente autorizó el 31/12/2026 usar su placa de partidos como imagen principal de la nota.",
+    "ancho": 1122,
+    "alto": 1402,
+    "alt": "NBA del 31 de diciembre. Magic–Pacers a las 17, Nuggets–Timberwolves a las 18 y Nets–Kings a las 20, hora argentina.",
+    "epigrafe": "Tres de los nueve partidos del 31 de diciembre de 2026, con horarios de Argentina. Placa de Latente News con escudos recreados con IA."
+  }
+}

@@ -31,7 +31,9 @@ def test_rugby_crest_mapping_covers_verified_sra_and_tucuman_club():
     assert "dle22gvyr6oyt.cloudfront.net" in source
     assert "Logo_Tucuman_Rugby_Club.svg" in source
     assert 'sport==="rugby" ? rugbyVerifiedLogo(name)' in source
-    assert 'onError={()=>setBad(true)}' in source
+    assert 'onError={()=>setFailed({key,index:index+1})}' in source
+    assert 'url=urls[index]' in source
+    assert '{fallback||initials}' in source
 
 
 def test_regional_universitario_cordoba_not_san_juan_crest():

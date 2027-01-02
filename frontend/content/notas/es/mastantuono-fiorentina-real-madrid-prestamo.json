@@ -1,0 +1,90 @@
+{
+  "idioma": "es",
+  "slug": "mastantuono-fiorentina-real-madrid-prestamo",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Serie A",
+  "titulo": "Fiorentina habló con el Real Madrid y quiere saber si Mastantuono seguirá",
+  "bajada": "Fabio Paratici quiere que el argentino siga en Florencia. El director deportivo explicó qué espera del jugador ante las dudas sobre su préstamo.",
+  "autor": "latente. news",
+  "publicado": "2026-12-29T00:03:01-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Mercado de pases",
+    "color": "#612399",
+    "icono": "futbol",
+    "titular": [
+      "El futuro de Franco"
+    ],
+    "dato": "Diciembre de 2026",
+    "alt": "Collage ilustrativo con IA de Latente. Franco Mastantuono de tres cuartos entre los escudos de Fiorentina y Real Madrid.",
+    "archivoEditorial": {
+      "origen": "Collage recreado con IA a partir de referencias fotográficas el 29 de diciembre de 2026, con logo oficial de Latente.",
+      "marca": "Latente News"
+    },
+    "version": 2
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "En Florencia quieren saber si **Franco Mastantuono** quiere quedarse. Fabio Paratici, director deportivo de Fiorentina, confirmó que habló con el Real Madrid sobre el argentino y explicó por qué, para el club italiano, es importante que el futbolista también quiera continuar."
+    },
+    {
+      "tipo": "p",
+      "texto": "En una entrevista con Radio Anch’io Sport, recogida por la agencia ANSA, Paratici defendió el aporte del ex River. También le pidió que esté convencido de seguir en el proyecto. Sus declaraciones llegaron mientras en Italia se discutía la posibilidad de interrumpir el préstamo."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Las dos conversaciones",
+      "datos": "Diciembre de 2026",
+      "columnas": [
+        "Interlocutor",
+        "Tema"
+      ],
+      "filas": [
+        [
+          "Real Madrid",
+          "Fiorentina confirmó contactos por el préstamo"
+        ],
+        [
+          "Mastantuono",
+          "El club quiere conocer su voluntad de seguir"
+        ]
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "Del triplete al Venezia a la pelea por seguir en Primera"
+    },
+    {
+      "tipo": "p",
+      "texto": "El partido en el que Mastantuono le marcó tres goles al Venezia fue su punto más alto desde que llegó a Italia. En su regreso al Viola Park, el argentino hizo tareas de recuperación y trabajó en el gimnasio, según informó TyC Sports."
+    },
+    {
+      "tipo": "p",
+      "texto": "Fiorentina sumó apenas 12 puntos en 16 fechas de la Serie A. Paratici asumió la responsabilidad por esa campaña y sostuvo que cuenta con el argentino para revertirla. Al cierre, ninguno de los clubes había comunicado una rescisión anticipada de la cesión."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más de Latente News",
+      "url": "/noticias/futbol/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "TyC Sports",
+      "titulo": "La conversación con el Real Madrid",
+      "url": "https://www.tycsports.com/serie-a/fiorentina-real-madrid-mastantuono-mercado-de-pases-fichajes-id776501.html"
+    },
+    {
+      "medio": "ANSA",
+      "titulo": "La entrevista de Fabio Paratici",
+      "url": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/28/fiorentina-paratici-mastantuono-deve-convincersi-lui-se-restare_30d1f8eb-f325-420a-8113-d775a4768c29.html"
+    }
+  ],
+  "preguntaInstagram": "¿Le conviene a Franco seguir en Florencia?"
+}

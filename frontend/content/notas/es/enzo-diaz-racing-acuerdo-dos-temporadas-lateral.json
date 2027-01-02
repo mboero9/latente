@@ -129,12 +129,13 @@
     }
   ],
   "foto": {
-    "commons": "Estadio Presidente Peron.jpg",
-    "ancho": 3264,
-    "alto": 2448,
-    "autor": "Sentencia Gráfica Estudio",
-    "licencia": "CC0",
-    "alt": "Estadio Presidente Perón, con las tribunas de Racing Club",
-    "epigrafe": "El Cilindro de Avellaneda, estadio de Racing Club, en noviembre de 2013."
+    "archivo": "enzo-diaz-san-pablo.jpg",
+    "ancho": 1536,
+    "alto": 947,
+    "autor": "latente. news",
+    "licencia": "permiso",
+    "permiso": "Imagen aportada y autorizada por el titular de Latente para esta nota, 26/12/2026, sin crédito adicional.",
+    "alt": "Enzo Díaz con la camiseta de São Paulo durante un partido",
+    "epigrafe": "Enzo Díaz con la camiseta de São Paulo, en una imagen de referencia."
   }
 }

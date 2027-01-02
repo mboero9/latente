@@ -1,0 +1,119 @@
+{
+  "idioma": "es",
+  "slug": "mauro-icardi-gaziantep-desmiente-regreso-turquia",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "Trendyol Süper Lig",
+  "titulo": "Icardi, ¿de vuelta a Turquía? Gaziantep desmintió las negociaciones y el delantero sigue libre",
+  "bajada": "El rosarino fue vinculado con el club que pelea por mantenerse en la Süper Lig. Su presidente negó las conversaciones por el goleador, que aún no definió su próximo destino.",
+  "autor": "latente. news",
+  "publicado": "2026-12-29T19:20:00-03:00",
+  "principal": true,
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Mercado de pases",
+    "color": "#a4162e",
+    "icono": "futbol",
+    "titular": [
+      "Icardi, ¿de vuelta",
+      "a Turquía?"
+    ],
+    "dato": "Süper Lig • Sin acuerdo",
+    "alt": "Composición editorial de Latente a partir de la fotografía aportada de Mauro Icardi con la camiseta del Galatasaray y los brazos levantados.",
+    "archivoEditorial": {
+      "origen": "Fotografía de referencia aportada por el usuario; composición editorial editada con IA. No representa una presentación en Gaziantep.",
+      "marca": "Latente News"
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Mauro Icardi volvió a ocupar un lugar en la agenda del fútbol turco, aunque todavía no tiene un nuevo equipo. A seis meses de su despedida del **Galatasaray**, el atacante argentino fue vinculado con el **Gaziantep FK**, pero una declaración de la conducción del club frenó la expectativa que había generado su posible vuelta."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué hay detrás del rumor"
+    },
+    {
+      "tipo": "p",
+      "texto": "El interés trascendió a partir de versiones del comentarista turco Güvenç Kurtar, quien sostuvo que existían contactos con los representantes del delantero. Sin embargo, el presidente del Gaziantep, Müslüm Özmen, negó que se hubieran realizado negociaciones para incorporarlo. Por el momento, no hay anuncio de fichaje ni acuerdo confirmado."
+    },
+    {
+      "tipo": "p",
+      "texto": "La urgencia deportiva ayuda a entender por qué surgió su nombre. Gaziantep ocupa el puesto 17 de la Süper Lig, con nueve puntos, y necesita mejorar su producción en la segunda mitad de la temporada para escapar de la zona de descenso. Un goleador con experiencia en el torneo sería un refuerzo de peso, aunque la posibilidad no pasó de las versiones periodísticas."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "El paso de Icardi por Galatasaray",
+      "items": [
+        {
+          "valor": "134",
+          "texto": "Partidos oficiales"
+        },
+        {
+          "valor": "77",
+          "texto": "Goles"
+        },
+        {
+          "valor": "25",
+          "texto": "Asistencias"
+        },
+        {
+          "valor": "4",
+          "texto": "Ligas conquistadas"
+        }
+      ],
+      "datos": "Ajansspor, balance de su etapa en Galatasaray publicado el 29/12/2026."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un goleador con historia en la Süper Lig"
+    },
+    {
+      "tipo": "p",
+      "texto": "Durante cuatro temporadas en Estambul, Icardi construyó una relación muy fuerte con los hinchas y dejó un registro de 77 goles en 134 encuentros. Fue el máximo anotador del campeonato 2023/24 y sumó cuatro ligas, una Copa de Turquía y una Supercopa. Su capacidad para resolver dentro del área explica por qué sigue siendo un nombre atractivo para los clubes turcos."
+    },
+    {
+      "tipo": "p",
+      "texto": "A sus 33 años, el rosarino continúa como agente libre desde el 30 de junio. Con el mercado de enero por comenzar, deberá decidir dónde retomar su carrera. Por ahora, el regreso a Turquía es una posibilidad sobre la que existen versiones contrapuestas, no una operación cerrada."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de fútbol",
+      "url": "/noticias/futbol/"
+    },
+    {
+      "texto": "Calendario y resultados en Latente",
+      "url": "/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Ajansspor",
+      "titulo": "Respuesta de Müslüm Özmen a los rumores sobre Icardi",
+      "url": "https://ajansspor.com/haber/gaziantep-fkdan-mauro-icardi-iddialarina-yanit-742429"
+    },
+    {
+      "medio": "Sözcü",
+      "titulo": "La situación de Gaziantep en la tabla y el desmentido presidencial",
+      "url": "https://www.sozcu.com.tr/icardi-nin-yeni-adresi-gaziantep-mi-oluyor-beklenen-aciklama-geldi-p394713"
+    },
+    {
+      "medio": "TyC Sports",
+      "titulo": "Versiones iniciales sobre los contactos por Icardi",
+      "url": "https://www.tycsports.com/futbol-internacional/icardi-recibio-una-sorpresiva-oferta-para-volver-a-turquia-id776567.html"
+    },
+    {
+      "medio": "Infobae",
+      "titulo": "Situación contractual y balance de su etapa turca",
+      "url": "https://www.infobae.com/deportes/2026/12/29/giro-en-medio-de-los-rumores-de-regreso-de-mauro-icardi-a-turquia-la-inesperada-palabra-del-presidente-del-club/"
+    }
+  ],
+  "preguntaInstagram": "¿Volverías a Turquía o apostarías por otro destino?"
+}

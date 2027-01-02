@@ -1,0 +1,197 @@
+{
+  "idioma": "es",
+  "slug": "toulouse-toulon-31-6-marchand-pouzelgues",
+  "deporte": "rugby",
+  "paises": [
+    "AR",
+    "ES",
+    "UY",
+    "CL",
+    "PY",
+    "BO",
+    "PE",
+    "CO",
+    "EC",
+    "VE"
+  ],
+  "competicion": "Top 14",
+  "titulo": "Toulouse 31-6 Toulon: Chocobares, Mallía, Elías, Albornoz y Asevedo en el duelo del Top 14",
+  "bajada": "Cinco argentinos fueron titulares en el cierre de año del Top 14: tres en Toulouse y dos en Toulon. Tomás Albornoz anotó los seis puntos del visitante, mientras Marchand y Pouzelgues firmaron dobletes.",
+  "autor": "latente. news",
+  "publicado": "2026-12-27T20:36:00-03:00",
+  "portada": {
+    "escena": "rugby",
+    "kicker": "Top 14 · Fecha 13",
+    "color": "#9c192b",
+    "icono": "rugby",
+    "titular": [
+      "Toulouse 31-6 Toulon",
+      "Cinco argentinos"
+    ],
+    "dato": "3 titulares de Toulouse · 2 de Toulon",
+    "alt": "Ilustración editorial generada con IA de Juan Cruz Mallía (14), Santiago Chocobares (12) y Efraín Elías (4), de Toulouse, frente a Tomás Albornoz (10) y Luciano Asevedo (5), de Toulon; resultado 31-6.",
+    "archivoEditorial": {
+      "origen": "Ilustración editorial original de Latente generada con IA el 27 de diciembre de 2026 y corregida el 28 de diciembre mediante referencias fotográficas individuales de los jugadores; los retratos, escudos y uniformes son representaciones ilustrativas, no fotografías reales del encuentro.",
+      "marca": "Latente News"
+    },
+    "version": 3
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Toulouse respondió ante su público con una victoria de peso en el Stadium: **31-6 frente a Toulon**, por la jornada 13 del Top 14. El resultado le permitió sumar cinco puntos de clasificación, mantener el segundo puesto detrás de Pau y despedir 2026 con una actuación que fue creciendo a medida que avanzó el partido."
+    },
+    {
+      "tipo": "p",
+      "texto": "El desarrollo no fue tan amplio como el marcador durante la primera mitad. Toulouse se fue al descanso con ventaja de 10-3. La presión del pack local fue decisiva para ganar terreno y abrir espacios. En la segunda parte, las amonestaciones de Kyle Sinckler y Zach Mercer complicaron a Toulon, que no consiguió apoyar ningún try."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "La planilla del duelo",
+      "datos": "Top 14 · Fecha 13 · 27 de diciembre de 2026",
+      "items": [
+        {
+          "valor": "31–6",
+          "texto": "Resultado final"
+        },
+        {
+          "valor": "4–0",
+          "texto": "Tries de Toulouse y Toulon"
+        },
+        {
+          "valor": "10–3",
+          "texto": "Al descanso"
+        },
+        {
+          "valor": "5",
+          "texto": "Argentinos titulares"
+        }
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "Las figuras de la noche"
+    },
+    {
+      "tipo": "p",
+      "texto": "**Julien Marchand** fue una de las grandes figuras. El hooker apoyó dos tries, con el maul como arma principal del conjunto local. **Célian Pouzelgues** también consiguió un doblete y completó el desequilibrio de Toulouse desde la punta."
+    },
+    {
+      "tipo": "p",
+      "texto": "**Antoine Dupont** aportó claridad para administrar las fases y participó en la construcción de los tries, incluido un envío con el pie para Pouzelgues. **Thomas Ramos** sostuvo la ventaja con su puntería: cuatro conversiones y un penal, 11 puntos en total. Del lado visitante, **Tomás Albornoz** acertó dos penales y fue el único anotador de Toulon. La elección de las figuras es editorial, basada en el desarrollo y en el aporte al marcador."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Los cinco argentinos, equipo por equipo"
+    },
+    {
+      "tipo": "p",
+      "texto": "**Toulouse:** Santiago Chocobares (12) integró la pareja de centros y fue reemplazado a los 68 minutos; Juan Cruz Mallía (14) se ubicó en la punta y Efraín Elías (4) fue titular en la segunda línea, hasta los 56 minutos."
+    },
+    {
+      "tipo": "p",
+      "texto": "**Toulon:** Tomás Albornoz (10) condujo como apertura y marcó los seis puntos visitantes con dos penales, antes de salir a los 66 minutos. Luciano Asevedo (5) acompañó a Matthias Halagahu en la segunda línea del pack francés."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los argentinos titulares del duelo",
+      "datos": "Planilla de la jornada 13 del Top 14 · 27 de diciembre de 2026",
+      "columnas": [
+        "Toulouse",
+        "Dorsal",
+        "Toulon",
+        "Dorsal"
+      ],
+      "filas": [
+        [
+          "Santiago Chocobares",
+          "12",
+          "Tomás Albornoz",
+          "10"
+        ],
+        [
+          "Juan Cruz Mallía",
+          "14",
+          "Luciano Asevedo",
+          "5"
+        ],
+        [
+          "Efraín Elías",
+          "4",
+          "—",
+          "—"
+        ]
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "Toulouse: formación y suplentes"
+    },
+    {
+      "tipo": "p",
+      "texto": "**Titulares:** 1. Cyril Baille; 2. Julien Marchand; 3. Joel Merkler; 4. Efraín Elías; 5. Joshua Brennan; 6. François Cros; 7. Jack Willis (capitán); 8. Alexandre Roumat; 9. Antoine Dupont; 10. Thomas Ramos; 11. Célian Pouzelgues; 12. Santiago Chocobares; 13. Kalvin Gourgues; 14. Juan Cruz Mallía; 15. Ange Capuozzo."
+    },
+    {
+      "tipo": "p",
+      "texto": "**Suplentes:** 16. Peato Mauvaka; 17. Paul Mallez; 18. Roméo Bonnard-Martin; 19. Anthony Jelonch; 20. Théo Ntamack; 21. Lukas Amati; 22. Blair Kinghorn; 23. Dorian Aldegheri."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Toulon: formación y suplentes"
+    },
+    {
+      "tipo": "p",
+      "texto": "**Titulares:** 1. Jean-Baptiste Gros; 2. Teddy Baubigny; 3. Kyle Sinckler; 4. Matthias Halagahu; 5. Luciano Asevedo; 6. Zach Mercer; 7. Esteban Abadie; 8. Mikheili Shioshvili; 9. Mathis Ferté; 10. Tomás Albornoz; 11. Oliver Cowie; 12. Gaël Fickou (capitán); 13. Huw Jones; 14. Gaël Dréan; 15. Marius Domon."
+    },
+    {
+      "tipo": "p",
+      "texto": "**Suplentes:** 16. Pierre Damond; 17. Léo Ametlla; 18. Corentin Mézou; 19. Junior Kpoku; 20. Luka Keletaona; 21. Ben White; 22. Jérémy Sinzelle; 23. Rabah Slimani."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué deja el resultado en el campeonato"
+    },
+    {
+      "tipo": "p",
+      "texto": "El Top 14 llegó al final de la primera rueda con Pau como líder y Toulouse en persecución. El bonus ofensivo fue importante para el equipo de Ugo Mola, que terminó el año con una señal de recuperación después de perder ante Stade Français. Para Toulon, la prioridad será convertir sus posesiones en puntos y sostener la disciplina ante rivales directos."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de rugby y Top 14",
+      "url": "/noticias/rugby/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Ligue Nationale de Rugby",
+      "titulo": "Ficha oficial del partido Toulouse–Toulon (31–6): alineaciones y anotaciones",
+      "url": "https://top14.lnr.fr/actualite/j13-de-top-14-le-stade-toulousain-obtient-facilement-la-victoire-face-au-rc-toulon-31-6"
+    },
+    {
+      "medio": "Ligue Nationale de Rugby",
+      "titulo": "Balance del Boxing Day · Top 14",
+      "url": "https://top14.lnr.fr/actualite/pau-champion-dautomne-une-derniere-a-nanterre-recap-du-boxing-day"
+    },
+    {
+      "medio": "Le Figaro",
+      "titulo": "Toulouse–Toulon · seguimiento y resultado",
+      "url": "https://www.lefigaro.fr/sports/rugby/live/top-14/2027/952561/toulouse-toulon"
+    },
+    {
+      "medio": "Vibrez Rugby",
+      "titulo": "Formaciones completas de Toulouse y Toulon",
+      "url": "https://vibrez-rugby.com/toulouse-toulon-les-compositions-3/"
+    },
+    {
+      "medio": "Rugbyrama",
+      "titulo": "Las formaciones de Toulouse–Toulon",
+      "url": "https://www.rugbyrama.fr/2026/12/26/top-14-les-compositions-de-toulouse-toulon-kalvin-gourgues-au-centre-mathis-ferte-repositionne-a-la-melee-13720548.php"
+    }
+  ],
+  "preguntaInstagram": "¿Cuál de los cinco argentinos te gustaría ver como figura en el Top 14?",
+  "principal": true,
+  "actualizado": "2026-12-27T23:10:41-03:00"
+}

@@ -1,0 +1,379 @@
+{
+  "idioma": "es",
+  "slug": "nba-all-star-2027-votos-wembanyama-giannis",
+  "deporte": "nba",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "NBA All-Star 2027",
+  "titulo": "NBA All-Star 2027: Wembanyama lidera por 25.121 votos y Giannis manda en el Este",
+  "bajada": "Cinco jugadores superaron el millón de votos y Cooper Flagg se metió cuarto en el Oeste. Los 40 nombres del primer recuento, las diferencias más chicas y cómo elegir a los titulares.",
+  "autor": "latente. news",
+  "publicado": "2026-12-30T02:16:07-03:00",
+  "principal": true,
+  "portada": {
+    "escena": "nba",
+    "kicker": "NBA All-Star 2027",
+    "color": "#113f73",
+    "icono": "basquet",
+    "titular": [
+      "Wemby y Giannis",
+      "al frente"
+    ],
+    "dato": "Primer recuento",
+    "alt": "Victor Wembanyama suma 1.257.681 votos y Giannis Antetokounmpo, 1.232.560 en el primer corte del All-Star.",
+    "archivoEditorial": {
+      "origen": "Infografía propia con datos de la NBA del 29 de diciembre y marcas del evento.",
+      "marca": "Latente News"
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Si los hinchas armaran hoy un quinteto con los cinco más votados de la NBA, juntarían a **Wembanyama, Giannis, Dončić, Curry y Tatum**. Los cinco pasaron el millón. Pero en Phoenix el francés, el griego y el esloveno podrían compartir equipo y tener enfrente a los dos estadounidenses."
+    },
+    {
+      "tipo": "p",
+      "texto": "El primer recuento del 29 de diciembre dejó a **Victor Wembanyama** arriba de todos con 1.257.681 votos. Giannis Antetokounmpo alcanzó 1.232.560. Los separan 25.121, aunque cada uno compite por un lugar entre los cinco titulares de su conferencia."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Oeste · Flagg se mete entre los grandes"
+    },
+    {
+      "tipo": "p",
+      "texto": "Luka Dončić le lleva apenas 22.415 votos a Stephen Curry en la pelea por el segundo puesto. Detrás de los dos aparece **Cooper Flagg**. En su segunda temporada en Dallas, ya le sacó 242.048 votos a Shai Gilgeous-Alexander, el quinto de la lista."
+    },
+    {
+      "tipo": "p",
+      "texto": "Más abajo, Nikola Jokić y Deni Avdija quedaron a 2.952 votos de distancia. El serbio marcha noveno y el alero de Portland cierra el top ten."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los 20 más votados del Oeste",
+      "columnas": [
+        "#",
+        "Jugador",
+        "Equipo",
+        "Votos"
+      ],
+      "filas": [
+        [
+          "1",
+          "Victor Wembanyama",
+          "SAS",
+          "1.257.681"
+        ],
+        [
+          "2",
+          "Luka Dončić",
+          "LAL",
+          "1.114.127"
+        ],
+        [
+          "3",
+          "Stephen Curry",
+          "GSW",
+          "1.091.712"
+        ],
+        [
+          "4",
+          "Cooper Flagg",
+          "DAL",
+          "878.116"
+        ],
+        [
+          "5",
+          "Shai Gilgeous-Alexander",
+          "OKC",
+          "636.068"
+        ],
+        [
+          "6",
+          "Anthony Edwards",
+          "MIN",
+          "556.428"
+        ],
+        [
+          "7",
+          "Alperen Şengün",
+          "HOU",
+          "518.560"
+        ],
+        [
+          "8",
+          "Kevin Durant",
+          "HOU",
+          "454.741"
+        ],
+        [
+          "9",
+          "Nikola Jokić",
+          "DEN",
+          "373.493"
+        ],
+        [
+          "10",
+          "Deni Avdija",
+          "POR",
+          "370.541"
+        ],
+        [
+          "11",
+          "Austin Reaves",
+          "LAL",
+          "312.248"
+        ],
+        [
+          "12",
+          "Kyrie Irving",
+          "DAL",
+          "198.225"
+        ],
+        [
+          "13",
+          "Yaxel Lendeborg",
+          "GSW",
+          "168.719"
+        ],
+        [
+          "14",
+          "LaMelo Ball",
+          "MIN",
+          "161.982"
+        ],
+        [
+          "15",
+          "Devin Booker",
+          "PHX",
+          "157.931"
+        ],
+        [
+          "16",
+          "Dylan Harper",
+          "SAS",
+          "148.611"
+        ],
+        [
+          "17",
+          "Stephon Castle",
+          "SAS",
+          "125.753"
+        ],
+        [
+          "18",
+          "Darius Acuff Jr.",
+          "SAC",
+          "108.424"
+        ],
+        [
+          "19",
+          "Jamal Murray",
+          "DEN",
+          "104.883"
+        ],
+        [
+          "20",
+          "Ja Morant",
+          "POR",
+          "104.160"
+        ]
+      ],
+      "datos": "NBA · Voto popular al 29 de diciembre de 2026. Equipos según el primer recuento."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Este · Cinco de Philadelphia y una pelea voto a voto"
+    },
+    {
+      "tipo": "p",
+      "texto": "Jayson Tatum es el único que acompaña a Giannis por encima del millón en el Este. Scottie Barnes está tercero y Jalen Brunson, cuarto. LeBron James ocupa el quinto lugar, el último que daría una titularidad si solo decidiera el público."
+    },
+    {
+      "tipo": "p",
+      "texto": "Philadelphia tiene cinco jugadores entre los veinte. Además de LeBron aparecen Tyrese Maxey, Jaylen Brown, Joel Embiid y Adem Bona. Maxey quedó sexto con **apenas 2.371 votos de ventaja sobre Cade Cunningham**. Y entre Embiid y Klay Thompson, en los puestos 17 y 18, hay solo 161."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los 20 más votados del Este",
+      "columnas": [
+        "#",
+        "Jugador",
+        "Equipo",
+        "Votos"
+      ],
+      "filas": [
+        [
+          "1",
+          "Giannis Antetokounmpo",
+          "MIA",
+          "1.232.560"
+        ],
+        [
+          "2",
+          "Jayson Tatum",
+          "BOS",
+          "1.086.735"
+        ],
+        [
+          "3",
+          "Scottie Barnes",
+          "TOR",
+          "832.018"
+        ],
+        [
+          "4",
+          "Jalen Brunson",
+          "NYK",
+          "622.024"
+        ],
+        [
+          "5",
+          "LeBron James",
+          "PHI",
+          "579.527"
+        ],
+        [
+          "6",
+          "Tyrese Maxey",
+          "PHI",
+          "520.164"
+        ],
+        [
+          "7",
+          "Cade Cunningham",
+          "DET",
+          "517.793"
+        ],
+        [
+          "8",
+          "Anthony Davis",
+          "WAS",
+          "491.397"
+        ],
+        [
+          "9",
+          "Karl-Anthony Towns",
+          "NYK",
+          "379.626"
+        ],
+        [
+          "10",
+          "Paul George",
+          "BOS",
+          "312.217"
+        ],
+        [
+          "11",
+          "Donovan Mitchell",
+          "CLE",
+          "292.181"
+        ],
+        [
+          "12",
+          "Tyrese Haliburton",
+          "IND",
+          "235.649"
+        ],
+        [
+          "13",
+          "Franz Wagner",
+          "ORL",
+          "222.178"
+        ],
+        [
+          "14",
+          "Jaylen Brown",
+          "PHI",
+          "200.050"
+        ],
+        [
+          "15",
+          "James Harden",
+          "CLE",
+          "132.030"
+        ],
+        [
+          "16",
+          "Bam Adebayo",
+          "MIA",
+          "108.347"
+        ],
+        [
+          "17",
+          "Joel Embiid",
+          "PHI",
+          "102.827"
+        ],
+        [
+          "18",
+          "Klay Thompson",
+          "MIA",
+          "102.666"
+        ],
+        [
+          "19",
+          "Adem Bona",
+          "PHI",
+          "97.278"
+        ],
+        [
+          "20",
+          "Pascal Siakam",
+          "IND",
+          "80.038"
+        ]
+      ],
+      "datos": "NBA · Voto popular al 29 de diciembre de 2026. Equipos según el primer recuento."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cómo votar y qué se juega en Phoenix"
+    },
+    {
+      "tipo": "p",
+      "texto": "Con una cuenta NBA ID podés votar una vez por día en la app de la liga o en NBA.com/vote hasta el **19 de enero**. La próxima actualización está prevista para el 12. El voto de los hinchas pesa un 50% en la elección de los cinco titulares de cada conferencia. Los jugadores y la prensa aportan un 25% cada uno. Los entrenadores eligen a los suplentes."
+    },
+    {
+      "tipo": "p",
+      "texto": "El **21 de febrero**, el Mortgage Matchup Center de Phoenix recibirá a dos equipos de Estados Unidos y uno del resto del mundo. Jugarán todos contra todos y los dos mejores disputarán la final. En total serán cuatro partidos de doce minutos cada uno."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de la NBA",
+      "url": "/noticias/nba/"
+    },
+    {
+      "texto": "Resultados en vivo",
+      "url": "/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NBA",
+      "titulo": "Primer recuento de votos para el All-Star 2027",
+      "url": "https://www.nba.com/news/victor-wembanyama-giannis-antetokounmpo-first-fan-returns-nba-all-star-voting-2027"
+    },
+    {
+      "medio": "CBS Sports",
+      "titulo": "Resultados por conferencia",
+      "url": "https://www.cbssports.com/nba/news/2027-nba-all-star-game-voting-first-round/"
+    },
+    {
+      "medio": "Golden State Warriors",
+      "titulo": "Curry y Lendeborg en la votación y cómo participar",
+      "url": "https://www.nba.com/warriors/news/stephen-curry-yaxel-lendeborg-featured-in-first-all-star-voting-returns-20261229"
+    },
+    {
+      "medio": "Mavs Moneyball",
+      "titulo": "El cuarto puesto de Flagg y la próxima actualización",
+      "url": "https://www.mavsmoneyball.com/mavericks-news/65037/cooper-flagg-sits-4th-in-opening-batch-of-nba-all-star-fan-vote"
+    }
+  ],
+  "preguntaInstagram": "¿A quién pondrías de titular sí o sí?"
+}

@@ -1,0 +1,99 @@
+{
+  "idioma": "es",
+  "slug": "pau-clermont-gorgadze-doblete-facundo-isa",
+  "deporte": "rugby",
+  "paises": [
+    "AR",
+    "ES",
+    "UY",
+    "CL",
+    "PY",
+    "BO",
+    "PE",
+    "CO",
+    "EC",
+    "VE"
+  ],
+  "competicion": "Top 14",
+  "titulo": "Pau avanzó 376 metros menos que Clermont y terminó puntero con dos tries de Gorgadze",
+  "bajada": "Con Facundo Isa en cancha, el líder francés ganó 30-26 en el cierre de la primera rueda. La amarilla al argentino abrió una ventana de diez minutos que Clermont apenas pudo aprovechar.",
+  "autor": "latente. news",
+  "publicado": "2026-12-27T18:27:03-03:00",
+  "portada": {
+    "escena": "rugby",
+    "kicker": "Top 14",
+    "color": "#147349",
+    "icono": "rugby",
+    "titular": [
+      "Doblete de Gorgadze"
+    ],
+    "dato": "Pau 30-26 Clermont",
+    "alt": "Collage editorial generado con IA de Beka Gorgadze ante la defensa de Clermont. Pau 30-26 Clermont.",
+    "archivoEditorial": {
+      "origen": "Ilustración de Latente realizada con IA el 27 de diciembre de 2026. Recreación editorial de los protagonistas.",
+      "marca": "frontend/public/images/brand/latente-logo-420.webp"
+    },
+    "version": 291
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Clermont recorrió con la pelota más de tres veces la distancia que hizo Pau y se fue del estadio con una derrota. La planilla de metros ganados terminó **541 a 165** para el visitante. En el ingoal de enfrente, el georgiano Beka Gorgadze apoyó dos veces y dejó a la Section Paloise en la cima al completar la primera rueda del Top 14."
+    },
+    {
+      "tipo": "p",
+      "texto": "El primero de esos tries llegó a los 23 minutos. Pau ya había aprovechado una amarilla tempranera al pilar Régis Montagne para abrir el marcador a través de Axel Desperes. Con la segunda conversión de Joe Simmonds, el local se escapó 14-3. Los penales de Justin Bouraux mantuvieron a Clermont a distancia de un try convertido hasta que Simmonds puso el 17-9 antes del descanso."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "El contraste en Pau",
+      "datos": "Top 14 · 27 de diciembre de 2026",
+      "items": [
+        {
+          "valor": "165",
+          "texto": "Metros de Pau"
+        },
+        {
+          "valor": "541",
+          "texto": "Metros de Clermont"
+        },
+        {
+          "valor": "4",
+          "texto": "Puntos de ventaja del local"
+        }
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué pasó con Isa afuera"
+    },
+    {
+      "tipo": "p",
+      "texto": "A los 48 minutos, la amarilla fue para el argentino **Facundo Isa**. Bouraux descontó de inmediato, pero en el resto de la sanción Clermont se quedó sin sumar. Simmonds acertó un penal con un hombre menos y Pau recuperó los ocho puntos de ventaja que tenía cuando salió Isa."
+    },
+    {
+      "tipo": "p",
+      "texto": "El suspenso volvió dos veces. A los 64, Alivereti Raka apoyó y la conversión dejó el partido 23-19. Cinco minutos después apareció otra vez Gorgadze para devolverle aire al líder. El último try de Clermont, de Léon Darricarrère, llegó recién a los 79. Con la conversión volvió a quedar a cuatro, esta vez casi sin reloj."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de Top 14",
+      "url": "/noticias/rugby/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "We Talk Rugby",
+      "titulo": "Pau 30-26 Clermont · Top 14",
+      "url": "https://wetalkrugby.com/pau-v-clermont-top-14-round-13-match-report-2026/"
+    },
+    {
+      "medio": "Rugbyrama",
+      "titulo": "Pau 30-26 Clermont · Top 14",
+      "url": "https://www.rugbyrama.fr/2026/12/27/top-14-la-section-paloise-est-championne-dautomne-apres-sa-difficile-victoire-face-a-clermont-13721351.php"
+    }
+  ],
+  "preguntaInstagram": "¿Qué dato mirás primero para entender un partido así?"
+}

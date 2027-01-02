@@ -1,0 +1,176 @@
+{
+  "idioma": "es",
+  "slug": "afa-entradas-2027-popular-primera-precios-ascenso",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Fútbol argentino",
+  "titulo": "La popular de Primera costará $60.000 en 2027: todos los precios que fijó la AFA",
+  "bajada": "El aumento es del 20% respecto de agosto. Dos generales y dos entradas para menores suman $150.000 en Primera División. Cuánto sale ir al ascenso, al fútbol femenino y al futsal.",
+  "autor": "latente. news",
+  "publicado": "2026-12-27T03:01:23-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Fútbol argentino",
+    "color": "#075079",
+    "icono": "futbol",
+    "titular": [
+      "La popular de Primera",
+      "costará $60.000"
+    ],
+    "dato": "Entradas para 2027",
+    "alt": "Collage ilustrado con IA de dos entradas frente a una tribuna. La popular de Primera costará $60.000 en 2027.",
+    "archivoEditorial": {
+      "origen": "Collage original de Latente con ilustración generada con IA. Las entradas son ilustrativas. Datos cotejados con los boletines de AFA.",
+      "marca": "frontend/public/images/brand/latente-logo-420.webp"
+    }
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Para ir a la popular en un partido de Primera División en 2027, un adulto que compre una general y una entrada para un menor tendrá que pagar **$75.000**. Si van dos adultos y dos menores, la cuenta sube a **$150.000**, antes de sumar el viaje o la comida."
+    },
+    {
+      "tipo": "p",
+      "texto": "La AFA fijó la general de Primera en **$60.000**. Los jubilados y pensionados pagarán $30.000 y la entrada de menores costará $15.000. La nueva escala figura en el boletín 6993, publicado el 23 de diciembre, y se aplicará desde la próxima fecha de cada competencia."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cuánto cuesta la entrada en cada categoría"
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Precios para la temporada 2027",
+      "bajada": "Pesos argentinos por entrada",
+      "columnas": [
+        "Categoría",
+        "General",
+        "Jubilados y pensionados",
+        "Menores"
+      ],
+      "filas": [
+        [
+          "Primera División",
+          "$60.000",
+          "$30.000",
+          "$15.000"
+        ],
+        [
+          "Primera Nacional",
+          "$45.000",
+          "$25.000",
+          "$12.000"
+        ],
+        [
+          "Primera B",
+          "$40.000",
+          "$20.000",
+          "$10.000"
+        ],
+        [
+          "Primera C",
+          "$35.000",
+          "$17.000",
+          "$8.000"
+        ],
+        [
+          "Fútbol femenino",
+          "$35.000",
+          "—",
+          "—"
+        ],
+        [
+          "Futsal",
+          "$25.000",
+          "—",
+          "—"
+        ]
+      ],
+      "destacadas": [
+        0
+      ],
+      "datos": "AFA, boletín 6993, al 23 de diciembre"
+    },
+    {
+      "tipo": "p",
+      "texto": "En la Primera Nacional, dos generales y dos entradas de menores suman **$114.000**. La misma combinación cuesta $100.000 en la Primera B y $86.000 en la C. Para el fútbol femenino y el futsal, la AFA publicó únicamente el valor de la general."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Por qué se habla de aumentos del 20% y del 50%"
+    },
+    {
+      "tipo": "p",
+      "texto": "La diferencia depende de la fecha que se tome como punto de partida. En enero de 2026, la AFA había fijado la popular de Primera en $40.000. En agosto pasó a $50.000. Con los nuevos precios, ir a la cancha cuesta **$10.000 más que en agosto** y **$20.000 más que a comienzos de 2026**."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "La evolución de la popular de Primera",
+      "bajada": "Precio de una entrada general",
+      "datos": "AFA, boletines 6817, 6929 y 6993, al 23 de diciembre",
+      "filas": [
+        {
+          "nombre": "Enero de 2026",
+          "valor": 40000,
+          "rotulo": "$40.000"
+        },
+        {
+          "nombre": "Agosto de 2026",
+          "valor": 50000,
+          "rotulo": "$50.000"
+        },
+        {
+          "nombre": "Inicio de 2027",
+          "valor": 60000,
+          "rotulo": "$60.000",
+          "destacado": true
+        }
+      ]
+    },
+    {
+      "tipo": "p",
+      "texto": "El último ajuste fue del **20%** en Primera. Frente al precio de enero, la suba acumulada llega al **50%**. En el futsal, el salto de $20.000 a $25.000 desde agosto representa un 25%, el mayor incremento porcentual entre las seis generales."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de fútbol",
+      "url": "/noticias/futbol/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "AFA",
+      "titulo": "Boletín 6993 del 23 de diciembre de 2026, página 2",
+      "url": "https://www.afa.com.ar/upload/2026/BOLETINES/Boletin-Resoluciones-6993-(23-12-2026).pdf"
+    },
+    {
+      "medio": "AFA",
+      "titulo": "Boletín 6929 del 5 de agosto de 2026, página 2",
+      "url": "https://assets1.afa.com.ar/2025/LEA-2026/GENERICAS-OK/Boletin-Comite-Ejecutivo-6929-del-05.08.2026.pdf"
+    },
+    {
+      "medio": "AFA",
+      "titulo": "Boletín 6817 del 21 de enero de 2026, página 3",
+      "url": "https://assets1.afa.com.ar/2026/BOLETINES/Boletin-Comite-Ejecutivo-6817-%2821-01-2026%29.pdf"
+    },
+    {
+      "medio": "TyC Sports",
+      "titulo": "Precios de la entrada popular al inicio de 2027",
+      "url": "https://www.tycsports.com/liga-profesional-de-futbol/cuanto-saldra-la-entrada-popular-para-el-inicio-de-la-temporada-2027-del-futbol-argentino-id776333.html"
+    },
+    {
+      "medio": "El Faro News",
+      "titulo": "Precios por categoría y comparación con agosto",
+      "url": "https://elfaronews.ar/nota/afa-entradas-generales-2027-primera-60000/"
+    },
+    {
+      "medio": "Cba24n",
+      "titulo": "Aumento respecto de enero de 2026",
+      "url": "https://www.cba24n.com.ar/deportes/futbol/liga-argentina/ir-a-la-cancha-sale-mas-caro--la-afa-aumento-el-precio-de-las-entradas-en-el-futbol-argentino_a6b2f1c8fdfedaf15ab23a7fa"
+    }
+  ]
+}

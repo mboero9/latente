@@ -1,0 +1,104 @@
+{
+  "idioma": "es",
+  "slug": "messi-balcarce-newells-tres-goles-final-1998",
+  "deporte": "futbol",
+  "principal": false,
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Fútbol infantil · Ciudad de Balcarce",
+  "titulo": "Messi tenía 10 años, hizo tres en la final y en Balcarce todavía buscan el video",
+  "bajada": "Newell’s le ganó 6–1 a Racing de Balcarce en enero de 1998. Dos recortes de un diario local cuentan cómo fueron los goles de Leo y quién hizo los otros tres.",
+  "autor": "latente. news",
+  "publicado": "2026-12-27T03:27:00-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Balcarce · 1998",
+    "color": "#a21b29",
+    "icono": "futbol",
+    "titular": [
+      "Messi tenía 10 años",
+      "e hizo tres en la final"
+    ],
+    "alt": "La categoría 1987 de Newell’s posa en la cancha de Balcarce. El collage de Latente muestra el 6–1 de la final ante Racing de Balcarce.",
+    "archivoEditorial": {
+      "foto": "Captura de la nota de TN aportada a Latente el 27/12/2026",
+      "medio": "TN",
+      "fecha": "2026-12-26",
+      "fotografo": "Gentileza de Fernando Piro a TN",
+      "permiso": "Uso editorial autorizado por el responsable de Latente según docs/NOTICIAS.md. Foto de equipo original sobre fondo ilustrado con IA."
+    }
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "¿Qué pasa si hacés tres goles en una final y ni siquiera sos el único de tu equipo que puede llevarse la pelota? A Lionel Messi le pasó en Balcarce. Los otros tres goles de Newell’s los hizo Leandro Giménez."
+    },
+    {
+      "tipo": "p",
+      "texto": "Era enero de 1998. La categoría 87 de la Lepra venía de ganarle 2–1 a Independiente en semifinales. Del otro lado esperaba Racing de Balcarce, que había dejado afuera a Boca con un 1–0 ante su gente."
+    },
+    {
+      "tipo": "p",
+      "texto": "El diario El Liberal dejó anotados hasta los minutos. A los 8 y a los 19 del primer tiempo, Leo puso a Newell’s dos arriba. Racing descontó, Giménez metió tres al hilo y Messi cerró el 6–1 con una jugada individual. A los 10 años, el rosarino fue goleador y mejor jugador del torneo."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "La final del Torneo Ciudad de Balcarce",
+      "columnas": [
+        "Equipo",
+        "Goles",
+        "Goleadores"
+      ],
+      "filas": [
+        [
+          "Newell’s",
+          "6",
+          "Lionel Messi (3) y Leandro Giménez (3)"
+        ],
+        [
+          "Racing de Balcarce",
+          "1",
+          "Juan Manuel Bagazette"
+        ]
+      ],
+      "datos": "Final de la categoría 1987 · Crónica de El Liberal reproducida por TN"
+    },
+    {
+      "tipo": "h2",
+      "texto": "¿Quién habrá filmado ese partido?"
+    },
+    {
+      "tipo": "p",
+      "texto": "De esa última jugada de Messi hay una crónica. ¿Habrá también imágenes? Los organizadores todavía tienen grabaciones por revisar, posiblemente en VHS. Falta saber si alguien apuntó la cámara a la cancha justo cuando Leo arrancó para el tercero."
+    },
+    {
+      "tipo": "p",
+      "texto": "Ahora los organizadores quieren ver esa última jugada de Messi. Quedan grabaciones por revisar, posiblemente en VHS. Todavía falta saber si alguien apuntó la cámara a la cancha justo cuando Leo arrancó para el tercero."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de fútbol",
+      "url": "/noticias/futbol/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "TN",
+      "titulo": "Nicolás Campolongo reconstruye la final y la búsqueda de videos con Fernando Piro",
+      "url": "https://tn.com.ar/deportes/2026/12/26/la-historia-de-messi-en-un-torneo-infantil-de-balcarce-tres-goles-en-la-final-recortes-ineditos-y-un-recuerdo-que-sigue-vivo/"
+    },
+    {
+      "medio": "El Liberal",
+      "titulo": "Crónica de la final de 1998 conservada por Fernando Piro y reproducida por TN",
+      "url": "https://tn.com.ar/resizer/v2/la-publicacion-inedita-sobre-el-dia-que-messi-jugo-el-torneo-en-balcarce-foto-gentileza-de-fernando-piro-a-tn-BVZC2LBWYZD7ZMWXZNDZJL5OYI.jpeg?auth=7445203ab7ba0c3f0e5df10afaf3535d67251ebb4661de3093a138a19869da05&width=767"
+    },
+    {
+      "medio": "Ayacucho al Día",
+      "titulo": "El viaje de la categoría 87 a Balcarce en enero de 1998",
+      "url": "https://ayacuchoaldia.com.ar/se-cumplen-25-anos-de-la-participacion-de-messi-en-el-torneo-ciudad-de-balcarce/"
+    }
+  ]
+}

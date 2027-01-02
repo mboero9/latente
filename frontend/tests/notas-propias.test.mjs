@@ -1,4 +1,5 @@
 import test from "node:test";
+import { runInNewContext } from "node:vm";
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -46,7 +47,8 @@ test("la página de una nota lleva la firma de latente. news y no nombra las fue
     assert.doesNotMatch(html, /class="fuentes"|"citation"/);
     // Solo se usan la ilustración propia, la marca y fotos de Wikimedia Commons; nunca imágenes de otros medios.
     for (const [, src] of html.matchAll(/<img src="([^"]+)"/g)) assert.match(src, /^(?:\/images\/(?:notas|brand)\/|https:\/\/thumb\.wikimedia\.org\/wikipedia\/commons\/thumb\/|https:\/\/images\.pexels\.com\/photos\/\d+\/|https:\/\/images\.unsplash\.com\/photo-)/);
-    assert.ok(html.includes(`content="https://latente.ar/images/notas/${n.idioma}/${n.slug}.jpg"`), "al compartir se usa la portada propia");
+    const version = Number.isSafeInteger(n.portada?.version) ? `?v=${n.portada.version}` : "";
+    assert.ok(html.includes(`content="https://latente.ar/images/notas/${n.idioma}/${n.slug}.jpg${version}"`), "al compartir se usa la portada propia");
     assert.doesNotMatch(html, / style="/);
     assert.equal(html.match(/<h1>/g).length, 1);
   }
@@ -58,6 +60,11 @@ test("los listados filtran por deporte y se dividen en páginas sin perder notas
   assert.equal(resto.length, 0);
   assert.equal(uno.ruta, "/noticias/"); assert.equal(dos.ruta, "/noticias/pagina/2/");
   assert.equal((uno.html + dos.html).match(/<article class="tarjeta/g).length, muchas.length);
+  for (const pagina of [uno, dos]) {
+    assert.doesNotMatch(pagina.html, /<nav class="hojas"/, "sin navegación ni indicador de páginas al pie");
+    assert.doesNotMatch(pagina.html, /<a[^>]+rel="(?:prev|next)"/);
+    assert.match(pagina.html, /class="pie-interior"/, "se conserva el pie editorial");
+  }
   const f1 = paginasListado("es", notas, "f1")[0];
   assert.equal(f1.ruta, "/noticias/formula-1/");
   assert.equal(f1.html.match(/<article class="tarjeta/g).length, notas.filter((n) => n.idioma === "es" && n.deporte === "f1").length);
@@ -83,8 +90,8 @@ test("los deportes van en orden: fútbol, NBA y después los más seguidos", () 
     const barra = paginasListado(l, notas)[0].html.split('<nav class="filtros"')[1].split("</nav>")[0], rutas = [...barra.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
     assert.deepEqual(rutas.slice(1), ORDEN[l].filter((d) => notas.some((n) => n.idioma === l && n.deporte === d)).map((d) => `${IDIOMAS[l].base}${rutaDeporte(d, l)}/`), l);
   }
-  // Dentro de un mismo día manda el deporte y después la hora; un día nuevo siempre va antes que el anterior.
-  const n = (slug, deporte, publicado) => ({ ...base, slug, deporte, publicado });
+  // Para notas no destacadas, dentro de un mismo día manda el deporte y después la hora.
+  const n = (slug, deporte, publicado) => ({ ...base, slug, deporte, publicado, principal: false });
   const lista = [n("golf-hoy", "golf", "2026-12-25T09:00:00-03:00"), n("nba-hoy", "nba", "2026-12-25T08:00:00-03:00"), n("futbol-hoy-1", "futbol", "2026-12-25T06:00:00-03:00"), n("futbol-hoy-2", "futbol", "2026-12-25T07:00:00-03:00"), n("futbol-ayer", "futbol", "2026-12-24T23:30:00-03:00")];
   assert.deepEqual(ordenPortada(lista, "es").map((x) => x.slug), ["futbol-hoy-2", "futbol-hoy-1", "nba-hoy", "golf-hoy", "futbol-ayer"]);
 });
@@ -130,7 +137,9 @@ test("las fotos van sin crédito a la vista, salvo las que Martín aceptó con e
     if (f.credito === "") assert.ok(figura.includes(`${esc(n.foto.epigrafe)}</span>`) && !/(?:Foto|Photo):|permiso|href=/.test(figura), n.slug);
     else if (n.foto.licencia === "permiso") assert.ok(!f.propia, n.slug);
     else assert.ok(n.foto.conCredito === true && [esc(n.foto.autor), f.licencia, `href="${f.pagina}"`, `href="${f.urlLicencia}"`].every((x) => figura.includes(x)), n.slug);
-    assert.ok(figura.includes(`data-respaldo="/images/notas/${n.idioma}/${n.slug}.jpg"`));
+    const version = Number.isSafeInteger(n.portada?.version) ? `?v=${n.portada.version}` : "";
+    assert.ok(figura.includes(`data-respaldo="/images/notas/${n.idioma}/${n.slug}.jpg${version}"`), n.slug);
+    if (n.foto.archivo) assert.ok(figura.includes(`src="/images/notas/fotos/${n.foto.archivo}"`), n.slug);
   }
   for (const l of Object.keys(IDIOMAS)) {
     assert.ok(paginasListado(l, notas).every((p) => !p.html.includes('class="credito"')), "las tarjetas van sin crédito");
@@ -184,7 +193,7 @@ test("ninguna foto se repite entre notas, tampoco entre idiomas", () => {
   assert.equal(new Set(claves).size, claves.length);
   const carpeta = mkdtempSync(join(tmpdir(), "notas-")), foto = { pexels: "https://www.pexels.com/photo/estadio-vacio-18918176/", ancho: 3000, alto: 2000, autor: "Ana Pérez", alt: "Un estadio de fútbol vacío", epigrafe: "El estadio, en mayo de 2024." };
   mkdirSync(join(carpeta, "es"));
-  const guardar = (slug, publicado, pexels) => writeFileSync(join(carpeta, "es", slug + ".json"), JSON.stringify({ ...base, slug, titulo: `${base.titulo.slice(0, 60)} ${slug.at(-1)}`, publicado, foto: { ...foto, pexels } }));
+  const guardar = (slug, publicado, pexels) => writeFileSync(join(carpeta, "es", slug + ".json"), JSON.stringify({ ...base, slug, titulo: `${base.titulo.replace(/[“”«»]/g, "").slice(0, 60)} ${slug.at(-1)}`, publicado, foto: { ...foto, pexels } }));
   guardar("nota-de-prueba-a", "2026-12-24T10:00:00-03:00", foto.pexels);
   guardar("nota-de-prueba-b", "2026-12-23T10:00:00-03:00", "https://www.pexels.com/photo/18918176/");
   const { errores } = leerNotas({ carpeta, imagenes: false });
@@ -230,6 +239,9 @@ test("la cabecera lleva solo la fecha y el clima, sin países", () => {
     for (const pais of Object.values(IDIOMAS[l].paises)) assert.ok(!cabeza.includes(pais), pais);
   }
   assert.match(paginasListado("es", notas)[0].html, /MET Norway/);
+  assert.match(paginasListado("es", notas)[0].html, /Latente\. Todos los derechos reservados\./);
+  assert.match(paginasListado("es", notas)[0].html, /href="https:\/\/vinculosinvisibles\.ar\/"[^>]*><span class="causa-logo"><img src="\/images\/brand\/vinculos-invisibles\.svg"[^>]*><\/span><span class="causa-texto">La infancia no espera\./);
+  assert.match(paginasListado("es", notas)[0].html, /href="https:\/\/heardnothurt\.org\/"[^>]*><span class="causa-logo causa-hnh"><img src="\/images\/brand\/heardnothurt\.png"[^>]*><\/span><span class="causa-texto">Contra el bullying y la discriminación\./);
 });
 
 test("los accesos a los deportes usan los logos del menú de la aplicación", () => {
@@ -258,4 +270,172 @@ test("el encabezado queda fijo y los dos anuncios de Google aparecen solo con un
     assert.doesNotMatch(limpio, /class="anuncio/);
   }
   assert.doesNotMatch(paginasListado("pt", [], undefined, con)[0].html, /class="anuncio/, "una página vacía no lleva anuncios");
+});
+
+test("el MP4 local exige permiso, origen y nombre seguro; se reproduce sin autoplay", () => {
+  const v = { tipo: "video", archivo: "gol-en-contra.mp4", titulo: "La jugada del gol en contra", canal: "Canal de origen", origen: "https://www.youtube.com/shorts/Vbx9xWUbHZo", permiso: "Autorización expresa documentada." };
+  const cuerpo = base.cuerpo.filter(b => b.tipo !== "video");
+  const probar = cambios => con({ cuerpo: [...cuerpo, { ...v, ...cambios }] }).join();
+  assert.equal(probar({}), "");
+  for (const mal of [{ permiso: "" }, { origen: "http://example.com" }, { archivo: "../video.mp4" }, { youtube: "Vbx9xWUbHZo" }]) assert.match(probar(mal), /video:/);
+  const html = paginaNota({ ...base, cuerpo: [...cuerpo, v] }, notas);
+  assert.match(html, /<video controls playsinline preload="metadata"/);
+  assert.ok(html.includes('src="/videos/notas/gol-en-contra.mp4"'));
+  assert.ok(html.includes("Canal de origen"));
+  assert.doesNotMatch(html.match(/<figure class="video video-local">[\s\S]*?<\/figure>/)[0], /autoplay/);
+});
+
+test("una principal editorial abre su edición sin alterar el resto ni desplazar un día nuevo", () => {
+  const n = (slug, deporte, publicado, principal = false) => ({ ...base, slug, deporte, publicado, principal });
+  const lista = [
+    n("futbol-hoy-2", "futbol", "2026-12-26T20:00:00-03:00"),
+    n("futbol-hoy-1", "futbol", "2026-12-26T18:00:00-03:00"),
+    n("nba-destacada-hoy", "nba", "2026-12-26T22:00:00-03:00", true),
+    n("mma-hoy-1", "mma", "2026-12-26T21:00:00-03:00"),
+  ];
+  const esperadas = ["nba-destacada-hoy", "futbol-hoy-2", "futbol-hoy-1", "mma-hoy-1"];
+  assert.deepEqual(ordenPortada(lista, "es").map((x) => x.slug), esperadas);
+  assert.equal(resumen("es", lista).notas[0].url, "/noticias/nba-destacada-hoy/");
+  assert.match(paginasListado("es", lista)[0].html, /<article class="tarjeta principal"><a href="\/noticias\/nba-destacada-hoy\//);
+  assert.equal(ordenPortada([...lista, n("futbol-dia-nuevo", "futbol", "2026-12-27T08:00:00-03:00")], "es")[0].slug, "futbol-dia-nuevo");
+  assert.match(con({ principal: "sí" }).join(), /principal/);
+});
+
+test("la principal más reciente del día abre la portada aunque sea MLS", () => {
+  const n = (slug, deporte, publicado, principal = false) => ({ ...base, slug, deporte, publicado, principal });
+  const lista = [
+    n("futbol-destacada", "futbol", "2026-12-29T19:20:00-03:00", true),
+    n("nba-destacada", "nba", "2026-12-29T18:00:00-03:00", true),
+    n("mls-destacada", "mls", "2026-12-29T23:15:00-03:00", true),
+    n("futbol-normal", "futbol", "2026-12-29T23:30:00-03:00"),
+    n("nba-normal", "nba", "2026-12-29T23:40:00-03:00"),
+    n("anterior-destacada", "golf", "2026-12-28T23:59:00-03:00", true),
+  ];
+  assert.deepEqual(ordenPortada(lista, "es").map((x) => x.slug), [
+    "mls-destacada", "futbol-destacada", "nba-destacada", "futbol-normal", "nba-normal", "anterior-destacada",
+  ]);
+  assert.equal(resumen("es", lista).notas[0].url, "/noticias/mls-destacada/");
+  assert.match(paginasListado("es", lista)[0].html, /<article class="tarjeta principal"><a href="\/noticias\/mls-destacada\//);
+});
+
+test("el pie editorial usa las marcas oficiales, Instagram y enlaces reales de secciones", () => {
+  for (const l of Object.keys(IDIOMAS)) {
+    const c = IDIOMAS[l];
+    const paginas = [paginasListado(l, notas)[0].html, ...notas.filter((n) => n.idioma === l).slice(0, 2).map((n) => paginaNota(n, notas))];
+    for (const html of paginas) {
+      const pie = html.match(/<footer class="pie">[\s\S]*?<\/footer>/)?.[0];
+      assert.ok(pie, l);
+      assert.match(pie, /latente-logo-420\.webp/);
+      assert.match(pie, /latente-news-barra\.webp/);
+      assert.ok(pie.includes('href="https://www.instagram.com/_latente.ar/"'));
+      assert.ok(pie.includes('href="' + c.base + '"'));
+      for (const d of ORDEN[l].filter((d) => notas.some((n) => n.idioma === l && n.deporte === d))) {
+        assert.ok(pie.includes('href="' + c.base + rutaDeporte(d, l) + '/"'), d);
+      }
+      assert.ok(pie.includes('href="https://vinculosinvisibles.ar/"'));
+      assert.ok(pie.includes('href="https://heardnothurt.org/"'));
+      assert.ok(c.legales.every((url) => pie.includes('href="' + url + '"')));
+      assert.ok(!html.includes('>' + c.t.volver + '</a>'), "sin botón Todas las notas");
+      assert.doesNotMatch(html.split('<header class="cabecera">')[0], /<ins class="adsbygoogle"/, "Google desactivado arriba");
+    }
+  }
+});
+test("el Adsterra horizontal reemplaza Google en el encabezado sin modificar el cuadrado", () => {
+  const config = JSON.parse(readFileSync(new URL("../content/anuncios.json", import.meta.url), "utf8"));
+  assert.equal(config.espacios.arriba, "");
+  assert.equal(config.adsterraArriba, true);
+  for (const html of [paginasListado("es", notas)[0].html, ...notas.slice(0, 3).map((n) => paginaNota(n, notas))]) {
+    const antes = html.split('<header class="cabecera">')[0];
+    assert.match(antes, /class="aviso-horizontal" hidden/);
+    assert.doesNotMatch(antes, /<ins class="adsbygoogle"/);
+  }
+  assert.match(paginasListado("es", notas)[0].html, /class="aviso-cuadrado" hidden/);
+  assert.doesNotMatch(paginasListado("pt", [])[0].html, /class="aviso-horizontal"/);
+  const js = readFileSync(new URL("../public/noticias.js", import.meta.url), "utf8");
+  assert.match(js, /matchMedia\("\(min-width: 752px\)"\)/);
+  assert.match(js, /matchMedia\("\(min-width: 320px\)"\)/);
+  assert.match(js, /var formato = escritorio \? "728x90" : "320x50"/);
+  assert.match(js, /\/ads\/adsterra-" \+ formato \+ "\.html/);
+  assert.match(js, /\/ads\/adsterra-300x250\.html/);
+  assert.match(js, /latente-adsterra-header-banner/);
+  const banner = readFileSync(new URL("../public/ads/adsterra-728x90.html", import.meta.url), "utf8");
+  assert.match(banner, /'height' : 90/);
+  assert.match(banner, /'width' : 728/);
+  assert.match(banner, /data-cfasync="false" src="https:\/\/czernik\.org\/22\/[a-f0-9]+"/);
+  assert.match(banner, /latente-adsterra-header-banner/);
+  const css = readFileSync(new URL("../public/noticias.css", import.meta.url), "utf8");
+  assert.match(css, /\.aviso-horizontal\[data-formato="728x90"\]:not\(\[hidden\]\)\{display:none\}/);
+  assert.match(css, /\.aviso-horizontal:not\(\[hidden\]\)\{padding-inline:0\}/);
+  const movil = readFileSync(new URL("../public/ads/adsterra-320x50.html", import.meta.url), "utf8");
+  assert.match(movil, /\x27height\x27 : 50/);
+  assert.match(movil, /\x27width\x27 : 320/);
+  assert.match(movil, /data-cfasync="false" src="https:\/\/czernik\.org\/22\/33ca3d18a03c73018b5986d4667f35ed"/);
+});
+
+test("la publicidad superior solicita un solo tamaño nativo según el ancho y oculta los fallos", () => {
+  const js = readFileSync(new URL("../public/noticias.js", import.meta.url), "utf8");
+  const simular = (ancho, origin = "https://latente.ar") => {
+    const frames = [], mensajes = new Set(), timers = new Map();
+    let id = 0, eliminado = false;
+    const aviso = {
+      hidden: true, atributos: {},
+      getAttribute: () => "Anuncios",
+      setAttribute(k, v) { this.atributos[k] = v; },
+      appendChild(f) { frames.push(f); },
+      remove() { eliminado = true; },
+    };
+    const window = {
+      location: { origin },
+      matchMedia: (q) => ({ matches: ancho >= Number(q.match(/\d+/)[0]) }),
+      setTimeout: (fn) => { timers.set(++id, fn); return id; },
+      clearTimeout: (n) => timers.delete(n),
+      addEventListener: (t, fn) => { if (t === "message") mensajes.add(fn); },
+      removeEventListener: (t, fn) => mensajes.delete(fn),
+    };
+    const document = {
+      querySelector: (s) => s === ".aviso-horizontal" ? aviso : null,
+      querySelectorAll: () => [],
+      addEventListener() {},
+      createElement: () => ({ contentWindow: {}, setAttribute() {} }),
+    };
+    runInNewContext(js, { window, document });
+    return { frames, aviso, mensajes, timers, eliminado: () => eliminado };
+  };
+  for (const [ancho, formato, w, h] of [[320, "320x50", "320", "50"], [390, "320x50", "320", "50"], [751, "320x50", "320", "50"], [752, "728x90", "728", "90"], [1366, "728x90", "728", "90"]]) {
+    const s = simular(ancho);
+    assert.equal(s.frames.length, 1);
+    const [iframe] = s.frames;
+    assert.equal(iframe.width, w);
+    assert.equal(iframe.height, h);
+    assert.equal(s.aviso.atributos["data-formato"], formato);
+    assert.ok(iframe.src.endsWith("/ads/adsterra-" + formato + ".html"));
+    assert.ok(s.aviso.hidden);
+    const [mostrar] = s.mensajes;
+    const evento = { origin: "https://nginx-production-c1c2.up.railway.app", source: iframe.contentWindow, data: { source: "latente-adsterra-header-banner", status: "markup-present" } };
+    mostrar({ ...evento, origin: "https://example.com" });
+    assert.ok(s.aviso.hidden);
+    mostrar(evento);
+    assert.equal(s.aviso.hidden, false);
+    assert.equal(s.mensajes.size, 0);
+  }
+  assert.equal(simular(319).frames.length, 0);
+  assert.equal(simular(390, "https://example.com").frames.length, 0);
+  const sinAnuncio = simular(390);
+  [...sinAnuncio.timers.values()][0]();
+  assert.ok(sinAnuncio.eliminado());
+  assert.equal(sinAnuncio.mensajes.size, 0);
+});
+
+test("la nota de Rulli muestra el fotograma de la atajada y el reproductor oficial sin atribuir la imagen a Latente", () => {
+  const n = notas.find((n) => n.slug === "geronimo-rulli-tres-atajadas-manchester-city-everton");
+  assert.ok(n);
+  const html = paginaNota(n, notas);
+  assert.match(html, /Fotograma del video aportado por el lector/);
+  assert.match(html, /youtube-nocookie\.com\/embed\/XwLpmMKF5Xo/);
+  assert.match(html, /www\.youtube\.com\/watch\?v=XwLpmMKF5Xo/);
+  assert.doesNotMatch(html.match(/<figure class="portada">[\s\S]*?<\/figure>/)[0], /Ilustración: Latente/);
+  assert.equal(n.principal, true);
+  const anteriores = notas.filter((x) => x.idioma === "es" && x.slug !== n.slug).slice(0, 2).map((x) => ({ ...x, principal: false, publicado: "2026-12-29T00:00:00-03:00" }));
+  const portada = paginasListado("es", [n, ...anteriores])[0].html;
+  assert.match(portada, /<article class="tarjeta principal"><a href="\/noticias\/geronimo-rulli-tres-atajadas-manchester-city-everton\//);
 });

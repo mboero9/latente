@@ -77,7 +77,10 @@ const NationalHonours = lazy(() => import("./historical-honours").then(m => ({ d
 const MessiCareerPage = lazy(() => import("./messi-career").then(m => ({ default: m.MessiCareerPage })));
 const FootballLegendsCompare = lazy(() => import("./football-legends").then(m => ({ default: m.FootballLegendsCompare })));
 const MultisportHome = lazy(() => import("./multisport-home").then(m => ({ default: m.MultisportHome })));
-import { LivePriorityWidget } from "./live-priority-widget";
+import { LivePriorityWidget, useLivePriorityGames, statusText } from "./live-priority-widget";
+import { TeamMark } from "./team-mark";
+import type { Pick as LiveSportPick } from "./live-priority-model";
+import { NBA_EVENT_ID, NBAPeriodScores, NBAScoringLeaders } from "./nba-boxscore";
 
 
 // Route-only or below-the-fold features load on demand, keeping the initial
@@ -829,9 +832,9 @@ const byEditorialPriority = (a: Match, b: Match): number =>
   focusPriority(b) - focusPriority(a) ||
   a.kickoff.localeCompare(b.kickoff) || a.id - b.id;
 
-function selectSpotlight(matches: Match[], _prioritizeArgentina = false): Match | undefined {
+function selectSpotlight(matches: Match[], _prioritizeArgentina = false, liveOnly = false): Match | undefined {
   const now = Date.now();
-  const live = matches.filter(m => hasCurrentLiveScore(m, now));
+  const live = matches.filter(m => hasCurrentLiveScore(m, now) && (!liveOnly || m.status !== "INT"));
   const seniorLive = live.filter(m => !isDevelopmentLeague(m.league.name));
   // Las finales CONMEBOL tienen preferencia sobre el resto de su bloque,
   // pero nunca desplazan a Primera A ni a las grandes competiciones europeas.
@@ -842,6 +845,7 @@ function selectSpotlight(matches: Match[], _prioritizeArgentina = false): Match 
   // Un programado nunca desplaza a un partido con juego confirmado.
   if (seniorLive.length || live.length)
     return (seniorLive.length ? seniorLive : live).sort(byEditorialPriority)[0];
+  if (liveOnly) return undefined;
   const preview = matches.filter(m => isContinentalFinalFocus(m, now));
   if (preview.length) return preview.sort(byEditorialPriority)[0];
   const isUpcoming = (m: Match) => !m.resolution?.completed &&
@@ -855,7 +859,7 @@ function selectSpotlight(matches: Match[], _prioritizeArgentina = false): Match 
     (focusLeagueRank(m) < FOCUS_LEAGUE_RANK.size || focusPriority(m) >= 900)
   );
   if (selection.length) return selection.sort(byEditorialPriority)[0];
-  // En foco nunca queda vacío: sin partidos destacados, el próximo partido de
+  // Para otras consultas que sí admiten previas, el próximo partido de
   // cualquier competición mayor con el mismo orden por región; y si solo hay
   // juveniles o reservas, el próximo de esos.
   const anySenior = matches.filter(m => !isDevelopmentLeague(m.league.name) && isUpcoming(m));
@@ -1007,6 +1011,38 @@ function MiniTable({ league }: { league: League | undefined }) {
   );
 }
 
+function MultiSportFocus({pick}:{pick:LiveSportPick}) {
+  const {league,game}=pick;
+  const nba = league.slug === "nba";
+  const stamp = game.observed_at || game.updated_at;
+  return <article class="focus-card" data-sport={league.slug} data-live="true" aria-label={`En foco: ${game.home} contra ${game.away}`}>
+    <div class="focus-label"><span>EN FOCO</span><span class="live-pill">En juego</span></div>
+    <a class="focus-competition" href={"#/sport/"+league.slug}>
+      <span class="league-flag"><SportNavLogo slug={league.slug} fallback={league.symbol}/></span>
+      <span class="focus-competition-copy">
+        <strong data-no-translate>{nba ? league.name : game.league || league.name}</strong>
+        {nba ? <span>{statusText(league.slug,game)}</span> : <span>{league.name}</span>}
+      </span>
+    </a>
+    <div class="focus-score">
+      <div><span class="team-badge"><TeamMark key={game.home+":"+(game.home_logo||"")} name={game.home} logo={game.home_logo} sport={league.slug} fallback={league.symbol}/></span><strong data-no-translate>{game.home}</strong></div>
+      <div class="focus-score-display">{game.home_score??"—"}<span>:</span>{game.away_score??"—"}</div>
+      <div><span class="team-badge"><TeamMark key={game.away+":"+(game.away_logo||"")} name={game.away} logo={game.away_logo} sport={league.slug} fallback={league.symbol}/></span><strong data-no-translate>{game.away}</strong></div>
+    </div>
+    {nba && game.nba && <div class="focus-nba-stats">
+      <NBAPeriodScores game={game}/>
+      <NBAScoringLeaders game={game}/>
+    </div>}
+    <div class="focus-footer">
+      {nba && stamp && Number.isFinite(Date.parse(stamp))
+        ? <span>Actualizado <time dateTime={stamp}>{hour(stamp,argentina)} (ARG)</time></span>
+        : !nba && <span>{statusText(league.slug,game)}</span>}
+      {nba && NBA_EVENT_ID.test(game.id) && <a href={`#/sport/nba/game-${game.id}`}>Estadísticas</a>}
+      <a href={"#/tv/"+league.slug+"/"+encodeURIComponent(game.home)+"/"+encodeURIComponent(game.away)}>Dónde ver ↗</a>
+    </div>
+  </article>;
+}
+
 function FixturesView({
   league,
   leagues,
@@ -1076,7 +1112,14 @@ function FixturesView({
   const focusFixtures = backedUpFriendly
     ? storedFocusFixtures.map(m => m.id === backedUpFriendly.id ? backedUpFriendly : m)
     : storedFocusFixtures;
-  const focusIncidentMatch = selectSpotlight(focusFixtures, !league);
+  // Reserve the focus game once. Only the remaining games rotate in the widget.
+  const liveSportGames = useLivePriorityGames(!league).slice();
+  const focusIncidentMatch = selectSpotlight(focusFixtures, !league, true);
+  // Senior football follows the permanent editorial order. If none is live,
+  // use a confirmed game from another sport before considering youth football.
+  const multiSportFocus = !league && (!focusIncidentMatch ||
+    isDevelopmentLeague(focusIncidentMatch.league.name)) ? liveSportGames.shift() : undefined;
+  const focusedNBA = multiSportFocus?.league.slug === "nba" ? multiSportFocus.game : undefined;
   const [, refreshSpotlight] = useState(0);
   const expiresAt = focusIncidentMatch && LIVE.has(focusIncidentMatch.status)
     ? liveSnapshotExpiresAt(focusIncidentMatch) : null;
@@ -1098,7 +1141,7 @@ function FixturesView({
   const incidentsByFixture = new Map((matchdayIncidents?.data || []).map(row=>[row.fixture_id,row]));
   const penaltiesByFixture = new Map((livePenalties?.data || []).map(row=>[row.fixture_id,row]));
   const formByFixture = new Map((liveForms?.data || []).map(row => [row.fixture_id, row]));
-  const spotlight = focusIncidentMatch,
+  const spotlight = multiSportFocus ? undefined : focusIncidentMatch,
     interMiamiFocus = spotlight && isInterMiamiMatch(spotlight) ? spotlight : undefined,
     // Este orden es editorial (torneos y popularidad aproximada), no
     // una estimación de ventas ni una medición de audiencia.
@@ -1136,7 +1179,7 @@ function FixturesView({
         <section class="main-column">
           {/* F1 encabeza la portada durante cada sesión; En foco conserva su lugar al finalizar. */}
           {!league && <div class="mobile-home-focus">
-            {spotlight ? <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} /> : <div class="focus-placeholder panel" role="status"><strong>En foco</strong><p>{loading ? "Buscando los partidos destacados…" : "No hay partidos en vivo ni próximos cargados en este momento."}</p>{!loading && <a class="panel-link" href="/partidos-hoy/">Ver los partidos de hoy ↗</a>}</div>}
+            {spotlight ? <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} /> : multiSportFocus ? <MultiSportFocus pick={multiSportFocus}/> : <div class="focus-placeholder panel" role="status"><strong>En foco</strong><p>{loading ? "Buscando partidos en vivo…" : "No hay partidos en vivo confirmados en este momento."}</p>{!loading && <a class="panel-link" href="/partidos-hoy/">Ver los partidos de hoy ↗</a>}</div>}
           </div>}
           {league ? (
             <LeagueHeader league={league} view="league" />
@@ -1151,7 +1194,7 @@ function FixturesView({
                   {shortDate(day + "T12:00:00Z", tz)}
                 </span>
               </div>
-              <LivePriorityWidget />
+              <LivePriorityWidget games={liveSportGames} />
             </div>
           )}
           {league?.id === 128 && league.season === 2026 && <a class="panel clausura-league-link" href={CLAUSURA_PLAYOFFS}>
@@ -1167,7 +1210,7 @@ function FixturesView({
                 </a>)}
             </div>
           </nav>}
-          {!league && !loading && matches.length === 0 && <DeferredSection minHeight={420} label="Resultados multideporte"><MultisportHome /></DeferredSection>}
+          {!league && !loading && matches.length === 0 && <DeferredSection minHeight={420} label="Resultados multideporte"><MultisportHome focusedNBA={focusedNBA} /></DeferredSection>}
           <div class="match-controls" aria-label="Filtrar partidos">
             <div class="segmented">
               <button aria-pressed={live} class={live ? "active" : ""}
@@ -1265,14 +1308,15 @@ function FixturesView({
               </button>
             </div>
           )}
-          {!league && matches.length > 0 && <DeferredSection minHeight={420} label="Resultados multideporte"><MultisportHome /></DeferredSection>}
+          {!league && matches.length > 0 && <DeferredSection minHeight={420} label="Resultados multideporte"><MultisportHome focusedNBA={focusedNBA} /></DeferredSection>}
           <Updated meta={result?.meta} />
           {!league && <small class="home-score-attribution">Fuentes complementarias: <a href="https://sportscore.com/" target="_blank" rel="noopener noreferrer">Powered by SportScore</a> · <a href="https://www.thesportsdb.com/" target="_blank" rel="noopener noreferrer">TheSportsDB</a></small>}
         </section>
         <aside class={"right-column" + (!league ? " home-right-column" : "")} aria-label="Resumen de la jornada e históricos">
           {!league && <F1LiveTiming compact homePlacement="desktop"/>}
           {league?.id !== 253 && spotlight && <Focus match={spotlight} tz={tz} incidents={incidentsByFixture.get(spotlight.id)} />}
-          {!league && !spotlight && !loading && <div class="focus-placeholder panel" role="status"><strong>En foco</strong><p>No hay partidos en vivo ni próximos cargados en este momento.</p><a class="panel-link" href="/partidos-hoy/">Ver los partidos de hoy ↗</a></div>}
+          {!league && multiSportFocus && <MultiSportFocus pick={multiSportFocus}/>}
+          {!league && !spotlight && !multiSportFocus && !loading && <div class="focus-placeholder panel" role="status"><strong>En foco</strong><p>No hay partidos en vivo confirmados en este momento.</p><a class="panel-link" href="/partidos-hoy/">Ver los partidos de hoy ↗</a></div>}
           {!league && <Suspense fallback={null}><LatenteNotas /></Suspense>}
           {!league && <Suspense fallback={null}><SeatflipPromo /></Suspense>}
           {!league && <HeardNotHurtPromo />}

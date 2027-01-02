@@ -1,0 +1,100 @@
+{
+  "idioma": "es",
+  "slug": "australian-open-1-point-slam-alcaraz-gauff-millon",
+  "deporte": "tenis",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Australian Open",
+  "autor": "latente. news",
+  "titulo": "Un punto por un millón de dólares australianos con Alcaraz, Gauff y los amateurs",
+  "bajada": "El 13 de enero, la cancha central de Melbourne volverá a mezclar a figuras del tenis con jugadores de club. El antecedente que les da esperanza a los aficionados es bien concreto.",
+  "publicado": "2027-01-02T01:05:53-03:00",
+  "portada": {
+    "escena": "tenis",
+    "kicker": "MELBOURNE  /  13 DE ENERO",
+    "titular": [
+      "Un punto,",
+      "un millón"
+    ],
+    "color": "#ff9979",
+    "icono": "tenis",
+    "alt": "Una tenista saca bajo las luces de una cancha dura. Ilustración con IA de Latente News.",
+    "epigrafe": "Una tenista saca bajo las luces de una cancha dura. Ilustración con IA de Latente News.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "escudos": [
+        "https://ausopen.com/"
+      ],
+      "origen": "Una tenista saca bajo las luces de una cancha dura.",
+      "permiso": "Ilustración original generada con IA para la edición web de Latente. Marcas e insignias originales para identificación editorial. Sin fotografías de terceros."
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "A Jordan Smith le alcanzó un solo punto para eliminar a Jannik Sinner. Después ganó la final contra Joanna Garland y se llevó el millón. El australiano era uno de los aficionados invitados a jugar en Melbourne en 2026 y ahora su historia es la mejor carta de presentación del **1 Point Slam**."
+    },
+    {
+      "tipo": "p",
+      "texto": "El miércoles 13 de enero, el Rod Laver Arena volverá a recibir el torneo en la semana previa al Abierto de Australia. Carlos Alcaraz, Coco Gauff, Naomi Osaka y el propio Sinner figuran entre las estrellas anunciadas para la edición de 2027."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué pasa si la primera devolución se va larga"
+    },
+    {
+      "tipo": "p",
+      "texto": "Ahí se termina el partido. Cada cruce dura exactamente un punto y el ganador avanza a la ronda siguiente. Una pelota que en un encuentro convencional dejaría el marcador 15 a 0 acá puede mandar a casa al favorito."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los clasificados de los clubes australianos compartirán cuadro con los profesionales y los invitados. El último que quede en pie se llevará **un millón de dólares australianos**."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Dos ediciones en Melbourne",
+      "columnas": [
+        "Edición",
+        "El dato"
+      ],
+      "filas": [
+        [
+          "2026",
+          "El amateur Jordan Smith fue campeón"
+        ],
+        [
+          "2027",
+          "La final se juega el 13 de enero"
+        ]
+      ],
+      "datos": "Australian Open y ABC Australia, al 2 de enero de 2027"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Australian Open",
+      "titulo": "Sede y premio del torneo",
+      "url": "https://ausopen.com/articles/news/alcaraz-gauff-and-osaka-headline-biggest-ever-1-point-slam-ao-2027"
+    },
+    {
+      "medio": "ABC Australia",
+      "titulo": "El título de Jordan Smith y las figuras de 2027",
+      "url": "https://www.abc.net.au/news/2026-10-08/australian-open-1-point-slam-alcaraz-sinner-osaka-gauff/107243436"
+    },
+    {
+      "medio": "Reuters",
+      "titulo": "Participantes y formato de eliminación",
+      "url": "https://www.reuters.com/sports/tennis/alcaraz-sinner-among-stars-locked-australian-open-1-point-slam-2026-10-08/"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Tirante abre contra De Miñaur en Brisbane y podría cruzarse con Díaz Acosta",
+      "url": "/noticias/brisbane-tirante-de-minaur-baez-diaz-acosta-debut/"
+    }
+  ]
+}

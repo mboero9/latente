@@ -1,0 +1,146 @@
+{
+  "idioma": "es",
+  "slug": "anthony-davis-warriors-curry-draymond-green",
+  "deporte": "nba",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "NBA",
+  "titulo": "Anthony Davis rumbo a Golden State: una nueva dupla con Curry y el final de la era Green",
+  "bajada": "Los Warriors buscan dar otro salto hacia el título con el pivote de Washington. El traspaso reportado incluye a Draymond Green, dos jugadores más y una primera ronda del Draft.",
+  "autor": "latente. news",
+  "publicado": "2026-12-29T18:40:00-03:00",
+  "principal": true,
+  "portada": {
+    "escena": "nba",
+    "kicker": "Mercado NBA",
+    "color": "#153d72",
+    "icono": "basquet",
+    "titular": [
+      "Davis rumbo a",
+      "Golden State"
+    ],
+    "dato": "NBA • Traspaso reportado",
+    "alt": "Composición editorial de Latente con Stephen Curry y Anthony Davis durante un partido de la selección de Estados Unidos.",
+    "archivoEditorial": {
+      "origen": "Composición editada con IA a partir de la captura aportada; fotografía de archivo atribuida a Reuters / Brian Snyder. La imagen no corresponde a una presentación en Golden State.",
+      "marca": "Latente News"
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El mercado de la NBA tiene un nuevo protagonista. **Anthony Davis** está encaminado a llegar a Golden State, donde se proyecta una dupla con **Stephen Curry** que combina amenaza desde el perímetro, protección del aro y juego interior. El acuerdo reportado por NBA.com y varios medios todavía espera la formalización de las franquicias y la liga."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un cambio que mueve los cimientos de Golden State"
+    },
+    {
+      "tipo": "p",
+      "texto": "La operación no consiste simplemente en sumar una figura. Washington recibiría a **Draymond Green, Kristaps Porziņģis y Moses Moody**, además de una selección de primera ronda de 2032 sin protección. La salida de Green supone despedir a uno de los pilares de los cuatro campeonatos de la franquicia durante su era moderna."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Así quedaría el intercambio",
+      "columnas": [
+        "Golden State recibe",
+        "Washington recibe"
+      ],
+      "filas": [
+        [
+          "Anthony Davis",
+          "Draymond Green"
+        ],
+        [
+          "—",
+          "Kristaps Porziņģis"
+        ],
+        [
+          "—",
+          "Moses Moody"
+        ],
+        [
+          "—",
+          "Primera ronda 2032 (sin protección)"
+        ]
+      ],
+      "datos": "Acuerdo reportado por Reuters y NBC Sports el 29 de diciembre; pendiente de oficialización."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué le aporta Davis a Curry"
+    },
+    {
+      "tipo": "p",
+      "texto": "El campeón de 2020 con los Lakers llega a esta etapa con 33 años y diez participaciones en el All-Star. Su presencia ampliaría los recursos ofensivos cerca del aro y, en defensa, daría a Golden State un jugador capaz de condicionar las penetraciones rivales. El potencial de Curry y Davis en el bloqueo directo será uno de los puntos a seguir."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "Anthony Davis en la temporada 2026/27",
+      "items": [
+        {
+          "valor": "24,2",
+          "texto": "Puntos por partido"
+        },
+        {
+          "valor": "11,3",
+          "texto": "Rebotes por partido"
+        },
+        {
+          "valor": "1,6",
+          "texto": "Tapones por partido"
+        },
+        {
+          "valor": "27",
+          "texto": "Partidos disputados"
+        }
+      ],
+      "datos": "NBA.com, al 29/12/2026."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El desafío de reemplazar a Green"
+    },
+    {
+      "tipo": "p",
+      "texto": "El liderazgo defensivo y la lectura del juego de Green fueron parte esencial de la identidad de los Warriors. La llegada de Davis cambiaría la distribución de responsabilidades y obligaría al equipo a reconstruir automatismos. El objetivo es competir por el campeonato, pero la salud, la adaptación y el funcionamiento colectivo serán tan importantes como el peso de los nombres."
+    },
+    {
+      "tipo": "p",
+      "texto": "Por ahora, el próximo paso es el anuncio formal. Hasta entonces, la operación debe considerarse reportada y no cerrada oficialmente."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de la NBA",
+      "url": "/noticias/nba/"
+    },
+    {
+      "texto": "Resultados y partidos en Latente",
+      "url": "/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NBA.com",
+      "titulo": "Informe del traspaso de Davis a Golden State",
+      "url": "https://www.nba.com/news/reports-wizards-trade-anthony-davis-to-warriors"
+    },
+    {
+      "medio": "Reuters",
+      "titulo": "Detalles del intercambio y estado de la operación",
+      "url": "https://www.reuters.com/sports/report-warriors-acquire-anthony-davis-send-draymond-green-wizards--flm-2026-12-29/"
+    },
+    {
+      "medio": "NBC Sports",
+      "titulo": "La salida de Draymond Green y el paquete del traspaso",
+      "url": "https://www.nbcsports.com/nba/news/blockbuster-washington-to-trade-anthony-davis-to-golden-state-for-draymond-green-first-round-pick"
+    }
+  ],
+  "preguntaInstagram": "¿Curry y Davis pueden llevar a los Warriors a otro campeonato?"
+}

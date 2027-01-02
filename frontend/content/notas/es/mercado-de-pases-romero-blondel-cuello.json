@@ -1,0 +1,161 @@
+{
+  "idioma": "es",
+  "slug": "mercado-de-pases-romero-blondel-cuello",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "PY"
+  ],
+  "competicion": "Mercado de pases",
+  "titulo": "Los Romero volvieron a Cerro Porteño, Argentinos ofertó por Blondel y Racing busca a Cuello",
+  "bajada": "Ángel dejó Boca y Óscar salió de Huracán. Los mellizos ya entrenan juntos en Paraguay. En Buenos Aires, el Bicho pidió un préstamo y San Lorenzo le puso precio a su delantero.",
+  "autor": "latente. news",
+  "publicado": "2026-12-28T10:38:00-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Fútbol argentino",
+    "color": "#0c8276",
+    "icono": "futbol",
+    "titular": [
+      "Mercado de pases",
+      "2027"
+    ],
+    "dato": "Los Romero, Blondel y Cuello",
+    "alt": "Mercado de pases 2027. Collage de Latente con los escudos recreados de Boca, Huracán, Cerro Porteño, Argentinos Juniors, San Lorenzo y Racing.",
+    "archivoEditorial": {
+      "origen": "Collage original de Latente generado con IA el 28 de diciembre de 2026. Los escudos son recreaciones gráficas.",
+      "marca": "Latente News"
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La última vez que **Ángel y Óscar Romero** compartieron plantel en un club fue en San Lorenzo, en 2021. Cinco años después, el reencuentro se dio en el club que los formó. El domingo, los mellizos se presentaron en la Nueva Olla para arrancar la pretemporada de **Cerro Porteño** con Gustavo Costas."
+    },
+    {
+      "tipo": "p",
+      "texto": "Llegaron por caminos distintos y en la misma condición. Ángel quedó libre de **Boca** y Óscar, de **Huracán**. En el video que difundió Cerro se ve al presidente Blas Reguera recibirlos en Barrio Obrero. Al inicio de los trabajos, el club todavía debía levantar una inhibición de la FIFA para inscribir a sus refuerzos."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los cuatro nombres del mercado",
+      "datos": "28 de diciembre de 2026",
+      "columnas": [
+        "Jugador",
+        "Club",
+        "Estado"
+      ],
+      "filas": [
+        [
+          "Ángel Romero",
+          "Cerro Porteño",
+          "Ya entrena"
+        ],
+        [
+          "Óscar Romero",
+          "Cerro Porteño",
+          "Ya entrena"
+        ],
+        [
+          "Lucas Blondel",
+          "Argentinos Juniors",
+          "Oferta de préstamo"
+        ],
+        [
+          "Alexis Cuello",
+          "Racing",
+          "En negociación"
+        ]
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "Argentinos quiere a Blondel por un año"
+    },
+    {
+      "tipo": "p",
+      "texto": "Huracán y Boca también están conectados por otro nombre. A **Lucas Blondel** se le termina el préstamo en Huracán y le toca volver a Boca, dueño de su pase. Pero el lateral derecho ya tiene una propuesta para seguir su carrera en La Paternal."
+    },
+    {
+      "tipo": "p",
+      "texto": "**Argentinos Juniors** le pidió a Boca una cesión hasta diciembre de 2027 con opción de compra. Si el Xeneize acepta, el Bicho podrá evaluar al lateral durante una temporada antes de decidir si compra su pase. Independiente y Estudiantes también lo siguen."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cuello puede volver al club donde se formó"
+    },
+    {
+      "tipo": "p",
+      "texto": "**Alexis Cuello** hizo las inferiores en Racing, pero se fue sin debutar en la Primera de la Academia. Ahora podría volver para jugar en el Cilindro. Marcelo Culotta, presidente de San Lorenzo, confirmó que ya hubo reuniones entre los clubes."
+    },
+    {
+      "tipo": "p",
+      "texto": "El punto clave de la negociación es el precio. San Lorenzo pretende alrededor de **tres millones de dólares por el 60%** de los derechos económicos del delantero. Esa es la cifra que pide el Ciclón. Hasta ahora, los clubes no anunciaron un acuerdo."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de fútbol",
+      "url": "/noticias/futbol/"
+    },
+    {
+      "texto": "Los otros nombres que negocia Boca",
+      "url": "/noticias/boca-tiago-palacios-francisco-alvarez-refuerzos-antes-2-enero/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Mercado de Pases",
+      "titulo": "Transferencias de Primera División del 28 de diciembre",
+      "url": "https://mercadodepases.ar/primera-division/"
+    },
+    {
+      "medio": "TyC Sports",
+      "titulo": "Altas y bajas de la Liga Profesional para 2027",
+      "url": "https://www.tycsports.com/liga-profesional-de-futbol/mercado-de-pases-argentina-diciembre-enero-febrero-2027-id775433.html"
+    },
+    {
+      "medio": "ABC Color",
+      "titulo": "La primera práctica de los Romero con Cerro Porteño",
+      "url": "https://www.abc.com.py/deportes/futbol/cerro-porteno/2026/12/27/cerro-porteno-arranca-la-temporada-2027-con-caras-nuevas-y-el-regreso-de-los-romero/"
+    },
+    {
+      "medio": "D10",
+      "titulo": "El video de Cerro y el trámite pendiente ante la FIFA",
+      "url": "https://d10.ultimahora.com/video-con-los-romero-a-la-cabeza-cerro-inicia-los-trabajos"
+    },
+    {
+      "medio": "UOL",
+      "titulo": "El reencuentro de los hermanos tras su etapa en San Lorenzo",
+      "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/28/romero-ex-corinthians-cerro-porteno.ghtm"
+    },
+    {
+      "medio": "TyC Sports",
+      "titulo": "La propuesta de Argentinos por Lucas Blondel",
+      "url": "https://www.tycsports.com/boca-juniors/argentinos-le-hizo-una-oferta-a-boca-por-blondel-con-que-otros-equipos-compite-id776486.html"
+    },
+    {
+      "medio": "MDZ",
+      "titulo": "El préstamo que busca Argentinos y los otros interesados",
+      "url": "https://www.mdzol.com/deportes/2026/12/27/atento-boca-tres-clubes-argentinos-estan-interesados-en-blondel-y-uno-ya-hizo-su-primera-oferta-2004905.html"
+    },
+    {
+      "medio": "TyC Sports",
+      "titulo": "Marcelo Culotta confirmó reuniones por Alexis Cuello",
+      "url": "https://www.tycsports.com/san-lorenzo/culotta-san-lorenzo-cuello-tripichio-mercado-de-pases-racing-independiente-id776485.html"
+    },
+    {
+      "medio": "Superdepor",
+      "titulo": "La negociación entre Racing y San Lorenzo por Cuello",
+      "url": "https://www.superdepor.com.ar/superdepor/nota/2026-12-27-19-57-0-racing-va-por-alexis-cuello"
+    },
+    {
+      "medio": "TN",
+      "titulo": "El interés de Estudiantes e Independiente por Blondel",
+      "url": "https://tn.com.ar/deportes/2026/12/28/boca-negocia-con-argentinos-juniors-por-un-defensor-el-club-de-la-paternal-quiere-llevarse-a-lucas-blondel/"
+    }
+  ],
+  "preguntaInstagram": "Si tuvieras que elegir un refuerzo para tu equipo, ¿a quién traerías?"
+}

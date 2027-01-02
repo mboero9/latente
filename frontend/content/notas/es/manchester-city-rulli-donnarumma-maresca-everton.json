@@ -1,0 +1,125 @@
+{
+  "idioma": "es",
+  "slug": "manchester-city-rulli-donnarumma-maresca-everton",
+  "deporte": "futbol",
+  "principal": false,
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Premier League",
+  "titulo": "¿Le toca a Rulli? Maresca evalúa darle descanso a Donnarumma en el Manchester City",
+  "bajada": "El italiano regaló el empate de Newcastle y después salvó el 2–1. El martes, ante Everton, el arquero de la Selección podría tener su oportunidad.",
+  "autor": "latente. news",
+  "publicado": "2026-12-27T12:25:00-03:00",
+  "temas": [
+    "Manchester City",
+    "Gerónimo Rulli",
+    "Gianluigi Donnarumma",
+    "Enzo Maresca",
+    "Premier League"
+  ],
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Premier League",
+    "icono": "futbol",
+    "color": "#0879b8",
+    "titular": [
+      "Manchester City",
+      "¿Le toca a Rulli?"
+    ],
+    "alt": "Fotomontaje de Latente creado con IA. Gianluigi Donnarumma, Enzo Maresca y Gerónimo Rulli con el escudo del Manchester City.",
+    "archivoEditorial": {
+      "medio": "Latente",
+      "fecha": "2026-12-27",
+      "origen": "Ilustración generada con IA para Latente a partir de la referencia editorial aportada por el usuario. Marca original de Latente."
+    }
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "A los 41 minutos del primer tiempo, Gianluigi Donnarumma tenía la pelota en las manos y el Manchester City ganaba 1–0 en Newcastle. Quiso salir rápido por la izquierda. El que leyó la jugada fue Jacob Murphy, que interceptó el saque, vio al italiano lejos del arco y se la picó."
+    },
+    {
+      "tipo": "p",
+      "texto": "A los 44, Jérémy Doku volvió a poner en ventaja al City con un derechazo con efecto desde el borde del área. En el segundo tiempo, el propio Donnarumma se estiró para desviar un remate de Amar Dedić que pudo haber sido el 2–2."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los tres goles en St. James’ Park",
+      "columnas": [
+        "Minuto",
+        "Goleador",
+        "Newcastle – City"
+      ],
+      "filas": [
+        [
+          "17′",
+          "Erling Haaland",
+          "0–1"
+        ],
+        [
+          "41′",
+          "Jacob Murphy",
+          "1–1"
+        ],
+        [
+          "44′",
+          "Jérémy Doku",
+          "1–2"
+        ]
+      ],
+      "datos": "Premier League · 26 de diciembre de 2026"
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué dijo Maresca y dónde aparece Rulli"
+    },
+    {
+      "tipo": "p",
+      "texto": "Enzo Maresca rescató esa atajada cuando le preguntaron por el error. También admitió que piensa en darle un descanso al italiano. Al técnico le preocupa que el equipo regale con una sola jugada lo que tanto le cuesta conseguir en el otro arco."
+    },
+    {
+      "tipo": "p",
+      "texto": "Ahí se abre una puerta para **Gerónimo Rulli**. El argentino ya había respondido en octubre, cuando atajó dos penales en la definición ante Brighton por la Copa de la Liga. El martes 29 de diciembre el City visita a Everton por la Premier. Maresca todavía no confirmó quién va a atajar."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de fútbol",
+      "url": "/noticias/futbol/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Manchester City",
+      "titulo": "Haaland and Doku on target in Boxing Day victory at Newcastle",
+      "url": "https://www.mancity.com/news/mens/newcastle-v-city-boxing-day-2026-match-report-63933909"
+    },
+    {
+      "medio": "NBC Sports",
+      "titulo": "Enzo Maresca says Gianluigi Donnarumma may need rest",
+      "url": "https://www.nbcsports.com/soccer/news/we-cannot-continue-to-concede-silly-goals-maresca-says-donnarumma-may-need-rest-after-latest-howler"
+    },
+    {
+      "medio": "TN",
+      "titulo": "Otro blooper de Donnarumma en Manchester City",
+      "url": "https://tn.com.ar/deportes/2026/12/27/otro-blooper-de-donnarumma-en-manchester-city-el-tecnico-advirtio-sobre-su-titularidad-y-rulli-suena-como-posible-reemplazo/"
+    },
+    {
+      "medio": "Premier League",
+      "url": "https://www.premierleague.com/en/match/2645363/newcastle-united-manchester-city",
+      "titulo": "Newcastle United vs Manchester City"
+    },
+    {
+      "medio": "TyC Sports",
+      "url": "https://www.tycsports.com/futbol-internacional/rullio-heroe-clasificacion-manchester-city-penales-id769102.html",
+      "titulo": "Rulli, el héroe de la clasificación en la Copa de la Liga"
+    },
+    {
+      "medio": "Manchester City",
+      "url": "https://es.mancity.com/news/mens/city-2-2-brighton-carabao-cup-cronica-63928820",
+      "titulo": "Rulli se erige como héroe ante un durísimo Brighton"
+    }
+  ]
+}

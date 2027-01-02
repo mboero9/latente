@@ -112,6 +112,17 @@ http {
       default_type application/xml;
       try_files $uri =404;
     }
+    location = /news-sitemap.xml {
+      default_type application/xml;
+      root /var/cache/nginx;
+      expires -1;
+      try_files $uri @news_static;
+    }
+    location @news_static {
+      default_type application/xml;
+      expires -1;
+      try_files /news-sitemap.xml =404;
+    }
     location = /llms.txt {
       default_type text/plain;
       try_files $uri =404;
@@ -130,6 +141,16 @@ http {
       add_header X-Robots-Tag "noindex, nofollow" always;
       add_header Content-Security-Policy "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https:; style-src 'unsafe-inline'; img-src https: data: blob:; connect-src https:; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors https://latente.ar https://nginx-production-c1c2.up.railway.app" always;
       try_files /ads/adsterra-300x250.html =404;
+    }
+    location ~ ^/ads/adsterra-(?:728x90|320x50)\.html$ {
+      # Third-party scripts must never execute on the first-party origin.
+      if ($host != nginx-production-c1c2.up.railway.app) { return 404; }
+      add_header X-Content-Type-Options nosniff always;
+      add_header Referrer-Policy strict-origin-when-cross-origin always;
+      add_header Strict-Transport-Security "max-age=15552000" always;
+      add_header X-Robots-Tag "noindex, nofollow" always;
+      add_header Content-Security-Policy "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https:; style-src 'unsafe-inline'; img-src https: data: blob:; connect-src https:; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors https://latente.ar https://nginx-production-c1c2.up.railway.app" always;
+      try_files $uri =404;
     }
     location = /api/docs { return 404; }
     location = /api/openapi.json { return 404; }

@@ -1,0 +1,115 @@
+{
+  "idioma": "es",
+  "slug": "geronimo-rulli-tres-atajadas-manchester-city-everton",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "Premier League",
+  "titulo": "Rulli salvó al Manchester City: tres atajadas y un debut inolvidable en la Premier",
+  "bajada": "El argentino aprovechó su oportunidad en lugar de Donnarumma y sostuvo el empate 0-0 ante Everton. Una doble intervención ante George y Alcaraz fue la jugada de la noche.",
+  "autor": "latente. news",
+  "publicado": "2026-12-30T00:59:52-03:00",
+  "principal": true,
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Premier League",
+    "color": "#6cabdd",
+    "icono": "futbol",
+    "titular": [
+      "Rulli salvó al City",
+      "Tres atajadas"
+    ],
+    "dato": "Everton 0–0 Manchester City",
+    "alt": "Gerónimo Rulli se estira sobre el césped para tapar el remate de Carlos Alcaraz ante Everton.",
+    "epigrafe": "La doble atajada de Gerónimo Rulli ante Everton, vista desde atrás del arco. Fotograma del video aportado por el lector.",
+    "archivoEditorial": {
+      "origen": "Fotograma del clip aportado por el usuario, segundo 24,9."
+    },
+    "version": 2
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Gerónimo Rulli dio un paso al frente en una noche en la que el Manchester City no encontró soluciones en ataque. Enzo Maresca eligió al argentino como titular en lugar de Gianluigi Donnarumma y el arquero respondió con tres intervenciones decisivas para rescatar un punto en la visita al Everton, por la fecha 18 de la Premier League. El encuentro, disputado el martes 29 de diciembre en el Hill Dickinson Stadium, terminó 0-0."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Dos atajadas en una misma jugada"
+    },
+    {
+      "tipo": "p",
+      "texto": "Cuando el partido se acercaba a la media hora, Tyrique George probó desde una posición incómoda y obligó a Rulli a despejar. La pelota quedó a disposición de Carlos Alcaraz, quien remató a corta distancia. El arquero reaccionó desde el suelo y consiguió evitar lo que parecía el primer gol del Everton. Su intervención tuvo un valor especial: sostuvo al City en el tramo de mayor presión de los locales."
+    },
+    {
+      "tipo": "video",
+      "youtube": "XwLpmMKF5Xo",
+      "titulo": "Video: las atajadas de Rulli y el resumen oficial de Everton 0-0 Manchester City (ESPN Fans)",
+      "canal": "ESPN Fans"
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "La noche de Gerónimo Rulli",
+      "items": [
+        {
+          "valor": "0–0",
+          "texto": "Resultado final"
+        },
+        {
+          "valor": "3",
+          "texto": "Atajadas del argentino"
+        },
+        {
+          "valor": "1ª",
+          "texto": "Titularidad en Premier League"
+        },
+        {
+          "valor": "0",
+          "texto": "Goles recibidos"
+        }
+      ],
+      "datos": "Premier League y Manchester City, jornada 18 (29/12/2026)."
+    },
+    {
+      "tipo": "h2",
+      "texto": "También respondió sobre el cierre"
+    },
+    {
+      "tipo": "p",
+      "texto": "En los últimos minutos, Kiernan Dewsbury-Hall volvió a exigirlo y Rulli resolvió el disparo para conservar el arco en cero. Del otro lado, el City también tuvo posibilidades: una volea de Erling Haaland fue despejada sobre la línea y Antoine Semenyo estuvo cerca de romper la igualdad en el cierre. Ningún equipo logró convertir."
+    },
+    {
+      "tipo": "h2",
+      "texto": "¿Se abre una puerta para la titularidad?"
+    },
+    {
+      "tipo": "p",
+      "texto": "El campeón del mundo con Argentina completó su estreno en la Premier con una actuación que fortalece su candidatura para seguir en el equipo. Donnarumma observó el encuentro desde el banco y aplaudió la salvada del primer tiempo. Maresca valoró el rendimiento de Rulli, aunque no confirmó quién ocupará el arco ante Tottenham en el próximo compromiso. El argentino ya dejó una respuesta futbolística: cuando llegó su oportunidad, estuvo a la altura."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de fútbol",
+      "url": "/noticias/futbol/"
+    },
+    {
+      "texto": "Seguí los resultados y próximos partidos en Latente",
+      "url": "/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Premier League",
+      "titulo": "Conclusiones de la jornada 18 y actuación de Rulli",
+      "url": "https://www.premierleague.com/en/news/4805129/key-talking-points-from-tuesdays-matches"
+    },
+    {
+      "medio": "Manchester City",
+      "titulo": "Crónica oficial: empate ante Everton",
+      "url": "https://live.mancity.com/news/mens/everton-v-city-29-december-2026-63934169"
+    }
+  ],
+  "preguntaInstagram": "¿Le darías la titularidad a Rulli en el próximo partido del Manchester City?"
+}

@@ -1,0 +1,94 @@
+{
+  "idioma": "es",
+  "slug": "river-alvaro-montoro-botafogo",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Fútbol argentino",
+  "titulo": "River busca a Montoro y en Brasil también lo sigue Palmeiras",
+  "bajada": "Ponzio confirmó el interés por el tucumano. A los 19 años, el ex Vélez viene de ser titular en 39 de sus 47 partidos con Botafogo en 2026.",
+  "autor": "latente. news",
+  "publicado": "2026-12-29T00:03:02-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Mercado de pases",
+    "color": "#ba1533",
+    "icono": "futbol",
+    "titular": [
+      "River va por Montoro"
+    ],
+    "dato": "Diciembre de 2026",
+    "alt": "Collage ilustrativo con IA de Latente. Álvaro Montoro conduce la pelota entre los escudos de River y Botafogo.",
+    "archivoEditorial": {
+      "origen": "Collage recreado con IA a partir de referencias fotográficas el 29 de diciembre de 2026, con logo oficial de Latente.",
+      "marca": "Latente News"
+    },
+    "version": 2
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Cuando **Leonardo Ponzio** repasó los nombres que sigue River para 2027, mencionó a Álvaro Montoro junto con Nicolás Tagliafico y Cristian Medina. En el caso del tucumano, el interés ya dio paso a conversaciones. El volante ofensivo de 19 años está en Brasil desde mediados de 2025."
+    },
+    {
+      "tipo": "p",
+      "texto": "Según TyC Sports, River mantiene contacto con Botafogo desde mediados de diciembre y Palmeiras también sigue al argentino. El Gráfico informó, además, que hubo conversaciones con el entorno del jugador. Hasta ahora River no anunció un acuerdo para incorporarlo."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "La temporada de Montoro",
+      "datos": "Diciembre de 2026",
+      "columnas": [
+        "Rubro",
+        "Total"
+      ],
+      "filas": [
+        [
+          "Partidos como titular",
+          "39 de 47"
+        ],
+        [
+          "Minutos",
+          "3.154"
+        ],
+        [
+          "Goles y asistencias",
+          "3 y 6"
+        ]
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué vio River en el ex Vélez"
+    },
+    {
+      "tipo": "p",
+      "texto": "El dato que mejor describe el año de Montoro es la frecuencia con la que arrancó en cancha. Fue titular en más de ocho de cada diez apariciones, en una temporada en la que jugó cinco competencias y participó directamente en nueve goles."
+    },
+    {
+      "tipo": "p",
+      "texto": "River ya lo había seguido en el mercado anterior. Lo que cambió desde entonces es el escenario en Río de Janeiro. El descenso de Botafogo a la Serie B abrió la discusión sobre la continuidad de varios jugadores que tenían un lugar fijo en el equipo."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más de Latente News",
+      "url": "/noticias/futbol/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "TyC Sports",
+      "titulo": "El interés de River y los números de Montoro",
+      "url": "https://www.tycsports.com/river-plate/river-trabaja-en-la-contratacion-de-alvaro-montoro-id776538.html"
+    },
+    {
+      "medio": "El Gráfico",
+      "titulo": "Charlas con el entorno del jugador",
+      "url": "https://www.elgrafico.com.ar/articulo/mercado-de-pases/104690/river-inicio-charlas-por-alvaro-montoro"
+    }
+  ],
+  "preguntaInstagram": "¿Dónde lo harías jugar a Montoro en River?"
+}

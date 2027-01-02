@@ -65,7 +65,7 @@ function FightCard({fallback}:{fallback:ComponentChildren}) {
   </section>;
 }
 
-/** Replaces the mobile NBA slot for this fight only; restores it on completion. */
+/** Replaces the mobile agenda for this fight only. */
 export function MobileUFCDaily({fallback}:{fallback:ComponentChildren}) {
   const [mobile,setMobile]=useState(()=>window.matchMedia("(max-width: 700px)").matches);
   useEffect(()=>{

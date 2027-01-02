@@ -1,0 +1,130 @@
+{
+  "idioma": "es",
+  "slug": "noche-nba-pistons-spurs-lakers-27-diciembre-2026",
+  "deporte": "nba",
+  "paises": [
+    "AR",
+    "ES",
+    "UY",
+    "CL",
+    "PY",
+    "BO",
+    "PE",
+    "CO",
+    "EC",
+    "VE"
+  ],
+  "competicion": "NBA",
+  "titulo": "Noche NBA: Detroit, Spurs y Denver en acción; Warriors y Lakers completan una jornada de 12 partidos",
+  "bajada": "La cartelera del domingo 27 de diciembre tiene seis cruces destacados en el tramo nocturno. Horarios argentinos y resultados confirmados al cierre de esta edición.",
+  "autor": "latente. news",
+  "publicado": "2026-12-27T22:40:00-03:00",
+  "portada": {
+    "escena": "basquet",
+    "kicker": "NBA · 27 de diciembre",
+    "color": "#e47c23",
+    "icono": "nba",
+    "titular": [
+      "Noche NBA",
+      "Seis duelos destacados"
+    ],
+    "dato": "12 partidos en la jornada",
+    "alt": "Collage editorial minimalista con los emblemas recreados de Detroit, Portland, San Antonio, Atlanta, Denver, Indiana, Golden State, Minnesota, Lakers, Memphis, Clippers y Philadelphia.",
+    "archivoEditorial": {
+      "origen": "Gráfica editorial original de Latente generada con IA el 27 de diciembre de 2026. Los escudos son recreaciones gráficas.",
+      "marca": "Latente News"
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El cierre del fin de semana vuelve a poner la atención en la **NBA**. El calendario del domingo 27 ofrece 12 partidos, seis de ellos en el tramo que comenzó a las 21 de Argentina. Entre los cruces destacados están Detroit Pistons–Portland Trail Blazers, San Antonio Spurs–Atlanta Hawks y Denver Nuggets–Indiana Pacers. Golden State, Minnesota, los Lakers, Memphis, Philadelphia y los Clippers completan la función nocturna."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Detroit y San Antonio, protagonistas del primer turno nocturno"
+    },
+    {
+      "tipo": "p",
+      "texto": "Detroit recibió a Portland en el Little Caesars Arena. Al momento del relevamiento, durante el tercer cuarto, los Pistons ganaban 71-46. En Texas, San Antonio también había establecido una ventaja importante: 101-67 frente a Atlanta, a poco más de un minuto del final del tercer cuarto. Son marcadores parciales del corte informativo, no resultados definitivos."
+    },
+    {
+      "tipo": "p",
+      "texto": "Denver, por su parte, recibió a Indiana en el Ball Arena desde las 22. Los Nuggets estaban arriba 38-23 cuando restaba un segundo del primer cuarto. Los encuentros aún estaban en desarrollo."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "cifras",
+      "titulo": "Seis duelos destacados",
+      "datos": "Domingo 27/12 · horarios de Argentina",
+      "items": [
+        {
+          "valor": "21:00",
+          "texto": "Detroit – Portland / San Antonio – Atlanta"
+        },
+        {
+          "valor": "22:00",
+          "texto": "Denver – Indiana"
+        },
+        {
+          "valor": "22:30",
+          "texto": "Golden State – Minnesota"
+        },
+        {
+          "valor": "23:00",
+          "texto": "Lakers – Memphis / Clippers – Philadelphia"
+        }
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "El resto de la cartelera"
+    },
+    {
+      "tipo": "p",
+      "texto": "La actividad comenzó a las 17:30 con Houston–Oklahoma City. A las 20:00 se programaron Miami–Charlotte, New York–Brooklyn, Orlando–Milwaukee, Cleveland–Washington y Sacramento–Utah. Los 12 cruces pertenecen al calendario de la temporada regular 2026-27."
+    },
+    {
+      "tipo": "p",
+      "texto": "Entre los resultados confirmados en el relevamiento, Oklahoma City ganó 119-102 en Houston; Orlando superó 113-92 a Milwaukee; Cleveland venció 123-104 a Washington; New York derrotó 115-106 a Brooklyn y Charlotte se impuso 129-123 a Miami."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Los Ángeles y San Francisco, el cierre"
+    },
+    {
+      "tipo": "p",
+      "texto": "El último bloque incluyó a Golden State frente a Minnesota, con inicio previsto a las 22:30, y dos partidos a las 23:00: los Lakers frente a Memphis y los Clippers ante Philadelphia. Todos los horarios están expresados en hora argentina."
+    },
+    {
+      "tipo": "p",
+      "texto": "**Nota de actualización:** los marcadores parciales corresponden al relevamiento de esta edición a las 22:40 (Argentina). No se presentan como resultados finales. Consultá la programación oficial de la NBA para seguir los cambios de estado."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más noticias de NBA",
+      "url": "/noticias/nba/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NBA",
+      "titulo": "Calendario oficial de la temporada regular 2026-27",
+      "url": "https://cdn.nba.com/manage/2026/08/2026-27-NBA-Regular-Season-Schedule-By-Date-1.pdf#page=9"
+    },
+    {
+      "medio": "NBA",
+      "titulo": "Calendario y resultados",
+      "url": "https://www.nba.com/games"
+    },
+    {
+      "medio": "ProNBA",
+      "titulo": "Agenda del 27 de diciembre de 2026",
+      "url": "https://pronba.com/schedule/2026-12-27/"
+    }
+  ],
+  "preguntaInstagram": "¿Cuál de los seis duelos destacados estás mirando esta noche?",
+  "principal": true
+}

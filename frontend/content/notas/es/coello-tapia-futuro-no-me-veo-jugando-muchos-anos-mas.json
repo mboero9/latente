@@ -1,0 +1,168 @@
+{
+  "idioma": "es",
+  "slug": "coello-tapia-futuro-no-me-veo-jugando-muchos-anos-mas",
+  "deporte": "padel",
+  "paises": [
+    "AR",
+    "ES"
+  ],
+  "competicion": "Premier Padel",
+  "titulo": "Coello, el compañero de Tapia en la cima del pádel: “No me veo jugando muchos años más”",
+  "bajada": "A los 24 años, el número uno del mundo dice que va a competir mientras pueda pelear los títulos grandes. No puso fecha de retiro y en 2027 sigue con el catamarqueño.",
+  "autor": "latente. news",
+  "publicado": "2026-12-26T16:37:00-03:00",
+  "portada": {
+    "escena": "padel",
+    "kicker": "El compañero de Tapia",
+    "color": "#0a4a85",
+    "icono": "padel",
+    "titular": [
+      "Coello, número uno:",
+      "“No me veo jugando",
+      "muchos años más”"
+    ],
+    "dato": "Tiene 24 años y ganó 14 títulos en 2026",
+    "raqueta": "#d4152b",
+    "hinchada": [
+      "#74acdf",
+      "#f7c600"
+    ],
+    "alt": "Ilustración 3D: una pala de pádel roja con agujeros en una cancha azul de cristal, con tribunas celestes y amarillas"
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Arturo Coello tiene **24 años**, termina 2026 como número uno del mundo y no se imagina una carrera larga. “No me veo jugando muchos años más”, dijo el español en una entrevista de fin de año con un diario de su país."
+    },
+    {
+      "tipo": "p",
+      "texto": "No anunció el retiro ni dio una fecha. Sí contó cuál es su límite: quiere competir mientras esté entre los mejores y no piensa seguir en el circuito solo por la plata. Cree que después hay otras cosas en la vida que lo pueden hacer feliz."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Qué dijo de Tapia"
+    },
+    {
+      "tipo": "p",
+      "texto": "El tema toca de cerca al pádel argentino. Coello juega desde 2023 con **Agustín Tapia**, el catamarqueño con el que comparte el primer puesto hace cuatro temporadas seguidas. Aseguró que nunca tuvieron una pelea importante y que prefiere los proyectos largos antes que cambiar de pareja a cada rato. Su idea es terminar la carrera al lado de Tapia."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "proporcion",
+      "titulo": "Quién ganó los 24 torneos de 2026",
+      "bajada": "Títulos por pareja en el circuito masculino",
+      "datos": "Premier Padel, al 13 de diciembre",
+      "partes": [
+        {
+          "nombre": "Coello y Tapia",
+          "valor": 14,
+          "rotulo": "14",
+          "color": "#0a5fa8"
+        },
+        {
+          "nombre": "Galán y Chingotto",
+          "valor": 7,
+          "rotulo": "7",
+          "color": "#f0a500"
+        },
+        {
+          "nombre": "Lebrón y Augsburger",
+          "valor": 3,
+          "rotulo": "3",
+          "color": "#c8323c"
+        }
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un año de 14 títulos"
+    },
+    {
+      "tipo": "p",
+      "texto": "Juntos ganaron **14 de los 24 torneos** del año, incluidos los cuatro Majors: Roma, París, Kuwait y México. El cierre fue amargo. El 13 de diciembre perdieron la final de Barcelona con Juan Lebrón y el argentino Leandro Augsburger por 7-5, 6-7 y 7-6, y se les cortó una racha de 30 triunfos."
+    },
+    {
+      "tipo": "p",
+      "texto": "Coello también admitió que no mandaron todo el año. En la gira por Paraguay y Argentina, en mayo, Alejandro Galán y Federico Chingotto fueron mejores: les ganaron las finales de Asunción y de Buenos Aires. Le parece lógico que esa pareja siga junta en 2027."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "barras",
+      "titulo": "La ventaja con la que cierran el año",
+      "bajada": "Puntos de cada jugador en el ranking mundial",
+      "datos": "Federación Internacional de Pádel, al 21 de diciembre",
+      "filas": [
+        {
+          "nombre": "Coello y Tapia",
+          "valor": 19720,
+          "rotulo": "19.720",
+          "destacado": true
+        },
+        {
+          "nombre": "Galán y Chingotto",
+          "valor": 12580,
+          "rotulo": "12.580"
+        },
+        {
+          "nombre": "Lebrón y Augsburger",
+          "valor": 9430,
+          "rotulo": "9.430"
+        }
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "Lo que todavía quiere"
+    },
+    {
+      "tipo": "p",
+      "texto": "Antes de irse tiene una meta: ser el **mejor jugador español de la historia**. Con Fernando Belasteguín y Juan Martín Díaz, la dupla histórica del pádel argentino, prefiere no compararse: siente que él y Tapia todavía están lejos de ese legado."
+    },
+    {
+      "tipo": "p",
+      "texto": "La temporada 2027 empieza en Abu Dabi, del 15 al 21 de febrero. El circuito llega a Buenos Aires del 10 al 16 de mayo, en Parque Roca."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Pádel: torneos y ranking",
+      "url": "/#/sport/padel"
+    },
+    {
+      "texto": "Ranking mundial",
+      "url": "/#/sport/padel/ranking"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Padel Magazine",
+      "titulo": "Arturo Coello: \"No me veo jugando muchos años más.\"",
+      "url": "https://padel-magazine.es/Arturo-Coello--no-me-veo-jugando-muchos-a%C3%B1os-m%C3%A1s./"
+    },
+    {
+      "medio": "Analistas Padel",
+      "titulo": "Arturo Coello: «No me veo jugando muchos años más»",
+      "url": "https://www.analistaspadel.com/arturo-coello-no-me-veo-jugando-muchos-anos/"
+    },
+    {
+      "medio": "Tennis Tonic",
+      "titulo": "\"I do not see myself playing for many more years,\" Arturo Coello opens up",
+      "url": "https://tennistonic.com/tennis-news/1091425/padel-i-do-not-see-myself-playing-for-many-more-years-arturo-coello-opens-up/"
+    },
+    {
+      "medio": "Padel Addict",
+      "titulo": "Así se han repartido los títulos de Premier Padel en 2026",
+      "url": "https://www.padeladdict.com/reparto-titulos-premier-padel-2026/"
+    },
+    {
+      "medio": "Sitio Andino",
+      "titulo": "Pádel: Tapia y Coello perdieron las Finals de Barcelona y se cortó una racha de 30 victorias",
+      "url": "https://www.sitioandino.com.ar/andino-sports/padel-tapia-y-coello-perdieron-las-finals-barcelona-y-se-corto-una-racha-30-victorias-n5735531"
+    },
+    {
+      "medio": "Emesa M30",
+      "titulo": "Augsburger y Lebrón ganan las Premier Padel Finals ante Coello y Tapia",
+      "url": "https://www.emesa-m30.es/augsburger-lebron-premier-padel-finals-2026/"
+    }
+  ]
+}

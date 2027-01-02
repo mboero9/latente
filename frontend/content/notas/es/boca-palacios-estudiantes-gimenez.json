@@ -1,0 +1,90 @@
+{
+  "idioma": "es",
+  "slug": "boca-palacios-estudiantes-gimenez",
+  "deporte": "futbol",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Fútbol argentino",
+  "titulo": "Boca y Estudiantes se trabaron por Palacios. ¿Qué tiene que ver Giménez?",
+  "bajada": "Estudiantes espera una propuesta de Turquía por su zurdo. En Boca hay un límite para seguir negociando y tiene nombre de delantero.",
+  "autor": "latente. news",
+  "publicado": "2026-12-29T00:03:03-03:00",
+  "portada": {
+    "escena": "futbol",
+    "kicker": "Mercado de pases",
+    "color": "#12376a",
+    "icono": "futbol",
+    "titular": [
+      "Palacios en pausa"
+    ],
+    "dato": "Diciembre de 2026",
+    "alt": "Collage ilustrativo con IA de Latente. Tiago Palacios mira a cámara entre los escudos de Boca y Estudiantes.",
+    "archivoEditorial": {
+      "origen": "Collage recreado con IA a partir de referencias fotográficas el 29 de diciembre de 2026, con logo oficial de Latente.",
+      "marca": "Latente News"
+    },
+    "version": 2
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La diferencia entre Boca y Estudiantes por **Tiago Palacios** parece de un millón de dólares hasta que aparece el nombre de Milton Giménez. El club de La Plata quiere sumar al delantero como parte del acuerdo y en la Ribera prefieren discutir su pase por separado."
+    },
+    {
+      "tipo": "p",
+      "texto": "Según TyC Sports, la primera oferta de Boca fue de cuatro millones de dólares brutos. Estudiantes pretende cerca de cinco millones y, además, la ficha de Giménez. Aun si Boca mejorara el monto hasta alcanzar esa cifra, quedaría por resolver la parte más difícil del trato."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Qué pide cada club",
+      "datos": "Diciembre de 2026",
+      "columnas": [
+        "Club",
+        "Postura"
+      ],
+      "filas": [
+        [
+          "Boca",
+          "Ofreció US$ 4 millones brutos"
+        ],
+        [
+          "Estudiantes",
+          "Busca cerca de US$ 5 millones más Giménez"
+        ]
+      ]
+    },
+    {
+      "tipo": "h2",
+      "texto": "La alternativa que espera Alayes"
+    },
+    {
+      "tipo": "p",
+      "texto": "Agustín Alayes, secretario técnico de Estudiantes, contó que aguarda una propuesta de Turquía que se pagaría íntegramente en dinero. El dirigente habló de una oferta que espera recibir. Por ahora, el club no anunció un acuerdo con un comprador del exterior."
+    },
+    {
+      "tipo": "p",
+      "texto": "Para Rodolfo Arruabarrena, el atractivo de Palacios está en sumar un zurdo al ataque. Para conseguirlo, Boca todavía tiene que encontrar una fórmula que le cierre a Estudiantes sin desprenderse de su nueve en la misma operación."
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Más de Latente News",
+      "url": "/noticias/futbol/"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "TyC Sports",
+      "titulo": "La oferta de Boca y el pedido de Estudiantes",
+      "url": "https://www.tycsports.com/boca-juniors/se-estanco-la-llegada-de-tiago-palacios-a-boca--id776561.html"
+    },
+    {
+      "medio": "El Gráfico",
+      "titulo": "La postura de Agustín Alayes",
+      "url": "https://www.elgrafico.com.ar/articulo/primera-division/104695/muy-frio-estudiantes-le-bajo%C2%A0el-tono-al-interes-de-boca-por-tiago-palacios-y-apunta%C2%A0a-europa"
+    }
+  ],
+  "preguntaInstagram": "¿Incluirías a Giménez en el pase de Palacios?"
+}

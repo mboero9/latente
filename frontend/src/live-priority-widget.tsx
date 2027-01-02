@@ -3,13 +3,17 @@ import { useApi } from "./api";
 import { SportNavLogo } from "./sport-nav-logo";
 import { TeamMark } from "./team-mark";
 import { liveGames, rugbyFeed } from "./live-priority-model";
-import type { Feed, Feeds, Game, League, RugbyDashboard } from "./live-priority-model";
+import type { Feed, Feeds, Game, League, Pick, RugbyDashboard } from "./live-priority-model";
 export { isConfirmedLive, pickPriorityGame } from "./live-priority-model";
 import "./live-priority-widget.css";
 
-function statusText(league:League, game:Game):string {
+export function statusText(league:League, game:Game):string {
   const clock=(game.clock||"").trim();
   const period=game.period;
+  if (league==="nba") {
+    if (/half[ -]?time/i.test(game.status_detail || game.status || "")) return "Entretiempo";
+    if (period) return [period > 4 ? "Prórroga "+(period-4) : "Cuarto "+period,clock].filter(Boolean).join(" · ");
+  }
   const unit={mlb:"Entrada ",tennis:"Set ",nhl:"Período ",rugby:"Tiempo ",
     boxing:"Round ",hockey:"Cuarto ",nfl:"Q",nba:"Q"}[league];
   const prefix=period && period>0 ? unit+period : "";
@@ -18,31 +22,35 @@ function statusText(league:League, game:Game):string {
   return league==="rugby" && game.league ? game.league+" · "+detail : detail;
 }
 
-export function LivePriorityWidget(){
-  const {result:nba}=useApi<Feed>("/api/scoreboard/nba",30000);
-  const {result:mlb}=useApi<Feed>("/api/scoreboard/mlb",60000);
-  const {result:nfl}=useApi<Feed>("/api/scoreboard/nfl",60000);
-  const {result:tennis}=useApi<Feed>("/api/scoreboard/tennis",60000);
-  const {result:nhl}=useApi<Feed>("/api/scoreboard/nhl",60000);
-  const {result:rugby}=useApi<RugbyDashboard>("/api/rugby/dashboard",60000);
-  const {result:extra}=useApi<Feeds>("/api/live/sports",60000);
+export function useLivePriorityGames(enabled=true):Pick[]{
+  const {result:nba}=useApi<Feed>(enabled?"/api/scoreboard/nba":null,30000);
+  const {result:mlb}=useApi<Feed>(enabled?"/api/scoreboard/mlb":null,60000);
+  const {result:nfl}=useApi<Feed>(enabled?"/api/scoreboard/nfl":null,60000);
+  const {result:tennis}=useApi<Feed>(enabled?"/api/scoreboard/tennis":null,60000);
+  const {result:nhl}=useApi<Feed>(enabled?"/api/scoreboard/nhl":null,60000);
+  const {result:rugby}=useApi<RugbyDashboard>(enabled?"/api/rugby/dashboard":null,60000);
+  // The shared live supplement is cached for 15s. Poll it even during a stale NBA preview.
+  const {result:extra}=useApi<Feeds>(enabled?"/api/live/sports":null,15000);
+  const [,refresh]=useState(0);
+  useEffect(()=>{
+    if(!enabled) return;
+    const tick=()=>{if(!document.hidden) refresh(n=>n+1);};
+    const timer=window.setInterval(tick,15000);
+    document.addEventListener("visibilitychange",tick);
+    return ()=>{window.clearInterval(timer);document.removeEventListener("visibilitychange",tick);};
+  },[enabled]);
+  return enabled ? liveGames({
+    nba:nba?.data, mlb:mlb?.data, nfl:nfl?.data, tennis:tennis?.data,
+    nhl:nhl?.data, rugby:rugbyFeed(rugby?.data),
+  },new Date(),extra?.data) : [];
+}
+
+export function LivePriorityWidget({games}:{games:Pick[]}){
   const [selected,setSelected]=useState("");
   const [paused,setPaused]=useState(()=>typeof window!=="undefined" &&
     !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
   const [hovered,setHovered]=useState(false);
-  const [,refresh]=useState(0);
-  // Also expire the last successful result during a network outage.
-  useEffect(()=>{
-    const tick=()=>{if(!document.hidden) refresh(n=>n+1);};
-    const timer=window.setInterval(tick,30000);
-    document.addEventListener("visibilitychange",tick);
-    return ()=>{window.clearInterval(timer);document.removeEventListener("visibilitychange",tick);};
-  },[]);
 
-  const games=liveGames({
-    nba:nba?.data, mlb:mlb?.data, nfl:nfl?.data, tennis:tennis?.data,
-    nhl:nhl?.data, rugby:rugbyFeed(rugby?.data),
-  },new Date(),extra?.data);
   const index=Math.max(0,games.findIndex(item=>item.key===selected));
   const pick=games[index];
   const multiple=games.length>1;
@@ -73,12 +81,12 @@ export function LivePriorityWidget(){
     </div>
     <div class="live-priority-match" key={pick.key} aria-live={paused?"polite":"off"}>
       <div class="live-priority-team">
-        <TeamMark name={game.home} logo={game.home_logo} sport={league.slug}/>
+        <TeamMark key={game.home+":"+(game.home_logo||"")} name={game.home} logo={game.home_logo} sport={league.slug} fallback={league.symbol}/>
         <span data-no-translate title={game.home}>{game.home}</span>
         {showScores && <strong>{game.home_score??"—"}</strong>}
       </div>
       <div class="live-priority-team">
-        <TeamMark name={game.away} logo={game.away_logo} sport={league.slug}/>
+        <TeamMark key={game.away+":"+(game.away_logo||"")} name={game.away} logo={game.away_logo} sport={league.slug} fallback={league.symbol}/>
         <span data-no-translate title={game.away}>{game.away}</span>
         {showScores && <strong>{game.away_score??"—"}</strong>}
       </div>

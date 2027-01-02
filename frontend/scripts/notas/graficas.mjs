@@ -7,6 +7,7 @@ const muestra = (c) => `<svg class="g-muestra" width="12" height="12" aria-hidde
 const claro = (hex) => { const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((x) => (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2] > .36; };
 
 const DIBUJAR = {
+  placa: (g) => `<img src="/images/notas/fotos/${esc(g.archivo)}" alt="${esc(g.alt)}" width="1280" loading="lazy" decoding="async"/>`,
   marcador: (g) => {
     const cols = g.parciales || [];
     return `<table class="g-marcador"><thead${cols.length ? "" : ' class="oculto"'}><tr><th scope="col"><span class="oculto">${esc(g.titulo)}</span></th>${cols.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}<th scope="col">${esc(g.total || "T")}</th></tr></thead><tbody>${g.equipos.map((q) => `<tr${q.gano ? ' class="gano"' : ""}><th scope="row">${muestra(q.color)}${esc(q.nombre)}</th>${cols.map((_, i) => `<td>${esc(q.parciales?.[i] ?? "")}</td>`).join("")}<td class="g-total">${esc(q.puntos)}</td></tr>`).join("")}</tbody></table>`;
