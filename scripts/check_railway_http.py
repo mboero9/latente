@@ -3,6 +3,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
 import re
+from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
@@ -78,6 +79,25 @@ def check_news_cover():
             assert content.startswith(b"\xff\xd8") and content.endswith(b"\xff\xd9"), picture[1]
 
 
+def check_special_edition():
+    """Verify every article and cover in the January multisport edition."""
+    root = Path(__file__).resolve().parents[1]
+    manifest = root / "frontend/content/especiales/2027-01-02.json"
+    entries = json.loads(manifest.read_text(encoding="utf-8"))
+    assert len(entries) == 15
+    for entry in entries:
+        slug = entry["slug"]
+        assert re.fullmatch(r"[a-z0-9-]+", slug)
+        path = f"/noticias/{slug}/"
+        status, _, page = get(path)
+        assert status == 200 and f'rel="canonical" href="https://latente.ar{path}"'.encode() in page, path
+        src = f"/images/notas/es/{slug}.jpg"
+        assert f'src="{src}'.encode() in page, src
+        status, headers, data = get(src)
+        assert status == 200 and headers.get_content_type() == "image/jpeg", src
+        assert data.startswith(b"\xff\xd8") and data.endswith(b"\xff\xd9"), src
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--api-unavailable", action="store_true")
@@ -123,6 +143,7 @@ def main():
             assert headers["Cache-Control"] == "no-store"
     if not args.api_unavailable:
         check_news_cover()
+        check_special_edition()
         # Local galleries must not consume the HTML throttle's burst of 60.
         path = "/images/clubs/velez-sarsfield.webp"
         with ThreadPoolExecutor(max_workers=4) as pool:
