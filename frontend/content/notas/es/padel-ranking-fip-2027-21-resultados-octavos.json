@@ -1,0 +1,102 @@
+{
+  "idioma": "es",
+  "slug": "padel-ranking-fip-2027-21-resultados-octavos",
+  "deporte": "padel",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Ranking FIP",
+  "autor": "latente. news",
+  "titulo": "El ranking de pádel cambia la cuenta y premia más los octavos de final",
+  "bajada": "La FIP tomará los 21 mejores resultados de cada jugador. En un Major y en un P1, quedarse entre las 16 mejores parejas valdrá 20 puntos más que en 2026.",
+  "publicado": "2027-01-02T01:05:53-03:00",
+  "portada": {
+    "escena": "padel",
+    "kicker": "RANKING FIP",
+    "titular": [
+      "De 22 a 21"
+    ],
+    "color": "#e2fb66",
+    "icono": "padel",
+    "alt": "Una jugada de pádel vista desde arriba, con la sombra del jugador proyectada sobre la cancha azul. Ilustración con IA de Latente News.",
+    "epigrafe": "Una jugada de pádel vista desde arriba, con la sombra del jugador proyectada sobre la cancha azul. Ilustración con IA de Latente News.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "escudos": [
+        "https://premierpadel.com/images/header-logo.svg"
+      ],
+      "origen": "Una jugada de pádel vista desde arriba, con la sombra del jugador proyectada sobre la cancha azul.",
+      "permiso": "Ilustración original generada con IA para la edición web de Latente. Marcas e insignias originales para identificación editorial. Sin fotografías de terceros."
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Un jugador que repita exactamente la misma campaña del año pasado puede subir su cosecha de puntos. Desde esta temporada, alcanzar los **octavos de final de un Major** pasa a valer 200 puntos en el circuito de pádel. Hasta diciembre, esa ronda pagaba 180."
+    },
+    {
+      "tipo": "p",
+      "texto": "En los P1 el salto también es de 20 puntos, aunque tiene más peso en proporción. La pareja que llegue a octavos se lleva 110 por integrante en lugar de los 90 que recibía antes."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Por qué se puede perder sin jugar"
+    },
+    {
+      "tipo": "p",
+      "texto": "El segundo cambio afecta a quienes más compiten. Para armar el ranking masculino y el femenino, la Federación Internacional de Pádel va a contar los **21 mejores resultados** de cada jugador en las últimas 52 semanas. Antes entraban 22."
+    },
+    {
+      "tipo": "p",
+      "texto": "Pensemos en dos jugadores con el mismo puntaje. Si uno lo consiguió en veinte torneos y el otro necesitó veintidós, solo el segundo tendrá que descontar su resultado más bajo al aplicar el nuevo corte. La diferencia puede aparecer antes de que vuelvan a pisar una cancha."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Cuánto vale llegar a octavos",
+      "columnas": [
+        "Torneo",
+        "2026",
+        "2027"
+      ],
+      "filas": [
+        [
+          "Major",
+          "180",
+          "200"
+        ],
+        [
+          "P1",
+          "90",
+          "110"
+        ]
+      ],
+      "datos": "FIP y PadelMetrix, al 2 de enero de 2027"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "FIP",
+      "titulo": "Cómputo del ranking 2027",
+      "url": "https://www.padelfip.com/es/sistema-tabla-de-puntuacion/"
+    },
+    {
+      "medio": "PadelMetrix",
+      "titulo": "Puntajes por ronda",
+      "url": "https://www.padelmetrix.com/es/articulos/premier-padel-2027-nuevas-normas-ranking-fip-puntos/"
+    },
+    {
+      "medio": "Padello",
+      "titulo": "Comparación de las dos escalas",
+      "url": "https://padello.de/magazin/padel-weltrangliste-2027-neue-regeln"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Premier Padel suma tres ciudades y estrena una Copa Intercontinental en mayo",
+      "url": "/noticias/premier-padel-2027-tres-sedes-nuevas-copa-intercontinental/"
+    }
+  ]
+}

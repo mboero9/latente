@@ -1,0 +1,113 @@
+{
+  "idioma": "es",
+  "slug": "brisbane-tirante-de-minaur-baez-diaz-acosta-debut",
+  "deporte": "tenis",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "ATP 250 de Brisbane",
+  "autor": "latente. news",
+  "titulo": "Tirante abre contra De Miñaur en Brisbane y podría cruzarse con Díaz Acosta",
+  "bajada": "El sorteo puso a dos argentinos en la misma llave de segunda ronda. Sebastián Báez, por otro lado del cuadro, arrancará contra el portugués Nuno Borges.",
+  "publicado": "2027-01-02T01:05:53-03:00",
+  "portada": {
+    "escena": "tenis",
+    "kicker": "BRISBANE 2027",
+    "titular": [
+      "Tirante ante",
+      "De Miñaur"
+    ],
+    "color": "#e8fc66",
+    "icono": "tenis",
+    "alt": "Una pelota a punto de picar sobre una línea de la cancha dura australiana. Ilustración con IA de Latente News.",
+    "epigrafe": "Una pelota a punto de picar sobre una línea de la cancha dura australiana. Ilustración con IA de Latente News.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "escudos": [
+        "https://www.protennislive.com/posting/2027/339/mds.pdf"
+      ],
+      "origen": "Una pelota a punto de picar sobre una línea de la cancha dura australiana.",
+      "permiso": "Ilustración original generada con IA para la edición web de Latente. Marcas e insignias originales para identificación editorial. Sin fotografías de terceros."
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El sorteo del ATP 250 de Brisbane dejó a **Thiago Tirante y Facundo Díaz Acosta** a una victoria cada uno de jugar entre sí. Para que haya duelo argentino en octavos, el platense tendrá que sacar del torneo a uno de los favoritos del público australiano."
+    },
+    {
+      "tipo": "p",
+      "texto": "Tirante debuta frente a **Alex de Miñaur**, cuarto preclasificado. Apenas arriba de ese partido en el cuadro aparece el cruce de Díaz Acosta con el francés Adrian Mannarino. Los dos ganadores se encuentran en la siguiente rueda."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Dónde quedó Báez"
+    },
+    {
+      "tipo": "p",
+      "texto": "Sebastián Báez completa el trío argentino con lugar asegurado en el cuadro principal. Le tocó el portugués Nuno Borges. Aunque también está en la mitad inferior del torneo, su camino queda separado del de sus compatriotas hasta una eventual semifinal."
+    },
+    {
+      "tipo": "p",
+      "texto": "Brisbane ofrece una primera medida sobre cancha dura antes del Abierto de Australia. Para los argentinos, el atractivo inmediato está en dos partidos consecutivos del cuadro que pueden dejar un lugar asegurado en cuartos para el tenis nacional."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Primera rueda en Brisbane",
+      "columnas": [
+        "Argentina",
+        "Rival",
+        "País"
+      ],
+      "filas": [
+        [
+          "Tirante",
+          "De Miñaur",
+          "Australia"
+        ],
+        [
+          "Díaz Acosta",
+          "Mannarino",
+          "Francia"
+        ],
+        [
+          "Báez",
+          "Borges",
+          "Portugal"
+        ]
+      ],
+      "datos": "Indy y ABC Australia, al 2 de enero de 2027"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Indy",
+      "titulo": "Rivales argentinos en primera ronda",
+      "url": "https://www.indy.com.ar/noticias/deportes-tenis-atp-brisbane-2027-cuadro-tirante-de-minaur-baez-borges-diaz-acosta-mannarino-enero-2027"
+    },
+    {
+      "medio": "ABC Australia",
+      "titulo": "El debut de De Miñaur",
+      "url": "https://www.abc.net.au/news/2027-01-01/alex-de-minaur-begins-2027-against-argentine-in-brisbane/107550442"
+    },
+    {
+      "medio": "Uno Santa Fe",
+      "titulo": "Los tres partidos del cuadro",
+      "url": "https://www.unosantafe.com.ar/ovacion/con-tres-argentinos-el-cuadro-principal-se-definieron-los-cruces-del-atp-250-brisbane-n10300652.html"
+    },
+    {
+      "medio": "ATP",
+      "titulo": "Llaves individuales de Brisbane",
+      "url": "https://www.protennislive.com/posting/2027/339/mds.pdf"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Un punto por un millón de dólares australianos con Alcaraz, Gauff y los amateurs",
+      "url": "/noticias/australian-open-1-point-slam-alcaraz-gauff-millon/"
+    }
+  ]
+}

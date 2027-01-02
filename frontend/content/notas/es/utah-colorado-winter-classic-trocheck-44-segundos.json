@@ -1,0 +1,114 @@
+{
+  "idioma": "es",
+  "slug": "utah-colorado-winter-classic-trocheck-44-segundos",
+  "deporte": "nhl",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "NHL Winter Classic",
+  "autor": "latente. news",
+  "titulo": "Utah dio vuelta el Winter Classic a 44 segundos del final ante 50.034 personas",
+  "bajada": "El Mammoth perdía 1-0 con poco más de cinco minutos por jugar. MacKenzie Weegar empató y de su palo salió el tiro que Vincent Trocheck desvió para el 2-1 contra Colorado.",
+  "publicado": "2027-01-02T01:05:53-03:00",
+  "portada": {
+    "escena": "hielo",
+    "kicker": "WINTER CLASSIC",
+    "titular": [
+      "A 44 segundos",
+      "del final"
+    ],
+    "color": "#96eaff",
+    "icono": "nhl",
+    "alt": "Un palo y un disco sobre una pista de hockey al aire libre, con montañas de fondo. Ilustración con IA de Latente News.",
+    "epigrafe": "Un palo y un disco sobre una pista de hockey al aire libre, con montañas de fondo. Ilustración con IA de Latente News.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "escudos": [
+        "https://a.espncdn.com/i/teamlogos/leagues/500/nhl.png",
+        "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg",
+        "https://assets.nhle.com/logos/nhl/svg/COL_light.svg"
+      ],
+      "origen": "Un palo y un disco sobre una pista de hockey al aire libre, con montañas de fondo.",
+      "permiso": "Ilustración original generada con IA para la edición web de Latente. Marcas e insignias originales para identificación editorial. Sin fotografías de terceros."
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "A **44 segundos del cierre**, Vincent Trocheck puso el palo en la trayectoria del tiro de MacKenzie Weegar y cambió el destino del disco. También cambió el de las 50.034 personas que llenaron el Rice-Eccles Stadium de Salt Lake City y ya se preparaban para el alargue."
+    },
+    {
+      "tipo": "p",
+      "texto": "Utah Mammoth le ganó **2-1 a Colorado Avalanche** el 31 de diciembre en su primer partido al aire libre en la NHL. El equipo local estuvo abajo en el marcador desde el segundo período, cuando Gabriel Landeskog aprovechó la superioridad numérica de Colorado."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Dos intervenciones de Weegar en cuatro minutos y 21 segundos"
+    },
+    {
+      "tipo": "p",
+      "texto": "El empate llegó a los 14 minutos y 55 segundos del tercer período. Todavía quedaban 5 minutos y 5 segundos de juego cuando Weegar puso el 1-1."
+    },
+    {
+      "tipo": "p",
+      "texto": "En la siguiente acción decisiva, el defensor volvió a probar y apareció Trocheck para darle la victoria a Utah. Entre un gol y el otro pasaron apenas cuatro minutos y 21 segundos."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los goles del Winter Classic",
+      "columnas": [
+        "Período",
+        "Tiempo jugado",
+        "Gol",
+        "Utah - Colorado"
+      ],
+      "filas": [
+        [
+          "Segundo",
+          "04:07",
+          "Landeskog",
+          "0-1"
+        ],
+        [
+          "Tercero",
+          "14:55",
+          "Weegar",
+          "1-1"
+        ],
+        [
+          "Tercero",
+          "19:16",
+          "Trocheck",
+          "2-1"
+        ]
+      ],
+      "datos": "NHL y Reuters / Field Level Media, al 2 de enero de 2027"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "NHL",
+      "titulo": "La definición en Salt Lake City",
+      "url": "https://www.nhl.com/news/colorado-avalanche-utah-mammoth-nhl-winter-classic-game-recap-december-31-2026"
+    },
+    {
+      "medio": "Reuters / Field Level Media",
+      "titulo": "La remontada de Utah",
+      "url": "https://www.reuters.com/sports/nhl-roundup-mammoth-win-winter-classic-debut-against-avalanche--flm-2027-01-01/"
+    },
+    {
+      "medio": "NHL",
+      "titulo": "Planilla del partido y tiempos oficiales",
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020647.HTM"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "El Clásico de Invierno de la NHL se juega el 31 de diciembre y estrena sede: Salt Lake City",
+      "url": "/noticias/clasico-invierno-nhl-utah-colorado-31-diciembre/"
+    }
+  ]
+}

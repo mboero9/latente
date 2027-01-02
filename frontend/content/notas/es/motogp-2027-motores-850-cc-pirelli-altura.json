@@ -1,0 +1,107 @@
+{
+  "idioma": "es",
+  "slug": "motogp-2027-motores-850-cc-pirelli-altura",
+  "deporte": "motogp",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "MotoGP",
+  "autor": "latente. news",
+  "titulo": "MotoGP baja a 850 cc y cambia de neumáticos en el mismo año",
+  "bajada": "El estreno de Pirelli coincide con una reducción del 15% en la cilindrada y el fin de los dispositivos de altura. Qué mirar en la frenada y al salir de las curvas.",
+  "publicado": "2027-01-02T01:05:53-03:00",
+  "portada": {
+    "escena": "pista",
+    "kicker": "MOTOGP 2027",
+    "titular": [
+      "850 cc"
+    ],
+    "color": "#ff8069",
+    "icono": "motor",
+    "alt": "Una moto de competición inclinada sobre el piano de una curva. Ilustración con IA de Latente News.",
+    "epigrafe": "Una moto de competición inclinada sobre el piano de una curva. Ilustración con IA de Latente News.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "escudos": [
+        "frontend/public/sports/motogp.svg"
+      ],
+      "origen": "Una moto de competición inclinada sobre el piano de una curva.",
+      "permiso": "Ilustración original generada con IA para la edición web de Latente. Marcas e insignias originales para identificación editorial. Sin fotografías de terceros."
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Un piloto de MotoGP que abra el acelerador al salir de una curva en 2027 tendrá que resolver tres cambios a la vez. Llevará un motor más chico, apoyará la moto sobre neumáticos distintos y ya no podrá recurrir al mecanismo con el que bajaba la altura de la máquina."
+    },
+    {
+      "tipo": "p",
+      "texto": "La categoría dejó atrás los **1.000 centímetros cúbicos** y pasó a 850. Son 150 menos por moto, una reducción del 15 por ciento. En paralelo, Pirelli tomó el lugar de Michelin como proveedor de neumáticos."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Lo que empezó a verse en Valencia"
+    },
+    {
+      "tipo": "p",
+      "texto": "En el ensayo de Cheste, los equipos ya pudieron probar las nuevas motos con las cubiertas que usarán durante el campeonato. La comparación con los registros anteriores tiene una dificultad. Cambiaron al mismo tiempo la cilindrada, la aerodinámica, los dispositivos de altura y el contacto con el asfalto."
+    },
+    {
+      "tipo": "p",
+      "texto": "Por eso vale la pena seguir una curva completa. La estabilidad al frenar, la inclinación en el medio del viraje y la tracción al acelerar ofrecen pistas distintas sobre cómo se adapta cada piloto."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Dos generaciones de MotoGP",
+      "columnas": [
+        "Componente",
+        "2026",
+        "2027"
+      ],
+      "filas": [
+        [
+          "Motor",
+          "1.000 cc",
+          "850 cc"
+        ],
+        [
+          "Neumáticos",
+          "Michelin",
+          "Pirelli"
+        ],
+        [
+          "Dispositivos de altura",
+          "Permitidos",
+          "Prohibidos"
+        ]
+      ],
+      "datos": "MotoGP y Motorsport, al 2 de enero de 2027"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "MotoGP",
+      "titulo": "Cambios técnicos de 2027",
+      "url": "https://www.motogp.com/es/news/2024/05/06/benvenuti-nel-futuro-della-motogp-nuove-moto-nel-2027/497238"
+    },
+    {
+      "medio": "Motorsport",
+      "titulo": "Los ensayos de Valencia",
+      "url": "https://es.motorsport.com/motogp/news/motogp-pirelli-satisfechos-primer-dia-850cc-nuevos-neumaticos/10880431/"
+    },
+    {
+      "medio": "MotoGP",
+      "titulo": "Primer balance de las 850 cc",
+      "url": "https://www.motogp.com/es/news/2026/12/03/el-nuevo-reglamento-tecnico-de-motogp-debuta-por-todo-lo-alto-en-valencia/1269958"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "MotoGP 2027: fechas de la pretemporada y la primera Ducati oficial sin Márquez",
+      "url": "/noticias/motogp-2027-pretemporada-sepang-buriram-fechas-ducati-acosta-fernandez/"
+    }
+  ]
+}

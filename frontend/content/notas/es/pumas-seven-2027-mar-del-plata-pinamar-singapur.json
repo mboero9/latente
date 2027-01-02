@@ -1,0 +1,103 @@
+{
+  "idioma": "es",
+  "slug": "pumas-seven-2027-mar-del-plata-pinamar-singapur",
+  "deporte": "rugby",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Seven de Mar del Plata",
+  "autor": "latente. news",
+  "titulo": "Los Pumas 7s llevan 17 jugadores a la costa y vuelven a competir en Mar del Plata",
+  "bajada": "El equipo de Santiago Gómez Cora jugará el Súper Seven el 8 y 9 de enero. Después se instalará en Pinamar para preparar la vuelta al circuito mundial.",
+  "publicado": "2027-01-02T01:05:53-03:00",
+  "portada": {
+    "escena": "rugby",
+    "kicker": "MAR DEL PLATA  /  PINAMAR",
+    "titular": [
+      "Seven en",
+      "la costa"
+    ],
+    "color": "#7fe3ff",
+    "icono": "rugby",
+    "alt": "Tres rugbiers entrenan junto al mar con una pelota ovalada. Ilustración con IA de Latente News.",
+    "epigrafe": "Tres rugbiers entrenan junto al mar con una pelota ovalada. Ilustración con IA de Latente News.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "escudos": [
+        "https://uar.com.ar/wp-content/uploads/Pumas_Seven.svg"
+      ],
+      "origen": "Tres rugbiers entrenan junto al mar con una pelota ovalada.",
+      "permiso": "Ilustración original generada con IA para la edición web de Latente. Marcas e insignias originales para identificación editorial. Sin fotografías de terceros."
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Quienes estén en Mar del Plata el segundo fin de semana de enero podrán ver en acción al seleccionado que viene de ganar el oro en Ciudad del Cabo. En el programa del **Súper Seven** habrá que buscarlo bajo el nombre de **Argentina 7**."
+    },
+    {
+      "tipo": "p",
+      "texto": "El plantel viaja a la costa el martes 5. El viernes 8 y el sábado 9 jugará en Newbery Athletic, donde buscará defender el título. Santiago Gómez Cora convocó a 17 jugadores y mezcló a integrantes habituales del equipo con otros que están dando sus primeros pasos en el proceso."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Del torneo al trabajo en Pinamar"
+    },
+    {
+      "tipo": "p",
+      "texto": "Después de los partidos, el grupo se trasladará a Pinamar. Del 11 al 15 de enero hará la preparación en el club Camarones."
+    },
+    {
+      "tipo": "p",
+      "texto": "Los Pumas 7s abrieron el circuito internacional con plata en Dubái y oro en Sudáfrica. Al regreso tendrán dos fines de semana seguidos de competencia en Singapur y en Perth, con apenas una semana entre el inicio de cada etapa."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Las próximas cuatro paradas",
+      "columnas": [
+        "Lugar",
+        "Fecha"
+      ],
+      "filas": [
+        [
+          "Mar del Plata",
+          "8 y 9 de enero"
+        ],
+        [
+          "Pinamar",
+          "11 al 15 de enero"
+        ],
+        [
+          "Singapur",
+          "30 y 31 de enero"
+        ],
+        [
+          "Perth",
+          "6 y 7 de febrero"
+        ]
+      ],
+      "datos": "UAR y DeporTV, al 2 de enero de 2027"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "UAR",
+      "titulo": "Convocatoria y etapas del circuito",
+      "url": "https://uar.com.ar/mar-del-plata-y-pinamar-a-la-espera-de-los-pumas-7s/"
+    },
+    {
+      "medio": "DeporTV",
+      "titulo": "La preparación en la costa",
+      "url": "https://deportv.gob.ar/rugby/pumas-7s-arrancan-2027-pretemporada-mar-plata-pinamar-nid%3A20066"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Los Pumas 7s ganaron en Ciudad del Cabo y terminan el año como líderes del Circuito Mundial",
+      "url": "/noticias/pumas-7s-ciudad-del-cabo-lideres-circuito-mundial/"
+    }
+  ]
+}

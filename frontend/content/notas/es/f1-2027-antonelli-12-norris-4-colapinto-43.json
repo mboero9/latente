@@ -1,0 +1,121 @@
+{
+  "idioma": "es",
+  "slug": "f1-2027-antonelli-12-norris-4-colapinto-43",
+  "deporte": "f1",
+  "paises": [
+    "AR"
+  ],
+  "competicion": "Fórmula 1",
+  "autor": "latente. news",
+  "titulo": "La Fórmula 1 se queda sin el 1 en 2027 y Colapinto conserva el 43 en Alpine",
+  "bajada": "Kimi Antonelli va a defender el título con el 12 que también usó Ayrton Senna. Lando Norris devuelve el número de campeón y recupera el 4 en McLaren.",
+  "publicado": "2027-01-02T01:05:53-03:00",
+  "portada": {
+    "escena": "pista",
+    "kicker": "LOS NÚMEROS DE 2027",
+    "titular": [
+      "El 1 queda",
+      "vacante"
+    ],
+    "color": "#67d9ff",
+    "icono": "f1",
+    "alt": "Un piloto de espaldas en la calle de boxes. Los emblemas identifican a Mercedes, McLaren y Alpine. Ilustración con IA de Latente News.",
+    "epigrafe": "Un piloto de espaldas en la calle de boxes. Los emblemas identifican a Mercedes, McLaren y Alpine. Ilustración con IA de Latente News.",
+    "archivoEditorial": {
+      "marca": "Latente News",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "escudos": [
+        "frontend/public/sports/formula-one-logo.svg",
+        "https://media.formula1.com/image/upload/c_fit,h_64/q_auto/v1740000001/common/f1/2025/mercedes/2025mercedeslogowhite.webp",
+        "https://media.formula1.com/image/upload/c_fit,h_64/q_auto/v1740000001/common/f1/2025/mclaren/2025mclarenlogowhite.webp",
+        "https://media.formula1.com/image/upload/c_fit,h_64/q_auto/v1740000001/common/f1/2025/alpine/2025alpinelogowhite.webp"
+      ],
+      "origen": "Un piloto de espaldas en la calle de boxes. Los emblemas identifican a Mercedes, McLaren y Alpine.",
+      "permiso": "Ilustración original generada con IA para la edición web de Latente. Marcas e insignias originales para identificación editorial. Sin fotografías de terceros."
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Cuando aparezca la primera clasificación de la Fórmula 1 de 2027, habrá que buscar al campeón del mundo por el **12**. Kimi Antonelli tenía derecho a poner el 1 en su Mercedes y eligió dejarlo libre. Lando Norris, que lo llevó durante 2026, vuelve al 4."
+    },
+    {
+      "tipo": "p",
+      "texto": "La elección del italiano tiene algo de cábala. Al explicar su decisión en México, contó que las experiencias anteriores con el 1 le habían salido mal. También dijo que mantener el mismo número era una forma de empezar de nuevo con los pies sobre la tierra."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Una coincidencia con Senna"
+    },
+    {
+      "tipo": "p",
+      "texto": "Al quedarse con el 12, Antonelli conserva una conexión con uno de sus ídolos. **Ayrton Senna** llevaba ese número en el McLaren con el que conquistó su primer campeonato mundial en 1988."
+    },
+    {
+      "tipo": "p",
+      "texto": "En el garaje de Alpine se mantiene la referencia que siguen los hinchas argentinos. Franco Colapinto tendrá el 43 y Pierre Gasly seguirá identificado con el 10."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Cuatro números para seguir en 2027",
+      "columnas": [
+        "Piloto",
+        "Equipo",
+        "Número"
+      ],
+      "filas": [
+        [
+          "Antonelli",
+          "Mercedes",
+          "12"
+        ],
+        [
+          "Norris",
+          "McLaren",
+          "4"
+        ],
+        [
+          "Colapinto",
+          "Alpine",
+          "43"
+        ],
+        [
+          "Gasly",
+          "Alpine",
+          "10"
+        ]
+      ],
+      "datos": "Fórmula 1 y TyC Sports, al 2 de enero de 2027"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "Fórmula 1",
+      "titulo": "La elección del campeón",
+      "url": "https://www.formula1.com/en/latest/article/antonelli-reveals-what-race-number-he-will-use-to-defend-formula-1-title-in-2027.3GBWpLc1FUNDolu43D8Llu.3GBWpLc1FUNDolu43D8Llu"
+    },
+    {
+      "medio": "TyC Sports",
+      "titulo": "Números de la temporada",
+      "url": "https://www.tycsports.com/automovilismo/fia-f1-2027-numeros-equipos-pilotos-colapinto-antonelli-campeon-id776328.html"
+    },
+    {
+      "medio": "Reuters",
+      "titulo": "Antonelli y el antecedente de Senna",
+      "url": "https://www.reuters.com/sports/formula1/superstitious-antonelli-shun-f1-champions-number-one-next-year-2026-11-02/"
+    },
+    {
+      "medio": "Misiones Online",
+      "titulo": "Los dorsales de Alpine y McLaren",
+      "url": "https://misionesonline.net/2026/12/27/formula-1-la-fia-confirmo-los-numeros-de-2027-colapinto-seguira-con-el-43-norris-volvera-al-4-y-antonelli-mantendra-el-12/"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Qué cambia en el motor de la Fórmula 1 y por qué importa al salir de una curva",
+      "url": "/noticias/f1-2027-potencia-motor-electrico-adelantamientos/"
+    }
+  ]
+}
