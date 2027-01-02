@@ -41,6 +41,7 @@ def check_news_cover():
     path = lead[1].decode("ascii")
     code, _, article = get(path)
     assert code == 200, (path, code)
+    assert f'rel="canonical" href="https://latente.ar{path}"'.encode() in article, path
     hero = re.search(rb'<figure class="portada">\s*<img\b[^>]*\bsrc="([^"]+)"', article)
     assert hero, path
     src = hero[1]
@@ -53,6 +54,8 @@ def check_news_cover():
         if image.startswith(b"/images/notas/"):
             code, headers, body = get(image.decode("ascii"), "Googlebot")
             assert code == 200 and headers.get_content_type().startswith("image/") and body, image
+            if image.split(b"?", 1)[0].endswith(b".jpg"):
+                assert body.startswith(b"\xff\xd8") and body.endswith(b"\xff\xd9"), image
 
 
     # Check full-size inline graphics on the first few stories, including

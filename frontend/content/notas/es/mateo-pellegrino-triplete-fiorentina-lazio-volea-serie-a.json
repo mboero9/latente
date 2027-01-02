@@ -1,0 +1,133 @@
+{
+  "idioma": "es",
+  "slug": "mateo-pellegrino-triplete-fiorentina-lazio-volea-serie-a",
+  "deporte": "futbol",
+  "paises": [
+    "AR",
+    "UY"
+  ],
+  "competicion": "Serie A",
+  "autor": "latente. news",
+  "titulo": "Pellegrino firmó un triplete en el 5-2 de Fiorentina a Lazio con una volea para el recuerdo",
+  "bajada": "Mateo abrió la cuenta de cabeza en Florencia. En el arranque del segundo tiempo, el argentino apareció dos veces en el segundo palo y convirtió el 2-1 en goleada.",
+  "publicado": "2027-01-02T13:02:21-03:00",
+  "principal": true,
+  "portada": {
+    "escena": "futbol",
+    "icono": "futbol",
+    "kicker": "Serie A",
+    "color": "#502681",
+    "titular": [
+      "Triplete de",
+      "Pellegrino"
+    ],
+    "dato": "Fiorentina 5–2 Lazio",
+    "alt": "Mateo Pellegrino, de espaldas y con la 32 violeta, se prepara para rematar de volea frente a Lazio.",
+    "epigrafe": "La volea del 3-1, el segundo de Mateo Pellegrino en el Artemio Franchi. Imagen de ESPN.",
+    "archivoEditorial": {
+      "origen": "https://www.espn.com.ar/video/clip/_/id/17693914/una-volea-perfecta-golazo-de-pellegrino-y-doblete-para-el-3-a-1-de-fiorentina",
+      "permiso": "El editor confirmó el 2 de enero de 2027 el permiso para publicar este fotograma del segundo gol con logos superpuestos en la web de Latente.",
+      "marca": "Latente News",
+      "logo": "frontend/public/images/brand/latente-news-cursiva-oscuro-560.webp",
+      "escudos": [
+        "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
+        "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+        "https://media.api-sports.io/football/leagues/135.png"
+      ]
+    },
+    "version": 1
+  },
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Wilfried Gnonto tiró el centro desde la derecha y Davide Frattesi, en el intento de despejar, prolongó la pelota hasta el segundo palo. Ahí estaba **Mateo Pellegrino**. El argentino la acomodó y sacó una volea que dejó sin reacción a Christos Mandas. Iban cuatro minutos del segundo tiempo y Fiorentina ya le ganaba 3-1 a Lazio."
+    },
+    {
+      "tipo": "p",
+      "texto": "Cuatro minutos más tarde, Gnonto cambió de lado para ejecutar un córner desde la izquierda. Pellegrino volvió a encontrar espacio a espaldas de la defensa y esta vez definió de zurda. Con el 4-1, el nueve completó su **triplete** cuando todavía quedaba más de media hora por jugar."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El primero había llegado de cabeza"
+    },
+    {
+      "tipo": "p",
+      "texto": "A los cinco minutos de la primera parte, un centro de Alieu Njie le había dado a Pellegrino la oportunidad de abrir el marcador de cabeza. Gnonto puso el segundo a los 12 y Frattesi descontó a los 24. Lazio se fue al vestuario a un gol del empate."
+    },
+    {
+      "tipo": "p",
+      "texto": "Después de las dos apariciones del argentino en el arranque del complemento, Cher Ndour hizo el quinto para la Viola. Kenneth Taylor, de penal, cerró el **5-2** en Florencia por la fecha 17 de la Serie A."
+    },
+    {
+      "tipo": "grafica",
+      "clase": "tabla",
+      "titulo": "Los siete goles en el Artemio Franchi",
+      "columnas": [
+        "Minuto",
+        "Autor",
+        "Fiorentina – Lazio"
+      ],
+      "filas": [
+        [
+          "5′",
+          "Mateo Pellegrino",
+          "1-0"
+        ],
+        [
+          "12′",
+          "Wilfried Gnonto",
+          "2-0"
+        ],
+        [
+          "24′",
+          "Davide Frattesi",
+          "2-1"
+        ],
+        [
+          "49′",
+          "Mateo Pellegrino",
+          "3-1"
+        ],
+        [
+          "53′",
+          "Mateo Pellegrino",
+          "4-1"
+        ],
+        [
+          "64′",
+          "Cher Ndour",
+          "5-1"
+        ],
+        [
+          "84′",
+          "Kenneth Taylor (penal)",
+          "5-2"
+        ]
+      ],
+      "datos": "ESPN y Sky Sport Italia, 2 de enero de 2027"
+    }
+  ],
+  "fuentes": [
+    {
+      "medio": "ESPN",
+      "titulo": "La volea de Mateo Pellegrino para el 3-1",
+      "url": "https://www.espn.com.ar/video/clip/_/id/17693914/una-volea-perfecta-golazo-de-pellegrino-y-doblete-para-el-3-a-1-de-fiorentina"
+    },
+    {
+      "medio": "Sky Sport Italia",
+      "titulo": "Fiorentina–Lazio, fecha 17 de la Serie A",
+      "url": "https://sport.sky.it/calcio/serie-a/partite/2026/giornata-17/fiorentina-lazio/risultato-gol"
+    },
+    {
+      "medio": "ESPN",
+      "titulo": "Fiorentina 5-2 Lazio",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401875014/lazio-fiorentina"
+    }
+  ],
+  "enlaces": [
+    {
+      "texto": "Franco Mastantuono y su llegada a Fiorentina",
+      "url": "/noticias/mastantuono-fiorentina-real-madrid-prestamo/"
+    }
+  ]
+}
